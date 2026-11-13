@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "scope": "partial charger connectivity and CAD anchors only",
+  "local_B_Cu_route_lengths_mm": {
+    "PMID_to_C4": 2.599,
+    "REGN_to_C2": 1.68,
+    "VBUS_to_C3": 2.839,
+    "BAT_to_C7": 2.277,
+    "explicit_GND_return_to_C4": 7.03,
+    "PMID_to_C25": 1.358,
+    "GND_to_C25": 1.655,
+    "TS_bias_to_R2": 1.973,
+    "NTC_to_R2": 2.919,
+    "R2_to_R3": 0.93,
+    "R3_ground_to_via": 0.79
+  },
+  "SYS_connected_to_MCU_buck": true,
+  "BAT_connector_connected": false,
+  "charge_input_connected": false,
+  "NTC_network_connected": false,
+  "NTC_local_divider_connected": true,
+  "pack_NTC_connected": false,
+  "I2C_connected": false,
+  "I2C_to_expander_connected": true,
+  "I2C_to_MCU_connected": true,
+  "small_through_vias": 4,
+  "small_via_diameter_mm": 0.4,
+  "small_via_drill_mm": 0.2,
+  "small_vias_supplier_approved": false,
+  "PMID_near_pin_bypass_present": true,
+  "SW_vias": 4,
+  "SW_inner_layer": "In3.Cu",
+  "SYS_inner_branch_width_mm": 0.8,
+  "PMID_same_surface_GND_polygon": true,
+  "charge_arm_R5_DNP": true,
+  "charging_profile_qualified": false,
+  "current_or_thermal_rating_established": false,
+  "CHG_remaining_area_mm2": null,
+  "charge_control_copper_connected": true,
+  "charge_control_copper": {
+    "CHARGE_ALLOW": {
+      "track_length_mm": 53.854,
+      "vias": 3
+    },
+    "CHG_GATE": {
+      "track_length_mm": 5.317,
+      "vias": 0
+    },
+    "CHG_ARM_DRAIN": {
+      "track_length_mm": 5.235,
+      "vias": 0
+    },
+    "CHG_CE_N": {
+      "track_length_mm": 19.437,
+      "vias": 3
+    }
+  },
+  "R5_copper_sides_separate": true,
+  "charge_enabled": false,
+  "height_allocations_mm": {
+    "U1_package_max": 0.8,
+    "U1_with_solder": 1,
+    "L1_package_max": 1.2,
+    "L1_with_solder": 1.4
+  },
+  "full_fit_proven": false,
+  "fabrication_ready": false,
+  "limitations": [
+    "Narrow0.2mm IC power breakouts and GND link have no current/temperature rating",
+    "Same-plane return exists but loop area/impedance and transient behavior unqualified",
+    "C25 TDK100nF/50V/X7R nominal candidate added; DC-bias, loop impedance, ESR/ESL and mounting not qualified",
+    "Four0.4/0.2mm plated through-vias underU1 require supplier drill,annular ring and resin fill/cap approval",
+    "Local NTC divider connected; pack NTC,interrupts,camera/converter I2C branches,battery connector and5V input remain incomplete",
+    "R2/R3 use published maximum body envelopes plus assumed solder height; generic KiCad land and assembly tolerance not qualified",
+    "Charge control copper routed via R5 pads; R5 DNP keeps drain and CE electrically separated; GPIO drive/CE thresholds/leakage not qualified",
+    "R5 remains DNP;270mAh pack charge profile and external ILIM operating constraints unqualified",
+    "L1 has zero spare shell gap beyond allocated solder height; capacitors lack qualified maximum-height SKUs"
+  ]
+}

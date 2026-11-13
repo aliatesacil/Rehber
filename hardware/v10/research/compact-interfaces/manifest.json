@@ -1,0 +1,277 @@
+{
+  "scope": "MHF4 candidate for two existing RF ports and the missing WiFi port; active PCB unchanged",
+  "receptacle_mpn": "20449-001E-03",
+  "plug_mpn": "20611-001R",
+  "coax_OD_mm": 0.81,
+  "mated_height_max_mm": 1.2,
+  "nominal_impedance_ohm": 50,
+  "rated_frequency_GHz": [
+    0,
+    9
+  ],
+  "mating_durability_cycles": 30,
+  "sources": [
+    {
+      "name": "receptacle",
+      "url": "https://www.i-pex.com/sites/default/files/downloads/pdf/2D_MHF_4_RECEPTACLE_20449_1C22.pdf",
+      "pages_reviewed": [
+        1,
+        2,
+        4
+      ],
+      "sha256": "1bec8c1c4a1c07a2896c9c052390aaa1be3a1c8f58b8ea6442c94519cffb42a0"
+    },
+    {
+      "name": "plug",
+      "url": "https://www.i-pex.com/sites/default/files/downloads/pdf/2D_MHF_4_PLUG_ASSEMBLY_20611C3.pdf",
+      "pages_reviewed": [
+        1
+      ],
+      "sha256": "f0b40d883384cfca9c4804302549710230632b8e09a53328a55128ddc55880f9"
+    },
+    {
+      "name": "manual",
+      "url": "https://www.i-pex.com/sites/default/files/downloads/pdf/MANUAL_MHF_4_HIM-10003-08EN.pdf",
+      "pages_reviewed": [
+        2,
+        3,
+        4
+      ],
+      "sha256": "79113ba7b53a91b9bf94076fd1dcedfabf5a69912284f259a13e9b9b0db376a0"
+    }
+  ],
+  "reference_pin_convention": {
+    "1": "RF signal",
+    "2": "GND (three lands)"
+  },
+  "copper_land": {
+    "signal_center_mm": [
+      0,
+      0.9
+    ],
+    "signal_size_mm": [
+      0.6,
+      0.7
+    ],
+    "top_ground_center_mm": [
+      0,
+      -0.875
+    ],
+    "top_ground_size_mm": [
+      0.5,
+      0.75
+    ],
+    "left_ground_polygon_mm": [
+      [
+        -1.25,
+        -0.79
+      ],
+      [
+        -0.67,
+        -0.79
+      ],
+      [
+        -0.67,
+        -0.27
+      ],
+      [
+        -0.75,
+        -0.19
+      ],
+      [
+        -0.75,
+        0.19
+      ],
+      [
+        -0.67,
+        0.27
+      ],
+      [
+        -0.67,
+        0.79
+      ],
+      [
+        -1.25,
+        0.79
+      ]
+    ],
+    "right_ground_polygon_mm": [
+      [
+        1.25,
+        0.79
+      ],
+      [
+        0.67,
+        0.79
+      ],
+      [
+        0.67,
+        0.27
+      ],
+      [
+        0.75,
+        0.19
+      ],
+      [
+        0.75,
+        -0.19
+      ],
+      [
+        0.67,
+        -0.27
+      ],
+      [
+        0.67,
+        -0.79
+      ],
+      [
+        1.25,
+        -0.79
+      ]
+    ]
+  },
+  "no_copper_no_resist_polygon_mm": [
+    [
+      -0.67,
+      -0.79
+    ],
+    [
+      -0.25,
+      -0.79
+    ],
+    [
+      -0.25,
+      -0.5
+    ],
+    [
+      0.25,
+      -0.5
+    ],
+    [
+      0.25,
+      -0.79
+    ],
+    [
+      0.67,
+      -0.79
+    ],
+    [
+      0.67,
+      -0.27
+    ],
+    [
+      0.75,
+      -0.19
+    ],
+    [
+      0.75,
+      0.19
+    ],
+    [
+      0.67,
+      0.27
+    ],
+    [
+      0.67,
+      0.79
+    ],
+    [
+      0.3,
+      0.79
+    ],
+    [
+      0.3,
+      0.55
+    ],
+    [
+      -0.3,
+      0.55
+    ],
+    [
+      -0.3,
+      0.79
+    ],
+    [
+      -0.67,
+      0.79
+    ],
+    [
+      -0.67,
+      0.27
+    ],
+    [
+      -0.75,
+      0.19
+    ],
+    [
+      -0.75,
+      -0.19
+    ],
+    [
+      -0.67,
+      -0.27
+    ]
+  ],
+  "keepout_layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "B.Cu"
+  ],
+  "stencil_thickness_mm": 0.12,
+  "courtyard_bbox_mm": [
+    3.2,
+    5.0
+  ],
+  "courtyard_scope": "Provisional mated plug/cable-root allocation, NOT jig access or full cable route. Includes own .30mm allowance beyond2.70mm plug-axis-to-crimp dimension and surrounding margin. Must validate against actual harness.",
+  "added_interface": "J202",
+  "replaced_interfaces": [
+    "J301",
+    "J601"
+  ],
+  "interfaces": [
+    {
+      "ref": "J202",
+      "pins": {
+        "1": "WIFI_RF_50R",
+        "2": "GND"
+      },
+      "original_footprint": "",
+      "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+      "mpn": "20449-001E-03"
+    },
+    {
+      "ref": "J301",
+      "pins": {
+        "1": "GNSS_ANT",
+        "2": "GND"
+      },
+      "original_footprint": "RehberGNSS:Hirose_UFL_R_SMT1_6Cu",
+      "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+      "mpn": "20449-001E-03"
+    },
+    {
+      "ref": "J601",
+      "pins": {
+        "1": "LTE_ANT",
+        "2": "GND"
+      },
+      "original_footprint": "RehberGNSS:Hirose_UFL_R_SMT1_6Cu",
+      "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+      "mpn": "20449-001E-03"
+    }
+  ],
+  "electrical_qualified": false,
+  "assembly_qualified": false,
+  "active_board_changed": false,
+  "limitations": [
+    "Not mechanically compatible with existing U.FL plugs; new harness/antenna termination required.",
+    "Keepout applied to all six copper layers conservatively; joint XY packing reserves its bounding rectangle on the opposite face. Final copper launch remains unqualified.",
+    "No final50ohm launch, controlled stack-up, ground return or RF measurements.",
+    "Assembly tool approaches from cable direction then vertically; no assembled-case service access claimed.",
+    "Cable restraint, wrist strain, loss, routing, enclosure collision and height tolerance remain unqualified.",
+    "1.2mm mating height excludes our separate solder/board/case tolerance budget."
+  ]
+}

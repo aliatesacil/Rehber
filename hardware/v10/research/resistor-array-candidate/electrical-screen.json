@@ -1,0 +1,226 @@
+{
+  "scope": "Conditional steady-state DC substitution screen; not production, startup, waveform or lifetime qualification",
+  "part": "EXB18V104JX",
+  "isolated_pairs": [
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "nominal_ohms": 100000,
+  "tolerance_percent": 5,
+  "TCR_ppm_K": 200,
+  "extra_drift_allocation_percent": 5,
+  "resistance_budget_ohms": [
+    88445.0,
+    112455.0
+  ],
+  "logic_rail_budget_V": [
+    3.0,
+    3.6
+  ],
+  "system_temperature_screen_C": [
+    -40,
+    85
+  ],
+  "cases": [
+    {
+      "old_ref": "R102",
+      "net": "CAM_ANALOG_EN",
+      "default": "low",
+      "leak_budget_uA": 1.25,
+      "bound_V": 0.14056875,
+      "threshold_V": 0.3,
+      "margin_V": 0.15943125,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA9539 port1uA + assumed symmetric TPS7A20 EN0.25uA; internal pulldown not credited"
+    },
+    {
+      "old_ref": "R103",
+      "net": "CAM_CORE_EN",
+      "default": "low",
+      "leak_budget_uA": 1.25,
+      "bound_V": 0.14056875,
+      "threshold_V": 0.3,
+      "margin_V": 0.15943125,
+      "passes_assumed_DC_budget": true,
+      "provenance": "same as R102"
+    },
+    {
+      "old_ref": "R104",
+      "net": "CAM_PWDN_CMD",
+      "default": "high",
+      "leak_budget_uA": 3.5,
+      "bound_V": 2.6064075,
+      "threshold_V": 2.1,
+      "margin_V": 0.5064074999999999,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA + TXU data power-off2.5uA (conservative125C value); threshold TCA0.7*3.0 and TXU VT+1.92@3V"
+    },
+    {
+      "old_ref": "R105",
+      "net": "CAM_RESET_N_CMD",
+      "default": "low",
+      "leak_budget_uA": 3.5,
+      "bound_V": 0.3935925,
+      "threshold_V": 0.89,
+      "margin_V": 0.4964075,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA + TXU data power-off2.5uA; TXU VT-0.89@3V"
+    },
+    {
+      "old_ref": "R101",
+      "net": "CAM_IO_EN",
+      "default": "low",
+      "leak_budget_uA": 1.65,
+      "bound_V": 0.18555075,
+      "threshold_V": 0.3,
+      "margin_V": 0.11444925,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA +4TXU OE source0.1uA each + assumed symmetric LDO0.25uA; internal pulldowns not credited"
+    },
+    {
+      "old_ref": "R108",
+      "net": "MODEM_IO_EN",
+      "default": "low",
+      "leak_budget_uA": 1.2,
+      "bound_V": 0.13494599999999998,
+      "threshold_V": 0.35,
+      "margin_V": 0.215054,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA +2TXU OE source0.1uA each; VT-0.35@1.65V"
+    },
+    {
+      "old_ref": "R112",
+      "net": "GNSS_IO_EN",
+      "default": "low",
+      "leak_budget_uA": 1.1,
+      "bound_V": 0.1237005,
+      "threshold_V": 0.89,
+      "margin_V": 0.7662995,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA +TXU OE source0.1uA; VT-0.89@3V"
+    },
+    {
+      "old_ref": "R604",
+      "net": "MODEM_STATUS_3V3",
+      "default": "low",
+      "leak_budget_uA": 3.5,
+      "bound_V": 0.3935925,
+      "threshold_V": 0.9,
+      "margin_V": 0.5064075,
+      "passes_assumed_DC_budget": true,
+      "provenance": "TCA port1uA +TXU tri-state/power-off2.5uA; TCA0.3*3.0V"
+    }
+  ],
+  "max_element_current_uA": 40.703261914183955,
+  "max_element_power_mW": 0.14653174289106227,
+  "element_power_rating_at85C_mW": 22.545454545454547,
+  "package_power_rating_at85C_mW": 72.72727272727272,
+  "two_package_typical_mass_mg": 2,
+  "old8package_typical_mass_mg": 1.2,
+  "estimated_mass_change_mg": 0.8,
+  "max_body_height_mm": 0.45,
+  "solder_allocation_mm": 0.15,
+  "estimated_mounted_height_mm": 0.6,
+  "fit_height_qualified": false,
+  "full_electrical_qualification": false,
+  "physical_test": false,
+  "assumptions": [
+    "Rail bounds3.0..3.6V and leakage-envelope interpolation between published test points are project assumptions, not guaranteed continuous supply/temperature curves.",
+    "TCA9539 port leakage is specified atGND/VCC; application to the computed nearby node voltage is an engineering approximation.",
+    "TPS7A20 EN250nA is tested atVEN=VIN=6V; using it as a signed low-state budget is an assumption. Verify off-state sourcing with supplier or hardware.",
+    "TXU OE leakage table covers both rails1.1..5.5V; one-rail-off OE leakage and rail ramps are NOT qualified by this calculation. No startup guarantee.",
+    "Lowest valid operating rail table thresholds used where possible; intermediate rail behavior and brownout remain open.",
+    "Five-percent additional drift is an engineering allowance; individual datasheet stress tests are not a cumulative lifetime guarantee.",
+    "Eight nominal resistances and connectivity stay unchanged. This substitution provides no nominal battery-life benefit.",
+    "85C is an electrical screening corner, not a permitted skin/contact temperature.",
+    "0.60mm mounted height is an assumed envelope, not a complete case/board/part tolerance audit."
+  ],
+  "sources": {
+    "array": {
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AOC0000/AOC0000C14.pdf",
+      "pages": [
+        2,
+        4
+      ],
+      "revision": "design1Mar2020,safetyMay2024",
+      "download_sha256": "e765c1148a49cec1cc427ad2b7530fd21aad1b188691898fc8cdf8a70a970bc5",
+      "access": "downloaded PDF"
+    },
+    "lands": {
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL17.pdf",
+      "pages": [
+        2
+      ],
+      "revision": "24Dec2025",
+      "download_sha256": "fc707b230cce91d464bc3aaf1ed614fa5b412f40cbe7df7cab1541d2c164a882",
+      "access": "downloaded PDF"
+    },
+    "TCA9539": {
+      "url": "https://www.ti.com/lit/ds/symlink/tca9539.pdf",
+      "pages": [
+        5,
+        6
+      ],
+      "revision": "SCPS202C",
+      "download_sha256": "fec29f61c247a467417a4c35ff616ee16379ac4ce95a6c1c8a6d6fe97ef010b9",
+      "access": "downloaded PDF"
+    },
+    "TXU0104": {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "revision": "SCES937B",
+      "download_sha256": "0377c135a62f6b452f812600a93c159eac7db15ad8ffeacb6df31511b9f593d6",
+      "access": "downloaded PDF"
+    },
+    "TPS7A20": {
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "revision": "SBVS338H",
+      "download_sha256": "663a9ff5bca608643e711652cba00e7b8bf955c0993a9b86fa108d24d58b8ddc",
+      "access": "downloaded PDF"
+    },
+    "TXU0102": {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0102.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "revision": "SCES941A",
+      "access": "web text"
+    },
+    "TXU0202": {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "revision": "SCES942A",
+      "access": "web text"
+    }
+  },
+  "source_sha256": {
+    "scripts/screen_v11_resistor_arrays.py": "4b706ad75f3a814bd9160ccecd53d6915bd6d9ff0b953640ee845b0dc092cdc9",
+    "hardware/v10/research/resistor-array-candidate/design.json": "9440256b6804d69efa6f292258bf34f13c2c2eec18c5de6c7599c09fb2942ed1",
+    "hardware/v10/research/resistor-array-candidate/manifest.json": "7179c28a0d58842d4f151b50da6f618b9c02307d587f6372a25bcb10a1130148"
+  }
+}

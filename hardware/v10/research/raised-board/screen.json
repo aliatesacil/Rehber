@@ -1,0 +1,5475 @@
+{
+  "scope": "Two rectangular objects and vertical stack only; not complete PCB/camera/assembly fit",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "proposed_modem_reservation_mm": [
+    21.9,
+    -0.9,
+    45.8,
+    21.1
+  ],
+  "existing_placement_assembly_conflicts": [
+    {
+      "ref": "L3",
+      "rect_mm": [
+        42.046,
+        21.092,
+        45.0,
+        23.446
+      ],
+      "overlap_XY_mm": [
+        2.954,
+        0.008
+      ],
+      "scope": "Assembly-box overlap,not copper short"
+    },
+    {
+      "ref": "R403",
+      "rect_mm": [
+        40.132,
+        21.056,
+        42.046,
+        22.05
+      ],
+      "overlap_XY_mm": [
+        1.914,
+        0.044
+      ],
+      "scope": "Assembly-box overlap,not copper short"
+    },
+    {
+      "ref": "R404",
+      "rect_mm": [
+        38.218,
+        21.056,
+        40.132,
+        22.05
+      ],
+      "overlap_XY_mm": [
+        1.914,
+        0.044
+      ],
+      "scope": "Assembly-box overlap,not copper short"
+    },
+    {
+      "ref": "R405",
+      "rect_mm": [
+        36.304,
+        21.056,
+        38.218,
+        22.05
+      ],
+      "overlap_XY_mm": [
+        1.914,
+        0.044
+      ],
+      "scope": "Assembly-box overlap,not copper short"
+    }
+  ],
+  "required_cell_A": 3.2442067736185387,
+  "baseline_nominal_energy_Wh": 1.026,
+  "lte_body_XY_mm": [
+    17.7,
+    15.8
+  ],
+  "lte_existing_courtyard_XY_mm": [
+    23.75,
+    21.85
+  ],
+  "lte_maximum_body_mm": [
+    17.9,
+    16.0,
+    2.6
+  ],
+  "lte_maximum_body_plus3mm_XY_mm": [
+    23.9,
+    22.0
+  ],
+  "existing_courtyard_shortfall_full_extent_mm": [
+    0.15,
+    0.15
+  ],
+  "assumptions": {
+    "floor_mm": 1.0,
+    "lid_underside_mm": 8.85,
+    "PCB_thickness_mm": 0.6,
+    "each_vertical_gap_mm": 0.2,
+    "pair_gap_mm": 0.2,
+    "XY_pack_extra_total_per_axis_mm": 1.0,
+    "pack_height_extras_mm": [
+      0,
+      0.3,
+      0.7
+    ]
+  },
+  "candidates": [
+    {
+      "mpn": "PD402035H20",
+      "catalog_current_A": 3.5999999999999996,
+      "current_margin_A": 0.35579322638146094,
+      "current_screen": true,
+      "nominal_energy_Wh": 0.666,
+      "nominal_energy_change_percent": -35.08771929824561,
+      "approved": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "catalog_current_A": 5.0,
+      "current_margin_A": 1.7557932263814613,
+      "current_screen": true,
+      "nominal_energy_Wh": 0.925,
+      "nominal_energy_change_percent": -9.844054580896689,
+      "approved": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "catalog_current_A": 6.4,
+      "current_margin_A": 3.1557932263814616,
+      "current_screen": true,
+      "nominal_energy_Wh": 1.184,
+      "nominal_energy_change_percent": 15.399610136452235,
+      "approved": false
+    }
+  ],
+  "XY_screens": [
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            37.900000000000006,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            51.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            36.0,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            52.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            52.900000000000006,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            36.0
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.0,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            37.900000000000006
+          ],
+          "inside": true
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            38.1,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            51.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            36.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            53.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.1,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            36.2
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.2,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            38.1
+          ],
+          "inside": true
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.95,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.75,
+            57.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.050000000000004,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21.85,
+            58.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            58.95,
+            21.85
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.050000000000004,
+            23.75
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            43.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.1,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.9,
+            57.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            22.0,
+            59.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.1,
+            22.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.2,
+            23.9
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            44.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            38.900000000000006,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            52.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            37.0,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            53.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.900000000000006,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            37.0
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.0,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            38.900000000000006
+          ],
+          "inside": true
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            39.1,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            52.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            37.2,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            54.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            54.1,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            37.2
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.2,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            39.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.95,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.75,
+            58.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            43.050000000000004,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21.85,
+            59.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.95,
+            21.85
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.050000000000004,
+            23.75
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            44.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            45.1,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.9,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            43.2,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            22.0,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            22.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            23.9
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            45.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            37.900000000000006,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            51.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            36.0,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            52.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            52.900000000000006,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            36.0
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.0,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            37.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            38.1,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            51.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            36.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            20,
+            53.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.1,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            36.2
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.2,
+            20
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            38.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.95,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.75,
+            57.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.050000000000004,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21.85,
+            58.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            58.95,
+            21.85
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.050000000000004,
+            23.75
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            43.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        20,
+        35
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.1,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.9,
+            57.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            22.0,
+            59.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.1,
+            22.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.2,
+            23.9
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            44.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            38.900000000000006,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            52.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            37.0,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            53.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.900000000000006,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            37.0
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.0,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            38.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            39.1,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            52.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            37.2,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21,
+            54.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            54.1,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            37.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.2,
+            21
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            39.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.95,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.75,
+            58.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            43.050000000000004,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            21.85,
+            59.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.95,
+            21.85
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.050000000000004,
+            23.75
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            44.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "PD402035H20",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        21,
+        36
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            45.1,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            23.9,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            43.2,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            22.0,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            22.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            23.9
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            45.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.900000000000006,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            51.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.0,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            52.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            52.900000000000006,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            41.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.0,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.1,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            51.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            53.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            41.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            43.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.95,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            57.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.050000000000004,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            58.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            58.95,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            47.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.050000000000004,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            48.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.1,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            57.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.2,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            47.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            49.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.900000000000006,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            52.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.0,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            53.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.900000000000006,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            42.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.0,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.1,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            52.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.2,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            54.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            54.1,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            42.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.2,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            44.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.95,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            58.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            48.050000000000004,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            59.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.95,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            48.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.050000000000004,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            49.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            50.1,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            48.2,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            48.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            50.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.900000000000006,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            51.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.0,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            52.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            52.900000000000006,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            41.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.0,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            42.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.1,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            51.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.2,
+            35
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            53.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            41.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            51.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            43.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.95,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            57.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.050000000000004,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            58.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            58.95,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            47.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.050000000000004,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            48.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        25,
+        35
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.1,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            57.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.2,
+            35
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            47.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            57.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            35,
+            49.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.900000000000006,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            52.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.0,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            53.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            53.900000000000006,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            42.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.0,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            43.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            44.1,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            52.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            42.2,
+            36
+          ],
+          "inside": true
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            54.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            54.1,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            42.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            52.2,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            44.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.95,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            58.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            48.050000000000004,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            59.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.95,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            48.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.050000000000004,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            49.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        26,
+        36
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            50.1,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            48.2,
+            36
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            26,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            48.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            26
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            36,
+            50.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            41.900000000000006,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            58.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            40.0,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            59.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.900000000000006,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            40.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.0,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            41.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.1,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            40.2,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            40.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            42.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            47.95,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            64.05
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            46.050000000000004,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            65.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            65.95,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            46.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            64.05,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            47.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.1,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            64.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            46.2,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            66.10000000000001
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            66.10000000000001,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            46.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            64.2,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            48.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.900000000000006,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.0,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            60.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.900000000000006,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            41.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            59.0,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            42.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.1,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.2,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            61.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            61.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            41.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            59.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            43.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.95,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            65.05
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.050000000000004,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            66.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            66.95,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            47.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            65.05,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            48.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "optimistic_case_inner_rectangle",
+      "container_mm": [
+        45.0,
+        39.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.1,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            65.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.2,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            67.10000000000001
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            67.10000000000001,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            47.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            65.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            49.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            41.900000000000006,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            58.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            40.0,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            59.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            59.900000000000006,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            40.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.0,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            41.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.1,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            58.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            40.2,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            60.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.1,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            40.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            58.2,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            42.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            47.95,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            64.05
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            46.050000000000004,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            65.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            65.95,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            46.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            64.05,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            47.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "nominal_cell",
+      "cell_XY_mm": [
+        24,
+        42
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.1,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            64.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            46.2,
+            42
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            24,
+            66.10000000000001
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            66.10000000000001,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            46.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            64.2,
+            24
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            42,
+            48.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "module_body",
+      "modem_XY_mm": [
+        17.7,
+        15.8
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            42.900000000000006,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.0,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            60.900000000000006
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            60.900000000000006,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            41.0
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            59.0,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            42.900000000000006
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "maximum_module_body",
+      "modem_XY_mm": [
+        17.9,
+        16.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            43.1,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            59.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            41.2,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            61.1
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            61.1,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            41.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            59.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            43.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "unchanged_KiCad_courtyard",
+      "modem_XY_mm": [
+        23.75,
+        21.85
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            48.95,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            65.05
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.050000000000004,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            66.95
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            66.95,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            47.050000000000004
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            65.05,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            48.95
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "container": "current_board_bounding_rectangle",
+      "container_mm": [
+        43.0,
+        37.0
+      ],
+      "cell_model": "assumed_pack_XY_plus1mm",
+      "cell_XY_mm": [
+        25,
+        43
+      ],
+      "modem_model": "maximum_body_plus3mm",
+      "modem_XY_mm": [
+        23.9,
+        22.0
+      ],
+      "options": [
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            49.1,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            65.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            47.2,
+            43
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": false,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            25,
+            67.10000000000001
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "X",
+          "span_mm": [
+            67.10000000000001,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": false,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            47.2
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "X",
+          "span_mm": [
+            65.2,
+            25
+          ],
+          "inside": false
+        },
+        {
+          "cell_rotated": true,
+          "modem_rotated": true,
+          "separation_axis": "Y",
+          "span_mm": [
+            43,
+            49.1
+          ],
+          "inside": false
+        }
+      ],
+      "necessary_pair_fit": false
+    }
+  ],
+  "Z_screens": [
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.0,
+      "required_PCB_bottom_mm": 5.4,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 1.05,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.3,
+      "required_PCB_bottom_mm": 5.7,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.75,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.7,
+      "required_PCB_bottom_mm": 6.1,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.35,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.0,
+      "required_PCB_bottom_mm": 5.4,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.75,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.3,
+      "required_PCB_bottom_mm": 5.7,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.45,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.7,
+      "required_PCB_bottom_mm": 6.1,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.05,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.0,
+      "required_PCB_bottom_mm": 5.4,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": 0.1,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.3,
+      "required_PCB_bottom_mm": 5.7,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.2,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.7,
+      "required_PCB_bottom_mm": 6.1,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.6,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.0,
+      "required_PCB_bottom_mm": 5.4,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.1,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.3,
+      "required_PCB_bottom_mm": 5.7,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.4,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "PD402035H20",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.0,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.7,
+      "required_PCB_bottom_mm": 6.1,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.8,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.95,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.65,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.25,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.65,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.35,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": -0.05,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": 0.0,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.3,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.7,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.2,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.5,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4125035",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.9,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.95,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.65,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.6,
+      "upper_component_context": "two existing SOT23 allocations",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 6.45,
+      "maximum_pack_mm": 5.05,
+      "vertical_margin_mm": 0.25,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.65,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": 0.35,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 1.9,
+      "upper_component_context": "existing switch assembled allocation",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 6.15,
+      "maximum_pack_mm": 4.75,
+      "vertical_margin_mm": -0.05,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": 0.0,
+      "necessary_vertical_fit": true
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.3,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.55,
+      "upper_component_context": "nominal LTE2.4 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 5.5,
+      "maximum_pack_mm": 4.1,
+      "vertical_margin_mm": -0.7,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.0,
+      "pack_envelope_mm": 4.1,
+      "required_PCB_bottom_mm": 5.5,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.2,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.3,
+      "pack_envelope_mm": 4.4,
+      "required_PCB_bottom_mm": 5.8,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.5,
+      "necessary_vertical_fit": false
+    },
+    {
+      "mpn": "Liter-4124042",
+      "upper_component_allocation_mm": 2.75,
+      "upper_component_context": "maximum LTE2.6 plus assumed0.15solder",
+      "nominal_cell_mm": 4.1,
+      "total_extra_pack_allowance_mm": 0.7,
+      "pack_envelope_mm": 4.8,
+      "required_PCB_bottom_mm": 6.2,
+      "maximum_PCB_bottom_mm": 5.3,
+      "maximum_pack_mm": 3.9,
+      "vertical_margin_mm": -0.9,
+      "necessary_vertical_fit": false
+    }
+  ],
+  "source_sha256": {
+    "mechanical/v11/interface.json": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+    "hardware/current-requirements.json": "13a315e68120308403747d7bb829bb4924e25fd57ebea422993a296326361b4d",
+    "mechanical/v10/reports/power.json": "d0aa7aaf996ccdd67e21bb9c8302f3551a5c35906334f93bb2f7d9e51cd70041",
+    "hardware/v10/research/camera-power-groups/joint-placement/joint-xy.json": "809d831eb8ec0fdebf4953aea1fa52a02841f9fb826e16874ee622481061f5e6",
+    "hardware/v10/research/raised-board/sources.json": "54d78924c6bc03e2a2a8e93b8f392d36ee1966ba0bfea0633d885a27b1e5b04b"
+  },
+  "limitations": [
+    "Case rectangle ignores rounded corners,fixings,motors,antennas and camera; board rectangle ignores existing L-cutout. These are necessary upper-bound screens,not placement.",
+    "The1mm XY and0.3/0.7mm Z additions are scenario allowances,not certified pack maxima; published Padre cell tolerances consume part of these additions.",
+    "Modem courtyard retained as conservative assembly reservation. Battery removability could change assembly interaction but is not yet justified.",
+    "Raised PCB requires new camera opening/flex path,speaker location,switch actuators,charge contacts and motor harness; previous geometry checks do not apply.",
+    "No runtime ratio claimed from nominal energy;current rail/charger remain unchanged and no new cell charging is authorized."
+  ],
+  "full_fit_proven": false,
+  "active_board_changed": false,
+  "pack_qualified": false,
+  "physical_test": false
+}

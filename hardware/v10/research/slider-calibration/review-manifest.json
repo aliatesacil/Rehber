@@ -1,0 +1,43 @@
+{
+  "stage": "absolute_slider_calibration_math_component",
+  "synthetic_scenarios": 2119,
+  "ARM_object_only": true,
+  "physical_calibration_table_shipped": false,
+  "supplied_error_bound_and_physicalVerified_not_independent_proof": true,
+  "live_temperature_environment_guard_bound": false,
+  "current_firmware_KiCad_and_mechanics_changed": false,
+  "calibrated_moving_provider_bound": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/stm32u575-input-raw/review-manifest.json",
+      "unchanged_files": 171
+    },
+    {
+      "manifest": "hardware/v10/research/tmag3001-pair-acquisition/review-manifest.json",
+      "unchanged_files": 14
+    },
+    {
+      "manifest": "hardware/v10/research/input-feedback-fit/review-manifest.json",
+      "unchanged_files": 305
+    }
+  ],
+  "files": {
+    "firmware/sensors/SliderCalibration.h": "9c94ebc5aebb3fb23349b2987042176ca13b1f675ce23bd50ad6e70edd14e094",
+    "firmware/sensors/Tmag3001Pair.h": "4e86e6eb07f8d980515f21b04ed9f1f4caf5d17e5f445352b2b5a030e5e8d673",
+    "hardware/v10/research/slider-calibration/README.md": "6e0186ad5dfbbe39dd86a03851f44fd58e61e3aad266af083a87d3c89beb2135",
+    "hardware/v10/research/slider-calibration/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/slider-calibration/arm-size.log": "5423dd4bb5fb6753d0b8026d4cf6306548bf6e6b1907c0f1e2dac965a93b69ba",
+    "hardware/v10/research/slider-calibration/arm-undefined.log": "99291d475cd142f6894e547aeb555fc1b8a0dc1ca2296ca708b0c6045935b366",
+    "hardware/v10/research/slider-calibration/arm-wrapper.cpp": "2f4aac06545733b6c0b532ec8abdc2916a9bd5e2e2e0239f7db7eced28451f06",
+    "hardware/v10/research/slider-calibration/host-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/slider-calibration/host-test.log": "a7e7217e507d428dfd37ee2c3d355fc2d66e1ca4ab0d5be47bc2b9889853adca",
+    "hardware/v10/research/slider-calibration/slider-calibration.o": "3b1a6b0f82a5251e6f25941a6ea7a063aeec38194d676745e1610eb1da3415c1",
+    "hardware/v10/research/slider-calibration/slider-calibration.su": "d6c5ec2d711b8ea383c5814d51ba6d43b6ebe53a3477b8614a473d566f291abc",
+    "hardware/v10/research/slider-calibration/test-check.json": "332a8b15406ee066d717153fb2f320c88a25c2f2f6b3e9c3ebd2848c32adcdbe",
+    "scripts/package_slider_calibration.py": "d1f29cf2232418a792901151aa4a411050544d99eb6ea98a47faf091b5d4db1e",
+    "scripts/test_slider_calibration.py": "944e117070b6109436b326aa7ed13f83787282901015198702250d98fb61621f",
+    "tests/slider_calibration_test.cpp": "6631c43f59b9f4331ac2c30e4542f3da4cb8e1b31988c97a083507793fa9bf15"
+  }
+}

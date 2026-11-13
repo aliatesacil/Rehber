@@ -1,0 +1,42 @@
+{
+  "status": "PASS_ISOLATED_SOURCE_AND_EXACT_ZIP_NATIVE45_AND_CONDITIONAL_STACK_REPLAY",
+  "archive": "release/rehber-batarya-alti-saglik-karti-kicad-inceleme.zip",
+  "ZIP_files": 118,
+  "ZIP_SHA256": "a5f0b127304eabee3aa8c601051543d90a7d1bc73a7fa86fa6767c0bf7de9220",
+  "native_and_geometry_reports_identical": true,
+  "stack_numeric_abs_tolerance": 1e-06,
+  "native_SVG_primitives_equal_stack_PNG_identical_native_PNG_byte_identity_not_claimed": true,
+  "render_replays": [
+    {
+      "native_SVG_graphic_primitives_equal_order_independent": true,
+      "primitive_count": 243,
+      "native_PNG_byte_identical": false,
+      "native_original_PNG_SHA256": "a7d140522e21d30e350a861af9bc6be6205da4bd37652de1acfff913e27ba837",
+      "native_replayed_PNG_SHA256": "5ed9d40d371342be51a5a65e077500f5006cb987b555985a49cf9f19158ac9d4",
+      "stack_PNG_byte_identical": true
+    },
+    {
+      "native_SVG_graphic_primitives_equal_order_independent": true,
+      "primitive_count": 243,
+      "native_PNG_byte_identical": false,
+      "native_original_PNG_SHA256": "a7d140522e21d30e350a861af9bc6be6205da4bd37652de1acfff913e27ba837",
+      "native_replayed_PNG_SHA256": "b2847ef28babb2bb051f9940656106fec05bed42c9b62fe8fc169377ea3c7a70",
+      "stack_PNG_byte_identical": true
+    }
+  ],
+  "render_explanation": "Native UUID-related draw order changes; graphics primitive multiset/effective paint/transform and root canvas identical. Build-time SVG title and literal identity transform ignored; disabled stroke/fill-only parameters ignored. Raster byte identity not a geometry requirement. Initial replay showed two RGB pixels differing by antialiasing.",
+  "recorded_XY_coordinates_reapplied_search_not_repeated": true,
+  "new_native_PCB_UUID_byte_identity_not_claimed": true,
+  "frozen_parent_verified": {
+    "manifest": "hardware/v10/research/split-camera-main/review-manifest.json",
+    "SHA256": "4ffa2879976a11e6d18eb5a7b9d71caadc2f5faa24bcd03606211127df3145a4",
+    "verified_files": 489
+  },
+  "five_nominal_probes_include_nonmanifold_zero_volume_seat_contact_not_empty_clearance": true,
+  "toolchain_and_font_external": true,
+  "main338_not_changed": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "replay": "release/rehber-batarya-alti-saglik-karti-paket-denetimi.json",
+  "replay_SHA256": "6365dd1e1b0ee0fe38934b43ba6caa1462d6d99fa9492d1f0a9ed37d46a29a88"
+}

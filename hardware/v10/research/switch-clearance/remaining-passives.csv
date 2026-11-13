@@ -1,0 +1,29 @@
+ref,value,group,pin1,pin2
+R504,47k,haptic_motors,MOTOR_R_GATE,GND
+R609,47k,lte_key_reset,LTE_RESET_GATE,GND
+R201,10k,reset_and_clock,MCU_3V3,MCU_EN
+R14,267k 1%,logic_and_sense,MCU_VSET,GND
+C717,100nF 10V,camera_control_bus,CAM_DOVDD,GND
+R716,100k,camera_control_bus,CAM_XCLK_1V8,GND
+R109,100k,,MODEM_KEY_CMD,GND
+R18,47k 1%,logic_and_sense,ADC_PRE,GND
+R12,100k,modem_rail,LTE_CONNECT,GND
+R19,47k 1%,logic_and_sense,LTE_3V8,ADC_LTE
+R307,100k,gnss_power_uart,GNSS_RX_3V3,GNSS_3V3
+R714,47k,camera_control_bus,CAM_PWDN_1V8,CAM_DOVDD
+R3,30.1k 1%,charger,BAT_NTC,GND
+R112,100k,,GNSS_IO_EN,GND
+R2,5.23k 1%,charger,TS_BIAS,BAT_NTC
+R402,100k 1%,audio_speech,SYS,AUDIO_GAIN
+R16,4.7k,logic_and_sense,PWR_SDA,MCU_3V3
+R17,47k 1%,logic_and_sense,PRE_3V8,ADC_PRE
+R605,100k,lte_level_shift,LTE_RI_3V3,GND
+R7,100k,charger,CHG_GATE,GND
+R502,47k,haptic_motors,MOTOR_L_GATE,GND
+R22,47k 1%,logic_and_sense,ADC_SYS,GND
+R616,4.7k,lte_service,LTE_USB_BOOT_N,LTE_USB_BOOT_TP
+R1,3.01k 1%,charger,CHG_ILIM,GND
+R718,4.7k,camera_control_bus,CAM_SCL_1V8,CAM_DOVDD
+R203,10k,reset_and_clock,MCU_3V3,MCU_BOOT_N
+R15,4.7k,logic_and_sense,PWR_SCL,MCU_3V3
+R107,100k,,AMP_EN,GND

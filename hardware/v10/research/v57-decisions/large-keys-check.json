@@ -1,0 +1,216 @@
+{
+  "status": "V53_LARGE_KEY_CHECK",
+  "all_probes_as_expected": true,
+  "probes": [
+    {
+      "probe": 1,
+      "press": 0,
+      "label": "keys vs lid+bellows sweep, rest",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 1,
+      "press": 1,
+      "label": "keys vs lid+bellows sweep, pressed",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "press": 1,
+      "label": "STOP vs READ key, pressed",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "press": 0,
+      "label": "keys vs case, rest",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "press": 1,
+      "label": "keys vs case, pressed",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "press": 0,
+      "label": "keys vs divider, rest",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "press": 1,
+      "label": "keys vs divider, pressed",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 5,
+      "press": 0,
+      "label": "divider/membrane/hinges vs lid sweep",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "press": 0,
+      "label": "keys vs membrane, rest",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "press": 1,
+      "label": "keys vs membrane, pressed",
+      "volume_mm3": 0.3211,
+      "bounds": [
+        [
+          24.409,
+          18.45,
+          9.999
+        ],
+        [
+          29.291,
+          20.3,
+          10.1
+        ]
+      ],
+      "expected": "actuation",
+      "ok": true
+    },
+    {
+      "probe": 7,
+      "press": 0,
+      "label": "pushers vs internal bodies",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 8,
+      "press": 0,
+      "label": "pushers vs lid sweep",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 9,
+      "press": 0,
+      "label": "pushers vs case",
+      "volume_mm3": 0.0,
+      "bounds": null,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 10,
+      "press": 0,
+      "label": "membrane vs case",
+      "volume_mm3": 0.0,
+      "bounds": [
+        [
+          23.0,
+          17.5,
+          9.85
+        ],
+        [
+          31.0,
+          21.3,
+          9.85
+        ]
+      ],
+      "expected": "bond",
+      "ok": true
+    }
+  ],
+  "seal": {
+    "membrane_xy_mm": [
+      23.0,
+      17.5,
+      31.0,
+      21.3
+    ],
+    "thickness_mm": 0.25,
+    "min_bond_land_mm": 1.05,
+    "land_each_mm": [
+      1.1,
+      1.05
+    ],
+    "covers_holes_with_0p8_land": true,
+    "v52_defect": "pocket skin started at Y 19.07 while the pusher holes reached Y 18.6/18.75: about 0.4 mm of each hole was uncovered"
+  },
+  "ergonomics": {
+    "STOP": {
+      "key_mm": [
+        13.0,
+        12.0
+      ],
+      "area_mm2": 156,
+      "centre_to_hinge_mm": 6.5,
+      "nub_to_hinge_mm": 12.4,
+      "finger_travel_at_centre_mm": 0.173,
+      "force_at_centre_N": 2.48,
+      "spring_post_force_N_assumed": 0.3
+    },
+    "READ": {
+      "key_mm": [
+        13.0,
+        12.0
+      ],
+      "area_mm2": 156,
+      "centre_to_hinge_mm": 6.5,
+      "nub_to_hinge_mm": 12.5,
+      "finger_travel_at_centre_mm": 0.172,
+      "force_at_centre_N": 2.5,
+      "spring_post_force_N_assumed": 0.3
+    },
+    "v52_key_mm": [
+      3.6,
+      2.2
+    ],
+    "area_gain_x": 19.7,
+    "centre_spacing_mm": 15.2,
+    "edge_gap_mm": 2.2,
+    "raised_divider": true,
+    "tactile": {
+      "READ": "single 5 mm dome",
+      "STOP": "two parallel bars (pause symbol)"
+    },
+    "max_height_at_keys_mm": 11.5,
+    "closed_body_height_elsewhere_mm": 9.85,
+    "switch_force_N_assumed": 1.0
+  },
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_large_keys_v53.py": "e1fa385e340010d780255067f5873dd7f0194967725d15f48fd6964ba0518908",
+    "mechanical/v53-large-keys/large_keys53.scad": "30fcf3fef62b4268d3eea7264dddb0969ff5db2ca33e55102d92af6da3e4fd1e"
+  }
+}

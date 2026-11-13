@@ -1,0 +1,136 @@
+{
+  "components": 238,
+  "changed_native_refs": [
+    "SW202"
+  ],
+  "unchanged_native_refs": 237,
+  "stop_old_xy_mm": [
+    43,
+    22.9
+  ],
+  "stop_new_xy_mm": [
+    25,
+    19
+  ],
+  "window_unchanged": true,
+  "body_unchanged_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "straps_unchanged": true,
+  "controls_axes_match": true,
+  "model_geometry_changed_only_stop_region": true,
+  "mesh": {
+    "base": {
+      "volume_mm3": 3213.1937943300745,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          8.85
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "lid": {
+      "volume_mm3": 1625.890637994634,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -4.75
+        ],
+        [
+          47.0,
+          41.0,
+          1.0
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "board": {
+      "volume_mm3": 585.6,
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          2.6
+        ],
+        [
+          45.0,
+          39.0,
+          3.2
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "caps": {
+      "volume_mm3": 23.524275395999982,
+      "bounds_mm": [
+        [
+          17.5,
+          16.5,
+          9.25
+        ],
+        [
+          27.5,
+          38.75,
+          9.85
+        ]
+      ],
+      "connected_solids": 2
+    },
+    "guides": {
+      "volume_mm3": 54.88635056583339,
+      "bounds_mm": [
+        [
+          18.5,
+          17.5,
+          4.1
+        ],
+        [
+          28.2,
+          39.45,
+          9.05
+        ]
+      ],
+      "connected_solids": 2
+    },
+    "supports": {
+      "volume_mm3": 22.583342976000015,
+      "bounds_mm": [
+        [
+          18.5,
+          17.5,
+          1.0
+        ],
+        [
+          26.5,
+          37.75,
+          2.6
+        ]
+      ],
+      "connected_solids": 2
+    }
+  },
+  "empty_CSG_queries": [
+    "caps_vs_window",
+    "caps_vs_lid",
+    "guides_vs_board",
+    "supports_vs_board",
+    "guides_vs_battery",
+    "supports_vs_battery",
+    "guides_vs_window",
+    "guide_bores_clear"
+  ],
+  "full_fit_proven": false,
+  "physical_test": false,
+  "actuator_return_and_retention_qualified": false,
+  "mesh_runtime": "trimesh 5.1.1"
+}

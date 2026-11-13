@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-06",
+  "scope": "Architecture leads screened against current requirements; no electrical substitution or credited area",
+  "camera_direct": {
+    "source": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf",
+    "document": "OmniVision OV3660 preliminary specification v1.3 hosted by camera-board manufacturer Seeed",
+    "pages": [
+      154,
+      155
+    ],
+    "DOVDD_supply_range_V": [
+      1.71,
+      3.0
+    ],
+    "VOH_table_min_V_at_DOVDD1p8": 1.62,
+    "VOL_table_max_V_at_DOVDD1p8": 0.18,
+    "higher_IO_output_threshold_guarantee_obtained": false,
+    "mcu_source": "https://www.espressif.com/sites/default/files/documentation/esp32-pico_series_datasheet_en.pdf",
+    "mcu_page": 38,
+    "MCU_VIH_ratio": 0.75,
+    "MCU_VIH_at_nominal3p3_V": 2.475,
+    "decision": "Do not removeU704-U706:1.8Voutput cannot meet nominal3.3Vreceiverthreshold. Published2.8Voperation and1.71..3.0supplyrange do not establish2.9V VOH/VOL/timing corners,off-state leakage or chosenmodulecompatibility. Do not extrapolate1.62/1.8 as a guaranteedratio."
+  },
+  "smaller_charger": {
+    "part": "BQ25188YBGR",
+    "source": "https://www.ti.com/lit/ds/symlink/bq25188.pdf",
+    "document": "SLUSFJ3 November2024",
+    "pages": [
+      1,
+      5,
+      6
+    ],
+    "body_nominal_mm": [
+      1.6,
+      1.1
+    ],
+    "SYS_DC_limit_A": 2,
+    "SYS_pulse_limit_A": 3,
+    "SYS_pulse_duration_max_ms": 20,
+    "BAT_to_SYS_limit_A": 3,
+    "current_project_peak_scenario_A": 3.2442067736185387,
+    "decision": "Not a replacement undercurrentbounds. Project3.244A scenario exceeds3ABAT-to-SYS limit;SYS2ADC/3Apulse constraint also needs waveform/duty verification. Smallbody andlinearnoinductor do not qualify fullpath,thermal,ship/NTC/registerorfirmware compatibility."
+  },
+  "candidate_selected": false,
+  "PCB_changed": false,
+  "firmware_changed": false,
+  "full_fit_proven": false
+}

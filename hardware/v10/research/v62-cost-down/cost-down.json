@@ -1,0 +1,271 @@
+{
+ "status": "V62_COST_DOWN",
+ "fx_USD_TRY": 49.94,
+ "features_kept": [
+  "camera drum +/-45 deg, 0.44 s, isolated drive",
+  "LTE-M/NB-IoT + GNSS (nRF9151) and eSIM",
+  "internal user ERM, 100/150/210 Hz tones",
+  "MAX30101 heart rate / SpO2",
+  "speech (speaker + amplifier)",
+  "IP67 drum box, keys, vent"
+ ],
+ "bom_changes": [
+  "removed INA301, 2 x TMAG3001, lid interlock parts (servo era; TMC2300 limits current, TMAG5273 reads the drum)",
+  "removed haptic LDO TPS7A02 and the second motor channel (one internal ERM; ErmTone scales duty to battery voltage)",
+  "prototypes: generic 3 V coin ERM and generic ePTFE vent (per-unit calibration covers the motor spread)"
+ ],
+ "build_changes": [
+  "main board: JLC 6-layer with free via-in-pad instead of HDI (open: 0.6 mm thickness availability for 6 layers)",
+  "two flex circuits; camera tail from the module house",
+  "case/drum: resin print; frame: laser-cut 5052; LSR parts cast in printed moulds",
+  "single unit: paste + hot plate assembly in a school/fablab workshop (tools not costed); 10+ units: JLC assembles the main board"
+ ],
+ "tools_not_costed": "resin printer, hot plate/hot-air station, microscope, bench supply (school/fablab/Deneyap workshop)",
+ "single_unit_v61_try_ex_vat": 46114,
+ "batches": {
+  "1": {
+   "units": 1,
+   "per_unit_usd": {
+    "silicon": 74.28,
+    "electromech": 27.3,
+    "camera": 30.0,
+    "mechanical_materials": 8.0,
+    "labour": 57.0
+   },
+   "batch_fixed_usd": {
+    "passives (minimum reel-cut lots, ~40 values)": 10.0,
+    "main board 6-layer 0.6-0.8 mm, free via-in-pad (JLC 50x50 class)": 15,
+    "3 small 2-layer cards": 6,
+    "2 flex circuits": 50,
+    "3 stencils": 6.0,
+    "main-board PCBA (JLC standard, both sides, X-ray) or in-house paste": 5.0,
+    "consumable packs: silicone kit, adhesives, coating, foam, pogo pins": 22.0,
+    "shipping (LCSC/JLC, Mouser, marketplace)": 45
+   },
+   "customs_broker_usd": 11.18,
+   "batch_total_usd": 366.76,
+   "batch_total_try": 18316,
+   "per_bracelet_usd": 366.76,
+   "per_bracelet_try_ex_vat": 18316,
+   "per_bracelet_try_with_vat": 21979,
+   "per_bracelet_try_ex_vat_own_labour": 15469
+  },
+  "5": {
+   "units": 5,
+   "per_unit_usd": {
+    "silicon": 69.08,
+    "electromech": 25.39,
+    "camera": 22.0,
+    "mechanical_materials": 8.0,
+    "labour": 38.0
+   },
+   "batch_fixed_usd": {
+    "passives (minimum reel-cut lots, ~40 values)": 10.0,
+    "main board 6-layer 0.6-0.8 mm, free via-in-pad (JLC 50x50 class)": 15,
+    "3 small 2-layer cards": 6,
+    "2 flex circuits": 50,
+    "3 stencils": 6.0,
+    "main-board PCBA (JLC standard, both sides, X-ray) or in-house paste": 5.0,
+    "consumable packs: silicone kit, adhesives, coating, foam, pogo pins": 22.0,
+    "shipping (LCSC/JLC, Mouser, marketplace)": 45
+   },
+   "customs_broker_usd": 33.72,
+   "batch_total_usd": 1005.06,
+   "batch_total_try": 50193,
+   "per_bracelet_usd": 201.01,
+   "per_bracelet_try_ex_vat": 10039,
+   "per_bracelet_try_with_vat": 12046,
+   "per_bracelet_try_ex_vat_own_labour": 8141
+  },
+  "10": {
+   "units": 10,
+   "per_unit_usd": {
+    "silicon": 65.37,
+    "electromech": 24.02,
+    "camera": 18.0,
+    "mechanical_materials": 8.0,
+    "labour": 28.5
+   },
+   "batch_fixed_usd": {
+    "passives (minimum reel-cut lots, ~40 values)": 10.0,
+    "main board 6-layer 0.6-0.8 mm, free via-in-pad (JLC 50x50 class)": 22,
+    "3 small 2-layer cards": 8,
+    "2 flex circuits": 65,
+    "3 stencils": 6.0,
+    "main-board PCBA (JLC standard, both sides, X-ray) or in-house paste": 174,
+    "consumable packs: silicone kit, adhesives, coating, foam, pogo pins": 22.0,
+    "shipping (LCSC/JLC, Mouser, marketplace)": 60
+   },
+   "customs_broker_usd": 67.95,
+   "batch_total_usd": 1873.85,
+   "batch_total_try": 93580,
+   "per_bracelet_usd": 187.38,
+   "per_bracelet_try_ex_vat": 9358,
+   "per_bracelet_try_with_vat": 11230,
+   "per_bracelet_try_ex_vat_own_labour": 7935
+  },
+  "20": {
+   "units": 20,
+   "per_unit_usd": {
+    "silicon": 62.4,
+    "electromech": 22.93,
+    "camera": 15.0,
+    "mechanical_materials": 8.0,
+    "labour": 28.5
+   },
+   "batch_fixed_usd": {
+    "passives (minimum reel-cut lots, ~40 values)": 10.0,
+    "main board 6-layer 0.6-0.8 mm, free via-in-pad (JLC 50x50 class)": 35,
+    "3 small 2-layer cards": 12,
+    "2 flex circuits": 90,
+    "3 stencils": 6.0,
+    "main-board PCBA (JLC standard, both sides, X-ray) or in-house paste": 194,
+    "consumable packs: silicone kit, adhesives, coating, foam, pogo pins": 22.0,
+    "shipping (LCSC/JLC, Mouser, marketplace)": 80
+   },
+   "customs_broker_usd": 117.68,
+   "batch_total_usd": 3303.22,
+   "batch_total_try": 164963,
+   "per_bracelet_usd": 165.16,
+   "per_bracelet_try_ex_vat": 8248,
+   "per_bracelet_try_with_vat": 9898,
+   "per_bracelet_try_ex_vat_own_labour": 6825
+  }
+ },
+ "series_parts_usd": {
+  "v61": 83.25,
+  "v62": 81.05,
+  "changes": [
+   {
+    "item": "INA301 servo current monitor (also 700 uA standby)",
+    "usd": -0.9
+   },
+   {
+    "item": "2 x TMAG3001 servo position sensors + magnet",
+    "usd": -0.75
+   },
+   {
+    "item": "lid interlock comparator/supervisor parts",
+    "usd": -0.3
+   },
+   {
+    "item": "haptic LDO + second motor channel",
+    "usd": -0.25
+   }
+  ]
+ },
+ "bom_rows": {
+  "silicon": [
+   {
+    "item": "nRF9151-LACA LTE-M/NB-IoT/GNSS SiP",
+    "usd": 23.06,
+    "basis": "quote: Mouser qty 1"
+   },
+   {
+    "item": "MAX30101 PPG",
+    "usd": 11.7,
+    "basis": "quote: LCSC qty 1"
+   },
+   {
+    "item": "STM32U575OG host MCU (WLCSP90)",
+    "usd": 9.5,
+    "basis": "est: STM32U575RIT6Q 9.15 qty 1 (DigiKey/Mouser), U575CIU6Q 11.16 (TME)"
+   },
+   {
+    "item": "TMC2300 stepper driver",
+    "usd": 3.42,
+    "basis": "quote: DigiKey qty 1"
+   },
+   {
+    "item": "TMAG5273 (drum angle), MAX98357 (speech), SKY65943 (GNSS LNA)",
+    "usd": 6.1,
+    "basis": "est qty 1"
+   },
+   {
+    "item": "power: TPS63811, TPS63802, TPS62840, BQ25628",
+    "usd": 7.5,
+    "basis": "est: LCSC qty 1"
+   },
+   {
+    "item": "LDOs, load switches, supervisors (11 after servo parts removed)",
+    "usd": 5.0,
+    "basis": "est"
+   },
+   {
+    "item": "logic, level shifters, IO expander (10)",
+    "usd": 6.0,
+    "basis": "est"
+   },
+   {
+    "item": "LIS2DW12 accelerometer",
+    "usd": 1.6,
+    "basis": "est"
+   },
+   {
+    "item": "ERM driver: one FET + flyback diode",
+    "usd": 0.4,
+    "basis": "est"
+   }
+  ],
+  "electromech": [
+   {
+    "item": "6 mm lead-screw micro linear stepper",
+    "usd": 4.0,
+    "basis": "est: marketplace listings ~1.3-23 USD"
+   },
+   {
+    "item": "user ERM, 3 V coin, calibrated per unit (series: 307-105)",
+    "usd": 0.6,
+    "basis": "est"
+   },
+   {
+    "item": "LS401 waterproof micro speaker",
+    "usd": 3.0,
+    "basis": "est"
+   },
+   {
+    "item": "ST4SIM-200M eSIM",
+    "usd": 3.0,
+    "basis": "est"
+   },
+   {
+    "item": "LTE flex + GNSS chip antenna, u.FL",
+    "usd": 6.0,
+    "basis": "est"
+   },
+   {
+    "item": "LiPo 270 mAh with PCM/NTC",
+    "usd": 6.0,
+    "basis": "est"
+   },
+   {
+    "item": "EVPBB1AAE000 tactile switches x2",
+    "usd": 1.2,
+    "basis": "est"
+   },
+   {
+    "item": "ePTFE adhesive vent (generic, IP67)",
+    "usd": 0.5,
+    "basis": "est"
+   },
+   {
+    "item": "gel pads, LSR V-rings, magnet, steel pin + rail",
+    "usd": 3.0,
+    "basis": "est"
+   }
+  ],
+  "camera_by_qty": {
+   "1": 30.0,
+   "5": 22.0,
+   "10": 18.0,
+   "20": 15.0
+  },
+  "tiers": {
+   "1": 1.0,
+   "5": 0.93,
+   "10": 0.88,
+   "20": 0.84
+  }
+ },
+ "physical_test": false
+}

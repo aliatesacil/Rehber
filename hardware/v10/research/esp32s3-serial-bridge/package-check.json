@@ -1,0 +1,35 @@
+{
+  "status": "PASS_PREFLIGHT_AND_EXACT_ZIP_NATIVE_UART_CAPTURE_AND_LOAD_SEGMENT_REPLAY",
+  "archive": "release/rehber-esp32s3-seri-kamera-koprusu-inceleme.zip",
+  "ZIP_files": 168,
+  "ZIP_SHA256": "7148a17f1951e4d1a691ae31c06d44faa9caf3cd0168191859d128330c895243",
+  "native_BIN_bytes": 353616,
+  "original_BIN_SHA256": "84f2432dd9220c732416d921913e4b4ee4f38ace866fc06b2dee29c4ee106447",
+  "replayed_BIN_SHA256": [
+    "791df68891b3ea42a59dc55e33f59f07ddd0cb8ef89c1555473deae196da389d",
+    "b839c04a50e0ab9fd6bdceff130375f5a13d0f452d83ec0f290813f6bb6ab800"
+  ],
+  "BIN_identical": false,
+  "load_segments_identical_except_ELF_hash_and_Arduino_debug_build_time": true,
+  "normalized_app_descriptor_ELF_hash_offset144_length32": true,
+  "normalized_Arduino_Software_Info_HH_MM_SS_only_eight_bytes": true,
+  "test_and_native_audit_reports_identical": true,
+  "source_and_checked_external_dependency_hashes_identical": true,
+  "SDK_toolchain_external_not_archived": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "replay": "release/rehber-esp32s3-seri-kamera-koprusu-paket-denetimi.json",
+  "replay_SHA256": "d166c878e0f65a79f470cf66f150a7c3536637f3ce2ba559cb2180735e77b6ed",
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/stm32u575-capture-identity/review-manifest.json",
+      "SHA256": "e6e8b738728f5591b74e888f2c707388fb01e8cd7442d228bf6566ce017b4a0b",
+      "verified_files": 845
+    },
+    {
+      "manifest": "hardware/v10/research/esp32s3-camera-source/review-manifest.json",
+      "SHA256": "ccb5c1492828ee4989152284c7c5750fbe9a5c5e35283160b809cf8ba78f81a5",
+      "verified_files": 40
+    }
+  ]
+}

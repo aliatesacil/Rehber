@@ -1,0 +1,913 @@
+{
+  "scope": "FH34SRJ camera connector compactness and required relocation; candidate only",
+  "board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "mechanical_revision": "v11",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "candidate": "FH34SRJ-24S-0.5SH(50)",
+  "active_J701_changed": false,
+  "candidate_approved": false,
+  "whole_device_fit": false,
+  "grid_mm": 0.25,
+  "independent_exact_containment_check": true,
+  "fixed_CAD_reservations": [
+    "AUDIO",
+    "BATCONN",
+    "CAM",
+    "ESIM",
+    "GNSS",
+    "LTE",
+    "MCU",
+    "RF",
+    "SPK"
+  ],
+  "assumed_closed_assembly_box_mm": [
+    14.8,
+    4.3,
+    1.2
+  ],
+  "assumed_cable_access_extension_mm": 2.5,
+  "old_J701_courtyard_box_mm2": 137.3625,
+  "assumed_new_assembly_box_mm2": 63.64,
+  "assumed_box_area_reduction_percent": 53.67,
+  "cases": [
+    {
+      "label": "nominal body ONLY",
+      "dimensions_mm": [
+        14,
+        3.8
+      ],
+      "independent_unmodified_layout_search": {
+        "F": {
+          "sampled_positions": 0,
+          "examples": []
+        },
+        "B": {
+          "sampled_positions": 0,
+          "examples": []
+        }
+      },
+      "relocation_options": [
+        {
+          "side": "B",
+          "angle_deg": 90,
+          "origin_mm": [
+            41.0,
+            12.0
+          ],
+          "size_mm": [
+            3.8,
+            14
+          ],
+          "center_mm": [
+            42.9,
+            19.0
+          ],
+          "overlapping_placed_refs": [
+            "L2",
+            "U4",
+            "C19"
+          ],
+          "overlapping_CAD_refs": [
+            "BUCK",
+            "CONVERTER_L2"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 18.614,
+          "count": 3
+        },
+        {
+          "side": "F",
+          "angle_deg": 0,
+          "origin_mm": [
+            27.5,
+            18.0
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            34.5,
+            19.9
+          ],
+          "overlapping_placed_refs": [
+            "R19",
+            "U601",
+            "U202"
+          ],
+          "overlapping_CAD_refs": [
+            "SUP",
+            "ADC_R19"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 43.17,
+          "count": 3
+        },
+        {
+          "side": "F",
+          "angle_deg": 0,
+          "origin_mm": [
+            23.0,
+            18.0
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            30.0,
+            19.9
+          ],
+          "overlapping_placed_refs": [
+            "R19",
+            "U601",
+            "U202"
+          ],
+          "overlapping_CAD_refs": [
+            "SUP",
+            "ADC_R19"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 43.517,
+          "count": 3
+        },
+        {
+          "side": "F",
+          "angle_deg": 0,
+          "origin_mm": [
+            30.5,
+            18.0
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            37.5,
+            19.9
+          ],
+          "overlapping_placed_refs": [
+            "R19",
+            "C9",
+            "U601"
+          ],
+          "overlapping_CAD_refs": [
+            "ADC_R19",
+            "CONVERTER_C9"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 44.527,
+          "count": 3
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            2.0,
+            33.0
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            9.0,
+            34.9
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "R7",
+            "Q1",
+            "L1"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R5",
+            "CHG_R7",
+            "L1"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 30.764,
+          "count": 4
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            4.25,
+            35.0
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            11.25,
+            36.9
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "R7",
+            "Q1",
+            "L1",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R5",
+            "CHG_R7",
+            "L1"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 16.771,
+          "count": 5
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            18.0,
+            33.5
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            25.0,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "C25",
+            "C5",
+            "C7",
+            "U1",
+            "C6",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHARGER",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 24.952,
+          "count": 6
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            10.25,
+            33.5
+          ],
+          "size_mm": [
+            14,
+            3.8
+          ],
+          "center_mm": [
+            17.25,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "C25",
+            "R7",
+            "U1",
+            "L1",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_R5",
+            "CHARGER",
+            "L1",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 32.087,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "label": "assumed assembly box",
+      "dimensions_mm": [
+        14.8,
+        4.3
+      ],
+      "independent_unmodified_layout_search": {
+        "F": {
+          "sampled_positions": 0,
+          "examples": []
+        },
+        "B": {
+          "sampled_positions": 0,
+          "examples": []
+        }
+      },
+      "relocation_options": [
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            4.0,
+            34.5
+          ],
+          "size_mm": [
+            14.8,
+            4.3
+          ],
+          "center_mm": [
+            11.4,
+            36.65
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "R7",
+            "Q1",
+            "L1",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R5",
+            "CHG_R7",
+            "L1"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 22.625,
+          "count": 5
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            2.0,
+            31.0
+          ],
+          "size_mm": [
+            14.8,
+            4.3
+          ],
+          "center_mm": [
+            9.4,
+            33.15
+          ],
+          "overlapping_placed_refs": [
+            "R7",
+            "R206",
+            "Q1",
+            "R6",
+            "L1",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R6",
+            "CHG_R7",
+            "CHG_R206",
+            "L1"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 24.781,
+          "count": 6
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            17.0,
+            34.5
+          ],
+          "size_mm": [
+            14.8,
+            4.3
+          ],
+          "center_mm": [
+            24.4,
+            36.65
+          ],
+          "overlapping_placed_refs": [
+            "C25",
+            "C5",
+            "C7",
+            "U1",
+            "C6",
+            "C4",
+            "R4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHARGER",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 25.829,
+          "count": 7
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            9.5,
+            34.5
+          ],
+          "size_mm": [
+            14.8,
+            4.3
+          ],
+          "center_mm": [
+            16.9,
+            36.65
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "C25",
+            "R7",
+            "U1",
+            "L1",
+            "C4",
+            "R4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_R5",
+            "CHG_R7",
+            "CHARGER",
+            "L1",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 25.879,
+          "count": 7
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            12.5,
+            34.5
+          ],
+          "size_mm": [
+            14.8,
+            4.3
+          ],
+          "center_mm": [
+            19.9,
+            36.65
+          ],
+          "overlapping_placed_refs": [
+            "C25",
+            "C5",
+            "C7",
+            "U1",
+            "L1",
+            "C4",
+            "R4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHARGER",
+            "L1",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 29.324,
+          "count": 7
+        },
+        {
+          "side": "B",
+          "angle_deg": 90,
+          "origin_mm": [
+            30.75,
+            18.0
+          ],
+          "size_mm": [
+            4.3,
+            14.8
+          ],
+          "center_mm": [
+            32.9,
+            25.4
+          ],
+          "overlapping_placed_refs": [
+            "C20",
+            "R11",
+            "C101",
+            "R15",
+            "R10",
+            "R16",
+            "C21",
+            "C14",
+            "U101",
+            "C201"
+          ],
+          "overlapping_CAD_refs": [
+            "IOX",
+            "IOX_C101",
+            "I2C_R15",
+            "I2C_R16",
+            "LOAD_C14",
+            "LOAD_R11",
+            "CONVERTER_R10"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 34.884,
+          "count": 10
+        },
+        {
+          "side": "B",
+          "angle_deg": 90,
+          "origin_mm": [
+            33.0,
+            15.5
+          ],
+          "size_mm": [
+            4.3,
+            14.8
+          ],
+          "center_mm": [
+            35.15,
+            22.9
+          ],
+          "overlapping_placed_refs": [
+            "C20",
+            "U2",
+            "C101",
+            "R10",
+            "C21",
+            "U101",
+            "U201",
+            "C102",
+            "R203",
+            "L3",
+            "C8"
+          ],
+          "overlapping_CAD_refs": [
+            "IOX",
+            "IOX_C101",
+            "IOX_C102",
+            "MCU_R203",
+            "L3",
+            "CONVERTER_R10",
+            "CONVERTER_U2",
+            "CONVERTER_C8"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 37.824,
+          "count": 11
+        },
+        {
+          "side": "B",
+          "angle_deg": 90,
+          "origin_mm": [
+            33.0,
+            12.0
+          ],
+          "size_mm": [
+            4.3,
+            14.8
+          ],
+          "center_mm": [
+            35.15,
+            19.4
+          ],
+          "overlapping_placed_refs": [
+            "C20",
+            "C12",
+            "U2",
+            "R201",
+            "C101",
+            "C211",
+            "R10",
+            "C21",
+            "U101",
+            "U201",
+            "C102",
+            "R203",
+            "L3",
+            "C8",
+            "C206"
+          ],
+          "overlapping_CAD_refs": [
+            "IOX",
+            "IOX_C101",
+            "IOX_C102",
+            "MCU_C211",
+            "MCU_R203",
+            "L3",
+            "CONVERTER_R10",
+            "CONVERTER_U2",
+            "CONVERTER_C8",
+            "CONVERTER_C12"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 34.149,
+          "count": 15
+        }
+      ]
+    },
+    {
+      "label": "box plus assumed 2.5mm cable access",
+      "dimensions_mm": [
+        14.8,
+        6.8
+      ],
+      "independent_unmodified_layout_search": {
+        "F": {
+          "sampled_positions": 0,
+          "examples": []
+        },
+        "B": {
+          "sampled_positions": 0,
+          "examples": []
+        }
+      },
+      "relocation_options": [
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            3.0,
+            31.0
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            10.4,
+            34.4
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "C3",
+            "R7",
+            "R206",
+            "Q1",
+            "R6",
+            "L1",
+            "C4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R5",
+            "CHG_R6",
+            "CHG_R7",
+            "CHG_R206",
+            "L1"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 40.085,
+          "count": 8
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            6.0,
+            32.0
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            13.4,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "C3",
+            "C25",
+            "R7",
+            "C2",
+            "R206",
+            "U1",
+            "Q1",
+            "L1",
+            "C4",
+            "R4"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_Q1",
+            "CHG_R5",
+            "CHG_R7",
+            "CHG_R206",
+            "CHARGER",
+            "L1",
+            "PMIDCAP"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 43.13,
+          "count": 11
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            9.5,
+            32.0
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            16.9,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "R5",
+            "C3",
+            "C25",
+            "R7",
+            "R1",
+            "C2",
+            "U1",
+            "L1",
+            "C4",
+            "R4",
+            "R2"
+          ],
+          "overlapping_CAD_refs": [
+            "CHG_R5",
+            "CHG_R7",
+            "CHARGER",
+            "L1",
+            "PMIDCAP",
+            "NTC_R2"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 45.304,
+          "count": 11
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            17.0,
+            32.0
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            24.4,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "C3",
+            "C25",
+            "R1",
+            "R3",
+            "C5",
+            "C2",
+            "C7",
+            "U1",
+            "U604",
+            "C6",
+            "C4",
+            "R4",
+            "R2"
+          ],
+          "overlapping_CAD_refs": [
+            "CHARGER",
+            "PMIDCAP",
+            "NTC_R2",
+            "NTC_R3"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 44.153,
+          "count": 13
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            12.5,
+            32.0
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            19.9,
+            35.4
+          ],
+          "overlapping_placed_refs": [
+            "C3",
+            "C25",
+            "R1",
+            "R3",
+            "C5",
+            "C2",
+            "C7",
+            "U1",
+            "U604",
+            "L1",
+            "C4",
+            "R4",
+            "R2"
+          ],
+          "overlapping_CAD_refs": [
+            "CHARGER",
+            "L1",
+            "PMIDCAP",
+            "NTC_R2",
+            "NTC_R3"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 52.175,
+          "count": 13
+        },
+        {
+          "side": "B",
+          "angle_deg": 0,
+          "origin_mm": [
+            30.0,
+            19.25
+          ],
+          "size_mm": [
+            14.8,
+            6.8
+          ],
+          "center_mm": [
+            37.4,
+            22.65
+          ],
+          "overlapping_placed_refs": [
+            "C20",
+            "C17",
+            "R11",
+            "U4",
+            "C101",
+            "R10",
+            "U604",
+            "C21",
+            "C14",
+            "U101",
+            "C102",
+            "L3",
+            "R14",
+            "C8",
+            "C19"
+          ],
+          "overlapping_CAD_refs": [
+            "IOX",
+            "IOX_C101",
+            "IOX_C102",
+            "BUCK",
+            "L3",
+            "LOAD_C14",
+            "LOAD_R11",
+            "CONVERTER_R10",
+            "CONVERTER_C8"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 37.731,
+          "count": 15
+        },
+        {
+          "side": "B",
+          "angle_deg": 90,
+          "origin_mm": [
+            30.5,
+            18.0
+          ],
+          "size_mm": [
+            6.8,
+            14.8
+          ],
+          "center_mm": [
+            33.9,
+            25.4
+          ],
+          "overlapping_placed_refs": [
+            "C20",
+            "U2",
+            "C202",
+            "R11",
+            "C101",
+            "R15",
+            "R10",
+            "R16",
+            "C21",
+            "C14",
+            "U101",
+            "C102",
+            "L3",
+            "R111",
+            "C8",
+            "C201"
+          ],
+          "overlapping_CAD_refs": [
+            "IOX",
+            "IOX_C101",
+            "IOX_C102",
+            "I2C_R15",
+            "I2C_R16",
+            "IOX_R111",
+            "L3",
+            "LOAD_C14",
+            "LOAD_R11",
+            "CONVERTER_R10",
+            "CONVERTER_U2",
+            "CONVERTER_C8"
+          ],
+          "overlapping_courtyard_area_sum_mm2": 52.072,
+          "count": 16
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Body-only test ignores solder lands and tolerances; never use it as placement approval",
+    "14.8x4.3x1.2 box includes assumed assembly allowances; exact customer drawing and land pin1 require review",
+    "Access extension is an engineering placeholder, not a manufacturer bend-radius guarantee",
+    "Relocation ranking counts intersected existing footprints, then summed courtyard overlap; CAD bodies and copper routing must also move",
+    "Fixed reservations are held in place only for this search; changing them can change the answer",
+    "Cable contact side, pin reversal, exposed length, stiffener and camera-tail exit are unverified",
+    "Battery FPC/support, PCB vias/tracks, open latch tool access and final case tolerances not verified by XY search"
+  ]
+}

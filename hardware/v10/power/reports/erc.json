@@ -1,0 +1,45 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-03T01:06:50+0300",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/charger/",
+            "uuid_path": "/a3783bbb-ba20-5a67-97dd-d655938e9b65/96cb9fab-25c6-5742-bffa-3354b5b78bc5",
+            "violations": [
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHARGE_ALLOW'",
+                            "pos": {
+                                "x": 2.4384,
+                                "y": 2.1082
+                            },
+                            "uuid": "c71e4aaf-5f91-59c4-a954-e0b8fe519b7e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                }
+            ]
+        },
+        {
+            "path": "/modem_rail/",
+            "uuid_path": "/a3783bbb-ba20-5a67-97dd-d655938e9b65/6ba1bb7a-dd8e-5e79-9fe0-109032c506f7",
+            "violations": []
+        },
+        {
+            "path": "/logic_and_sense/",
+            "uuid_path": "/a3783bbb-ba20-5a67-97dd-d655938e9b65/2342b9e9-feaf-5c70-93d4-cc2cc6473ca6",
+            "violations": []
+        },
+        {
+            "path": "/",
+            "uuid_path": "/a3783bbb-ba20-5a67-97dd-d655938e9b65",
+            "violations": []
+        }
+    ],
+    "source": "rehber-v10-power.kicad_sch"
+}

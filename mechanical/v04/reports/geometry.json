@@ -1,0 +1,213 @@
+{
+  "scope": "CAD solids and analytical tolerances only; no physical ingress/skin/strength verification",
+  "parts": {
+    "base": {
+      "closed_mesh": true,
+      "volume_mm3": 85692.11,
+      "bounds_mm": [
+        [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        [
+          106.0,
+          106.0,
+          44.0
+        ]
+      ]
+    },
+    "button": {
+      "closed_mesh": true,
+      "volume_mm3": 538.79,
+      "bounds_mm": [
+        [
+          -8.0,
+          -8.0,
+          0.0
+        ],
+        [
+          8.0,
+          8.0,
+          7.799
+        ]
+      ]
+    },
+    "button_carrier": {
+      "closed_mesh": true,
+      "volume_mm3": 570.55,
+      "bounds_mm": [
+        [
+          -9.5,
+          -10.66,
+          0.0
+        ],
+        [
+          12.0,
+          10.66,
+          5.4
+        ]
+      ]
+    },
+    "button_clamp": {
+      "closed_mesh": true,
+      "volume_mm3": 492.03,
+      "bounds_mm": [
+        [
+          -9.5,
+          -10.66,
+          0.0
+        ],
+        [
+          12.0,
+          10.66,
+          2.0
+        ]
+      ]
+    },
+    "camera_glass": {
+      "closed_mesh": true,
+      "volume_mm3": 1524.36,
+      "bounds_mm": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          1.5
+        ]
+      ]
+    },
+    "camera_ring": {
+      "closed_mesh": true,
+      "volume_mm3": 1054.03,
+      "bounds_mm": [
+        [
+          -22.0,
+          -22.0,
+          0.0
+        ],
+        [
+          22.0,
+          22.0,
+          1.5
+        ]
+      ]
+    },
+    "camera_seal": {
+      "closed_mesh": true,
+      "volume_mm3": 169.37,
+      "bounds_mm": [
+        [
+          -16.75,
+          -16.75,
+          0.0
+        ],
+        [
+          16.75,
+          16.75,
+          1.125
+        ]
+      ]
+    },
+    "carrier": {
+      "closed_mesh": true,
+      "volume_mm3": 5943.68,
+      "bounds_mm": [
+        [
+          7.0,
+          40.0,
+          27.0
+        ],
+        [
+          90.0,
+          94.0,
+          30.0
+        ]
+      ]
+    },
+    "gasket": {
+      "closed_mesh": true,
+      "volume_mm3": 990.73,
+      "bounds_mm": [
+        [
+          6.5,
+          6.5,
+          42.5
+        ],
+        [
+          89.5,
+          99.5,
+          44.0
+        ]
+      ]
+    },
+    "lid": {
+      "closed_mesh": true,
+      "volume_mm3": 45162.3,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -4.0
+        ],
+        [
+          96.0,
+          106.0,
+          6.0
+        ]
+      ]
+    },
+    "liner": {
+      "closed_mesh": true,
+      "volume_mm3": 18201.5,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          98.0,
+          108.0,
+          3.0
+        ]
+      ]
+    },
+    "strap": {
+      "closed_mesh": true,
+      "volume_mm3": 5559.26,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          100.0,
+          24.0,
+          2.5
+        ]
+      ]
+    }
+  },
+  "seals": {
+    "main_face_seal": {
+      "min_squeeze_percent": 20.51,
+      "max_squeeze_percent": 29.27,
+      "max_gland_fill_percent": 82.77
+    },
+    "camera_face_seal": {
+      "min_squeeze_percent": 21.23,
+      "max_squeeze_percent": 28.57,
+      "max_gland_fill_percent": 82.6
+    }
+  },
+  "gnss_vertical_clearance_mm": 6.200000000000003,
+  "main_pcb_in_upper_cavity": true,
+  "expected_main_seal_perimeter_mm": 330.27,
+  "physical_tests": "NOT RUN"
+}

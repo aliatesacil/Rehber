@@ -1,0 +1,70 @@
+{
+  "status": "PROJECT_ASSUMPTION_REVISION",
+  "changes": [
+    {
+      "pair": [
+        "D901:1",
+        "J901:1"
+      ],
+      "old_budget_um": 1500,
+      "old_guarded_limit_um": 1498,
+      "physical_minimum_um": 2104,
+      "new_budget_um": 3000,
+      "new_guarded_limit_um": 2998
+    },
+    {
+      "pair": [
+        "C926:1",
+        "J901:1"
+      ],
+      "old_budget_um": 1800,
+      "old_guarded_limit_um": 1798,
+      "physical_minimum_um": 2064,
+      "new_budget_um": 3000,
+      "new_guarded_limit_um": 2998
+    },
+    {
+      "pair": [
+        "C929:1",
+        "J902:1"
+      ],
+      "old_budget_um": 1800,
+      "old_guarded_limit_um": 1798,
+      "physical_minimum_um": 2064,
+      "new_budget_um": 3000,
+      "new_guarded_limit_um": 2998
+    }
+  ],
+  "retained_functional_pairs": 47,
+  "total_functional_pairs": 50,
+  "all_functional_gaps_retained": 7,
+  "all_185_entry_geometry_preserved_from_rotation_candidate": true,
+  "hardware_nets_changed": false,
+  "independent_geometric_proof": "reports/connector-pair-proof-summary.json",
+  "source_guidance": [
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf",
+      "location": "Section10.1, page14",
+      "interpretation": "Place TVS as close to connector as possible; use straight protected traces, avoid sharp corners. No1.5mm or3mm pin-centre maximum is specified by this guidance."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/ant_if.html",
+      "interpretation": "50ohm transmission line, short routing and continuous reference plane; antenna matching must be optimized per design. Does not approve the project3mm budget."
+    }
+  ],
+  "explicit_limitations": [
+    "3mm is a revised placement search budget, not RF/ESD validation or guaranteed trace length.",
+    "Route must exit actual connector signal land without crossing ground lands or manufacturer keepouts.",
+    "Diode and matching component ground paths, actual stackup, impedance and full RF performance remain to be verified."
+  ],
+  "full_fit_proven": false,
+  "RF_ESD_validated": false,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/extend_v11_spacing_candidate.py": "8032d12fa943211b4e9d7f2e049b25aeb5194b07972fe3c4abfb3faebe25886b",
+    "hardware/v10/research/nrf9151-packing-extension/rotation-candidate/problem.json": "2322922fe36318da0ff4c244bbb8c25966788fdd63a00136231be8b8e7f0094a",
+    "hardware/v10/research/nrf9151-packing-extension/rotation-candidate/initial-hint.json": "0e8b251d908af94760df964d41ef4da9026d5099853e8386d19ce4d54668faff",
+    "hardware/v10/research/nrf9151-packing-extension/rotation-candidate/validation.json": "4dcd776b43f986850723582d6efa41795e1bff6c69ad703b2b5be196136fb9e0",
+    "hardware/v10/research/nrf9151-packing-extension/reports/connector-pair-proof-summary.json": "529cf2c82954632baf136d7cb9af700951b6bbe0cf6f8c03d6ae162ee03ef836"
+  }
+}

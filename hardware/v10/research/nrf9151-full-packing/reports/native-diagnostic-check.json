@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "footprints": 12,
+  "entries": 12,
+  "omitted_physical_parts": 226,
+  "tracks": 0,
+  "native_courtyard_checks": 12,
+  "native_pad_items_checked": 313,
+  "numbered_copper_pad_net_checks": 170,
+  "native_functional_pairs": [
+    {
+      "from": "U901:14",
+      "to": "C903:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3498
+    },
+    {
+      "from": "U901:14",
+      "to": "C904:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1689
+    },
+    {
+      "from": "U901:65",
+      "to": "C905:1",
+      "net": "NRF_GPIO_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1459
+    },
+    {
+      "from": "U901:24",
+      "to": "C907:1",
+      "net": "NRF_DEC0",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1498
+    },
+    {
+      "from": "U907:10",
+      "to": "C925:1",
+      "net": "GNSS_LNA_OUT",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1087
+    },
+    {
+      "from": "C925:2",
+      "to": "U901:42",
+      "net": "GPS_RF_50R",
+      "max_L1_um": 4000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3368
+    },
+    {
+      "from": "U901:35",
+      "to": "R919:1",
+      "net": "LTE_RF_50R",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3031
+    },
+    {
+      "from": "R919:2",
+      "to": "J902:1",
+      "net": "LTE_ANT",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2498
+    }
+  ],
+  "full_fit_proven": false,
+  "camera_mating_verified": false,
+  "full_cable_path_verified": false,
+  "production_ready": false,
+  "complete_circuit": false,
+  "scope": "Separate subset diagnostic; omitted parts required for complete circuit. Full238part candidate unchanged and unrouted.",
+  "selected_search_report": "investigate-radio-module1-camera1.json",
+  "source_sha256": {
+    "hardware/v10/research/molex-camera-candidate/rehber-molex-camera.kicad_pcb": "b7d1d3b80280971e162e39edc85eb9d59ec79678e7b9fa47c8bd4074136d06c8",
+    "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
+    "hardware/v10/research/nrf9151-full-packing/reports/investigate-radio-module1-camera1.json": "ff1151263d0635b37fb20c185ce776f2fa2f499357e29af68432a41f7f7c24c3",
+    "hardware/v10/research/nrf9151-full-packing/radio-bulk-diagnostic.kicad_pcb": "d747879c918bf98801c8018271e70276b34dbc2dd2b4e620f2adf9cf75899461",
+    "hardware/v10/research/nrf9151-full-packing/radio-bulk-diagnostic.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-full-packing/fp-lib-table": "0c99b38b2e0c1381acea7d65080e4eacac5ea5b21ce88ab07dcb2efe298c9646",
+    "scripts/build_v11_packing_diagnostic.py": "fe41c1a901b5ddd1513eb08750ea0d90925c3dbdd894959a770da037dc644b88"
+  }
+}

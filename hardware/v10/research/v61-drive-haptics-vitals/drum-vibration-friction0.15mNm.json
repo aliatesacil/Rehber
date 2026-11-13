@@ -1,0 +1,223 @@
+{
+  "status": "V61_DRUM_VIBRATION_MODEL",
+  "profile": "sweep.csv",
+  "sweep_s": 0.443,
+  "drum_seal_friction_mNm": 0.15,
+  "assumptions": {
+    "moving_mass_g": 0.25,
+    "case_mass_g": 30.0,
+    "microstep_ripple_fraction_of_full_step": 0.05,
+    "seal_stick_slip_fraction": 0.1,
+    "wrist_strap_skin_N_per_m": 2000.0,
+    "wrist_damping_ratio": 0.3,
+    "rotation_radius_mm": 15.0,
+    "threshold": "conservative glabrous-skin displacement threshold (Verrillo-type); 10 dB margin; B and C summed in phase (worst case)"
+  },
+  "rigid_mount": {
+    "fn_Hz": "rigid",
+    "zeta": 0.0,
+    "inertial_force_N": 0.000156,
+    "inertial_case_um": 0.0783,
+    "inertial_margin_dB": 60.7,
+    "worst_margin_dB": 11.2,
+    "worst_point": {
+      "t_s": 0.027,
+      "f_Hz": 31.3,
+      "B_um": 0.0078,
+      "C_um": 1.1645,
+      "threshold_um": 4.254
+    },
+    "isolator_static_sag_mm": 0,
+    "pass": true
+  },
+  "candidates": [
+    {
+      "fn_Hz": 150,
+      "zeta": 0.15,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0081,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.011,
+      "pass": true
+    },
+    {
+      "fn_Hz": 150,
+      "zeta": 0.3,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0081,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.011,
+      "pass": true
+    },
+    {
+      "fn_Hz": 120,
+      "zeta": 0.15,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0083,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.017,
+      "pass": true
+    },
+    {
+      "fn_Hz": 120,
+      "zeta": 0.3,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0083,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.017,
+      "pass": true
+    },
+    {
+      "fn_Hz": 90,
+      "zeta": 0.15,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0088,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.031,
+      "pass": true
+    },
+    {
+      "fn_Hz": 90,
+      "zeta": 0.3,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0088,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.031,
+      "pass": true
+    },
+    {
+      "fn_Hz": 70,
+      "zeta": 0.15,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0096,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.051,
+      "pass": true
+    },
+    {
+      "fn_Hz": 70,
+      "zeta": 0.3,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0095,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.051,
+      "pass": true
+    },
+    {
+      "fn_Hz": 55,
+      "zeta": 0.15,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0113,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.082,
+      "pass": true
+    },
+    {
+      "fn_Hz": 55,
+      "zeta": 0.3,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 0.0783,
+      "inertial_margin_dB": 60.7,
+      "worst_margin_dB": 11.2,
+      "worst_point": {
+        "t_s": 0.027,
+        "f_Hz": 31.3,
+        "B_um": 0.0108,
+        "C_um": 1.1645,
+        "threshold_um": 4.254
+      },
+      "isolator_static_sag_mm": 0.082,
+      "pass": true
+    }
+  ],
+  "selected": {
+    "fn_Hz": 150,
+    "zeta": 0.15,
+    "inertial_force_N": 0.000156,
+    "inertial_case_um": 0.0783,
+    "inertial_margin_dB": 60.7,
+    "worst_margin_dB": 11.2,
+    "worst_point": {
+      "t_s": 0.027,
+      "f_Hz": 31.3,
+      "B_um": 0.0081,
+      "C_um": 1.1645,
+      "threshold_um": 4.254
+    },
+    "isolator_static_sag_mm": 0.011,
+    "pass": true
+  },
+  "physical_test": false
+}

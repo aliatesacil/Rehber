@@ -1,0 +1,188 @@
+{
+  "revision": "0.5.1 vent mounting detail",
+  "units": "mm",
+  "body": {
+    "width": 86,
+    "length": 96,
+    "base_height": 44,
+    "lid_thickness": 5,
+    "structural_wall": 2.5,
+    "base_floor": 2.5
+  },
+  "main_pcb": {
+    "source": "hardware/v05/rehber-v05.kicad_pcb",
+    "origin": [
+      13,
+      13,
+      15
+    ],
+    "size": [
+      60,
+      70,
+      1.2
+    ]
+  },
+  "gnss_pcb": {
+    "source": "hardware/gnss/rehber.kicad_pcb",
+    "origin": [
+      18,
+      40,
+      30
+    ],
+    "size": [
+      50,
+      50,
+      1
+    ],
+    "antenna_max_height": 6.8,
+    "lid_inner_z": 44
+  },
+  "battery_reservation": {
+    "origin": [
+      13,
+      20,
+      5
+    ],
+    "size": [
+      60,
+      38,
+      7
+    ],
+    "swelling_clearance_above": 2,
+    "purchased_cell_verified": false
+  },
+  "qi_receiver_reservation": {
+    "origin": [
+      19,
+      59,
+      3
+    ],
+    "size": [
+      48,
+      32,
+      2
+    ],
+    "candidate": "Adafruit 1901; revision must be measured",
+    "output": "4.8–5.2 V, 500 mA nominal",
+    "connection": "J5 pin1 +5V, pin2 GND; never battery direct"
+  },
+  "main_face_seal": {
+    "cross_section": 2,
+    "cross_section_tolerance": 0.05,
+    "groove_depth": 1.5,
+    "groove_depth_tolerance": 0.05,
+    "groove_width": 2.8,
+    "groove_width_tolerance": 0.05,
+    "molded_closed_loop": true,
+    "centerline_offset": 7.5,
+    "centerline_corner_radius": 8
+  },
+  "camera_face_seal": {
+    "cross_section": 1.5,
+    "cross_section_tolerance": 0.04,
+    "groove_depth": 1.125,
+    "groove_depth_tolerance": 0.025,
+    "groove_width": 2.1,
+    "groove_width_tolerance": 0.05
+  },
+  "straps": {
+    "quantity": 2,
+    "lug_width": 24,
+    "lug_gap": 24.2,
+    "spring_tip_bore": 1.1,
+    "spring_bar_body": 1.8,
+    "centers_y": [
+      25,
+      71
+    ],
+    "wrist_fit_target_cm": [
+      16,
+      22
+    ],
+    "wrist_fit_verified": false,
+    "standard_retail_length_fit_verified": false,
+    "molded_eye_passage": 2,
+    "molded_eye_outer_diameter": 5.5,
+    "prototype_choice": "BARTON Elite Silicone 24 mm standard set, shorter included tail first; 2 complete sets",
+    "closure": "Use complete supplied buckle and locking keeper; custom printed buckle not approved"
+  },
+  "protection_target": "IP6X dust and IPX7 temporary immersion; target only, not tested or rated",
+  "physical_water_test_passed": false,
+  "skin_compatibility_verified": false,
+  "production_release": false,
+  "buttons": {
+    "centers": [
+      [
+        21,
+        22
+      ],
+      [
+        21,
+        73
+      ]
+    ],
+    "carrier_origin_z": 42,
+    "switch_pcb_diameter": 7,
+    "switch_pcb_thickness": 0.4,
+    "support_top_z": 46.8,
+    "solder_allowance": 0.05,
+    "switch_actuator_height": 1.6,
+    "switch_height_minus_tolerance": 0.1,
+    "switch_height_plus_tolerance": 0.15,
+    "diaphragm_roof_inner_z": 49.3,
+    "nominal_gap": 0.45,
+    "switch_pcb_routed": false,
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf"
+  },
+  "membrane_lands": {
+    "speaker": {
+      "origin": [
+        55,
+        63
+      ],
+      "size": [
+        20,
+        12
+      ]
+    },
+    "pressure": {
+      "origin": [
+        39.95,
+        71.95
+      ],
+      "size": [
+        12.1,
+        12.1
+      ],
+      "purchased_part_verified": false
+    }
+  },
+  "camera_center": [
+    56,
+    26
+  ],
+  "pressure_vent": {
+    "candidate": "GORE PE30509",
+    "status": "Prototype candidate; intended-use and adhesive qualification pending",
+    "outer_diameter": 9.4,
+    "active_diameter": 5,
+    "thickness_nominal": 0.27,
+    "lid_hole_diameter": 3,
+    "center": [
+      46,
+      78
+    ],
+    "target_rim_inner_diameter": 10.9,
+    "target_rim_outer_diameter": 12.1,
+    "target_rim_height": 0.6,
+    "alignment_target_max_offset": 0.2,
+    "compression_tool_active_relief_diameter": 5.8,
+    "compression_tool_outer_diameter": 8.8,
+    "compression_tool_material": "Shore A 70 elastomer; never rigid printed resin",
+    "qualified_force_newtons": null,
+    "qualified_dwell_seconds": null,
+    "settling_before_test_hours": 24,
+    "manufacturer_source": "https://www.gore.com/products/pressure-vents-portable-electronics",
+    "manufacturer_intended_use_restriction": "Industrial only; medical device manufacturing excluded by supplier. Written application acceptance or another qualified vent required if applicable."
+  }
+}

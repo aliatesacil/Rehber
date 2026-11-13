@@ -1,0 +1,57 @@
+BİLEŞEN ARAŞTIRMA NOTLARI — 7 Ekim 2026
+Durum: Koşullu araştırma; parça seçimi veya üretim onayı değildir.
+Makine tarafından okunabilir ayrıntılar ve kaynak kimlikleri: component-leads.json.
+
+DAHA KÜÇÜK eUICC ADAYI
+
+Mevcut araştırma devresinde U910, kesin profilli sipariş kodu henüz belirlenmemiş ST4SIM-200M MFF2'dir. Gövde 5 x 6 mm; mevcut footprint ve yerleşim guard'ının kapladığı alan 6,854 x 5,854 mm'dir. nRF9151 tarafı SIM_1V8 beslemesi ve RST/IO/CLK hatlarını kullanır. Mevcut 0 ohm seri elemanlar, 10 pF filtreler, 20 kohm IO pull-up ve 100 nF + 1 uF bypass başka eUICC'ye doğrudan aktarılmış sayılmaz.
+
+Infineon OC1230, ayrı bir KiCad aday çalışmasını hak eden araştırma yönüdür. Resmî ürün sayfası OC12301010X2QFNXTMA2 kodunu aktif olarak listeler; nominal X2QFN gövde 3 x 3 x 0,3 mm'dir. Sipariş listesinin bulunması stok, teslim tarihi veya üretim konfigürasyonu onayı değildir.
+
+Çözülmemiş çelişki: veri sayfasının 43. sayfasındaki satış kodu OC1230-1015X2QFN'dir; ürün sayfasındaki 1010 ile eşleşmesi doğrulanmadı. Bu nedenle kesin yedek parça olarak seçilmedi. JSON içindeki pin grupları veri sayfasının PG-X2QFN-20-1 tablosuna aittir; 1010 koduna uygulanabilirliği ve footprint'in görsel kontrolü ayrıca gereklidir.
+
+Gövde alanı hesabı 30 - 9 = 21 mm² potansiyel kazanç verir. Bu, tamamlanmış PCB alan kazancı değildir. Padler, montaj payı, bypass, izler ve profil yönetimi için gereken donanım ayrıca yer kaplar.
+
+Tüketici eSIM profil indirme yaklaşımı ancak uygun host LPA, APDU erişimi, üretim kimlik bilgileri, başlangıç bağlantısı ve kabul edilen operatör profiliyle anlam kazanır. Her operatörün profilinin çalışacağı doğrulanmadı. nRF9151 üzerinde profil indirme/etkinleştirme/silme ve hata sonrası toparlanma denenmedi. Üreticinin test profili veya başka modemle örneği bu bilekliğin çalışan bağlantısını kanıtlamaz. Tipik akım değeri azami yük veya SIM beslemesinin açılış uyumluluğu değildir.
+
+İkinci OC1230 seçeneği OC12301010WLB16XTMA2 için 1,8 x 1,6 x 0,4 mm boyut duyurulur; ayrıca ürün sayfasındaki SG-XFWLB-16-1 ile veri sayfasındaki SG-XFWLB-16-5 paket adları ve 1010/1015 kodları uyuşmaz. Ball-map aktarımı yapılmadı. ST4SIM-200M WLCSP için kesin açık sipariş kodu ve eksiksiz açık pin haritası; G+D MFF4 için kesin parça kodu/paket çizimi/pin haritası bu araştırmada doğrulanamadı.
+
+Sonraki teknik adım: OPN ve konfigürasyon eşleşmesini çözmek; üretici çiziminden pin-1, copper/mask/stencil geometrisini kontrol etmek; 1,8 V besleme ve sinyal sınırlarını değerlendirmek; profil yönetimini denemek; sonra bütün yerleşim ve yönlendirmeyi yeniden doğrulamak.
+
+C903: DARALTMAYLA ÇÖZÜLEMEYEN BOYUT SINIRI
+
+C903, GRM21BR61A476ME15, 47 uF / 10 V'dur. Mevcut footprint padleri 1,00 x 1,45 mm; merkezleri X=±0,95 mm'dir. Courtyard çizgi merkezleri Y=±0,98 mm, çizgi kalınlığı 0,05 mm ve iki yanda 0,002 mm guard ile dar boyut 2,014 mm olur.
+
+Tam parçanın 9 Ocak 2025 tarihli Murata referansı W=1,25±0,20 mm verir. En büyük gövde genişliği 1,45 mm'dir. Projedeki her yana 0,25 mm montaj payı korunduğunda:
+1,45 + 2 x 0,25 + 0,05 + 2 x 0,002 = 2,004 mm.
+
+Önceki 11 parçalık, modülün 0 numaralı yönündeki düzen için gereken 1,892 mm altına inilemez. Mevcut 2,014 mm'den teorik kazanç en çok 0,010 mm'dir. İncelenen şeritte 12,704 + 7,404 + 2,004 = 22,112 mm; kullanılabilir 22,000 mm'ye göre 0,112 mm taşma kalır. Bu hesap yeni footprint onayı değil, belirtilen paylarla geometrik alt sınırdır.
+
+Murata'nın genel GRM21 reflow tablosu daha küçük pad seçenekleri gösterir; maksimum gövde genişliği değişmez. Genel tablo başka bir parçanın referans belgesinden okunmuştur ve tam C903 land onayı değildir. Tam C903 PDF'sinin indekslenmiş boyut metni doğrulandı; doğrudan indirme 403 verdi, screenshot alınamadı. Land çizimi görsel olarak doğrulanmış sayılmaz. Test substratı veya S-parametre jig land ölçüleri üretim land onayı yerine kullanılamaz.
+
+Yerleşim yeniden düzenlendi: reports/investigate-radio-module1-camera1.json içindeki 12 parçalık doğrulanmış çözüm, modülü 90° döndürür ve mevcut C903 ile motor bölgesini korur. Yukarıdaki şerit hesabı bütün yerleşimlerin olanaksızlığı değildir. Tam 238 parçalı kart henüz sığmış sayılmaz. Kapasitans/gerilim değiştirilmedi; DC bias, sıcaklık, tolerans ve modem besleme ihtiyacı değerlendirilmeden daha küçük kondansatör eşdeğer sayılmaz.
+
+BİRİNCİL KAYNAKLAR
+
+Infineon ürün ve OPN listesi:
+https://www.infineon.com/part/OC1230
+Infineon OC1230 veri sayfası, Rev 1.2, 24 Haziran 2025:
+https://www.infineon.com/assets/row/public/documents/30/49/infineon-oc1230-datasheet-en.pdf
+Infineon LPA araştırma kaynağı:
+https://www.infineon.com/assets/row/public/documents/30/156/infineon-optigaconnect-consumer-oc1230-npi.pdf
+Infineon profil yönetimi destek yanıtı; başka modem örneği:
+https://community.infineon.com/t5/OPTIGA-Connect/OPTIGA-Connect-Consumer-OC1230-Profile-management/td-p/1153711
+ST4SIM-200M veri özeti:
+https://www.st.com/resource/en/data_brief/st4sim-200m.pdf
+ST ürün sayfası:
+https://www.st.com/en/secure-mcus/st4sim-200m.html
+G+D SIM ailesi:
+https://www.gi-de.com/en/digital-security/connectivity-iot/sim-card
+Nordic UICC arayüzü:
+https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/uicc_if.html
+Murata tam C903 referansı; boyut metni:
+https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A476ME15-01A.pdf
+Murata genel GRM21 land tablosu; farklı parça belgesi, sayfa 27:
+https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR71H154KA01-01A.pdf
+
+Bu notlar mevcut donanımı veya dondurulmuş kaynakları değiştirmez. Tedarikçiye mesaj gönderilmedi, sipariş verilmedi. Fiziksel uyum, montaj, çalışan şebeke/profil kabulü veya IMEI/mevzuat durumu bu araştırmayla doğrulanmış değildir.

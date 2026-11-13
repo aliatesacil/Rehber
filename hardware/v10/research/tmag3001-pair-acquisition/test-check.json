@@ -1,0 +1,27 @@
+{
+  "status": "PASS_PAIR_RAW_ACQUISITION_COMPONENT_HOST_AND_CORTEX_M33_OBJECT",
+  "tests": {
+    "scenarios": 163,
+    "successful_path_transactions": 62,
+    "physical_test": false
+  },
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "mocked_I2C_device_and_clock": true,
+  "driver_implementation_executed": true,
+  "transactions_per_poll_max": 1,
+  "standard_CRC_off_only": true,
+  "independent_position_in_mm_provided": false,
+  "STM32_HAL_and_scheduler_bound": false,
+  "motion_enabled": false,
+  "actual_firmware_unchanged": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "ARM_object_SHA256": "e58bb62fc5934bcc2947fad0a9aef0456152d322b76f69e5b1104df4c60c1acc",
+  "source_sha256": {
+    "scripts/test_tmag3001_pair.py": "03214c1f60254f2239bf8b445d8f56fd8b1ea95028fe749661cae5c45c407b60",
+    "firmware/sensors/Tmag3001Pair.h": "4e86e6eb07f8d980515f21b04ed9f1f4caf5d17e5f445352b2b5a030e5e8d673",
+    "tests/tmag3001_pair_test.cpp": "04bf2f342d70106def993920d6689317a18f9edf192c7f20231584a6aef2b76b"
+  }
+}

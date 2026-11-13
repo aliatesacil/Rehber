@@ -1,0 +1,242 @@
+{
+  "status": "V61_ISOLATED_DRIVE_CHECK",
+  "all_ok": true,
+  "probes": [
+    {
+      "probe": 1,
+      "label": "drum -45..+45 sweep vs internal bodies, ERM, hall sensor",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "label": "drum sweep vs case (bore, drum box, journal holes)",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "label": "camera envelope inside drum",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "label": "required view wedges vs case, wipers, keys",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 5,
+      "label": "drum sweep vs main PCB plane",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "label": "power card + parts + switches vs bore, bodies, case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 7,
+      "label": "keys (rest/pressed) vs drum sweep and wipers",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 8,
+      "label": "key actuators vs bodies, card parts, case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 9,
+      "label": "speaker duct vs bodies and case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 10,
+      "label": "vent vs bodies and case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 11,
+      "label": "wiper lips vs drum",
+      "volume_mm3": 5e-05,
+      "expected": "contact",
+      "ok": true
+    },
+    {
+      "probe": 12,
+      "label": "camera at -45/0/+45 vs bodies, case, PCB",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 14,
+      "label": "pressed key caps vs case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 15,
+      "label": "keypad sheet vs card parts, switches, bodies",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 21,
+      "label": "drive module (frame, stepper, screw, rail, nut/yoke) at -45..+45 vs every rigid part",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 22,
+      "label": "isolation gap: whole floating module shifted 0.08 mm (6 directions) vs rigid parts",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 23,
+      "label": "yoke pin vs helical groove over -45..+45 in 5 deg steps",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 24,
+      "label": "pin engages the cam sleeve at every angle",
+      "volume_mm3": 1.29604,
+      "expected": "contact",
+      "ok": true
+    },
+    {
+      "probe": 25,
+      "label": "nut/yoke vs frame, motor, V-ring zone and barrel",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 26,
+      "label": "drum box walls vs drum sweep",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 27,
+      "label": "user ERM + hall sensor vs bodies, case, card, module at both ends",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 28,
+      "label": "gel pads vs everything except PCB and feet",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 29,
+      "label": "gel pads bonded to PCB and frame feet",
+      "volume_mm3": 0.30257,
+      "expected": "contact",
+      "ok": true
+    },
+    {
+      "probe": 30,
+      "label": "drum (journal tips) vs frame bushings over the sweep",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 31,
+      "label": "V-ring lips on the end-wall faces",
+      "volume_mm3": 0.83454,
+      "expected": "contact",
+      "ok": true
+    }
+  ],
+  "isolation": {
+    "module_mass_g": 3.07,
+    "mass_breakdown_g": {
+      "frame_5052_Al": 0.474,
+      "drum_PC": 0.325,
+      "camera_module_est": 0.6,
+      "window_PC": 0.02,
+      "yoke_POM": 0.037,
+      "screw_rail_pin_steel": 0.289,
+      "stepper_6mm_est": 1.3,
+      "magnet_est": 0.03
+    },
+    "pads": "4 x silicone gel, d 2.2 x 0.65 mm, E 50 kPa (bonded)",
+    "stiffness_N_per_m": 1170,
+    "fn_Hz": 98.2,
+    "static_sag_mm": 0.026,
+    "model_passing_fn_Hz": [
+      55,
+      150
+    ],
+    "fn_in_passing_band": true,
+    "isolation_gap_mm": 0.08,
+    "g_before_snubbing": 3.1,
+    "note": "pads give the 0.08 mm free gap (probe 22) for ~3 g before the drum touches its 0.10 mm bore (soft snubber)"
+  },
+  "drive": {
+    "motor": "6 mm lead-screw micro stepper, M2 x 0.4 lead, 20 full steps/rev, 16 microsteps (TMC2300 StealthChop)",
+    "cam": "helical groove on the left journal, 2.0 mm nut travel per 45 deg (linear)",
+    "groove_centre_x_mm": 27.2,
+    "nut_travel_mm": [
+      -2.0,
+      2.0
+    ],
+    "drum_hold_unpowered": "lead screw is not back-drivable",
+    "position_feedback": "TMAG5273 under a diametral magnet in the cam sleeve (rehome/verify)",
+    "speed": "firmware/mechanics/DrumMotion.h: -45 -> +45 in 0.443 s (tests/drum_motion_test.cpp)"
+  },
+  "drum": {
+    "barrel_X_mm": [
+      31.8,
+      42.1
+    ],
+    "journal_X_mm": [
+      24.25,
+      44.3
+    ],
+    "window_mm": 8.5,
+    "radius_mm": 4.25,
+    "radial_clearance_mm": 0.1,
+    "sealing": "drum box (static walls roof->PCB + bead) around the barrel; LSR V-rings on both journals are the only moving IP67 seals; slot wiper lips keep sand out"
+  },
+  "user_motor": {
+    "part": "Precision Microdrives 307-105 ERM, one, inside the body",
+    "mount": "bonded to the host PCB (rigid to the case), X 34.0..43.8, Y 20.6..27.7",
+    "firmware": "firmware/haptics/ErmTone.h + SingleErmHaptic.h (100/150/210 Hz tones, left=low, right=high)"
+  },
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_isolated_drive_v61.py": "50baead06ba606c524ed27ecc9bf169a1ccaffb1146fe0613463c3df5e87e90f",
+    "mechanical/v61-isolated-drive/drive61.scad": "783866da06ed8a882537753b26f2e3bffc954b383607a5b0f834cb687abfb026"
+  }
+}

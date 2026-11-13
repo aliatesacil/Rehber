@@ -1,0 +1,107 @@
+{
+  "revision": "0.4 mechanical engineering prototype",
+  "units": "mm",
+  "body": {
+    "width": 96,
+    "length": 106,
+    "base_height": 44,
+    "lid_thickness": 5,
+    "structural_wall": 2.5,
+    "base_floor": 2.5
+  },
+  "main_pcb": {
+    "source": "hardware/v04/rehber-v04.kicad_pcb",
+    "origin": [
+      13,
+      13,
+      15
+    ],
+    "size": [
+      70,
+      80,
+      1.2
+    ]
+  },
+  "gnss_pcb": {
+    "source": "hardware/gnss/rehber.kicad_pcb",
+    "origin": [
+      23,
+      41,
+      30
+    ],
+    "size": [
+      50,
+      50,
+      1
+    ],
+    "antenna_max_height": 6.8,
+    "lid_inner_z": 44
+  },
+  "battery_reservation": {
+    "origin": [
+      18,
+      20,
+      5
+    ],
+    "size": [
+      60,
+      38,
+      7
+    ],
+    "swelling_clearance_above": 2,
+    "purchased_cell_verified": false
+  },
+  "qi_receiver_reservation": {
+    "origin": [
+      22,
+      62,
+      3
+    ],
+    "size": [
+      48,
+      32,
+      2
+    ],
+    "candidate": "Adafruit 1901; revision must be measured",
+    "output": "4.8–5.2 V, 500 mA nominal",
+    "connection": "J5 pin1 +5V, pin2 GND; never battery direct"
+  },
+  "main_face_seal": {
+    "cross_section": 2,
+    "cross_section_tolerance": 0.05,
+    "groove_depth": 1.5,
+    "groove_depth_tolerance": 0.05,
+    "groove_width": 2.8,
+    "groove_width_tolerance": 0.05,
+    "molded_closed_loop": true
+  },
+  "camera_face_seal": {
+    "cross_section": 1.5,
+    "cross_section_tolerance": 0.04,
+    "groove_depth": 1.125,
+    "groove_depth_tolerance": 0.025,
+    "groove_width": 2.1,
+    "groove_width_tolerance": 0.05
+  },
+  "straps": {
+    "quantity": 2,
+    "lug_width": 24,
+    "lug_gap": 24.2,
+    "spring_tip_bore": 1.1,
+    "spring_bar_body": 1.8,
+    "centers_y": [
+      27,
+      79
+    ],
+    "wrist_fit_target_cm": [
+      16,
+      22
+    ],
+    "wrist_fit_verified": false,
+    "standard_retail_length_fit_verified": false
+  },
+  "protection_target": "IP6X dust and IPX7 temporary immersion; target only, not tested or rated",
+  "physical_water_test_passed": false,
+  "skin_compatibility_verified": false,
+  "production_release": false
+}

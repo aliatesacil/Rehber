@@ -1,0 +1,117 @@
+{
+  "status": "PASS_LOCAL_VDD11_GROUND_CONNECTIVITY_AND_FAULTS_HDI_AND_PDN_NOT_QUALIFIED",
+  "native_refs_pads_copper": [
+    284,
+    1444,
+    545
+  ],
+  "unchanged_source_copper": 512,
+  "new_tracks_vias": [
+    21,
+    12
+  ],
+  "all_footprint_poses_fields_and_pad_contracts_unchanged": true,
+  "all_old_physical_pad_UUID_groups_NO_splits": true,
+  "new_copper_all_track_DRC": 0,
+  "all334_original_DRC_signatures_unchanged": true,
+  "ERC_errors_warnings": [
+    0,
+    4
+  ],
+  "schematic_parity": 0,
+  "native_whole_DRC_ratsnest": [
+    334,
+    705
+  ],
+  "min_new_foreign_copper_clearance_mm": 0.208478282823719,
+  "min_hole_gap_mm": 0.2614108798023606,
+  "min_track_via_keepout_gap_mm": 0.20798870442533968,
+  "min_via_annulus_to_selected17_max_body_with_XYmargin_mm": 0.20498870442533598,
+  "min_via_annulus_to_paste_mm": 0.20794443296628462,
+  "all_new_annuli_avoid_other_component_courtyards": true,
+  "route_centerline_lengths": [
+    {
+      "ball": "A17",
+      "capacitor": "C1111",
+      "planar_route_centerline_mm_via_length_omitted": 2.7019824697466053
+    },
+    {
+      "ball": "A17",
+      "capacitor": "C1112",
+      "planar_route_centerline_mm_via_length_omitted": 7.880118157476696
+    },
+    {
+      "ball": "A17",
+      "capacitor": "C1113",
+      "planar_route_centerline_mm_via_length_omitted": 1.4072556191675467
+    },
+    {
+      "ball": "A17",
+      "capacitor": "C1114",
+      "planar_route_centerline_mm_via_length_omitted": 9.207225585817172
+    },
+    {
+      "ball": "K2",
+      "capacitor": "C1111",
+      "planar_route_centerline_mm_via_length_omitted": 7.389136209472095
+    },
+    {
+      "ball": "K2",
+      "capacitor": "C1112",
+      "planar_route_centerline_mm_via_length_omitted": 3.331471985987105
+    },
+    {
+      "ball": "K2",
+      "capacitor": "C1113",
+      "planar_route_centerline_mm_via_length_omitted": 7.017231118497757
+    },
+    {
+      "ball": "K2",
+      "capacitor": "C1114",
+      "planar_route_centerline_mm_via_length_omitted": 3.5602169969079207
+    }
+  ],
+  "centerline_graph_endpoint_quantum_um": 1,
+  "new_buried_core_vias": 3,
+  "faults": [
+    {
+      "fault": "A17 feed removed",
+      "split_detected": true,
+      "native_ratsnest": 706,
+      "board_sha256": "d52ccb6eb39e9c88e9c391d90d7893650f88de0ac906c07375b242e214a6fd7f"
+    },
+    {
+      "fault": "C1113 return through replaced by B-In2 laser only",
+      "split_detected": true,
+      "native_ratsnest": 706,
+      "board_sha256": "d1f921415ef6e6672b13805ad7aaf8a13d6a5adf13997f3ead56539c08e94211"
+    }
+  ],
+  "PDN_final_acceptance": false,
+  "PDN_hold_reason": "Local buried-core transitions replace the long shared-hub detour. Manufacturer stack/buried-via process, loop impedance, effective capacitance and actual regulator stability remain unqualified.",
+  "HDI_effectiveC_ESR_loop_impedance_and_real_regulator_stability_NOT_qualified": true,
+  "MCU_3V3_other_GND_NRST_REQ_PG_and_other_signals_NOT_finished": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_core_power_v49.py": "2c0714db5fa754a5a9389a22089581e081d0f91eeed6623373d34977c303739c",
+    "scripts/core_power_graph_v49.py": "ffab8d5a8eab1023f2683129a37cb5fd42fe90d983efeac62698272fa2998be0",
+    "scripts/power_host_native_utils.py": "6cc9962809c7906fd6d6fe6f0f10fd353519505f34284e3c71f0fc2c56fe4f72",
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "hardware/v10/research/host-core-cluster/host/rehber-v48-core-cluster.kicad_pcb": "045e2759388da2b8608e4c5c34b32acefc00aa6db651613989b4a44eb1e6534e",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/host-core-cluster/host/rehber-v48-core-cluster.kicad_pro": "1d0cb2adbc9460ca9cd9834d68c6a6f8ecbe67988045bbe669a2c08e5a603ffa",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pro": "e0517f34359faba0671e6baf88a0e807b51c57233450214d5135ead593e6b1a7",
+    "hardware/v10/research/host-core-cluster/host/rehber-v48-core-cluster.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/core-power-routing/routing-check.json": "822cffe8c43a639d42cb06c4d9710d735735d7c667d98b53c4d424901fe7ee91",
+    "hardware/v10/research/core-power-routing/native-all-tracks.json": "984977c8945132ef0ffa9f0b4e4fd1dcc20bd931db633ff00299d5b923993644",
+    "hardware/v10/research/host-core-cluster/native-all-tracks.json": "32e8cdbf8065924a6042a5f63a92b5d4475e0bba5b79c8c4c3b055e63d8d4445",
+    "hardware/v10/research/host-core-cluster/mechanical-check.json": "b08391b582a7080de8f369515baceaac9e033ff7d79f7ca9288a4a375d091b35",
+    "hardware/v10/research/host-core-cluster/host/netlist.xml": "753fd46e77f1520c3e8d474744a9bd358ad3c7af859e03d05b65e85559d84235",
+    "hardware/v10/research/core-power-routing/host/netlist.xml": "291bb3055ccc67cac9861a6544fb3b7ae7b408430e9d0f9cde436898fc966783",
+    "hardware/v10/research/core-power-routing/host/erc.json": "b76111b6461dbd657697ab71356baa606a73025bd783c80f8475b7a81cfb9cae",
+    "hardware/v10/research/core-power-routing/faults/ground-wrong-layer.kicad_pcb": "d1f921415ef6e6672b13805ad7aaf8a13d6a5adf13997f3ead56539c08e94211",
+    "hardware/v10/research/core-power-routing/faults/A17-feed-open.kicad_pcb": "d52ccb6eb39e9c88e9c391d90d7893650f88de0ac906c07375b242e214a6fd7f"
+  }
+}

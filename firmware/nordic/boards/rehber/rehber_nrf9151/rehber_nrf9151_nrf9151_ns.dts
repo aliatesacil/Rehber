@@ -1,0 +1,37 @@
+/dts-v1/;
+#include <nordic/nrf9151ns_laca.dtsi>
+#include <nordic/nrf91xx_partition.dtsi>
+
+/ {
+	model = "Rehber v11 nRF9151 core";
+	compatible = "rehber,nrf9151";
+	chosen {
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0_ns_app;
+		zephyr,code-partition = &slot0_ns_partition;
+	};
+};
+
+&pinctrl {
+	rehber_uart0: rehber_uart0 {
+		group1 {
+			/* SiP 56 TX, 57 RX, 58 RTS, 59 CTS. All VDD_GPIO. */
+			psels = <NRF_PSEL(UART_TX, 0, 0)>,
+				<NRF_PSEL(UART_RX, 0, 1)>,
+				<NRF_PSEL(UART_RTS, 0, 2)>,
+				<NRF_PSEL(UART_CTS, 0, 3)>;
+			bias-disable;
+		};
+	};
+};
+&gpio0 { status = "okay"; };
+&gpiote { status = "okay"; };
+&uart0 {
+	status = "okay";
+	current-speed = <115200>;
+	hw-flow-control;
+	pinctrl-0 = <&rehber_uart0>;
+	pinctrl-names = "default";
+};
+/* No DK console, LEDs, DTR, RI, or secure UART owns any of these pins. */
+&uart1 { status = "disabled"; };

@@ -1,0 +1,38 @@
+{
+  "status": "V23_SPIRAL_NOT_ACCEPTED_AS_DURABLE_DYNAMIC_FPC_WITHOUT_VENDOR_EXCEPTION_AND_TEST",
+  "checked_on": "2026-10-25",
+  "primary_manufacturer_guidance_sources": [
+    {
+      "url": "https://www.mclpcb.com/blog/bend-capabilities/",
+      "claim": "Dynamic flex typically one layer, sometimes two; about100 times finished thickness minimum bend radius."
+    },
+    {
+      "url": "https://www.minco.com/wp-content/uploads/Minco-Flex-Circuits-Design-Guide-2019.pdf",
+      "claim": "Singlelayer for dynamic flex; rolling vs bend-to-install and cycle count matter."
+    },
+    {
+      "url": "https://blog.epectec.com/tips-for-designing-flex-circuits-for-medical-applications-q-and-a",
+      "claim": "Example thin1layer1/3oz construction64um; needs real stack-dependent design."
+    }
+  ],
+  "guideline_not_universal_material_or_standard_guarantee": true,
+  "inside_radius_interpretation_is_project_conservative_screen": true,
+  "sampled_neutral_radius_mm": 1.5442732768926752,
+  "proposed_finished_thickness_mm": 0.1,
+  "project_inside_radius_mm": 1.4942732768926752,
+  "inside_radius_to_thickness_ratio": 14.942732768926751,
+  "manufacturer_starting_factor": 100.0,
+  "maximum_total_thickness_at_fixed_neutral_radius_mm_under_guideline": 0.015365903252663436,
+  "example64um_stack_screen_inside_radius_mm": 6.4,
+  "minimum_neutral_radius_for_current100um_screen_mm": 10.05,
+  "stack_reduction_not_selected_or_production_qualified": true,
+  "actual_copper_centerline_strain_cycle_life_and_temperature_tests": false,
+  "alternate_serialized_camera_link_not_selected": true,
+  "area_credit_applied_mm2": 0,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/screen_camera_flex_material.py": "7ee98a9b0d1af9ac9afff9a880171068df5c4995d7cb83b8e4ba7d5ed91bf4bf",
+    "hardware/v10/research/dynamic-flex-spiral/screen.json": "32a2f23b270da5c3b81a51093fb598b94870f9933db1178580930a66432ff90e"
+  }
+}

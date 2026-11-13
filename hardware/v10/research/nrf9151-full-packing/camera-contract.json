@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-07",
+  "document_kind": "provisional manufacturer-facing camera interface and procurement request",
+  "status": "REQUEST_ONLY_NOT_ORDER_OR_MANUFACTURING_RELEASE",
+  "intended_use": "OV3660 DVP JPEG camera inside assistive wristband; cloud OCR of text at requested 100-250 mm working distances.",
+  "case_target_mm": {
+    "height": 47,
+    "width": 41,
+    "depth": 9.85
+  },
+  "candidate_family": "IADIY DCM3M120M7 with a manufacturer-approved custom FPC and selected reading-distance lens",
+  "exact_orderable_module_SKU": null,
+  "exact_lens_order_code": null,
+  "manufacturer_advertised_not_confirmed_for_requested_variant": {
+    "source": "iadiy_product",
+    "sensor": "OV3660",
+    "body_xy_mm": [
+      8.5,
+      8.5
+    ],
+    "catalogue_length_options_mm": [
+      21,
+      75
+    ],
+    "connector_positions": 24,
+    "pitch_mm": 0.5,
+    "core_V": 1.5,
+    "analog_V": 2.8,
+    "io_options_V": [
+      1.8,
+      2.8
+    ],
+    "operating_current_mA_without_rail_breakdown": 98,
+    "custom_FPC_length_and_pin_arrangement_advertised": true,
+    "advertised_customization_does_not_confirm_this_request": true
+  },
+  "connector": {
+    "manufacturer": "Molex",
+    "part": "5034802400",
+    "positions": 24,
+    "pitch_mm": 0.5,
+    "contact": "dual top and bottom",
+    "closed_height_nominal_mm": 1.0,
+    "guaranteed_mounted_maximum_height_mm": null,
+    "source": "molex_current_customer_drawing"
+  },
+  "molex_FPC_recommendations_mm": {
+    "source": "molex_current_customer_drawing",
+    "applicability": "24-circuit FPC; do not substitute the separate FFC recommendation",
+    "tail_width_nominal": 12.5,
+    "tail_width_tolerance_plus_minus": 0.05,
+    "reinforced_thickness_nominal": 0.3,
+    "reinforced_thickness_tolerance_plus_minus": 0.05,
+    "contact_finger_width_nominal": 0.35,
+    "contact_finger_width_tolerance_plus_minus": 0.03,
+    "exposed_contact_length_min": 2.0,
+    "stiffener_length_min": 3.0,
+    "stiffener_extension_past_exposed_contact_min": 0.5,
+    "tip_corner_radius": 0.3,
+    "preinsertion_confirmation_required_if_width_over": 12.52
+  },
+  "requested_FPC": {
+    "total_length_mm": null,
+    "shape": null,
+    "status": "TBD_AFTER_COMPLETE_PLACEMENT_AND_FPC_ROUTE_REVIEW",
+    "catalogue_21_mm_option_is_not_a_selected_final_length": true,
+    "tail_width_mm": {
+      "nominal": 12.5,
+      "tolerance_plus_minus": 0.02,
+      "basis": "PROJECT_REQUEST_TIGHTER_THAN_MOLEX_RECOMMENDATION_NOT_A_MANUFACTURER_QUOTE",
+      "supplier_acceptance": false
+    },
+    "other_tail_dimensions": "Meet molex_FPC_recommendations_mm and the complete current Molex FPC customer drawing; supplier must confirm tolerances and mating.",
+    "requested_finish": {
+      "gold_min_um": 0.1,
+      "nickel_underplate_um": [
+        1,
+        5
+      ],
+      "basis": "Molex FPC drawing recommendation",
+      "supplier_acceptance": false
+    },
+    "stiffener": "Supplier to confirm controlled material, adhesive, finished thickness and transition; Molex recommends polyimide reinforcement.",
+    "route_requirements": [
+      "Reserve continuous tail route in complete assembly; verify all component and case clearances.",
+      "Keep reinforced mating zone straight and parallel to the PCB.",
+      "Supplier to specify minimum static bend radius and no-bend zones; do not bend exposed contact or reinforced mating zone.",
+      "Verify actuator opening, insertion/tool access, assembly order and strain relief; the existing access strip is not a complete route."
+    ],
+    "minimum_static_bend_radius_mm": null,
+    "route_qualified": false
+  },
+  "logical_camera_pins": {
+    "1": null,
+    "2": "GND",
+    "3": "CAM_SDA_1V8",
+    "4": "CAM_AVDD",
+    "5": "CAM_SCL_1V8",
+    "6": "CAM_RESET_N_1V8",
+    "7": "CAM_VSYNC_1V8",
+    "8": "CAM_PWDN_1V8",
+    "9": "CAM_HREF_1V8",
+    "10": "CAM_DVDD",
+    "11": "CAM_DOVDD",
+    "12": "CAM_D7_1V8",
+    "13": "CAM_XCLK_1V8",
+    "14": "CAM_D6_1V8",
+    "15": "GND",
+    "16": "CAM_D5_1V8",
+    "17": "CAM_PCLK_1V8",
+    "18": "CAM_D4_1V8",
+    "19": "CAM_D0_1V8",
+    "20": "CAM_D3_1V8",
+    "21": "CAM_D1_1V8",
+    "22": "CAM_D2_1V8",
+    "23": null,
+    "24": null
+  },
+  "camera_to_socket": {
+    "1": "24",
+    "2": "23",
+    "3": "22",
+    "4": "21",
+    "5": "20",
+    "6": "19",
+    "7": "18",
+    "8": "17",
+    "9": "16",
+    "10": "15",
+    "11": "14",
+    "12": "13",
+    "13": "12",
+    "14": "11",
+    "15": "10",
+    "16": "9",
+    "17": "8",
+    "18": "7",
+    "19": "6",
+    "20": "5",
+    "21": "4",
+    "22": "3",
+    "23": "2",
+    "24": "1"
+  },
+  "pin_contract": {
+    "source_file": "hardware/v10/research/molex-camera-candidate/camera-interface.json",
+    "source_sha256": "90af7cd099b0a1fc2a467fb12d6fe2a933d72fbceb304279e67eddd6199725b3",
+    "orientation_exact_existing_text": "Lens-up, camera exposed fingers down, tail insertion toward-Y into connector+Y mouth; camera logical1 at right -> socket24. Derived nominal drawing orientation, not physical verification.",
+    "orientation_status": "CONDITIONAL_REQUEST_NOT_CONFIRMED_CAMERA_MATING",
+    "requested_orientation": "In the existing connector-local convention: lens up, exposed camera fingers down, tail toward -Y into the +Y connector mouth; logical camera pin 1 on the right, socket pin 24. Supplier drawing must show views and datums explicitly.",
+    "required_supplier_evidence": "Controlled front/back/side FPC drawing and net map linking camera logical pin to physical socket pad; verify continuity on sample before power-up.",
+    "null_pin_meaning": "Pins 1, 23 and 24 shall remain NC; no ground, strobe, autofocus power or other function may be substituted without a design revision.",
+    "mechanical_nails": "Remain electrically floating as in the existing Molex candidate; no camera signal or ground assignment is inferred."
+  },
+  "electrical_request": {
+    "sensor": "OV3660",
+    "output": "8-bit DVP with sensor JPEG compression",
+    "rail_V": {
+      "CAM_AVDD": 2.8,
+      "CAM_DVDD": 1.5,
+      "CAM_DOVDD": 1.8
+    },
+    "supplier_confirmed": false,
+    "required_confirmations": [
+      "Module supports 1.8 V IO on every DVP/SCCB/control pin, including any onboard pull-ups.",
+      "Document internal regulator wiring/configuration and external 1.5 V DVDD compatibility; no contention with an enabled internal supply.",
+      "Confirm RESET/PWDN polarity and unpowered pin behavior; provide rail sequencing, reset and clock timing limits.",
+      "Provide steady, capture and startup/inrush current per rail with duration and test conditions, plus standby/off leakage.",
+      "Confirm clock and output timing against the selected ESP32 camera profile, JPEG capture mode and 1600x1200 operation."
+    ],
+    "quoted_98_mA_is_not_a_per_rail_power_budget": true
+  },
+  "mechanical_and_optical_request": {
+    "complete_module_max_height_including_tolerance_mm": 5.15,
+    "height_basis": "PROJECT_LOCAL_CEILING_ONLY: lid underside 8.85 minus PCB top 3.20 minus assumed mount 0.20 minus proposed clearance 0.30 mm; current full assembly fit, manufacturing tolerance and lid deformation remain unproven.",
+    "supplier_height_acceptance": false,
+    "body_max_xy_mm": null,
+    "body_limit_status": "TBD with selected lens/module controlled maximum outline and complete placement; do not use the generic 8 mm drawing as IADIY body proof.",
+    "requested_focus_distance_mm": [
+      100,
+      250
+    ],
+    "focus_and_OCR_performance_verified": false,
+    "lens_FOV_and_order_code": "TBD; reconcile catalogue diagonal 80 degrees and drawing 65 degree notation. Confirm axis, distortion, focus and window effects."
+  },
+  "unresolved_source_conflicts": [
+    {
+      "item": "body outline",
+      "iadiy_product": "8.5 x 8.5 mm",
+      "iadiy_pdf_extracted": "8 x 8 mm",
+      "resolution": "Controlled selected module drawing required."
+    },
+    {
+      "item": "IO rail",
+      "iadiy_product": "1.8 V or 2.8 V",
+      "iadiy_pdf_extracted": "Pin 11 labelled DOVDD2.8V",
+      "resolution": "Written variant-specific 1.8 V IO and onboard circuit confirmation required."
+    },
+    {
+      "item": "resolution",
+      "iadiy_pdf_extracted": "1280 x 800 in one table, 2048 x 1536 elsewhere",
+      "resolution": "Confirm OV3660 die, JPEG formats and supported resolutions for exact SKU."
+    },
+    {
+      "item": "optics",
+      "iadiy_pdf_extracted": "80 degrees diagonal specification versus 65 degree drawing notation",
+      "resolution": "Selected lens code and controlled axis-specific FOV/focus specification required."
+    },
+    {
+      "item": "tail finger width",
+      "generic_ov3660_drawing": "0.30 mm nominal",
+      "molex_recommendation": "0.35 +/- 0.03 mm for FPC",
+      "resolution": "This is a generic Seeed-drawing mismatch, not a proven IADIY mismatch. Require controlled custom tail geometry."
+    }
+  ],
+  "acceptance_evidence_required": [
+    "Manufacturer confirms exact order code, lens option, custom FPC drawing revision and complete module maximum dimensions.",
+    "Camera-tail-to-Molex mating confirmed for actual material, plating and dimension tolerances; signed pin/contact orientation mapping.",
+    "Complete PCB/case placement, tail route, mating access and strain relief checked against controlled drawings.",
+    "Sample continuity, insulation, rail sequencing/current and image capture tests pass before unrestricted power-up/use.",
+    "Reading-distance focus/OCR, thermal behavior, repeated assembly and wearable motion/strain tests completed."
+  ],
+  "sources": {
+    "molex_current_customer_drawing": {
+      "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/503/503480/5034802400_sd.pdf",
+      "document": "SD-503480-001 PSD 001 J1",
+      "release_date": "2024-04-10",
+      "authority": "Molex manufacturer customer drawing",
+      "review_method": "Web text read; current J1 image not visually inspected. Existing local rev J drawing review is separate evidence."
+    },
+    "iadiy_product": {
+      "url": "https://ca.iadiy.com/dvp-esp32-camera-module-ov3660",
+      "authority": "IADIY manufacturer regional product page",
+      "review_method": "Web text read; advertised options are not controlled order confirmation."
+    },
+    "iadiy_pdf": {
+      "url": "https://www.iadiy.com/image/catalog/IADIY/products/camera-module/fpc-dvp-camera-module/DCM3M120M7/fpc-dvp-camera-sensor-module-DCM3M120M7.pdf?_t=1744598574",
+      "document": "DCM3M120M7 ver. 0.9",
+      "authority": "IADIY manufacturer module document",
+      "review_method": "Web text/search extraction only. PDF screenshot returned no inspectable image; direct download failed DNS. Drawing geometry not visually qualified."
+    },
+    "generic_ov3660_drawing": {
+      "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf",
+      "authority": "Seeed Studio hosted module specification",
+      "review_method": "Earlier local drawing review retained in molex-camera-candidate provenance; not proof that IADIY uses this tail."
+    }
+  },
+  "supplier_contact_sent": false,
+  "purchase_placed": false,
+  "manufacturer_request_accepted": false,
+  "physical_test": false,
+  "full_fit_proven": false,
+  "manufacturing_ready": false,
+  "active_hardware_or_firmware_changed": false
+}

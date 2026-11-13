@@ -1,0 +1,21 @@
+{
+  "scope": "3 intentional native corruptions rejected; original board unchanged",
+  "cases": [
+    {
+      "case": "missing_C202",
+      "rejected": true,
+      "last_error": "AssertionError"
+    },
+    {
+      "case": "C201_wrong_net",
+      "rejected": true,
+      "last_error": "AssertionError: C201"
+    },
+    {
+      "case": "C201_displaced",
+      "rejected": true,
+      "last_error": "AssertionError: ('C201', [36807.0, 15122.0, 38357.0, 17772.0], [35805, 15120, 37359, 17774])"
+    }
+  ],
+  "board_sha256": "e34ca11ab19b288d177555921d4fbea9db4b8443bf37ccecafa23ce3cbfb98cd"
+}

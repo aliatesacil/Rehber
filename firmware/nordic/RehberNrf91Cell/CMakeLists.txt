@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21.0)
+list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(rehber_nrf91_cell)
+target_sources(app PRIVATE src/main.c src/cell.c ../RehberNrf91/src/protocol.c)
+target_include_directories(app PRIVATE ../RehberNrf91Nav/src ../RehberNrf91/src ../../protocol)
+target_compile_options(app PRIVATE -Wall -Wextra -Werror)

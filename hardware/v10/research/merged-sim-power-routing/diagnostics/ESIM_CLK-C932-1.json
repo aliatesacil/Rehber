@@ -1,0 +1,155 @@
+{
+  "status": "SAVED_PARTIAL_ENDPOINT_CUTSET_SCREEN",
+  "failure": {
+    "net": "ESIM_CLK",
+    "target": "C932.1",
+    "search_state": "NO_PATH",
+    "route_order": [
+      "NRF_MAIN_CT",
+      "NRF_MAIN_QOD",
+      "NRF_MAIN_3V8",
+      "ESIM_RST",
+      "ESIM_IO",
+      "ESIM_CLK",
+      "SIM_1V8",
+      "NRF_MAIN_REQ",
+      "NRF_MAIN_PG",
+      "PRE_3V8"
+    ],
+    "global_infeasibility_claim": false
+  },
+  "endpoint_mm": [
+    4.275,
+    3.75
+  ],
+  "native_layer": "In2.Cu",
+  "source_layer_reachable_grid_cells": 68830,
+  "source_island_bounds_mm": [
+    [
+      3.125,
+      0.6000000000000001
+    ],
+    [
+      15.4,
+      5.4
+    ]
+  ],
+  "available_new_core_landing_count": 36957,
+  "first20_core_landings": [
+    [
+      3.45,
+      4.15
+    ],
+    [
+      3.45,
+      4.175
+    ],
+    [
+      3.45,
+      4.2
+    ],
+    [
+      3.45,
+      4.2250000000000005
+    ],
+    [
+      3.45,
+      4.25
+    ],
+    [
+      3.45,
+      4.45
+    ],
+    [
+      3.45,
+      4.4750000000000005
+    ],
+    [
+      3.45,
+      4.5
+    ],
+    [
+      3.45,
+      4.525
+    ],
+    [
+      3.475,
+      4.15
+    ],
+    [
+      3.475,
+      4.175
+    ],
+    [
+      3.475,
+      4.2
+    ],
+    [
+      3.475,
+      4.2250000000000005
+    ],
+    [
+      3.475,
+      4.25
+    ],
+    [
+      3.475,
+      4.275
+    ],
+    [
+      3.475,
+      4.3
+    ],
+    [
+      3.475,
+      4.325
+    ],
+    [
+      3.475,
+      4.3500000000000005
+    ],
+    [
+      3.475,
+      4.375
+    ],
+    [
+      3.475,
+      4.4
+    ]
+  ],
+  "existing_same_net_layer_transitions_in_island": [
+    [
+      4.275,
+      3.75,
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      14.850000000000001,
+      3.625,
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ]
+  ],
+  "candidate_CLK_4p275_4p35": {
+    "trace_point_blocked": false,
+    "core_point_blocked": true
+  },
+  "source_sha256": {
+    "scripts/diagnose_merged_sim_power_v44.py": "0960df3fa5c67858d978b86bcd25781d8b0b416af76978c251122f669c7a4119",
+    "hardware/v10/research/merged-sim-power-routing/diagnostics/router-6b470caeeab1.py": "6b470caeeab137d88d8c9df0a057940773058fe9debf7188e27fd3e4fa8dffce",
+    "hardware/v10/research/merged-sim-power-routing/attempt-last-partial.kicad_pcb": "469ea1686698fe280c64374b36dd851f39ab2b21f71eef1aefc8320a2cff0604",
+    "hardware/v10/research/merged-sim-power-routing/attempt-last-failure.json": "35bf5b2ac150a49ba3ff644e8b8ca9629546936f5ba3d9c4f0038c2ca9a15e1c"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

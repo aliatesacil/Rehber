@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-04",
+  "scope": "GNSS UTC qualifier integrated with existing receiver and USB n diagnostic; modem RTC integration remains incomplete",
+  "utc_scenarios": 40,
+  "independent_Gregorian_dates": 36525,
+  "existing_GNSS_scenarios": 40,
+  "GNSS_UART_scenarios": 16,
+  "host_sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer"
+  ],
+  "target_profiles": [
+    "ESP32-S3 default4MB",
+    "PICO1-N8R2 8MB Quad2MBPSRAM"
+  ],
+  "synthetic_APN_OCR_build_passed": true,
+  "modem_clock_written": false,
+  "UTC_time_authenticated_by_firmware": false,
+  "physical_test": false,
+  "full_goal_complete": false,
+  "initial_build_failure": {
+    "terminal": true,
+    "cause": "Pillow not present in default python for HTTP test fixture",
+    "resolution": "Existing REHBER_SERVICE_PYTHON override points to installed Pillow runtime; rerun passed"
+  },
+  "source_sha256": {
+    "firmware/RehberV10/GnssUtc.h": "5ddfc323fc25a899d91a013075e2c2a1afc1901eb0986d2d309ebac9c7028514",
+    "firmware/RehberV10/GnssPosition.h": "8942feaf48fa8c790b7d9d2444ed3b36a5c886c2b2521182b2d2350a439ee387",
+    "firmware/RehberV10/GnssReceiver.h": "d36cd534db98713a53428f7ab07a28abdf3d6056e72cd25149a364ea3987c379",
+    "firmware/RehberV10/RehberV10.ino": "645b6fe88600c9dfed9dce17d73053ad8a513a3fb9917aa42f7990f56b0a9c1c",
+    "tests/gnss_utc_v10_test.cpp": "582fd21eb9bc72da7b67221f56aa3e920438e8973cda555b4de6818286b9afca",
+    "scripts/build_v10_firmware.sh": "f5b67d873cc5307f57b90459895823e9bafd8d492219400adef96cb2380f0295",
+    "scripts/build_v11_pico1_firmware.py": "589bf05c826052a5de175afb58e75f4034891cd81a79d1d5cca85f4275acbe20",
+    "hardware/v10/electrical/reports/gnss-utc-test.txt": "18fb8bb514339fbacffd5207d35368ccde7e5b5645c7dd2589332993e74ec369",
+    "hardware/v10/electrical/reports/gnss-receiver-test.txt": "ae56c6e9329bf806804ac76309c3813b704503d0a7beebf0ee95bf4d8c87c00e",
+    "hardware/v10/electrical/reports/gnss-uart-test.txt": "5f9eeac1853cd59e90b2ac55b85b2e7bceff94aa9fb52e0a77c4d02954654d8e",
+    "hardware/v10/electrical/reports/route-guidance-test.txt": "4ce72cbd00f988163b6c6fbfc7095168f2b245348f32e7d91def9b036e102387",
+    "hardware/v10/electrical/reports/target-build.json": "a9e30fb2550afc9431f492c336a027be4ceab4c64910dc5b942be64d56e21dde",
+    "hardware/v10/electrical/reports/pdp-target-build.json": "832f656d3855a75b46b64e6677f8a34b4269a7cdbf0fee7e255133ee227d549b",
+    "hardware/v10/research/pico1-candidate/firmware/reports/target-build.json": "74d1bd6967b6cfc463eb33d931b2b2fe74136eac256096fe1ba29ffe21e938c5"
+  },
+  "primary_sources": [
+    {
+      "url": "https://content.u-blox.com/sites/default/files/u-blox-M10-SPG-5.10_InterfaceDescription_UBX-21035062.pdf",
+      "document": "UBX-21035062 R03",
+      "sections": [
+        "1.2 protocol34.10",
+        "3.15.11 NAV-PVT UTC fields,flags2,authTime"
+      ]
+    },
+    {
+      "url": "https://quectel.com/content/uploads/2024/02/Quectel_EG800Q-EUEG915Q-NA_AT_Commands_Manual_V1.0.pdf",
+      "sections": [
+        "6.6 CTZU",
+        "10.2 CCLK"
+      ],
+      "use": "Planning next modem RTC step; no AT clock commands added yet"
+    }
+  ]
+}

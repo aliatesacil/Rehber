@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Preserve historical snapshots and append the new camera component evidence."""
+from pathlib import Path
+import hashlib,json,subprocess,sys,zipfile
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-power'
+subprocess.run([sys.executable,str(R/'scripts/package_v11_u575_baseline.py')],check=True)
+v=json.loads((O/'validation.json').read_text());files={O/'validation.json'}
+for stage in v['prior_manifest_names']+['stm32u575-camera-power']:
+ m=R/'hardware/v10/research'/stage/'validation.json';files.add(m);files.update(R/n for n in json.loads(m.read_text())['source_sha256'])
+for version,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v0.10-47x41x10p7-yerlesim.zip')]:
+ p=R/'release'/name
+ with zipfile.ZipFile(p,'a',zipfile.ZIP_DEFLATED) as z:
+  names=set(z.namelist())
+  for f in sorted(files):
+   rel=f.relative_to(R).as_posix()
+   assert not any(q in ['.gradle','.git','local.properties','.env','ConfigPrivate.h'] for q in f.relative_to(R).parts)
+   if rel in names:assert z.read(rel)==f.read_bytes(),rel
+   else:z.write(f,rel);names.add(rel)
+ (R/'release'/(version+'-SHA256SUMS')).write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+name+'\n')
+ print(name,'single-owner STM32 camera power/probe source and ARM firmware evidence and historical evidence included;full product incomplete')

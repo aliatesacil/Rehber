@@ -1,0 +1,57 @@
+{
+  "previous_turn_classification": "Progress:v16height/PWMstagecompletedandreviewed;fullgoalnotachieved.",
+  "requirements": [
+    {
+      "requirement": "Servo completely in mainbody",
+      "evidence_status": "NOMINAL_ENVELOPE_ONLY",
+      "source": "mechanical/v16-servo-spec/reports/servo-height-geometry.json",
+      "limitation": "Real mounting/output/wire/supplier tolerance notqualified."
+    },
+    {
+      "requirement": "Servo drives camera carrying cap",
+      "evidence_status": "INCOMPLETE",
+      "source": "hardware/v10/research/servo-spec-correction/torque-audit.json",
+      "limitation": "Actualdrive/cable/clutchlinkagemissing;unpoweredholdingnotqualified."
+    },
+    {
+      "requirement": "Camera moves with cap to aim",
+      "evidence_status": "SOURCE_AND_RIGID_CAD_ONLY",
+      "source": "hardware/v10/research/stm32u575-servo333/native-check.json",
+      "limitation": "READaim/step/capturelinked;actualHall/PWM/cameraFPCandcaptureunmeasured."
+    },
+    {
+      "requirement": "No handpinch through all poses",
+      "evidence_status": "CONTRADICTED_FOR_CURRENT_GUARD",
+      "source": "hardware/v10/research/servo-guard-interface/independent-check.json",
+      "limitation": "40positivecontacts;noendcaps/sealedclamps;noelasticselfcontact/forcequalification."
+    },
+    {
+      "requirement": "Durable guard andcap mechanism",
+      "evidence_status": "UNVERIFIED",
+      "source": "mechanical/v17-guard-interface/README.md",
+      "limitation": "Noelastomerfatigue/tear/bond/pinretention/drop/cycletest."
+    },
+    {
+      "requirement": "Low mass <=60g includingstrap",
+      "evidence_status": "UNVERIFIED_BUDGET_ONLY",
+      "source": "mechanical/v16-servo-spec/reports/servo-height-geometry.json",
+      "limitation": "57.2gbudget;noactualguard/collar/fullassemblymass."
+    },
+    {
+      "requirement": "Closed47x41x9.85,asymmetricstrap,batteryinside",
+      "evidence_status": "NOMINAL_CAD_PRESERVED",
+      "source": "mechanical/v16-servo-spec/rehber_servo_spec.scad",
+      "limitation": "Guardinclosedbodybbox;fullparts/tolerances/wiresnotqualified."
+    },
+    {
+      "requirement": "WholePCB/KiCadandsoftwareforstandaloneassistiveband",
+      "evidence_status": "INCOMPLETE",
+      "source": "hardware/v10/research/servo-nrf-pocket/validation.json",
+      "limitation": "Lowerboardnecessaryareadeficit161.32844mm2;all310placement/routingandOCR/audiointegrationincomplete."
+    }
+  ],
+  "next_mechanical_action": "Designfixedclosedhingeendshroudsandcontinuousguardcollarforpin/bearing/clutchtransitions;preservecamera/servo/BAT/fullPCBreservations;thenactualseriesclutchdriveandindependentpassiveholdqualification.",
+  "goal_complete": false,
+  "blocker_streak": 0,
+  "physical_test": false
+}

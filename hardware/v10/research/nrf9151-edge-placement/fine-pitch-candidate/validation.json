@@ -1,0 +1,54 @@
+{
+  "status": "CONDITIONAL_PROCESS_PROFILE_DRC_PASS_NOT_ROUTED",
+  "components": 78,
+  "DRC_violations": 0,
+  "unconnected": 205,
+  "default_clearance_mm": 0.2,
+  "edge_clearance_mm": 0.5,
+  "local_pad_clearance_mm": 0.15,
+  "local_refs": [
+    "U201",
+    "U2"
+  ],
+  "rule_severity_ignored": false,
+  "DRC_exclusions": 0,
+  "board_and_project_bytes_unchanged": true,
+  "intended_outer_copper": "1oz nominal35um; final fabricator stackup/acceptance required",
+  "fabricator_accepted": false,
+  "manufacturer_land_pattern_approval_claimed": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "sources": [
+    {
+      "url": "https://www.pcbway.com/pcb_prototype/PCB_Manufacturing_tolerances.html",
+      "basis": "Published0.1mm spacing capability and0.15mm-or-greater cost guidance; 1oz outer copper. This is a process target, not approval of this0.6mm six-layer design."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tps63811.pdf",
+      "basis": "YFF0015 board-layout example:0.4mm pitch,0.23mm exposed-metal diameter; nominal0.17mm gap, matching existingU2 geometry."
+    },
+    {
+      "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#custom_design_rules",
+      "basis": "memberOfFootprint targets pad children; no severity-ignore/exclusion used."
+    },
+    {
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-pico-1_datasheet_en.pdf",
+      "basis": "Device reference; existingU201 native pad gap measured0.15mm. This change does not establish supplier approval of the existing custom land pattern."
+    }
+  ],
+  "source_sha256": {
+    "scripts/prepare_v11_fine_pitch_rules.py": "3ebc485efb93651e5fb86228e214281e2c9963f58b41d712699b747906ef4275",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "hardware/v10/research/nrf9151-edge-placement/major-radio-diagnostic.kicad_pcb": "2250360511dbc131a05a8420fdfb991c7932fed3cf787bdd334f537acd6ed968",
+    "hardware/v10/research/nrf9151-edge-placement/major-radio-diagnostic.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-edge-placement/reports/native-major-check.json": "9f0ac90362de3e9c8ccfa0b7ca0252101e3af93d933f1d6b75561ce17e09b1d3",
+    "hardware/v10/research/nrf9151-edge-placement/fp-lib-table": "8a4e9e4a4a81ed5ffd3884a1e02752399e23cee82bec2165373f959ddc575d62"
+  },
+  "output_sha256": {
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/drc.json": "c5a6d0d8eb903feb2aa8918724381f7f40146523344bec0d1b7348143f3f6fb5",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/fp-lib-table": "f1020e108838ac54abd125222c7dc46a2f72c681144e81fb35738082d7398fcc",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/rehber-major-fine-pitch.kicad_pcb": "2250360511dbc131a05a8420fdfb991c7932fed3cf787bdd334f537acd6ed968",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/rehber-major-fine-pitch.kicad_dru": "14769ccfee29703a07c6cce2a50806857ef47a094a9c52c56e7d6a0b702afe6f",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/rehber-major-fine-pitch.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7"
+  }
+}

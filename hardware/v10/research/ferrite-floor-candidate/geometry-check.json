@@ -1,0 +1,114 @@
+{
+  "status": "OLD_FERRITE_CASE_COLLISION_REPRODUCED_LOCAL_RELIEF_SCREEN_PASSES_NOT_STRENGTH_PROOF",
+  "FB901_candidate_MPN": "BLM18SD220SN1D",
+  "reference_upper_body_mm": [
+    1.75,
+    0.95,
+    0.95
+  ],
+  "project_solder_height_mm": 0.15,
+  "project_part_XY_allowance_mm": 0.04,
+  "ferrite_swept_body_xyz_min_mm": [
+    24.665000000000006,
+    6.485000000000006,
+    0.86
+  ],
+  "ferrite_swept_size_mm": [
+    1.03,
+    1.83,
+    1.18
+  ],
+  "old_nominal_floor_penetration_mm": 0.14,
+  "proposed_floor_Z_mm": 0.7,
+  "project_floor_Z_allowance_mm": 0.04,
+  "nominal_relief_XY_bounds_mm": [
+    24.5,
+    6.3,
+    25.8,
+    8.5
+  ],
+  "relief_corner_radius_mm": 0.1,
+  "positive_STL_volume_tolerance_mm3": 2e-05,
+  "STL_duplicate_vertices_welded_for_watertight_check_volume_preserved": true,
+  "reported_positive_volume_precision_mm3": 1e-09,
+  "conditional_floor_gap_mm": 0.12,
+  "conditional_relief_left_gap_mm": 0.1250000000000071,
+  "conditional_relief_Y_gap_mm": 0.1450000000000058,
+  "nominal_polymer_thickness_over_bond_recess_mm": 0.26799999999999996,
+  "conditional_min_polymer_thickness_with_floor_and_recess_allowances_mm": 0.18799999999999994,
+  "thin_remaining_polymer_strength_creep_and_manufacture_NOT_verified": true,
+  "steel_and_adhesive_geometries_NOT_changed": true,
+  "relief_changes_local_floor_only": true,
+  "remaining_dielectric_coating_or_insulation_provision_NOT_qualified": true,
+  "catalog_and_project_allowances_NOT_supplier_assembly_acceptance": true,
+  "results": [
+    {
+      "probe": "old_case_collision",
+      "status": "EXPECTED_POSITIVE_VOLUME_WITNESS",
+      "volume_mm3": 0.085827
+    },
+    {
+      "probe": "relieved_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "relieved_case_worst_allowances",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "ferrite_RF",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "ferrite_servo",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "ferrite_battery",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "ferrite_health",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "removed_polymer",
+      "status": "EXPECTED_POSITIVE_VOLUME_WITNESS",
+      "volume_mm3": 0.328704616
+    },
+    {
+      "probe": "deepest_relief_steel_bond",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "existing_bank_RF_new_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    }
+  ],
+  "source_sha256": {
+    "hardware/v10/research/ferrite-floor-candidate/native-check.json": "3f76c39631d20ce2299546ccdcb0fd036c06926d307bf4edca77efc40de9c623",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v30-bank-clearance/bank_clearance.scad": "ecdd96caf230b5e2955615380f43814d7221a39403f488f34ab4e672cc68c437",
+    "mechanical/v31-ferrite-floor/ferrite_floor.scad": "203def231c9a1ca370f34878e04f6970fd2e716f31367978b416594e75991008",
+    "scripts/screen_ferrite_floor.py": "fd95d977c1464d87cc03620c39f2cc5ab1d3e7a0e3b209414c8ad48cdc8f34a9"
+  },
+  "full_fit_PI_mass_runtime_safe_actuation_health_NOT_verified": true,
+  "physical_test": false,
+  "goal_complete": false
+}

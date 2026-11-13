@@ -1,0 +1,19 @@
+{
+  "status": "OPEN_DRC_FINDINGS",
+  "native_subset_components": 33,
+  "violations": 13,
+  "unconnected": 91,
+  "violation_types": [
+    "copper_edge_clearance"
+  ],
+  "copper_to_edge_rule_mm": 0.5,
+  "geometry_audit_is_not_copper_DRC": true,
+  "finding": "The placement model reserves courtyards and opposite-face supports but does not yet enforce copper-to-Edge.Cuts constraints. The fixed STOP button SW202 has0.4mm copper clearance against a0.5mm project rule; simply packing more parts cannot correct that fixed interface. Correct board geometry/control placement or substantiate a fabricator-specific rule in an explicit new candidate; do not silently relax the existing rule.",
+  "full_fit_proven": false,
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-packing-extension/inline-radio-diagnostic.kicad_pcb": "0e8958c47ca95edb908c0d03e6c71186aada46f41a950ae6213fd486a496fcf0",
+    "hardware/v10/research/nrf9151-packing-extension/inline-radio-diagnostic.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-packing-extension/reports/inline-native-drc.json": "7464fa2e2ed91155af61a2b5a6281d3b03c12628b306b7e0526254993ffc3991",
+    "hardware/v10/research/nrf9151-packing-extension/reports/native-inline-check.json": "40c1095d282dd0102d3fd6bddfc1cdf7817eedd0906e407c0607fca58b92d2b0"
+  }
+}

@@ -1,0 +1,9 @@
+# Küçük kondansatör ön araştırması — devreye uygulanmadı
+
+10 Ekim 2026 tarihinde TDK birincil kaynakları kontrol edildi. Bu liste üretim veya elektriksel kabul değildir.
+
+- [C1005X5R1C225K050BC üretici sayfası](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X5R1C225K050BC): üretimde, 2,2 µF ±%10, 16 V, X5R, EIA 0402; gövde 1,00±0,05 × 0,50±0,05 × 0,50±0,05 mm. Önerilen lehim alanı PA=0,30–0,50, PB=0,35–0,45 ve PC=0,40–0,60 mm. Bu aşamada ESR veya bias alt sınırı kanıtlanmadı. Ürün sayfası karakteristik grafikleri garanti edilmiş özellikler olarak vermiyor. Önceki kamera LDO incelemesindeki lehim alanı referansı korunur; MCU çekirdek beslemesine kabul anlamına gelmez.
+- [C0603X5R1A104K030BC parça kaynağı](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1A104K030BC) ve [üretici karakteristik PDF bağlantısı](https://product.tdk.com/en/system/files?file=dam%2Fdoc%2Fproduct%2Fcapacitor%2Fceramic%2Fmlcc%2Fcharasheet%2Fc0603x5r1a104k030bc.pdf) arama dizininde bulundu; doğrudan açma bu turda başarısız oldu. Bu nedenle yeni parça boyutu/karakteristik/ayak izi kabul edilmedi.
+- [TDK GC11010030, Eylül 2026 teslim şartnamesi](https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/specification/mlccspec_commercial_general_midvoltage_en.pdf), 40 sayfa, üretici kaynağından açıldı. Genel C0603/C1005 ölçü ve gerilim/tolerans kodları var; tekil parçanın ESR/bias sınırının yerine geçmez.
+
+STM32U575 LDO çekirdek kondansatörleri için önceki ST incelemesindeki 2 × 2,2 µF, ±%20, en az 10 V, 3 MHz’de ESR <20 mΩ gereksinimi korunur. Genel ürün boyutu veya nominal kapasitesi bu koşulu tek başına karşılamaz. Küçük bir parça ancak gerekli tüm elektriksel özellikler ve montaj işlemi doğrulandıktan sonra ayrı tam devre adayında değerlendirilmelidir. Bu aşamada BOM, footprint veya kondansatör değeri değiştirilmedi.

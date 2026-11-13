@@ -1,0 +1,245 @@
+Reference,Value,Footprint,DNP,Notes
+U1,BQ25628RYKR,RehberPower:TI_RYK0018A_BQ25628_REVIEW,False,Requires qualified protected battery pack and charger profile; R_ARM omitted initially
+L1,1uH XGL3512-102MEC,RehberPower:Coilcraft_XGL3512,False,Manufacturer land; marked start lead1 to SW. 1.2mm max. Charge/system peak and thermal qualification pending.
+C1,47nF 10V,Capacitor_SMD:C_0402_1005Metric,False,Bootstrap capacitor; not to ground
+C2,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,False,
+C3,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,
+C4,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,
+C5,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,
+C6,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,
+C7,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,
+R1,3.01k 1%,Resistor_SMD:R_0402_1005Metric,False,"KILIM 2250..2750 Aohm; nominal 0.831A, maximum 0.923A including resistor -1%; external limit must remain enabled"
+R2,5.23k 1%,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF5231X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. With pack103AT-2 10k NTC and30.1k parallel; never replace NTC with fixed resistor. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF5231X"
+R3,30.1k 1%,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF3012X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF3012X"
+R4,100k,Resistor_SMD:R_0402_1005Metric,False,"Charging disabled when Q1 is off, including MCU reset"
+Q1,2N7002,Package_TO_SOT_SMD:SOT-23,False,Nexperia 2N7002 candidate; SOT23 max2.5x3.0x1.1mm lead/body envelope. RDSon not guaranteed at3.3V; CE sink/leakage across temperature and GPIO drive need qualification.
+R5,0R ARM / DNP,Resistor_SMD:R_0402_1005Metric,True,Do not populate until cell charge voltage/current/temperature profile and firmware watchdog behavior are qualified
+R6,100R,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF1000X candidate;0402,1%,0.1W. Generic land and assembly unqualified."
+R7,100k,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W. Gate pulldown; leakage/temperature qualification pending."
+R8,10k,Resistor_SMD:R_0402_1005Metric,False,
+R9,10k,Resistor_SMD:R_0402_1005Metric,False,
+J1,5V adapter pads,,False,Dedicated regulated 5V >=1A source; pogo contact geometry/input ESD and polarity protection pending
+J2,DF65-3P-1.7V(21),RehberPower:Hirose_DF65_3P_1p7V_REVIEW,False,"Candidate mate DF65-3S-1.7C +3x DF65-2428SCF, AWG24 power pair mandatory (4A; AWG26/28 only2.5A). Protected pack and NTC required; custom pinout, crimp, cable restraint, 0.6mm PCB and thermal qualification pending."
+SW1,B3U-1000P / Ship wake,RehberPower:Omron_B3U_1000P,False,"QON typical5V/250k gives20uA; minimum contact-load reference10uA/1V is not guaranteed lifetime. Recessed actuator,sealing and hardware wake/reset test pending."
+U2,TPS63811YFFR,RehberPower:TI_YFF0015_TPS63811,False,"I2C 0x75; both VOUT registers 0x50, CONTROL range=0; EN must be high to program"
+L2,0.47uH XFL4012-471MEC,RehberPower:Coilcraft_XFL4012,False,Manufacturer land;1.2mm max. Both ends switch; marked lead1 to LX1. Effective L/current/thermal qualification pending; not the TI reference XFL4015.
+C8,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,TPS63811 requires >=5uF effective including DC bias
+C9,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve
+C10,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve
+C11,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve
+C12,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,
+R10,100k,Resistor_SMD:R_0402_1005Metric,False,Converter disabled during GPIO high-impedance/reset
+U3,TPS22992RXPR,RehberPower:TI_RXP0008A_TPS22992,False,"VBIAS tied to PRE_3V8, NOT SYS: VIN must not exceed VBIAS. Standard TPS22992 has no S-variant short-circuit feature."
+C13,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,TI TPS22992 section11 recommends1uF in most cases; exact SKU/DC-bias and transient response must be qualified
+C14,4.7nF 50V C0G,Capacitor_SMD:C_0402_1005Metric,False,CT can reach15V: rated>=30V required. Slew candidate; VBIAS5V formula cannot qualify3.8V timing
+R11,100R,Resistor_SMD:R_0402_1005Metric,False,Controlled discharge resistor; verify pulse rating against total output capacitance
+R12,100k,Resistor_SMD:R_0402_1005Metric,False,Independent hardware load isolation during MCU reset
+R13,10k,Resistor_SMD:R_0402_1005Metric,False,PG is valid only while VBIAS is powered; firmware also requires valid ADC measurement
+C15,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured
+C16,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured
+C17,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured
+C18,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,
+U4,TPS62840DLCR,RehberPower:TI_DLC0008B_TPS62840,False,750mA rail for MCU/GNSS/camera only; audio and motors must use separate SYS-fed rails
+L3,2.2uH DFE201612E-2R2M=P2,RehberPower:Murata_DFE201612E,False,Manufacturer land; max2.2x1.8x1.2mm. Keep copper/vias out from under core except electrodes. Current/thermal/assembly qualification pending.
+R14,267k 1%,Resistor_SMD:R_0402_1005Metric,False,"TPS62840 DLC table: 3.3V setting, not interchangeable with TPS62842"
+C19,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,False,GRM155R61A475MEAAD reference candidate
+C20,22uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,Verify effective LC filter values per datasheet
+C21,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,
+R15,4.7k,Resistor_SMD:R_0402_1005Metric,False,"100kHz initial bus target; verify rise time before enabling faster bus. Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly unqualified."
+R16,4.7k,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly and bus rise time unqualified."
+R17,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required
+R18,47k 1%,Resistor_SMD:R_0402_1005Metric,False,
+C22,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values"
+R19,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required
+R20,47k 1%,Resistor_SMD:R_0402_1005Metric,False,
+C23,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values"
+R21,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required
+R22,47k 1%,Resistor_SMD:R_0402_1005Metric,False,
+C24,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values"
+C25,100nF 50V X7R,Capacitor_SMD:C_0402_1005Metric,False,"TDK C1005X7R1H104K050BB candidate;100nF +/-10%,50V,X7R,body1.00x0.50x0.50 +/-0.05mm. IPC0402 land vs TDK recommended land, DC-bias and assembly qualification pending"
+U101,TCA9539RTWR,RehberControl:TI_RTW0024B_TCA9539,,"Address 0x74; exact package maximum 4.15x4.15x0.8mm. Local PCB power,ground,MCU/charger I2C and MCU reset routed; peripheral outputs and full fit remain pending."
+R101,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R102,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R103,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R104,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R105,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R106,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R107,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R108,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R109,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R110,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R111,100k,Resistor_SMD:R_0402_1005Metric,,"Reset pulldown; Panasonic ERJ2RKF1003X candidate,0402,1%,0.1W; land/assembly and reset timing unqualified."
+R112,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R113,100k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+R114,10k,Resistor_SMD:R_0402_1005Metric,,Default bias; downstream domain isolation is required
+C101,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,
+C102,1uF 10V,Capacitor_SMD:C_0402_1005Metric,,
+U201,ESP32-S3FH4R2,RehberMCU:ESP32-S3FH4R2_QFN56_EP5p7_REVIEW,False,"4MB Quad flash + 2MB Quad PSRAM in package; pins28,30..35 intentionally externally NC"
+C201,10uF 10V,Capacitor_SMD:C_0402_1005Metric,False,Main supply bulk
+C202,100nF,Capacitor_SMD:C_0402_1005Metric,False,At pin20 RTC
+C203,100nF,Capacitor_SMD:C_0402_1005Metric,False,At pin46 CPU
+C204,100nF,Capacitor_SMD:C_0402_1005Metric,False,At pin55 VDDA
+C205,100nF,Capacitor_SMD:C_0402_1005Metric,False,At pin56 VDDA
+C206,10uF 10V,Capacitor_SMD:C_0402_1005Metric,False,RF burst bulk
+C207,1uF,Capacitor_SMD:C_0402_1005Metric,False,At pins2/3
+C208,100nF,Capacitor_SMD:C_0402_1005Metric,False,Internal memory rail
+C209,1uF,Capacitor_SMD:C_0402_1005Metric,False,Do not directly tie to MCU_3V3
+L201,2nH / >=500mA,Inductor_SMD:L_0402_1005Metric,False,Candidate value; exact part and RF validation pending
+U202,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,False,3.07V threshold; CT open gives nominal20ms release. DBV max1.45mm needs top-side placement.
+C210,100nF,Capacitor_SMD:C_0402_1005Metric,False,At supervisor pin6
+R201,10k,Resistor_SMD:R_0402_1005Metric,False,
+C211,1uF,Capacitor_SMD:C_0402_1005Metric,False,RC plus supervisor; validate discharge and power ramp
+R202,10k,Resistor_SMD:R_0402_1005Metric,False,
+Y201,ABM8-40.000MHZ-10-D1G-T,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,False,"40MHz CL10pF; ±10ppm initial, ±15ppm temperature. Frequency trim and full-temperature validation required."
+L202,24nH,Inductor_SMD:L_0402_1005Metric,False,Espressif starting value; exact part/tuning pending
+C212,15pF C0G,Capacitor_SMD:C_0402_1005Metric,False,CL10pF estimate assumes2.5pF stray; tune measured frequency
+C213,15pF C0G,Capacitor_SMD:C_0402_1005Metric,False,"Matching starting value, not qualified trim"
+R203,10k,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF1002X candidate,0402,1%,0.1W; land/assembly and boot timing unqualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1002X"
+R204,10k,Resistor_SMD:R_0402_1005Metric,False,Deterministic JTAG selection
+R205,10k,Resistor_SMD:R_0402_1005Metric,False,Download boot requires low when GPIO0 is low
+R206,100k,Resistor_SMD:R_0402_1005Metric,False,"GPIO45 strapping LOW; never high until boot completed and qualified charge profile. Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W; land/assembly unqualified."
+R207,100k,Resistor_SMD:R_0402_1005Metric,False,Motor control defaults off; local47k gate pulldown also provided on haptic sheet
+R208,100k,Resistor_SMD:R_0402_1005Metric,False,Motor control defaults off; local47k gate pulldown also provided on haptic sheet
+R209,10k,Resistor_SMD:R_0402_1005Metric,False,
+C214,100nF,Capacitor_SMD:C_0402_1005Metric,False,1ms nominal RC; software debounce still required for5ms switch bounce
+R230,330R 1%,Resistor_SMD:R_0402_1005Metric,False,"Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI."
+SW201,B3U-1000P / Read,RehberPower:Omron_B3U_1000P,False,"Top switch max1.75mm actuator height. Nominal0.32mA steady contact current; case actuator,seal,debounce and accessibility unqualified."
+R210,10k,Resistor_SMD:R_0402_1005Metric,False,
+C215,100nF,Capacitor_SMD:C_0402_1005Metric,False,1ms nominal RC; software debounce still required for5ms switch bounce
+R231,330R 1%,Resistor_SMD:R_0402_1005Metric,False,"Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI."
+SW202,B3U-1000P / Stop,RehberPower:Omron_B3U_1000P,False,"Top switch max1.75mm actuator height. Nominal0.32mA steady contact current; case actuator,seal,debounce and accessibility unqualified."
+R211,22R,Resistor_SMD:R_0402_1005Metric,False,Close to MCU; impedance routing and ESD stage pending
+R212,22R,Resistor_SMD:R_0402_1005Metric,False,Close to MCU
+C216,DNP RF tune,Capacitor_SMD:C_0402_1005Metric,True,RF match tuned with final antenna and enclosure
+L203,2nH RF tune,Inductor_SMD:L_0402_1005Metric,False,"Initial matching value, not qualified antenna match"
+C217,DNP RF tune,Capacitor_SMD:C_0402_1005Metric,True,Antenna-side shunt
+J202,2.4GHz antenna feed,,False,50ohm route and real antenna/coax attachment not yet designed
+U301,MIA-M10Q-00B,RehberGNSS:MIA_M10Q_SLGA53,False,3.3V VCC/V_IO switched together; VIO_SEL NC. UART only; reset/safeboot unused. Exact orderable suffix must be checked at procurement.
+R301,0R,Resistor_SMD:R_0402_1005Metric,False,Backup retained only while regulated3V3 remains on; never connect4.35V cell here
+C301,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,"Backup switchover bypass, short trace"
+C302,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At V_IO J4
+C303,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,False,At VCC B1; supply must tolerate100mA startup
+R302,0R,Resistor_SMD:R_0402_1005Metric,False,Future dual-band compatibility per manual
+R303,0R,Resistor_SMD:R_0402_1005Metric,False,Crystal-based variant compatibility per manual
+Y301,Q13FC1350000200 32.768kHz,RehberGNSS:Epson_FC135,False,"u-blox recommended RTC crystal; 7pF variant, no external load capacitors. Routing keepout under center required."
+C304,DNP RF shunt,Capacitor_SMD:C_0402_1005Metric,True,RF tuning reserve; placement near input
+R304,0R RF link,Resistor_SMD:R_0402_1005Metric,False,Series matching reserve. Additional SAW may be needed beside LTE; not qualified for co-location
+C305,DNP RF shunt,Capacitor_SMD:C_0402_1005Metric,True,Passive antenna matching reserve
+J301,U.FL-R-SMT-1(10),RehberGNSS:Hirose_UFL_R_SMT1_6Cu,False,"KiCad stock connector candidate. Passive antenna only, no DC bias. Mated height, cable strain and actual antenna remain unqualified."
+U302,TPS22992RXPR,RehberPower:TI_RXP0008A_TPS22992,False,"PG reports pass-FET gate readiness, NOT rail voltage. Standard part has no S-variant short-circuit limit."
+C306,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,At load-switch VIN/VBIAS
+C307,2.2nF 50V C0G,Capacitor_SMD:C_0402_1005Metric,False,CT can reach15V; manufacturer recommends>=30V rating. Validate ramp25..35000us/V at3.3V VBIAS;5V formula is not qualification.
+R305,100R,Resistor_SMD:R_0402_1005Metric,False,Quick discharge after IO isolated
+U303,TXU0202DTTR,RehberGNSS:TI_DTT0008A_TXU0202,False,A1->B1Y MCU TX; B2->A2Y receiver TX. OE low before ramp/off. VCC isolation and Ioff required.
+C308,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator VCCA
+C309,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator VCCB
+R306,100k,Resistor_SMD:R_0402_1005Metric,False,MCU RX idle high when isolated
+R307,100k,Resistor_SMD:R_0402_1005Metric,False,Receiver RX idle high referenced only to switched supply
+U401,MAX98357AETE+T,RehberAudio:MAX98357_T1633_4_EP1p23,False,"SYS supply2.5..5.5V required. I2S A variant, left channel,3dB gain. SD low for shutdown; no switched MCU3V3 audio load."
+C401,10uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At VDD7/8; effective capacitance under bias must be checked
+C402,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"At VDD7/8, short ground return"
+R401,2k,Resistor_SMD:R_0402_1005Metric,False,SD series resistance per datasheet when VDD may be below3.3V logic; existing R107100k pulls AMP_EN low on reset
+R402,100k 1%,Resistor_SMD:R_0402_1005Metric,False,3dB gain per table8; not TDM
+R403,33R,Resistor_SMD:R_0402_1005Metric,False,Place near MCU; validate edge rate
+R404,33R,Resistor_SMD:R_0402_1005Metric,False,Place near MCU
+R405,33R,Resistor_SMD:R_0402_1005Metric,False,Place near MCU
+LS401,CMS-150803-088S-X8,RehberAudio:SameSky_CMS150803_088S_X8_CONTACTS,False,"8ohm/.8W speaker,1.5g. BOTH terminals driven; neither is ground. No paste. Acoustic enclosure, spring preload and polarity orientation unqualified."
+U501,TPS7A0230PDBVR,Package_TO_SOT_SMD:SOT-23-5,False,Always-enabled3.0V/200mA LDO; independent of MCU3V3. DBV max1.45mm requires TOP placement; not lower1.4mm reserve.
+C501,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.
+C502,4.7uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.
+Q501,PMV20XNER,Package_TO_SOT_SMD:SOT-23,False,Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.
+R501,330R,Resistor_SMD:R_0402_1005Metric,False,GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed
+R502,47k,Resistor_SMD:R_0402_1005Metric,False,Local gate pulldown; MCU-side100k remains
+D501,"BAT54H,115",Diode_SMD:D_SOD-123F,False,Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.
+M501,307-105 / L,RehberHaptic:Motor_Lead_Termination_2Pads,False,OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.
+C503,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,Near motor cable termination; not a verified EMI filter
+Q502,PMV20XNER,Package_TO_SOT_SMD:SOT-23,False,Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.
+R503,330R,Resistor_SMD:R_0402_1005Metric,False,GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed
+R504,47k,Resistor_SMD:R_0402_1005Metric,False,Local gate pulldown; MCU-side100k remains
+D502,"BAT54H,115",Diode_SMD:D_SOD-123F,False,Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.
+M502,307-105 / R,RehberHaptic:Motor_Lead_Termination_2Pads,False,OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.
+C504,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,Near motor cable termination; not a verified EMI filter
+U601,EG800Q-EU,RehberLTE:EG800Q_LGA109_15p8x17p7,False,"3.3..4.3V,2A supply; NEVER direct4.35V cell. Unused/reserved pins NC. DTR/CTS/RTS NC: no host DTR sleep or hardware flow control in this draft."
+C601,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.
+C602,33pF C0G,Capacitor_SMD:C_0402_1005Metric,False,Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.
+C603,10pF C0G,Capacitor_SMD:C_0402_1005Metric,False,Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.
+C604,DNP RF shunt,Capacitor_SMD:C_0402_1005Metric,True,Final antenna matching measurement required
+R601,0R RF link,Resistor_SMD:R_0402_1005Metric,False,50ohm RF line; tune with final enclosure/wrist
+C605,DNP RF shunt,Capacitor_SMD:C_0402_1005Metric,True,Antenna-side tuning reserve
+J601,U.FL-R-SMT-1(10),RehberGNSS:Hirose_UFL_R_SMT1_6Cu,False,"Passive LTE antenna feed only. Antenna, coax bend, mated height and wrist performance unqualified."
+U602,TXU0202DTTR,RehberGNSS:TI_DTT0008A_TXU0202,False,"UART: A1->B1Y MCU TX, B2->A2Y modem TX. OE low during MCU ROM output, before ramp and shutdown."
+U603,TXU0102DTTR,RehberGNSS:TI_DTT0008A_TXU0202,False,"Dual A->B, opposite rail orientation to U602. OE may reference either supply per TI; Ioff/rail disconnect supported."
+C606,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator supply
+C607,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator1.8V supply; modem output max50mA
+C608,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator supply
+C609,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translator1.8V supply; modem output max50mA
+R602,100k,Resistor_SMD:R_0402_1005Metric,False,MCU RX idle high while isolated
+R603,100k,Resistor_SMD:R_0402_1005Metric,False,Modem RX idle high; no always-on3.3V pullup here
+R604,100k,Resistor_SMD:R_0402_1005Metric,False,Known low when translator output disabled; do not interpret as shutdown unless OE remained enabled
+R605,100k,Resistor_SMD:R_0402_1005Metric,False,Known low when translator output disabled; do not interpret as shutdown unless OE remained enabled
+Q601,PMV20XNER,Package_TO_SOT_SMD:SOT-23,False,Open-drain active-low control; gate=1 pulls modem pin low. G1 S2 D3. No3.3V pullup on module signal.
+R606,330R,Resistor_SMD:R_0402_1005Metric,False,Limit gate transient
+R607,47k,Resistor_SMD:R_0402_1005Metric,False,Released by default even if expander unpowered/reset
+Q602,PMV20XNER,Package_TO_SOT_SMD:SOT-23,False,Open-drain active-low control; gate=1 pulls modem pin low. G1 S2 D3. No3.3V pullup on module signal.
+R608,330R,Resistor_SMD:R_0402_1005Metric,False,Limit gate transient
+R609,47k,Resistor_SMD:R_0402_1005Metric,False,Released by default even if expander unpowered/reset
+C610,10nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"Quectel Fig10 reference filter. VBATstable>=30ms, on LOW>=500ms; off LOW>=650ms; reset requires coordinated RESET_N/PWRKEY per Fig16; not implemented by lifecycle driver."
+U604,ST4SIM-200M / provisioned SKU TBD,RehberLTE:ST_MFF2_6x5_ENGINEERING,False,MFF2 pin map (NOT ISO card-contact numbering). SGP.02 M2M: bootstrap/SM-SR/profile and Turkey acceptance NOT confirmed. No consumer QR assumption.
+R610,0R,Resistor_SMD:R_0402_1005Metric,False,Short trace; keep CLK away from IO and RF
+C611,33pF C0G,Capacitor_SMD:C_0402_1005Metric,False,Quectel reference RF filtering; verify activation/clock edge and total line capacitance
+R611,0R,Resistor_SMD:R_0402_1005Metric,False,Short trace; keep CLK away from IO and RF
+C612,33pF C0G,Capacitor_SMD:C_0402_1005Metric,False,Quectel reference RF filtering; verify activation/clock edge and total line capacitance
+R612,0R,Resistor_SMD:R_0402_1005Metric,False,Short trace; keep CLK away from IO and RF
+C613,33pF C0G,Capacitor_SMD:C_0402_1005Metric,False,Quectel reference RF filtering; verify activation/clock edge and total line capacitance
+R613,20k,Resistor_SMD:R_0402_1005Metric,False,ST Fig13 recommended I/O pull-up; modem-driven1.8/3.0V domain only
+C614,100nF 10V 10%,Capacitor_SMD:C_0402_1005Metric,False,At eUICC VCC; no MCU3V3 connection
+C615,680nF 10V 10%,Capacitor_SMD:C_0402_1005Metric,False,"PROVISIONAL deviation: nominal total.78uF, tolerance max.858uF before parasitics. Quectel<=1uF vs ST100n+1uF; supplier/activation validation REQUIRED. Not an approved replacement for ST recommendation."
+R614,0R service fit,Resistor_SMD:R_0402_1005Metric,True,"DNP in wearable use; populate only for factory USB service.90ohm pair, short matched stubs."
+R615,0R service fit,Resistor_SMD:R_0402_1005Metric,True,"DNP in wearable use; populate only for factory USB service.90ohm pair, short matched stubs."
+R616,4.7k,Resistor_SMD:R_0402_1005Metric,False,Quectel Fig18 service pull-low path; do not drive HIGH from fixture
+U701,TPS7A2018PDQNR,RehberCamera:TI_DQN0004A_TPS7A20,False,1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.
+C701,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At IN4; effective inputC>=1uF
+C702,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp"
+C703,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At FFC supply pin
+U702,TPS7A2028PDQNR,RehberCamera:TI_DQN0004A_TPS7A20,False,1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.
+C704,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At IN4; effective inputC>=1uF
+C705,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp"
+C706,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At FFC supply pin
+U703,TPS7A2013DQNR,RehberCamera:TI_DQN0004A_TPS7A20,False,1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.
+C707,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,At IN4; effective inputC>=1uF
+C708,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,False,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp"
+C709,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At FFC supply pin
+R701,10k,Resistor_SMD:R_0402_1005Metric,False,"13DQNR non-discharge variant:2.2uF*10k=22ms nominal; off dwell250ms candidate, not a measured discharge bound."
+U704,TXU0104RUTR,RehberCamera:TI_RUT0012A_TXU0104,False,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.
+C710,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCA1
+C711,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCB11
+U705,TXU0104RUTR,RehberCamera:TI_RUT0012A_TXU0104,False,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.
+C712,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCA1
+C713,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCB11
+U706,TXU0104RUTR,RehberCamera:TI_RUT0012A_TXU0104,False,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.
+C714,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCA1
+C715,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCB11
+R702,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R703,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R704,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R705,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R706,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R707,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R708,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R709,22R,Resistor_SMD:R_0402_1005Metric,False,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet."
+R710,22R,Resistor_SMD:R_0402_1005Metric,False,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins
+R711,22R,Resistor_SMD:R_0402_1005Metric,False,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins
+R712,22R,Resistor_SMD:R_0402_1005Metric,False,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins
+U707,TXU0104RUTR,RehberCamera:TI_RUT0012A_TXU0104,False,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.
+C716,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCA1
+C717,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At translatorVCCB11
+R713,22R,Resistor_SMD:R_0402_1005Metric,False,Clock source termination near U707; MCU must hold XCLK low before rail ramps and after stopping capture
+R714,47k,Resistor_SMD:R_0402_1005Metric,False,Standby while control outputs disabled
+R715,47k,Resistor_SMD:R_0402_1005Metric,False,Reset asserted while control outputs disabled
+R716,100k,Resistor_SMD:R_0402_1005Metric,False,Clock low when isolated
+U708,TCA9406DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,False,SCCB A1.8V/B3.3V; OE5.5V-tolerant. Enabled only when camera reset released. Internal10k pullups on both sides; existing host4.7k remains. Serialize shared I2C transactions.
+C718,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At TCA9406VCCA
+C719,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,At TCA9406VCCB
+R717,4.7k,Resistor_SMD:R_0402_1005Metric,False,Includes internal10k; verify rise time and aggregate low current with module pullups
+R718,4.7k,Resistor_SMD:R_0402_1005Metric,False,Includes internal10k; verify rise time and aggregate low current with module pullups
+J701,F32R-1A7H1-11024 / M0031,Connector_FFC-FPC:Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal,False,"24pin0.5mm bottom-contact,2mm-high. Stock KiCad candidate footprint; manufacturer drawing download403 prevented visual comparison. FPC contact side,pin1,flex bend,optical axis and lens focus NOT proven. Join AGND/DGND near connector."

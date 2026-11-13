@@ -1,0 +1,42 @@
+{
+  "retrieved": "2026-10-06",
+  "policy": "Manufacturer primary documentation and pinned local NCS3.2.4 headers; API use does not prove modem runtime behavior",
+  "sources": [
+    {
+      "url": "https://www.nordicsemi.com/Products/nRF9151/Download?lang=en",
+      "use": "modem firmware candidate2.0.4; not bundled or board tested"
+    },
+    {
+      "url": "https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/samples/net/https_client/README.html",
+      "use": "offline CA provisioning; implementation compared to pinned local sample"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/mob_termination_ctrl_status/cclk_nordic_set.html",
+      "use": "set UTC through proprietary CCLK"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/mob_termination_ctrl_status/cclk_read.html",
+      "use": "read calendar and timezone"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/nw_service/xnettime_set.html",
+      "use": "disable network clock changes"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/nw_service/xnettime_read.html",
+      "use": "optional SIB16 field; accept0 or0,0"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/nw_service/cereg_read.html",
+      "use": "optional cell fields and UICC90 failure"
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ref_at_commands_nrf91x1/page/ref/at_commands/packet_domain/cgdcont_set.html",
+      "use": "CID0/IPV4V6/APN"
+    },
+    {
+      "url": "https://github.com/nrfconnect/sdk-nrfxlib/blob/main/nrf_modem/include/nrf_socket.h",
+      "use": "primary API reference; actual build/test use pinned local SDK header hashes in reports/check.json"
+    }
+  ]
+}

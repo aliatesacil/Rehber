@@ -1,0 +1,88 @@
+{
+  "status": "PASS_LOCAL_AND_SEARCH_EVIDENCE_NOT_FULL_FIT",
+  "entries": 183,
+  "required_independent_RC": 128,
+  "geometry_and_pin_rules_unchanged": true,
+  "hard_pairs": [
+    [
+      "C201",
+      "C202"
+    ],
+    [
+      "C201",
+      "U201"
+    ],
+    [
+      "C202",
+      "U201"
+    ]
+  ],
+  "stages": [
+    {
+      "stage": "original_hint",
+      "overlaps": 55,
+      "area_mm2": 30.835174,
+      "score": 45.763324,
+      "hard_pair_overlaps": 1
+    },
+    {
+      "stage": "hard_seed",
+      "overlaps": 58,
+      "area_mm2": 33.732122,
+      "score": 49.479521999999996,
+      "hard_pair_overlaps": 0
+    },
+    {
+      "stage": "search",
+      "overlaps": 65,
+      "area_mm2": 25.820026,
+      "score": 43.14497600000001,
+      "hard_pair_overlaps": 0
+    }
+  ],
+  "native_gallery": [
+    {
+      "view": 0,
+      "footprints": 3,
+      "pin_nets_match": true,
+      "serialized_courts_match_full_model": true,
+      "functional_pad_offsets_match_within_half_um": true
+    },
+    {
+      "view": 1,
+      "footprints": 3,
+      "pin_nets_match": true,
+      "serialized_courts_match_full_model": true,
+      "functional_pad_offsets_match_within_half_um": true
+    },
+    {
+      "view": 2,
+      "footprints": 3,
+      "pin_nets_match": true,
+      "serialized_courts_match_full_model": true,
+      "functional_pad_offsets_match_within_half_um": true
+    }
+  ],
+  "projection_oracle_cases": 35280,
+  "negative_input_rejected": true,
+  "selected_U2_shape": "shape-7-7.5",
+  "functional_rules": 8,
+  "full_fit_proven": false,
+  "applied_to_main_board": false,
+  "source_sha256": {
+    "scripts/verify_v11_hard_clusters.py": "a7b78af381b66782cc8a955cd4ddeb4c3b2ceb98490ef7fdecd132c540f612c5",
+    "scripts/seed_v11_hard_clusters.py": "1f0a36ee964d2a0d058930ee50e444876e890c79da0e248c162e946d8feb8cfb",
+    "scripts/anneal_v11_hard_clusters.cpp": "623479d422e3b21926647919217181ffab0b35fa7ec7854e41ea45b0b3e6ada3",
+    "tests/placement/hard_clusters.cpp": "8c591dc2c184d8d4f514242ea4febaceb42659be25dc4810464a4cc2189fadf8",
+    "hardware/v10/research/hard-functional-clusters/projection-test.txt": "d914ffd68eaf9726b20e717f2b3951ef6bad547d6002c538a471ac9f634a3944",
+    "hardware/v10/research/hard-functional-clusters/input-guard-check.json": "aaed8d48a58b2587936fca048771678166a9bb6f461ef555e88ad1e13efca717",
+    "hardware/v10/research/hard-functional-clusters/seed-repair.json": "339847ccd7844f9a5b6d813c84248b0582886a6b09bcbef914063e356bc6d0c2",
+    "hardware/v10/research/hard-functional-clusters/native-cluster-check.json": "c282dfb0b969ce1ca9a154ee9df57a0b8e13539def8612f1bc9091047adeb715",
+    "hardware/v10/research/hard-functional-clusters/mcu-cluster-review.kicad_pcb": "b75a15bdd5215497ee7b9bf9e3c4cc820b88534aae1873c7463915399e15159b",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/full-manifest.json": "32387cd06ed86b00966856ced0630696690368cc3f4d5f71e9f22c011da5a80f",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/problem.json": "70693455c090eb11bbff761554733a5d7e67e39c6bea325b0dbbcf5231af7166",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/initial-hint.json": "d1bb80d3a368961d0f47e240d0ae69905f1f9a03d221fd25255b06e475b3746d",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/full-hint.json": "9d97f46b19ec9a7f4d4e8b42882791a0f793f822b6cb59dc896d9f2475fb0f5b",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/full-run.txt": "abfb1412ddb7610e2d0e713b908ffc3e688802b5f1ed9ccfac2fed9085103cfe"
+  }
+}

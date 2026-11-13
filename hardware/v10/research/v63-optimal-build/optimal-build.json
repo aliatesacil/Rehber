@@ -1,0 +1,309 @@
+{
+ "status": "V63_OPTIMAL_BUILD",
+ "budget_try_with_vat": 12250,
+ "weights": {
+  "read": 5,
+  "speech": 3,
+  "haptic": 4,
+  "nav": 4,
+  "health": 2,
+  "rugged": 3,
+  "battery": 3,
+  "quiet": 4
+ },
+ "selection": {
+  "host": {
+   "part": "ESP32-S3FH4R2 (4 MB flash, 2 MB PSRAM in package) + crystal + chip antenna",
+   "usd": 4.6,
+   "basis": "quote: LCSC 3.99 + est .6",
+   "note": "2 MB PSRAM holds a QXGA JPEG with double buffering; quad PSRAM leaves GPIO33-37 free"
+  },
+  "cellular": {
+   "part": "nRF9151 LTE-M/NB-IoT + GNSS SiP + ST4SIM-200M eSIM",
+   "usd": 23.65,
+   "basis": "quote 20.65 + est 3.0",
+   "note": "full feature set kept: no phone needed"
+  },
+  "gnss_lna": {
+   "part": "none (nRF9151 internal LNA)",
+   "usd": 0.0,
+   "basis": "-",
+   "note": ""
+  },
+  "modem_supply": {
+   "part": "nRF9151 straight from the battery",
+   "usd": 0.0,
+   "basis": "-",
+   "note": "modem may drop out in the last ~5-10 % of charge"
+  },
+  "antennas": {
+   "part": "generic LTE flex + GNSS chip antenna + u.FL",
+   "usd": 4.3,
+   "basis": "est",
+   "note": ""
+  },
+  "ppg": {
+   "part": "MAX30101 (red, IR, green)",
+   "usd": 11.7,
+   "basis": "quote: LCSC ref",
+   "note": "green LED kept for wrist heart rate under motion"
+  },
+  "accel": {
+   "part": "LIS2DW12",
+   "usd": 1.6,
+   "basis": "est",
+   "note": "1600 Hz mode needed for ERM calibration; wake on motion"
+  },
+  "erm": {
+   "part": "generic 3 V coin ERM (>= 11,000 rpm, tau <= 50 ms)",
+   "usd": 0.6,
+   "basis": "est",
+   "note": "tested spec: 0.4 % tone error after calibration"
+  },
+  "drum_driver": {
+   "part": "TMC2300 StealthChop",
+   "usd": 3.42,
+   "basis": "quote: DigiKey",
+   "note": "current-regulated sine microstepping: the v61 vibration model assumes it"
+  },
+  "angle": {
+   "part": "TMAG5273 3D Hall (I2C)",
+   "usd": 1.5,
+   "basis": "est",
+   "note": ""
+  },
+  "amp": {
+   "part": "MAX98357A I2S class-D (WLCSP/TQFN)",
+   "usd": 2.6,
+   "basis": "est",
+   "note": "NS4168 rejected: SOP-8 does not fit"
+  },
+  "speaker": {
+   "part": "LS401 waterproof micro speaker",
+   "usd": 3.0,
+   "basis": "est",
+   "note": ""
+  },
+  "battery": {
+   "part": "270 mAh LiPo with PCM + NTC (named cell maker)",
+   "usd": 6.0,
+   "basis": "est",
+   "note": "generic cells without documented PCM/NTC are excluded: wearable safety rule; BQ25628 TS input needs the NTC"
+  },
+  "vent": {
+   "part": "generic ePTFE adhesive vent",
+   "usd": 0.5,
+   "basis": "est",
+   "note": ""
+  },
+  "enclosure": {
+   "part": "in-house resin print + PC window + Al frame + cast silicone",
+   "usd": 8.0,
+   "basis": "est",
+   "note": ""
+  },
+  "camera": {
+   "part": "OV3660 + M5 FL2.9 lens, custom 6x6 mm module (sample)",
+   "usd": 30.0,
+   "basis": "est",
+   "note": "only module that fits the drum"
+  },
+  "fixed_parts": {
+   "part": "BQ25628, TPS63802, TPS62840, LDOs, load switches, logic/level shift, ERM FET, stepper, gel/V-rings, keys",
+   "usd": 17.9,
+   "basis": "est: v62 rows (5.3+4.0+1.5+0.4+2.5+3.0+1.2)",
+   "note": "common to every build"
+  }
+ },
+ "cost": {
+  "parts_usd": 119.37,
+  "fixed_usd": 68.0,
+  "customs_usd": 17.0,
+  "total_ex_vat_usd": 204.37,
+  "total_ex_vat_try": 10206,
+  "total_with_vat_try": 12247,
+  "headroom_try": 3
+ },
+ "score": 522,
+ "rejected_options": [
+  {
+   "pin_infeasible": true,
+   "violates": null,
+   "slot": "host",
+   "instead_of": "ESP32-S3FH4R2 (4 MB flash, 2 MB PSRAM in package) + crystal + chip antenna",
+   "option": "ESP32-S3R8 (8 MB octal PSRAM) + 8 MB flash",
+   "extra_try_with_vat": 48,
+   "score_change": 5,
+   "note": "octal PSRAM takes GPIO33-37: pin budget fails (checked below)"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "gnss_lna",
+   "instead_of": "none (nRF9151 internal LNA)",
+   "option": "SKY65943-11 GNSS LNA + SAW",
+   "extra_try_with_vat": 120,
+   "score_change": 8,
+   "note": "better fixes between buildings, where a blind walker needs them most"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "modem_supply",
+   "instead_of": "nRF9151 straight from the battery",
+   "option": "TPS63811 buck-boost modem rail",
+   "extra_try_with_vat": 132,
+   "score_change": 6,
+   "note": "full battery usable for LTE bursts"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "antennas",
+   "instead_of": "generic LTE flex + GNSS chip antenna + u.FL",
+   "option": "branded LTE flex (Molex/Taoglas class) + GNSS chip + u.FL",
+   "extra_try_with_vat": 210,
+   "score_change": 8,
+   "note": "documented efficiency on a small ground plane"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "ppg",
+   "instead_of": "MAX30101 (red, IR, green)",
+   "option": "MAX30102 (red, IR)",
+   "extra_try_with_vat": 84,
+   "score_change": -2,
+   "note": "dearer and no green LED: dominated"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "erm",
+   "instead_of": "generic 3 V coin ERM (>= 11,000 rpm, tau <= 50 ms)",
+   "option": "Precision Microdrives 307-105",
+   "extra_try_with_vat": 204,
+   "score_change": 10,
+   "note": "documented life and start voltage"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": "camera motion must not be felt (user requirement, v61 model)",
+   "slot": "drum_driver",
+   "instead_of": "TMC2300 StealthChop",
+   "option": "DRV8833 voltage-mode H-bridge",
+   "extra_try_with_vat": -169,
+   "score_change": -20,
+   "note": "coarser current ripple: camera motion may be felt"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "angle",
+   "instead_of": "TMAG5273 3D Hall (I2C)",
+   "option": "DRV5056 linear Hall (ADC)",
+   "extra_try_with_vat": -54,
+   "score_change": -10,
+   "note": "one axis; needs an ADC1 pin"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "speaker",
+   "instead_of": "LS401 waterproof micro speaker",
+   "option": "generic 10x15 micro speaker",
+   "extra_try_with_vat": -108,
+   "score_change": -12,
+   "note": "water sealing comes from the duct ePTFE acoustic membrane; louder distortion"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "vent",
+   "instead_of": "generic ePTFE adhesive vent",
+   "option": "Gore VE80510",
+   "extra_try_with_vat": 150,
+   "score_change": 9,
+   "note": "rated IP67 membrane"
+  },
+  {
+   "pin_infeasible": false,
+   "violates": null,
+   "slot": "enclosure",
+   "instead_of": "in-house resin print + PC window + Al frame + cast silicone",
+   "option": "MJF PA12 body from a service bureau (+ same window, frame, silicone)",
+   "extra_try_with_vat": 1199,
+   "score_change": 9,
+   "note": "tougher for drop tests"
+  }
+ ],
+ "pins": {
+  "map": {
+   "KEY_READ": 0,
+   "NRF_TXD": 1,
+   "KEY_STOP": 2,
+   "NRF_CTS": 3,
+   "CAM_D6": 4,
+   "NRF_RXD": 5,
+   "NRF_RESET": 6,
+   "CAM_HREF": 7,
+   "NRF_RTS": 8,
+   "NRF_EN": 9,
+   "CAM_PWR_EN": 10,
+   "I2S_DOUT": 11,
+   "I2S_LRCK": 12,
+   "I2S_BCLK": 13,
+   "TMC_UART": 14,
+   "I2C_SCL": 15,
+   "I2C_SDA": 16,
+   "IRQ_SHARED": 17,
+   "TMC_STEP": 18,
+   "USB_DM": 19,
+   "USB_DP": 20,
+   "TMC_DIR": 21,
+   "CAM_VSYNC": 33,
+   "CAM_XCLK": 34,
+   "CAM_SDA": 35,
+   "CAM_PWDN": 36,
+   "CAM_PCLK": 37,
+   "CAM_D7": 38,
+   "CAM_D5": 39,
+   "CAM_D1": 40,
+   "CAM_D3": 41,
+   "CAM_D2": 42,
+   "CAM_SCL": 44,
+   "ERM_PWM": 45,
+   "TMC_EN": 46,
+   "CAM_D4": 47,
+   "CAM_D0": 48
+  },
+  "free": [
+   43
+  ],
+  "strap_rules": {
+   "0": "high at boot (pull-up)",
+   "3": "JTAG source strap, floating ok",
+   "45": "low at boot (VDD_SPI 3.3 V)",
+   "46": "low at boot"
+  },
+  "rules": [
+   "GPIO26-32 = in-package flash/PSRAM",
+   "GPIO19/20 = USB (charging cradle data, firmware, debug)",
+   "wake sources on RTC GPIO 0-21",
+   "shared open-drain IRQ (MAX30101, LIS2DW12, TMAG5273, BQ25628 INT) -> read status registers",
+   "GPIO43 (ROM log TX at reset) left spare; GPIO44 not used for nRF/TMC links"
+  ]
+ },
+ "i2c": {
+  "main bus (I2C_SDA/SCL, 400 kHz)": {
+   "MAX30101": "0x57",
+   "LIS2DW12": "0x19",
+   "TMAG5273": "0x35",
+   "BQ25628": "0x6A"
+  },
+  "camera bus (CAM_SDA/SCL, SCCB)": {
+   "OV3660": "0x3C"
+  }
+ },
+ "physical_test": false
+}

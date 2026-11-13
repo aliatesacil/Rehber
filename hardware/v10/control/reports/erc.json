@@ -1,0 +1,120 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-03T00:07:59+0300",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/31122c65-b67a-5954-977f-4af6316ab184",
+            "violations": [
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'PWR_SCL'",
+                            "pos": {
+                                "x": 0.3937,
+                                "y": 0.7874
+                            },
+                            "uuid": "31aabf46-1f53-50a7-a781-9e1de7434b8d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                },
+                {
+                    "description": "Input pin not driven by any Output pins",
+                    "items": [
+                        {
+                            "description": "Symbol U101 Pin 19 [SCL, Input, Line]",
+                            "pos": {
+                                "x": 0.4318,
+                                "y": 0.7874
+                            },
+                            "uuid": "2cc7df6a-db64-4dc7-bb47-8704d37954ca"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_driven"
+                },
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'PWR_SDA'",
+                            "pos": {
+                                "x": 0.3937,
+                                "y": 0.8128
+                            },
+                            "uuid": "f79da052-4c3e-5c00-9e77-0fff7bc02203"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                },
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'MODEM_STATUS_3V3'",
+                            "pos": {
+                                "x": 0.8763,
+                                "y": 0.9017
+                            },
+                            "uuid": "f05b93d2-5841-51a5-a902-bcddbe0c4e91"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                },
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHG_INT'",
+                            "pos": {
+                                "x": 0.8763,
+                                "y": 0.9525
+                            },
+                            "uuid": "a2a5a79b-dfb9-5f52-b5c3-1f43d8e6ee47"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                },
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHG_STAT'",
+                            "pos": {
+                                "x": 0.8763,
+                                "y": 0.9779
+                            },
+                            "uuid": "66d7ffec-6f88-5e3b-ba13-bed4af04d64c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                },
+                {
+                    "description": "Global label not connected anywhere else in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'LTE_RI_3V3'",
+                            "pos": {
+                                "x": 0.8763,
+                                "y": 1.0033
+                            },
+                            "uuid": "f846672a-bd2e-52da-853e-1053f583b0df"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "global_label_dangling"
+                }
+            ]
+        }
+    ],
+    "source": "rehber-v10-control.kicad_sch"
+}

@@ -1,0 +1,152 @@
+{
+  "scope": "Isolated MCU supply andclock;242otherparts absent from gallery, retained in full design. Not full fit.",
+  "native_pairs": [
+    {
+      "from": "U201:54",
+      "to": "L202:1",
+      "net": "XTAL_P",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498001,
+      "actual_Euclidean_mm": 1.1691889488021172
+    },
+    {
+      "from": "L202:2",
+      "to": "Y201:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 5.564001,
+      "actual_Euclidean_mm": 4.724050366581732
+    },
+    {
+      "from": "U201:53",
+      "to": "Y201:3",
+      "net": "XTAL_N",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 5.266,
+      "actual_Euclidean_mm": 4.564729564826377
+    },
+    {
+      "from": "Y201:1",
+      "to": "C212:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498001,
+      "actual_Euclidean_mm": 1.4980000000003337
+    },
+    {
+      "from": "Y201:3",
+      "to": "C213:1",
+      "net": "XTAL_N",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498,
+      "actual_Euclidean_mm": 1.3886871497929256
+    },
+    {
+      "from": "U201:20",
+      "to": "C202:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498,
+      "actual_Euclidean_mm": 1.160367183265711
+    },
+    {
+      "from": "U201:46",
+      "to": "C203:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.114,
+      "actual_Euclidean_mm": 1.114
+    },
+    {
+      "from": "U201:55",
+      "to": "C204:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.998,
+      "actual_Euclidean_mm": 1.822414332691663
+    },
+    {
+      "from": "U201:56",
+      "to": "C205:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.998,
+      "actual_Euclidean_mm": 1.998
+    },
+    {
+      "from": "U201:2",
+      "to": "C207:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.1300000000000001,
+      "actual_Euclidean_mm": 1.114114895331716
+    },
+    {
+      "from": "U201:3",
+      "to": "C207:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.4980000000000002,
+      "actual_Euclidean_mm": 1.1783259311412952
+    },
+    {
+      "from": "U201:29",
+      "to": "C208:1",
+      "net": "MCU_VDD_SPI",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498,
+      "actual_Euclidean_mm": 1.498
+    },
+    {
+      "from": "U201:2",
+      "to": "C206:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 2.5980000000000003,
+      "actual_Euclidean_mm": 2.3845444009286134
+    },
+    {
+      "from": "U201:3",
+      "to": "C206:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 2.998,
+      "actual_Euclidean_mm": 2.7830292847902265
+    }
+  ],
+  "native_footprints": 12,
+  "native_geometry_values_nets_preserved": true,
+  "no_courtyard_overlap": true,
+  "clock_courtyard_gap_mm": 2.85,
+  "board_sha256": "8640f8f38bb712a9e0314e8fec7afc433f1ba0b33ea07ca3a29fa2080a9dd6d6",
+  "physical_test": false,
+  "full_fit_proven": false
+}

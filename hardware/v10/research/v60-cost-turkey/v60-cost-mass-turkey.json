@@ -1,0 +1,510 @@
+{
+  "status": "V60_CHEAPER_LIGHTER_AND_TURKEY_PRICE",
+  "cost": {
+    "v57_unit_usd": 102.96,
+    "v60_unit_usd": 82.1,
+    "saving_usd": 20.86,
+    "decisions": [
+      {
+        "decision": "remove ESP32-S3 camera bridge; OV3660 DVP straight to STM32U575 DCMI",
+        "removed": "ESP32-S3-PICO-1-N8R2 camera bridge",
+        "saving_usd": 3.8
+      },
+      {
+        "decision": "bridge level shifters/LDO share removed (TXU0104 x4, TCA9406, one LDO)",
+        "changed": "logic, level shifters, IO expander, mux (~19)",
+        "to": "logic, level shifters, IO expander, mux (~19)",
+        "saving_usd": 1.2
+      },
+      {
+        "decision": "moving camera card removed",
+        "changed": "4 small rigid cards (power, eSIM, health, camera)",
+        "to": "3 small rigid cards (power, eSIM, health)",
+        "saving_usd": 0.45
+      },
+      {
+        "decision": "dynamic camera flex removed (module FPC goes to the host)",
+        "changed": "flex circuits (camera dynamic + 3 static laps)",
+        "to": "flex circuits (3 static laps)",
+        "saving_usd": 1.0
+      },
+      {
+        "decision": "servo -> 6 mm coreless micro gearmotor with worm stage (self-locking)",
+        "changed": "AFRC D1015 Pro linear servo",
+        "to": "6 mm micro gearmotor + worm stage",
+        "saving_usd": 6.1
+      },
+      {
+        "decision": "MAX86141 + MAX32664 + SFH7016 + 2x VEMD8080 -> MAX30101 (algorithm on STM32)",
+        "changed": "MAX86141 optical AFE",
+        "to": "MAX30101 integrated PPG sensor",
+        "saving_usd": -0.84
+      },
+      {
+        "decision": "MAX32664 hub removed (algorithm on STM32)",
+        "removed": "MAX32664 sensor hub",
+        "saving_usd": 4.3
+      },
+      {
+        "decision": "discrete LED + photodiodes removed (inside MAX30101)",
+        "removed": "SFH7016 LED + VEMD8080 x2 photodiodes",
+        "saving_usd": 2.0
+      },
+      {
+        "decision": "STM32U575OIY6Q (2 MB) -> STM32U575OGY6Q (1 MB, same 786 KB SRAM)",
+        "changed": "STM32U575OIY6Q host MCU (2 MB)",
+        "to": "STM32U575OGY6Q host MCU (1 MB)",
+        "saving_usd": 1.5
+      },
+      {
+        "decision": "one Gore vent instead of two (drum does not pump air)",
+        "changed": "Gore VE80510 adhesive vents",
+        "to": "Gore VE80510 adhesive vents",
+        "saving_usd": 0.45
+      },
+      {
+        "decision": "steel cam/yoke/clutch spring removed; plates 0.2 mm anodised 5052 Al",
+        "changed": "316L etched plates, cam/yoke, clutch spring, screws",
+        "to": "anodised Al plates, worm wheel, screws",
+        "saving_usd": 0.25
+      },
+      {
+        "decision": "bellows mould -> keypad/wiper mould (smaller LSR tool)",
+        "changed": "LSR bellows/skin mould 6 k$ / 5k",
+        "to": "LSR keypad + wiper mould 4.5 k$ / 5k",
+        "saving_usd": 0.3
+      },
+      {
+        "decision": "SMT: ~85 fewer placements, one board fewer",
+        "changed": "SMT ~480 placements, 2 sides x 6 boards, X-ray for BGA/SiP",
+        "to": "SMT ~395 placements, 5 boards, X-ray for BGA/SiP",
+        "saving_usd": 0.8
+      }
+    ],
+    "rows": [
+      {
+        "group": "silicon",
+        "item": "nRF9151-LACA LTE-M/NB/GNSS SiP",
+        "qty": 1,
+        "unit_usd": 13.66,
+        "ext_usd": 13.66,
+        "basis": "quote: Avnet 1000+ NRF9151-LACA-R7"
+      },
+      {
+        "group": "silicon",
+        "item": "MAX30101 integrated PPG sensor",
+        "qty": 1,
+        "unit_usd": 6.0,
+        "ext_usd": 6.0,
+        "basis": "quote range: 5.34-6.87 USD @1k (aggregator listings for MAX30101EFD+T)"
+      },
+      {
+        "group": "optics/sensors",
+        "item": "OV3660 + iadiy M5 FL2.9 lens, custom 6x6 mm CCM (v58 drum)",
+        "qty": 1,
+        "unit_usd": 5.0,
+        "ext_usd": 5.0,
+        "basis": "est: lens quote 0.8 USD @1k (iadiy), sensor/PCB/assembly estimated"
+      },
+      {
+        "group": "silicon",
+        "item": "STM32U575OGY6Q host MCU (1 MB)",
+        "qty": 1,
+        "unit_usd": 5.0,
+        "ext_usd": 5.0,
+        "basis": "est: 4.47 USD @10k on ST eStore"
+      },
+      {
+        "group": "assembly",
+        "item": "SMT ~395 placements, 5 boards, X-ray for BGA/SiP",
+        "qty": 1,
+        "unit_usd": 4.2,
+        "ext_usd": 4.2,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "INA301, TMAG3001 x2, TMAG5273, MAX98357, SKY65943",
+        "qty": 1,
+        "unit_usd": 4.0,
+        "ext_usd": 4.0,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "LDOs x6, load switches x4, supervisors x4",
+        "qty": 1,
+        "unit_usd": 3.1,
+        "ext_usd": 3.1,
+        "basis": "est"
+      },
+      {
+        "group": "pcb",
+        "item": "flex circuits (3 static laps)",
+        "qty": 3,
+        "unit_usd": 1.0,
+        "ext_usd": 3.0,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "u.FL-class connectors + LTE/GNSS flex antennas",
+        "qty": 1,
+        "unit_usd": 2.8,
+        "ext_usd": 2.8,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "6 mm micro gearmotor + worm stage",
+        "qty": 1,
+        "unit_usd": 2.8,
+        "ext_usd": 2.8,
+        "basis": "est: retail 5.95 USD/pc (robotshop 6 mm planetary 47 RPM); 1k OEM price not quoted"
+      },
+      {
+        "group": "tooling",
+        "item": "PC body/carrier moulds 13 k$ / 5k",
+        "qty": 1,
+        "unit_usd": 2.6,
+        "ext_usd": 2.6,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "LiPo 270 mAh with PCM/NTC",
+        "qty": 1,
+        "unit_usd": 2.5,
+        "ext_usd": 2.5,
+        "basis": "est"
+      },
+      {
+        "group": "labour",
+        "item": "packaging + charger cradle",
+        "qty": 1,
+        "unit_usd": 2.5,
+        "ext_usd": 2.5,
+        "basis": "est"
+      },
+      {
+        "group": "passive",
+        "item": "~300 R/C 0201/0402 + 5 power inductors + ferrite",
+        "qty": 1,
+        "unit_usd": 2.4,
+        "ext_usd": 2.4,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "power ICs: TPS63811, TPS63802, TPS62840",
+        "qty": 1,
+        "unit_usd": 2.2,
+        "ext_usd": 2.2,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "307-105 haptic motors",
+        "qty": 2,
+        "unit_usd": 1.0,
+        "ext_usd": 2.0,
+        "basis": "est"
+      },
+      {
+        "group": "labour",
+        "item": "final assembly, bond/cure, IP leak test, RF/camera test (~10 min)",
+        "qty": 1,
+        "unit_usd": 1.8,
+        "ext_usd": 1.8,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "BQ25628 charger",
+        "qty": 1,
+        "unit_usd": 1.74,
+        "ext_usd": 1.74,
+        "basis": "quote: DigiKey 1000 cut tape"
+      },
+      {
+        "group": "silicon",
+        "item": "logic, level shifters, IO expander, mux (~19)",
+        "qty": 1,
+        "unit_usd": 1.7,
+        "ext_usd": 1.7,
+        "basis": "est: ~13 parts after bridge removal"
+      },
+      {
+        "group": "pcb",
+        "item": "3 small rigid cards (power, eSIM, health)",
+        "qty": 3,
+        "unit_usd": 0.45,
+        "ext_usd": 1.35,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "LS401 waterproof micro speaker",
+        "qty": 1,
+        "unit_usd": 1.2,
+        "ext_usd": 1.2,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "ST4SIM-200M eSIM (hardware only)",
+        "qty": 1,
+        "unit_usd": 1.0,
+        "ext_usd": 1.0,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "LIS2DW12 accelerometer",
+        "qty": 1,
+        "unit_usd": 0.9,
+        "ext_usd": 0.9,
+        "basis": "est"
+      },
+      {
+        "group": "pcb",
+        "item": "main 4-layer 0.6 mm FR-4 (~43x37 mm), standard vias",
+        "qty": 1,
+        "unit_usd": 0.9,
+        "ext_usd": 0.9,
+        "basis": "est: JLC-class 4L at 1k"
+      },
+      {
+        "group": "mechanical",
+        "item": "PC body shells + carrier + window (parts)",
+        "qty": 1,
+        "unit_usd": 0.9,
+        "ext_usd": 0.9,
+        "basis": "est"
+      },
+      {
+        "group": "mechanical",
+        "item": "adhesives, PORON foam, conformal coating",
+        "qty": 1,
+        "unit_usd": 0.9,
+        "ext_usd": 0.9,
+        "basis": "est"
+      },
+      {
+        "group": "tooling",
+        "item": "LSR keypad + wiper mould 4.5 k$ / 5k",
+        "qty": 1,
+        "unit_usd": 0.9,
+        "ext_usd": 0.9,
+        "basis": "est"
+      },
+      {
+        "group": "passive",
+        "item": "FETs, diodes, TVS, crystal",
+        "qty": 1,
+        "unit_usd": 0.8,
+        "ext_usd": 0.8,
+        "basis": "est"
+      },
+      {
+        "group": "tooling",
+        "item": "test fixtures (charge pogo, RF, camera) 4 k$ / 5k",
+        "qty": 1,
+        "unit_usd": 0.8,
+        "ext_usd": 0.8,
+        "basis": "est"
+      },
+      {
+        "group": "tooling",
+        "item": "strap mould 3 k$ / 5k",
+        "qty": 1,
+        "unit_usd": 0.6,
+        "ext_usd": 0.6,
+        "basis": "est"
+      },
+      {
+        "group": "strap",
+        "item": "LSR strap 55/130 mm + POM buckle",
+        "qty": 1,
+        "unit_usd": 0.55,
+        "ext_usd": 0.55,
+        "basis": "est"
+      },
+      {
+        "group": "mechanical",
+        "item": "anodised Al plates, worm wheel, screws",
+        "qty": 1,
+        "unit_usd": 0.55,
+        "ext_usd": 0.55,
+        "basis": "est"
+      },
+      {
+        "group": "electromech",
+        "item": "EVPBB1AAE000 tactile switches (READ, STOP)",
+        "qty": 2,
+        "unit_usd": 0.25,
+        "ext_usd": 0.5,
+        "basis": "est"
+      },
+      {
+        "group": "silicon",
+        "item": "DRV8837 H-bridge for the gearmotor",
+        "qty": 1,
+        "unit_usd": 0.45,
+        "ext_usd": 0.45,
+        "basis": "est"
+      },
+      {
+        "group": "mechanical",
+        "item": "Gore VE80510 adhesive vents",
+        "qty": 1,
+        "unit_usd": 0.45,
+        "ext_usd": 0.45,
+        "basis": "est"
+      },
+      {
+        "group": "mechanical",
+        "item": "LSR bellows + dual-key skin (part)",
+        "qty": 1,
+        "unit_usd": 0.35,
+        "ext_usd": 0.35,
+        "basis": "est"
+      }
+    ]
+  },
+  "mass": {
+    "v57_total_g": 34.88,
+    "changes": [
+      {
+        "item": "moving camera card + bridge parts removed",
+        "delta_g": -0.6,
+        "basis": "0.24 g PCB + ~0.35 g parts"
+      },
+      {
+        "item": "servo 1.5 g -> micro gearmotor + worm ~1.2 g",
+        "delta_g": -0.3,
+        "basis": "est"
+      },
+      {
+        "item": "old carrier/cam/yoke/bellows -> PC drum (~0.25 g)",
+        "delta_g": -0.384,
+        "basis": "CAD volumes of v57 parts vs drum estimate"
+      },
+      {
+        "item": "316L plates -> anodised 5052 Al (2.70 vs 7.95 g/cm3)",
+        "delta_g": -1.37,
+        "basis": "same plate volumes"
+      },
+      {
+        "item": "health optics -> MAX30101",
+        "delta_g": -0.05,
+        "basis": "est"
+      },
+      {
+        "item": "one vent instead of two",
+        "delta_g": -0.02,
+        "basis": "est"
+      }
+    ],
+    "strap_1p4mm_g": 7.33,
+    "body_g": 19.36,
+    "body_with_20pct_contingency_g": 23.23,
+    "v60_total_g": 30.56,
+    "limit_g": 60
+  },
+  "turkey": {
+    "fx_USD_TRY": 49.94,
+    "fx_date": "2026-11-01",
+    "labour": {
+      "min_wage_employer_cost_TRY_month": 39223,
+      "source": "2026 minimum wage gross 33,030 TL; employer cost with 5-point manufacturing SGK incentive 39,223 TL",
+      "loaded_USD_per_hour": 9.52
+    },
+    "one_time_USD": {
+      "injection moulds made in Turkey (PC case + drum, LSR keypad/wipers, LSR strap)": {
+        "usd": 26000,
+        "basis": "est: 1.4x the v57 China tooling (13k + 4.5k + 3k USD)"
+      },
+      "SMT programming, stencils, AOI/X-ray setup (Turkish EMS)": {
+        "usd": 2500,
+        "basis": "est"
+      },
+      "test fixtures: charge pogo, RF/cellular, camera, IP leak": {
+        "usd": 15000,
+        "basis": "est: includes a rented cellular tester / call-box time"
+      },
+      "CE/RED (RF, EMC, safety) + SAR for a wrist-worn transmitter": {
+        "usd": 19892,
+        "basis": "quote-range: DEKRA CE package from 13,800 EUR; SAR est 4,000 EUR"
+      },
+      "battery UN38.3 + IEC 62133 (cell supplier usually provides)": {
+        "usd": 3000,
+        "basis": "est"
+      },
+      "operator acceptance / GCF-class field tests (Turkcell, Vodafone TR, TT)": {
+        "usd": 16763,
+        "basis": "est: forum figure 10-20k EUR for GCF"
+      },
+      "GSMA TAC allocation + BTK/MCKS manufacturer registration": {
+        "usd": 2500,
+        "basis": "est: per-unit IMEI fee for manufacturers not confirmed"
+      }
+    },
+    "runs": [
+      {
+        "qty": 1000,
+        "parts_usd": 72.82,
+        "smt_usd": 6.72,
+        "assembly_test_usd": 1.9,
+        "packaging_usd": 2.5,
+        "variable_unit_usd": 86.46,
+        "one_time_total_usd": 102444,
+        "one_time_per_unit_usd": 102.44,
+        "factory_unit_usd": 188.91,
+        "factory_unit_TRY": 9434
+      },
+      {
+        "qty": 5000,
+        "parts_usd": 72.82,
+        "smt_usd": 6.72,
+        "assembly_test_usd": 1.9,
+        "packaging_usd": 2.5,
+        "variable_unit_usd": 86.46,
+        "one_time_total_usd": 102444,
+        "one_time_per_unit_usd": 20.49,
+        "factory_unit_usd": 106.95,
+        "factory_unit_TRY": 5341
+      }
+    ],
+    "retail": {
+      "1000": {
+        "ex_works_usd": 259.75,
+        "retail_ex_VAT_usd": 350.66,
+        "retail_with_KDV20_usd": 420.8,
+        "retail_with_KDV20_TRY": 21010.0
+      },
+      "5000": {
+        "ex_works_usd": 147.06,
+        "retail_ex_VAT_usd": 198.53,
+        "retail_with_KDV20_usd": 238.23,
+        "retail_with_KDV20_TRY": 11900.0
+      }
+    },
+    "service_costs_excluded": [
+      "cellular data plan (per month)",
+      "cloud OCR / speech service",
+      "firmware and app development (team NRE)"
+    ],
+    "tax_risks": [
+      "KDV 20 % on the consumer price (included above)",
+      "customs classification: if treated as a mobile phone (GTIP 8517.13) OeTV and the TRT share could apply; a smart wearable is normally 8517.62 -> obtain a binding tariff information (BTB) before launch",
+      "BTK IMEI registration fee for manufacturers is unconfirmed (individual import fee 54,258 TL is NOT the manufacturer fee)"
+    ],
+    "not_included": [
+      "company setup, certification consultant fees",
+      "marketing and sales",
+      "TUeBITAK/KOSGEB grants that may reduce the one-time costs"
+    ]
+  },
+  "physical_test": false
+}

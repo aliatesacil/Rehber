@@ -1,0 +1,154 @@
+{
+ "status": "V71_POC_BUDGET",
+ "date": "2026-11-06",
+ "limit_try_with_vat": 3000.0,
+ "items": [
+  {
+   "item": "ESP32-S3 N16R8 CAM board (OV2640 in the box)",
+   "qty": 1,
+   "unit_try": 786.4,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net, ESP32-S3 N16R8 OV2640 WiFi-Bluetooth Kamera Board",
+   "optional": false
+  },
+  {
+   "item": "SG90 9 g micro servo (drum +/-45 deg)",
+   "qty": 1,
+   "unit_try": 90.5,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net SG90 9G Servo Motor Mini (Robotistan 82.94)",
+   "optional": false
+  },
+  {
+   "item": "MT3608 boost module, 5 V for the servo",
+   "qty": 1,
+   "unit_try": 39.32,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net MT3608 2A",
+   "optional": false
+  },
+  {
+   "item": "PAM8403 class-D amp, 18.5 x 21.1 mm",
+   "qty": 1,
+   "unit_try": 16.56,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net PAM8403 HW-104",
+   "optional": false
+  },
+  {
+   "item": "TP4056 USB-C charger",
+   "qty": 1,
+   "unit_try": 17.01,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net",
+   "optional": false
+  },
+  {
+   "item": "LR9102 3.3 V 400 mA LDO",
+   "qty": 1,
+   "unit_try": 5.0,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net",
+   "optional": false
+  },
+  {
+   "item": "MPU6050 (GY-521) accelerometer",
+   "qty": 1,
+   "unit_try": 103.8,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net",
+   "optional": false
+  },
+  {
+   "item": "MAX30102 pulse / SpO2 module",
+   "qty": 1,
+   "unit_try": 103.44,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net (OUT OF STOCK on 2026-11-06)",
+   "optional": false
+  },
+  {
+   "item": "3.7 V 400 mAh LiPo, protection circuit, 35 x 25 x 5 mm",
+   "qty": 1,
+   "unit_try": 202.65,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net Power-Xtra 16406 (\"Devreli, Kablolu\")",
+   "optional": false
+  },
+  {
+   "item": "Pager vibration motor 6.7 x 14.5 mm, 14000 rpm at 3 V",
+   "qty": 1,
+   "unit_try": 27.83,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net Titresim Motoru (Tilt Motor)",
+   "optional": false
+  },
+  {
+   "item": "NEO-6M mini GPS module",
+   "qty": 1,
+   "unit_try": 411.35,
+   "store": "direnc.net",
+   "basis": "shop: direnc.net Neo-6m Arduino Shield Mini Gps Modulu (Robotistan GY-NEO6MV2 246.39, larger)",
+   "optional": true
+  },
+  {
+   "item": "Small parts: 2 tact keys, slide switch, MOSFET, Schottky, resistors, perfboard, wire, JST",
+   "qty": 1,
+   "unit_try": 120.0,
+   "store": "direnc.net",
+   "basis": "est",
+   "optional": false
+  },
+  {
+   "item": "OV2640 camera with 75 mm FPC + 15 mm 8 ohm speaker",
+   "qty": 1,
+   "unit_try": 450.0,
+   "store": "import (one small parcel)",
+   "basis": "est: ~7 USD goods+postage abroad, plus Turkish import tax (no duty-free limit since Feb 2026); range 300-600; not needed if the boxed camera already has a 75 mm cable",
+   "optional": false
+  },
+  {
+   "item": "4 M2 heat-set inserts + 4 M2 x 6 screws",
+   "qty": 1,
+   "unit_try": 50.0,
+   "store": "local",
+   "basis": "est",
+   "optional": false
+  },
+  {
+   "item": "3D-printed PETG case + hook-and-loop strap",
+   "qty": 1,
+   "unit_try": 100.0,
+   "store": "local",
+   "basis": "est",
+   "optional": false
+  }
+ ],
+ "with_gps": {
+  "total_try": 2523.86,
+  "direnc_order_try": 1923.86,
+  "shipping_try": 0.0,
+  "under_limit": true,
+  "margin_try": 476.14
+ },
+ "without_gps": {
+  "total_try": 2112.51,
+  "direnc_order_try": 1512.51,
+  "shipping_try": 0.0,
+  "under_limit": true,
+  "margin_try": 887.49
+ },
+ "shop_verified_try": 1803.86,
+ "estimated_try": 720.0,
+ "worst_case_with_gps_try": 2753.86,
+ "changes_from_v70": [
+  "AFRC D1602 (import, ~950 TL with tax) -> SG90 + MT3608 5 V boost (case v71: 70 mm long, servo hood on the lid)",
+  "MAX98357A I2S amp (not sold locally) -> PAM8403 analog amp fed by ESP32-S3 PDM/sigma-delta output + RC filter",
+  "ADXL345 (246-270 TL) -> MPU6050 (103.80 TL)",
+  "BN-180 GPS (not sold locally) -> NEO-6M mini",
+  "602030 LiPo -> 400 mAh 35 x 25 x 5 mm protected LiPo",
+  "coin ERM (second shop) -> pager ERM from the same shop"
+ ],
+ "physical_test": false,
+ "ordered": false
+}

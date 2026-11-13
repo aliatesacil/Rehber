@@ -1,0 +1,82 @@
+{
+  "scope": "Six CSG queries reproduce registration failures; positive tests are diagnostic, not product acceptance",
+  "CSG_checks": [
+    {
+      "ref": "SW201",
+      "query": "old_axis_to_board",
+      "intersection_volume_mm3": 0,
+      "conflict_expected": false
+    },
+    {
+      "ref": "SW201",
+      "query": "old_straight_path_to_battery",
+      "intersection_volume_mm3": 3.5317277955000006,
+      "conflict_expected": true
+    },
+    {
+      "ref": "SW201",
+      "query": "native_cap_to_window",
+      "intersection_volume_mm3": 0,
+      "conflict_expected": false
+    },
+    {
+      "ref": "SW202",
+      "query": "old_axis_to_board",
+      "intersection_volume_mm3": 0,
+      "conflict_expected": false
+    },
+    {
+      "ref": "SW202",
+      "query": "old_straight_path_to_battery",
+      "intersection_volume_mm3": 3.5316995399999986,
+      "conflict_expected": true
+    },
+    {
+      "ref": "SW202",
+      "query": "native_cap_to_window",
+      "intersection_volume_mm3": 1.9708650149999893,
+      "conflict_expected": true
+    }
+  ],
+  "meshes": {
+    "switches": {
+      "volume_mm3": 7.296000000000016,
+      "bounds_mm": [
+        [
+          18.877,
+          24.023,
+          3.2
+        ],
+        [
+          44.277,
+          36.831,
+          3.8
+        ]
+      ],
+      "sha256": "ecee9d6108b044423c64af8b145d2745e618eb1f860cb613430093e26dff45bb"
+    },
+    "direct_paths": {
+      "volume_mm3": 32.07154491199998,
+      "bounds_mm": [
+        [
+          17.977,
+          23.123,
+          3.8
+        ],
+        [
+          45.827,
+          38.381,
+          9.85
+        ]
+      ],
+      "sha256": "41376f595f520221f2ebfd76060f738c0d3e48a510651f07aea58796bc97f5e9"
+    }
+  },
+  "current_controls_qualified": false,
+  "source_sha256": {
+    "mechanical/v11/button-interface/check.json": "6839420ec3613a6ebfb82512d3ced69d6b3612bcec3b77570fed88f43a21209e",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "scripts/check_v11_button_solids.py": "559e338a5300f0fc4dbb67f73f93337cf164e4728c15f98fe15a58b2c14927cb"
+  }
+}

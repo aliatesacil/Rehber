@@ -1,0 +1,100 @@
+{
+  "checked_on": "2026-10-24",
+  "source": "https://www.ti.com/lit/ds/symlink/tmag3001.pdf",
+  "document": "SLYS053C, May2025; YBG0006 drawing4224328/A",
+  "source_PDF_SHA256": "c7fd54098bb2b096a273f891314829731ddcef75538bdde3bb32d06d40f818a1",
+  "visual_review_pages": [
+    3,
+    14,
+    80,
+    81,
+    82
+  ],
+  "top_view_pad_map": {
+    "A1": "VCC",
+    "A2": "ADDR",
+    "B1": "INT",
+    "B2": "GND",
+    "C1": "SDA",
+    "C2": "SCL"
+  },
+  "package_max_mm": [
+    0.824,
+    1.316,
+    0.5
+  ],
+  "Cu_lands_diameter_mm": 0.23,
+  "pad_pitch_mm": 0.4,
+  "preferred_mask_style": "NSMD",
+  "project_mask_margin_mm": 0.025,
+  "source_NSMD_mask_margin_max_mm": 0.05,
+  "stencil_example_side_radius_mm": [
+    0.25,
+    0.25,
+    0.05
+  ],
+  "stencil_example_thickness_mm": 0.1,
+  "stencil_corner_segments_per_quarter": 16,
+  "stencil_circle_Cu_area_ratio_approx": 1.4523441610032595,
+  "full_assembly_stencil_profile_selected": false,
+  "global_clearance_not_changed": true,
+  "new_DRC_clearance_findings": 13,
+  "source_recommended_decoupling_minimum_uF": 0.01,
+  "project_cap_candidate": "TDK C0603X5R1A104K030BC,100nF; reused existing candidate and footprint",
+  "sensor_cap_native_refs": [
+    "U1601",
+    "U1602",
+    "C1601",
+    "C1602"
+  ],
+  "physical_sensor_supply_shared_MCU3V3_independent_of_servo_rail": true,
+  "active_feedback_driver_bound": false,
+  "sleep_driver_bound": false,
+  "default_power_up_standby_typ_max_pair_mA_inference": [
+    0.9,
+    2
+  ],
+  "standby_current_condition": "2 x manufacturer0.45typ/1max mA;no conversions,not board or battery measurement",
+  "sleep_typical_pair_nA_only_if_software_enters_sleep": 80,
+  "sleep_current_not_used_as_current_runtime_claim": true,
+  "INT_pin_NC_requires_I2Ctrigger_only_interrupt_masked_mode_qualification": true,
+  "all_powered_bus_address_capacitance_and_startup_backfeed_qualified": false,
+  "new_parts_staged_mm": {
+    "U1601": [
+      325,
+      145
+    ],
+    "U1602": [
+      330,
+      145
+    ],
+    "C1601": [
+      325,
+      150
+    ],
+    "C1602": [
+      330,
+      150
+    ]
+  },
+  "staged_sensor_spacing5mm_is_NOT_4p5mm_active_array_or_package_alignment": true,
+  "active_point_and_die_orientation_mapping_unqualified": true,
+  "magnet_MPN_candidate_only": "S-02-0.7-N",
+  "magnet_not_added_to_mechanical_model": true,
+  "old354_pin_function_nets_values_and_fullPCB_footprints_preserved": true,
+  "inherited_battery_upper_assembled_height_allocation_mm": 0.49,
+  "sensor_package_max_height_mm": 0.5,
+  "sensor_does_not_fit_that_upper_bank_height": true,
+  "whole358_fit_or60g_verified": false,
+  "netlist_annotation_warning_also_seen_in_parent": true,
+  "native_runtime_schema_warning_present_but_outputs_validated": true,
+  "manufacturer_full_PDFs_redistributed": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/slider-magnetic-study/part-source-facts.json": "603237cba28c2c69a5a433b75c76f00802ee822be684658361dd3964bf883038",
+    "hardware/v10/research/slider-feedback-circuit/RehberSlider.kicad_sym": "442dd96ce81cd502e67fb151b81475bbb8fd8fef3a0ec11ac2e96239bd0497b9",
+    "hardware/v10/research/slider-feedback-circuit/RehberSlider.pretty/TI_YBG0006_0p4mm_REVIEW.kicad_mod": "80c9dce7a0c2c66d36c46c9c6e75db344511dc113a1d3b8f3cbedab1f2ace0a4",
+    "hardware/v10/research/slider-feedback-circuit/slider-feedback.kicad_sch": "b29369abcf0cea31fef27d8404e7f811ca799e441a55ddee62c388e0fa396be1"
+  }
+}

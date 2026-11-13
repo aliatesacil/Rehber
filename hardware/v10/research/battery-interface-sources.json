@@ -1,0 +1,49 @@
+{
+  "review_date": "2026-10-02",
+  "candidate": "Hirose BM25-4S/2-V(53), mating BM25-4P/2-V family; exact mating order code and customer drawing pending",
+  "official_product": "https://www.hirose.com/product/p/CL0677-1200-0-53?lang=en",
+  "official_catalog": "https://www.hirose.com/product/series/catalogdownload?category=BM25",
+  "inspected_manufacturer_authored_catalog": {
+    "mirror_url": "https://static.chipdip.ru/lib/253/DOC060253785.pdf",
+    "sha256": "88b9fce0a052e78b8c20e1ed0b37bbaa9e0b8e3203b77ea2ebb813869bbb4041",
+    "bytes": 372769,
+    "footer": "Feb.1.2025 / content 2016.7",
+    "page_3_render_visually_inspected": true,
+    "note": "Catalog lists (51) packaging. Current official product page lists (53). Catalog dimensions are a candidate basis; current customer drawing and terminal map are not released into this design."
+  },
+  "catalog_facts": {
+    "mated_connector_height_mm": 0.7,
+    "receptacle_body_xy_mm": [5.0, 2.6],
+    "power_contact_rating_A_per_pin": 10,
+    "signal_contact_rating_A_per_pin": 0.3,
+    "power_contact_resistance_max_mOhm": 5,
+    "signal_contact_resistance_max_mOhm": 30,
+    "mating_cycles": 10,
+    "recommended_stiffener": "SUS 0.2 mm or FR4 0.3 mm",
+    "retention": "Catalog requires a suitable cushion/retention arrangement to prevent separation under shock or FPC forces; enclosure implementation pending.",
+    "power_pattern": "Do not split the power module pattern into branches; preserve the recommended pattern widths and insulation area."
+  },
+  "engineering_assumptions_not_catalog_guarantees": {
+    "connector_assembly_xy_allocation_mm": [5.7, 3.4],
+    "connector_assembly_height_allocation_mm": 1.5,
+    "FPC_width_mm": 5,
+    "FPC_thickness_mm": 0.15,
+    "adhesive_thickness_mm": 0.05,
+    "solder_allowance_mm": 0.1,
+    "retention_and_tolerance_allowance_mm": 0.3,
+    "mechanical_body_XY_screening_margin_mm": 0.25
+  },
+  "qualification": {
+    "pad_geometry_verified": false,
+    "terminal_and_mating_polarity_verified": false,
+    "current_production_availability_verified": false,
+    "FPC_copper_current_capacity_verified": false,
+    "protected_pack_FPC_exit_and_bend_verified": false,
+    "thermal_and_mechanical_tests_passed": false,
+    "electrical_J2_replaced": false
+  },
+  "rejected_candidates": [
+    {"part": "JST ACHL", "reason": "2 A current rating and 2 positions do not satisfy the present 3.244 A scenario plus NTC connection", "source": "https://www.jst-mfg.com/product/index.php?lang=2&series=563"},
+    {"part": "Hirose BM22", "reason": "Official series page marks it not recommended for new designs", "source": "https://www.hirose.com/en/product/series/BM22"}
+  ]
+}

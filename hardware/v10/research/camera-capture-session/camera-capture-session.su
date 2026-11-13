@@ -1,0 +1,57 @@
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:16:13:void rehber::camera::clearPacket(Packet&)	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:21:17:uint32_t rehber::camera::u32(const uint8_t*)	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:22:17:uint64_t rehber::camera::u64(const uint8_t*)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:24:13:void rehber::camera::p32(uint8_t*, uint32_t)	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:26:17:uint32_t rehber::camera::crcStep(uint32_t, const uint8_t*, size_t)	12	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:39:13:bool rehber::camera::decode(const uint8_t*, size_t, Packet&)	40	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/HostFrameStore.h:34:7:bool rehber::camera::HostFrameStore::available() const	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/HostFrameStore.h:44:7:void rehber::camera::HostFrameStore::invalidate()	12	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/HostFrameStore.h:61:7:void rehber::camera::HostFrameStore::poll(uint32_t)	12	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/HostFrameStore.h:72:7:bool rehber::camera::HostFrameStore::matches(const rehber::camera::OcrToken&, uint32_t)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:11:13:bool rehber::camera::validControl(const Control&)	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:21:13:bool rehber::camera::decodeControl(const uint8_t*, size_t, Control&)	48	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:25:13:bool rehber::camera::identity(const Control&, const Control&)	12	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:26:13:bool rehber::camera::sameFrame(const Control&, const Control&)	16	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:12:122:bool Link::discardLink()	0	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:18:153:void Driver::cancel()	0	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:24:6:void host_init(void*, rehber::camera::HostFrameStore&, rehber::camera::Receiver<rehber::camera::HostFrameStore>&, Guard&, Link&)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:29:6:bool host_job(Host&, uint32_t, rehber::camera::OcrJobInfo&)	24	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:33:6:void bridge_init(void*, Driver&, Link&)	24	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:40:6:bool control_encode(const rehber::camera::Control&, uint8_t*, size_t)	24	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:59:7:void rehber::camera::Receiver<Sink>::invalidate() [with Sink = rehber::camera::HostFrameStore]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:76:7:void rehber::camera::Receiver<Sink>::cancel() [with Sink = rehber::camera::HostFrameStore]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:78:7:bool rehber::camera::Receiver<Sink>::tick(uint32_t) [with Sink = rehber::camera::HostFrameStore]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:61:7:void rehber::camera::Receiver<Sink>::acknowledge(const rehber::camera::Packet&, const uint8_t*, size_t) [with Sink = rehber::camera::HostFrameStore]	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraTransfer.h:87:9:rehber::camera::Result rehber::camera::Receiver<Sink>::accept(const uint8_t*, size_t, uint32_t) [with Sink = rehber::camera::HostFrameStore]	600	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/BridgePowerGuard.h:46:7:void rehber::camera::BridgePowerGuard<IO>::latch(rehber::camera::PowerFault) [with IO = Backend]	24	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/BridgePowerGuard.h:61:7:void rehber::camera::BridgePowerGuard<IO>::cancel() [with IO = Backend]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:37:7:void rehber::camera::HostCaptureSession<Guard, Link>::fail() [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:38:7:bool rehber::camera::HostCaptureSession<Guard, Link>::send(rehber::camera::ControlOp) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]	56	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:31:6:void host_fault(Host&)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:32:6:void host_destroy(Host&)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:30:6:void host_stop(Host&)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/BridgePowerGuard.h:142:7:bool rehber::camera::BridgePowerGuard<IO>::canAcquire(uint32_t, bool, bool) [with IO = Backend]	24	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:25:6:bool host_request(Host&, uint64_t, uint32_t, uint32_t, bool)	32	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:51:7:void rehber::camera::HostCaptureSession<Guard, Link>::poll(uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]	24	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:26:6:void host_poll(Host&, uint32_t, bool)	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:88:7:bool rehber::camera::HostCaptureSession<Guard, Link>::image(const uint8_t*, size_t, uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]	1128	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:28:6:bool host_image(Host&, const uint8_t*, size_t, uint32_t, bool)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/HostFrameStore.h:96:6:bool rehber::camera::sealCaptureForOcr(HostFrameStore&, Receiver<HostFrameStore>&, Guard&, uint32_t, bool, OcrJobInfo&) [with Guard = BridgePowerGuard<Backend>]	32	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:66:7:bool rehber::camera::HostCaptureSession<Guard, Link>::control(const uint8_t*, size_t, uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]	72	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:27:6:bool host_control(Host&, const uint8_t*, size_t, uint32_t, bool)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:21:7:void rehber::camera::Sender<Source>::release() [with Source = Driver]	0	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:99:7:void rehber::camera::Sender<Source>::powerLost() [with Source = Driver]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:112:7:void rehber::camera::BridgeCaptureSession<Driver, Link>::fail() [with Driver = Driver; Link = Link]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:113:7:bool rehber::camera::BridgeCaptureSession<Driver, Link>::send(rehber::camera::ControlOp) [with Driver = Driver; Link = Link]	56	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:38:6:void bridge_fault(Bridge&)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:37:6:void bridge_off(Bridge&)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:39:6:void bridge_destroy(Bridge&)	16	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:22:7:void rehber::camera::Sender<Source>::fail() [with Source = Driver]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:60:7:void rehber::camera::Sender<Source>::tick(uint32_t) [with Source = Driver]	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:73:12:rehber::camera::AckResult rehber::camera::Sender<Source>::acceptAck(const uint8_t*, size_t, uint32_t) [with Source = Driver]	576	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraSender.h:67:7:bool rehber::camera::Sender<Source>::next(rehber::camera::Packet&, uint32_t) [with Source = Driver]	32	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:120:7:void rehber::camera::BridgeCaptureSession<Driver, Link>::poll(uint32_t) [with Driver = Driver; Link = Link]	576	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:34:6:void bridge_poll(Bridge&, uint32_t)	8	static
+/home/garipadam/Desktop/tübitak/firmware/protocol/CameraCaptureSession.h:140:7:bool rehber::camera::BridgeCaptureSession<Driver, Link>::control(const uint8_t*, size_t, uint32_t) [with Driver = Driver; Link = Link]	80	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:35:6:bool bridge_control(Bridge&, const uint8_t*, size_t, uint32_t)	8	static
+/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-capture-session/arm-wrapper.cpp:36:6:bool bridge_image(Bridge&, const uint8_t*, size_t, uint32_t)	24	static

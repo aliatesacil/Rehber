@@ -1,0 +1,138 @@
+{
+  "status": "TWO_NATIVE_DTQ_POWER_GRAPHS_AND_NEGATIVE_RULE_PROBES_PASS",
+  "boards": [
+    {
+      "side": "front",
+      "power_pad_paths": [
+        {
+          "net": "GND",
+          "actual_pad_paths": 3,
+          "native_cluster_items": 8
+        },
+        {
+          "net": "NRF_GPIO_3V3",
+          "actual_pad_paths": 3,
+          "native_cluster_items": 8
+        },
+        {
+          "net": "LNA_1V8",
+          "actual_pad_paths": 2,
+          "native_cluster_items": 3
+        }
+      ],
+      "native_supply_proximity": [
+        {
+          "chip_pin": "1",
+          "capacitor": "C921",
+          "native_L1_mm": 0.955,
+          "project_max_with_guard_mm": 1.498
+        },
+        {
+          "chip_pin": "6",
+          "capacitor": "C922",
+          "native_L1_mm": 1.355,
+          "project_max_with_guard_mm": 1.498
+        }
+      ],
+      "DRC": 0,
+      "unconnected": 0
+    },
+    {
+      "side": "back",
+      "power_pad_paths": [
+        {
+          "net": "GND",
+          "actual_pad_paths": 3,
+          "native_cluster_items": 8
+        },
+        {
+          "net": "NRF_GPIO_3V3",
+          "actual_pad_paths": 3,
+          "native_cluster_items": 8
+        },
+        {
+          "net": "LNA_1V8",
+          "actual_pad_paths": 2,
+          "native_cluster_items": 3
+        }
+      ],
+      "native_supply_proximity": [
+        {
+          "chip_pin": "1",
+          "capacitor": "C921",
+          "native_L1_mm": 0.955,
+          "project_max_with_guard_mm": 1.498
+        },
+        {
+          "chip_pin": "6",
+          "capacitor": "C922",
+          "native_L1_mm": 1.355,
+          "project_max_with_guard_mm": 1.498
+        }
+      ],
+      "DRC": 0,
+      "unconnected": 0
+    }
+  ],
+  "probes": [
+    {
+      "probe": "without-lead-rule",
+      "rejected": true,
+      "violations": 2,
+      "types": [
+        "clearance"
+      ]
+    },
+    {
+      "probe": "shift-lead-25um",
+      "rejected": true,
+      "violations": 1,
+      "types": [
+        "clearance"
+      ]
+    },
+    {
+      "probe": "via-hole-conflict",
+      "rejected": true,
+      "violations": 7,
+      "types": [
+        "clearance",
+        "hole_clearance",
+        "track_dangling"
+      ]
+    }
+  ],
+  "two_lead_rule_is_conditional_process_requirement": true,
+  "internal_lead_clearance_mm": 0.1,
+  "all_other_track_clearance_mm": 0.2,
+  "hole_clearance_mm": 0.25,
+  "scope": "Eight actual power/ground pad paths in each3part cell. A/B signal pads are external unrouted interfaces. Three negative native probes confirm local rule0.1mm minimum and unchanged hole0.25mm constraints. No global track rule relaxation.100um copper and five filled/planarized outer-adjacent0.25/0.1mm laser vias require fabricator qualification. Full-board escape reservations/routes not applied; no fullfit/current/thermal/assembly/runtime claim.",
+  "fabricator_accepted": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_v11_dtq_bypass.py": "f651cf0b8b66f45a5d83015639d8e509074d459f2c0b38243f29285f2e765768",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/fp-lib-table": "3ca0666cd4f9791e87d79a24b0dc5ebb86f4eb8da65b475b36f5e2103963e20d",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-front.kicad_pcb": "aa0acbe1fe98146909441692a021e77fce729cbf0cfb885127956ef6288eb2c2",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-front.kicad_pro": "388b720fce848fd649b2ec9d57078fcc0d3d2920bb8fa40558671eae0a27775e",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-front.kicad_dru": "fab5e1ea83f91fcdac01cbf2a52c8ffad885c48d73dafd62a1d542bd4031975b",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/front-drc.json": "31d3aa136d3c69345705dd65f456593ed667aade94e07c395586f7da0088dfab",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-back.kicad_pcb": "5fa8b14aab3c1c67ba32da70cb3fcfb0e2f0d8d1e7938c717790f0bcbfb24993",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-back.kicad_pro": "d46b3420112e3b5681913cbbd2f613d79244c6548e82a1367c3ef26e69cdc937",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/dtq-bypass-back.kicad_dru": "fab5e1ea83f91fcdac01cbf2a52c8ffad885c48d73dafd62a1d542bd4031975b",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/back-drc.json": "cbdbc154f62b065d7f83ac3d398d0eaece93609a512eda4c62c307a230ac0caa",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/without-lead-rule.kicad_pcb": "aa0acbe1fe98146909441692a021e77fce729cbf0cfb885127956ef6288eb2c2",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/without-lead-rule.kicad_pro": "388b720fce848fd649b2ec9d57078fcc0d3d2920bb8fa40558671eae0a27775e",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/without-lead-rule.kicad_dru": "0974e4b737f0e531265519ade412f0c502f191fc19af01357adfa264ce353f87",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/without-lead-rule.json": "38c8f7d4d81d6e573e2f47722f20749115af9a1794bb5b44a3d4471cba0db56d",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/shift-lead-25um.kicad_pcb": "7cf9f4fa6cc89e2a945bad98deab03365535c4f74a3f2f30710aa7e535167314",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/shift-lead-25um.kicad_pro": "388b720fce848fd649b2ec9d57078fcc0d3d2920bb8fa40558671eae0a27775e",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/shift-lead-25um.kicad_dru": "fab5e1ea83f91fcdac01cbf2a52c8ffad885c48d73dafd62a1d542bd4031975b",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/shift-lead-25um.json": "531000e1ede8d3aa9a5754e0cf437cb76742ec179ae305c5452a911f4a1f46ea",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/via-hole-conflict.kicad_pcb": "9134c91d77f860ced4648e519f79f851e289175cd0c4bb09d14fc4ad09da95de",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/via-hole-conflict.kicad_pro": "388b720fce848fd649b2ec9d57078fcc0d3d2920bb8fa40558671eae0a27775e",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/via-hole-conflict.kicad_dru": "fab5e1ea83f91fcdac01cbf2a52c8ffad885c48d73dafd62a1d542bd4031975b",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/via-hole-conflict.json": "60b8201b7ed8882aa874994e13fba7a8665295d579523fa41d960113a175fa8c",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-bypass/negative/fp-lib-table": "c5b14d936fdc05a2d2fba56b2c635b269041a9737769b5a5e2ea67901302ca1b"
+  }
+}

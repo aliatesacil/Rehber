@@ -1,0 +1,57 @@
+{
+  "status": "V58_CAMERA_SELECTION_CUSTOM_COMPACT_CCM",
+  "decision": "OV3660 sensor + iadiy M5 board lens CL5P1.6I3.6FL2.9 in a 6 x 6 mm holder on a 6 x 6 mm sensor PCB, 24-pin 0.5 mm FPC",
+  "why": [
+    "Every stock DVP module found is >= 8.0 x 8.0 mm (M7 holder), including VGA parts; an 8 x 8 module needs a drum >= 10.3 mm inner diameter, which does not fit the 9.85 mm body",
+    "iadiy sells M5 board lenses for <= 1/5 inch sensors with a 6 x 6 mm holder option and offers custom modules",
+    "OV3660 is 1/5 inch (image area 2.912 x 2.167 mm, diagonal 3.63 mm) and matches the 3.6 mm image circle; its CSP3 package (5.01 x 4.96 mm) fits a 6 x 6 mm PCB",
+    "OV3660 has an on-sensor JPEG encoder and is already the project's camera profile (1600 x 1200 JPEG, 1.5 V core, SCCB 0x3C); GC2145 has no JPEG and its 1600 x 1200 raw frame exceeds the ESP32-S3-PICO-1-N8R2 2 MB PSRAM"
+  ],
+  "sensor": {
+    "part": "OmniVision OV3660 (CSP3, 51 pin)",
+    "source": "OV3660 datasheet v1.3 (files.seeedstudio.com, XIAO ESP32S3 resources), section 1 and table 9-1",
+    "package_mm": [5.01, 4.96],
+    "package_max_mm": [5.035, 4.985],
+    "package_height_mm": {"nominal": 0.75, "max": 0.81},
+    "image_area_mm": [2.912, 2.1672],
+    "pixel_um": 1.4,
+    "chief_ray_angle_deg": 27.6
+  },
+  "lens": {
+    "part": "iadiy CL5P1.6I3.6FL2.9 (M5 x 0.35, glass, IR-cut 420-650 nm option C)",
+    "source": "https://www.iadiy.com/M5-board-lens",
+    "focal_length_mm": 2.9,
+    "f_number": 2.8,
+    "TTL_mm": 3.2,
+    "BFL_mm": 0.9,
+    "distortion_pct": 1.0,
+    "FOV_deg_listed": 60,
+    "holder_mm": [6.0, 6.0],
+    "price_usd": {"1": 5.0, "1000": 0.8},
+    "computed_FOV_on_OV3660_deg": {"horizontal": 53.3, "vertical": 41.0, "diagonal": 64.1},
+    "fixed_focus_at_300mm_depth_of_field_mm": [234, 417],
+    "caveats": [
+      "lens is rated for >= 1.6 um pixels; OV3660 has 1.4 um pixels, so the 3 MP mode is lens-limited (the project uses 1600 x 1200)",
+      "lens chief ray angle not published; mismatch with the sensor's 27.6 deg CRA causes corner shading (lens shading correction or a CRA-matched lens)"
+    ]
+  },
+  "module_envelope_mm": [6.0, 6.0, 4.4],
+  "module_height_estimate": "0.4 PCB + ~0.6 sensor to image plane + 3.2 TTL + 0.2 holder lip; to be confirmed by the vendor drawing",
+  "orientation": "sensor short side (vertical FOV +/-20.5 deg) in the drum tilt plane; long side along the drum axis",
+  "drum_fit": {"required_inner_radius_mm": 3.72, "drum_inner_radius_mm": 3.80, "drum_outer_radius_mm": 4.25, "checks": "hardware/v10/research/drum-camera-v58/check.json"},
+  "electrical": {
+    "rails": "external DVDD 1.5 V (existing TPS7A2015 profile), DOVDD 1.8 V, AVDD 2.8 V; module must NOT contain its own DVDD regulator",
+    "interface": "8-bit DVP + SCCB, ESP32-CAM style 24-pin 0.5 mm FPC pinout (mates the existing Molex 503480 family)",
+    "firmware_change": "none for the sensor profile; drum angle range -45..+45 deg is a separate change"
+  },
+  "placement_consequence": "only the camera module rotates; the ESP32-S3 bridge can move from the moving lid board to the host board area freed under the power card (<= 3 mm parts), removing the moving board flex",
+  "cost_estimate_usd_1k": {"custom_ccm": 5.0, "basis": "OV3660 sensor + 0.8 USD lens + PCB/holder/assembly; vendor quote and NRE pending"},
+  "mass_estimate_g": 0.6,
+  "fallback_for_bench_tests": "iadiy DCM3M120M7 (OV3660, M7, 8 x 8 mm) for image-quality work outside the drum",
+  "open": [
+    "vendor drawing/quote for the custom 6 x 6 mm CCM (height, FPC exit side, NRE, MOQ)",
+    "FPC clock-spring for +/-45 deg inside the drum (bend radius, cycle life)",
+    "OCR test at 20-40 cm with the fixed focus"
+  ],
+  "physical_test": false
+}

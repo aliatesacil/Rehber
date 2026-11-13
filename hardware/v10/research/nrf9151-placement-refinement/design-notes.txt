@@ -1,0 +1,93 @@
+REHBER — kamera soketi / radyo yerleşimi engeli
+
+Önceki tur gerçek ilerlemeydi: 238 parçalı model ve kasa/PCB STOP düzeltmesi
+oluşturuldu. Bu tur, kalan yerleşim sorununu belirli bir arayüze daraltır.
+Son kullanıcı ölçüsü 47 × 41 × 9,85 mm; 10,7 mm karşılaştırması korunur.
+Tek geniş asimetrik kordon, kasa içi pil, kordon/toka dahil ≤60 g hedeftir.
+
+Yeni sonuç
+Eski 185 girdili tam aramanın UNKNOWN sonucu tarihsel olarak korunur.
+Yeni kanıt, aynı modelin zorunlu yedi girdilik bir altkümesinin INFEASIBLE
+olduğunu gösterir: U901, C904, U907, C925, R919, J902 ve J701.
+Diğer girdiler ve onlara bağlı kurallar kaldırılmış; kalan girdilerin tüm
+geometrisi, yön/yüz seçenekleri, sabit rezervleri ve beş yakınlık kuralı aynıdır.
+Bu daha serbest altküme bile olanaksızsa tam model de olanaksızdır.
+Sonuç yalnız bu alan rezervleri ve proje varsayımı olan yakınlık sınırları
+için geçerlidir. Her bileklik mimarisinin sığmayacağı anlamına gelmez.
+
+Kanıtın sınırı ve kontrolü
+Kompakt aralık gösterimi 6,44 s, her seçeneğin ayrı dikdörtgenlerle gösterimi
+17,47 s içinde INFEASIBLE verdi. Aynı CP-SAT motorunun iki gösterimidir;
+bağımsız ikinci çözüm motoru veya tamamen elle matematiksel ispat değildir.
+Her girdiyi ve ona bağlı kuralları tek tek kaldıran yedi denemede FEASIBLE
+tanıklar bulundu ve asıl geometri denetçisiyle yeniden kontrol edildi.
+Bu, girdi + ona bağlı kurallar düzeyinde silme-minimal gruptur; global olarak
+en az sayıda kısıt veya tüm olası tasarımlar için minimum grup iddiası değildir.
+STOP ve READ bu grupta yoktur. Sadece düğme taşımak bu engeli çözmez.
+
+Beş pin çifti / L1 üst sınırı
+U901:14 → C904:1       2,0 mm  modem besleme
+U907:10 → C925:1       1,5 mm  GPS yükselteci çıkışı
+C925:2 → U901:42       4,0 mm  GPS RF
+U901:35 → R919:1       3,5 mm  LTE RF
+R919:2 → J902:1        2,5 mm  LTE anten bağlantısı
+Her çift aynı yüzde; çözümde 2 µm sayısal sınır payı uygulanır. Bunlar
+gerçek iz uzunluğu/empedans/EMI ölçümü değil, açıkça kayıtlı proje kurallarıdır.
+
+KiCad incelemesi
+rf-core-clearance.kicad_pcb, J701 çıkarılmış altı parçalık mümkün tanığı
+gerçek footprint'lerle gösterir. 134 numaralı bakır ped/ağ, 275 toplam ped
+öğesi (pasta dahil), altı avlu ve beş native pin yakınlığı kontrol edildi.
+Yol yoktur. Bu ayrı tanı kartında diğer 232 fiziksel footprint yoktur;
+ana 238 parçalı devreden hiçbir parça kaldırılmadı veya taşınmadı.
+Dosyanın bağımsız şeması yoktur; tam devre nrf9151-mainboard klasöründedir.
+Kitaplık yolları için bütün hardware ağacını koruyun.
+
+Daha büyük radyo grubunu yerleştirme
+Modüle aynı-yüz yakınlıklarıyla bağlı 23 radyo girdisi ve iki düğme birlikte
+denendi. Kamera soketi ve diğer 159 girdi dışarıda bırakılan 25 girdilik
+serbest deneme 60 s içinde UNKNOWN verdi. Modül konumu ve elle denetlenmiş
+besleme kondansatörü düzeni kullanan sınırlı denemeler de UNKNOWN kaldı;
+tek bir fazla sabitlenmiş deneme INFEASIBLE verdi. Bunlar tam devre
+çözümleri değildir ve daha genel yerleşimlerin olanaksızlığını göstermez.
+Hiçbiri tam PCB'ye uygulanmadı. reports altındaki ilk keşif raporları,
+nihai seven-core-* raporlarının yerine kanıt olarak kullanılmamalıdır.
+
+Kamera arayüzü incelemesi
+Seeed tarafından yayımlanan OV3660 modül çizimi yeniden indirildi ve görsel
+incelendi. Sayfa, 2016-12-20 tarihli 8 sayfalık belgenin yalnız 3. sayfasıdır;
+kesin güncel satın alma SKU'su veya tam üretici onayı değildir.
+Kamera çiziminde 0,30 mm güçlendirilmiş uç, 12,50 mm uç genişliği, 3,00 mm
+açık temas ve 4,00 mm takviye görünür. Sağdaki temas yüzü görünüşünde pin 1
+sağdadır; lens tarafının aynalanması ve gerçek kablo katlaması yine gerekir.
+Hirose'nin daha önce görsel denetlenmiş FH34SRJ kataloğunda önerilen açık
+temas 1,5 ±0,3 mm, takviye 2,5 ±0,3 mm'dir. Kameranın uzunlukları bu
+önerilen aralıklarda değildir. Bu, fiziksel olarak hiçbir biçimde eşleşemez
+demek değildir; doğrudan onaylı muadil kabul etmek için dayanak yoktur.
+Hirose'nin güncel ürün sayfası 1 mm yüksekliği doğrular; güncel müşteri
+çizimi indirmesi 403 verdi ve web PDF ekran görüntüsü görüntü üretmedi.
+
+Molex 5034802400, 1 mm yüksekliğinde 24 temaslı alternatif olarak bulundu.
+Resmi SD-503480-001 J1 belgesinin web metni, 24 temas için 0,30 ±0,05 mm
+kalınlık ve en az 2 mm açık temas / 3 mm takviye tarif eder. Bu ön taramadır:
+çizim görsel olarak incelenemedi, indirme zaman aşımı/403 verdi. FPC ve FFC
+temas genişliği önerileri farklıdır; kablo genişliği toleransı ve köşe kesimi,
+pin sırası, kilit erişimi, kablo yolu ve yükseklik toleransı tamamlanmalı.
+Molex veya FH34, ana devreye seçilmiş/uyumlu yeni parça olarak eklenmedi.
+
+Sonraki adım
+Gerçek kamera sipariş kodu ve tam FPC çizimiyle daha küçük soketin eşleşmesini
+kurmak veya üretilebilir kamera flex'ini yeniden tasarlamak; sonra tüm 185
+girdili modeli o gerçek native geometriyle yenilemek. Yerleşimi geçirebilmek
+için RF kurallarını kanıtsız gevşetmeyin veya kamera soketini modelden atmayın.
+Yollar, antenler, tam yükseklik, Nordic/ESP32 yazılım entegrasyonu, Türkiye
+eSIM/IMEI erişimi, ağırlık ve pil ömrü tamamlanmış değildir.
+
+Yeniden üretim
+source scripts/env.sh; OR-Tools 9.14.6206 içeren Python ortamıyla:
+scripts/refine_v11_nrf9151_placement.py --mode core
+scripts/build_v11_nrf_core_clearance.py
+scripts/preview_v11_nrf_core_clearance.py
+scripts/validate_v11_nrf_refinement.py
+Süreler iş parçacığı ve koşullara göre değişebilir. Keşif kaynakları reports
+altında tarihçe olarak saklanır; /tmp yolları kullananlar bağımsız CLI değildir.

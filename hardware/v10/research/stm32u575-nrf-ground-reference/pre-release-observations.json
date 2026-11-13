@@ -1,0 +1,36 @@
+{
+  "status": "ALL_ATTEMPT_HANDLES_TERMINAL",
+  "operations": [
+    {
+      "session_id": 53656,
+      "operation": "official public reference archive download",
+      "exit_code": 0
+    },
+    {
+      "session_id": 75724,
+      "operation": "first uninitialized-project import",
+      "exit_code": 139,
+      "result": "rejected as failed;no successful-native-proof claimed"
+    },
+    {
+      "operation": "second import with empty project",
+      "exit_code": 1,
+      "result": "LoadProject assertion;rejected"
+    },
+    {
+      "session_id": 69100,
+      "operation": "source-preserving project initialization and import",
+      "exit_code": 0,
+      "result": "native113numbered pad save/reload proof recorded"
+    },
+    {
+      "operation": "113fullcopper+4model pad1 box+productionCSV independent check",
+      "exit_code": 0
+    }
+  ],
+  "initial_wrong_pad1_anchor_comparison_retracted": true,
+  "no_old_stage_changed": true,
+  "no_live_import_or_solver": true,
+  "import_warning": "KiCad9.0.2 importer warns Unexpected Layer ID;font substitutions. Whole-layer/zone/constraint fidelity unverified. Only113numbered pad preservation and full copper comparison checked. Inspection project inherits existing wearable rule settings for parser initialization;not official DK manufacturing rules.",
+  "physical_qualification": false
+}

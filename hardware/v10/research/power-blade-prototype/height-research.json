@@ -1,0 +1,50 @@
+{
+  "status": "THREE_PRIMARY_SOURCE_HEIGHT_OBSERVATIONS_NOT_APPLIED_TO_CURRENT_1p35_MCAd_SCREENS",
+  "checked_on": "2026-10-29",
+  "rows": [
+    {
+      "ref": "U3",
+      "MPN": "TPS22992RXPR",
+      "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+      "evidence": "RXP0008A package outline, WQFN-HR 0.8mm max; shipping box height is not package height",
+      "package_max_mm": 0.8,
+      "assumed_solder_standoff_mm": 0.05,
+      "conditional_mounted_max_mm": 0.85,
+      "same_existing_MPN": true
+    },
+    {
+      "ref": "C13",
+      "candidate_MPN": "C1005X5R1E105K050BC",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X5R1E105K050BC",
+      "evidence": "Production,1uF+/-10%,25V,0402,body0.50+/-0.05mm",
+      "body_max_mm": 0.55,
+      "conditional_mounted_max_mm": 0.6,
+      "voltage_rating_above_original_10V_requirement": true,
+      "BOM_NOT_changed": true
+    },
+    {
+      "ref": "C18",
+      "candidate_MPN": "C1005X7R1E104K050BB",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1E104K050BB",
+      "evidence": "Production,100nF+/-10%,25V,0402,body0.50+/-0.05mm",
+      "body_max_mm": 0.55,
+      "conditional_mounted_max_mm": 0.6,
+      "voltage_rating_above_original_10V_requirement": true,
+      "BOM_NOT_changed": true
+    }
+  ],
+  "remaining_unqualified": [
+    "C14",
+    "C17",
+    "C902",
+    "R11",
+    "R12"
+  ],
+  "candidate_Murata_C17_manufacturer_PDF_fetch_403_not_height_verification": true,
+  "unavailable_TDK_model_URLs_do_NOT_prove_EOL_or_compatibility": true,
+  "no_distributor_height_used_as_primary_specification": true,
+  "land_pattern_solder_tolerance_DC_bias_ESR_transient_thermal_not_qualified": true,
+  "mechanical_collision_gates_NOT_relaxed": true,
+  "physical_test": false,
+  "goal_complete": false
+}

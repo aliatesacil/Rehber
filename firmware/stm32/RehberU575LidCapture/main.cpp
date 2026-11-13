@@ -1,0 +1,139 @@
+#include "BoardPins.h"
+#include "CameraDmaHardware.h"
+#include "NrfHostApplication.h"
+#include "NavigationService.h"
+#include "FlashHardware.h"
+#include "UsbHardware.h"
+#include "UsbRouteService.h"
+#include "Stm32CameraPowerProbe.h"
+#include "Stm32CameraConfigProbe.h"
+#include "Stm32LidIo.h"
+#include "LidSensorPark.h"
+#include "Stm32LidCapture.h"
+#include "LidCaptureApi.h"
+extern "C" bool Rehber_Clock160MHz(void);extern "C" bool Rehber_BoardStartupOff(void);
+using namespace rehber_v11;
+static Stm32NrfBoard board;
+static Stm32NavHaptic motor;
+static Stm32RouteFlash flash;
+static FlashRouteJournal journal(flash);
+static rehber_v10::RouteStore store(journal);
+static NrfHostApplication app(board,board,motor,&store);
+static Stm32CameraPowerProbe<NrfHostApplication> cameraPower(app);
+static Stm32CameraConfigProbe<NrfHostApplication> cameraConfig(app);
+static rehber::lid::Stm32LidIo<NrfHostApplication> lidIo(app);
+static rehber::lid::LidMotion lid(lidIo);
+static LidSensorPark lidPark;
+static Stm32LidCaptureIo<NrfHostApplication> captureIo(app);
+static LidCaptureSession capture(captureIo);
+class RouteUsbIo final:public UsbRouteIo {
+ public:
+ bool ready()const override{return Rehber_USBReady();}
+ uint32_t epoch()const override{return Rehber_USBEpoch();}
+ bool overflow()const override{return Rehber_USBOverflow();}
+ int read(uint8_t* p,size_t n)override{return Rehber_USBRead(p,n);}
+ int write(const uint8_t* p,size_t n)override{return Rehber_USBWrite(p,n);}
+ bool serviceReady()const override{return !capture.busy()&&lid.phase()==rehber::lid::MotionPhase::Disabled&&!cameraPower.busy()&&!cameraConfig.busy()&&app.serviceReady();}
+ bool save(const uint8_t* p,size_t n)override{return app.saveRoute(p,n);}
+};
+static RouteUsbIo usbIo;
+static UsbRouteService usbRoute(usbIo);
+extern "C" bool Rehber_LoadRouteRam(const uint8_t* bytes,size_t size){return __get_IPSR()==0&&!capture.busy()&&lid.phase()==rehber::lid::MotionPhase::Disabled&&app.loadRoute(bytes,size);}
+volatile struct {uint32_t signature,phase,error,clock_hz,ticks,power,power_fault,identity,gnss,fix,utc_qualified;int32_t lat_e7,lon_e7;uint32_t accuracy_mm,route,haptic,waypoint,route_count,motor_healthy,navigation_fault,route_completed,stored_route,restore_attempted,camera_power,camera_fault,camera_probe,camera_id,camera_config,camera_config_state,camera_config_fault;} rehber_nrf_host_status;
+extern "C" void SysTick_Handler(void){HAL_IncTick();++rehber_nrf_host_status.ticks;}
+static void latched_fault(uint32_t code){rehber_nrf_host_status.error=code;rehber_nrf_host_status.phase=0xFFFFFFFFU;__disable_irq();for(;;)__WFI();}
+static bool pressed(RehberPin pin){return HAL_GPIO_ReadPin(pin.port,pin.mask)==GPIO_PIN_RESET;}
+// Single foreground owner only. Caller keeps source buffer stable until return.
+// Debug service keeps its released-button contract; USB uses its held-READ guard.
+extern "C" bool Rehber_SaveRoute(const uint8_t* bytes,size_t size){
+ if(__get_IPSR()!=0||capture.busy()||lid.phase()!=rehber::lid::MotionPhase::Disabled||pressed(REHBER_BUTTON_READ)||pressed(REHBER_BUTTON_STOP))return false;
+ return app.saveRoute(bytes,size);
+}
+// Serialized foreground prototype API; not bound to READ/OCR or enabled at boot.
+extern "C" bool Rehber_CameraPowerProbeBegin(void){
+ if(__get_IPSR()!=0||capture.busy()||lid.busy()||pressed(REHBER_USB_VBUS_N)||pressed(REHBER_BUTTON_READ)||pressed(REHBER_BUTTON_STOP)||!app.serviceReady())return false;
+ return cameraPower.begin();
+}
+extern "C" void Rehber_CameraPowerProbeStop(void){if(__get_IPSR()==0)cameraPower.stop();}
+extern "C" bool Rehber_CameraConfigProbeBegin(void){
+ if(__get_IPSR()!=0||capture.busy()||lid.busy()||pressed(REHBER_USB_VBUS_N)||pressed(REHBER_BUTTON_READ)||pressed(REHBER_BUTTON_STOP)||!app.serviceReady())return false;
+ return cameraConfig.begin();
+}
+extern "C" void Rehber_CameraConfigProbeStop(void){if(__get_IPSR()==0)cameraConfig.stop();}
+// Explicit foreground prototype services. No builtin pulse/angle/force calibration.
+extern "C" bool Rehber_LidConfigure(const rehber::lid::MotionProfile* profile){
+ if(__get_IPSR()!=0||!profile||capture.busy()||!lidPark.ready()||lid.busy()||cameraPower.busy()||cameraConfig.busy()||pressed(REHBER_USB_VBUS_N)||pressed(REHBER_BUTTON_READ)||pressed(REHBER_BUTTON_STOP)||!app.serviceReady()||!Rehber_CameraQuiescent())return false;
+ return lid.configure(*profile);
+}
+extern "C" bool Rehber_LidMove(float degrees){
+ if(__get_IPSR()!=0||capture.busy()||!lidPark.ready()||lid.busy()||cameraPower.busy()||cameraConfig.busy()||pressed(REHBER_USB_VBUS_N)||pressed(REHBER_BUTTON_READ)||pressed(REHBER_BUTTON_STOP)||!app.serviceReady()||!Rehber_CameraQuiescent())return false;
+ return lid.begin(degrees);
+}
+extern "C" void Rehber_LidStop(void){if(__get_IPSR()==0){capture.cancel();lid.stop();}}
+extern "C" bool Rehber_LidImageAllowed(void){
+ bool edge=false,stop=false;
+ return __get_IPSR()==0&&lid.imageAllowed(HAL_GetTick())&&Rehber_LidHardwareQuiet()&&Rehber_LidHardwareInput(LID_EDGE,&edge)&&edge&&Rehber_LidHardwareInput(LID_STOP_RELEASED,&stop)&&stop;
+}
+volatile struct {uint32_t phase,fault,configured,image_allowed,park;} rehber_lid_status;
+// Renew an aged passive sample through the SAME Hall/ADC owner. A real missed
+// >50ms lid service gap, contact, drift or invalid voltage remains a fault.
+extern "C" bool Rehber_LidCapturePoseCheck(void){
+ if(__get_IPSR()!=0)return false;
+ if(!Rehber_LidImageAllowed()&&lid.phase()==rehber::lid::MotionPhase::Ready)
+  lid.poll(pressed(REHBER_BUTTON_STOP)||pressed(REHBER_USB_VBUS_N));
+ return Rehber_LidImageAllowed();
+}
+// Manual foreground capture services; unqualified/default capture stays off.
+// Profile values require actual sensor/mount/warmup validation, not a preset.
+extern "C" bool Rehber_LidCaptureConfigure(const LidCaptureProfile* profile){
+ return __get_IPSR()==0&&profile&&!capture.busy()&&!lid.busy()&&!cameraPower.busy()&&!cameraConfig.busy()&&app.serviceReady()&&capture.configure(*profile);
+}
+extern "C" bool Rehber_LidCaptureBegin(void){
+ return __get_IPSR()==0&&!capture.busy()&&!lid.busy()&&!cameraPower.busy()&&!cameraConfig.busy()&&!pressed(REHBER_USB_VBUS_N)&&!pressed(REHBER_BUTTON_READ)&&!pressed(REHBER_BUTTON_STOP)&&app.serviceReady()&&Rehber_LidImageAllowed()&&capture.begin();
+}
+extern "C" void Rehber_LidCaptureCancel(void){if(__get_IPSR()==0)capture.cancel();}
+extern "C" bool Rehber_LidCaptureImage(LidImageView* view){return __get_IPSR()==0&&view&&capture.image(*view);}
+extern "C" bool Rehber_LidCaptureRelease(uint32_t ticket){return __get_IPSR()==0&&capture.releaseImage(ticket);}
+volatile struct {uint32_t phase,fault,configured,image_bytes,image_ticket;} rehber_lid_capture_status;
+extern "C" int main(void){
+ rehber_nrf_host_status.signature=0x52554E48U;rehber_nrf_host_status.phase=1;
+ if(HAL_Init()!=HAL_OK)latched_fault(1);
+ if(!Rehber_BoardStartupOff())latched_fault(2);
+ if(!Rehber_Clock160MHz())latched_fault(3);
+ rehber_nrf_host_status.clock_hz=SystemCoreClock;
+ if(!board.begin())latched_fault(4);
+ if(!Rehber_LidHardwareBegin())latched_fault(10);
+ if(!motor.begin())latched_fault(6);
+ if(!app.begin(pressed(REHBER_BUTTON_READ),pressed(REHBER_BUTTON_STOP)))latched_fault(5);
+ if(!Rehber_USBBegin())latched_fault(7);
+ if(!Rehber_CameraBegin())latched_fault(8);
+ lidPark.begin();
+ bool cableWasPresent=false;
+ rehber_nrf_host_status.phase=2;
+ for(;;){
+  const bool cable=pressed(REHBER_USB_VBUS_N);
+  if(cable&&!cableWasPresent)app.cancel();
+  cableWasPresent=cable;
+  const bool read=pressed(REHBER_BUTTON_READ),stop=pressed(REHBER_BUTTON_STOP);
+  Rehber_USBPoll(HAL_GetTick(),cable);
+  lidPark.poll();
+  lid.poll(stop||cable);
+  capture.poll(stop||cable);
+  cameraPower.poll(stop||cable);
+  cameraConfig.poll(stop||cable);
+  app.poll(read,stop,cable||capture.busy()||lid.busy()||cameraPower.busy()||cameraConfig.busy());
+  usbRoute.poll(HAL_GetTick(),read,stop);
+  const auto&s=app.status();
+  rehber_nrf_host_status.power=uint32_t(s.power);rehber_nrf_host_status.power_fault=uint32_t(s.powerFault);
+  rehber_nrf_host_status.identity=uint32_t(s.identity);rehber_nrf_host_status.gnss=uint32_t(s.gnss);
+  rehber_nrf_host_status.fix=s.fix;rehber_nrf_host_status.utc_qualified=s.utcQualified;rehber_nrf_host_status.lat_e7=s.lat_e7;rehber_nrf_host_status.lon_e7=s.lon_e7;rehber_nrf_host_status.accuracy_mm=s.accuracy_mm;
+  rehber_nrf_host_status.route=uint32_t(s.route);rehber_nrf_host_status.haptic=uint32_t(s.haptic);rehber_nrf_host_status.waypoint=s.waypoint;rehber_nrf_host_status.route_count=s.routeCount;rehber_nrf_host_status.motor_healthy=s.motorHealthy;rehber_nrf_host_status.navigation_fault=s.navigationFault;rehber_nrf_host_status.route_completed=s.routeCompleted;rehber_nrf_host_status.stored_route=uint32_t(s.storedRoute);rehber_nrf_host_status.restore_attempted=s.restoreAttempted;
+  rehber_nrf_host_status.camera_power=uint32_t(cameraPower.state());rehber_nrf_host_status.camera_fault=uint32_t(cameraPower.fault());rehber_nrf_host_status.camera_probe=uint32_t(cameraPower.result());rehber_nrf_host_status.camera_id=cameraPower.productId();
+  rehber_nrf_host_status.camera_config=uint32_t(cameraConfig.result());rehber_nrf_host_status.camera_config_state=uint32_t(cameraConfig.configState());rehber_nrf_host_status.camera_config_fault=uint32_t(cameraConfig.configFault());
+  rehber_lid_status.phase=uint32_t(lid.phase());rehber_lid_status.fault=uint32_t(lid.fault());rehber_lid_status.configured=lid.configured();rehber_lid_status.image_allowed=Rehber_LidImageAllowed();rehber_lid_status.park=uint32_t(lidPark.state());
+  LidImageView view{};capture.image(view);
+  rehber_lid_capture_status.phase=uint32_t(capture.phase());rehber_lid_capture_status.fault=uint32_t(capture.fault());rehber_lid_capture_status.configured=capture.configured();rehber_lid_capture_status.image_bytes=view.bytes;rehber_lid_capture_status.image_ticket=view.ticket;
+  __WFI();
+ }
+}
+extern "C" void _init(void){}extern "C" void _fini(void){}

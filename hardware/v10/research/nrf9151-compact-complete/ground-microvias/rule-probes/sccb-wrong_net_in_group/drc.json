@@ -1,0 +1,210 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T23:52:16+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "probe.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [CAM_DOVDD] on F.Cu, length 1.0749 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 20.25
+                    },
+                    "uuid": "747cbf59-dfae-4780-b99b-6119b7e10b2f"
+                },
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Micro Via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.75,
+                        "y": 19.02
+                    },
+                    "uuid": "e8a2d6d4-9e18-4b37-8a77-a72588c263ad"
+                },
+                {
+                    "description": "Pad B1 [GND] of U708 on F.Cu",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 19.75
+                    },
+                    "uuid": "b5aec022-25ae-45c1-becd-cebe3519ad18"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.7211 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 19.75
+                    },
+                    "uuid": "b0604315-e456-42f2-9ee8-c838a40b253e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1162 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C719 on F.Cu",
+                    "pos": {
+                        "x": 21.3,
+                        "y": 19.02
+                    },
+                    "uuid": "08adf7ee-bebb-42d4-a7c8-360d343abbb7"
+                },
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                },
+                {
+                    "description": "Zone [GND] on In1.Cu",
+                    "pos": {
+                        "x": 17.25,
+                        "y": 17.25
+                    },
+                    "uuid": "3fbd3521-5c3a-4c1f-bf86-0586edfb3547"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                },
+                {
+                    "description": "Zone [GND] on In1.Cu",
+                    "pos": {
+                        "x": 17.25,
+                        "y": 17.25
+                    },
+                    "uuid": "3fbd3521-5c3a-4c1f-bf86-0586edfb3547"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1912 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C719 on F.Cu",
+                    "pos": {
+                        "x": 21.3,
+                        "y": 19.02
+                    },
+                    "uuid": "08adf7ee-bebb-42d4-a7c8-360d343abbb7"
+                },
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_DOVDD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 18.5
+                    },
+                    "uuid": "3d8279d8-8b41-44ee-baf5-12282440a47d"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        }
+    ]
+}

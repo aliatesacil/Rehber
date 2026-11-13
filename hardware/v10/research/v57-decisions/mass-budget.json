@@ -1,0 +1,209 @@
+{
+  "status": "V57_ITEMISED_MASS_BUDGET_ESTIMATE",
+  "items": [
+    {
+      "item": "polymer",
+      "volume_mm3": 3651.87,
+      "density_g_cm3": 1.2,
+      "mass_g": 4.382,
+      "basis": "CAD volume x density: PC (polycarbonate) body: highest notched impact of the cheap mouldable polymers"
+    },
+    {
+      "item": "keepers",
+      "volume_mm3": 5.56,
+      "density_g_cm3": 1.2,
+      "mass_g": 0.007,
+      "basis": "CAD volume x density: PC"
+    },
+    {
+      "item": "steel",
+      "volume_mm3": 260.56,
+      "density_g_cm3": 7.95,
+      "mass_g": 2.071,
+      "basis": "CAD volume x density: 316L stainless plates (skin-contact, corrosion)"
+    },
+    {
+      "item": "adhesive",
+      "volume_mm3": 36.63,
+      "density_g_cm3": 1.1,
+      "mass_g": 0.04,
+      "basis": "CAD volume x density: structural epoxy / PSA"
+    },
+    {
+      "item": "film",
+      "volume_mm3": 68.69,
+      "density_g_cm3": 1.42,
+      "mass_g": 0.098,
+      "basis": "CAD volume x density: polyimide insulation"
+    },
+    {
+      "item": "guard",
+      "volume_mm3": 37.26,
+      "density_g_cm3": 1.12,
+      "mass_g": 0.042,
+      "basis": "CAD volume x density: LSR 30A silicone bellows (moulded, tear-resistant; replaces Ecoflex 00-10 for durability)"
+    },
+    {
+      "item": "carrier",
+      "volume_mm3": 402.75,
+      "density_g_cm3": 1.2,
+      "mass_g": 0.483,
+      "basis": "CAD volume x density: PC"
+    },
+    {
+      "item": "cam_yoke",
+      "volume_mm3": 13.77,
+      "density_g_cm3": 7.95,
+      "mass_g": 0.109,
+      "basis": "CAD volume x density: stainless (v20 assumed 8.0)"
+    },
+    {
+      "item": "window",
+      "volume_mm3": 80.5,
+      "density_g_cm3": 1.2,
+      "mass_g": 0.097,
+      "basis": "CAD volume x density: PC with hard coat: shatter-proof camera window"
+    },
+    {
+      "item": "optical",
+      "volume_mm3": 6.55,
+      "density_g_cm3": 1.2,
+      "mass_g": 0.008,
+      "basis": "CAD volume x density: PC optical windows"
+    },
+    {
+      "item": "main PCB (v57 outline, 0.6 mm 4-layer FR-4)",
+      "mass_g": 1.083,
+      "basis": "outline area x thickness x 1.85 g/cm3"
+    },
+    {
+      "item": "power card (v54, 0.6 mm)",
+      "mass_g": 0.174,
+      "basis": "outline area x thickness x 1.85 g/cm3"
+    },
+    {
+      "item": "health PCB (pcb25 17x25x0.3)",
+      "mass_g": 0.236,
+      "basis": "outline area x thickness x 1.85 g/cm3"
+    },
+    {
+      "item": "moving camera PCB (21.7x15.2x0.4)",
+      "mass_g": 0.244,
+      "basis": "outline area x thickness x 1.85 g/cm3"
+    },
+    {
+      "item": "SMD components (all placed courtyards, main+card)",
+      "mass_g": 1.307,
+      "basis": "ESTIMATE: courtyard area x 0.70 mm effective height x 2.3 g/cm3 (doubled for SiP/MCU/inductors); card parts already inside the host count"
+    },
+    {
+      "item": "servo AFRC D1015 Pro",
+      "mass_g": 1.5,
+      "basis": "hk-afrc.com product page: 1.5 g excluding wire"
+    },
+    {
+      "item": "servo lead + flex allowance",
+      "mass_g": 0.3,
+      "basis": "ESTIMATE"
+    },
+    {
+      "item": "battery 270 mAh LiPo (19x28x7.1 reserve)",
+      "mass_g": 6.0,
+      "basis": "ESTIMATE from Grepow family: 225 mAh 4017040 = 5.5 g net"
+    },
+    {
+      "item": "camera module (OV3660 + M5 lens, 6x6x4.4 mm custom CCM)",
+      "mass_g": 0.6,
+      "basis": "ESTIMATE: 6x6x4.4 mm envelope; no vendor mass yet"
+    },
+    {
+      "item": "speaker LS401 + haptic M501",
+      "mass_g": 1.2,
+      "basis": "ESTIMATE: 12x8 mm micro speaker and 3.4 mm coin/LRA class"
+    },
+    {
+      "item": "gaskets, button membranes, vents, labels",
+      "mass_g": 0.6,
+      "basis": "ESTIMATE: LSR button skins over READ/STOP, 2 ePTFE vents, foam"
+    },
+    {
+      "item": "screws/inserts, magnets, clutch spring",
+      "mass_g": 0.4,
+      "basis": "ESTIMATE"
+    },
+    {
+      "item": "LTE/GNSS antennas, camera/battery FPCs",
+      "mass_g": 0.8,
+      "basis": "ESTIMATE"
+    },
+    {
+      "item": "conformal coating (acrylic, both boards)",
+      "mass_g": 0.3,
+      "basis": "ESTIMATE: ~25 um over ~2000 mm2 plus fillets"
+    }
+  ],
+  "body_mass_g": 22.08,
+  "body_contingency": 0.2,
+  "strap_fit_model": {
+    "wrist_circumference_range_mm": [
+      140,
+      200
+    ],
+    "body_chord_mm": 47,
+    "short_arm_mm": 55,
+    "long_arm_needed_mm": 126,
+    "keeper_tail_min_mm": 20,
+    "tip_mm": 8
+  },
+  "strap_options": [
+    {
+      "option": "v56 baseline 55/145, 2.0 mm",
+      "short_long_mm": [
+        55,
+        145
+      ],
+      "thickness_mm": 2.0,
+      "mass_g": 10.98
+    },
+    {
+      "option": "v57 decision 55/130, 1.6 mm, POM buckle",
+      "short_long_mm": [
+        55,
+        130
+      ],
+      "thickness_mm": 1.6,
+      "mass_g": 8.381
+    }
+  ],
+  "strap_decision": {
+    "option": "v57 decision 55/130, 1.6 mm, POM buckle",
+    "short_long_mm": [
+      55,
+      130
+    ],
+    "thickness_mm": 1.6,
+    "mass_g": 8.381
+  },
+  "total_mass_g": 34.88,
+  "limit_g": 60,
+  "margin_g": 25.12,
+  "estimates_dominate": [
+    "SMD components (all placed courtyards, main+card)",
+    "servo lead + flex allowance",
+    "battery 270 mAh LiPo (19x28x7.1 reserve)",
+    "camera module (OV3660 + M5 lens, 6x6x4.4 mm custom CCM)",
+    "speaker LS401 + haptic M501",
+    "gaskets, button membranes, vents, labels",
+    "screws/inserts, magnets, clutch spring",
+    "LTE/GNSS antennas, camera/battery FPCs",
+    "conformal coating (acrylic, both boards)"
+  ],
+  "actual_mass_g": null,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/mass_budget_v57.py": "6ee5e67505385d6725e6bf49fcce604abea6de031349bee2b549de5ed300534f",
+    "mechanical/v51-host-button-relocation/mass_parts57.scad": "31e19d74baf20776de4fbc877692d0a711128b1bd34b25613f4b642cdf4cc488",
+    "hardware/v10/research/no-wake-button/host/rehber-v57-two-buttons.kicad_pcb": "5034f699cf5addd4e18a5e057f419b18936509e7769375f2f23fe1857cf7618d",
+    "hardware/v10/research/elevated-power-card/card/rehber-v54-elevated-power.kicad_pcb": "8eb291c2a80055f373afb5c180c36f766b1a1f1264f06f246322fc3255088ede"
+  }
+}

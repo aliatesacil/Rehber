@@ -1,0 +1,172 @@
+{
+  "status": "ROUTED_CONNECTIVITY_PRESERVED_UNUSED_VIAS_CLEANED_NOT_FABRICATION_ACCEPTANCE",
+  "removed_dangling_copper": [
+    {
+      "uuid": "3da494c7-4ab2-5348-abd1-b70a12248172",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "51f003e5-5fc4-5128-8298-71af3fa03d0e",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "9798d318-2ef9-554b-b5c5-9a07b03f893b",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "a3ae3a84-03d4-5b57-b001-e82127072a56",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "e63e07b3-1915-54b4-a846-65d3a1d60055",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "e71d057c-465f-5027-b598-da4bf8e9c584",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "fae51584-df1d-5fb3-90c3-d0e8d039d84b",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "fc852198-4698-508b-ab28-e6bd3c61e8b7",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "08ad87f6-2346-5f94-9d13-248ba51eaa5f",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "2f7c18f8-e256-5730-a1ce-f914e8afe640",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "549121b3-bfae-5111-8f58-b500755322ec",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "9ba21638-cb1c-50e5-ba20-9426109ee6bf",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "cebe4ae6-4f45-596a-b043-5d4215b0fa84",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "ec7ba142-a60f-5b6f-ad38-87a3d0e3c619",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "f4d64a06-8947-5291-b88c-c7ddf502a357",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "446f4dc5-ca77-53b6-952b-d90c47c34386",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "689a55db-a4ef-5152-8dc4-cce89b9fbefb",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    },
+    {
+      "uuid": "7ea0ce19-ada1-56c6-976c-4282ee8e240c",
+      "reason": "native_dangling_copper_and_all14_pad_nets_still_connected_after_refill"
+    }
+  ],
+  "staggered_essential_cores": [
+    {
+      "net": "ESIM_CLK",
+      "source_core_mm": [
+        4.275000000000006,
+        3.825000000000003
+      ],
+      "staggered_core_mm": [
+        4.2,
+        3.375
+      ],
+      "added_two_layer_stub_width_mm": 0.15,
+      "all14_pad_nets_still_connected": true
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "source_core_mm": [
+        6.625,
+        0.8499999999999943
+      ],
+      "staggered_core_mm": [
+        6.7,
+        1.3
+      ],
+      "added_two_layer_stub_width_mm": 0.25,
+      "all14_pad_nets_still_connected": true
+    }
+  ],
+  "pre_stagger_essential_core_warnings": [
+    {
+      "description": "Drilled holes co-located",
+      "items": [
+        {
+          "description": "Micro Via [ESIM_CLK] on In1.Cu - In2.Cu",
+          "pos": {
+            "x": 104.275,
+            "y": 103.825
+          },
+          "uuid": "4fa0686c-f54c-5a7f-91ae-a5ef65730530"
+        },
+        {
+          "description": "Blind/Buried Via [ESIM_CLK] on In2.Cu - In3.Cu",
+          "pos": {
+            "x": 104.275,
+            "y": 103.825
+          },
+          "uuid": "89c5fdc3-ee7a-5036-9cc3-990caddb2bbb"
+        }
+      ],
+      "severity": "warning",
+      "type": "holes_co_located"
+    },
+    {
+      "description": "Drilled holes co-located",
+      "items": [
+        {
+          "description": "Micro Via [NRF_MAIN_3V8] on In1.Cu - In2.Cu",
+          "pos": {
+            "x": 106.625,
+            "y": 100.85
+          },
+          "uuid": "65ebfb26-9150-5280-ae88-382b397a71a3"
+        },
+        {
+          "description": "Blind/Buried Via [NRF_MAIN_3V8] on In2.Cu - In3.Cu",
+          "pos": {
+            "x": 106.625,
+            "y": 100.85
+          },
+          "uuid": "e4870777-4ab4-5464-9c21-fa2875b1c4ec"
+        }
+      ],
+      "severity": "warning",
+      "type": "holes_co_located"
+    }
+  ],
+  "final_native_violations": {},
+  "native_unconnected": 0,
+  "schematic_parity": 0,
+  "all14_pad_nets_preserved_including3_NC": true,
+  "component_poses_and_pad_UUIDs_NOT_changed": true,
+  "track_widths_and_native_rules_NOT_relaxed": true,
+  "semantic_copper_UUIDs": true,
+  "native_copper_items": 467,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/finish_merged_sim_power_v44.py": "c6dd05703645f00baf0ee45bffc10c8fff1a9dd19e1f294c055dfa80583dc974",
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "scripts/kicad_sheet_writer.py": "41b1e2e6a824ac3a6177ac2ab323c746441234cc5ef53d0513411aff7f12ad9f",
+    "hardware/v10/research/merged-sim-power-routing/routed-before-cleanup.kicad_pcb": "5c271faf402de99797ee1e27a3c3e109c90426ea73b70b07b92bb7427c5994f5",
+    "hardware/v10/research/merged-sim-power-routing/route-check.json": "e0adb2716f3da09f82408f38a6c974a005a06b97ab32355c36bdecde3c49b47e",
+    "hardware/v10/research/merged-sim-power-routing/card/rehber-merged-sim-power-routing.kicad_pcb": "fb7e55985438f8acabf433aa1393a0eb7a4f448c4cec44a661979f39bc43506e",
+    "hardware/v10/research/merged-sim-power-routing/cleanup-native-drc.json": "6320f37b5dbfa5426ec5e9fa914760a6c72913640ef29698f557c4d643a0d5c0"
+  }
+}

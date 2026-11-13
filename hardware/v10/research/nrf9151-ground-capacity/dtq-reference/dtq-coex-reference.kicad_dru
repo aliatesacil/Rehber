@@ -1,0 +1,5 @@
+(version 1)
+# TI solder-mask-defined package copper only. Other objects retain product rules.
+(rule "DTQ internal copper pads"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U909') && B.memberOfFootprint('U909')")
+ (constraint clearance (min 0.1mm)))

@@ -1,0 +1,101 @@
+{
+  "status": "NATIVE_88_SUBSET_AND_238_CANDIDATE",
+  "boards": [
+    {
+      "kind": "separate88subset",
+      "parts": 88,
+      "native_board": "hardware/v10/research/nrf9151-compact-complete/native-88/compact-ground-88.kicad_pcb",
+      "DRC_violations": 0,
+      "unconnected": 220,
+      "new_ground_microvias": 6,
+      "new_surface_tracks": 14,
+      "new_inner_GND_tracks": 4,
+      "placed_parts": 88,
+      "remaining_parts_staged": 0,
+      "preserved_old_poses": 82,
+      "all_previous_pin_nets_preserved": true,
+      "local_GND_filled_contact": true,
+      "global_GND_plane_connection_added": true,
+      "local_cells": [
+        {
+          "group": "U501",
+          "face": "B",
+          "option": 4,
+          "parts": [
+            "U501",
+            "C502",
+            "C501"
+          ]
+        },
+        {
+          "group": "U708",
+          "face": "B",
+          "option": 4,
+          "parts": [
+            "U708",
+            "C718",
+            "C719"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "complete238candidate",
+      "parts": 238,
+      "native_board": "hardware/v10/research/nrf9151-compact-complete/full-candidate/rehber-v11-ground-microvia.kicad_pcb",
+      "DRC_violations": 286,
+      "unconnected": 499,
+      "new_ground_microvias": 6,
+      "new_surface_tracks": 14,
+      "new_inner_GND_tracks": 4,
+      "placed_parts": 88,
+      "remaining_parts_staged": 150,
+      "preserved_old_poses": 232,
+      "all_previous_pin_nets_preserved": true,
+      "local_GND_filled_contact": true,
+      "global_GND_plane_connection_added": true,
+      "local_cells": [
+        {
+          "group": "U501",
+          "face": "B",
+          "option": 4,
+          "parts": [
+            "U501",
+            "C502",
+            "C501"
+          ]
+        },
+        {
+          "group": "U708",
+          "face": "B",
+          "option": 4,
+          "parts": [
+            "U708",
+            "C718",
+            "C719"
+          ]
+        }
+      ]
+    }
+  ],
+  "body_target_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "source_sha256": {
+    "scripts/integrate_v11_compact_ground.py": "c904e8bf33a664e67d3f2054f7c49c3565fef9384b035d91912d15b6c9f81ec6",
+    "hardware/v10/research/nrf9151-compact-complete/reports/micro-six-part-extension.json": "ab3127105d13de146e2c728087735620fee6ffbd646192abb85cd4ec70aacbf1",
+    "hardware/v10/research/nrf9151-compact-complete/ground-model-delta.json": "e210c14103009bf4d54c9d7fabe66ee12fabdcdc7398783429660cf06c7f9dbe",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/native-check.json": "6274bed53e50bb95a288636bd071e57928dc220574f98b8c6292e9b8ca6aa296",
+    "hardware/v10/research/nrf9151-compact-io-escape/compact-io-82.kicad_pcb": "b1d782742de87dfd645bc1fd81d89b116750d9bf6d1e2756199fda1dd0366372",
+    "hardware/v10/research/nrf9151-compact-io-escape/full-candidate/rehber-v11-compact-io.kicad_pcb": "296b1a793aec04ae779983b8a42b1fa6745e1d6a4402bac54d3652e61fe992a1",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/sccb-back/sccb-ground-back.kicad_pcb": "a11ca338a4e5872927715130b7dcd8708b5504bbbd8837f17f3009539c97d556",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/sccb-front/sccb-ground-front.kicad_pcb": "080621a506cffdd467dce98f915491319395abb03e4ad9bfa07a79aa365cf4b7",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/motor-front/motor-ground-front.kicad_pcb": "ba48c267cb6fde017bca6985908c4a149fb5810d9b5533072f23e305ce6ac9ed",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/motor-back/motor-ground-back.kicad_pcb": "0214aae3be9f03efef68c766353af858894ee87bab78ffa33f11729fc23fb312"
+  },
+  "full_fit_proven": false,
+  "physical_test": false,
+  "scope": "Six additional parts,14surface tracks and6ground laser vias transferred into separate88subset and intact238candidate.82previous placed positions/36through-ground vias/two nRF ground zones unchanged. Two local inner GND zones connect via four0.25mmIn4tracks around the notch to preserved nRF plane. No external motor/SCCB/supply routing or full238placement/process/height/current/thermal proof."
+}

@@ -1,0 +1,184 @@
+{
+  "parent_model_entries": 185,
+  "parent_physical_parts": 238,
+  "necessary_core": [
+    "C904",
+    "C925",
+    "J701",
+    "J902",
+    "R919",
+    "U901",
+    "U907"
+  ],
+  "scope": "Seven-entry UNSAT relaxation implies parent model is infeasible under its current geometry and project proximity rules. Not an impossibility proof for all hardware architectures.",
+  "parent_current_model_fit": false,
+  "parent_current_model_infeasible": true,
+  "deletion_minimal_at_entry_plus_incident_rule_level": true,
+  "records": [
+    {
+      "label": "seven-core-compact",
+      "status": "INFEASIBLE",
+      "wall_seconds": 6.442808377
+    },
+    {
+      "label": "seven-core-explicit",
+      "status": "INFEASIBLE",
+      "wall_seconds": 17.4693742
+    },
+    {
+      "label": "seven-minus-C904",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.234978593
+    },
+    {
+      "label": "seven-minus-C925",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.185542582
+    },
+    {
+      "label": "seven-minus-J701",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.46314356100000004
+    },
+    {
+      "label": "seven-minus-J902",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.065948587
+    },
+    {
+      "label": "seven-minus-R919",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.128335121
+    },
+    {
+      "label": "seven-minus-U901",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.12415095000000001
+    },
+    {
+      "label": "seven-minus-U907",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.201576217
+    }
+  ],
+  "native_diagnostic": {
+    "scope": "Six native footprints for seven-minus-J701 necessary-core witness;232remaining physical footprints omitted from this diagnostic, including camera connector. Parent238part design is unchanged.",
+    "footprints": 6,
+    "native_pad_items_checked": 275,
+    "numbered_copper_pad_net_checks": 134,
+    "native_functional_pairs": [
+      {
+        "from": "U901:14",
+        "to": "C904:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1998
+      },
+      {
+        "from": "U907:10",
+        "to": "C925:1",
+        "net": "GNSS_LNA_OUT",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498
+      },
+      {
+        "from": "C925:2",
+        "to": "U901:42",
+        "net": "GPS_RF_50R",
+        "max_L1_um": 4000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 3998
+      },
+      {
+        "from": "U901:35",
+        "to": "R919:1",
+        "net": "LTE_RF_50R",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2753
+      },
+      {
+        "from": "R919:2",
+        "to": "J902:1",
+        "net": "LTE_ANT",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2448
+      }
+    ],
+    "native_courtyard_checks": 6,
+    "tracks": 0,
+    "full_fit_proven": false,
+    "manufacturing_ready": false,
+    "parent_pcb_sha256": "d96bfce3050978dea971ed08fb4ea37da9a813cae345f43c12ab91e106702539",
+    "native_pcb_sha256": "5d74839fd11cca80d915f2b7c9ffece8b768864c9de2fe3ad76b684b96cdb795",
+    "source_problem_sha256": "e4d976c47e854c44d1b2a03db68bf4d5dac60c47846c9e417bef54dd795df618"
+  },
+  "prior_manifest_entries_verified": {
+    "resistor-array-candidate": 90,
+    "nrf9151-core": 41,
+    "nrf9151-sequenced": 57,
+    "nrf9151-radio": 72,
+    "nrf9151-mainboard": 105,
+    "nrf9151-placement": 56
+  },
+  "full_fit_proven": false,
+  "production_ready": false,
+  "physical_test": false,
+  "firmware_application_integrated": false,
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-placement-refinement/design-notes.txt": "c68973e32fcf6a4907326c1dc559c361f3e41efe400e1b78b99a16f825bba18f",
+    "hardware/v10/research/nrf9151-placement-refinement/fp-lib-table": "7e72b44678ee1b4aa51e8d5679317bb20d1820cbee7cd6f5a9db5ec472eb23e7",
+    "hardware/v10/research/nrf9151-placement-refinement/preview/core-conflict.png": "dcdf567f67e85a236157e02e3e0f468d227315999e69c2e19de1d1f6db5740a1",
+    "hardware/v10/research/nrf9151-placement-refinement/preview/core-conflict.svg": "5659645aef1c3378fc6b422994376ff0595a43db19ee0823ba5e158769153d33",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_constructed.txt": "cf09b3d310ef599ac0c119fac27dafc0dabef30d0eaf94d7461a926ee000dd5f",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_core.txt": "fe43d1d9768ac47b9f180770516235e680f020fc914162d477926fa9fee1a773",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_core2.txt": "c10c78ed8b3ba1250ab338e97f39add9447864a47f6fbc55ce41d97010e01356",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_explicit.txt": "0e6c645c057c13ca6a74878b0821f5c9136ae6089aa3f31c03ba0d03ee817f78",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_nocamera.txt": "b0a979fc36e5fa45c921ad689fde5e3e741d1a649fc8091be7c02769fe1f91d1",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_power.txt": "5e69daa6de02a60318e415b7ae7ecb0eba812c50e0e9b3f84f7da0d4f951d1bc",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_rotated.txt": "26f13a1535590a12f96af1fba4a4099f1f860c6018e27640a677d23cb7a94fae",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_seeded.txt": "d2106626d85cc965c03fe74cf5f83b8c49491e0ce2258ab8ca3af12a9af1a0f4",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/exploratory-source/rehber_rf_stage.txt": "5a70dc249f1d96895f0aafec0c0c6f0b7e2e5ba60198f4f9abd6ef06b646c82a",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/native-core-check.json": "03b8fc5fe2c41f06bdbfacb5d69b26084f5d6ed3dd7ed71240983e73e5081ef9",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/previous-completion-audit.json": "a4d4382e3d3143334775bdb4db072546336ded20c0205483dcc85fc5b03f4095",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/radio-anchored.json": "561556f72b0f8fcac2ba8a97993dc54ff4cd1c1af63e56b6311abb3f422dabe7",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/radio-constructed.json": "ba7104fb288d965026340c756b880e1abab2c4249fcf9b7d906f57d974ed420d",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/radio-power-anchored.json": "b4fde50d4794ceb9d4be753c9fc5ba94cb669066ba88f98bc5405a6ccf11dbec",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/radio-rotated-explicit.json": "aa937cb870198e2da31d1a48492e083163f828b6c314a4b8613647f1ef65938d",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/radio-rotated-power.json": "172235f2b3e851c5747c7a1cc11747612e0ae2c896dd5a33f44aafe1a2f2fde9",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-core-refined-run-source.txt": "c10c78ed8b3ba1250ab338e97f39add9447864a47f6fbc55ce41d97010e01356",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-core-refined.json": "9c2ac11aa2acef860cf2aeec75cc505da7f2f446c35c493cb83975c31036650a",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-core-run-source.txt": "fe43d1d9768ac47b9f180770516235e680f020fc914162d477926fa9fee1a773",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-core.json": "dcca805a77f130ecfe27dbac69082cccb93630cdfbbb9eed1e04f28e5ddca171",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-stage-run-source.txt": "5a70dc249f1d96895f0aafec0c0c6f0b7e2e5ba60198f4f9abd6ef06b646c82a",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-stage.json": "6f1432fdb3b7a788dda808ad57189083bb5253c6e3960109311e6c387f268fd4",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/rf-without-camera.json": "fe33630e700585b5901da997aa1ba57f1870e1cd965be0c7ba4d67d99d88b240",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-core-compact.json": "ddda50f36cca75e1a748aad543516244b4fe4475f254661520668fbe067b5a06",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-core-explicit.json": "a87ec0bd19a503eb11a7c70050614abd3d40928f9eefd07e9ff9377e1a25c256",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-C904.json": "14d7b521712f6d0a59dd5f8b80b6dd0f0fc7862176512b60c17a90586ce31a4e",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-C925.json": "66c613cf33f256c174d2d3188ce1516d57984dbbeadf4a720f84a9d53a0b3f65",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-J701.json": "c6a8024d052c2c8a18f940db49483322e6a6147851163d14239419baff47f528",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-J902.json": "5047e831796cda15aaaa8618df7523376e8aed973af43e16ada15102b2deb708",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-R919.json": "01f7ac1abf97e242eb3ff19348eafc23a4ac92fbbd78d6ec29fe12a8d159b6ad",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-U901.json": "401deed6368f3b3eacf4e75ad0ec02d56f8bf9f378c2661e62610f40e218ce2a",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/seven-minus-U907.json": "69ea2def3e46debae8946ad87358686fa43f9f2e024a6b3f710ebc31f76d2d81",
+    "hardware/v10/research/nrf9151-placement-refinement/reports/visual-review.json": "9f5b14de5cb6ffe987bbfda5e7316ba046e3c557d0a2258ad28db88d0929246d",
+    "hardware/v10/research/nrf9151-placement-refinement/rf-core-clearance.kicad_pcb": "5d74839fd11cca80d915f2b7c9ffece8b768864c9de2fe3ad76b684b96cdb795",
+    "hardware/v10/research/nrf9151-placement-refinement/rf-core-clearance.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-placement-refinement/sources/camera-connector-screen.json": "626b966f55d78d370a134c0a17544727c996b97ddf7d1bc13deb0dbfc28368c7",
+    "hardware/v10/research/nrf9151-placement-refinement/sources/ov3660-module.pdf": "c38741e9cf0083322f73a09c53a7a3fb9a89c420700eee8849763e27019e87fa",
+    "scripts/build_v11_nrf_core_clearance.py": "aff72033e2eb896bddf41f6734d09a392a1d9ec9a324ad903b00b18d9ba7bbde",
+    "scripts/check_v11_nrf_refinement_package.py": "608a953caacc37ab5b4858d7a569777251c60a350b8f3343fdde450ebc1a4d10",
+    "scripts/preview_v11_nrf_core_clearance.py": "e833633414ca2571ae3d95852a50e66950f2d9d08bc33a573dcd18f0bbd99b20",
+    "scripts/refine_v11_nrf9151_placement.py": "051ba2a7b59207023c455868690956d5bce3446465d9a493692a078385e1b8c2",
+    "scripts/validate_v11_nrf_refinement.py": "6bf555615dd3be77f2c1770a11f672329a85884427b110d33388d03fd589da15"
+  }
+}

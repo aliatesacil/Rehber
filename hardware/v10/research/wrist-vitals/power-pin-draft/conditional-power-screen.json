@@ -1,0 +1,82 @@
+{
+  "status": "PASS_CONDITIONAL_VALUE_SCREEN_NOT_PHYSICAL_QUALIFICATION",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX32664.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf",
+    "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+    "https://www.ti.com/lit/gpn/TXS0102"
+  ],
+  "LDO": "TPS7A2018PDQNR",
+  "pin_table_printed_page": 4,
+  "LDO_output_accuracy_printed_page": 6,
+  "output_accuracy_condition": {
+    "input_V": [
+      2.3,
+      6.0
+    ],
+    "load_mA": [
+      1,
+      300
+    ],
+    "temperature_C": [
+      -40,
+      125
+    ]
+  },
+  "below_1mA_output_tolerance_not_proven_by_this_spec": true,
+  "output_V": [
+    1.77,
+    1.83
+  ],
+  "load_operating_intervals_V": {
+    "MAX86141_VDD": [
+      1.7,
+      2.0
+    ],
+    "MAX32664_VDD": [
+      1.71,
+      3.63
+    ],
+    "TCA9406_VCCA": [
+      1.65,
+      3.6
+    ],
+    "TXS0102_VCCA": [
+      1.65,
+      3.6
+    ]
+  },
+  "nominal_output_caps_uF": {
+    "C1501": 0.1,
+    "C1502": 10.0,
+    "C1503": 0.1,
+    "C1511": 1.0,
+    "C1512": 1.0,
+    "C1515": 0.1,
+    "C1517": 0.1,
+    "C1521": 2.2
+  },
+  "nominal_output_cap_sum_uF": 14.6,
+  "capacitor_screen_assumptions": {
+    "tolerance_fraction": 0.2,
+    "minimum_DC_bias_retention_fraction": 0.5,
+    "actual_SKUs_unselected": true
+  },
+  "conditional_input_cap_min_uF": 0.8800000000000001,
+  "conditional_local_output_cap_min_uF": 0.8800000000000001,
+  "conditional_total_output_cap_range_uF": [
+    5.84,
+    17.52
+  ],
+  "exact_cap_ESR_bias_voltage_temperature_and_layout_unqualified": true,
+  "input_rail_capacity_transients_thermal_and_measurement_unqualified": true,
+  "LED_supply_unpowered": true,
+  "current_load_budget_not_established": true,
+  "battery_runtime_not_established": true,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_wrist_vitals_power_limits.py": "372678119781521564875e9476a7c5d425cab44b107a6ba9b38023455f727f8d",
+    "hardware/v10/research/wrist-vitals/power-pin-draft/netlist.xml": "5340021a457e84151a0a0bb11d0258c8d68f54af826d6c77bc4e88db4b6f6a9a"
+  }
+}

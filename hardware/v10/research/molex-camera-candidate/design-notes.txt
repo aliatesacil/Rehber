@@ -1,0 +1,101 @@
+REHBER — Molex kamera soketi inceleme adayı, 2026-10-06
+
+Hedef: 47 × 41 × 9,85 mm kasa; tek geniş, asimetrik kordon ve toka dahil
+en fazla 60 g. Pil kasada kalır. Bu çalışma dış ölçüleri değiştirmez.
+
+AÇILACAK DOSYA
+rehber-molex-camera.kicad_pro tam 238 parçalı devredir. Şema, bütün alt
+sayfalar, PCB ve BOM birlikte bulunur. hardware ağacını birlikte koruyun;
+footprint kütüphanelerinin çoğu önceki adayların göreli yollarını kullanır.
+camera-core-diagnostic.kicad_pcb yalnız yedi parçalık yerleşim tanısıdır;
+231 parçayı içermez ve tam bileklik/eksiksiz radyo devresi değildir.
+
+NE DEĞİŞTİ?
+J701, Amphenol F32R yerine Molex 5034802400 geometrisiyle yeniden kuruldu.
+237 diğer fiziksel parçanın konumu, pedleri ve ağları aynıdır. Eski iki MP
+GND pedi kaldırıldı; yeni iki mekanik tutucunun numarası/ağı yoktur. 24 kamera
+ucu korunur. Kameranın mantıksal n ucu, yeni soketin 25−n pedine bağlanır.
+Bu, aşağıdaki yön varsayımı için açık bir aday bağlantı sözleşmesidir;
+henüz sipariş edilebilir bir kamera modülüyle doğrulanmış eşleşme değildir.
+
+Lens yukarı, açık kamera temasları aşağı; FPC ucu soketin +Y ağzına −Y
+yönünde girer. Kamera çiziminin temas/arka görünüşü aynalanıp 180° çevrilince
+mantıksal pin 1 sağdadır; Molex PCB üst görünüşünde pin 1 soldadır.
+Montaj/fold yönü değiştirilirse eşleme yeniden değerlendirilmelidir.
+camera-interface.json ve kamera şema sayfası bu sözleşmeyi taşır.
+
+GEOMETRİ KAYNAĞI VE SINIRLAR
+Molex SD-503480-001 rev J, 2023-02-27: sources/molex-series-mirror.pdf.
+Üretici çiziminin aynası; ilk iki sayfa görsel olarak incelendi. Üreticinin
+güncel web PDF metni rev J1, 2024-04-10; 2400 kodu ve temel pad değerleri
+korunur. J1 dosyasının yerel görsel doğrulaması yapılmadı. Kaynak/kapsam
+ayrıntıları sources/provenance.json içindedir. İkinci eski ayna dosyası
+tasarım için kullanılmadı; karşılaştırma malzemesi olarak korunur.
+
+24 sinyal pedi: 0,3 × 0,7 mm, 0,5 mm adım, x=−5,75..+5,75 mm, y=0.
+İki numarasız mekanik ped: 0,3 × 1,0 mm, x=±6,54 mm, y=2,65 mm.
+Çizimdeki 3,5 mm, sinyal pedinin üst kenarı ile tutucunun alt kenarı
+arasındadır: merkezler arası mesafe 3,5−0,35−0,5=2,65 mm.
+Üretici pasta önerisi bakırla aynı boyutta, 0,1 mm şablondur.
+0,025 mm maske genişlemesi ve avlu sınırı proje varsayımıdır.
+Gövdenin F.Fab çizimindeki pad sırasına göre konumu, referans görünüşten
+çıkarımdır; kesin sipariş/montaj kabulü değildir.
+
+Kapalı yükseklik 1,0 mm, açık yükseklik 1,87 mm çizimde referans değerlerdir;
+garantili en yüksek lehimlenmiş/montaj yüksekliği elde edilmedi. Bu nedenle
+arka yüze yerleşim veya kalınlık uygunluğu kredisi verilmedi: J701 ön yüzde.
+
+KAMERA KABLOSU — EŞLEŞME ONAYLANMADI
+Seeed'in yayımladığı 2016-12-20 OV3660 tek sayfalık çizimde (belge sayfası
+3/8) nominal kablo genişliği 12,5 mm, takviyeli kalınlık 0,3 mm, açık temas
+uzunluğu 3 mm ve takviye 4 mm'dir. Güncel sipariş kodu belirlenmedi.
+Molex'in FPC önerisi: 12,5±0,05 mm genişlik, 0,3±0,05 mm kalınlık,
+en az 2 mm temas, en az 3 mm takviye. Nominal uzunluklar bu alt sınırları
+karşılasa da FPC temas genişliği önerisi 0,35±0,03 mm; kamera çizimi 0,30 mm.
+FFC için verilen farklı temas ölçüsü, bu FPC'ye otomatik uygulanamaz.
+Köşe yarıçapları, kenar/temas toleransları, takviye taşması, malzeme,
+kaplama ve gerçek pin yönü açık. 12,52 mm üzeri FPC genişliğinde üretici
+önceden takılabilirlik kontrolü ister. Kaynak çizimler seri üretim/sipariş
+eşleşmesi veya fiziksel imkânsızlık kanıtı değildir.
+
+YERLEŞİM SONUCU
+185 girdili modelde yalnız J701 değişti; 184 girdi, 6 sabit alan, 4 yasak
+bölge, 50 pin yakınlığı ve 7 minimum aralık kuralı korundu. Gerçek avlu
+14,55 × 4,90 mm; 2 µm sınır payı ve 2,5 mm erişim şeridiyle kutu
+14,554 × 7,404 mm oldu. Önceki 20,354 × 8,754 mm kutudan 70,4211 mm²
+daha küçük. Bu iki rezerv kutusunun farkıdır; tüm cihazda kullanılabilir
+alan veya ağırlık/pil ömrü kazancı değildir.
+
+Eski modelde olanaksız olan yedi girdinin yeni modelde çözümü 1,337 s'de
+bulundu; geometri ve beş yakınlık bağımsız kontrol edildi. KiCad tanı
+kartında 7 avlu, 158 numaralı bakır ped/ağ, 301 toplam ped öğesi (pasta
+öğeleri dahil) ve 5 gerçek pin mesafesi kontrol edildi. Bu yalnız gerekli
+bir alt kümedir. Tam 185 girdili/238 parçalı arama 120,081 s'de UNKNOWN:
+ne geçerli tam yerleşim, ne bu yeni model için olanaksızlık kanıtı bulundu.
+Tam PCB'ye kısmi çözüm uygulanmadı. Eski modelin UNSAT kanıtı yeni küçük
+soketli modele taşınamaz.
+
+2,5 mm erişim şeridi tam kamera kablosu değildir. Özellikle tanı çözümündeki
+üst kenar J701 konumuna, sabit sağ alt kamera rezervinden kablo erişimi
+kanıtlanmadı. Tam FPC yolu, katlar, eğilme yarıçapı, optik yükseklik, açık
+aktüatör erişimi, antenler ve bütün yükseklikler ayrıca çözülmelidir.
+
+ELEKTRİK VE YAZILIM DURUMU
+Şema ERC: 0 ihlal. 771 benzersiz bağlı pin–ağ ve 785 numaralı bağlı bakır
+ped–ağ eşleşmesi kontrol edildi. Önceki 772/787 sayılarından fark yalnız
+eski MP=GND bağlantısının kaldırılmasıdır. Bakır yollar: 0. Staging PCB:
+185 DRC bulgusu, 499 bağlantısız öğe. ERC geçmesi bağlantı yönünü, gerçek
+kamera uyumunu, güç bütünlüğünü veya radyo performansını kanıtlamaz.
+ESP32/Nordic uygulama entegrasyonu yapılmadı; eski donanım firmware'i yeni
+kart için çalışma kanıtı değildir. Türkiye eSIM/IMEI ve operatör kabulü,
+fiziksel çalışma, pil ömrü, kordonla toplam ağırlık ve tam kasa uyumu açık.
+
+TEKRARLAMA
+scripts/build_v11_molex_camera.py: tam aday ve yerel soket kütüphanesi.
+scripts/check_v11_molex_camera.py: gerçek şema/ped/ağ ve ERC/DRC kontrolü.
+scripts/prepare_v11_molex_placement.py: yalnız J701 değişen tam model.
+scripts/solve_v11_molex_camera.py --mode core --seconds 30
+scripts/solve_v11_molex_camera.py --mode all --seconds 120
+scripts/build_v11_molex_core.py: ayrı yedi parçalık native tanı kartı.
+scripts/validate_v11_molex_camera.py: kaynak/model/sonuç bütünlüğü.
+KiCad pcbnew + OR-Tools gereklidir; scripts/env.sh KiCad çalışma yolunu kurar.

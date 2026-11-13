@@ -1,0 +1,118 @@
+REHBER — yeni nRF9151/ESP32 GPS ve kayıtlı rota entegrasyonu
+
+Durum ve hedef
+Güncel mekanik hedef 47 × 41 × 9,85 mm, kordon/toka dahil en çok 60 g'dır.
+10,7 mm karşılaştırma sürümü korunur. Bu çalışma PCB geometrisini değiştirmez.
+Tam yerleşim/yollar, kamera kablosu, anten, gerçek kütle ve pil ömrü açık kalır.
+
+İki gerçek hedef derlendi:
+- ESP32-S3: firmware/RehberV11Navigation; yeni güç denetleyicisi, model sorgusu,
+  RPOS2 GPS istemcisi, eski doğrulanmış RBR2 rota/NVS biçimi ve titreşim motoru.
+- nRF9151: firmware/nordic/RehberNrf91Nav; önceki kartın aynı UART0/COEX0
+  tanımı, gerçek GNSS PVT okuması, genişletilmiş konum yanıtı ve TF-M.
+Önceki sade ESP32 ve Nordic devreye alma uygulamaları değişmeden korunmuştur.
+Bu yeni iki görüntü birlikte kullanılmalıdır; eski Nordic uygulaması RPOS2
+komutunu desteklemez. Yanlış uygulama çifti hatada durur.
+
+Kullanıcı akışı
+Açılışta GPS veya rota kendiliğinden başlamaz. Son kayıtlı rota NVS'ten okunur.
+READ düğmesine üç saniye basılı tutmak kayıtlı rotayı başlatır. Açılışta basılı
+olan düğme ve USB aktarımında basılı tutulan düğme sonradan rota başlatmaz.
+Kısa READ hareketi gelecekteki OCR için ayrılmıştır; bu profilde OCR çalışmaz.
+Fiziksel STOP: titreşimleri durdurur, konum/probe durumunu siler ve ana güç
+kesilmeden önce UART/GPIO izolasyonu yapan mevcut güç sırasını çağırır.
+Model sorgusu başarılı olmadan GPS komutu gönderilmez. İyi konum ve hareket
+yönü yoksa rota yön titreşimi üretmez. Rota sonundaki varış titreşimi bittikten
+sonra GPS/modem gücü kapatılır. Çıkış veya seri bağlantı hatası da durdurur.
+Kullanıcı bunları fiziksel örnekte denemedi; baston/rehber köpek yerine geçmez.
+
+USB servis komutları (tek karakter)
+g: yalnız GPS; v: kayıtlı rota; x veya s: sıralı kapatma; d: SWD güç modu;
+r: yalnız hata durumundan açık kurtarma; ?: sayısal durum.
+Bu komutlar düşük güç tüketimli son ürün arayüzü değil, devreye alma arayüzüdür.
+USB tanı yazıları yalnız yeterli çıkış tamponu varsa yazılır, güç denetimi için
+USB bağlanmasını veya boş yer açılmasını beklemez.
+
+Android rota aktarımı
+Mevcut UsbRouteTransfer sınıfının H/F ve RBR2 protokolü korunur:
+H -> REHBER-V10-ROUTE/1 MAX=912
+F -> READY-V10-FLASH1
+Ardından little-endian uint16 uzunluk ve RBR2 baytları.
+Başarılı NVS yazma + okuma doğrulaması -> OK-V10-FLASH1 <8 hex CRC>
+READ basılı, STOP serbest ve nRF gücü kapalı olmalıdır. NVS yazımı navigasyon
+çalışırken yapılmaz. İptal/başarısızlıkta gelen veri komut olarak yorumlanmadan
+300 ms sessiz süreye kadar boşaltılır. Android kaynak işaretleri karşılaştırıldı
+ve gerçek sketch'in aktarım akışı taklit USB/NVS ile çalıştırıldı; gerçek
+telefon–USB ve fiziksel kalıcı kayıt testi yapılmadı. APK değiştirilmedi.
+
+RPOS2 seri protokolü
+AT#RPOS2=<sıfır olmayan uint32 istek>,<eylem> + CR
+Eylem 0=GNSS durdur, 1=başlat, 2=sorgula.
+Yanıt: #RPOS2: <istek>,<ölçüm sayacı>,<callback uptime ms>,<durum>,<enlem e7>,
+<boylam e7>,<doğruluk mm>,<callback yaşı ms>,<UTC epoch ms>,<kullanılan uydu>,
+<hareket geçerli>,<hız mm/s>,<hız doğruluğu mm/s>,<yön e5 derece>,
+<yön doğruluğu e5 derece>*<8 büyük harf hex CRC32> + CRLF + OK + CRLF
+Gerçek yanıt tek satırdır. CRC, # karakterinden * öncesine kadar CRC32/ISO-HDLC
+hesabıdır. Bilinen 123456789 vektörü CBF43926 verir. CRC kimlik doğrulaması değildir.
+Durumlar: 0 kapalı, 1 arıyor, 2 eski, 3 geçersiz, 4 geçerli konum.
+Konum dışındaki durumlarda tüm ölçüm alanları sıfırdır. UTC=0 bilinmiyor demektir.
+Hareket geçerli değilse hız/yön alanları sıfırdır ve yönlendirmede kullanılmaz.
+Uydu sayısı gerçek GNSS USED_IN_FIX bayrağından alınır. Yön, kullanıcının hareket
+rotasıdır; bileğin baktığı yön veya pusula yönü değildir. Doğruluk alanları modemin
+tahminleridir, garanti hata sınırları değildir. Düşük doğruluk GNSS modu açılmaz.
+
+Tazelik ve durdurma
+İstek numarası, CRC, alan sayısı, tamsayı/coğrafi aralık ve OK sonlandırıcısı
+birlikte doğrulanır. Parçalı UART okumaları/yazmaları desteklenir; sınırlar aşılırsa
+hata oluşur. Her işlem 2500 ms ile sınırlıdır, poll arası 200 ms üstü hata olur.
+Veri yaşı modem callback yaşı + tüm sorgu gidiş/dönüş süresi + yerel geçen süre
+olarak muhafazakâr hesaplanır. En çok 2500 ms yaş kabul edilir. Fiziksel RF/PVT
+bildirim gecikmesi bu hesapla ölçülmüş değildir.
+İlk örnek yönlendirmeyi etkinleştirmez: sayaç ve callback zamanı ilerleyen iki
+uyumlu ölçüm gerekir. Aynı ölçüm tekrar gelirse yaş yenilenmez; aynı sayaçla
+farklı içerik gelirse iletişim hatası olur. Bir sayı taşması/zaman sıçraması
+sonrasında gerekiyorsa yeniden örnek edinilir. Geçersiz yanıt eski konumu tutmaz.
+UTC yeterliliği iki ilerleyen takvim değeri ve callback zaman farkının uyuşmasıdır;
+GNSS kimlik doğrulaması veya TLS için ölçülmüş zaman doğruluğu anlamına gelmez.
+
+Rota motoru bağlantısı
+Eski rota motoru korunmuştur. NrfRouteAdapter, gerçek enlem/boylam, tahmini
+konum/hız/yön doğruluğu, kullanılan uydular ve hareket bilgisini taşır. Motorun
+eski timeOfWeekMs adlı alanı yalnız dönem/sıra farkı için kullanıldığından burada
+Nordic callback uptime değerinin bir hafta modülünü taşır; bu alan GPS haftası
+ölçümü değildir. UBX paketi, yapay uydu sayısı veya yapay hareket yönü üretilmez.
+Motor en az dört uydu, en çok 5 m konum doğruluğu, uygun yürüme hızı/yönü ve
+art arda yakın örnekleri ister. Koşullar bozulunca titreşim durur. Bu koşullar
+kaldırım/yaya geçidi güvenliğini ve fiziksel GNSS doğruluğunu kanıtlamaz.
+
+Derleme / dosyalar
+Kaynak derleme komutları (proje kökü):
+  source scripts/env.sh
+  python3 scripts/build_v11_navigation_esp32.py
+  <NCS Python> scripts/build_v11_nordic_navigation.py
+  <NCS Python> scripts/check_v11_navigation.py
+Nordic scripti önceki sdk-lock.json ile NCS3.2.4 ve Zephyr SDK0.17.0 kullanır;
+gerekirse --sdk ve --toolchain yolunu verin. ESP32 Arduino core3.3.2/IDF5.5,
+8 MB flash/Quad PSRAM ve USB CDC kullanır. Ortak başlıkların include yolları
+scriptte eklenir. Bağımlı SDK'lar ZIP'e konulmaz. Lisanslar release/licenses'ta.
+
+Çıktılar:
+release/firmware/nrf9151-navigation/esp32/RehberV11Navigation.ino.merged.bin
+release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-combined.hex
+Nordic HEX, TF-M adres0 ve uygulama adres0x8000'in tam birleşimidir. Modem
+firmware'i bu dosyaya dahil değildir; önceki modem2.0.4 uyumluluk varsayımı ve
+SiP revizyonunun fiziksel doğrulanma ihtiyacı devam eder. Kart programlanmadı.
+
+Test sınırı ve kalan işler
+154 wire/client/rota kontrolü, 88 Nordic uygulama kontrolü, 30 gerçek sketch
+orkestrasyon kontrolü ASan/UBSan ile geçti. Bunlar taklit UART/GPIO/NVS/modem
+kullanır; derlemeler ayrıca gerçek hedef SDK'larıyla yapıldı. Sekiz MCU pininin
+KiCad net eşleşmesi, Nordic derlenmiş UART pinleri ve COEX0 bağlantısı denetlendi.
+Önceki 673 ayrı hash'li dosya korundu. Bu, fiziksel iki-işlemci haberleşmesi,
+RF/GPS, motor zamanlaması veya eSIM şebeke testi değildir.
+
+TLS/HTTP, hücresel bağlantı, eSIM/IMEI, bulut OCR, yeni kartın kamera/ses sürücüleri
+ve READ OCR akışı hâlâ yeni mimariye bağlanmalıdır. Rota bitimindeki kapatma
+uygulandı; yürüyüş sırasındaki düşük güç politikası ve gerçek pil ömrü açık.
+Tam PCB yerleşimi/routing, batarya/kasa/kordon ağırlığı ve prototip doğrulaması
+bitmeden tasarım üretime hazır veya hedefe ulaşılmış sayılmaz.

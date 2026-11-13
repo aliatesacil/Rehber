@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-04",
+  "scope": "Alternative architecture screen only; does not replace current modem/GNSS or prove availability/coverage",
+  "nRF9151": {
+    "specification": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/nrf9151_html5_keyfeatures.html",
+    "package_dimensions_listed_mm": [
+      12.1,
+      11.1,
+      1.2
+    ],
+    "modes": [
+      "LTE Cat-M1",
+      "Cat-NB1/NB2",
+      "GPS/QZSS"
+    ],
+    "LTE_Cat1_supported": false,
+    "decision": "Not selected as drop-in. Retain camera processor, redesign modem firmware/power/RF and qualify an actual mobile network service before architectural substitution."
+  },
+  "Turkcell_NB_IoT": {
+    "source": "https://www.turkcell.com.tr/kurumsal/dijital-is-servisleri/iot-nesnelerin-interneti/nb-iot",
+    "published_uplink_average_kbit_s": 10,
+    "published_latency_up_to_s": 10,
+    "service": "Corporate M2M line with NB-IoT APN and compatible SIM/device",
+    "example": {
+      "JPEG_decimal_bytes": 100000,
+      "raw_upload_seconds_at_published_average": 80,
+      "measured": false,
+      "excludes": "TLS, registration, retries, download and OCR"
+    },
+    "decision": "Inference: this published service profile does not establish responsive photo-to-speech while walking. Turkey LTE-M availability, coverage and profiled eSIM remain unverified."
+  },
+  "EG800AK_EU": {
+    "source": "https://www.quectel.com/content/uploads/2025/12/Quectel_EG800AK-EUEG800AK-LAEG800AK-GL_LTE_Standard_Module_Specification_V1.0.pdf",
+    "revision": "V1.0,2025,3pages",
+    "nominal_mm": [
+      17.7,
+      15.8,
+      2.4
+    ],
+    "GNSS": "Optional with asterisk",
+    "asterisk_meaning": "Under development/in progress in this document",
+    "decision": "No GNSS-enabled exact order code, released firmware, pin map or current feature qualification obtained; do not remove standalone GNSS from circuit based on optional marketing feature."
+  },
+  "EG800K_EU": {
+    "official_forum": "https://forums.quectel.com/t/800-series-and-gnss/39929",
+    "reply_date": "2024-11-29",
+    "reply_author": "mandy.wang",
+    "historical_reply": "EG800Q-EU/NA and EG800K-EU/LA do not support GNSS",
+    "decision": "Family-level optional GNSS statement cannot qualify EU variant; not selected as GNSS-integrated substitute."
+  },
+  "active_circuit_changed": false,
+  "Turkey_IMEI_qualified": false,
+  "physical_test": false
+}

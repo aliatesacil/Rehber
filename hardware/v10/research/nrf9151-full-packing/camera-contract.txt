@@ -1,0 +1,77 @@
+ÜRETİCİYE SUNULMAK ÜZERE GEÇİCİ KAMERA ARAYÜZÜ VE TEDARİK TALEBİ
+Tarih: 7 Ekim 2026
+Durum: Taslak talep. Gönderilmedi; sipariş, üretici kabulü veya üretime bırakma değildir.
+
+Amaç
+47 × 41 × 9,85 mm hedefli yardımcı bileklik için OV3660, JPEG çıkışlı 8 bit DVP kamera talep ediyoruz. Yazı okumada hedef çalışma mesafesi 100–250 mm'dir. Bu mesafedeki odak ve OCR başarısı henüz denenmedi. Aday aile IADIY DCM3M120M7; kesin kamera ve lens sipariş kodları açık.
+
+Üretici sayfasında bulunan bilgiler
+IADIY, 8,5 × 8,5 mm gövde, 24 pin/0,5 mm bağlantı, 1,5 V çekirdek, 2,8 V analog ve 1,8/2,8 V IO bildiriyor. Katalogda 21/75 mm FPC seçenekleri ve özel FPC uzunluğu/pin dizilimi sunuluyor. Bunlar aşağıdaki özel varyantın kabul edildiği anlamına gelmez. 98 mA bilgisi raylara ayrılmamıştır; pil hesabı için yeterli değildir.
+
+Talep edilen ana kart bağlantısı
+Molex 5034802400: 24 temas, 0,5 mm adım, üst ve alt temaslı, nominal kapalı yükseklik 1,0 mm. Monte edilmiş azami yükseklik henüz doğrulanmadı. Molex J1 çiziminin FPC tavsiyesi esas alınmalıdır; ayrı FFC tavsiyesi otomatik olarak kullanılamaz.
+
+FPC eşleşme bölgesi
+- Molex tavsiyesi: 12,50 ± 0,05 mm genişlik. Bu proje için talep: 12,50 ± 0,02 mm. Daha sıkı tolerans bizim isteğimizdir; üretici alıntısı veya kabulü değildir. Molex, genişlik 12,52 mm'yi geçtiğinde önceden takma doğrulaması istiyor.
+- Takviyeli uç kalınlığı: 0,30 ± 0,05 mm. Temas parmağı: 0,35 ± 0,03 mm.
+- Açık temas en az 2 mm; takviye en az 3 mm; takviye açık temasın gerisine en az 0,5 mm uzanmalı. Uç köşesi R0,3 mm; yarıçap ile temas deseni çakışmamalı.
+- Molex tavsiyesine göre en az 0,1 µm altın, 1–5 µm nikel alt kaplama isteniyor. Kontrollü malzeme, yapıştırıcı ve bitmiş kalınlık belgelensin; tavsiye edilen takviye poliimiddir.
+
+FPC toplam uzunluğu ve şekli BELİRLENMEDİ. Katalogdaki 21 mm seçeneği seçilmiş nihai uzunluk değildir. Tam parça yerleşimi, kamera konumu, kablo yolu ve montaj erişimi çözülünce ölçülendirilecektir. Üreticinin asgari statik bükülme yarıçapı ve bükülmeyecek bölgeleri gerekiyor. Takviyeli temas bölgesi düz ve PCB'ye paralel kalmalı; kabloya çekme/basma yükü binmemeli. Mevcut soket erişim şeridi tam kablo yolu kanıtı değildir.
+
+Koşullu pin yönü ve net listesi
+Aşağıdaki eşleme mevcut Molex adayından aynen alınmıştır. Konektörün yerel koordinatlarında lens yukarı, açık temaslar aşağı, giriş +Y ağzından -Y yönündedir. Kamera mantıksal pin 1 sağda ve soket pin 24'e karşılık gelir. Bu yönlendirme fiziksel olarak doğrulanmış değildir. Üretici ön/arka/yan görünüş ve referans eksenlerini gösteren kontrollü çizimle bu ilişkiyi doğrulamalıdır. Numaraların aynalanması güç ve sinyal bağlantılarını değiştirir.
+
+Kamera mantıksal pini -> Molex soket pedi : Proje neti
+ 1 -> 24 : NC
+ 2 -> 23 : GND
+ 3 -> 22 : CAM_SDA_1V8
+ 4 -> 21 : CAM_AVDD
+ 5 -> 20 : CAM_SCL_1V8
+ 6 -> 19 : CAM_RESET_N_1V8
+ 7 -> 18 : CAM_VSYNC_1V8
+ 8 -> 17 : CAM_PWDN_1V8
+ 9 -> 16 : CAM_HREF_1V8
+10 -> 15 : CAM_DVDD
+11 -> 14 : CAM_DOVDD
+12 -> 13 : CAM_D7_1V8
+13 -> 12 : CAM_XCLK_1V8
+14 -> 11 : CAM_D6_1V8
+15 -> 10 : GND
+16 ->  9 : CAM_D5_1V8
+17 ->  8 : CAM_PCLK_1V8
+18 ->  7 : CAM_D4_1V8
+19 ->  6 : CAM_D0_1V8
+20 ->  5 : CAM_D3_1V8
+21 ->  4 : CAM_D1_1V8
+22 ->  3 : CAM_D2_1V8
+23 ->  2 : NC
+24 ->  1 : NC
+
+1, 23 ve 24 numaralı kamera pinleri NC kalmalıdır; başka varyantın flaş/otomatik odak beslemesi buraya getirilemez. Mekanik lehim tırnakları mevcut adayda elektriksel olarak boştadır; kendiliğinden GND kabul edilmez. Numune enerjilenmeden önce süreklilik ve izolasyon ölçümü gerekir.
+
+Elektriksel doğrulama talebi
+CAM_AVDD=2,8 V, CAM_DVDD=1,5 V ve CAM_DOVDD=1,8 V isteniyor. DVP, SCCB, RESET/PWDN ve modül üzerindeki tüm pull-up bağlantılarının 1,8 V IO ile uyumu doğrulansın. Dahili regülatörün bağlantısı/konfigürasyonu ve harici 1,5 V çekirdekle çakışmaması belgelensin. Her rayın sürekli, çekim, ilk açılış tepe akımı/süresi ve kapalı kaçak akımı verilsin. Güç sırası, reset/clock zaman sınırları ve seçilen ESP32 profiliyle 1600 × 1200 JPEG çalışması doğrulansın. Mevcut yazılım derlemesi, bu modülün donanımda çalıştığına kanıt değildir.
+
+Mekanik ve optik sınırlar
+Tam kamera modülünün tolerans dahil yüksekliği için proje tavanı 5,15 mm'dir. Hesap: kapak altı 8,85 − PCB üstü 3,20 − varsayılan montaj 0,20 − önerilen boşluk 0,30 mm. Bu yerel hesaptır; tam cihazın sığması, kapak esnemesi veya üretim toleransları doğrulanmış sayılmaz. Üretici bu yüksekliği kabul etmiş değildir. Seçilecek lensle azami XY gövde ölçüsü ve optik eksen belirlenecek; mevcut genel çizimdeki 8 mm gövde IADIY için esas alınamaz.
+
+Kapatılması gereken belge farkları
+IADIY ürün sayfasında 8,5 mm gövde, PDF çizim metninde 8 mm bulunuyor. IO seçenekleri 1,8/2,8 V iken pin 11 çizim etiketi 2,8 V. PDF'de 1280 × 800 ile 2048 × 1536 bilgileri, 80° köşegen açı ile ekseni açıklanmamış 65° çizim açısı birlikte geçiyor. Kesin lens ve modül revizyonuyla tek kontrollü belge sağlanmalı.
+
+Önceki 0,30 mm temas parmağı bilgisi Seeed'in barındırdığı genel OV3660 çizimindendir. Molex FPC tavsiyesiyle farkı vardır; bu çizim IADIY'nin gerçek kuyruğu kabul edilmemiştir. FH34'e geçmek de tek başına eşleşmeyi kanıtlamaz. Kamera tarafındaki eş soket bilinmeden iki uçlu adaptör üretime verilemez.
+
+Kabul için gerekli kanıtlar
+Kesin sipariş kodu ve çizim revizyonu; lens/odak bilgisi; bütün azami ölçüler; malzeme ve toleranslarla Molex eşleşmesi; imzalı pin/kontak yönü; tam kart/kasa/kablo yerleşimi; montaj erişimi ve yükten koruma; numunede süreklilik, güç sırası, akım ve görüntü; hedef mesafede odak/OCR ve giyilebilir kullanım hareket/ısıl denemeleri. Bunlar henüz tamamlanmadı. Bu belge aktif devreyi veya yazılımı değiştirmez.
+
+Birincil kaynaklar
+Molex SD-503480-001 J1 (2024-04-10):
+https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/503/503480/5034802400_sd.pdf
+IADIY ürün sayfası:
+https://ca.iadiy.com/dvp-esp32-camera-module-ov3660
+IADIY DCM3M120M7 v0.9:
+https://www.iadiy.com/image/catalog/IADIY/products/camera-module/fpc-dvp-camera-module/DCM3M120M7/fpc-dvp-camera-sensor-module-DCM3M120M7.pdf?_t=1744598574
+Önceki genel kamera çizimi (IADIY ürünüyle aynı olduğu doğrulanmadı):
+https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf
+
+İnceleme sınırı: Güncel Molex J1 ve IADIY kaynak metinleri okundu. IADIY PDF çizimi bu turda incelenebilir görüntü olarak alınamadı; doğrudan indirme DNS hatası verdi. Çizimden çıkarılmış kamera değerleri görsel olarak doğrulanmış imalat ölçüleri değildir. Önceki yerel Molex rev J incelemesi ayrı kaynak kaydında saklıdır. Üreticiye mesaj gönderilmedi; satın alma veya numune denemesi yapılmadı.

@@ -1,0 +1,458 @@
+{
+ "status": "V67_BUDGET_10000_TRY",
+ "budget_try_with_vat": 10000,
+ "fx_USD_TRY": 49.94,
+ "weights": {
+  "read": 5,
+  "speech": 3,
+  "haptic": 4,
+  "nav": 4,
+  "health": 2,
+  "rugged": 3,
+  "battery": 3,
+  "quiet": 4
+ },
+ "v66_reproduced_try": 9328,
+ "cases": {
+  "workshop_consumables": {
+   "feasible": true,
+   "budget_try": 10000,
+   "try_with_vat": 9934,
+   "usd_ex_vat": 165.77,
+   "headroom_try": 66,
+   "score": 541,
+   "pick": {
+    "host": {
+     "part": "ESP32-S3FH4R2 + 40 MHz crystal + chip antenna",
+     "usd": 4.6,
+     "basis": "quote: LCSC C3013940 3.99 + est .6"
+    },
+    "cellular": {
+     "part": "nRF9151 + ST4SIM-200M eSIM",
+     "usd": 23.65,
+     "basis": "quote 20.65 + est 3.0"
+    },
+    "gnss_lna": {
+     "part": "SKY65943-11 GNSS LNA + SAW",
+     "usd": 2.0,
+     "basis": "est"
+    },
+    "modem_supply": {
+     "part": "TPS63811 buck-boost modem rail",
+     "usd": 2.2,
+     "basis": "est"
+    },
+    "antennas": {
+     "part": "generic LTE flex + GNSS chip antenna + u.FL",
+     "usd": 4.3,
+     "basis": "est"
+    },
+    "ppg": {
+     "part": "MAX30101 (red, IR, green)",
+     "usd": 11.7,
+     "basis": "quote: LCSC"
+    },
+    "accel": {
+     "part": "LIS2DW12",
+     "usd": 0.36,
+     "basis": "quote: LCSC C189624 (stock 0: JLC sourcing / DigiKey)"
+    },
+    "erm": {
+     "part": "Precision Microdrives 307-105",
+     "usd": 4.0,
+     "basis": "est"
+    },
+    "drum_driver": {
+     "part": "TMC2300 StealthChop",
+     "usd": 3.42,
+     "basis": "quote: DigiKey"
+    },
+    "angle": {
+     "part": "TMAG5273 3D Hall (I2C)",
+     "usd": 0.64,
+     "basis": "quote: LCSC C3716049"
+    },
+    "amp": {
+     "part": "MAX98357A",
+     "usd": 0.5,
+     "basis": "quote: LCSC C2682619"
+    },
+    "speaker": {
+     "part": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "usd": 1.5,
+     "basis": "est"
+    },
+    "battery": {
+     "part": "270 mAh LiPo with PCM + NTC (named cell maker)",
+     "usd": 6.0,
+     "basis": "est"
+    },
+    "vent": {
+     "part": "Gore VE80510",
+     "usd": 3.0,
+     "basis": "est"
+    },
+    "enclosure": {
+     "part": "in-house resin print + PC window + Al frame + cast silicone",
+     "usd": 8.0,
+     "basis": "est"
+    },
+    "camera": {
+     "part": "off-the-shelf OV3660 24-pin FPC module",
+     "usd": 8.0,
+     "basis": "quote: Electropeak 4.95 + 3 margin"
+    },
+    "fixed_parts": {
+     "part": "BQ25628, TPS63802, TPS62840, LDOs, load switches, level shift, ERM FET, stepper, gel/V-rings, keys",
+     "usd": 17.9,
+     "basis": "est: v62 rows"
+    }
+   },
+   "next_upgrades": [
+    {
+     "slot": "speaker",
+     "option": "PUI LS401 AS01208MS-SC12-WP-R",
+     "instead_of": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "extra_try_with_vat": 235,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "antennas",
+     "option": "branded LTE flex (Molex/Taoglas class) + GNSS chip + u.FL",
+     "instead_of": "generic LTE flex + GNSS chip antenna + u.FL",
+     "extra_try_with_vat": 210,
+     "score_change": 8,
+     "fits_budget": false
+    },
+    {
+     "slot": "enclosure",
+     "option": "MJF PA12 body from a service bureau",
+     "instead_of": "in-house resin print + PC window + Al frame + cast silicone",
+     "extra_try_with_vat": 1199,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "camera",
+     "option": "OV3660 + M5 FL2.9 lens custom 6x6 mm module (sample)",
+     "instead_of": "off-the-shelf OV3660 24-pin FPC module",
+     "extra_try_with_vat": 1319,
+     "score_change": 5,
+     "fits_budget": false
+    }
+   ]
+  },
+  "workshop_consumables_5pct_reserve": {
+   "feasible": true,
+   "budget_try": 9500,
+   "try_with_vat": 9478,
+   "usd_ex_vat": 158.16,
+   "headroom_try": 522,
+   "score": 517,
+   "pick": {
+    "host": {
+     "part": "ESP32-S3FH4R2 + 40 MHz crystal + chip antenna",
+     "usd": 4.6,
+     "basis": "quote: LCSC C3013940 3.99 + est .6"
+    },
+    "cellular": {
+     "part": "nRF9151 + ST4SIM-200M eSIM",
+     "usd": 23.65,
+     "basis": "quote 20.65 + est 3.0"
+    },
+    "gnss_lna": {
+     "part": "none (nRF9151 internal LNA)",
+     "usd": 0.0,
+     "basis": "-"
+    },
+    "modem_supply": {
+     "part": "nRF9151 straight from the battery",
+     "usd": 0.0,
+     "basis": "-"
+    },
+    "antennas": {
+     "part": "generic LTE flex + GNSS chip antenna + u.FL",
+     "usd": 4.3,
+     "basis": "est"
+    },
+    "ppg": {
+     "part": "MAX30101 (red, IR, green)",
+     "usd": 11.7,
+     "basis": "quote: LCSC"
+    },
+    "accel": {
+     "part": "LIS2DW12",
+     "usd": 0.36,
+     "basis": "quote: LCSC C189624 (stock 0: JLC sourcing / DigiKey)"
+    },
+    "erm": {
+     "part": "Ø7 x 2.0 coin ERM, LEADER LCM0720A3134F",
+     "usd": 0.59,
+     "basis": "quote: LCSC C2895081; rpm >= 11,000 at 3 V not yet confirmed"
+    },
+    "drum_driver": {
+     "part": "TMC2300 StealthChop",
+     "usd": 3.42,
+     "basis": "quote: DigiKey"
+    },
+    "angle": {
+     "part": "TMAG5273 3D Hall (I2C)",
+     "usd": 0.64,
+     "basis": "quote: LCSC C3716049"
+    },
+    "amp": {
+     "part": "MAX98357A",
+     "usd": 0.5,
+     "basis": "quote: LCSC C2682619"
+    },
+    "speaker": {
+     "part": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "usd": 1.5,
+     "basis": "est"
+    },
+    "battery": {
+     "part": "270 mAh LiPo with PCM + NTC (named cell maker)",
+     "usd": 6.0,
+     "basis": "est"
+    },
+    "vent": {
+     "part": "Gore VE80510",
+     "usd": 3.0,
+     "basis": "est"
+    },
+    "enclosure": {
+     "part": "in-house resin print + PC window + Al frame + cast silicone",
+     "usd": 8.0,
+     "basis": "est"
+    },
+    "camera": {
+     "part": "off-the-shelf OV3660 24-pin FPC module",
+     "usd": 8.0,
+     "basis": "quote: Electropeak 4.95 + 3 margin"
+    },
+    "fixed_parts": {
+     "part": "BQ25628, TPS63802, TPS62840, LDOs, load switches, level shift, ERM FET, stepper, gel/V-rings, keys",
+     "usd": 17.9,
+     "basis": "est: v62 rows"
+    }
+   },
+   "next_upgrades": [
+    {
+     "slot": "gnss_lna",
+     "option": "SKY65943-11 GNSS LNA + SAW",
+     "instead_of": "none (nRF9151 internal LNA)",
+     "extra_try_with_vat": 120,
+     "score_change": 8,
+     "fits_budget": false
+    },
+    {
+     "slot": "erm",
+     "option": "Precision Microdrives 307-105",
+     "instead_of": "Ø7 x 2.0 coin ERM, LEADER LCM0720A3134F",
+     "extra_try_with_vat": 205,
+     "score_change": 10,
+     "fits_budget": false
+    },
+    {
+     "slot": "modem_supply",
+     "option": "TPS63811 buck-boost modem rail",
+     "instead_of": "nRF9151 straight from the battery",
+     "extra_try_with_vat": 132,
+     "score_change": 6,
+     "fits_budget": false
+    },
+    {
+     "slot": "speaker",
+     "option": "PUI LS401 AS01208MS-SC12-WP-R",
+     "instead_of": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "extra_try_with_vat": 235,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "antennas",
+     "option": "branded LTE flex (Molex/Taoglas class) + GNSS chip + u.FL",
+     "instead_of": "generic LTE flex + GNSS chip antenna + u.FL",
+     "extra_try_with_vat": 210,
+     "score_change": 8,
+     "fits_budget": false
+    },
+    {
+     "slot": "enclosure",
+     "option": "MJF PA12 body from a service bureau",
+     "instead_of": "in-house resin print + PC window + Al frame + cast silicone",
+     "extra_try_with_vat": 1199,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "camera",
+     "option": "OV3660 + M5 FL2.9 lens custom 6x6 mm module (sample)",
+     "instead_of": "off-the-shelf OV3660 24-pin FPC module",
+     "extra_try_with_vat": 1319,
+     "score_change": 5,
+     "fits_budget": false
+    }
+   ]
+  },
+  "bought_consumables": {
+   "feasible": false,
+   "cheapest_try_with_vat": 10347,
+   "over_budget_try": 347
+  },
+  "bought_paste_flux_only": {
+   "feasible": true,
+   "budget_try": 10000,
+   "try_with_vat": 9982,
+   "usd_ex_vat": 166.57,
+   "headroom_try": 18,
+   "score": 527,
+   "pick": {
+    "host": {
+     "part": "ESP32-S3FH4R2 + 40 MHz crystal + chip antenna",
+     "usd": 4.6,
+     "basis": "quote: LCSC C3013940 3.99 + est .6"
+    },
+    "cellular": {
+     "part": "nRF9151 + ST4SIM-200M eSIM",
+     "usd": 23.65,
+     "basis": "quote 20.65 + est 3.0"
+    },
+    "gnss_lna": {
+     "part": "none (nRF9151 internal LNA)",
+     "usd": 0.0,
+     "basis": "-"
+    },
+    "modem_supply": {
+     "part": "nRF9151 straight from the battery",
+     "usd": 0.0,
+     "basis": "-"
+    },
+    "antennas": {
+     "part": "generic LTE flex + GNSS chip antenna + u.FL",
+     "usd": 4.3,
+     "basis": "est"
+    },
+    "ppg": {
+     "part": "MAX30101 (red, IR, green)",
+     "usd": 11.7,
+     "basis": "quote: LCSC"
+    },
+    "accel": {
+     "part": "LIS2DW12",
+     "usd": 0.36,
+     "basis": "quote: LCSC C189624 (stock 0: JLC sourcing / DigiKey)"
+    },
+    "erm": {
+     "part": "Precision Microdrives 307-105",
+     "usd": 4.0,
+     "basis": "est"
+    },
+    "drum_driver": {
+     "part": "TMC2300 StealthChop",
+     "usd": 3.42,
+     "basis": "quote: DigiKey"
+    },
+    "angle": {
+     "part": "TMAG5273 3D Hall (I2C)",
+     "usd": 0.64,
+     "basis": "quote: LCSC C3716049"
+    },
+    "amp": {
+     "part": "MAX98357A",
+     "usd": 0.5,
+     "basis": "quote: LCSC C2682619"
+    },
+    "speaker": {
+     "part": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "usd": 1.5,
+     "basis": "est"
+    },
+    "battery": {
+     "part": "270 mAh LiPo with PCM + NTC (named cell maker)",
+     "usd": 6.0,
+     "basis": "est"
+    },
+    "vent": {
+     "part": "Gore VE80510",
+     "usd": 3.0,
+     "basis": "est"
+    },
+    "enclosure": {
+     "part": "in-house resin print + PC window + Al frame + cast silicone",
+     "usd": 8.0,
+     "basis": "est"
+    },
+    "camera": {
+     "part": "off-the-shelf OV3660 24-pin FPC module",
+     "usd": 8.0,
+     "basis": "quote: Electropeak 4.95 + 3 margin"
+    },
+    "fixed_parts": {
+     "part": "BQ25628, TPS63802, TPS62840, LDOs, load switches, level shift, ERM FET, stepper, gel/V-rings, keys",
+     "usd": 17.9,
+     "basis": "est: v62 rows"
+    }
+   },
+   "next_upgrades": [
+    {
+     "slot": "gnss_lna",
+     "option": "SKY65943-11 GNSS LNA + SAW",
+     "instead_of": "none (nRF9151 internal LNA)",
+     "extra_try_with_vat": 120,
+     "score_change": 8,
+     "fits_budget": false
+    },
+    {
+     "slot": "modem_supply",
+     "option": "TPS63811 buck-boost modem rail",
+     "instead_of": "nRF9151 straight from the battery",
+     "extra_try_with_vat": 132,
+     "score_change": 6,
+     "fits_budget": false
+    },
+    {
+     "slot": "speaker",
+     "option": "PUI LS401 AS01208MS-SC12-WP-R",
+     "instead_of": "generic IP67 12 x 8 mm micro speaker (CS12-00P43-02-1X class)",
+     "extra_try_with_vat": 235,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "antennas",
+     "option": "branded LTE flex (Molex/Taoglas class) + GNSS chip + u.FL",
+     "instead_of": "generic LTE flex + GNSS chip antenna + u.FL",
+     "extra_try_with_vat": 210,
+     "score_change": 8,
+     "fits_budget": false
+    },
+    {
+     "slot": "enclosure",
+     "option": "MJF PA12 body from a service bureau",
+     "instead_of": "in-house resin print + PC window + Al frame + cast silicone",
+     "extra_try_with_vat": 1199,
+     "score_change": 9,
+     "fits_budget": false
+    },
+    {
+     "slot": "camera",
+     "option": "OV3660 + M5 FL2.9 lens custom 6x6 mm module (sample)",
+     "instead_of": "off-the-shelf OV3660 24-pin FPC module",
+     "extra_try_with_vat": 1319,
+     "score_change": 5,
+     "fits_budget": false
+    }
+   ]
+  }
+ },
+ "infeasible_options": {
+  "host: ESP32-S3R8 (octal PSRAM) + 8 MB flash": "octal PSRAM takes GPIO33-37: pin budget fails (v63)",
+  "erm: Ø10 coin ERM (Robotistan / Direnc.net)": "does not fit the 7.5 mm slot (mechanical/v66 probe 40)",
+  "drum_driver: DRV8833 voltage-mode H-bridge": "camera motion must not be felt (user requirement, v61 model)",
+  "angle: DRV5056 linear Hall (ADC)": "needs one more GPIO: 36 > 35 (v63 pin budget)"
+ },
+ "purchase_made": false,
+ "physical_test": false
+}

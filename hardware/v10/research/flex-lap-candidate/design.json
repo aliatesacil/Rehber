@@ -1,0 +1,4727 @@
+[
+  {
+    "ref": "U1",
+    "value": "BQ25628RYKR",
+    "lib": "RehberPower:BQ25628RYK",
+    "footprint": "RehberPower:TI_RYK0018A_BQ25628_REVIEW",
+    "pins": {
+      "1": "CHG_BTST",
+      "2": "CHG_REGN",
+      "3": null,
+      "4": "CHG_ILIM",
+      "5": "TS_BIAS",
+      "6": "BAT_NTC",
+      "7": "CHG_QON",
+      "8": "BAT_PACK",
+      "9": "SYS",
+      "10": "CHG_STAT",
+      "11": "CHG_INT",
+      "12": "PWR_SDA",
+      "13": "PWR_SCL",
+      "14": "CHG_CE_N",
+      "15": "GND",
+      "16": "CHG_SW",
+      "17": "CHG_PMID",
+      "18": "CHARGE_5V"
+    },
+    "group": "charger",
+    "note": "Requires qualified protected battery pack and charger profile; R_ARM omitted initially",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/bq25628.pdf",
+    "sch": [
+      63.5,
+      63.5
+    ]
+  },
+  {
+    "ref": "L1",
+    "value": "1uH XGL3512-102MEC",
+    "lib": "Device:L",
+    "footprint": "RehberPower:Coilcraft_XGL3512",
+    "pins": {
+      "1": "CHG_SW",
+      "2": "SYS"
+    },
+    "group": "charger",
+    "note": "Manufacturer land; marked start lead1 to SW. 1.2mm max. Charge/system peak and thermal qualification pending.",
+    "dnp": false,
+    "source": "https://www.coilcraft.com/getmedia/224873f4-ad46-4ca9-b3ca-8ee48be0a630/xgl3512.pdf",
+    "sch": [
+      160.02,
+      35.56
+    ]
+  },
+  {
+    "ref": "C1",
+    "value": "47nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CHG_BTST",
+      "2": "CHG_SW"
+    },
+    "group": "charger",
+    "note": "Bootstrap capacitor; not to ground",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      66.04
+    ]
+  },
+  {
+    "ref": "C2",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CHG_REGN",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C3",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CHARGE_5V",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      127.0
+    ]
+  },
+  {
+    "ref": "C4",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CHG_PMID",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C5",
+    "value": "22uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      187.96
+    ]
+  },
+  {
+    "ref": "C6",
+    "value": "22uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      218.44
+    ]
+  },
+  {
+    "ref": "C7",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "BAT_PACK",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      248.92000000000002
+    ]
+  },
+  {
+    "ref": "R1",
+    "value": "3.01k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CHG_ILIM",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "KILIM 2250..2750 Aohm; nominal 0.831A, maximum 0.923A including resistor -1%; external limit must remain enabled",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      35.56
+    ]
+  },
+  {
+    "ref": "R2",
+    "value": "5.23k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "TS_BIAS",
+      "2": "BAT_NTC"
+    },
+    "group": "charger",
+    "note": "Panasonic ERJ2RKF5231X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. With pack103AT-2 10k NTC and30.1k parallel; never replace NTC with fixed resistor. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF5231X",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      66.04
+    ]
+  },
+  {
+    "ref": "R3",
+    "value": "30.1k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "BAT_NTC",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "Panasonic ERJ2RKF3012X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF3012X",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R4",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "SYS",
+      "2": "CHG_CE_N"
+    },
+    "group": "charger",
+    "note": "Charging disabled when Q1 is off, including MCU reset",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      127.0
+    ]
+  },
+  {
+    "ref": "Q1",
+    "value": "2N7002",
+    "lib": "Transistor_FET:2N7002",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "CHG_GATE",
+      "2": "GND",
+      "3": "CHG_ARM_DRAIN"
+    },
+    "group": "charger",
+    "note": "Nexperia 2N7002 candidate; SOT23 max2.5x3.0x1.1mm lead/body envelope. RDSon not guaranteed at3.3V; CE sink/leakage across temperature and GPIO drive need qualification.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/2N7002.pdf",
+    "sch": [
+      243.84,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R5",
+    "value": "0R ARM / DNP",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CHG_ARM_DRAIN",
+      "2": "CHG_CE_N"
+    },
+    "group": "charger",
+    "note": "Do not populate until cell charge voltage/current/temperature profile and firmware watchdog behavior are qualified",
+    "dnp": true,
+    "source": "",
+    "sch": [
+      243.84,
+      187.96
+    ]
+  },
+  {
+    "ref": "R6",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CHARGE_ALLOW",
+      "2": "CHG_GATE"
+    },
+    "group": "charger",
+    "note": "Panasonic ERJ2RKF1000X candidate;0402,1%,0.1W. Generic land and assembly unqualified.",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      218.44
+    ]
+  },
+  {
+    "ref": "R7",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CHG_GATE",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W. Gate pulldown; leakage/temperature qualification pending.",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      248.92000000000002
+    ]
+  },
+  {
+    "ref": "R8",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CHG_STAT",
+      "2": "MCU_3V3"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      35.56
+    ]
+  },
+  {
+    "ref": "R9",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CHG_INT",
+      "2": "MCU_3V3"
+    },
+    "group": "charger",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      66.04
+    ]
+  },
+  {
+    "ref": "J1",
+    "value": "5V charging contacts REVIEW",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "RehberCharge:Rehber_Charge_2Pads_REVIEW",
+    "pins": {
+      "1": "CHARGE_5V",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "Dedicated regulated 5V >=1A source; pogo contact geometry/input ESD and polarity protection pending",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "J2",
+    "value": "Protected battery flex lap REVIEW",
+    "lib": "Connector_Generic:Conn_01x03",
+    "footprint": "RehberBatteryFlex:BatteryFlex_Lap_3Net_REVIEW",
+    "pins": {
+      "1": "BAT_PACK",
+      "2": "GND",
+      "3": "BAT_NTC"
+    },
+    "group": "charger",
+    "note": "Protected-pack three-net lap candidate. No paste; process, strain relief, protected-pack exit, current/thermal rating unqualified. Full opposite-face assembly support reservation required. No raw-cell soldering.",
+    "dnp": false,
+    "source": "Project custom battery flex; no selected factory pack",
+    "sch": [
+      327.65999999999997,
+      127.0
+    ]
+  },
+  {
+    "ref": "SW1",
+    "value": "B3U-1000P / Ship wake",
+    "lib": "Switch:SW_Push",
+    "footprint": "RehberPower:Omron_B3U_1000P",
+    "pins": {
+      "1": "CHG_QON",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "QON typical5V/250k gives20uA; minimum contact-load reference10uA/1V is not guaranteed lifetime. Recessed actuator,sealing and hardware wake/reset test pending.",
+    "dnp": false,
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf",
+    "sch": [
+      327.65999999999997,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "U2",
+    "value": "TPS63811YFFR",
+    "lib": "RehberPower:TPS63811YFF",
+    "footprint": "RehberPower:TI_YFF0015_TPS63811",
+    "pins": {
+      "A1": "BB_EN",
+      "A2": "SYS",
+      "A3": "SYS",
+      "B1": "GND",
+      "B2": "BB_LX1",
+      "B3": "BB_LX1",
+      "C1": "GND",
+      "C2": "GND",
+      "C3": "GND",
+      "D1": "PWR_SCL",
+      "D2": "BB_LX2",
+      "D3": "BB_LX2",
+      "E1": "PWR_SDA",
+      "E2": "PRE_3V8",
+      "E3": "PRE_3V8"
+    },
+    "group": "modem_rail",
+    "note": "I2C 0x75; both VOUT registers 0x50, CONTROL range=0; EN must be high to program",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps63810.pdf",
+    "sch": [
+      63.5,
+      63.5
+    ]
+  },
+  {
+    "ref": "L2",
+    "value": "0.47uH XFL4012-471MEC",
+    "lib": "Device:L",
+    "footprint": "RehberPower:Coilcraft_XFL4012",
+    "pins": {
+      "1": "BB_LX1",
+      "2": "BB_LX2"
+    },
+    "group": "modem_rail",
+    "note": "Manufacturer land;1.2mm max. Both ends switch; marked lead1 to LX1. Effective L/current/thermal qualification pending; not the TI reference XFL4015.",
+    "dnp": false,
+    "source": "https://www.coilcraft.com/getmedia/2d7c4d90-1677-4c05-9569-33b6dc7153e7/xfl4012.pdf",
+    "sch": [
+      160.02,
+      35.56
+    ]
+  },
+  {
+    "ref": "C8",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "TPS63811 requires >=5uF effective including DC bias",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      66.04
+    ]
+  },
+  {
+    "ref": "C9",
+    "value": "22uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C10",
+    "value": "22uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      127.0
+    ]
+  },
+  {
+    "ref": "C11",
+    "value": "22uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C12",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      187.96
+    ]
+  },
+  {
+    "ref": "R10",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "BB_EN",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "Converter disabled during GPIO high-impedance/reset",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      218.44
+    ]
+  },
+  {
+    "ref": "U3",
+    "value": "TPS22992RXPR",
+    "lib": "RehberPower:TPS22992RXP",
+    "footprint": "RehberPower:TI_RXP0008A_TPS22992",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "PRE_3V8",
+      "3": "LTE_PG",
+      "4": "GND",
+      "5": "LTE_QOD",
+      "6": "LTE_3V8",
+      "7": "LTE_CT",
+      "8": "LTE_CONNECT"
+    },
+    "group": "modem_rail",
+    "note": "VBIAS tied to PRE_3V8, NOT SYS: VIN must not exceed VBIAS. Standard TPS22992 has no S-variant short-circuit feature.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+    "sch": [
+      63.5,
+      139.7
+    ]
+  },
+  {
+    "ref": "C13",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "TI TPS22992 section11 recommends1uF in most cases; exact SKU/DC-bias and transient response must be qualified",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      35.56
+    ]
+  },
+  {
+    "ref": "C14",
+    "value": "4.7nF 50V C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_CT",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "CT can reach15V: rated>=30V required. Slew candidate; VBIAS5V formula cannot qualify3.8V timing",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      66.04
+    ]
+  },
+  {
+    "ref": "R11",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_QOD",
+      "2": "LTE_3V8"
+    },
+    "group": "modem_rail",
+    "note": "Controlled discharge resistor; verify pulse rating against total output capacitance",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R12",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_CONNECT",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "Independent hardware load isolation during MCU reset",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      127.0
+    ]
+  },
+  {
+    "ref": "R13",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_PG",
+      "2": "MCU_3V3"
+    },
+    "group": "modem_rail",
+    "note": "PG is valid only while VBIAS is powered; firmware also requires valid ADC measurement",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C15",
+    "value": "47uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM188R60J476ME15 family candidate; effective transient storage must be measured",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      187.96
+    ]
+  },
+  {
+    "ref": "C16",
+    "value": "47uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM188R60J476ME15 family candidate; effective transient storage must be measured",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      218.44
+    ]
+  },
+  {
+    "ref": "C17",
+    "value": "47uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "GRM188R60J476ME15 family candidate; effective transient storage must be measured",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      35.56
+    ]
+  },
+  {
+    "ref": "C18",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "modem_rail",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      66.04
+    ]
+  },
+  {
+    "ref": "U4",
+    "value": "TPS62840DLCR",
+    "lib": "RehberPower:TPS62840DLC",
+    "footprint": "RehberPower:TI_DLC0008B_TPS62840",
+    "pins": {
+      "1": "GND",
+      "2": "SYS",
+      "3": "GND",
+      "4": "SYS",
+      "5": "MCU_VSET",
+      "6": "GND",
+      "7": "MCU_SW",
+      "8": "MCU_3V3"
+    },
+    "group": "logic_and_sense",
+    "note": "750mA rail for MCU/GNSS/camera only; audio and motors must use separate SYS-fed rails",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps62840.pdf",
+    "sch": [
+      63.5,
+      63.5
+    ]
+  },
+  {
+    "ref": "L3",
+    "value": "2.2uH DFE201612E-2R2M=P2",
+    "lib": "Device:L",
+    "footprint": "RehberPower:Murata_DFE201612E",
+    "pins": {
+      "1": "MCU_SW",
+      "2": "MCU_3V3"
+    },
+    "group": "logic_and_sense",
+    "note": "Manufacturer land; max2.2x1.8x1.2mm. Keep copper/vias out from under core except electrodes. Current/thermal/assembly qualification pending.",
+    "dnp": false,
+    "source": "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0006_PDF_INDUCTOR?lastModifiedDatetime=20250708072023",
+    "sch": [
+      160.02,
+      35.56
+    ]
+  },
+  {
+    "ref": "R14",
+    "value": "267k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_VSET",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "TPS62840 DLC table: 3.3V setting, not interchangeable with TPS62842",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      66.04
+    ]
+  },
+  {
+    "ref": "C19",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "GRM155R61A475MEAAD reference candidate",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C20",
+    "value": "22uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "Verify effective LC filter values per datasheet",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      127.0
+    ]
+  },
+  {
+    "ref": "C21",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R15",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "PWR_SCL",
+      "2": "MCU_3V3"
+    },
+    "group": "logic_and_sense",
+    "note": "100kHz initial bus target; verify rise time before enabling faster bus. Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly unqualified.",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      187.96
+    ]
+  },
+  {
+    "ref": "R16",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "PWR_SDA",
+      "2": "MCU_3V3"
+    },
+    "group": "logic_and_sense",
+    "note": "Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly and bus rise time unqualified.",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      160.02,
+      218.44
+    ]
+  },
+  {
+    "ref": "R17",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "PRE_3V8",
+      "2": "ADC_PRE"
+    },
+    "group": "logic_and_sense",
+    "note": "Divider 1:2; ADC calibration and pin allocation required",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      35.56
+    ]
+  },
+  {
+    "ref": "R18",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "ADC_PRE",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      66.04
+    ]
+  },
+  {
+    "ref": "C22",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ADC_PRE",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R19",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "ADC_LTE"
+    },
+    "group": "logic_and_sense",
+    "note": "Divider 1:2; ADC calibration and pin allocation required",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      127.0
+    ]
+  },
+  {
+    "ref": "R20",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "ADC_LTE",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C23",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ADC_LTE",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      187.96
+    ]
+  },
+  {
+    "ref": "R21",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "SYS",
+      "2": "ADC_SYS"
+    },
+    "group": "logic_and_sense",
+    "note": "Divider 1:2; ADC calibration and pin allocation required",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      243.84,
+      218.44
+    ]
+  },
+  {
+    "ref": "R22",
+    "value": "47k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "ADC_SYS",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      35.56
+    ]
+  },
+  {
+    "ref": "C24",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ADC_SYS",
+      "2": "GND"
+    },
+    "group": "logic_and_sense",
+    "note": "2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+    "dnp": false,
+    "source": "",
+    "sch": [
+      327.65999999999997,
+      66.04
+    ]
+  },
+  {
+    "ref": "C25",
+    "value": "100nF 50V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CHG_PMID",
+      "2": "GND"
+    },
+    "group": "charger",
+    "note": "TDK C1005X7R1H104K050BB candidate;100nF +/-10%,50V,X7R,body1.00x0.50x0.50 +/-0.05mm. IPC0402 land vs TDK recommended land, DC-bias and assembly qualification pending",
+    "dnp": false,
+    "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1H104K050BB",
+    "sch": [
+      327.65999999999997,
+      187.96
+    ]
+  },
+  {
+    "ref": "U101",
+    "value": "TCA9539RTWR",
+    "lib": "RehberControl:TCA9539RTW",
+    "footprint": "RehberControl:TI_RTW0024B_TCA9539",
+    "pins": {
+      "1": "CAM_IO_EN",
+      "2": "CAM_ANALOG_EN",
+      "3": "CAM_CORE_EN",
+      "4": "CAM_PWDN_CMD",
+      "5": "CAM_RESET_N_CMD",
+      "6": "GNSS_EN",
+      "7": "AMP_EN",
+      "8": "MODEM_IO_EN",
+      "10": "MODEM_KEY_CMD",
+      "11": "MODEM_RESET_CMD",
+      "12": "MODEM_STATUS_3V3",
+      "13": "GNSS_IO_EN",
+      "14": "CHG_INT",
+      "15": "CHG_STAT",
+      "16": "LTE_RI_3V3",
+      "17": "GNSS_PG",
+      "9": "GND",
+      "18": "GND",
+      "19": "PWR_SCL",
+      "20": "PWR_SDA",
+      "21": "MCU_3V3",
+      "22": "IOX_INT_N",
+      "23": "GND",
+      "24": "IOX_RESET_N",
+      "25": "GND"
+    },
+    "xy": [
+      63.5,
+      83.82
+    ],
+    "note": "Address 0x74; exact package maximum 4.15x4.15x0.8mm. Local PCB power,ground,MCU/charger I2C and MCU reset routed; peripheral outputs and full fit remain pending."
+  },
+  {
+    "ref": "R101",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      30.48
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R102",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_ANALOG_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      60.96
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R103",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_CORE_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      91.44
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R104",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_PWDN_CMD",
+      "2": "MCU_3V3"
+    },
+    "xy": [
+      165.1,
+      121.92
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R105",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_RESET_N_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      152.4
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R106",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "GNSS_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      182.88
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R107",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "AMP_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      213.35999999999999
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R108",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MODEM_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      30.48
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R109",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MODEM_KEY_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      60.96
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R110",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MODEM_RESET_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      91.44
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R111",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "IOX_RESET_N",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      121.92
+    ],
+    "note": "Reset pulldown; Panasonic ERJ2RKF1003X candidate,0402,1%,0.1W; land/assembly and reset timing unqualified."
+  },
+  {
+    "ref": "R112",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "GNSS_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      152.4
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R113",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "GNSS_PG",
+      "2": "GNSS_EN"
+    },
+    "xy": [
+      261.62,
+      182.88
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R114",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "IOX_INT_N",
+      "2": "MCU_3V3"
+    },
+    "xy": [
+      261.62,
+      213.35999999999999
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "C101",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      350.52,
+      35.56
+    ],
+    "note": ""
+  },
+  {
+    "ref": "C102",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      350.52,
+      66.04
+    ],
+    "note": ""
+  },
+  {
+    "ref": "U201",
+    "value": "ESP32-S3-PICO-1-N8R2",
+    "lib": "RehberPico:ESP32_S3_PICO_1_N8R2",
+    "footprint": "RehberPico:ESP32_S3_PICO_1_N8R2_LGA57_REVIEW",
+    "pins": {
+      "1": "MCU_RF",
+      "2": "MCU_3V3",
+      "3": "MCU_3V3",
+      "4": "MCU_EN",
+      "5": "MCU_BOOT_N",
+      "6": "ADC_PRE",
+      "7": "ADC_LTE",
+      "8": "MCU_STRAP3",
+      "9": "ADC_SYS",
+      "10": "PWR_SDA",
+      "11": "PWR_SCL",
+      "12": "MOTOR_L_PWM",
+      "13": "MOTOR_R_PWM",
+      "14": "BUTTON_READ",
+      "15": "BUTTON_STOP",
+      "16": "CAM_XCLK",
+      "17": "CAM_PCLK",
+      "18": "CAM_HREF",
+      "19": "CAM_VSYNC",
+      "20": "MCU_3V3",
+      "21": "CAM_D0",
+      "22": "CAM_D1",
+      "23": "CAM_D2",
+      "24": "CAM_D3",
+      "25": "USB_DM",
+      "26": "USB_DP",
+      "27": "CAM_D4",
+      "28": null,
+      "29": null,
+      "30": null,
+      "31": null,
+      "32": null,
+      "33": null,
+      "34": null,
+      "35": null,
+      "36": "IOX_RESET_N",
+      "37": "LTE_PG",
+      "38": "CAM_D5",
+      "39": "CAM_D6",
+      "40": "CAM_D7",
+      "41": "GNSS_RX",
+      "42": "GNSS_TX",
+      "43": "I2S_BCLK",
+      "44": "I2S_LRCLK",
+      "45": "I2S_DOUT",
+      "46": "MCU_3V3",
+      "47": "BB_EN",
+      "48": "LTE_CONNECT",
+      "49": "LTE_TX",
+      "50": "LTE_RX",
+      "51": "CHARGE_ALLOW",
+      "52": "MCU_STRAP46",
+      "53": null,
+      "54": null,
+      "55": "MCU_3V3",
+      "56": "MCU_3V3",
+      "57": "GND"
+    },
+    "group": "mcu_core",
+    "note": "SiP candidate; integrated40MHzcrystal and bypass;57pin engineering land not qualified; N8R2 only",
+    "dnp": false,
+    "source": "https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C201",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "RehberPico:TDK_C1608_22uF_REVIEW",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "mcu_core",
+    "note": "Bulk candidate;22uFnominal +/-20%,max1.8x1.0x1.0mm;DCbias/effectiveC and transient load unqualified",
+    "dnp": false,
+    "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R1A226M080AC",
+    "xy": [
+      172.72,
+      35.56
+    ],
+    "mpn": "C1608X5R1A226M080AC"
+  },
+  {
+    "ref": "C202",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "mcu_core",
+    "note": "External0.1uF atSiP supply entry perFig5-1; place and route ground return with bulk",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "U202",
+    "value": "TPS3808G33DRVR",
+    "lib": "RehberSupervisor:TPS3808G33DRV",
+    "footprint": "RehberSupervisor:TI_DRV0006_TPS3808_REVIEW",
+    "pins": {
+      "6": "MCU_EN",
+      "5": "GND",
+      "4": "MCU_MR_N",
+      "3": null,
+      "2": "MCU_3V3",
+      "1": "MCU_3V3",
+      "7": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "DRV WSON pin map differs from DBV. EP7 to GND. CT3 remains open, nominal20ms.3.07V threshold. Max0.8mm + assumed0.15mm solder. B-side candidate with C210 bypass; no full fit or assembly qualification.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C210",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "At supervisor pin6",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "R201",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_EN"
+    },
+    "group": "reset_and_clock",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C211",
+    "value": "1uF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_EN",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "RC plus supervisor; validate discharge and power ramp",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R202",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_MR_N"
+    },
+    "group": "reset_and_clock",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R203",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_BOOT_N"
+    },
+    "group": "reset_and_clock",
+    "note": "Panasonic ERJ2RKF1002X candidate,0402,1%,0.1W; land/assembly and boot timing unqualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1002X",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R204",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_STRAP3",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "Deterministic JTAG selection",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R205",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_STRAP46",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "Download boot requires low when GPIO0 is low",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "R206",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CHARGE_ALLOW",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "GPIO45 strapping LOW; never high until boot completed and qualified charge profile. Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W; land/assembly unqualified.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R207",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MOTOR_L_PWM",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "Motor control defaults off; local47k gate pulldown also provided on haptic sheet",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      187.96
+    ]
+  },
+  {
+    "ref": "R208",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MOTOR_R_PWM",
+      "2": "GND"
+    },
+    "group": "reset_and_clock",
+    "note": "Motor control defaults off; local47k gate pulldown also provided on haptic sheet",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      218.44
+    ]
+  },
+  {
+    "ref": "R209",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "BUTTON_READ"
+    },
+    "group": "service_and_rf",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C214",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "BUTTON_READ",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "1ms nominal RC; software debounce still required for5ms switch bounce",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R230",
+    "value": "330R 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "BUTTON_READ",
+      "2": "BUTTON_READ_CONTACT"
+    },
+    "group": "service_and_rf",
+    "note": "Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "SW201",
+    "value": "B3U-1000P / Read",
+    "lib": "Switch:SW_Push",
+    "footprint": "RehberPower:Omron_B3U_1000P",
+    "pins": {
+      "1": "BUTTON_READ_CONTACT",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "Top switch max1.75mm actuator height. Nominal0.32mA steady contact current; case actuator,seal,debounce and accessibility unqualified.",
+    "dnp": false,
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R210",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "BUTTON_STOP"
+    },
+    "group": "service_and_rf",
+    "note": "",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C215",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "BUTTON_STOP",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "1ms nominal RC; software debounce still required for5ms switch bounce",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R231",
+    "value": "330R 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "BUTTON_STOP",
+      "2": "BUTTON_STOP_CONTACT"
+    },
+    "group": "service_and_rf",
+    "note": "Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "SW202",
+    "value": "B3U-1000P / Stop",
+    "lib": "Switch:SW_Push",
+    "footprint": "RehberPower:Omron_B3U_1000P",
+    "pins": {
+      "1": "BUTTON_STOP_CONTACT",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "Top switch max1.75mm actuator height. Nominal0.32mA steady contact current; case actuator,seal,debounce and accessibility unqualified.",
+    "dnp": false,
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R211",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "USB_DM",
+      "2": "USB_SERVICE_DM"
+    },
+    "group": "service_and_rf",
+    "note": "Close to MCU; impedance routing and ESD stage pending",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R212",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "USB_DP",
+      "2": "USB_SERVICE_DP"
+    },
+    "group": "service_and_rf",
+    "note": "Close to MCU",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "J201",
+    "value": "6 service pads / custom fixture REVIEW",
+    "lib": "Connector_Generic:Conn_01x06",
+    "footprint": "RehberService:Fixture_2x3_P1p27_D0p9_REVIEW",
+    "pins": {
+      "1": "GND",
+      "2": "MCU_3V3",
+      "3": "USB_SERVICE_DM",
+      "4": "USB_SERVICE_DP",
+      "5": "MCU_BOOT_N",
+      "6": "MCU_MR_N"
+    },
+    "group": "service_and_rf",
+    "note": "Custom PCB contacts only; six original USB/sense/BOOT/reset nets retained. Not compatible with Tag-Connect.1.27mm pitch;no solder/no drilling;keyed external fixture and full opposite-face support required. Pin2 high-impedance target-voltage sense ONLY; no external power injection. USB12Mbps,finish,alignment andfixture load remain unqualified.",
+    "dnp": false,
+    "source": "https://ingun.com/en/products/GKS-050-series/GKS-050-0012",
+    "exclude_from_bom": true,
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "C216",
+    "value": "DNP RF tune",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_RF",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "RF match tuned with final antenna and enclosure",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "L203",
+    "value": "0R / RF tune",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MCU_RF",
+      "2": "WIFI_RF_50R"
+    },
+    "group": "service_and_rf",
+    "note": "LegacyL203reference retained for net traceability;series0R candidate in antenna tuning pi network, not qualified antenna match",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      187.96
+    ]
+  },
+  {
+    "ref": "C217",
+    "value": "DNP RF tune",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "WIFI_RF_50R",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "Antenna-side shunt",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      218.44
+    ]
+  },
+  {
+    "ref": "J202",
+    "value": "20449-001E-03",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+    "pins": {
+      "1": "WIFI_RF_50R",
+      "2": "GND"
+    },
+    "group": "service_and_rf",
+    "note": "50ohm route and real antenna/coax attachment not yet designed",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      340.36,
+      35.56
+    ]
+  },
+  {
+    "ref": "U301",
+    "value": "MIA-M10Q-00B",
+    "lib": "RehberGNSS:MIA_M10Q",
+    "footprint": "RehberGNSS:MIA_M10Q_SLGA53",
+    "pins": {
+      "A1": "GND",
+      "A2": "GND",
+      "A3": "GND",
+      "A4": "GNSS_RTC_I",
+      "A5": "GNSS_RTC_O",
+      "A6": null,
+      "A7": null,
+      "A8": "GND",
+      "A9": "GND",
+      "B1": "GNSS_3V3",
+      "B2": "GND",
+      "B8": "GND",
+      "B9": "GNSS_RF_IN",
+      "C1": null,
+      "C3": "GND",
+      "C4": null,
+      "C5": null,
+      "C6": null,
+      "C7": null,
+      "C9": "GND",
+      "D1": null,
+      "D2": "GNSS_D2_E2",
+      "D9": null,
+      "E1": null,
+      "E2": "GNSS_D2_E2",
+      "E3": "GND",
+      "E4": "GND",
+      "E7": null,
+      "E9": "GND",
+      "F1": "GND",
+      "F3": "GND",
+      "F4": "GND",
+      "F7": null,
+      "F9": "GNSS_RESERVED_F9",
+      "G1": "GNSS_TX_3V3",
+      "G3": "GND",
+      "G4": "GND",
+      "G5": "GND",
+      "G6": "GND",
+      "G7": "GNSS_RESERVED_G7",
+      "G9": null,
+      "H1": "GNSS_RX_3V3",
+      "H8": "GND",
+      "H9": null,
+      "J1": null,
+      "J2": null,
+      "J3": null,
+      "J4": "GNSS_3V3",
+      "J5": "GNSS_BACKUP",
+      "J6": null,
+      "J7": null,
+      "J8": "GND",
+      "J9": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "3.3V VCC/V_IO switched together; VIO_SEL NC. UART only; reset/safeboot unused. Exact orderable suffix must be checked at procurement.",
+    "dnp": false,
+    "source": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "R301",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GNSS_BACKUP"
+    },
+    "group": "gnss_receiver",
+    "note": "Backup retained only while regulated3V3 remains on; never connect4.35V cell here",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C301",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_BACKUP",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Backup switchover bypass, short trace",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C302",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "At V_IO J4",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C303",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "At VCC B1; supply must tolerate100mA startup",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R302",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RESERVED_F9",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Future dual-band compatibility per manual",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R303",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RESERVED_G7",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Crystal-based variant compatibility per manual",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "Y301",
+    "value": "Q13FC1350000200 32.768kHz",
+    "lib": "Device:Crystal",
+    "footprint": "RehberGNSS:Epson_FC135",
+    "pins": {
+      "1": "GNSS_RTC_I",
+      "2": "GNSS_RTC_O"
+    },
+    "group": "gnss_receiver",
+    "note": "u-blox recommended RTC crystal; 7pF variant, no external load capacitors. Routing keepout under center required.",
+    "dnp": false,
+    "source": "https://download.epsondevice.com/td/pdf/app/FC-135_en.pdf",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "C304",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RF_IN",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "RF tuning reserve; placement near input",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R304",
+    "value": "0R RF link",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RF_IN",
+      "2": "GNSS_ANT"
+    },
+    "group": "gnss_receiver",
+    "note": "Series matching reserve. Additional SAW may be needed beside LTE; not qualified for co-location",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C305",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Passive antenna matching reserve",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "J301",
+    "value": "20449-001E-03",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "KiCad stock connector candidate. Passive antenna only, no DC bias. Mated height, cable strain and actual antenna remain unqualified.",
+    "dnp": false,
+    "source": "https://www.hirose.com/product/en/products/U.FL/U.FL-R-SMT-1%2810%29/",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "U302",
+    "value": "TPS22992RXPR",
+    "lib": "RehberGNSS:TPS22992RXP",
+    "footprint": "RehberPower:TI_RXP0008A_TPS22992",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_3V3",
+      "3": "GNSS_PG",
+      "4": "GND",
+      "5": "GNSS_QOD",
+      "6": "GNSS_3V3",
+      "7": "GNSS_CT",
+      "8": "GNSS_EN"
+    },
+    "group": "gnss_power_uart",
+    "note": "PG reports pass-FET gate readiness, NOT rail voltage. Standard part has no S-variant short-circuit limit.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C306",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At load-switch VIN/VBIAS",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C307",
+    "value": "2.2nF 50V C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_CT",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "CT can reach15V; manufacturer recommends>=30V rating. Validate ramp25..35000us/V at3.3V VBIAS;5V formula is not qualification.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R305",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_QOD",
+      "2": "GNSS_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "Quick discharge after IO isolated",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "U303",
+    "value": "TXU0202DTTR",
+    "lib": "RehberGNSS:TXU0202DTT",
+    "footprint": "RehberGNSS:TI_DTT0008A_TXU0202",
+    "pins": {
+      "1": "GNSS_TX_3V3",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "GNSS_RX",
+      "5": "GNSS_TX",
+      "6": "GNSS_IO_EN",
+      "7": "GNSS_3V3",
+      "8": "GNSS_RX_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "A1->B1Y MCU TX; B2->A2Y receiver TX. OE low before ramp/off. VCC isolation and Ioff required.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C308",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At translator VCCA",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C309",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At translator VCCB",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R306",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "GNSS_RX",
+      "2": "MCU_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "MCU RX idle high when isolated",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R307",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "GNSS_RX_3V3",
+      "2": "GNSS_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "Receiver RX idle high referenced only to switched supply",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "U401",
+    "value": "MAX98357AETE+T",
+    "lib": "RehberAudio:MAX98357A_TQFN",
+    "footprint": "RehberAudio:MAX98357_T1633_4_EP1p23",
+    "pins": {
+      "1": "AUDIO_DIN",
+      "2": "AUDIO_GAIN",
+      "3": "GND",
+      "4": "AUDIO_SD",
+      "5": null,
+      "6": null,
+      "7": "SYS",
+      "8": "SYS",
+      "9": "SPK_P",
+      "10": "SPK_N",
+      "11": "GND",
+      "12": null,
+      "13": null,
+      "14": "AUDIO_LRCLK",
+      "15": "GND",
+      "16": "AUDIO_BCLK",
+      "17": "GND"
+    },
+    "group": "audio_speech",
+    "note": "SYS supply2.5..5.5V required. I2S A variant, left channel,3dB gain. SD low for shutdown; no switched MCU3V3 audio load.",
+    "dnp": false,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf?isDownload=true",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C401",
+    "value": "10uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "audio_speech",
+    "note": "At VDD7/8; effective capacitance under bias must be checked",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C402",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "audio_speech",
+    "note": "At VDD7/8, short ground return",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R401",
+    "value": "2k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "AMP_EN",
+      "2": "AUDIO_SD"
+    },
+    "group": "audio_speech",
+    "note": "SD series resistance per datasheet when VDD may be below3.3V logic; existing R107100k pulls AMP_EN low on reset",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R402",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "SYS",
+      "2": "AUDIO_GAIN"
+    },
+    "group": "audio_speech",
+    "note": "3dB gain per table8; not TDM",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R403",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_BCLK",
+      "2": "AUDIO_BCLK"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU; validate edge rate",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R404",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_LRCLK",
+      "2": "AUDIO_LRCLK"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R405",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_DOUT",
+      "2": "AUDIO_DIN"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "LS401",
+    "value": "AS01208MS-SC12-WP-R",
+    "lib": "Device:Speaker",
+    "footprint": "RehberSpeaker:PUI_AS01208MS_SC12_REVIEW",
+    "pins": {
+      "1": "SPK_P",
+      "2": "SPK_N"
+    },
+    "group": "audio_speech",
+    "note": "8ohm/.8W speaker,1.5g. BOTH terminals driven; neither is ground. No paste. Acoustic enclosure, spring preload and polarity orientation unqualified.",
+    "dnp": false,
+    "source": "https://www.sameskydevices.com/product/resource/cms-150803-088s-x8.pdf",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "U501",
+    "value": "TPS7A0230PDBVR",
+    "lib": "RehberHaptic:TPS7A02_DBV",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "pins": {
+      "1": "SYS",
+      "2": "GND",
+      "3": "SYS",
+      "4": null,
+      "5": "MOTOR_3V0"
+    },
+    "group": "haptic_motors",
+    "note": "Always-enabled3.0V/200mA LDO; independent of MCU3V3. DBV max1.45mm requires TOP placement; not lower1.4mm reserve.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C501",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C502",
+    "value": "4.7uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "Q501",
+    "value": "PMV20XNER",
+    "lib": "RehberHaptic:PMV20XNE",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "MOTOR_L_GATE",
+      "2": "GND",
+      "3": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R501",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_L_PWM",
+      "2": "MOTOR_L_GATE"
+    },
+    "group": "haptic_motors",
+    "note": "GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R502",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MOTOR_L_GATE",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Local gate pulldown; MCU-side100k remains",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "D501",
+    "value": "BAT54H,115",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SOD-123F",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "M501",
+    "value": "307-105 / L",
+    "lib": "Motor:Motor_DC",
+    "footprint": "RehberHaptic:Motor_Lead_Termination_2Pads",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.",
+    "dnp": false,
+    "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "C503",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Near motor cable termination; not a verified EMI filter",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "Q502",
+    "value": "PMV20XNER",
+    "lib": "RehberHaptic:PMV20XNE",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "MOTOR_R_GATE",
+      "2": "GND",
+      "3": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R503",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_R_PWM",
+      "2": "MOTOR_R_GATE"
+    },
+    "group": "haptic_motors",
+    "note": "GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R504",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MOTOR_R_GATE",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Local gate pulldown; MCU-side100k remains",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "D502",
+    "value": "BAT54H,115",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SOD-123F",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "M502",
+    "value": "307-105 / R",
+    "lib": "Motor:Motor_DC",
+    "footprint": "RehberHaptic:Motor_Lead_Termination_2Pads",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.",
+    "dnp": false,
+    "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+    "xy": [
+      256.53999999999996,
+      187.96
+    ]
+  },
+  {
+    "ref": "C504",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Near motor cable termination; not a verified EMI filter",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      218.44
+    ]
+  },
+  {
+    "ref": "U601",
+    "value": "EG800Q-EU",
+    "lib": "RehberLTE:EG800Q",
+    "footprint": "RehberTolerance:EG800Q_LGA109_MAX_BODY_COURTYARD_REVIEW",
+    "pins": {
+      "1": "GND",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": "LTE_PWRKEY_N",
+      "8": null,
+      "9": null,
+      "10": "GND",
+      "11": "LTE_SIM_IO",
+      "12": "LTE_SIM_RST",
+      "13": "LTE_SIM_CLK",
+      "14": "LTE_SIM_VDD",
+      "15": "LTE_RESET_N",
+      "16": null,
+      "17": "LTE_RX_1V8",
+      "18": "LTE_TX_1V8",
+      "19": null,
+      "20": "LTE_RI_1V8",
+      "21": null,
+      "22": null,
+      "23": null,
+      "24": "LTE_VDD_EXT_1V8",
+      "25": "LTE_STATUS_1V8",
+      "26": null,
+      "27": "GND",
+      "28": null,
+      "29": null,
+      "30": null,
+      "31": null,
+      "32": null,
+      "33": null,
+      "34": "GND",
+      "35": "LTE_RF",
+      "36": "GND",
+      "37": "GND",
+      "38": "LTE_DEBUG_RX_1V8",
+      "39": "LTE_DEBUG_TX_1V8",
+      "40": "GND",
+      "41": "GND",
+      "42": "LTE_3V8",
+      "43": "LTE_3V8",
+      "44": null,
+      "45": "GND",
+      "46": "GND",
+      "47": "GND",
+      "48": "GND",
+      "49": null,
+      "50": null,
+      "51": null,
+      "52": null,
+      "53": null,
+      "54": null,
+      "55": null,
+      "56": null,
+      "57": null,
+      "58": null,
+      "59": "LTE_USB_DP",
+      "60": "LTE_USB_DM",
+      "61": "LTE_USB_VBUS",
+      "62": null,
+      "63": null,
+      "64": null,
+      "65": null,
+      "66": null,
+      "67": null,
+      "68": null,
+      "69": null,
+      "70": "GND",
+      "71": "GND",
+      "72": "GND",
+      "73": "GND",
+      "74": null,
+      "75": null,
+      "76": null,
+      "77": null,
+      "78": null,
+      "79": null,
+      "80": null,
+      "81": null,
+      "82": "LTE_USB_BOOT_N",
+      "83": null,
+      "84": null,
+      "85": null,
+      "86": null,
+      "87": null,
+      "88": "GND",
+      "89": "GND",
+      "90": "GND",
+      "91": "GND",
+      "92": "GND",
+      "93": "GND",
+      "94": "GND",
+      "95": "GND",
+      "96": null,
+      "97": null,
+      "98": null,
+      "99": null,
+      "100": null,
+      "101": null,
+      "102": null,
+      "103": null,
+      "104": null,
+      "105": null,
+      "106": null,
+      "107": null,
+      "108": null,
+      "109": null
+    },
+    "group": "lte_modem",
+    "note": "3.3..4.3V,2A supply; NEVER direct4.35V cell. Unused/reserved pins NC. DTR/CTS/RTS NC: no host DTR sleep or hardware flow control in this draft.",
+    "dnp": false,
+    "source": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C601",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C602",
+    "value": "33pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C603",
+    "value": "10pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Close to42/43. Existing3x47uF bulk on power sheet must also be near VBAT; validate biased capacitance and2A droop.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C604",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_RF",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Final antenna matching measurement required",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R601",
+    "value": "0R RF link",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_RF",
+      "2": "LTE_ANT"
+    },
+    "group": "lte_modem",
+    "note": "50ohm RF line; tune with final enclosure/wrist",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C605",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_ANT",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Antenna-side tuning reserve",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "J601",
+    "value": "20449-001E-03",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW",
+    "pins": {
+      "1": "LTE_ANT",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Passive LTE antenna feed only. Antenna, coax bend, mated height and wrist performance unqualified.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "U602",
+    "value": "TXU0202DTTR",
+    "lib": "RehberGNSS:TXU0202DTT",
+    "footprint": "RehberGNSS:TI_DTT0008A_TXU0202",
+    "pins": {
+      "1": "LTE_TX_1V8",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "LTE_RX",
+      "5": "LTE_TX",
+      "6": "MODEM_IO_EN",
+      "7": "LTE_VDD_EXT_1V8",
+      "8": "LTE_RX_1V8"
+    },
+    "group": "lte_level_shift",
+    "note": "UART: A1->B1Y MCU TX, B2->A2Y modem TX. OE low during MCU ROM output, before ramp and shutdown.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "U603",
+    "value": "TXU0102DTTR",
+    "lib": "RehberLTE:TXU0102DTT",
+    "footprint": "RehberGNSS:TI_DTT0008A_TXU0202",
+    "pins": {
+      "1": "LTE_RI_3V3",
+      "2": "GND",
+      "3": "LTE_VDD_EXT_1V8",
+      "4": "LTE_RI_1V8",
+      "5": "LTE_STATUS_1V8",
+      "6": "MODEM_IO_EN",
+      "7": "MCU_3V3",
+      "8": "MODEM_STATUS_3V3"
+    },
+    "group": "lte_level_shift",
+    "note": "Dual A->B, opposite rail orientation to U602. OE may reference either supply per TI; Ioff/rail disconnect supported.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/txu0102.pdf",
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C606",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "At translator supply",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C607",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_VDD_EXT_1V8",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "At translator1.8V supply; modem output max50mA",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C608",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "At translator supply",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C609",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_VDD_EXT_1V8",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "At translator1.8V supply; modem output max50mA",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R602",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_RX",
+      "2": "MCU_3V3"
+    },
+    "group": "lte_level_shift",
+    "note": "MCU RX idle high while isolated",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R603",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_RX_1V8",
+      "2": "LTE_VDD_EXT_1V8"
+    },
+    "group": "lte_level_shift",
+    "note": "Modem RX idle high; no always-on3.3V pullup here",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R604",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "MODEM_STATUS_3V3",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "Known low when translator output disabled; do not interpret as shutdown unless OE remained enabled",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "R605",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_RI_3V3",
+      "2": "GND"
+    },
+    "group": "lte_level_shift",
+    "note": "Known low when translator output disabled; do not interpret as shutdown unless OE remained enabled",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "Q601",
+    "value": "PMV20XNER",
+    "lib": "Transistor_FET:2N7002",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "LTE_KEY_GATE",
+      "2": "GND",
+      "3": "LTE_PWRKEY_N"
+    },
+    "group": "lte_key_reset",
+    "note": "Open-drain active-low control; gate=1 pulls modem pin low. G1 S2 D3. No3.3V pullup on module signal.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "R606",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MODEM_KEY_CMD",
+      "2": "LTE_KEY_GATE"
+    },
+    "group": "lte_key_reset",
+    "note": "Limit gate transient",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R607",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_KEY_GATE",
+      "2": "GND"
+    },
+    "group": "lte_key_reset",
+    "note": "Released by default even if expander unpowered/reset",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "TP601",
+    "value": "LTE_PWRKEY_N",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_PWRKEY_N"
+    },
+    "group": "lte_key_reset",
+    "note": "Internal1.8V control; do not attach3.3V push-pull debugger",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "Q602",
+    "value": "PMV20XNER",
+    "lib": "Transistor_FET:2N7002",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "LTE_RESET_GATE",
+      "2": "GND",
+      "3": "LTE_RESET_N"
+    },
+    "group": "lte_key_reset",
+    "note": "Open-drain active-low control; gate=1 pulls modem pin low. G1 S2 D3. No3.3V pullup on module signal.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R608",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MODEM_RESET_CMD",
+      "2": "LTE_RESET_GATE"
+    },
+    "group": "lte_key_reset",
+    "note": "Limit gate transient",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R609",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_RESET_GATE",
+      "2": "GND"
+    },
+    "group": "lte_key_reset",
+    "note": "Released by default even if expander unpowered/reset",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "TP602",
+    "value": "LTE_RESET_N",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_RESET_N"
+    },
+    "group": "lte_key_reset",
+    "note": "Internal1.8V control; do not attach3.3V push-pull debugger",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "C610",
+    "value": "10nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_PWRKEY_N",
+      "2": "GND"
+    },
+    "group": "lte_key_reset",
+    "note": "Quectel Fig10 reference filter. VBATstable>=30ms, on LOW>=500ms; off LOW>=650ms; reset requires coordinated RESET_N/PWRKEY per Fig16; not implemented by lifecycle driver.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "U604",
+    "value": "ST4SIM-200M / provisioned SKU TBD",
+    "lib": "RehberLTE:ST4SIM_MFF2",
+    "footprint": "RehberLTE:ST_MFF2_6x5_ENGINEERING",
+    "pins": {
+      "1": "GND",
+      "2": null,
+      "3": "ESIM_IO",
+      "4": null,
+      "5": null,
+      "6": "ESIM_CLK",
+      "7": "ESIM_RST",
+      "8": "LTE_SIM_VDD"
+    },
+    "group": "lte_esim",
+    "note": "MFF2 pin map (NOT ISO card-contact numbering). SGP.02 M2M: bootstrap/SM-SR/profile and Turkey acceptance NOT confirmed. No consumer QR assumption.",
+    "dnp": false,
+    "source": "https://www.st.com/resource/en/data_brief/st4sim-200m.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "R610",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_SIM_IO",
+      "2": "ESIM_IO"
+    },
+    "group": "lte_esim",
+    "note": "Short trace; keep CLK away from IO and RF",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C611",
+    "value": "33pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ESIM_IO",
+      "2": "GND"
+    },
+    "group": "lte_esim",
+    "note": "Quectel reference RF filtering; verify activation/clock edge and total line capacitance",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R611",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_SIM_CLK",
+      "2": "ESIM_CLK"
+    },
+    "group": "lte_esim",
+    "note": "Short trace; keep CLK away from IO and RF",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C612",
+    "value": "33pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ESIM_CLK",
+      "2": "GND"
+    },
+    "group": "lte_esim",
+    "note": "Quectel reference RF filtering; verify activation/clock edge and total line capacitance",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R612",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_SIM_RST",
+      "2": "ESIM_RST"
+    },
+    "group": "lte_esim",
+    "note": "Short trace; keep CLK away from IO and RF",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C613",
+    "value": "33pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "ESIM_RST",
+      "2": "GND"
+    },
+    "group": "lte_esim",
+    "note": "Quectel reference RF filtering; verify activation/clock edge and total line capacitance",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R613",
+    "value": "20k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "ESIM_IO",
+      "2": "LTE_SIM_VDD"
+    },
+    "group": "lte_esim",
+    "note": "ST Fig13 recommended I/O pull-up; modem-driven1.8/3.0V domain only",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "C614",
+    "value": "100nF 10V 10%",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_SIM_VDD",
+      "2": "GND"
+    },
+    "group": "lte_esim",
+    "note": "At eUICC VCC; no MCU3V3 connection",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "C615",
+    "value": "680nF 10V 10%",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "LTE_SIM_VDD",
+      "2": "GND"
+    },
+    "group": "lte_esim",
+    "note": "PROVISIONAL deviation: nominal total.78uF, tolerance max.858uF before parasitics. Quectel<=1uF vs ST100n+1uF; supplier/activation validation REQUIRED. Not an approved replacement for ST recommendation.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "TP603",
+    "value": "LTE_DEBUG_RX_1V8",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_DEBUG_RX_1V8"
+    },
+    "group": "lte_service",
+    "note": "Internal factory fixture only;1.8V debug UART. USBVBUS3..5.25V input, NEVER strap to4.35V cell. Fixture/ESD not qualified.",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "TP604",
+    "value": "LTE_DEBUG_TX_1V8",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_DEBUG_TX_1V8"
+    },
+    "group": "lte_service",
+    "note": "Internal factory fixture only;1.8V debug UART. USBVBUS3..5.25V input, NEVER strap to4.35V cell. Fixture/ESD not qualified.",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "TP605",
+    "value": "LTE_USB_VBUS",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_USB_VBUS"
+    },
+    "group": "lte_service",
+    "note": "Internal factory fixture only;1.8V debug UART. USBVBUS3..5.25V input, NEVER strap to4.35V cell. Fixture/ESD not qualified.",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "TP606",
+    "value": "GND",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "GND"
+    },
+    "group": "lte_service",
+    "note": "Internal factory fixture only;1.8V debug UART. USBVBUS3..5.25V input, NEVER strap to4.35V cell. Fixture/ESD not qualified.",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R614",
+    "value": "0R service fit",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_USB_DP",
+      "2": "LTE_USB_DP_TP"
+    },
+    "group": "lte_service",
+    "note": "DNP in wearable use; populate only for factory USB service.90ohm pair, short matched stubs.",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "TP607",
+    "value": "LTE_USB_DP_TP",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_USB_DP_TP"
+    },
+    "group": "lte_service",
+    "note": "USB2 service contact;ESD/filter and high-speed fixture validation pending",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R615",
+    "value": "0R service fit",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "LTE_USB_DM",
+      "2": "LTE_USB_DM_TP"
+    },
+    "group": "lte_service",
+    "note": "DNP in wearable use; populate only for factory USB service.90ohm pair, short matched stubs.",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "TP608",
+    "value": "LTE_USB_DM_TP",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_USB_DM_TP"
+    },
+    "group": "lte_service",
+    "note": "USB2 service contact;ESD/filter and high-speed fixture validation pending",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R616",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "LTE_USB_BOOT_N",
+      "2": "LTE_USB_BOOT_TP"
+    },
+    "group": "lte_service",
+    "note": "Quectel Fig18 service pull-low path; do not drive HIGH from fixture",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "TP609",
+    "value": "LTE_USB_BOOT_TP",
+    "lib": "Connector:TestPoint",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": {
+      "1": "LTE_USB_BOOT_TP"
+    },
+    "group": "lte_service",
+    "note": "Short to adjacentGND before power-on for emergency download only; leave open for normal boot",
+    "dnp": false,
+    "source": "",
+    "exclude_from_bom": true,
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "U701",
+    "value": "TPS7A2018PDQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND",
+      "3": "CAM_IO_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C701",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C702",
+    "value": "2.2uF 16V X5R REVIEW",
+    "lib": "Device:C",
+    "footprint": "RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C703",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "U702",
+    "value": "TPS7A2028PDQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND",
+      "3": "CAM_ANALOG_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C704",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C705",
+    "value": "2.2uF 16V X5R REVIEW",
+    "lib": "Device:C",
+    "footprint": "RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C706",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "U703",
+    "value": "TPS7A2013DQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND",
+      "3": "CAM_CORE_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C707",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C708",
+    "value": "2.2uF 16V X5R REVIEW",
+    "lib": "Device:C",
+    "footprint": "RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C709",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R701",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "13DQNR non-discharge variant:2.2uF*10k=22ms nominal; off dwell250ms candidate, not a measured discharge bound.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "U704",
+    "value": "TXU0104DTRR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_D0_1V8",
+      "10": "CAM_D0_BUF",
+      "3": "CAM_D1_1V8",
+      "9": "CAM_D1_BUF",
+      "4": "CAM_D2_1V8",
+      "8": "CAM_D2_BUF",
+      "5": "CAM_D3_1V8",
+      "7": "CAM_D3_BUF"
+    },
+    "group": "camera_data",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C710",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C711",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "U705",
+    "value": "TXU0104DTRR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_D4_1V8",
+      "10": "CAM_D4_BUF",
+      "3": "CAM_D5_1V8",
+      "9": "CAM_D5_BUF",
+      "4": "CAM_D6_1V8",
+      "8": "CAM_D6_BUF",
+      "5": "CAM_D7_1V8",
+      "7": "CAM_D7_BUF"
+    },
+    "group": "camera_data",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C712",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C713",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "U706",
+    "value": "TXU0104DTRR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_PCLK_1V8",
+      "10": "CAM_PCLK_BUF",
+      "3": "CAM_HREF_1V8",
+      "9": "CAM_HREF_BUF",
+      "4": "CAM_VSYNC_1V8",
+      "8": "CAM_VSYNC_BUF",
+      "5": "GND",
+      "7": null
+    },
+    "group": "camera_sync",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C714",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_sync",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C715",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_sync",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R702",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D0_BUF",
+      "2": "CAM_D0"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R703",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D1_BUF",
+      "2": "CAM_D1"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R704",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D2_BUF",
+      "2": "CAM_D2"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "R705",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D3_BUF",
+      "2": "CAM_D3"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R706",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D4_BUF",
+      "2": "CAM_D4"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R707",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D5_BUF",
+      "2": "CAM_D5"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R708",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D6_BUF",
+      "2": "CAM_D6"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "R709",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D7_BUF",
+      "2": "CAM_D7"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R710",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_PCLK_BUF",
+      "2": "CAM_PCLK"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R711",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_HREF_BUF",
+      "2": "CAM_HREF"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R712",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_VSYNC_BUF",
+      "2": "CAM_VSYNC"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "U707",
+    "value": "TXU0104DTRR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY",
+    "pins": {
+      "1": "MCU_3V3",
+      "6": "GND",
+      "11": "CAM_DOVDD",
+      "12": "CAM_IO_EN",
+      "2": "CAM_XCLK",
+      "10": "CAM_XCLK_BUF",
+      "3": "CAM_PWDN_CMD",
+      "9": "CAM_PWDN_1V8",
+      "4": "CAM_RESET_N_CMD",
+      "8": "CAM_RESET_N_1V8",
+      "5": "GND",
+      "7": null
+    },
+    "group": "camera_control_bus",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C716",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C717",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R713",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_XCLK_BUF",
+      "2": "CAM_XCLK_1V8"
+    },
+    "group": "camera_control_bus",
+    "note": "Clock source termination near U707; MCU must hold XCLK low before rail ramps and after stopping capture",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R714",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_PWDN_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Standby while control outputs disabled",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R715",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_RESET_N_1V8",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "Reset asserted while control outputs disabled",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R716",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_XCLK_1V8",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "Clock low when isolated",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "U708",
+    "value": "TCA9406DCUR",
+    "lib": "RehberCamera:TCA9406DCU",
+    "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    "pins": {
+      "1": "PWR_SDA",
+      "2": "GND",
+      "3": "CAM_DOVDD",
+      "4": "CAM_SDA_1V8",
+      "5": "CAM_SCL_1V8",
+      "6": "CAM_RESET_N_CMD",
+      "7": "MCU_3V3",
+      "8": "PWR_SCL"
+    },
+    "group": "camera_control_bus",
+    "note": "SCCB A1.8V/B3.3V; OE5.5V-tolerant. Enabled only when camera reset released. Internal10k pullups on both sides; existing host4.7k remains. Serialize shared I2C transactions.",
+    "source": "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C718",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At TCA9406VCCA",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "C719",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At TCA9406VCCB",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R717",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_SDA_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Includes internal10k; verify rise time and aggregate low current with module pullups",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R718",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+    "pins": {
+      "1": "CAM_SCL_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Includes internal10k; verify rise time and aggregate low current with module pullups",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "J701",
+    "value": "F32R-1A7H1-11024 / M0031",
+    "lib": "RehberCamera:M0031_FFC",
+    "footprint": "Connector_FFC-FPC:Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal",
+    "pins": {
+      "1": null,
+      "2": "GND",
+      "3": "CAM_SDA_1V8",
+      "4": "CAM_AVDD",
+      "5": "CAM_SCL_1V8",
+      "6": "CAM_RESET_N_1V8",
+      "7": "CAM_VSYNC_1V8",
+      "8": "CAM_PWDN_1V8",
+      "9": "CAM_HREF_1V8",
+      "10": "CAM_DVDD",
+      "11": "CAM_DOVDD",
+      "12": "CAM_D7_1V8",
+      "13": "CAM_XCLK_1V8",
+      "14": "CAM_D6_1V8",
+      "15": "GND",
+      "16": "CAM_D5_1V8",
+      "17": "CAM_PCLK_1V8",
+      "18": "CAM_D4_1V8",
+      "19": "CAM_D0_1V8",
+      "20": "CAM_D3_1V8",
+      "21": "CAM_D1_1V8",
+      "22": "CAM_D2_1V8",
+      "23": null,
+      "24": null,
+      "MP": "GND"
+    },
+    "group": "camera_connector",
+    "note": "24pin0.5mm bottom-contact,2mm-high. Stock KiCad candidate footprint; manufacturer drawing download403 prevented visual comparison. FPC contact side,pin1,flex bend,optical axis and lens focus NOT proven. Join AGND/DGND near connector.",
+    "source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "status": "relocation trial rejected and restored; not a global impossibility proof",
+  "candidate_positions_mm": {
+    "U202": [
+      121.1,
+      135.8,
+      "F",
+      0
+    ],
+    "C210": [
+      122.45,
+      132.5,
+      "F",
+      180
+    ],
+    "R202": [
+      120.75,
+      138.4,
+      "F",
+      0
+    ]
+  },
+  "violations_by_type": {
+    "shorting_items": 9,
+    "clearance": 6,
+    "hole_clearance": 4,
+    "copper_edge_clearance": 11,
+    "solder_mask_bridge": 8
+  },
+  "total_violations": 38,
+  "material_conflict": "U202 front VDD pads intersect existing charger SW through-vias; proposed side position needs wider rework",
+  "current_electrical_layout_restored": true,
+  "chosen_next_candidate": "raised top-edge battery FPC with static R3mm bends",
+  "chosen_candidate_qualified": false
+}

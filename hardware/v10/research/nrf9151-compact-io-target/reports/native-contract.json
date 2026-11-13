@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Static inspection of actual ESP32-S3 ELF, not hardware execution",
+  "writeVerify_address_7bit": 32,
+  "inputs_address_7bit": 32,
+  "expect_address_7bit": 32,
+  "real_HAL_read_write_allowlist": [
+    32,
+    117
+  ],
+  "Agile_register_table_hex": "40ff41ff42ff43ff440045004600470048ff49ff4aff4bff4f00",
+  "Agile_register_table_bytes": 26,
+  "ELF_sha256": "6cd7e4002ed3440d91c12e7b6b9b763dbf5210967a7b270d549e10dd609d4545",
+  "physical_test": false,
+  "flashed": false,
+  "source_sha256": {
+    "release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.elf": "6cd7e4002ed3440d91c12e7b6b9b763dbf5210967a7b270d549e10dd609d4545",
+    "scripts/check_v11_compact_io_native_contract.py": "1e97b77d452d16f472d54ead748ec31e220cf1acb78e1becb8c55efd13be8491"
+  }
+}

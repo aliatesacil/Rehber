@@ -1,0 +1,88 @@
+{
+  "status": "V52_BUTTONS_VENTS_WINDOW_PROBES",
+  "all_empty": true,
+  "results": [
+    {
+      "probe": 1,
+      "label": "pushers vs fixed internal bodies",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 2,
+      "label": "pushers vs lid+bellows sweep 0..45",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 3,
+      "label": "skin+pocket vs lid+bellows sweep",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 4,
+      "label": "skin+pocket vs servo/clutch",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 5,
+      "label": "vents vs fixed bodies (battery reserve)",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 6,
+      "label": "pushers vs modified case",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 7,
+      "label": "skin vs modified case",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 8,
+      "label": "lowered camera/window vs carrier 0..45",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "note": "zero-volume face contact"
+    },
+    {
+      "probe": 9,
+      "label": "lowered camera/window vs case, bodies, main PCB plane 0..45",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "probe": 10,
+      "label": "vents vs modified case",
+      "empty": true,
+      "volume_mm3": 0
+    }
+  ],
+  "vents": {
+    "part": "Gore VE80510 x2 (ID 5.5 / OD 10.2 mm, 0.31 mm, inside mount, oleophobic ePTFE)",
+    "typ_airflow_ml_min_at_70mbar_each": 784,
+    "combined": 1568,
+    "required_at_1p7s_lid_open_ml_min": 1499.0,
+    "source": "hardware/v10/research/v57-decisions/sources/gore-ptv-adhesive-series-datasheet-en.pdf",
+    "IP67_needs_Gore_confirmation": "datasheet footnote 2"
+  },
+  "pushers": {
+    "STOP": "1.0 mm, +0.25 mm Y offset in actuator area",
+    "READ": "1.2 mm"
+  },
+  "skin": "LSR dual key 8.8 x 2.7 mm, keys 3.6 x 2.2 dished 0.15, 1 dot READ / 2 dots STOP, top Z 9.85",
+  "window_recess_mm": 0.15,
+  "carrier_pocket_floor_mm": 0.35,
+  "ergonomic_limit": "key pitch fixed at 3.3 mm by the only free READ column",
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_buttons_vents_v52.py": "1bd5eedb97073991aba5ac06d819ceb926077e1df9199f8e43e94fd3412d34e0",
+    "mechanical/v52-buttons-vents/buttons_vents52.scad": "faf991e7e0ce1ba509b10fc23cd22d00974c00401e942bc5d8e0f26d41148d14"
+  }
+}

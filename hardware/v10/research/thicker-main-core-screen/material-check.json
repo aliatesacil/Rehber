@@ -1,0 +1,189 @@
+{
+  "status": "THICKER_MAIN_MATERIAL_REQUIRES_OUTLINE_OR_PARTITION_REDESIGN",
+  "native_outline_mm": [
+    [
+      45.0,
+      37.0
+    ],
+    [
+      45.0,
+      4.0
+    ],
+    [
+      43.0,
+      2.0
+    ],
+    [
+      23.0,
+      2.0
+    ],
+    [
+      23.0,
+      31.0
+    ],
+    [
+      2.0,
+      31.0
+    ],
+    [
+      2.0,
+      37.0
+    ],
+    [
+      4.0,
+      39.0
+    ],
+    [
+      43.0,
+      39.0
+    ]
+  ],
+  "source_motion_prisms": 68,
+  "analytic_minimum_corner_above_outline_mm": 1.4260787983559284,
+  "limiting_prism": "native_component_height_reservation_58",
+  "witness_pose_degrees": 9.940573033113003,
+  "variants": [
+    {
+      "variant": "baseline_04",
+      "material_screen_Z_mm": [
+        1.96,
+        2.54
+      ],
+      "witness_degrees": 9.940573033113003,
+      "intersection_with_source_reservations": {
+        "empty": false,
+        "volume_mm3": 15.590249194339995,
+        "bounds_mm": [
+          [
+            23.6,
+            24.9048,
+            1.96
+          ],
+          [
+            43.497,
+            31.073,
+            2.54
+          ]
+        ],
+        "watertight": true
+      },
+      "local17_pass": true,
+      "whole_main_material_pass": false,
+      "empty_one_pose_does_NOT_prove_continuous_clearance": true
+    },
+    {
+      "variant": "F_anchor",
+      "material_screen_Z_mm": [
+        1.66,
+        2.54
+      ],
+      "witness_degrees": 9.940573033113003,
+      "intersection_with_source_reservations": {
+        "empty": false,
+        "volume_mm3": 20.725139003049986,
+        "bounds_mm": [
+          [
+            23.6,
+            24.9048,
+            1.66
+          ],
+          [
+            43.497,
+            31.073,
+            2.54
+          ]
+        ],
+        "watertight": true
+      },
+      "local17_pass": false,
+      "whole_main_material_pass": false,
+      "empty_one_pose_does_NOT_prove_continuous_clearance": true
+    },
+    {
+      "variant": "centre_anchor",
+      "material_screen_Z_mm": [
+        1.8099999999999998,
+        2.69
+      ],
+      "witness_degrees": 9.940573033113003,
+      "intersection_with_source_reservations": {
+        "empty": false,
+        "volume_mm3": 24.548642028119986,
+        "bounds_mm": [
+          [
+            23.6,
+            24.8785,
+            1.81
+          ],
+          [
+            43.497,
+            31.5008,
+            2.69
+          ]
+        ],
+        "watertight": true
+      },
+      "local17_pass": true,
+      "whole_main_material_pass": false,
+      "empty_one_pose_does_NOT_prove_continuous_clearance": true
+    },
+    {
+      "variant": "B_anchor",
+      "material_screen_Z_mm": [
+        1.96,
+        2.8400000000000003
+      ],
+      "witness_degrees": 9.940573033113003,
+      "intersection_with_source_reservations": {
+        "empty": false,
+        "volume_mm3": 31.37475928412097,
+        "bounds_mm": [
+          [
+            23.25,
+            24.5476,
+            1.96
+          ],
+          [
+            44.95,
+            33.1677,
+            2.84
+          ]
+        ],
+        "watertight": true
+      },
+      "local17_pass": true,
+      "whole_main_material_pass": false,
+      "empty_one_pose_does_NOT_prove_continuous_clearance": true
+    }
+  ],
+  "camera_rule_area_cut_screen": {
+    "rule_area_bbox_mm": [
+      23.048,
+      24.048,
+      45.002,
+      39.002
+    ],
+    "left_material_neck_width_mm": 0.048,
+    "trimmed_polygon_components": 1,
+    "components_after_015mm_edge_inset": 2,
+    "edge_inset_is_project_screen_NOT_factory_approval": true,
+    "simple_rule_area_cut_is_NOT_accepted_outline": true
+  },
+  "source_reservations_not_manufacturer_qualified_solid_bodies": true,
+  "baseline_included_to_distinguish_inherited_outline_issue": true,
+  "decision": "No 0.6mm accommodation adopted: F-anchor fails local MCU-case screen; centre/B-anchor overlap moving source reservations at an actual witness angle. Must redesign board outline/partition and complete connector/support checks.",
+  "native_PCB_or_moving_geometry_modified": false,
+  "physical_collision_claim": false,
+  "full_assembly_fit": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/thicker-main-core-screen/screen-check.json": "8137153cb4dc6492458f27f06f6252fdc40d99343a649f23721b2adb781cef8d",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/main-camera-reservation/build-check.json": "02ea91f4f3d1a79850563dd753d0ec8f186d075068a5da87f078567821f17e42",
+    "scripts/check_thicker_main_material_v51.py": "aa61b4d8cbc264f3ed5a226bc55499915cacda60e68faa543aa2e097d829c94d",
+    "mechanical/v47-thicker-main-core-screen/B_anchor-main-material.scad": "8eb3e26fcbfd10c22db54362d59e71ac57136cbadfcc8cec02e308b20b8615b9",
+    "mechanical/v47-thicker-main-core-screen/F_anchor-main-material.scad": "79a0d4df39121dde63dc6eb41914e3b4226c85fb6ae4f5ddd2fdbc0582a738e0",
+    "mechanical/v47-thicker-main-core-screen/baseline_04-main-material.scad": "d27f5b9aafd2ba18ec4a1f52d3d367580e69f3eaf8a889bd49982645c56953bc",
+    "mechanical/v47-thicker-main-core-screen/centre_anchor-main-material.scad": "3c8cd6643327b9eca2fe1c1a5c9dc69e51524bbdde36954debe29f2497c1480e"
+  }
+}

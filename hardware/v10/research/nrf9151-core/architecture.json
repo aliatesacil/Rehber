@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-06",
+  "decision": "Promote nRF9151 to a concrete native reference-core candidate for structural area reduction. Do not substitute the mainboard until complete power/RF/eSIM and firmware integration exists.",
+  "supersedes": {
+    "file": "hardware/v10/research/esim-mff2-group/integrated-modem-screen.json",
+    "only_this_claim": "No primary evidence of Turkey LTE-M service was previously available. Turkcell2025 report now supplies service-level evidence.",
+    "still_valid": "Not a drop-in Cat1/Quectel/UBX replacement; exact provisioned service and device operation remain unverified."
+  },
+  "network": {
+    "operator": "Turkcell",
+    "source": "https://s.turkcell.com.tr/SiteAssets/Hakkimizda/yatirimci-iliskileri/documents/pdf/20F2025.pdf",
+    "page_1_based": 60,
+    "printed_page": 58,
+    "paraphrase": "The operator reports LTE-M/eMTC available on request throughout its4.5G footprint, including mobile IoT applications.",
+    "service_advertised": true,
+    "line_activated": false,
+    "profile_or_APN_qualified": false,
+    "OCR_uplink_measured": false,
+    "other_Turkey_operators_confirmed": false,
+    "Turkey_IMEI_acceptance_confirmed": false,
+    "LTE_M_fallback_to_Cat1": false
+  },
+  "processor_partition": {
+    "camera": "Keep ESP32-S3-PICO1 and existing JPEG capture/camera rails; nRF9151 is not a proven replacement for this path.",
+    "connectivity": "nRF9151 replaces separate LTE and GNSS functions only in a future fully integrated candidate.",
+    "voice": "Keep ESP32 audio decode/I2S amplifier, accessible controls and haptics.",
+    "eSIM": "External1.8V UICC interface exported; provisioned ST4SIM SKU/profile remains unresolved. No consumerQR or SoftSIM compatibility assumed.",
+    "modem_app": "A Nordic application/SLM or custom bridge must be flashed. Raw modem firmware alone does not provide the existing Quectel UART command set."
+  },
+  "mechanical": {
+    "module_nominal_XY_mm": [12.1, 11.1],
+    "module_max_XYZ_mm": [12.2, 11.2, 1.3],
+    "solder_allowance_assumed_mm": 0.15,
+    "module_with_assumed_solder_Z_mm": 1.45,
+    "existing_lower_component_allowance_mm": 1.4,
+    "initial_allowed_face": "F only: maximum height plus assumed solder exceeds current lower allocation.",
+    "body_target_mm": [47, 41, 9.85],
+    "strap_and_buckle_inclusive_mass_target_g": 60,
+    "full_fit_proven": false,
+    "measured_mass_g": null,
+    "net_area_gain_mm2": null,
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/mec_spec.html"
+  },
+  "electrical_contract": {
+    "VDD_V": [3.0, 5.5],
+    "VDD_GPIO_V": [1.7, 3.6],
+    "planned_GPIO_V": 3.3,
+    "retain_existing_3V8_converter": true,
+    "VDD_limits_include_droop_ripple_spikes": true,
+    "VDD_impedance_below_ohm": 0.2,
+    "impedance_frequency_Hz": [3750, 50000],
+    "ENABLE_high_threshold_VDD_ratio": 0.89,
+    "ENABLE_interface": "Pull-up toVDD via10k; external open-drain/level-shift stage required. A direct3.3V high does not cover full VDD range.",
+    "nRESET_interface": "Internal2.2V domain; external open-drain only, no direct3.3V push-pull.",
+    "startup": ["Host-driven nRF lines LOW", "VDD and ENABLE valid", "Wait at least6ms from valid VDD+ENABLE", "Apply VDD_GPIO", "Enable host interface only after rail and application readiness"],
+    "shutdown": ["Host-driven nRF lines LOW", "Remove VDD_GPIO", "Remove ENABLE and VDD"],
+    "external_sequencer_implemented": false,
+    "SIM_output_V": 1.8,
+    "SIM_DET": "NC",
+    "RESERVED_31_32_33": "Copper/paste retained, electrical NC",
+    "RESERVED_81_to_104": "Copper/paste retained, electrical NC; omission is allowed by latest guideline but not taken here",
+    "RF": "Separate50ohm LTE/GPS ports. GNSS LNA/filter/antenna and LTE matching/antenna are external; no antenna sharing assumed.",
+    "sources": [
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/enable_sequence.html",
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/powering_circuit_ex.html",
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/power_supply/vdd_supply_impedance.html",
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/nreset.html",
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/uicc_if.html"
+    ]
+  },
+  "GNSS_OCR_scheduling": {
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/gps.html",
+    "hardware_fact": "GNSS and LTE are time-multiplexed; GNSS uses LTE idle/PSM or LTE-disabled periods.",
+    "proposed_application_policy": "Pause route cues during OCR upload. On completion/failure/cancel, restore GNSS and wait for a fresh valid fix before route cues resume. Prevent queued old fixes from restoring guidance.",
+    "continuous_fix_during_upload_guaranteed": false,
+    "implemented_in_existing_firmware": false
+  },
+  "next_integration": [
+    "Add real sequencedVDD_GPIO supply, ENABLE/nRESET translation and boot-safe host isolation with exact devices and all passive footprints.",
+    "Add selected GNSS LNA/filter/bias/matching and LTE RF matching; reserve antenna keepouts in the47x41x9.85 assembly.",
+    "Qualify the1.8V provisioned eSIM load, filter and ESD network. Do not copy legacy33pF signal shunts into the Nordic maximum22pF signal-load budget.",
+    "Create a full native branch removing legacy EG800Q/MIA support only where the new complete circuit replaces its function; preserve the camera processor and initially retain3.8V converter.",
+    "Implement Nordic UART/application bridge and GNSS decoder, radio arbitration and power lifecycle; existing AT and UBX drivers cannot be reused unchanged.",
+    "Obtain an activatedLTE-M line/profile and confirm deviceIMEI acceptance; run actual TLS/JPEG/audio/GNSS and RF/power tests when hardware becomes available."
+  ],
+  "mainboard_changed": false,
+  "firmware_changed": false,
+  "physical_test": false
+}

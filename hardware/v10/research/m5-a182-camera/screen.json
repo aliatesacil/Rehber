@@ -1,0 +1,150 @@
+{
+  "scope": "Document reconciliation and necessary-condition screens; no PCB swap",
+  "source_sha256": "181d6aed16aebfa177c9f2e3f38ae58812b1d6326c3673214f8bdf7a58dbdd0a",
+  "active_board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "pin_table_comparisons_passed": 24,
+  "reference_firmware_GPIO_comparisons_passed": 16,
+  "inferred_document_permutation": "adjacent odd/even pairs swapped",
+  "physical_pin_orientation_qualified": false,
+  "power_check": {
+    "existing_SYS_low_sensitivity_assumption_V": 3.3,
+    "existing_SYS_operating_envelope_qualified": false,
+    "existing_power_evidence": "hardware/v10/power/reports/power-limits.json",
+    "existing_power_evidence_sha256": "2289c57c24e8b6288e2a9da7ac3f5a076650b89704bd74e72297251fca1c8d48",
+    "required_module_SYS_VBUS_V": [
+      3.7,
+      5.0
+    ],
+    "existing_SYS_direct_connection_qualified": false,
+    "low_sensitivity_case_below_required_minimum": true,
+    "existing_camera_core_1V3_is_not_module_power_input": true,
+    "existing_1V8_signal_translation_compatible": null,
+    "regulators_or_translators_removed": 0,
+    "camera_current_budget_qualified": false
+  },
+  "mechanical_check": {
+    "body_limit_mm": [
+      47,
+      41,
+      9.85
+    ],
+    "inside_wall_rectangular_screen_mm": [
+      45,
+      39
+    ],
+    "unfolded_module_bounding_rectangle_mm": [
+      37.4,
+      16.3
+    ],
+    "rectangle_fits_empty_case_axis_aligned": true,
+    "module_rectangle_fits_previous_camera_reservation": false,
+    "reason": "37.4x16.3 does not fit 21x12.5 in either orthogonal orientation; L outline and stack remain unqualified",
+    "assembly_clearance_study_replaced": false,
+    "additional_footprints_placed": 0,
+    "claimed_area_saving_mm2": 0
+  },
+  "optics_model": [
+    {
+      "distance_mm": 150,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": false,
+      "field_width_mm": 173.205,
+      "pixels_per_3mm_at_2048": 35.472,
+      "pixels_per_3mm_at_1600": 27.713
+    },
+    {
+      "distance_mm": 150,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": false,
+      "field_width_mm": 138.564,
+      "pixels_per_3mm_at_2048": 44.341,
+      "pixels_per_3mm_at_1600": 34.641
+    },
+    {
+      "distance_mm": 200,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 230.94,
+      "pixels_per_3mm_at_2048": 26.604,
+      "pixels_per_3mm_at_1600": 20.785
+    },
+    {
+      "distance_mm": 200,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 184.752,
+      "pixels_per_3mm_at_2048": 33.255,
+      "pixels_per_3mm_at_1600": 25.981
+    },
+    {
+      "distance_mm": 250,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 288.675,
+      "pixels_per_3mm_at_2048": 21.283,
+      "pixels_per_3mm_at_1600": 16.628
+    },
+    {
+      "distance_mm": 250,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 230.94,
+      "pixels_per_3mm_at_2048": 26.604,
+      "pixels_per_3mm_at_1600": 20.785
+    },
+    {
+      "distance_mm": 300,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 346.41,
+      "pixels_per_3mm_at_2048": 17.736,
+      "pixels_per_3mm_at_1600": 13.856
+    },
+    {
+      "distance_mm": 300,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 277.128,
+      "pixels_per_3mm_at_2048": 22.17,
+      "pixels_per_3mm_at_1600": 17.321
+    },
+    {
+      "distance_mm": 400,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 461.88,
+      "pixels_per_3mm_at_2048": 13.302,
+      "pixels_per_3mm_at_1600": 10.392
+    },
+    {
+      "distance_mm": 400,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 369.504,
+      "pixels_per_3mm_at_2048": 16.628,
+      "pixels_per_3mm_at_1600": 12.99
+    },
+    {
+      "distance_mm": 800,
+      "FOV_interpretation": "horizontal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 923.76,
+      "pixels_per_3mm_at_2048": 6.651,
+      "pixels_per_3mm_at_1600": 5.196
+    },
+    {
+      "distance_mm": 800,
+      "FOV_interpretation": "diagonal_assumption",
+      "inside_catalog_range": true,
+      "field_width_mm": 739.008,
+      "pixels_per_3mm_at_2048": 8.314,
+      "pixels_per_3mm_at_1600": 6.495
+    }
+  ],
+  "optics_scope": "Pinhole sensitivity to unspecified FOV axis. Neither interpretation is confirmed. No defocus, MTF, window, motion, crop or OCR model. 3mm is an example feature, not a readable-font promise.",
+  "current_firmware_compatible": false,
+  "active_hardware_changed": false,
+  "active_firmware_changed": false,
+  "full_fit_proven": false,
+  "physical_test": false
+}

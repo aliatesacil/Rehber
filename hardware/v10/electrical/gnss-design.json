@@ -1,0 +1,443 @@
+[
+  {
+    "ref": "U301",
+    "value": "MIA-M10Q-00B",
+    "lib": "RehberGNSS:MIA_M10Q",
+    "footprint": "RehberGNSS:MIA_M10Q_SLGA53",
+    "pins": {
+      "A1": "GND",
+      "A2": "GND",
+      "A3": "GND",
+      "A4": "GNSS_RTC_I",
+      "A5": "GNSS_RTC_O",
+      "A6": null,
+      "A7": null,
+      "A8": "GND",
+      "A9": "GND",
+      "B1": "GNSS_3V3",
+      "B2": "GND",
+      "B8": "GND",
+      "B9": "GNSS_RF_IN",
+      "C1": null,
+      "C3": "GND",
+      "C4": null,
+      "C5": null,
+      "C6": null,
+      "C7": null,
+      "C9": "GND",
+      "D1": null,
+      "D2": "GNSS_D2_E2",
+      "D9": null,
+      "E1": null,
+      "E2": "GNSS_D2_E2",
+      "E3": "GND",
+      "E4": "GND",
+      "E7": null,
+      "E9": "GND",
+      "F1": "GND",
+      "F3": "GND",
+      "F4": "GND",
+      "F7": null,
+      "F9": "GNSS_RESERVED_F9",
+      "G1": "GNSS_TX_3V3",
+      "G3": "GND",
+      "G4": "GND",
+      "G5": "GND",
+      "G6": "GND",
+      "G7": "GNSS_RESERVED_G7",
+      "G9": null,
+      "H1": "GNSS_RX_3V3",
+      "H8": "GND",
+      "H9": null,
+      "J1": null,
+      "J2": null,
+      "J3": null,
+      "J4": "GNSS_3V3",
+      "J5": "GNSS_BACKUP",
+      "J6": null,
+      "J7": null,
+      "J8": "GND",
+      "J9": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "3.3V VCC/V_IO switched together; VIO_SEL NC. UART only; reset/safeboot unused. Exact orderable suffix must be checked at procurement.",
+    "dnp": false,
+    "source": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "R301",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GNSS_BACKUP"
+    },
+    "group": "gnss_receiver",
+    "note": "Backup retained only while regulated3V3 remains on; never connect4.35V cell here",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C301",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_BACKUP",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Backup switchover bypass, short trace",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C302",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "At V_IO J4",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C303",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "At VCC B1; supply must tolerate100mA startup",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R302",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RESERVED_F9",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Future dual-band compatibility per manual",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R303",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RESERVED_G7",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Crystal-based variant compatibility per manual",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "Y301",
+    "value": "Q13FC1350000200 32.768kHz",
+    "lib": "Device:Crystal",
+    "footprint": "RehberGNSS:Epson_FC135",
+    "pins": {
+      "1": "GNSS_RTC_I",
+      "2": "GNSS_RTC_O"
+    },
+    "group": "gnss_receiver",
+    "note": "u-blox recommended RTC crystal; 7pF variant, no external load capacitors. Routing keepout under center required.",
+    "dnp": false,
+    "source": "https://download.epsondevice.com/td/pdf/app/FC-135_en.pdf",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "C304",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RF_IN",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "RF tuning reserve; placement near input",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R304",
+    "value": "0R RF link",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RF_IN",
+      "2": "GNSS_ANT"
+    },
+    "group": "gnss_receiver",
+    "note": "Series matching reserve. Additional SAW may be needed beside LTE; not qualified for co-location",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C305",
+    "value": "DNP RF shunt",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Passive antenna matching reserve",
+    "dnp": true,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "J301",
+    "value": "U.FL-R-SMT-1(10)",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "RehberGNSS:Hirose_UFL_R_SMT1_6Cu",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "KiCad stock connector candidate. Passive antenna only, no DC bias. Mated height, cable strain and actual antenna remain unqualified.",
+    "dnp": false,
+    "source": "https://www.hirose.com/product/en/products/U.FL/U.FL-R-SMT-1%2810%29/",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "U302",
+    "value": "TPS22992RXPR",
+    "lib": "RehberGNSS:TPS22992RXP",
+    "footprint": "RehberPower:TI_RXP0008A_TPS22992",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_3V3",
+      "3": "GNSS_PG",
+      "4": "GND",
+      "5": "GNSS_QOD",
+      "6": "GNSS_3V3",
+      "7": "GNSS_CT",
+      "8": "GNSS_EN"
+    },
+    "group": "gnss_power_uart",
+    "note": "PG reports pass-FET gate readiness, NOT rail voltage. Standard part has no S-variant short-circuit limit.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C306",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At load-switch VIN/VBIAS",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C307",
+    "value": "2.2nF 50V C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_CT",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "CT can reach15V; manufacturer recommends>=30V rating. Validate ramp25..35000us/V at3.3V VBIAS;5V formula is not qualification.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R305",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_QOD",
+      "2": "GNSS_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "Quick discharge after IO isolated",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "U303",
+    "value": "TXU0202DTTR",
+    "lib": "RehberGNSS:TXU0202DTT",
+    "footprint": "RehberGNSS:TI_DTT0008A_TXU0202",
+    "pins": {
+      "1": "GNSS_TX_3V3",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "GNSS_RX",
+      "5": "GNSS_TX",
+      "6": "GNSS_IO_EN",
+      "7": "GNSS_3V3",
+      "8": "GNSS_RX_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "A1->B1Y MCU TX; B2->A2Y receiver TX. OE low before ramp/off. VCC isolation and Ioff required.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C308",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At translator VCCA",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C309",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_3V3",
+      "2": "GND"
+    },
+    "group": "gnss_power_uart",
+    "note": "At translator VCCB",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R306",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RX",
+      "2": "MCU_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "MCU RX idle high when isolated",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R307",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_RX_3V3",
+      "2": "GNSS_3V3"
+    },
+    "group": "gnss_power_uart",
+    "note": "Receiver RX idle high referenced only to switched supply",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  }
+]

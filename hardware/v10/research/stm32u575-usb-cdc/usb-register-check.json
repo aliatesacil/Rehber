@@ -1,0 +1,410 @@
+{
+  "status": "USB_CLOCK_IRQ_CONSTANTS_AND_40_NATIVE_PIN_NETS_MATCH",
+  "constants": {
+    "RCC_OSCILLATORTYPE_HSI48": 32,
+    "RCC_HSI48_ON": 4096,
+    "RCC_HSI48_OFF": 0,
+    "RCC_PLL_NONE": 0,
+    "RCC_PERIPHCLK_CLK48": 1048576,
+    "RCC_CLK48CLKSOURCE_HSI48": 0,
+    "RCC_CRS_SYNC_DIV1": 0,
+    "RCC_CRS_SYNC_SOURCE_USB": 536870912,
+    "RCC_CRS_SYNC_POLARITY_RISING": 0,
+    "GPIO_MODE_INPUT": 0,
+    "GPIO_NOPULL": 0,
+    "OTG_FS_IRQn": 73,
+    "USB_OTG_DEVICE_BASE": 2048,
+    "USB_OTG_IN_ENDPOINT_BASE": 2304,
+    "USB_OTG_EP_REG_SIZE": 32,
+    "USB_OTG_DIEPINT_XFRC": 1,
+    "USB_OTG_DIEPINT_EPDISD": 2
+  },
+  "USB_register_field_offsets": [
+    52,
+    8
+  ],
+  "pins": [
+    {
+      "net": "CAM_D0",
+      "ball": "G7",
+      "GPIO": "PC6",
+      "peripheral": "DCMI_D0",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D1",
+      "ball": "F4",
+      "GPIO": "PC7",
+      "peripheral": "DCMI_D1",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D2",
+      "ball": "F2",
+      "GPIO": "PC8",
+      "peripheral": "DCMI_D2",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D3",
+      "ball": "F6",
+      "GPIO": "PC9",
+      "peripheral": "DCMI_D3",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D4",
+      "ball": "D14",
+      "GPIO": "PE4",
+      "peripheral": "DCMI_D4",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D5",
+      "ball": "A13",
+      "GPIO": "PB6",
+      "peripheral": "DCMI_D5",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D6",
+      "ball": "E13",
+      "GPIO": "PE5",
+      "peripheral": "DCMI_D6",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D7",
+      "ball": "D16",
+      "GPIO": "PE6",
+      "peripheral": "DCMI_D7",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_PCLK",
+      "ball": "F10",
+      "GPIO": "PA6",
+      "peripheral": "DCMI_PIXCLK",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_HREF",
+      "ball": "H14",
+      "GPIO": "PA4",
+      "peripheral": "DCMI_HSYNC",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_VSYNC",
+      "ball": "B12",
+      "GPIO": "PB7",
+      "peripheral": "DCMI_VSYNC",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_XCLK",
+      "ball": "F8",
+      "GPIO": "PA8",
+      "peripheral": "TIM1_CH1",
+      "AF": "1",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "HOST_TX",
+      "ball": "J15",
+      "GPIO": "PA2",
+      "peripheral": "USART2_TX",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "HOST_RX",
+      "ball": "H10",
+      "GPIO": "PA3",
+      "peripheral": "USART2_RX",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "HOST_CTS",
+      "ball": "G11",
+      "GPIO": "PA0",
+      "peripheral": "USART2_CTS",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "HOST_RTS",
+      "ball": "J13",
+      "GPIO": "PA1",
+      "peripheral": "USART2_RTS",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_BCLK",
+      "ball": "C7",
+      "GPIO": "PG9",
+      "peripheral": "SAI2_SCK_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_LRCLK",
+      "ball": "A7",
+      "GPIO": "PG10",
+      "peripheral": "SAI2_FS_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_DOUT",
+      "ball": "B8",
+      "GPIO": "PG12",
+      "peripheral": "SAI2_SD_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "PWR_SCL",
+      "ball": "A9",
+      "GPIO": "PG14",
+      "peripheral": "I2C1_SCL",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "PWR_SDA",
+      "ball": "C9",
+      "GPIO": "PG13",
+      "peripheral": "I2C1_SDA",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "IOX_RESET_N",
+      "ball": "E9",
+      "GPIO": "PG11",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "MOTOR_L_PWM",
+      "ball": "B14",
+      "GPIO": "PB8",
+      "peripheral": "TIM4_CH3",
+      "AF": "2",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "MOTOR_R_PWM",
+      "ball": "A15",
+      "GPIO": "PB9",
+      "peripheral": "TIM4_CH4",
+      "AF": "2",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "BB_EN",
+      "ball": "C5",
+      "GPIO": "PD0",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "CHARGE_ALLOW",
+      "ball": "D6",
+      "GPIO": "PD1",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "NRF_MAIN_REQ",
+      "ball": "D8",
+      "GPIO": "PD4",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "NRF_MAIN_PG",
+      "ball": "B6",
+      "GPIO": "PD5",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "BUTTON_READ",
+      "ball": "G1",
+      "GPIO": "PD14",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "BUTTON_STOP",
+      "ball": "G3",
+      "GPIO": "PD15",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_PRE",
+      "ball": "K12",
+      "GPIO": "PB0",
+      "peripheral": "ADC1_IN15",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_NRF_VDD",
+      "ball": "J11",
+      "GPIO": "PB1",
+      "peripheral": "ADC1_IN16",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_SYS",
+      "ball": "K10",
+      "GPIO": "PB2",
+      "peripheral": "ADC1_IN17",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "USB_DM",
+      "ball": "E3",
+      "GPIO": "PA11",
+      "peripheral": "OTG_FS_DM",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "USB_DP",
+      "ball": "D2",
+      "GPIO": "PA12",
+      "peripheral": "OTG_FS_DP",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "HOST_SWDIO",
+      "ball": "D4",
+      "GPIO": "PA13",
+      "peripheral": "JTMS/SWDIO",
+      "AF": "0",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "HOST_SWCLK",
+      "ball": "C3",
+      "GPIO": "PA14",
+      "peripheral": "JTCK/SWCLK",
+      "AF": "0",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "MCU_BOOT0",
+      "ball": "C13",
+      "GPIO": "PH3",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "MCU_EN",
+      "ball": "G17",
+      "GPIO": "NRST",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "USB_VBUS_N",
+      "ball": "E11",
+      "GPIO": "PA9",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    }
+  ],
+  "ordinary_GPIO_bindings": 39,
+  "hardware_NRST_not_GPIO": true,
+  "USB_DP_DM_dedicated_pins_no_AF10": true,
+  "external_VBUS_active_low": true,
+  "internal_USB_VBUS_sensing": false,
+  "old_3v3_dock_compatible": false,
+  "physical_test": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/check_v11_u575_usb_registers.py": "5e12fd8ae87a2176f38785f29d507cc7368a2e9b26d6efd3132e3406b828bb3e",
+    "tests/u575_usb_stubs/stm32u5xx_hal.h": "3366150f67ebcd69a91cd0929ef0a7f633397aea676a07da65bca916e1f4917f",
+    "hardware/v10/research/stm32u575-usb-cdc/usb-register-contract.c": "a336966769846154d0c1557a7914203b7944a76312a1a6f5450df93e6dcbb726",
+    "hardware/v10/research/stm32u575-usb-cdc/usb-register-contract.bin": "95a8ebe129e50ee3d0f48dc0e61484674371cd0f6c874db930c533fc94ef3629",
+    "hardware/v10/research/stm32u575-usb-vbus/full-candidate/netlist.xml": "e51f767e1f91bf8e8ef1a10baef964e2f74612bfaa68b835c7b7804e66e2ced7",
+    "firmware/stm32/RehberU575UsbCdc/BoardPins.h": "f9584ee936f7aae4ccd51e45fab2432d88d848c538ca802d02f53d1cde25c1c7",
+    "firmware/stm32/RehberU575UsbCdc/board_init.c": "a7de91774349a770a385a373e5468e377ee3e180cfc03ba0011fcdbbef489e98",
+    "firmware/stm32/RehberU575UsbCdc/usb_hardware.cpp": "1fac56a20174bc10627a5b1e86b94900191f82ea8c2c08b962e2b789c206cae4",
+    "firmware/stm32/RehberU575UsbCdc/usbd_conf.c": "4c8c47953892543a690f344ecf1a992ec3d998c91236f44dc00a0833c4257122",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Inc/stm32u5xx_hal_rcc.h": "d9d216430330714c842b47a11deb9c860442ec6a05ec496cb626b042c12434a5",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Inc/stm32u5xx_hal_rcc_ex.h": "79e433bc3ff360f10f4e06aba39ff398d9c21199fdbed7338793bd23ac054f25",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/device/Include/stm32u575xx.h": "854b9a7b5534b1bce610ece61cd975e5380010bb398ce3c4b6d1768c00232c77"
+  }
+}

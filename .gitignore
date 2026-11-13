@@ -1,0 +1,22 @@
+.tools/
+*.deb
+android/.gradle/
+android/local.properties
+android/**/build/
+firmware/build/
+hardware/*-backups/
+*.lck
+*.kicad_prl
+__pycache__/
+
+firmware/RehberKamera/ConfigPrivate.h
+service/.env
+firmware/build-v03/
+
+# derleme çıktıları ve büyük paketler (GitHub 100 MB dosya sınırı)
+release/
+**/build/
+**/.gradle/
+mechanical/*/checks/
+*.pyc
+**/.history/

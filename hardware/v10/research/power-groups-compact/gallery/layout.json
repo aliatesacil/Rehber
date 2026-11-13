@@ -1,0 +1,6826 @@
+{
+  "scope": "Native gallery, not complete PCB",
+  "placements": [
+    {
+      "ref": "U1",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C1",
+      "cell_parent": "U1",
+      "side": "B"
+    },
+    {
+      "ref": "C2",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C25",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C3",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C4",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C5",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C6",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "C7",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "L1",
+      "cell_parent": "U1",
+      "side": "F"
+    },
+    {
+      "ref": "U2",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "C10",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "C11",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "C12",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "C8",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "C9",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "L2",
+      "cell_parent": "U2",
+      "side": "F"
+    },
+    {
+      "ref": "U3",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "C13",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "C14",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "C18",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "R11",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "R12",
+      "cell_parent": "U3",
+      "side": "F"
+    },
+    {
+      "ref": "U4",
+      "cell_parent": "U4",
+      "side": "F"
+    },
+    {
+      "ref": "C19",
+      "cell_parent": "U4",
+      "side": "F"
+    },
+    {
+      "ref": "C20",
+      "cell_parent": "U4",
+      "side": "F"
+    },
+    {
+      "ref": "C21",
+      "cell_parent": "U4",
+      "side": "F"
+    },
+    {
+      "ref": "L3",
+      "cell_parent": "U4",
+      "side": "F"
+    },
+    {
+      "ref": "R14",
+      "cell_parent": "U4",
+      "side": "F"
+    }
+  ],
+  "power_cells": {
+    "scope": "Four power placement groups; same/opposite face geometry only, not loop/thermal/routing qualification",
+    "source_board_sha256": "4673aa3cd86e461652caf70862a9e3975a6cc9faa2902c89d19e6f48b70de405",
+    "source_board": "hardware/v10/research/lte-bypass-packing/joint-placement/joint-xy-review.kicad_pcb",
+    "cells": [
+      {
+        "ref": "U1",
+        "members_refs": [
+          "C1",
+          "C2",
+          "C25",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "L1"
+        ],
+        "capacitors": [
+          "C1",
+          "C2",
+          "C25",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7"
+        ],
+        "variants": {
+          "F:0": {
+            "w": 9679,
+            "h": 7554,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  1520,
+                  980,
+                  5474,
+                  4534
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  1960,
+                  1770,
+                  3834,
+                  2744
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  350,
+                  700,
+                  1324,
+                  2574
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  2050,
+                  0,
+                  3924,
+                  974
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  3930,
+                  0,
+                  5804,
+                  974
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  0,
+                  2580,
+                  1514,
+                  5594
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  3230,
+                  4540,
+                  4744,
+                  7554
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  4780,
+                  4880,
+                  7794,
+                  6394
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  1710,
+                  4540,
+                  3224,
+                  7554
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  5475,
+                  975,
+                  9679,
+                  4879
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "F:1": {
+            "w": 7554,
+            "h": 9679,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  980,
+                  4205,
+                  4534,
+                  8159
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  1770,
+                  5845,
+                  2744,
+                  7719
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  700,
+                  8355,
+                  2574,
+                  9329
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  0,
+                  5755,
+                  974,
+                  7629
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  0,
+                  3875,
+                  974,
+                  5749
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  2580,
+                  8165,
+                  5594,
+                  9679
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  4540,
+                  4935,
+                  7554,
+                  6449
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  4880,
+                  1885,
+                  6394,
+                  4899
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  4540,
+                  6455,
+                  7554,
+                  7969
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  975,
+                  0,
+                  4879,
+                  4204
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "F:2": {
+            "w": 9679,
+            "h": 7554,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  4205,
+                  3020,
+                  8159,
+                  6574
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  5845,
+                  4810,
+                  7719,
+                  5784
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  8355,
+                  4980,
+                  9329,
+                  6854
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  5755,
+                  6580,
+                  7629,
+                  7554
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  3875,
+                  6580,
+                  5749,
+                  7554
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  8165,
+                  1960,
+                  9679,
+                  4974
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  4935,
+                  0,
+                  6449,
+                  3014
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  1885,
+                  1160,
+                  4899,
+                  2674
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  6455,
+                  0,
+                  7969,
+                  3014
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  0,
+                  2675,
+                  4204,
+                  6579
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "F:3": {
+            "w": 7554,
+            "h": 9679,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  3020,
+                  1520,
+                  6574,
+                  5474
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  4810,
+                  1960,
+                  5784,
+                  3834
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  4980,
+                  350,
+                  6854,
+                  1324
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  6580,
+                  2050,
+                  7554,
+                  3924
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  6580,
+                  3930,
+                  7554,
+                  5804
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  1960,
+                  0,
+                  4974,
+                  1514
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  0,
+                  3230,
+                  3014,
+                  4744
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  1160,
+                  4780,
+                  2674,
+                  7794
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  0,
+                  1710,
+                  3014,
+                  3224
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  2675,
+                  5475,
+                  6579,
+                  9679
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "B:0": {
+            "w": 9679,
+            "h": 7554,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  4205,
+                  980,
+                  8159,
+                  4534
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  5845,
+                  1770,
+                  7719,
+                  2744
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  8355,
+                  700,
+                  9329,
+                  2574
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  5755,
+                  0,
+                  7629,
+                  974
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  3875,
+                  0,
+                  5749,
+                  974
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  8165,
+                  2580,
+                  9679,
+                  5594
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  4935,
+                  4540,
+                  6449,
+                  7554
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  1885,
+                  4880,
+                  4899,
+                  6394
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  6455,
+                  4540,
+                  7969,
+                  7554
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  0,
+                  975,
+                  4204,
+                  4879
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "B:1": {
+            "w": 7554,
+            "h": 9679,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  980,
+                  1520,
+                  4534,
+                  5474
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  1770,
+                  1960,
+                  2744,
+                  3834
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  700,
+                  350,
+                  2574,
+                  1324
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  0,
+                  2050,
+                  974,
+                  3924
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  0,
+                  3930,
+                  974,
+                  5804
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  2580,
+                  0,
+                  5594,
+                  1514
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  4540,
+                  3230,
+                  7554,
+                  4744
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  4880,
+                  4780,
+                  6394,
+                  7794
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  4540,
+                  1710,
+                  7554,
+                  3224
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  975,
+                  5475,
+                  4879,
+                  9679
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "B:2": {
+            "w": 9679,
+            "h": 7554,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  1520,
+                  3020,
+                  5474,
+                  6574
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  1960,
+                  4810,
+                  3834,
+                  5784
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  350,
+                  4980,
+                  1324,
+                  6854
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  2050,
+                  6580,
+                  3924,
+                  7554
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  3930,
+                  6580,
+                  5804,
+                  7554
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  0,
+                  1960,
+                  1514,
+                  4974
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  3230,
+                  0,
+                  4744,
+                  3014
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  4780,
+                  1160,
+                  7794,
+                  2674
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  1710,
+                  0,
+                  3224,
+                  3014
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  5475,
+                  2675,
+                  9679,
+                  6579
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          },
+          "B:3": {
+            "w": 7554,
+            "h": 9679,
+            "members": [
+              {
+                "ref": "U1",
+                "rect": [
+                  3020,
+                  4205,
+                  6574,
+                  8159
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C1",
+                "rect": [
+                  4810,
+                  5845,
+                  5784,
+                  7719
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C2",
+                "rect": [
+                  4980,
+                  8355,
+                  6854,
+                  9329
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C25",
+                "rect": [
+                  6580,
+                  5755,
+                  7554,
+                  7629
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C3",
+                "rect": [
+                  6580,
+                  3875,
+                  7554,
+                  5749
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C4",
+                "rect": [
+                  1960,
+                  8165,
+                  4974,
+                  9679
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C5",
+                "rect": [
+                  0,
+                  4935,
+                  3014,
+                  6449
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C6",
+                "rect": [
+                  1160,
+                  1885,
+                  2674,
+                  4899
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C7",
+                "rect": [
+                  0,
+                  6455,
+                  3014,
+                  7969
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L1",
+                "rect": [
+                  2675,
+                  0,
+                  6579,
+                  4204
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "1"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "1",
+                  "net": "CHG_BTST",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.42018597073200814
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "C1",
+                  "to_pin": "2",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": true
+                },
+                "distance_mm": 0.5380752735445107
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C2",
+                  "to_pin": "1",
+                  "net": "CHG_REGN",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2962504580519922
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "18"
+                  ],
+                  "to_ref": "C3",
+                  "to_pin": "1",
+                  "net": "CHARGE_5V",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.8897077154946476
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.525655596784543
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "15"
+                  ],
+                  "to_ref": "C25",
+                  "to_pin": "2",
+                  "net": "GND",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4520416660688495
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "17"
+                  ],
+                  "to_ref": "C4",
+                  "to_pin": "1",
+                  "net": "CHG_PMID",
+                  "XY_limit_mm": 3.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.930912827089881
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C5",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5673066068896666
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "9"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.408007475071454
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C7",
+                  "to_pin": "1",
+                  "net": "BAT_PACK",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.975158221510368
+              },
+              {
+                "rule": {
+                  "from_ref": "U1",
+                  "from_pins": [
+                    "16"
+                  ],
+                  "to_ref": "L1",
+                  "to_pin": "1",
+                  "net": "CHG_SW",
+                  "XY_limit_mm": 4.1,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.9111922734634255
+              },
+              {
+                "rule": {
+                  "from_ref": "L1",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C6",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 2.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.745965221921064
+              }
+            ]
+          }
+        },
+        "pair_rules": [
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "1"
+            ],
+            "to_ref": "C1",
+            "to_pin": "1",
+            "net": "CHG_BTST",
+            "XY_limit_mm": 1.2,
+            "opposite_face": true
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "16"
+            ],
+            "to_ref": "C1",
+            "to_pin": "2",
+            "net": "CHG_SW",
+            "XY_limit_mm": 1.2,
+            "opposite_face": true
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "2"
+            ],
+            "to_ref": "C2",
+            "to_pin": "1",
+            "net": "CHG_REGN",
+            "XY_limit_mm": 1.3,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "18"
+            ],
+            "to_ref": "C3",
+            "to_pin": "1",
+            "net": "CHARGE_5V",
+            "XY_limit_mm": 2.0,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "17"
+            ],
+            "to_ref": "C25",
+            "to_pin": "1",
+            "net": "CHG_PMID",
+            "XY_limit_mm": 1.6,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "15"
+            ],
+            "to_ref": "C25",
+            "to_pin": "2",
+            "net": "GND",
+            "XY_limit_mm": 1.6,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "17"
+            ],
+            "to_ref": "C4",
+            "to_pin": "1",
+            "net": "CHG_PMID",
+            "XY_limit_mm": 3.0,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "9"
+            ],
+            "to_ref": "C5",
+            "to_pin": "1",
+            "net": "SYS",
+            "XY_limit_mm": 1.8,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "9"
+            ],
+            "to_ref": "C6",
+            "to_pin": "1",
+            "net": "SYS",
+            "XY_limit_mm": 2.6,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "8"
+            ],
+            "to_ref": "C7",
+            "to_pin": "1",
+            "net": "BAT_PACK",
+            "XY_limit_mm": 2.0,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U1",
+            "from_pins": [
+              "16"
+            ],
+            "to_ref": "L1",
+            "to_pin": "1",
+            "net": "CHG_SW",
+            "XY_limit_mm": 4.1,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "L1",
+            "from_pins": [
+              "2"
+            ],
+            "to_ref": "C6",
+            "to_pin": "1",
+            "net": "SYS",
+            "XY_limit_mm": 2.8,
+            "opposite_face": false
+          }
+        ]
+      },
+      {
+        "ref": "U2",
+        "members_refs": [
+          "C10",
+          "C11",
+          "C12",
+          "C8",
+          "C9",
+          "L2"
+        ],
+        "capacitors": [
+          "C10",
+          "C11",
+          "C12",
+          "C8",
+          "C9"
+        ],
+        "variants": {
+          "F:0": {
+            "w": 8314,
+            "h": 6854,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  1523,
+                  1517,
+                  3451,
+                  4357
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  3470,
+                  5210,
+                  6484,
+                  6724
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  0,
+                  2200,
+                  1514,
+                  5214
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  1520,
+                  4360,
+                  3394,
+                  5334
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  100,
+                  0,
+                  3114,
+                  1514
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  450,
+                  5340,
+                  3464,
+                  6854
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  3460,
+                  350,
+                  8314,
+                  5204
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "F:1": {
+            "w": 6854,
+            "h": 8314,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  1517,
+                  4863,
+                  4357,
+                  6791
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  5210,
+                  1830,
+                  6724,
+                  4844
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  2200,
+                  6800,
+                  5214,
+                  8314
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  4360,
+                  4920,
+                  5334,
+                  6794
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  0,
+                  5200,
+                  1514,
+                  8214
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  5340,
+                  4850,
+                  6854,
+                  7864
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  350,
+                  0,
+                  5204,
+                  4854
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "F:2": {
+            "w": 8314,
+            "h": 6854,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  4863,
+                  2497,
+                  6791,
+                  5337
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  1830,
+                  130,
+                  4844,
+                  1644
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  6800,
+                  1640,
+                  8314,
+                  4654
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  4920,
+                  1520,
+                  6794,
+                  2494
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  5200,
+                  5340,
+                  8214,
+                  6854
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  4850,
+                  0,
+                  7864,
+                  1514
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  0,
+                  1650,
+                  4854,
+                  6504
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "F:3": {
+            "w": 6854,
+            "h": 8314,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  2497,
+                  1523,
+                  5337,
+                  3451
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  130,
+                  3470,
+                  1644,
+                  6484
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  1640,
+                  0,
+                  4654,
+                  1514
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  1520,
+                  1520,
+                  2494,
+                  3394
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  5340,
+                  100,
+                  6854,
+                  3114
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  0,
+                  450,
+                  1514,
+                  3464
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  1650,
+                  3460,
+                  6504,
+                  8314
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "B:0": {
+            "w": 8314,
+            "h": 6854,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  4863,
+                  1517,
+                  6791,
+                  4357
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  1830,
+                  5210,
+                  4844,
+                  6724
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  6800,
+                  2200,
+                  8314,
+                  5214
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  4920,
+                  4360,
+                  6794,
+                  5334
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  5200,
+                  0,
+                  8214,
+                  1514
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  4850,
+                  5340,
+                  7864,
+                  6854
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  0,
+                  350,
+                  4854,
+                  5204
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "B:1": {
+            "w": 6854,
+            "h": 8314,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  1517,
+                  1523,
+                  4357,
+                  3451
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  5210,
+                  3470,
+                  6724,
+                  6484
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  2200,
+                  0,
+                  5214,
+                  1514
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  4360,
+                  1520,
+                  5334,
+                  3394
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  0,
+                  100,
+                  1514,
+                  3114
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  5340,
+                  450,
+                  6854,
+                  3464
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  350,
+                  3460,
+                  5204,
+                  8314
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "B:2": {
+            "w": 8314,
+            "h": 6854,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  1523,
+                  2497,
+                  3451,
+                  5337
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  3470,
+                  130,
+                  6484,
+                  1644
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  0,
+                  1640,
+                  1514,
+                  4654
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  1520,
+                  1520,
+                  3394,
+                  2494
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  100,
+                  5340,
+                  3114,
+                  6854
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  450,
+                  0,
+                  3464,
+                  1514
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  3460,
+                  1650,
+                  8314,
+                  6504
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          },
+          "B:3": {
+            "w": 6854,
+            "h": 8314,
+            "members": [
+              {
+                "ref": "U2",
+                "rect": [
+                  2497,
+                  4863,
+                  5337,
+                  6791
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C10",
+                "rect": [
+                  130,
+                  1830,
+                  1644,
+                  4844
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C11",
+                "rect": [
+                  1640,
+                  6800,
+                  4654,
+                  8314
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C12",
+                "rect": [
+                  1520,
+                  4920,
+                  2494,
+                  6794
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C8",
+                "rect": [
+                  5340,
+                  5200,
+                  6854,
+                  8214
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C9",
+                "rect": [
+                  0,
+                  4850,
+                  1514,
+                  7864
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L2",
+                "rect": [
+                  1650,
+                  0,
+                  6504,
+                  4854
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "A2",
+                    "A3"
+                  ],
+                  "to_ref": "C8",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.383988800532721
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C9",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.696780487915173
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C10",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 3.8,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.588846268127947
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C11",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9081208033036063
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "E2",
+                    "E3"
+                  ],
+                  "to_ref": "C12",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.111125555461668
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "B2",
+                    "B3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "1",
+                  "net": "BB_LX1",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.145317948952061
+              },
+              {
+                "rule": {
+                  "from_ref": "U2",
+                  "from_pins": [
+                    "D2",
+                    "D3"
+                  ],
+                  "to_ref": "L2",
+                  "to_pin": "2",
+                  "net": "BB_LX2",
+                  "XY_limit_mm": 3.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 3.0644126680328156
+              }
+            ]
+          }
+        },
+        "pair_rules": [
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "A2",
+              "A3"
+            ],
+            "to_ref": "C8",
+            "to_pin": "1",
+            "net": "SYS",
+            "XY_limit_mm": 1.5,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "E2",
+              "E3"
+            ],
+            "to_ref": "C9",
+            "to_pin": "1",
+            "net": "PRE_3V8",
+            "XY_limit_mm": 3.4,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "E2",
+              "E3"
+            ],
+            "to_ref": "C10",
+            "to_pin": "1",
+            "net": "PRE_3V8",
+            "XY_limit_mm": 3.8,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "E2",
+              "E3"
+            ],
+            "to_ref": "C11",
+            "to_pin": "1",
+            "net": "PRE_3V8",
+            "XY_limit_mm": 2.7,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "E2",
+              "E3"
+            ],
+            "to_ref": "C12",
+            "to_pin": "1",
+            "net": "PRE_3V8",
+            "XY_limit_mm": 1.2,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "B2",
+              "B3"
+            ],
+            "to_ref": "L2",
+            "to_pin": "1",
+            "net": "BB_LX1",
+            "XY_limit_mm": 3.2,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U2",
+            "from_pins": [
+              "D2",
+              "D3"
+            ],
+            "to_ref": "L2",
+            "to_pin": "2",
+            "net": "BB_LX2",
+            "XY_limit_mm": 3.2,
+            "opposite_face": false
+          }
+        ]
+      },
+      {
+        "ref": "U3",
+        "members_refs": [
+          "C13",
+          "C14",
+          "C18",
+          "R11",
+          "R12"
+        ],
+        "capacitors": [
+          "C13",
+          "C14",
+          "C18"
+        ],
+        "variants": {
+          "F:0": {
+            "w": 4119,
+            "h": 3859,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  0,
+                  1405,
+                  2204,
+                  3859
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  5,
+                  375,
+                  1879,
+                  1349
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  2214,
+                  905,
+                  4089,
+                  1879
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  2205,
+                  1885,
+                  4079,
+                  2859
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  2205,
+                  2865,
+                  4119,
+                  3859
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  1880,
+                  0,
+                  3284,
+                  904
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "F:1": {
+            "w": 3859,
+            "h": 4119,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  1405,
+                  1915,
+                  3859,
+                  4119
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  375,
+                  2240,
+                  1349,
+                  4114
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  905,
+                  30,
+                  1879,
+                  1905
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  1885,
+                  40,
+                  2859,
+                  1914
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  2865,
+                  0,
+                  3859,
+                  1914
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  0,
+                  835,
+                  904,
+                  2239
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "F:2": {
+            "w": 4119,
+            "h": 3859,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  1915,
+                  0,
+                  4119,
+                  2454
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  2240,
+                  2510,
+                  4114,
+                  3484
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  30,
+                  1980,
+                  1905,
+                  2954
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  40,
+                  1000,
+                  1914,
+                  1974
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  0,
+                  0,
+                  1914,
+                  994
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  835,
+                  2955,
+                  2239,
+                  3859
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "F:3": {
+            "w": 3859,
+            "h": 4119,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  0,
+                  0,
+                  2454,
+                  2204
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  2510,
+                  5,
+                  3484,
+                  1879
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  1980,
+                  2214,
+                  2954,
+                  4089
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  1000,
+                  2205,
+                  1974,
+                  4079
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  0,
+                  2205,
+                  994,
+                  4119
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  2955,
+                  1880,
+                  3859,
+                  3284
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "B:0": {
+            "w": 4119,
+            "h": 3859,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  1915,
+                  1405,
+                  4119,
+                  3859
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  2240,
+                  375,
+                  4114,
+                  1349
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  30,
+                  905,
+                  1905,
+                  1879
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  40,
+                  1885,
+                  1914,
+                  2859
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  0,
+                  2865,
+                  1914,
+                  3859
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  835,
+                  0,
+                  2239,
+                  904
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "B:1": {
+            "w": 3859,
+            "h": 4119,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  1405,
+                  0,
+                  3859,
+                  2204
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  375,
+                  5,
+                  1349,
+                  1879
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  905,
+                  2214,
+                  1879,
+                  4089
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  1885,
+                  2205,
+                  2859,
+                  4079
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  2865,
+                  2205,
+                  3859,
+                  4119
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  0,
+                  1880,
+                  904,
+                  3284
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "B:2": {
+            "w": 4119,
+            "h": 3859,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  0,
+                  0,
+                  2204,
+                  2454
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  5,
+                  2510,
+                  1879,
+                  3484
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  2214,
+                  1980,
+                  4089,
+                  2954
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  2205,
+                  1000,
+                  4079,
+                  1974
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  2205,
+                  0,
+                  4119,
+                  994
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  1880,
+                  2955,
+                  3284,
+                  3859
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          },
+          "B:3": {
+            "w": 3859,
+            "h": 4119,
+            "members": [
+              {
+                "ref": "U3",
+                "rect": [
+                  0,
+                  1915,
+                  2454,
+                  4119
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C13",
+                "rect": [
+                  2510,
+                  2240,
+                  3484,
+                  4114
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C14",
+                "rect": [
+                  1980,
+                  30,
+                  2954,
+                  1905
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C18",
+                "rect": [
+                  1000,
+                  40,
+                  1974,
+                  1914
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R11",
+                "rect": [
+                  0,
+                  0,
+                  994,
+                  1914
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R12",
+                "rect": [
+                  2955,
+                  835,
+                  3859,
+                  2239
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "1",
+                    "2"
+                  ],
+                  "to_ref": "C13",
+                  "to_pin": "1",
+                  "net": "PRE_3V8",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2706297651164953
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "C14",
+                  "to_pin": "1",
+                  "net": "LTE_CT",
+                  "XY_limit_mm": 1.3,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.2200401878630884
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "6"
+                  ],
+                  "to_ref": "C18",
+                  "to_pin": "1",
+                  "net": "LTE_3V8",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.1157172580900592
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R11",
+                  "to_pin": "1",
+                  "net": "LTE_QOD",
+                  "XY_limit_mm": 1.4,
+                  "opposite_face": false
+                },
+                "distance_mm": 0.977445650662992
+              },
+              {
+                "rule": {
+                  "from_ref": "U3",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "R12",
+                  "to_pin": "1",
+                  "net": "LTE_CONNECT",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.9222919263212859
+              }
+            ]
+          }
+        },
+        "pair_rules": [
+          {
+            "from_ref": "U3",
+            "from_pins": [
+              "1",
+              "2"
+            ],
+            "to_ref": "C13",
+            "to_pin": "1",
+            "net": "PRE_3V8",
+            "XY_limit_mm": 1.3,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U3",
+            "from_pins": [
+              "7"
+            ],
+            "to_ref": "C14",
+            "to_pin": "1",
+            "net": "LTE_CT",
+            "XY_limit_mm": 1.3,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U3",
+            "from_pins": [
+              "6"
+            ],
+            "to_ref": "C18",
+            "to_pin": "1",
+            "net": "LTE_3V8",
+            "XY_limit_mm": 1.2,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U3",
+            "from_pins": [
+              "5"
+            ],
+            "to_ref": "R11",
+            "to_pin": "1",
+            "net": "LTE_QOD",
+            "XY_limit_mm": 1.4,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U3",
+            "from_pins": [
+              "8"
+            ],
+            "to_ref": "R12",
+            "to_pin": "1",
+            "net": "LTE_CONNECT",
+            "XY_limit_mm": 2.0,
+            "opposite_face": false
+          }
+        ]
+      },
+      {
+        "ref": "U4",
+        "members_refs": [
+          "C19",
+          "C20",
+          "C21",
+          "L3",
+          "R14"
+        ],
+        "capacitors": [
+          "C19",
+          "C20",
+          "C21"
+        ],
+        "variants": {
+          "F:0": {
+            "w": 6454,
+            "h": 4439,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  980,
+                  980,
+                  3434,
+                  3534
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  0,
+                  1670,
+                  974,
+                  3544
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  3440,
+                  0,
+                  6454,
+                  1514
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  0,
+                  0,
+                  1874,
+                  974
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  3450,
+                  1520,
+                  6404,
+                  3874
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  2045,
+                  3535,
+                  3449,
+                  4439
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "F:1": {
+            "w": 4439,
+            "h": 6454,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  980,
+                  3020,
+                  3534,
+                  5474
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  1670,
+                  5480,
+                  3544,
+                  6454
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  0,
+                  0,
+                  1514,
+                  3014
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  0,
+                  4580,
+                  974,
+                  6454
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  1520,
+                  50,
+                  3874,
+                  3004
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  3535,
+                  3005,
+                  4439,
+                  4409
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "F:2": {
+            "w": 6454,
+            "h": 4439,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  3020,
+                  905,
+                  5474,
+                  3459
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  5480,
+                  895,
+                  6454,
+                  2769
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  0,
+                  2925,
+                  3014,
+                  4439
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  4580,
+                  3465,
+                  6454,
+                  4439
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  50,
+                  565,
+                  3004,
+                  2919
+                ],
+                "side": "F",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  3005,
+                  0,
+                  4409,
+                  904
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "F:3": {
+            "w": 4439,
+            "h": 6454,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  905,
+                  980,
+                  3459,
+                  3434
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  895,
+                  0,
+                  2769,
+                  974
+                ],
+                "side": "F",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  2925,
+                  3440,
+                  4439,
+                  6454
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  3465,
+                  0,
+                  4439,
+                  1874
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  565,
+                  3450,
+                  2919,
+                  6404
+                ],
+                "side": "F",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  0,
+                  2045,
+                  904,
+                  3449
+                ],
+                "side": "F",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "B:0": {
+            "w": 6454,
+            "h": 4439,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  3020,
+                  980,
+                  5474,
+                  3534
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  5480,
+                  1670,
+                  6454,
+                  3544
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  0,
+                  0,
+                  3014,
+                  1514
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  4580,
+                  0,
+                  6454,
+                  974
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  50,
+                  1520,
+                  3004,
+                  3874
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  3005,
+                  3535,
+                  4409,
+                  4439
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "B:1": {
+            "w": 4439,
+            "h": 6454,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  980,
+                  980,
+                  3534,
+                  3434
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  1670,
+                  0,
+                  3544,
+                  974
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  0,
+                  3440,
+                  1514,
+                  6454
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  0,
+                  0,
+                  974,
+                  1874
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  1520,
+                  3450,
+                  3874,
+                  6404
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  3535,
+                  2045,
+                  4439,
+                  3449
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "B:2": {
+            "w": 6454,
+            "h": 4439,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  980,
+                  905,
+                  3434,
+                  3459
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  0,
+                  895,
+                  974,
+                  2769
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  3440,
+                  2925,
+                  6454,
+                  4439
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  0,
+                  3465,
+                  1874,
+                  4439
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  3450,
+                  565,
+                  6404,
+                  2919
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  2045,
+                  0,
+                  3449,
+                  904
+                ],
+                "side": "B",
+                "absolute_angle": 0.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          },
+          "B:3": {
+            "w": 4439,
+            "h": 6454,
+            "members": [
+              {
+                "ref": "U4",
+                "rect": [
+                  905,
+                  3020,
+                  3459,
+                  5474
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C19",
+                "rect": [
+                  895,
+                  5480,
+                  2769,
+                  6454
+                ],
+                "side": "B",
+                "absolute_angle": 180.0
+              },
+              {
+                "ref": "C20",
+                "rect": [
+                  2925,
+                  0,
+                  4439,
+                  3014
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              },
+              {
+                "ref": "C21",
+                "rect": [
+                  3465,
+                  4580,
+                  4439,
+                  6454
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "L3",
+                "rect": [
+                  565,
+                  50,
+                  2919,
+                  3004
+                ],
+                "side": "B",
+                "absolute_angle": -90.0
+              },
+              {
+                "ref": "R14",
+                "rect": [
+                  0,
+                  3005,
+                  904,
+                  4409
+                ],
+                "side": "B",
+                "absolute_angle": 90.0
+              }
+            ],
+            "pair_checks": [
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C19",
+                  "to_pin": "1",
+                  "net": "SYS",
+                  "XY_limit_mm": 1.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0767079455451232
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "7"
+                  ],
+                  "to_ref": "L3",
+                  "to_pin": "1",
+                  "net": "MCU_SW",
+                  "XY_limit_mm": 1.5,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.4453373308677804
+              },
+              {
+                "rule": {
+                  "from_ref": "L3",
+                  "from_pins": [
+                    "2"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.7,
+                  "opposite_face": false
+                },
+                "distance_mm": 2.486287392881201
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C20",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.2,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.5138444437920298
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "8"
+                  ],
+                  "to_ref": "C21",
+                  "to_pin": "1",
+                  "net": "MCU_3V3",
+                  "XY_limit_mm": 2.0,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.764652940382329
+              },
+              {
+                "rule": {
+                  "from_ref": "U4",
+                  "from_pins": [
+                    "5"
+                  ],
+                  "to_ref": "R14",
+                  "to_pin": "1",
+                  "net": "MCU_VSET",
+                  "XY_limit_mm": 1.6,
+                  "opposite_face": false
+                },
+                "distance_mm": 1.0623088063270492
+              }
+            ]
+          }
+        },
+        "pair_rules": [
+          {
+            "from_ref": "U4",
+            "from_pins": [
+              "2"
+            ],
+            "to_ref": "C19",
+            "to_pin": "1",
+            "net": "SYS",
+            "XY_limit_mm": 1.2,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U4",
+            "from_pins": [
+              "7"
+            ],
+            "to_ref": "L3",
+            "to_pin": "1",
+            "net": "MCU_SW",
+            "XY_limit_mm": 1.5,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "L3",
+            "from_pins": [
+              "2"
+            ],
+            "to_ref": "C20",
+            "to_pin": "1",
+            "net": "MCU_3V3",
+            "XY_limit_mm": 2.7,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U4",
+            "from_pins": [
+              "8"
+            ],
+            "to_ref": "C20",
+            "to_pin": "1",
+            "net": "MCU_3V3",
+            "XY_limit_mm": 2.2,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U4",
+            "from_pins": [
+              "8"
+            ],
+            "to_ref": "C21",
+            "to_pin": "1",
+            "net": "MCU_3V3",
+            "XY_limit_mm": 2.0,
+            "opposite_face": false
+          },
+          {
+            "from_ref": "U4",
+            "from_pins": [
+              "5"
+            ],
+            "to_ref": "R14",
+            "to_pin": "1",
+            "net": "MCU_VSET",
+            "XY_limit_mm": 1.6,
+            "opposite_face": false
+          }
+        ]
+      }
+    ],
+    "numeric_targets_are_design_choices": true,
+    "all_footprints_and_values_unchanged": true,
+    "bootstrap_C1_opposite_U1": true,
+    "full_fit_proven": false,
+    "physical_test": false,
+    "power_compaction_solution_sha256": {
+      "U1": "2843c67f56f6dc174cd6113e346173d283a06f1b0093b56dcb5ac9977d367516",
+      "U2": "159cba83864cb49f84579fec83c6501d6613a646cf50a12745081eacc72f706e",
+      "U3": "a004ccfc977d5975677786f6dddfe682f92789062d44c226aef27b40c086a820",
+      "U4": "de6b114a4e4a9fceaa51eaf1839b2a8fd05709e84a315442aa7bc37a79c1756a"
+    }
+  }
+}

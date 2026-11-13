@@ -1,0 +1,61 @@
+{
+  "checked_on": "2026-10-02",
+  "modem": {
+    "url": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "sha256": "9a1aafa19d84d9c311b4ff465cd781024f017aa2a783d1f0222489683da31afc",
+    "pages_checked": "Fig2, tables6/9, sections3.4-3.7/4.1-4.4, Fig36/37",
+    "land_review": "side-row centre alignment inferred from symmetry; supplier CAD confirmation pending"
+  },
+  "esim": {
+    "url": "https://www.st.com/resource/en/data_brief/st4sim-200m.pdf",
+    "method": "official PDF text via web; Fig6/12/13 and package table3",
+    "provisioned_sku_selected": false,
+    "capacitance_conflict": "ST100n+1u vs modem bypass<=1u;100n+680n10% prototype deviation, NOT QUALIFIED"
+  },
+  "status_translator": {
+    "url": "https://www.ti.com/lit/ds/symlink/txu0102.pdf",
+    "document": "SCES941A",
+    "verified": "DTT pin table, OE accepts either supply, Ioff/disconnect; DTT0008A footprint reused from TXU0202"
+  },
+  "physical_tests_run": false,
+  "VBAT_routing_recheck": {
+    "checked_on": "2026-10-03",
+    "source_url": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "document": "Version1.1 section3.4.3 printed page27",
+    "manufacturer_recommended_minimum_width_mm": 2.0,
+    "current_main_width_mm": 2.0,
+    "guidance_met": false,
+    "required_action": "Main corridor now2mm; narrow IC/module fanouts and via transitions still need layout/current/thermal/transient qualification; no approved exception or full compliance claim",
+    "bypass_values": [
+      "100nF",
+      "33pF",
+      "10pF"
+    ],
+    "bypass_local_copper_complete": true,
+    "bypass_RF_behavior_verified": false,
+    "previous_main_width_mm": 0.635,
+    "main_corridor_length_mm": 11.6,
+    "main_corridor_geometric_width_verified": true
+  },
+  "ground_layout_check": {
+    "checked_on": "2026-10-03",
+    "evidence": "../electrical/reports/ground.json",
+    "method": "Actual KiCad filled polygon membership of all 24 schematic GND pads, single island and 26 through-via anchors to In4; exact DRC clearance check",
+    "GND_pads_connected": 24,
+    "surface_polygons": 1,
+    "plane_via_anchors": 26,
+    "new_vias_added": 0,
+    "RF_impedance_qualified": false,
+    "antenna_keepouts_final": false,
+    "physical_test": false
+  },
+  "protection_screening": {
+    "checked_on": "2026-10-03",
+    "inputs": "modem-protection-inputs.json",
+    "calculations": "modem-protection-screening.json",
+    "new_finding": "4.7V TVS standoff does not establish5V absolute-max protection; active OVLO needs response/recovery and tolerance analysis",
+    "standalone_TVS_approved": false,
+    "active_cutoff_approved": false,
+    "PCB_changed": false
+  }
+}

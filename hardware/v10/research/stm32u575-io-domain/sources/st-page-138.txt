@@ -1,0 +1,60 @@
+                                                              Table 27. Alternate function AF0 to AF7(1) (continued)
+138/346
+
+
+
+
+                                                                                                                                                              Pinout, pin description and alternate functions
+                                     AF0           AF1              AF2             AF3            AF4              AF5              AF6            AF7
+
+                                                                                 ADF1/I2C4/
+                          Port                                                  OCTOSPIM_P1/       DCMI/       DCMI/I2C4/MDF1/    I2C3/MDF1/
+                                  CRS/LPTIM1/     LPTIM1/        LPTIM1/2/3/
+                                                                                OTG_FS/SAI1/    I2C1/2/3/4/    OCTOSPIM_P1/2/    OCTOSPIM_P2/    USART1/2/3
+                                    SYS_AF       TIM1/2/5/8      TIM1/2/3/4/5
+                                                                                 SPI2/TIM1/8/     LPTIM3          SPI1/2/3           SPI3
+                                                                                  USART2
+
+                           PG0         -             -                -               -              -        OCTOSPIM_P2_IO4         -              -
+                           PG1         -             -                -               -              -        OCTOSPIM_P2_IO5         -              -
+                           PG2         -             -                -               -              -           SPI1_SCK             -              -
+                           PG3         -             -                -               -              -           SPI1_MISO            -              -
+                           PG4         -             -                -               -              -           SPI1_MOSI            -              -
+                           PG5         -             -                -               -              -           SPI1_NSS             -              -
+DS13737 Rev 10
+
+
+
+
+                                                                                 OCTOSPIM_
+                           PG6         -             -                -                         I2C3_SMBA        SPI1_RDY             -              -
+                                                                                  P1_DQS
+                                                                                                                OCTOSPIM_
+                           PG7         -             -                -           SAI1_CK1      I2C3_SCL                         MDF1_CCK0           -
+                                                                                                                 P2_DQS
+                 Port G
+
+
+
+
+                           PG8         -             -                -               -         I2C3_SDA              -               -              -
+                           PG9         -             -                -               -              -        OCTOSPIM_P2_IO6     SPI3_SCK      USART1_TX
+                           PG10        -        LPTIM1_IN1            -               -              -        OCTOSPIM_P2_IO7     SPI3_MISO     USART1_RX
+                                                                                 OCTOSPIM_
+                           PG11        -        LPTIM1_IN2            -                              -                -           SPI3_MOSI     USART1_CTS
+                                                                                   P1_IO5
+                                                                                                                                                  USART1_
+                                                                                                                OCTOSPIM_
+                           PG12        -        LPTIM1_ETR            -               -              -                            SPI3_NSS      RTS/USART1_
+                                                                                                                 P2_NCS
+                                                                                                                                                     DE
+                           PG13        -             -                -               -         I2C1_SDA              -           SPI3_RDY      USART1_CK
+                           PG14        -        LPTIM1_CH2            -               -         I2C1_SCL              -               -              -
+
+
+
+
+                                                                                                                                                              STM32U575xx
+                                                                                                                OCTOSPIM_
+                           PG15        -        LPTIM1_CH1            -               -         I2C1_SMBA                             -              -
+                                                                                                                 P2_DQS

@@ -1,0 +1,236 @@
+{
+  "scope": "CAD solids and analytical tolerances only; no physical ingress/skin/strength verification",
+  "parts": {
+    "base": {
+      "closed_mesh": true,
+      "volume_mm3": 74655.14,
+      "bounds_mm": [
+        [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        [
+          96.0,
+          96.0,
+          44.0
+        ]
+      ]
+    },
+    "button": {
+      "closed_mesh": true,
+      "volume_mm3": 538.79,
+      "bounds_mm": [
+        [
+          -8.0,
+          -8.0,
+          0.0
+        ],
+        [
+          8.0,
+          8.0,
+          7.799
+        ]
+      ]
+    },
+    "button_carrier": {
+      "closed_mesh": true,
+      "volume_mm3": 554.5,
+      "bounds_mm": [
+        [
+          -9.5,
+          -10.66,
+          0.0
+        ],
+        [
+          12.0,
+          10.66,
+          4.8
+        ]
+      ]
+    },
+    "button_clamp": {
+      "closed_mesh": true,
+      "volume_mm3": 492.03,
+      "bounds_mm": [
+        [
+          -9.5,
+          -10.66,
+          0.0
+        ],
+        [
+          12.0,
+          10.66,
+          2.0
+        ]
+      ]
+    },
+    "camera_glass": {
+      "closed_mesh": true,
+      "volume_mm3": 1524.36,
+      "bounds_mm": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          1.5
+        ]
+      ]
+    },
+    "camera_ring": {
+      "closed_mesh": true,
+      "volume_mm3": 1054.03,
+      "bounds_mm": [
+        [
+          -22.0,
+          -22.0,
+          0.0
+        ],
+        [
+          22.0,
+          22.0,
+          1.5
+        ]
+      ]
+    },
+    "camera_seal": {
+      "closed_mesh": true,
+      "volume_mm3": 169.37,
+      "bounds_mm": [
+        [
+          -16.75,
+          -16.75,
+          0.0
+        ],
+        [
+          16.75,
+          16.75,
+          1.125
+        ]
+      ]
+    },
+    "carrier": {
+      "closed_mesh": true,
+      "volume_mm3": 4863.68,
+      "bounds_mm": [
+        [
+          7.0,
+          39.0,
+          27.0
+        ],
+        [
+          80.0,
+          93.0,
+          30.0
+        ]
+      ]
+    },
+    "gasket": {
+      "closed_mesh": true,
+      "volume_mm3": 870.73,
+      "bounds_mm": [
+        [
+          6.5,
+          6.5,
+          42.5
+        ],
+        [
+          79.5,
+          89.5,
+          44.0
+        ]
+      ]
+    },
+    "lid": {
+      "closed_mesh": true,
+      "volume_mm3": 35321.16,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -0.6
+        ],
+        [
+          86.0,
+          96.0,
+          6.0
+        ]
+      ]
+    },
+    "liner": {
+      "closed_mesh": true,
+      "volume_mm3": 14886.3,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          88.0,
+          98.0,
+          3.0
+        ]
+      ]
+    },
+    "strap": {
+      "closed_mesh": true,
+      "volume_mm3": 5786.98,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        [
+          100.0,
+          24.0,
+          5.25
+        ]
+      ]
+    }
+  },
+  "seals": {
+    "main_face_seal": {
+      "min_squeeze_percent": 20.51,
+      "max_squeeze_percent": 29.27,
+      "max_gland_fill_percent": 82.77
+    },
+    "camera_face_seal": {
+      "min_squeeze_percent": 21.23,
+      "max_squeeze_percent": 28.57,
+      "max_gland_fill_percent": 82.6
+    }
+  },
+  "gnss_vertical_clearance_mm": 6.200000000000003,
+  "main_pcb_in_upper_cavity": true,
+  "expected_main_seal_perimeter_mm": 290.27,
+  "physical_tests": "NOT RUN",
+  "membrane_lands_inside_seal_and_separate": true,
+  "button_nominal_gap_mm": 0.45,
+  "button_tolerance_scope": "Switch height considered; full molding/PCB/solder/assembly tolerance and actuation force remain unverified",
+  "pressure_vent_nominal_margins_mm": {
+    "hole_to_active_edge": 0.8,
+    "tool_relief_to_active_edge": 0.2,
+    "tool_to_outer_edge": 0.1
+  },
+  "pressure_vent_limits": "Conditional on optical alignment target; supplier diecut tolerances and actual part dimensions are not verified. Rim alone does not enforce alignment target.",
+  "tooling": {
+    "vent-alignment_plug": {
+      "closed_mesh": true,
+      "volume_mm3": 622.74
+    },
+    "vent-compression_tip": {
+      "closed_mesh": true,
+      "volume_mm3": 206.26
+    },
+    "vent-coupon": {
+      "closed_mesh": true,
+      "volume_mm3": 4477.68
+    }
+  }
+}

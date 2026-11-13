@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import hashlib,json,zipfile
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'servo-camera-circuit'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text());v=read(O/'validation.json');files=set()
+for name in v['prior_manifest_names']+['servo-camera-circuit']:
+ m=B/name/'validation.json';files.add(m)
+ for rel,h in read(m)['source_sha256'].items():assert sha(R/rel)==h,rel;files.add(R/rel)
+files|={R/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json']}
+archives=[]
+for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
+ p=R/'release'/name
+ with zipfile.ZipFile(p)as z:
+  assert z.testzip()is None and len(z.namelist())==len(set(z.namelist()))
+  for f in files:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
+  assert not any(a.endswith(('/ConfigPrivate.h','/.env'))for a in z.namelist())
+ archives.append(dict(name=name,sha256=sha(p),byte_identical_evidence_files=len(files)));print(name,'PASS',len(files),'evidence files',flush=True)
+p=R/'release/rehber-servo-devre-inceleme.zip'
+with zipfile.ZipFile(p)as z:
+ assert z.testzip()is None and len(z.namelist())==len(set(z.namelist()))
+ for rel in z.namelist():assert z.read(rel)==(R/rel).read_bytes(),rel
+ focused_count=len(z.namelist())
+(O/'package-check.json').write_text(json.dumps(dict(status='PASS',archives=archives,focused_package_sha256=sha(p),focused_package_files=focused_count,native_parts=310,ERC=0,DRC=307,connectivity_graph_unrouted_edges=783,full_fit=False,physical_test=False,goal_complete=False),indent=2)+'\n');print('Focused circuit package PASS',focused_count,'files; full product incomplete.',flush=True)

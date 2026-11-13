@@ -1,0 +1,3 @@
+(version 1)
+(rule "General copper spacing" (constraint clearance (min 0.15mm)))
+(rule "U908 internal DQN copper" (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'U908' && B.Reference == 'U908'") (constraint clearance (min 0.10mm)))

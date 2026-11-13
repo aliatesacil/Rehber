@@ -1,0 +1,6 @@
+exec(open('/tmp/rehber_rf_core.py').read().split('trials=[]')[0])
+s.remove('J701');q=project(s);poses={a['ref']:a for a in hint['placements'] if a['ref'] in s}
+result,rec=solve_subset(q,poses,s,seconds=60,symmetry=True,compact=True,fixed_intervals=True)
+rec.update(problem=q,scope='RF23-entry closure plus READ/STOP; camera connector omitted. Necessary radio placement only; remaining160entries not placed.',source_problem_sha256=hashlib.sha256((BASE/'problem.json').read_bytes()).hexdigest(),full_fit_proven=False)
+if result:rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+(OUT/'reports/rf-without-camera.json').write_text(json.dumps(rec,indent=2)+'\n');print(rec['status'],rec.get('wall_seconds'),flush=True)

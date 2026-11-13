@@ -1,0 +1,51 @@
+
+/home/garipadam/Desktop/tübitak/release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42003ef4 <_ZN10rehber_v1111NrfExpander6inputsERt>:
+42003ef4:	006136        	entry	a1, 48
+42003ef7:	080c      	movi.n	a8, 0
+42003ef9:	0e4182        	s8i	a8, a1, 14
+42003efc:	0f4182        	s8i	a8, a1, 15
+42003eff:	060282        	l8ui	a8, a2, 6
+42003f02:	027d      	mov.n	a7, a2
+42003f04:	61fb      	addi.n	a6, a1, 15
+42003f06:	043816        	beqz	a8, 42003f4d <_ZN10rehber_v1111NrfExpander6inputsERt+0x59>
+42003f09:	02ad      	mov.n	a10, a2
+42003f0b:	fff7a5        	call8	42003e84 <_ZN10rehber_v1111NrfExpander5auditEv>
+42003f0e:	babc      	beqz.n	a10, 42003f4d <_ZN10rehber_v1111NrfExpander6inputsERt+0x59>
+42003f10:	02a8      	l32i.n	a10, a2, 0
+42003f12:	d1eb      	addi.n	a13, a1, 14
+42003f14:	0a88      	l32i.n	a8, a10, 0
+42003f16:	0c0c      	movi.n	a12, 0
+42003f18:	6888      	l32i.n	a8, a8, 24
+42003f1a:	0b2c      	movi.n	a11, 32
+42003f1c:	0008e0        	callx8	a8
+42003f1f:	5aac      	beqz.n	a10, 42003f48 <_ZN10rehber_v1111NrfExpander6inputsERt+0x54>
+42003f21:	02a8      	l32i.n	a10, a2, 0
+42003f23:	06dd      	mov.n	a13, a6
+42003f25:	0a88      	l32i.n	a8, a10, 0
+42003f27:	1c0c      	movi.n	a12, 1
+42003f29:	6888      	l32i.n	a8, a8, 24
+42003f2b:	0b2c      	movi.n	a11, 32
+42003f2d:	0008e0        	callx8	a8
+42003f30:	0a2d      	mov.n	a2, a10
+42003f32:	2a9c      	beqz.n	a10, 42003f48 <_ZN10rehber_v1111NrfExpander6inputsERt+0x54>
+42003f34:	0f0182        	l8ui	a8, a1, 15
+42003f37:	b90c      	movi.n	a9, 11
+42003f39:	118880        	slli	a8, a8, 8
+42003f3c:	119940        	slli	a9, a9, 12
+42003f3f:	108890        	and	a8, a8, a9
+42003f42:	005382        	s16i	a8, a3, 0
+42003f45:	f01d      	retw.n
+42003f47:	00          	.byte	00
+42003f48:	07ad      	mov.n	a10, a7
+42003f4a:	3c43a5        	call8	42040384 <_ZN10rehber_v1111NrfExpander4holdEv$isra$0>
+42003f4d:	020c      	movi.n	a2, 0
+42003f4f:	fffc86        	j	42003f45 <_ZN10rehber_v1111NrfExpander6inputsERt+0x51>

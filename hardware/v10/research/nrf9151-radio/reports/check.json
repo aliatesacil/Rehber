@@ -1,0 +1,46 @@
+{
+  "components": 72,
+  "populated_candidates": 68,
+  "dnp_match_footprints": 4,
+  "matched_pin_nets": 238,
+  "erc_violations": 0,
+  "erc_scope": "Explicit nonphysical host/power/debug contract; no RF/eSIM surrogate.",
+  "geometric_drc_violations": 0,
+  "tracks": 0,
+  "unconnected_items": 190,
+  "drc_rules": "0.15mm general copper;0.10mm only within U908; shared mask allowed only J901/J902 per I-PEX no-resist polygon.",
+  "courtyard_bbox_area_by_group_mm2": {
+    "gnss_rf": 40.153882,
+    "uart": 21.683976,
+    "module": 173.346888,
+    "reset": 19.151488,
+    "gnss_power": 18.783785,
+    "sequencer": 34.94887,
+    "lte_rf": 20.246491,
+    "esim": 53.210376
+  },
+  "courtyard_bbox_area_sum_mm2": 381.525757,
+  "area_scope": "Sum of individual courtyard bounding boxes including strokes and DNP. Not packed/route/via/antenna/opposite-face area or full-board fit.",
+  "sky_lands_checked": 11,
+  "dpy_lands_checked": 2,
+  "conditional_ldo_range_V": [
+    1.73,
+    1.8699999999999999
+  ],
+  "ven_high_margin_at_load_le100uA_V": 0.2,
+  "ven_low_margin_at_load_le100uA_V": 0.2,
+  "known_ven_pulldown_load_max_uA": 18.88888888888889,
+  "sky_ven_load_limit_verified": false,
+  "ldo_effective_output_capacitance_verified": false,
+  "coex_total_50pF_verified": false,
+  "sim_supply_load_qualified": false,
+  "rf_esd_system_qualified": false,
+  "previous_hashes_verified": {
+    "resistor-array-candidate": 90,
+    "nrf9151-core": 41,
+    "nrf9151-sequenced": 57
+  },
+  "whole_board_fit": false,
+  "physical_test": false,
+  "application_integrated": false
+}

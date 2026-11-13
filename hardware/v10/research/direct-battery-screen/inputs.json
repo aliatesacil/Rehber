@@ -1,0 +1,49 @@
+{
+  "scope": "Architecture screen only; this calculation does not establish a valid circuit, firmware profile, battery selection or packing change",
+  "date": "2026-10-04",
+  "modem": {"part": "EG800Q-EU", "min_V": 3.3, "max_V": 4.3, "source_capacity_A": 2.0},
+  "existing_cell_max_V": 4.35,
+  "hypothetical_charger": {"set_V": 4.2, "accuracy_percent": 0.4, "accuracy_temperature_C": [-10, 85], "SYS_offset_typ_V": 0.05, "SYS_offset_max_V": null},
+  "switch": {"part": "TPS22992RXPR", "RON_screen_ohm": 0.015, "RON_condition": "Datasheet maximum at VBIAS=VIN=3.3 V, -40..125 C; use is a scenario, not a guaranteed envelope over all battery voltages", "short_circuit_variant": false},
+  "assumptions": {
+    "other_battery_power_W": 1.5,
+    "other_current_calculation_V": 3.3,
+    "branch_resistance_excluding_switch_ohm": 0.025,
+    "common_cell_PCM_flex_resistance_ohm": [0.05, 0.10, 0.20],
+    "transient_and_measurement_reserve_V": 0.05,
+    "all_assumed_values_measured": false,
+    "note": "Other-load allowance retains the existing power report's conservative budget; no measured current, ESR, transient response or usable energy curve exists. DC model excludes capacitor dynamics."
+  },
+  "battery_bay_xyz_mm": [19, 28, 7.1],
+  "catalogue": {
+    "url": "https://www.pdbattery.com/high-rate-rc-lipo-battery-cell-list.html",
+    "dimension_positive_tolerance_twl_mm": [0.2, 0.5, 0.5],
+    "rows": [
+      {"row": 16, "part": "PD551522H20", "capacity_mAh": 100, "C_rate": 20, "nominal_twl_mm": [5.5, 15, 22]},
+      {"row": 35, "part": "PD651723H15", "capacity_mAh": 150, "C_rate": 15, "nominal_twl_mm": [6.5, 17, 23]},
+      {"row": 54, "part": "PD651723H15", "capacity_mAh": 180, "C_rate": 15, "nominal_twl_mm": [6.5, 17, 23]},
+      {"row": 58, "part": "PD602025H15", "capacity_mAh": 195, "C_rate": 15, "nominal_twl_mm": [6.0, 20, 25]},
+      {"row": 74, "part": "PD602025H15", "capacity_mAh": 220, "C_rate": 15, "nominal_twl_mm": [6.0, 20, 25]}
+    ],
+    "nominal_V": 3.7,
+    "exact_charge_voltage_verified": false,
+    "exact_protected_pack_verified": false,
+    "note": "Selected catalogue rows only, not an exhaustive market screen. Duplicate part codes with different capacities are unresolved. Nominal 3.7 V does not establish a qualified 4.2 V charging profile. Cell envelope excludes unspecified PCM, NTC, flex, seals and swelling."
+  },
+  "sources": [
+    {"id": "EG800Q", "url": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf", "revision": "V1.1", "sha256": "9a1aafa19d84d9c311b4ff465cd781024f017aa2a783d1f0222489683da31afc", "reviewed_printed_pages": [27], "visual_review": true},
+    {"id": "BQ25628", "url": "https://www.ti.com/lit/ds/symlink/bq25628.pdf", "revision": "SLUSEG4C", "sha256": "9a3c78c4480317de72e33bd962cc2d33f147ecf430759710a9e40103b39b0c26", "reviewed_printed_pages": [9, 25], "visual_review_pages": [9], "page_25_text_review": true},
+    {"id": "TPS22992", "url": "https://www.ti.com/lit/ds/symlink/tps22992.pdf", "revision": "SLVSFT0A", "sha256": "573ce9db8df0007e14ab23432bc5cb3ee32137f7299421cb10299ba274a8ed6e", "reviewed_printed_pages": [7], "visual_review": true},
+    {"id": "TI_LOAD_ADVICE", "url": "https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1243321/bq25628-inquiry-regarding-bq25628-ic-configuration", "finding": "TI recommends additional loads at SYS; BAT-only operation connects SYS through BATFET."},
+    {"id": "TI_SYS_FAQ", "url": "https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1257114/faq-bq25620-how-is-vsys-regulated-for-bq25620-22-and-bq25628-29-what-conditions-determine-how-it-s-regulated-when-is-sysmin-threshold-valid", "finding": "SYS behavior depends on adapter, charge state and battery voltage; typical offsets are not a guaranteed 4.3 V ceiling."}
+  ],
+  "decision": "NOT_ELIGIBLE_FOR_SUBSTITUTION",
+  "required_before_candidate": [
+    "Exact protected 4.2 V pack with charge limits, PCM/NTC/flex dimensions, swelling allowance, qualified current and impedance over state of charge, age and temperature",
+    "BAT-fed design: charge/load interlock and termination analysis; independent voltage guard and default-off behavior; ship-mode leakage and loss-of-MCU-supply audit",
+    "SYS-fed design: bounded worst-case SYS voltage or qualified clamp/regulator; typical +50 mV cannot establish compliance",
+    "Retention or replacement of effective input/output bypass capacitance, switch inrush and LTE transient stability",
+    "Separate firmware profile replacing 0x75 regulator transactions and fixed 3.8 V rail checks, with matching board identity and calibrated monitoring",
+    "New full-BOM placement and routing including any added protection/control components; no removal-only packing presented as product fit"
+  ]
+}

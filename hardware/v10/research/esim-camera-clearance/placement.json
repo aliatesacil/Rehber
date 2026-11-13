@@ -1,0 +1,5340 @@
+{
+  "status": "OPTIMAL",
+  "scope": "15 native footprints jointly moved; all other footprint/copper obstacles fixed. Selected conditional corridors only; not whole-board packing or an impossibility proof.",
+  "free_refs": [
+    "U910",
+    "C933",
+    "C930",
+    "C931",
+    "C932",
+    "R923",
+    "C908",
+    "R920",
+    "R921",
+    "R922",
+    "C16",
+    "R107",
+    "R111",
+    "R8",
+    "C15"
+  ],
+  "placement_grid_um": 50,
+  "pair_courtyard_gap_um": 100,
+  "regions_um": [
+    [
+      23250,
+      4250,
+      44850,
+      23800
+    ],
+    [
+      23250,
+      2250,
+      42750,
+      4250
+    ],
+    [
+      4250,
+      31250,
+      22750,
+      38750
+    ],
+    [
+      2250,
+      31250,
+      4250,
+      36750
+    ]
+  ],
+  "fixed_obstacles": [
+    {
+      "kind": "native_courtyard",
+      "ref": "C903",
+      "rect_um": [
+        25010,
+        10315,
+        26080,
+        12285
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C904",
+      "rect_um": [
+        23615,
+        9215,
+        25585,
+        10285
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "U901",
+      "rect_um": [
+        26000,
+        5600,
+        38800,
+        17400
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "FB901",
+      "rect_um": [
+        24405,
+        5975,
+        25955,
+        8825
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "M501",
+      "rect_um": [
+        1952,
+        31028,
+        5902,
+        35978
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C501",
+      "rect_um": [
+        16024,
+        31172,
+        17634,
+        34282
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C10",
+      "rect_um": [
+        10506,
+        32697,
+        12116,
+        35807
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP906",
+      "rect_um": [
+        33177,
+        2177,
+        34827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R9",
+      "rect_um": [
+        9460,
+        36710,
+        10960,
+        37710
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R15",
+      "rect_um": [
+        9460,
+        34806,
+        10460,
+        36306
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C8",
+      "rect_um": [
+        8566,
+        31177,
+        11676,
+        32787
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "L2",
+      "rect_um": [
+        5806,
+        31177,
+        8656,
+        34627
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C215",
+      "rect_um": [
+        22626,
+        36600,
+        23696,
+        38570
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R2",
+      "rect_um": [
+        9660,
+        30952,
+        11160,
+        31953
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP905",
+      "rect_um": [
+        31177,
+        2177,
+        32827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP901",
+      "rect_um": [
+        23177,
+        2177,
+        24827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "U101",
+      "rect_um": [
+        23952,
+        20554,
+        26812,
+        23414
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C11",
+      "rect_um": [
+        5986,
+        35617,
+        9096,
+        37227
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R403",
+      "rect_um": [
+        29740,
+        19780,
+        31750,
+        20870
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C503",
+      "rect_um": [
+        21166,
+        32760,
+        22236,
+        34730
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP904",
+      "rect_um": [
+        29177,
+        2177,
+        30827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP903",
+      "rect_um": [
+        27177,
+        2177,
+        28827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C502",
+      "rect_um": [
+        19524,
+        31172,
+        21134,
+        34282
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R206",
+      "rect_um": [
+        22952,
+        6060,
+        23952,
+        7560
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "Q502",
+      "rect_um": [
+        6006,
+        34806,
+        9556,
+        38816
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C12",
+      "rect_um": [
+        6686,
+        34537,
+        8656,
+        35607
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C202",
+      "rect_um": [
+        21931,
+        34762,
+        23001,
+        36732
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "U2",
+      "rect_um": [
+        8569,
+        32774,
+        10593,
+        35710
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "U501",
+      "rect_um": [
+        17594,
+        31902,
+        19564,
+        33552
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "J1",
+      "rect_um": [
+        12020,
+        30952,
+        16120,
+        38052
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "TP902",
+      "rect_um": [
+        25177,
+        2177,
+        26827,
+        3827
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C101",
+      "rect_um": [
+        24247,
+        23349,
+        25317,
+        25319
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C102",
+      "rect_um": [
+        25247,
+        23349,
+        26317,
+        25319
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C201",
+      "rect_um": [
+        21398,
+        31946,
+        23048,
+        34696
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R202",
+      "rect_um": [
+        44004,
+        20806,
+        45004,
+        22306
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R3",
+      "rect_um": [
+        13872,
+        30952,
+        15372,
+        31953
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C9",
+      "rect_um": [
+        9006,
+        35717,
+        12116,
+        37327
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R404",
+      "rect_um": [
+        1952,
+        35806,
+        3962,
+        36896
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "R203",
+      "rect_um": [
+        11064,
+        30952,
+        12564,
+        31952
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "M502",
+      "rect_um": [
+        39952,
+        15952,
+        43902,
+        20902
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "J1901",
+      "rect_um": [
+        34850,
+        3050,
+        43300,
+        5000
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C935",
+      "rect_um": [
+        25010,
+        14315,
+        26080,
+        16285
+      ]
+    },
+    {
+      "kind": "native_courtyard",
+      "ref": "C934",
+      "rect_um": [
+        25010,
+        12315,
+        26080,
+        14285
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "068b5350-7676-4f21-bb2c-cd6512d48fec",
+      "rect_um": [
+        32400,
+        7925,
+        33201,
+        8726
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "09e3bb5f-afa5-491e-8f5e-2801d14aaf8d",
+      "rect_um": [
+        28750,
+        11500,
+        29551,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "0df4bab4-7954-4774-b689-eebf6225c333",
+      "rect_um": [
+        32400,
+        14275,
+        33201,
+        15076
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "25b8ae40-4fdc-4609-adca-0f44f888a22b",
+      "rect_um": [
+        29550,
+        10700,
+        30351,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "27472736-5e0b-46f6-9c64-948e18610db1",
+      "rect_um": [
+        31600,
+        14275,
+        32401,
+        15076
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "32e48440-6641-48af-9108-63aa32f78f74",
+      "rect_um": [
+        32400,
+        7125,
+        33201,
+        7926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "3c613edd-9fe2-4046-b70b-57925185b10b",
+      "rect_um": [
+        28750,
+        10700,
+        29551,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "41b1b01a-6548-4b21-89c6-2e58f0a30c06",
+      "rect_um": [
+        35250,
+        8650,
+        36051,
+        9451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "45a20937-7e97-4d00-b1c7-1d09ea02f61e",
+      "rect_um": [
+        35250,
+        10700,
+        36051,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4668aba9-87e4-4b31-9938-c8a965a32604",
+      "rect_um": [
+        32400,
+        10700,
+        33201,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4ad5eb5b-bace-4364-85c8-3e4f71ff1d75",
+      "rect_um": [
+        29550,
+        8650,
+        30351,
+        9451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "540ac396-25ec-4197-9402-9184925b8963",
+      "rect_um": [
+        35250,
+        11500,
+        36051,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6099da65-5a75-4789-b9ed-8afd29ae9c8c",
+      "rect_um": [
+        29550,
+        14350,
+        30351,
+        15151
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "66e01bf7-df92-4046-be18-fff1a2b37164",
+      "rect_um": [
+        31600,
+        7125,
+        32401,
+        7926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "707aa77d-142c-4c99-b425-0776f29a1412",
+      "rect_um": [
+        28750,
+        14350,
+        29551,
+        15151
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "73609559-16f6-495f-a12c-f53bbd520081",
+      "rect_um": [
+        32400,
+        11500,
+        33201,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7ab01b7e-3df9-4e55-bd22-49c2fabfc205",
+      "rect_um": [
+        35250,
+        7850,
+        36051,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7e0a30af-c674-48ec-9980-9d77b7bf4d8b",
+      "rect_um": [
+        29550,
+        11500,
+        30351,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8078e69d-b529-4227-80fd-fe8561e6e7e3",
+      "rect_um": [
+        34450,
+        11500,
+        35251,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "812f780d-4b35-43f0-824c-f0bf4a708e1b",
+      "rect_um": [
+        31600,
+        10700,
+        32401,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "85ee201b-6b2f-4994-b7e0-bbbd9f5f87fd",
+      "rect_um": [
+        28750,
+        8650,
+        29551,
+        9451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8929e5f8-c628-46f8-bf9c-6a4a6e8e11e7",
+      "rect_um": [
+        29550,
+        7850,
+        30351,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "91ed4cc4-1054-43bc-93e6-7ccef6765e90",
+      "rect_um": [
+        34450,
+        13550,
+        35251,
+        14351
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "94949013-dfc5-4681-9654-8acaae738a51",
+      "rect_um": [
+        35250,
+        13550,
+        36051,
+        14351
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "951a84fb-d3a0-466a-af88-e4d9a8c66316",
+      "rect_um": [
+        28750,
+        7850,
+        29551,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "99969ad5-26da-4890-ad6c-f661db9f0938",
+      "rect_um": [
+        31600,
+        7925,
+        32401,
+        8726
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a4558ccd-9634-4f6b-b8ce-3325d3b3aa6e",
+      "rect_um": [
+        28750,
+        13550,
+        29551,
+        14351
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a55dc394-e642-483c-89c3-2cf9f795afdb",
+      "rect_um": [
+        31600,
+        15075,
+        32401,
+        15876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a6decd29-a60c-468a-8f3f-171f4a93d469",
+      "rect_um": [
+        32400,
+        15075,
+        33201,
+        15876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cc594e7c-0ef3-473c-aec2-6d85dec84d52",
+      "rect_um": [
+        31600,
+        11500,
+        32401,
+        12301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d4bcf34d-a87f-418c-ac2f-a262a48b0d7a",
+      "rect_um": [
+        34450,
+        8650,
+        35251,
+        9451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d5e4e235-343b-4e7e-88fd-565bed5f9cb1",
+      "rect_um": [
+        35250,
+        14350,
+        36051,
+        15151
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "dbaa9e51-7fb3-4c04-99ef-88b6a1c1bbfa",
+      "rect_um": [
+        34450,
+        10700,
+        35251,
+        11501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e0fdc3ea-ee0a-49c2-8837-72f3fcf6a08e",
+      "rect_um": [
+        34450,
+        7850,
+        35251,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e710805e-b4e1-4e20-816d-ed4893b1be38",
+      "rect_um": [
+        29550,
+        13550,
+        30351,
+        14351
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f7eb019f-eb97-4852-8263-4fb17d208559",
+      "rect_um": [
+        34450,
+        14350,
+        35251,
+        15151
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "23587609-7fa8-415e-bb57-833aa171199a",
+      "rect_um": [
+        18404,
+        32552,
+        19185,
+        33228
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "25ee43b7-2688-4611-8871-bfee56c1b6b8",
+      "rect_um": [
+        18404,
+        31552,
+        18755,
+        32903
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "75c7604a-199d-42cd-bdeb-8855f8783e66",
+      "rect_um": [
+        19254,
+        33327,
+        20505,
+        33853
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9ef90dd3-5a44-48ae-a4e4-9b5a5379c596",
+      "rect_um": [
+        16654,
+        33327,
+        17905,
+        33853
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4e50450b-eaae-4d12-bc6a-a5ef904d43e5",
+      "rect_um": [
+        19204,
+        33452,
+        19655,
+        33903
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8bc0ecc9-2227-476f-a6e2-5786fe55087f",
+      "rect_um": [
+        18354,
+        31502,
+        18805,
+        31953
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ab9396cf-9de1-457d-8ad9-56b716d5a678",
+      "rect_um": [
+        17504,
+        33452,
+        17955,
+        33903
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b700bc52-cc01-4086-8aa8-fd6570b0e662",
+      "rect_um": [
+        18809,
+        31752,
+        20530,
+        32603
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "94bf1bb2-fa31-46ad-bd3d-711f77d808d9",
+      "rect_um": [
+        17504,
+        32877,
+        18325,
+        33228
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b19f3d9b-90ba-4407-9464-7051f2f17b76",
+      "rect_um": [
+        17504,
+        32227,
+        17855,
+        33228
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "dc000db5-82de-4688-b58f-a9ffdf8e8c35",
+      "rect_um": [
+        16629,
+        31752,
+        18350,
+        32603
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ff408bb2-b3be-43a5-a978-df528fb76ca2",
+      "rect_um": [
+        17504,
+        32227,
+        18325,
+        32578
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "01ddbf73-7fd2-5ac6-b9f3-94a54cf37ec9",
+      "rect_um": [
+        24725,
+        11075,
+        25176,
+        11551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "05c72e5c-b76d-5262-9e16-9a7fb3de8292",
+      "rect_um": [
+        24825,
+        11175,
+        25301,
+        11651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "05d5a458-1e57-5b59-bcc8-a35f84c544fe",
+      "rect_um": [
+        24675,
+        10975,
+        25126,
+        11476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "05f182bd-748c-52a4-a1ea-2da7500be43c",
+      "rect_um": [
+        25100,
+        15450,
+        25576,
+        15901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "0841fba0-fec1-5f77-9aa7-31b0b674a971",
+      "rect_um": [
+        24950,
+        6575,
+        26126,
+        7751
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "0979db5c-86f7-5006-a01a-2d7849be0a69",
+      "rect_um": [
+        24700,
+        10125,
+        25151,
+        10601
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "0dbcb9e9-23d8-5b57-bcae-ed66aa462f03",
+      "rect_um": [
+        25200,
+        13500,
+        25676,
+        13951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "1164ad58-ac26-533e-99c5-feb734c41c77",
+      "rect_um": [
+        25250,
+        13525,
+        25751,
+        13976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "169427d3-b352-5759-a9e6-f02d385edabf",
+      "rect_um": [
+        24625,
+        9925,
+        25126,
+        11426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "170835f7-4a38-565a-894c-e21364766280",
+      "rect_um": [
+        24700,
+        11075,
+        25526,
+        11901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "17887528-5fc2-584d-a9d0-d291c36dd43b",
+      "rect_um": [
+        24850,
+        9525,
+        27001,
+        9976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "1799d5cb-ff5b-50a6-bf81-3301a9ddbe3c",
+      "rect_um": [
+        24650,
+        9550,
+        25351,
+        10276
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "17b48f18-b1fe-5ad0-bc35-7cbbd5672202",
+      "rect_um": [
+        24525,
+        9800,
+        25251,
+        10526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "1b3398d3-d5c9-59ed-9ea0-5d3d8a08fc84",
+      "rect_um": [
+        24575,
+        9700,
+        25301,
+        10426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "1b344554-2b2a-549e-98aa-2551d291bddd",
+      "rect_um": [
+        25775,
+        14450,
+        26251,
+        14926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "1dc719a7-dddf-5eba-af7a-be634dd004e0",
+      "rect_um": [
+        25075,
+        15425,
+        25551,
+        15901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "22f8df2f-6bb7-5162-ae04-bc0cae450a44",
+      "rect_um": [
+        25700,
+        7425,
+        26201,
+        8826
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "23e3645e-efe0-5e57-8100-63db855faac8",
+      "rect_um": [
+        24700,
+        7775,
+        25426,
+        8476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2851f347-b0b9-5aac-990c-1a7ca14e32dc",
+      "rect_um": [
+        24725,
+        13075,
+        25176,
+        13551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "292716e9-f2a3-51cf-b07d-f5d1f7734f51",
+      "rect_um": [
+        24700,
+        11075,
+        25276,
+        11651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2bb1a453-7091-5940-8d87-41bfaaa2586c",
+      "rect_um": [
+        23895,
+        9525,
+        24351,
+        9976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2dc4847b-f517-53f2-8c9a-a73ebf02684c",
+      "rect_um": [
+        24650,
+        7800,
+        25376,
+        8501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2f45be22-a186-5a43-90b8-f0536eed1fb3",
+      "rect_um": [
+        24700,
+        9400,
+        25426,
+        10126
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2fcdf258-8e0a-5d2a-9b17-b302bb049a5f",
+      "rect_um": [
+        24550,
+        9750,
+        25276,
+        10476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "2fd53cc7-50d4-5b63-a770-b73870b46b2a",
+      "rect_um": [
+        24725,
+        13100,
+        25501,
+        13876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "32a33a4c-29a7-5b74-861e-add96748f26a",
+      "rect_um": [
+        25100,
+        13450,
+        25576,
+        13901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "32b465fa-f4bd-543c-9c24-8f4a55ebf8ed",
+      "rect_um": [
+        25320,
+        12595,
+        25776,
+        13051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "350d63b9-f715-5659-9b4b-bfb310f2259a",
+      "rect_um": [
+        24650,
+        10950,
+        25126,
+        11426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "367f9d33-50a7-5100-b4be-a78b25722d43",
+      "rect_um": [
+        25200,
+        15500,
+        25676,
+        15951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "37dce843-534e-5ea2-897c-1ed03831995f",
+      "rect_um": [
+        24725,
+        11075,
+        25176,
+        11551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "397955ae-fbab-5a8a-b27a-134146c5cadd",
+      "rect_um": [
+        25700,
+        7425,
+        26176,
+        7901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "3f69370f-0e66-59e1-819c-d19ec0f332f2",
+      "rect_um": [
+        25125,
+        11400,
+        25876,
+        12101
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "409982e5-b010-5bf7-85f8-fd147aa7904a",
+      "rect_um": [
+        25725,
+        14475,
+        26226,
+        14926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "42f317fa-89b2-5221-8955-a335f673ca48",
+      "rect_um": [
+        24575,
+        7825,
+        25301,
+        8551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "44c49e0e-c02f-56af-abb0-1ac3c43ed26d",
+      "rect_um": [
+        24725,
+        15075,
+        25176,
+        15551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "452884bf-72e3-54cd-ab7f-295cc4f96d0b",
+      "rect_um": [
+        25150,
+        13475,
+        25626,
+        13926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "47694882-a938-51cc-a351-872bcfc66d4d",
+      "rect_um": [
+        24650,
+        14225,
+        25101,
+        15401
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4891b196-d88b-5005-ab32-2bde4207cc4f",
+      "rect_um": [
+        25325,
+        14600,
+        25851,
+        15051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "497296e5-2408-58a6-a842-6eab50c93c6c",
+      "rect_um": [
+        24850,
+        11975,
+        25326,
+        12451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4ad010fd-b2c8-50f9-b121-59132e5db2b4",
+      "rect_um": [
+        24675,
+        14175,
+        25126,
+        14651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4d88c167-4a98-5881-9ca6-e6a51d1d18ae",
+      "rect_um": [
+        24650,
+        14200,
+        25126,
+        14676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "4e9e3a96-5831-5607-bf45-97ec39cd788d",
+      "rect_um": [
+        25300,
+        15525,
+        25776,
+        16001
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "52217308-fff6-5077-b089-d2628fda2bd4",
+      "rect_um": [
+        24950,
+        11300,
+        25676,
+        12026
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "54c06989-6d99-5898-bfb7-90669eb37180",
+      "rect_um": [
+        24900,
+        13550,
+        25776,
+        14426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "560eff2e-2d0d-5cf6-9294-9ffbca2bea2b",
+      "rect_um": [
+        24675,
+        14150,
+        25151,
+        14626
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "571a2d6e-2f17-5400-8429-143ff182b58d",
+      "rect_um": [
+        25125,
+        13450,
+        25601,
+        13926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "57261544-e05e-5cb6-9507-2969c0bba6e3",
+      "rect_um": [
+        24625,
+        7800,
+        25351,
+        8526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "574000f1-b815-5fcb-b98d-c3b20c12985d",
+      "rect_um": [
+        25050,
+        15425,
+        25526,
+        15876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "57616d03-b3cb-534d-9330-733457a7b093",
+      "rect_um": [
+        24850,
+        11200,
+        25326,
+        11651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "58f810f6-2414-5ff2-bbf0-15573f6e806d",
+      "rect_um": [
+        25250,
+        15525,
+        25751,
+        15976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "597220c3-6e36-5532-a22f-06af04503b1a",
+      "rect_um": [
+        24900,
+        11225,
+        25451,
+        11676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "59dbf75b-a483-5b4d-b67c-0e67591a3f52",
+      "rect_um": [
+        25320,
+        15550,
+        25776,
+        16006
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "5ac1d23a-e637-51b1-a4fe-96927f7b37bb",
+      "rect_um": [
+        25000,
+        11225,
+        25776,
+        12001
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "5ba651e7-d00a-571c-a9e0-05dcc1e5143a",
+      "rect_um": [
+        23875,
+        9000,
+        24376,
+        9501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "60fd761a-e079-5c97-aa57-0639206c2ce9",
+      "rect_um": [
+        25150,
+        15475,
+        25626,
+        15926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "636228b5-8a63-533a-a54a-22e2df720690",
+      "rect_um": [
+        24900,
+        11550,
+        25776,
+        12426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "63a2297a-b2ef-5db3-a2c8-68a4c6ae8b2c",
+      "rect_um": [
+        24700,
+        9425,
+        25401,
+        10176
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6482d045-96fe-58c3-9054-4c599a8d8f22",
+      "rect_um": [
+        24675,
+        7775,
+        25401,
+        8501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "64c1de81-1f05-5eef-be86-c6527f551a15",
+      "rect_um": [
+        24075,
+        7900,
+        24876,
+        8701
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6705d579-e1a0-53ff-b602-8c336c80b819",
+      "rect_um": [
+        25000,
+        8350,
+        26176,
+        9526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6826bfe7-c7bb-583a-97e3-3230a8d1fe05",
+      "rect_um": [
+        24650,
+        14950,
+        25126,
+        15426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "683a5a7b-8736-5725-ab1a-b1cb5725b0ba",
+      "rect_um": [
+        24650,
+        12200,
+        25126,
+        12676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "694d8955-45da-5443-96c7-7380fa6c4f38",
+      "rect_um": [
+        24200,
+        7875,
+        24976,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6a428788-144a-5a4b-9dc3-612b303199fa",
+      "rect_um": [
+        25195,
+        11425,
+        25901,
+        12131
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6a6a8221-8edb-5370-add8-40ba5a7fb85f",
+      "rect_um": [
+        24575,
+        9725,
+        25276,
+        10451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6b46f926-ac25-58e2-a6a9-1b983692a48c",
+      "rect_um": [
+        25700,
+        14475,
+        26176,
+        14951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6cd75a80-b9f7-57c1-896d-2050aa0509da",
+      "rect_um": [
+        24625,
+        9600,
+        25326,
+        10326
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6edf608d-0cba-5d29-9b83-c74395ec39e2",
+      "rect_um": [
+        25320,
+        11550,
+        25776,
+        12006
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "6ef73407-4f28-5e6f-95dc-5e4c631262ff",
+      "rect_um": [
+        24725,
+        15100,
+        25501,
+        15876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "705c588d-cc62-5a9c-8edd-ef14a13157fb",
+      "rect_um": [
+        25775,
+        14425,
+        26276,
+        14926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7413cb0d-e578-5b08-a60f-f806414899fb",
+      "rect_um": [
+        24125,
+        7950,
+        24901,
+        8651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "75ac20e3-39ab-5ecd-8d3b-ea98c63d0fe5",
+      "rect_um": [
+        24675,
+        10175,
+        25126,
+        10651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "76ea6909-ff9b-5c59-a788-0be7457f46bf",
+      "rect_um": [
+        24800,
+        7725,
+        25526,
+        8451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "772bcbdb-c57f-5080-afed-e5c52c5d1467",
+      "rect_um": [
+        24825,
+        6375,
+        25526,
+        7151
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7aa19714-d378-5fe6-ba09-2a24a20d08ea",
+      "rect_um": [
+        25675,
+        7300,
+        26126,
+        7776
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7aec78e7-e690-5403-b373-769e571ce76d",
+      "rect_um": [
+        24650,
+        9525,
+        25376,
+        10251
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7c3ef919-08ca-53ec-bb32-70838471e943",
+      "rect_um": [
+        25475,
+        14525,
+        26101,
+        14976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7c6658d5-c79b-5d91-933c-8133472128f3",
+      "rect_um": [
+        25775,
+        12450,
+        26251,
+        12926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7cde201a-6f95-54b7-bddb-7f0be8d8fc3d",
+      "rect_um": [
+        24700,
+        14000,
+        25276,
+        14576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7cde2b1f-8d25-53d1-ba36-e9775cb5b887",
+      "rect_um": [
+        25000,
+        9075,
+        25451,
+        10251
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "7f2431d4-8615-52ae-a886-8f595ec355c9",
+      "rect_um": [
+        25025,
+        11350,
+        25751,
+        12051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8077f977-9433-5503-a317-e127ece68dd4",
+      "rect_um": [
+        24975,
+        11325,
+        25701,
+        12026
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "80bbf226-f32e-5550-a29f-7563f03dbfcf",
+      "rect_um": [
+        24725,
+        9400,
+        25431,
+        10101
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "825a8e7d-69bf-5c04-8bdd-259b5b54c917",
+      "rect_um": [
+        25050,
+        11350,
+        25776,
+        12076
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "82abfe82-7be4-57a2-9b17-5680e38db993",
+      "rect_um": [
+        25675,
+        14500,
+        26151,
+        14951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "83fea74d-f29d-51ac-97b2-ce7b9a534bd8",
+      "rect_um": [
+        25075,
+        13425,
+        25551,
+        13901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "87662640-6554-55a8-b455-b08e58d940ac",
+      "rect_um": [
+        25700,
+        7350,
+        26151,
+        7876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "87c9542e-e781-5166-9d81-6c44a9988083",
+      "rect_um": [
+        25175,
+        15475,
+        25651,
+        15951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8b1a8434-e315-5634-9a40-c3b65c4cf866",
+      "rect_um": [
+        24725,
+        7750,
+        25451,
+        8476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8bdd6bb1-10f6-576e-ba12-88031dcc3eb5",
+      "rect_um": [
+        24850,
+        13975,
+        25326,
+        14451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8cee34e1-8a20-5555-ab40-258fe4ffeb37",
+      "rect_um": [
+        25725,
+        12475,
+        26226,
+        12926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8d0ccce0-7b2c-5163-8e61-5768781dcab2",
+      "rect_um": [
+        24600,
+        9650,
+        25301,
+        10401
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8e0abfa4-d0d7-5569-a950-c0f841dd2b58",
+      "rect_um": [
+        24550,
+        9775,
+        25251,
+        10501
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8e86ed75-5237-5058-8251-6a027c6b8382",
+      "rect_um": [
+        25225,
+        13500,
+        25701,
+        13976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "8ee04382-fff1-5cd3-ac00-23f7b9ba78b9",
+      "rect_um": [
+        25650,
+        14500,
+        26126,
+        14976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "942d4f74-48ae-5eb0-913f-a5f2b986168e",
+      "rect_um": [
+        25375,
+        10200,
+        25851,
+        10676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "94c154d5-f4aa-5a73-a06d-8171e65022bb",
+      "rect_um": [
+        25325,
+        12600,
+        25851,
+        13051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9752f31e-9709-5686-adcd-0d3704c3f92b",
+      "rect_um": [
+        24950,
+        9800,
+        25451,
+        10301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "975bda74-ec0d-54ab-94d6-b708c68d6011",
+      "rect_um": [
+        24500,
+        7850,
+        25226,
+        8576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9761ef8b-4566-5877-8c0d-3e8a45a16ea9",
+      "rect_um": [
+        25675,
+        7325,
+        26151,
+        7801
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "97b774ef-6ecd-5b0f-bec8-d0a52ece56e1",
+      "rect_um": [
+        24675,
+        14975,
+        25126,
+        15476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "99c899f2-6506-55a6-be20-02e2be817b6f",
+      "rect_um": [
+        25320,
+        11550,
+        25776,
+        12006
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9b404e07-0fd2-5114-9158-0239f2607dd6",
+      "rect_um": [
+        24675,
+        12975,
+        25126,
+        13476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9c035d4b-a8fc-5ea2-9bb9-1f1e3fb24435",
+      "rect_um": [
+        24700,
+        12125,
+        25151,
+        12601
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "9e4baa7c-b639-5c3e-809f-4f7504107f3f",
+      "rect_um": [
+        25400,
+        14525,
+        25926,
+        15051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a1f3be35-c193-5c29-850c-f368660e5ffe",
+      "rect_um": [
+        24650,
+        12225,
+        25101,
+        13401
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a215cf22-c538-5896-a7cc-ac912eb54129",
+      "rect_um": [
+        25175,
+        11400,
+        25901,
+        12126
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a26834f6-3ac1-5436-b31e-8f506a172f83",
+      "rect_um": [
+        25375,
+        10225,
+        25826,
+        10851
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a357af03-fbba-5674-a9b9-97f27e45ec99",
+      "rect_um": [
+        25375,
+        10075,
+        25876,
+        10576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a6fe9ae5-0ea3-584d-9cd9-868f12e909a6",
+      "rect_um": [
+        25650,
+        12500,
+        26126,
+        12976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a7925f6c-09d2-5761-b042-91825180931b",
+      "rect_um": [
+        24950,
+        9850,
+        25401,
+        10326
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "a9a9fdad-b689-54f2-ae82-3e797cf55f14",
+      "rect_um": [
+        25225,
+        15500,
+        25701,
+        15976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "aca4cc3b-2043-57dd-b700-08adef0d6e8a",
+      "rect_um": [
+        24600,
+        7825,
+        25326,
+        8526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ae0ce041-4b13-570b-80be-054f728f0ec6",
+      "rect_um": [
+        24675,
+        13025,
+        25176,
+        13526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ae3cd77e-bbdd-5b76-b752-451afd66f21b",
+      "rect_um": [
+        25320,
+        14595,
+        25776,
+        15051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "afc5bf7f-eb1e-5a9a-8f66-2da115c229bb",
+      "rect_um": [
+        23900,
+        9025,
+        24351,
+        9976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b21b0c2b-89bf-5b41-84d7-ea0f42e03908",
+      "rect_um": [
+        24875,
+        11975,
+        25351,
+        12426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b44ef20d-03e7-5fed-9c50-72a7406b2753",
+      "rect_um": [
+        25100,
+        11375,
+        25826,
+        12101
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b494d70b-c42e-58a4-a1af-8952a7f1d353",
+      "rect_um": [
+        25300,
+        13525,
+        25776,
+        14001
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b4a9c6d0-715e-5162-ba22-b9dece0b7ebd",
+      "rect_um": [
+        24675,
+        12175,
+        25126,
+        12651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "b984276d-e455-5b61-a91c-917581f51fbf",
+      "rect_um": [
+        24925,
+        11300,
+        25651,
+        12001
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bc2cb5e3-50c5-537b-b169-4109bd631d1c",
+      "rect_um": [
+        24275,
+        7875,
+        25201,
+        8576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bd94a12f-ce90-5a9d-9378-4c6b7ff86400",
+      "rect_um": [
+        24875,
+        11200,
+        25351,
+        11676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bef119de-db96-5ae1-bbc7-011bd53b2226",
+      "rect_um": [
+        24650,
+        12950,
+        25126,
+        13426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bf054eb3-39a7-5a6c-beaa-4b1bb78460c9",
+      "rect_um": [
+        25125,
+        15450,
+        25601,
+        15926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bf1a1710-9c5d-52e9-a18c-9f545fc38b3b",
+      "rect_um": [
+        25325,
+        10400,
+        25826,
+        10901
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "bf302f74-0b53-541b-b649-aeebb6178ea9",
+      "rect_um": [
+        25320,
+        13550,
+        25776,
+        14006
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "c035a5e8-6db6-5d1b-b77e-f78969b2dc7d",
+      "rect_um": [
+        24825,
+        7725,
+        25531,
+        8426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "c500031e-3216-58c9-b5b1-ac71d08342f4",
+      "rect_um": [
+        25075,
+        11375,
+        25801,
+        12076
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "c6abb9a2-ef91-5ae6-8ada-e7dfe17a66cb",
+      "rect_um": [
+        25325,
+        10450,
+        25776,
+        11051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "c75b4d48-a70c-5290-a67a-51459ac0210b",
+      "rect_um": [
+        24625,
+        9575,
+        25351,
+        10301
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "c800a13c-1ed9-56b6-81d8-e4ceac96f862",
+      "rect_um": [
+        25775,
+        12425,
+        26276,
+        12926
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ca713fbd-86f2-5b8b-a844-3c16262ad0c2",
+      "rect_um": [
+        24675,
+        15025,
+        25176,
+        15526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cac47f34-54db-5b1f-8b18-052bb54aad47",
+      "rect_um": [
+        24650,
+        10200,
+        25126,
+        10676
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cbd1dcca-64c0-5d53-a6d4-0497374331c2",
+      "rect_um": [
+        24825,
+        14000,
+        25301,
+        14451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ce2664d5-0a5e-5f7b-8390-6db7974dd85c",
+      "rect_um": [
+        24675,
+        10975,
+        25126,
+        11476
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cef9ca33-2c59-5fdb-a459-df5b521237be",
+      "rect_um": [
+        24675,
+        10150,
+        25151,
+        10626
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cf4b410a-868b-5e71-8aa2-a667903b3ca7",
+      "rect_um": [
+        24725,
+        9400,
+        25431,
+        10101
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "cf88851b-446f-58fe-9a6b-5697f138e56d",
+      "rect_um": [
+        25675,
+        12500,
+        26151,
+        12951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d04f85fe-6053-568e-ba0c-42346a5700ad",
+      "rect_um": [
+        25700,
+        12475,
+        26176,
+        12951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d10fd727-56ae-5b49-990a-7ae2ecf9661e",
+      "rect_um": [
+        24675,
+        9475,
+        25401,
+        10201
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d2c7ce57-7417-5fbb-a009-8c2021bd7199",
+      "rect_um": [
+        25050,
+        13425,
+        25526,
+        13876
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d3b0c18f-9a3e-5535-967d-2a7ef6b80f58",
+      "rect_um": [
+        24800,
+        11175,
+        25276,
+        11626
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d61cd152-e1dd-5e1d-8436-b259dbd8f48f",
+      "rect_um": [
+        24675,
+        9500,
+        25376,
+        10226
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d6c65e31-246f-5413-8f9b-8f49c2144836",
+      "rect_um": [
+        24675,
+        11025,
+        25176,
+        11526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d8738656-7114-5286-94b1-c88654568db6",
+      "rect_um": [
+        24650,
+        10950,
+        25126,
+        11426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "d96a5f0b-3c9e-5e11-a17b-250c4731f3bd",
+      "rect_um": [
+        24600,
+        9625,
+        25326,
+        10351
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "dc5556b1-d024-5e86-8689-4878434555e2",
+      "rect_um": [
+        24700,
+        9875,
+        25401,
+        10576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ddae923e-b588-5e07-bb90-c9b621e0f73f",
+      "rect_um": [
+        24525,
+        7850,
+        25276,
+        8551
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "df8d94de-ec21-5933-9328-9b8b637c8c78",
+      "rect_um": [
+        24675,
+        11025,
+        25176,
+        11526
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e27eebfd-4c77-539c-a546-4ed7dd442927",
+      "rect_um": [
+        25000,
+        11325,
+        25726,
+        12051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e2fc9e59-aa15-5a52-949b-771a41ce5364",
+      "rect_um": [
+        24675,
+        12150,
+        25151,
+        12626
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e59c9fb2-58ae-5340-8207-626409131e7a",
+      "rect_um": [
+        25400,
+        10100,
+        25851,
+        10651
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "e91fca7d-c9e6-5739-95a1-e9c7c6d3fab1",
+      "rect_um": [
+        24875,
+        13975,
+        25351,
+        14426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ec8166b5-1b00-5d00-85e5-7e329e5ffdfd",
+      "rect_um": [
+        24700,
+        14125,
+        25151,
+        14601
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "ee9b253b-ceab-5b2f-a4cc-b9350154836c",
+      "rect_um": [
+        25475,
+        12525,
+        26101,
+        12976
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "eeaabe9f-78ad-5f6d-a532-e43bf5567dd0",
+      "rect_um": [
+        24750,
+        7750,
+        25501,
+        8451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f3e17d5e-3dde-5bba-ad3f-31477c72ca58",
+      "rect_um": [
+        24825,
+        12000,
+        25301,
+        12451
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f43b09ea-da5d-53dc-b4bd-66ac66b71bf7",
+      "rect_um": [
+        25320,
+        13550,
+        25776,
+        14006
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f52f5a48-44eb-5ef2-b48b-369814d9255e",
+      "rect_um": [
+        24700,
+        12000,
+        25276,
+        12576
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f6103c4b-fae9-526b-8745-0ac9d58b54cd",
+      "rect_um": [
+        25175,
+        13475,
+        25651,
+        13951
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "f647a498-6ea9-5bcb-85cc-91a762f1938c",
+      "rect_um": [
+        24625,
+        10200,
+        25126,
+        11426
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "fb6f44a3-ae78-5c60-a3f7-081d2120632f",
+      "rect_um": [
+        24825,
+        6375,
+        25531,
+        7076
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "fb8fa30e-3445-5132-b9e8-ca5a190b811b",
+      "rect_um": [
+        25320,
+        10595,
+        25776,
+        11051
+      ]
+    },
+    {
+      "kind": "old_copper_bbox",
+      "uuid": "fe5ad1e6-3418-5a96-8ad5-b59d7db14fdb",
+      "rect_um": [
+        25400,
+        12525,
+        25926,
+        13051
+      ]
+    }
+  ],
+  "embedded_pad_keepouts": [
+    {
+      "owner": "J902",
+      "rect_um": [
+        38423,
+        9185,
+        39973,
+        10815
+      ]
+    },
+    {
+      "owner": "J901",
+      "rect_um": [
+        42473,
+        4787,
+        44023,
+        6417
+      ]
+    },
+    {
+      "owner": "L2",
+      "rect_um": [
+        6106,
+        32277,
+        8356,
+        33527
+      ]
+    },
+    {
+      "owner": "L3",
+      "rect_um": [
+        38930,
+        29480,
+        39780,
+        31330
+      ]
+    }
+  ],
+  "options": {
+    "U910": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          6950,
+          5950
+        ],
+        "anchor_from_padded_origin_um": [
+          3475.0,
+          2975.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            725.0,
+            4880.0
+          ],
+          "2": [
+            725.0,
+            3610.0
+          ],
+          "3": [
+            725.0,
+            2340.0
+          ],
+          "4": [
+            725.0,
+            1070.0
+          ],
+          "5": [
+            6225.0,
+            1070.0
+          ],
+          "6": [
+            6225.0,
+            2340.0
+          ],
+          "7": [
+            6225.0,
+            3610.0
+          ],
+          "8": [
+            6225.0,
+            4880.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            225.0,
+            4580.0,
+            1225.0,
+            5180.0
+          ],
+          "2": [
+            225.0,
+            3310.0,
+            1225.0,
+            3910.0
+          ],
+          "3": [
+            225.0,
+            2040.0,
+            1225.0,
+            2640.0
+          ],
+          "4": [
+            225.0,
+            770.0,
+            1225.0,
+            1370.0
+          ],
+          "5": [
+            5725.0,
+            770.0,
+            6725.0,
+            1370.0
+          ],
+          "6": [
+            5725.0,
+            2040.0,
+            6725.0,
+            2640.0
+          ],
+          "7": [
+            5725.0,
+            3310.0,
+            6725.0,
+            3910.0
+          ],
+          "8": [
+            5725.0,
+            4580.0,
+            6725.0,
+            5180.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          5950,
+          6950
+        ],
+        "anchor_from_padded_origin_um": [
+          2975.0,
+          3475.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            4880.0,
+            6225.0
+          ],
+          "2": [
+            3610.0,
+            6225.0
+          ],
+          "3": [
+            2340.0,
+            6225.0
+          ],
+          "4": [
+            1070.0,
+            6225.0
+          ],
+          "5": [
+            1070.0,
+            725.0
+          ],
+          "6": [
+            2340.0,
+            725.0
+          ],
+          "7": [
+            3610.0,
+            725.0
+          ],
+          "8": [
+            4880.0,
+            725.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            4580.0,
+            5725.0,
+            5180.0,
+            6725.0
+          ],
+          "2": [
+            3310.0,
+            5725.0,
+            3910.0,
+            6725.0
+          ],
+          "3": [
+            2040.0,
+            5725.0,
+            2640.0,
+            6725.0
+          ],
+          "4": [
+            770.0,
+            5725.0,
+            1370.0,
+            6725.0
+          ],
+          "5": [
+            770.0,
+            225.0,
+            1370.0,
+            1225.0
+          ],
+          "6": [
+            2040.0,
+            225.0,
+            2640.0,
+            1225.0
+          ],
+          "7": [
+            3310.0,
+            225.0,
+            3910.0,
+            1225.0
+          ],
+          "8": [
+            4580.0,
+            225.0,
+            5180.0,
+            1225.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          6950,
+          5950
+        ],
+        "anchor_from_padded_origin_um": [
+          3475.0,
+          2975.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            6225.0,
+            1070.0
+          ],
+          "2": [
+            6225.0,
+            2340.0
+          ],
+          "3": [
+            6225.0,
+            3610.0
+          ],
+          "4": [
+            6225.0,
+            4880.0
+          ],
+          "5": [
+            725.0,
+            4880.0
+          ],
+          "6": [
+            725.0,
+            3610.0
+          ],
+          "7": [
+            725.0,
+            2340.0
+          ],
+          "8": [
+            725.0,
+            1070.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            5725.0,
+            770.0,
+            6725.0,
+            1370.0
+          ],
+          "2": [
+            5725.0,
+            2040.0,
+            6725.0,
+            2640.0
+          ],
+          "3": [
+            5725.0,
+            3310.0,
+            6725.0,
+            3910.0
+          ],
+          "4": [
+            5725.0,
+            4580.0,
+            6725.0,
+            5180.0
+          ],
+          "5": [
+            225.0,
+            4580.0,
+            1225.0,
+            5180.0
+          ],
+          "6": [
+            225.0,
+            3310.0,
+            1225.0,
+            3910.0
+          ],
+          "7": [
+            225.0,
+            2040.0,
+            1225.0,
+            2640.0
+          ],
+          "8": [
+            225.0,
+            770.0,
+            1225.0,
+            1370.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          5950,
+          6950
+        ],
+        "anchor_from_padded_origin_um": [
+          2975.0,
+          3475.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1070.0,
+            725.0
+          ],
+          "2": [
+            2340.0,
+            725.0
+          ],
+          "3": [
+            3610.0,
+            725.0
+          ],
+          "4": [
+            4880.0,
+            725.0
+          ],
+          "5": [
+            4880.0,
+            6225.0
+          ],
+          "6": [
+            3610.0,
+            6225.0
+          ],
+          "7": [
+            2340.0,
+            6225.0
+          ],
+          "8": [
+            1070.0,
+            6225.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            770.0,
+            225.0,
+            1370.0,
+            1225.0
+          ],
+          "2": [
+            2040.0,
+            225.0,
+            2640.0,
+            1225.0
+          ],
+          "3": [
+            3310.0,
+            225.0,
+            3910.0,
+            1225.0
+          ],
+          "4": [
+            4580.0,
+            225.0,
+            5180.0,
+            1225.0
+          ],
+          "5": [
+            4580.0,
+            5725.0,
+            5180.0,
+            6725.0
+          ],
+          "6": [
+            3310.0,
+            5725.0,
+            3910.0,
+            6725.0
+          ],
+          "7": [
+            2040.0,
+            5725.0,
+            2640.0,
+            6725.0
+          ],
+          "8": [
+            770.0,
+            5725.0,
+            1370.0,
+            6725.0
+          ]
+        }
+      }
+    ],
+    "C933": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1970,
+          1070
+        ],
+        "anchor_from_padded_origin_um": [
+          985.0,
+          535.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            505.0,
+            535.0
+          ],
+          "2": [
+            1465.0,
+            535.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            225.0,
+            225.0,
+            785.0,
+            845.0
+          ],
+          "2": [
+            1185.0,
+            225.0,
+            1745.0,
+            845.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1070,
+          1970
+        ],
+        "anchor_from_padded_origin_um": [
+          535.0,
+          985.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            535.0,
+            1465.0
+          ],
+          "2": [
+            535.0,
+            505.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            225.0,
+            1185.0,
+            845.0,
+            1745.0
+          ],
+          "2": [
+            225.0,
+            225.0,
+            845.0,
+            785.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1970,
+          1070
+        ],
+        "anchor_from_padded_origin_um": [
+          985.0,
+          535.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1465.0,
+            535.0
+          ],
+          "2": [
+            505.0,
+            535.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            1185.0,
+            225.0,
+            1745.0,
+            845.0
+          ],
+          "2": [
+            225.0,
+            225.0,
+            785.0,
+            845.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1070,
+          1970
+        ],
+        "anchor_from_padded_origin_um": [
+          535.0,
+          985.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            535.0,
+            505.0
+          ],
+          "2": [
+            535.0,
+            1465.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            225.0,
+            225.0,
+            845.0,
+            785.0
+          ],
+          "2": [
+            225.0,
+            1185.0,
+            845.0,
+            1745.0
+          ]
+        }
+      }
+    ],
+    "C930": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "C931": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0000000000146
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0000000000146
+          ],
+          "2": [
+            1080.0,
+            525.0000000000146
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            674.9999999999854
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            674.9999999999854
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0000000000146
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0000000000146
+          ],
+          "2": [
+            525.0,
+            509.99999999998545
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            944.9999999999854,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0000000000146
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0000000000146
+          ],
+          "2": [
+            510.0,
+            525.0000000000146
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            674.9999999999854
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            674.9999999999854
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0000000000146
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            509.99999999998545
+          ],
+          "2": [
+            525.0,
+            1080.0000000000146
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            944.9999999999854,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "C932": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "R923": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1214.9999999999854,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1214.9999999999854,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "C908": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "R920": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "R921": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1214.9999999999854,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1214.9999999999854,
+            675.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "R922": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            510.0,
+            525.0
+          ],
+          "2": [
+            1080.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.00000000001455,
+            375.0,
+            645.0,
+            675.0
+          ],
+          "2": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            1080.0
+          ],
+          "2": [
+            525.0,
+            510.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ],
+          "2": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1590,
+          1050
+        ],
+        "anchor_from_padded_origin_um": [
+          795.0,
+          525.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1080.0,
+            525.0
+          ],
+          "2": [
+            510.0,
+            525.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            945.0,
+            375.0,
+            1215.0,
+            675.0
+          ],
+          "2": [
+            375.00000000001455,
+            375.0,
+            645.0,
+            675.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1050,
+          1590
+        ],
+        "anchor_from_padded_origin_um": [
+          525.0,
+          795.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            525.0,
+            510.0
+          ],
+          "2": [
+            525.0,
+            1080.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            375.0,
+            375.0,
+            675.0,
+            645.0
+          ],
+          "2": [
+            375.0,
+            945.0,
+            675.0,
+            1215.0
+          ]
+        }
+      }
+    ],
+    "C16": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          3110,
+          1610
+        ],
+        "anchor_from_padded_origin_um": [
+          1555.0,
+          805.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            780.0,
+            805.0
+          ],
+          "2": [
+            2330.0,
+            805.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            330.0,
+            1230.0,
+            1280.0
+          ],
+          "2": [
+            1880.0,
+            330.0,
+            2780.0,
+            1280.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1610,
+          3110
+        ],
+        "anchor_from_padded_origin_um": [
+          805.0,
+          1555.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            805.0,
+            2330.0
+          ],
+          "2": [
+            805.0,
+            780.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            1880.0,
+            1280.0,
+            2780.0
+          ],
+          "2": [
+            330.0,
+            330.0,
+            1280.0,
+            1230.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          3110,
+          1610
+        ],
+        "anchor_from_padded_origin_um": [
+          1555.0,
+          805.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            2330.0,
+            805.0
+          ],
+          "2": [
+            780.0,
+            805.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            1880.0,
+            330.0,
+            2780.0,
+            1280.0
+          ],
+          "2": [
+            330.0,
+            330.0,
+            1230.0,
+            1280.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1610,
+          3110
+        ],
+        "anchor_from_padded_origin_um": [
+          805.0,
+          1555.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            805.0,
+            780.0
+          ],
+          "2": [
+            805.0,
+            2330.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            330.0,
+            1280.0,
+            1230.0
+          ],
+          "2": [
+            330.0,
+            1880.0,
+            1280.0,
+            2780.0
+          ]
+        }
+      }
+    ],
+    "R107": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1500,
+          1000
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            450.0,
+            500.0
+          ],
+          "2": [
+            1050.0,
+            500.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            325.0,
+            350.0,
+            575.0,
+            650.0
+          ],
+          "2": [
+            925.0,
+            350.0,
+            1175.0,
+            650.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1000,
+          1500
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            1050.0
+          ],
+          "2": [
+            500.0,
+            450.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            925.0,
+            650.0,
+            1175.0
+          ],
+          "2": [
+            350.0,
+            325.0,
+            650.0,
+            575.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1500,
+          1000
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1050.0,
+            500.0
+          ],
+          "2": [
+            450.0,
+            500.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            925.0,
+            350.0,
+            1175.0,
+            650.0
+          ],
+          "2": [
+            325.0,
+            350.0,
+            575.0,
+            650.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1000,
+          1500
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            450.0
+          ],
+          "2": [
+            500.0,
+            1050.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            325.0,
+            650.0,
+            575.0
+          ],
+          "2": [
+            350.0,
+            925.0,
+            650.0,
+            1175.0
+          ]
+        }
+      }
+    ],
+    "R111": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1500,
+          1001
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.99899999999616
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            450.0,
+            500.99899999999616
+          ],
+          "2": [
+            1050.0,
+            500.99899999999616
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            325.0,
+            350.9990000000107,
+            575.0,
+            650.9990000000107
+          ],
+          "2": [
+            925.0,
+            350.9990000000107,
+            1175.0,
+            650.9990000000107
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1000,
+          1501
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.9989999999962
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            1050.9989999999962
+          ],
+          "2": [
+            500.0,
+            450.99899999999616
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            925.9989999999962,
+            650.0,
+            1175.9989999999962
+          ],
+          "2": [
+            350.0,
+            325.99899999999616,
+            650.0,
+            575.9989999999962
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1500,
+          1001
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.99899999999616
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1050.0,
+            500.99899999999616
+          ],
+          "2": [
+            450.0,
+            500.99899999999616
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            925.0,
+            350.9990000000107,
+            1175.0,
+            650.9990000000107
+          ],
+          "2": [
+            325.0,
+            350.9990000000107,
+            575.0,
+            650.9990000000107
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1000,
+          1501
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.9989999999962
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            450.99899999999616
+          ],
+          "2": [
+            500.0,
+            1050.9989999999962
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            325.99899999999616,
+            650.0,
+            575.9989999999962
+          ],
+          "2": [
+            350.0,
+            925.9989999999962,
+            650.0,
+            1175.9989999999962
+          ]
+        }
+      }
+    ],
+    "R8": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          1500,
+          1000
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            450.0,
+            500.0
+          ],
+          "2": [
+            1050.0,
+            500.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            325.0,
+            350.0,
+            575.0,
+            650.0
+          ],
+          "2": [
+            925.0,
+            350.0,
+            1175.0,
+            650.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1000,
+          1500
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            1050.0
+          ],
+          "2": [
+            500.0,
+            450.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            925.0,
+            650.0,
+            1175.0
+          ],
+          "2": [
+            350.0,
+            325.0,
+            650.0,
+            575.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          1500,
+          1000
+        ],
+        "anchor_from_padded_origin_um": [
+          750.0,
+          500.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            1050.0,
+            500.0
+          ],
+          "2": [
+            450.0,
+            500.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            925.0,
+            350.0,
+            1175.0,
+            650.0
+          ],
+          "2": [
+            325.0,
+            350.0,
+            575.0,
+            650.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1000,
+          1500
+        ],
+        "anchor_from_padded_origin_um": [
+          500.0,
+          750.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            500.0,
+            450.0
+          ],
+          "2": [
+            500.0,
+            1050.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            350.0,
+            325.0,
+            650.0,
+            575.0
+          ],
+          "2": [
+            350.0,
+            925.0,
+            650.0,
+            1175.0
+          ]
+        }
+      }
+    ],
+    "C15": [
+      {
+        "angle_deg": 0,
+        "padded_size_um": [
+          3110,
+          1610
+        ],
+        "anchor_from_padded_origin_um": [
+          1555.0,
+          805.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            780.0,
+            805.0
+          ],
+          "2": [
+            2330.0,
+            805.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            330.0,
+            1230.0,
+            1280.0
+          ],
+          "2": [
+            1880.0,
+            330.0,
+            2780.0,
+            1280.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 90,
+        "padded_size_um": [
+          1610,
+          3110
+        ],
+        "anchor_from_padded_origin_um": [
+          805.0,
+          1555.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            805.0,
+            2330.0
+          ],
+          "2": [
+            805.0,
+            780.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            1880.0,
+            1280.0,
+            2780.0
+          ],
+          "2": [
+            330.0,
+            330.0,
+            1280.0,
+            1230.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 180,
+        "padded_size_um": [
+          3110,
+          1610
+        ],
+        "anchor_from_padded_origin_um": [
+          1555.0,
+          805.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            2330.0,
+            805.0
+          ],
+          "2": [
+            780.0,
+            805.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            1880.0,
+            330.0,
+            2780.0,
+            1280.0
+          ],
+          "2": [
+            330.0,
+            330.0,
+            1230.0,
+            1280.0
+          ]
+        }
+      },
+      {
+        "angle_deg": 270,
+        "padded_size_um": [
+          1610,
+          3110
+        ],
+        "anchor_from_padded_origin_um": [
+          805.0,
+          1555.0
+        ],
+        "pads_from_padded_origin_um": {
+          "1": [
+            805.0,
+            780.0
+          ],
+          "2": [
+            805.0,
+            2330.0
+          ]
+        },
+        "pad_rectangles_from_padded_origin_um": {
+          "1": [
+            330.0,
+            330.0,
+            1280.0,
+            1230.0
+          ],
+          "2": [
+            330.0,
+            1880.0,
+            1280.0,
+            2780.0
+          ]
+        }
+      }
+    ]
+  },
+  "functional_pairs_project_limits_NOT_vendor_qualified": [
+    [
+      "C933",
+      "1",
+      "U910",
+      "8",
+      5,
+      5000
+    ],
+    [
+      "C908",
+      "1",
+      "U910",
+      "8",
+      5,
+      5000
+    ],
+    [
+      "R923",
+      "2",
+      "U910",
+      "3",
+      2,
+      9000
+    ],
+    [
+      "C930",
+      "1",
+      "U910",
+      "7",
+      2,
+      9000
+    ],
+    [
+      "C931",
+      "1",
+      "U910",
+      "3",
+      2,
+      9000
+    ],
+    [
+      "C932",
+      "1",
+      "U910",
+      "6",
+      2,
+      9000
+    ],
+    [
+      "R920",
+      "1",
+      "U901",
+      "16",
+      2,
+      7000
+    ],
+    [
+      "R921",
+      "1",
+      "U901",
+      "17",
+      2,
+      7000
+    ],
+    [
+      "R922",
+      "1",
+      "U901",
+      "18",
+      2,
+      7000
+    ],
+    [
+      "C16",
+      "1",
+      "U901",
+      "14",
+      1,
+      13000
+    ]
+  ],
+  "placements": [
+    {
+      "ref": "U910",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        38900,
+        6600,
+        44850,
+        13550
+      ],
+      "anchor_body_mm": [
+        41.875,
+        10.075
+      ]
+    },
+    {
+      "ref": "C933",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        39850,
+        13550,
+        40920,
+        15520
+      ],
+      "anchor_body_mm": [
+        40.385,
+        14.535
+      ]
+    },
+    {
+      "ref": "C930",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        40950,
+        13550,
+        42000,
+        15140
+      ],
+      "anchor_body_mm": [
+        41.475,
+        14.345
+      ]
+    },
+    {
+      "ref": "C931",
+      "face": "B",
+      "angle_deg": 90,
+      "padded_rect_um": [
+        41750,
+        5000,
+        42800,
+        6590
+      ],
+      "anchor_body_mm": [
+        42.275,
+        5.795000000000014
+      ]
+    },
+    {
+      "ref": "C932",
+      "face": "B",
+      "angle_deg": 0,
+      "padded_rect_um": [
+        42000,
+        13550,
+        43590,
+        14600
+      ],
+      "anchor_body_mm": [
+        42.795,
+        14.075
+      ]
+    },
+    {
+      "ref": "R923",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        40700,
+        5000,
+        41750,
+        6590
+      ],
+      "anchor_body_mm": [
+        41.225,
+        5.795
+      ]
+    },
+    {
+      "ref": "C908",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        38800,
+        13550,
+        39850,
+        15140
+      ],
+      "anchor_body_mm": [
+        39.325,
+        14.345
+      ]
+    },
+    {
+      "ref": "R920",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        23450,
+        10300,
+        24500,
+        11890
+      ],
+      "anchor_body_mm": [
+        23.975,
+        11.095
+      ]
+    },
+    {
+      "ref": "R921",
+      "face": "B",
+      "angle_deg": 90,
+      "padded_rect_um": [
+        24950,
+        4350,
+        26000,
+        5940
+      ],
+      "anchor_body_mm": [
+        25.475,
+        5.145
+      ]
+    },
+    {
+      "ref": "R922",
+      "face": "B",
+      "angle_deg": 0,
+      "padded_rect_um": [
+        26250,
+        4550,
+        27840,
+        5600
+      ],
+      "anchor_body_mm": [
+        27.045,
+        5.075
+      ]
+    },
+    {
+      "ref": "C16",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        25950,
+        17400,
+        27560,
+        20510
+      ],
+      "anchor_body_mm": [
+        26.755,
+        18.955
+      ]
+    },
+    {
+      "ref": "R107",
+      "face": "B",
+      "angle_deg": 90,
+      "padded_rect_um": [
+        4250,
+        36000,
+        5250,
+        37500
+      ],
+      "anchor_body_mm": [
+        4.75,
+        36.75
+      ]
+    },
+    {
+      "ref": "R111",
+      "face": "B",
+      "angle_deg": 90,
+      "padded_rect_um": [
+        16150,
+        36750,
+        17150,
+        38251
+      ],
+      "anchor_body_mm": [
+        16.65,
+        37.50099899999999
+      ]
+    },
+    {
+      "ref": "R8",
+      "face": "B",
+      "angle_deg": 270,
+      "padded_rect_um": [
+        39000,
+        5100,
+        40000,
+        6600
+      ],
+      "anchor_body_mm": [
+        39.5,
+        5.85
+      ]
+    },
+    {
+      "ref": "C15",
+      "face": "B",
+      "angle_deg": 0,
+      "padded_rect_um": [
+        26850,
+        20950,
+        29960,
+        22560
+      ],
+      "anchor_body_mm": [
+        28.405,
+        21.755
+      ]
+    }
+  ],
+  "objective": 62875.0,
+  "best_bound": 62875.0,
+  "wall_time_seconds_NOT_replay_invariant": 40.462627599,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/solve_esim_camera_clearance.py": "16e52354ffed71169954e901d83510f65822bb35212c4955ed271a0d27070eda",
+    "hardware/v10/research/main-camera-reservation/rehber-v39-camera-motion-reservation.kicad_pcb": "44c22c482243afc09413dba8224f3d7afe58d3e7dd33d99b7c103eaf0491f600",
+    "hardware/v10/research/main-camera-reservation/build-check.json": "02ea91f4f3d1a79850563dd753d0ec8f186d075068a5da87f078567821f17e42"
+  }
+}

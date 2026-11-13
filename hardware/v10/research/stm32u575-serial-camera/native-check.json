@@ -1,0 +1,51 @@
+{
+  "status": "PASS_NATIVE_SERIAL_UART_MEMORY_VECTOR_BIN_HEX_SOURCE_AND_INTERFACE_CONFLICT_AUDIT",
+  "native_ARM_binary_bytes": 129912,
+  "UART1_IRQ_vector_index": 77,
+  "UART1_IRQHandler_strong_and_vector_matches": true,
+  "legacy_DCMI_GPDMA0_vectors_are_Default_Handler": true,
+  "DCMI_nodes_bytes": 0,
+  "camera_SRAM_single_buffer_bytes": 524288,
+  "RAM_static_end": "0x200085b4",
+  "RAM_unallocated_above_static_after_minimum_heap_stack_bytes": 158284,
+  "RAM_reserve_not_worst_case_stack_proof": true,
+  "full_BIN_and_HEX_equal_ELF_flash_segments": true,
+  "parent_target_files_unchanged": 82,
+  "parent_target_files_changed": [
+    "camera_control_hardware.cpp",
+    "STM32U575.ld",
+    "NrfHostApplication.h",
+    "main.cpp",
+    "camera_dma_hardware.cpp"
+  ],
+  "new_target_files": 90,
+  "old_v25_PCB_UART_pin_conflicts": [
+    {
+      "MCU_ball": "A13",
+      "GPIO": "PB6",
+      "proposed_AF": 7,
+      "proposed_function": "USART1_TX",
+      "actual_native_v25_net": "CAM_D5",
+      "rewire_required": true
+    },
+    {
+      "MCU_ball": "B12",
+      "GPIO": "PB7",
+      "proposed_AF": 7,
+      "proposed_function": "USART1_RX",
+      "actual_native_v25_net": "CAM_VSYNC",
+      "rewire_required": true
+    }
+  ],
+  "v25_compatible_without_rewire": false,
+  "primary_mapping_source": "https://www.st.com/resource/en/datasheet/stm32u575vg.pdf",
+  "primary_mapping_document": "DS13737 Rev10 Table27",
+  "native_main_poll_call_source_and_disassembly_only_not_host_run": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_u575_serial_camera_native.py": "97712e3d135c8b58fd4407604e874287dc43813245381d2f6714d2e47902f47b",
+    "hardware/v10/research/camera-serial-architecture/interface-proposal.json": "5fa3b0a67a06dc2d9a8f602566202fdc27a68ca7219e309f3f131c9a615182cb",
+    "hardware/v10/research/slider-feedback-circuit/netlist.xml": "8480ee80544fe4b3f398473ff428178397c9cd4fe7a94fe1f2b8f1f301a2f64c"
+  }
+}

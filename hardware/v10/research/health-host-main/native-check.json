@@ -1,0 +1,3743 @@
+{
+  "status": "PASS_NATIVE295_AND_403ORIGINAL_REF_SYSTEM_LOGICAL_NET_EQUIVALENCE_ASSUMING_PORT_LINKS",
+  "main_refs": 295,
+  "retained_main_refs": 294,
+  "health_refs": 45,
+  "camera_refs": 65,
+  "total_board_refs": 405,
+  "retained_main_footprint_blocks_byte_identical": 294,
+  "retained_main_XML_pin_nodes": 1011,
+  "retained_health_XML_pin_nodes": 166,
+  "old403ref_total_pin_nodes_compared": 1447,
+  "old403ref_logical_net_groups_identical": 387,
+  "new_two_port_refs_excluded_from_original_node_comparison": [
+    "J1901",
+    "J1902"
+  ],
+  "logical_equality_not_copper_routing_SI_PI_or_physical_interconnect_proof": true,
+  "health_port16": [
+    {
+      "pin": "1",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "GND",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "2",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "MCU_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "3",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "PRE_3V8",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "4",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "GND",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "5",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "PWR_SDA",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "6",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "PWR_SCL",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "7",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_IO_ENABLE_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "8",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_LED_EN_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "9",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_LOGIC_EN_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "10",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_MFIO_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "11",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_RESET_RELEASE_3V3",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "12",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_LOGIC_SENSE",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "13",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "VITALS_LED_SENSE",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "14",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "GND",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "15",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "GND",
+      "physical_interconnect_qualified": false
+    },
+    {
+      "pin": "16",
+      "fixed_ref": "J1901",
+      "health_ref": "J1902",
+      "net": "MCU_3V3",
+      "physical_interconnect_qualified": false
+    }
+  ],
+  "native_legacy_pad_metadata_XML_disagreements_inherited": 939,
+  "native_copper_objects_unchanged": 60,
+  "native_board_outline_unchanged_body_XY_mm": [
+    [
+      45.0,
+      4.0
+    ],
+    [
+      45.0,
+      37.0
+    ],
+    [
+      43.0,
+      39.0
+    ],
+    [
+      4.0,
+      39.0
+    ],
+    [
+      2.0,
+      37.0
+    ],
+    [
+      2.0,
+      31.0
+    ],
+    [
+      23.0,
+      31.0
+    ],
+    [
+      23.0,
+      2.0
+    ],
+    [
+      43.0,
+      2.0
+    ]
+  ],
+  "fixed_geometry": [
+    {
+      "ref": "C1",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        32.14599999999999,
+        36.63300000000001,
+        34.01599999999999,
+        37.60300000000001
+      ],
+      "value": "47nF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C10",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        10.555999999999997,
+        32.747000000000014,
+        12.066000000000003,
+        35.757000000000005
+      ],
+      "value": "22uF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C101",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        24.296999999999997,
+        23.399,
+        25.266999999999996,
+        25.269000000000005
+      ],
+      "value": "100nF 10V",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "C102",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        25.296999999999997,
+        23.399,
+        26.266999999999996,
+        25.269000000000005
+      ],
+      "value": "1uF 10V",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "C11",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        6.036000000000001,
+        35.667,
+        9.046000000000006,
+        37.17699999999999
+      ],
+      "value": "22uF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C1101",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        69.065,
+        13.515,
+        70.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1102",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        72.065,
+        13.515,
+        73.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1103",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        75.065,
+        13.515,
+        76.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1104",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        78.065,
+        13.515,
+        79.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1105",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        81.065,
+        13.515,
+        82.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1106",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        84.065,
+        13.515,
+        85.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1107",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        87.065,
+        13.515,
+        88.935,
+        14.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1108",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        90.065,
+        13.515,
+        91.935,
+        14.485
+      ],
+      "value": "1uF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1109",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        69.065,
+        17.515,
+        70.935,
+        18.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1110",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        72.065,
+        17.515,
+        73.935,
+        18.485
+      ],
+      "value": "1uF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1111",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        74.495,
+        17.245000000000005,
+        77.505,
+        18.754999999999995
+      ],
+      "value": "2.2uF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1112",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        77.495,
+        17.245000000000005,
+        80.505,
+        18.754999999999995
+      ],
+      "value": "2.2uF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1113",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        81.065,
+        17.515,
+        82.935,
+        18.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C1114",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        84.065,
+        17.515,
+        85.935,
+        18.485
+      ],
+      "value": "100nF 10V REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C12",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        6.736000000000004,
+        34.58699999999999,
+        8.605999999999995,
+        35.55699999999999
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C13",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        38.245000000000005,
+        10.792000000000002,
+        40.11500000000001,
+        11.762
+      ],
+      "value": "1uF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C14",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.035,
+        11.322000000000003,
+        37.905,
+        12.292000000000002
+      ],
+      "value": "4.7nF 50V C0G",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C1401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        81.495,
+        44.245000000000005,
+        84.505,
+        45.754999999999995
+      ],
+      "value": "10uF 10V / DC bias pending",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1402",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        90.495,
+        44.245000000000005,
+        93.505,
+        45.754999999999995
+      ],
+      "value": "22uF 10V / DC bias pending",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1403",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        99.495,
+        44.245000000000005,
+        102.505,
+        45.754999999999995
+      ],
+      "value": "22uF 10V / DC bias pending",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1404",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        109.065,
+        44.514999999999986,
+        110.935,
+        45.485000000000014
+      ],
+      "value": "100nF",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1405",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        91.065,
+        53.514999999999986,
+        92.935,
+        54.485000000000014
+      ],
+      "value": "4.7nF / inrush tune pending",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1406",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        100.065,
+        53.514999999999986,
+        101.935,
+        54.485000000000014
+      ],
+      "value": "1uF 10V",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1407",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        109.065,
+        53.514999999999986,
+        110.935,
+        54.485000000000014
+      ],
+      "value": "1uF 10V / servo internal cap unknown",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "C1408",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.065,
+        62.514999999999986,
+        119.935,
+        63.485000000000014
+      ],
+      "value": "100pF C0G 5%",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1409",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.065,
+        62.514999999999986,
+        128.935,
+        63.485000000000014
+      ],
+      "value": "100nF",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1410",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.065,
+        71.51499999999999,
+        65.935,
+        72.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1411",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.065,
+        71.51499999999999,
+        74.935,
+        72.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1412",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        82.065,
+        71.51499999999999,
+        83.935,
+        72.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1413",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        91.065,
+        71.51499999999999,
+        92.935,
+        72.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "C1414",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.065,
+        80.51499999999999,
+        119.935,
+        81.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "C1415",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.065,
+        80.51499999999999,
+        128.935,
+        81.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "C1416",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.065,
+        89.51499999999999,
+        128.935,
+        90.48500000000001
+      ],
+      "value": "10nF",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "C1417",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.065,
+        98.51499999999999,
+        65.935,
+        99.48500000000001
+      ],
+      "value": "10nF",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "C1418",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.065,
+        98.51499999999999,
+        74.935,
+        99.48500000000001
+      ],
+      "value": "10nF",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "C1419",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        91.065,
+        98.51499999999999,
+        92.935,
+        99.48500000000001
+      ],
+      "value": "100nF",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "C15",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        40.123999999999995,
+        12.988,
+        41.633999999999986,
+        15.998000000000005
+      ],
+      "value": "47uF 6.3V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C16",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        40.123999999999995,
+        9.153000000000006,
+        41.633999999999986,
+        12.162999999999997
+      ],
+      "value": "47uF 6.3V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C1601",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        224.325,
+        49.55000000000001,
+        225.675,
+        50.44999999999999
+      ],
+      "value": "100nF / input Hall decoupling",
+      "sheet": "/Independent input Hall sensors/"
+    },
+    {
+      "ref": "C1602",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        229.325,
+        49.55000000000001,
+        230.675,
+        50.44999999999999
+      ],
+      "value": "100nF / input Hall decoupling",
+      "sheet": "/Independent input Hall sensors/"
+    },
+    {
+      "ref": "C17",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.00399999999999,
+        17.400000000000006,
+        39.01400000000001,
+        18.909999999999997
+      ],
+      "value": "47uF 6.3V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C1701",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        299.125,
+        -80.6,
+        300.875,
+        -79.4
+      ],
+      "value": "4.7u",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1702",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        307.125,
+        -80.6,
+        308.875,
+        -79.4
+      ],
+      "value": "4.7u",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1703",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        315.325,
+        -80.45,
+        316.675,
+        -79.55
+      ],
+      "value": "100n",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1704",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        323.325,
+        -80.45,
+        324.675,
+        -79.55
+      ],
+      "value": "100n",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1705",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        331.325,
+        -80.45,
+        332.675,
+        -79.55
+      ],
+      "value": "100n / monitor",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1721",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        331.325,
+        -24.450000000000003,
+        332.675,
+        -23.549999999999997
+      ],
+      "value": "10nF X7R 10V / ADC filter candidate",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C1722",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        299.325,
+        -10.450000000000003,
+        300.675,
+        -9.549999999999997
+      ],
+      "value": "10nF X7R 10V / ADC filter candidate",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "C18",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.04499999999999,
+        12.302000000000007,
+        37.91499999999999,
+        13.272000000000006
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C19",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        43.31,
+        29.379999999999995,
+        44.28,
+        31.25
+      ],
+      "value": "4.7uF 10V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C2",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        31.406000000000006,
+        36.10300000000001,
+        32.376000000000005,
+        37.97300000000001
+      ],
+      "value": "4.7uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C20",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        37.83000000000001,
+        27.709999999999994,
+        40.84,
+        29.22
+      ],
+      "value": "22uF 6.3V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C201",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        21.447999999999993,
+        31.99600000000001,
+        22.998000000000005,
+        34.64599999999999
+      ],
+      "value": "22uF 10V X5R",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C202",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        21.980999999999995,
+        34.81200000000001,
+        22.950999999999993,
+        36.68199999999999
+      ],
+      "value": "100nF",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "C21",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        42.41,
+        27.709999999999994,
+        44.28,
+        28.680000000000007
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C210",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        107.065,
+        4.515000000000001,
+        108.935,
+        5.484999999999999
+      ],
+      "value": "100nF",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "C211",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        4.001999999999995,
+        36.59,
+        4.971999999999994,
+        38.46000000000001
+      ],
+      "value": "100nF 10V / NRST",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "C214",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        119.065,
+        4.515000000000001,
+        120.935,
+        5.484999999999999
+      ],
+      "value": "100nF",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "C215",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        22.676000000000002,
+        36.650000000000006,
+        23.646,
+        38.52000000000001
+      ],
+      "value": "100nF",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "C22",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        41.15199999999999,
+        31.426999999999992,
+        42.122000000000014,
+        33.297
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C23",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        31.843999999999994,
+        16.802000000000007,
+        33.714,
+        17.772000000000006
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C24",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        143.065,
+        4.515000000000001,
+        144.935,
+        5.484999999999999
+      ],
+      "value": "100nF 10V",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "C25",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        34.48599999999999,
+        37.703,
+        36.355999999999995,
+        38.673
+      ],
+      "value": "100nF 50V X7R",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C3",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        32.385999999999996,
+        37.703,
+        34.256,
+        38.673
+      ],
+      "value": "1uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C4",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        31.05600000000001,
+        33.083,
+        32.566,
+        36.09299999999999
+      ],
+      "value": "10uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        116.04499999999999,
+        88.495,
+        117.555,
+        91.505
+      ],
+      "value": "10uF 10V X5R",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "C402",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        112.91499999999999,
+        89.065,
+        113.88499999999999,
+        90.935
+      ],
+      "value": "100nF 10V",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "C5",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        34.49600000000001,
+        31.12299999999999,
+        36.006,
+        34.13300000000001
+      ],
+      "value": "22uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C501",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        16.073999999999998,
+        31.22200000000001,
+        17.584000000000003,
+        34.232
+      ],
+      "value": "2.2uF 10V X5R",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "C502",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        19.573999999999998,
+        31.22200000000001,
+        21.084000000000003,
+        34.232
+      ],
+      "value": "4.7uF 10V X5R",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "C503",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        21.215999999999994,
+        32.81,
+        22.186000000000007,
+        34.68000000000001
+      ],
+      "value": "100nF 10V",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "C504",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        95.065,
+        16.515,
+        96.935,
+        17.485
+      ],
+      "value": "100nF 10V",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "C6",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.366000000000014,
+        31.12299999999999,
+        37.876000000000005,
+        34.13300000000001
+      ],
+      "value": "22uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C7",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        32.976,
+        31.12299999999999,
+        34.48599999999999,
+        34.13300000000001
+      ],
+      "value": "10uF 10V",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "C8",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        8.616,
+        31.227000000000004,
+        11.626000000000005,
+        32.736999999999995
+      ],
+      "value": "10uF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C9",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        9.055999999999997,
+        35.766999999999996,
+        12.066000000000003,
+        37.27699999999999
+      ],
+      "value": "22uF 10V",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "C901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.004999999999995,
+        16.476000999999997,
+        37.495000000000005,
+        17.425999000000004
+      ],
+      "value": "1uF 10V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C902",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.004999999999995,
+        18.884000999999998,
+        37.495000000000005,
+        19.833999000000006
+      ],
+      "value": "1uF 10V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C903",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.230999999999995,
+        17.400000000000006,
+        31.68100000000001,
+        19.409999999999997
+      ],
+      "value": "47uF 10V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C904",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.685000000000002,
+        17.400000000000006,
+        34.69499999999999,
+        18.909999999999997
+      ],
+      "value": "10uF 10V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C905",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        23.327000999999996,
+        7.561999999999998,
+        24.276999000000004,
+        9.052000000000007
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C906",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        23.326999999999998,
+        9.055999999999997,
+        24.296999999999997,
+        10.926000000000002
+      ],
+      "value": "4.7uF 6.3V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C907",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.004999999999995,
+        12.881,
+        36.974999999999994,
+        14.751000000000005
+      ],
+      "value": "4.7uF 6.3V",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "C908",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        38.506001,
+        19.361999999999995,
+        39.45599899999999,
+        20.852000000000004
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "C909",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        10.254999999999995,
+        -41.474999,
+        11.745000000000005,
+        -40.525001
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "C910",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        13.254999999999995,
+        -41.474999,
+        14.745000000000005,
+        -40.525001
+      ],
+      "value": "1nF C0G 50V",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "C911",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        16.254999999999995,
+        -41.474999,
+        17.745000000000005,
+        -40.525001
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "C912",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        19.254999999999995,
+        -41.474999,
+        20.745000000000005,
+        -40.525001
+      ],
+      "value": "1uF 10V",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "C913",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        7.064999999999998,
+        -38.485,
+        8.935000000000002,
+        -37.515
+      ],
+      "value": "2.2nF C0G 50V",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "C914",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        7.2549999999999955,
+        -27.474998999999997,
+        8.745000000000005,
+        -26.525001000000003
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "C915",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        10.254999999999995,
+        -27.474998999999997,
+        11.745000000000005,
+        -26.525001000000003
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "C916",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        13.254999999999995,
+        -27.474998999999997,
+        14.745000000000005,
+        -26.525001000000003
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "C917",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        16.254999999999995,
+        -27.474998999999997,
+        17.745000000000005,
+        -26.525001000000003
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "C918",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -0.7450000000000045,
+        -24.474998999999997,
+        0.7450000000000045,
+        -23.525001000000003
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_reset/"
+    },
+    {
+      "ref": "C919",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        25.064999999999998,
+        -44.485,
+        26.935000000000002,
+        -43.515
+      ],
+      "value": "1uF 10V",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "C920",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.064999999999998,
+        -44.485,
+        29.935000000000002,
+        -43.515
+      ],
+      "value": "1uF 10V / Ceff>=0.5uF",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "C921",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.254999999999995,
+        -44.474999,
+        32.745000000000005,
+        -43.525001
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "C922",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        34.254999999999995,
+        -44.474999,
+        35.745000000000005,
+        -43.525001
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "C923",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        37.39200099999999,
+        6.906000000000006,
+        38.34199899999999,
+        8.396
+      ],
+      "value": "100nF 6.3V",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "C924",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        38.346001,
+        6.906000000000006,
+        39.295998999999995,
+        8.396
+      ],
+      "value": "100pF C0G",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "C925",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        35.18000000000001,
+        3.502001000000007,
+        36.66999999999999,
+        4.451999000000001
+      ],
+      "value": "39pF C0G / DC block",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "C926",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        42.21799999999999,
+        9.006000999999998,
+        43.708,
+        9.955999000000006
+      ],
+      "value": "DNP / RF match",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "C927",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        39.30000100000001,
+        6.906000000000006,
+        40.249999,
+        8.396
+      ],
+      "value": "DNP / RF match",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "C928",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.004999999999995,
+        9.037001000000004,
+        37.495000000000005,
+        9.986998999999997
+      ],
+      "value": "DNP / RF match",
+      "sheet": "/nrf_lte_rf/"
+    },
+    {
+      "ref": "C929",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        40.80199999999999,
+        10.425000999999995,
+        42.292,
+        11.374999000000003
+      ],
+      "value": "DNP / RF match",
+      "sheet": "/nrf_lte_rf/"
+    },
+    {
+      "ref": "C930",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.96600000000001,
+        19.902001,
+        38.45599999999999,
+        20.851999000000006
+      ],
+      "value": "10pF C0G",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "C931",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        35.666000999999994,
+        27.709999999999994,
+        36.61599899999999,
+        29.19999999999999
+      ],
+      "value": "10pF C0G",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "C932",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        35.126000000000005,
+        19.902001,
+        36.616000000000014,
+        20.851999000000006
+      ],
+      "value": "10pF C0G",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "C933",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        41.133999999999986,
+        20.857,
+        42.10400000000001,
+        22.727000000000004
+      ],
+      "value": "1uF 10V / ST bypass",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "D501",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        42.32300000000001,
+        31.426999999999992,
+        44.673,
+        35.87700000000001
+      ],
+      "value": "BAT54H,115",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "D502",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.364000000000004,
+        36.12700000000001,
+        35.81399999999999,
+        38.477000000000004
+      ],
+      "value": "BAT54H,115",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "D901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        40.343999999999994,
+        6.546999999999997,
+        41.644000000000005,
+        8.247
+      ],
+      "value": "TPD1E01B04DPYR",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "FB901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        34.69900000000001,
+        17.430000000000007,
+        37.44900000000001,
+        18.879999999999995
+      ],
+      "value": "22R@100MHz 6A 8mR",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "J1",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        12.069999999999993,
+        31.00200000000001,
+        16.069999999999993,
+        38.00200000000001
+      ],
+      "value": "5V charging contacts REVIEW",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "J1401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        107.725,
+        98.17500000000001,
+        112.275,
+        99.82499999999999
+      ],
+      "value": "Lead3 / lead height and strain relief pending",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "J1402",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        117.475,
+        98.17500000000001,
+        120.525,
+        99.82499999999999
+      ],
+      "value": "EdgeLoop2 / lead height and strain relief pending",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "J1702",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        298.975,
+        -67.025,
+        301.025,
+        -60.475
+      ],
+      "value": "MOVING interface reservation",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "J1901",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        34.900000000000006,
+        3.0999999999999943,
+        43.25,
+        4.950000000000003
+      ],
+      "value": "16pad HEALTH HOST / static flex unqualified",
+      "sheet": "/Health host interface/"
+    },
+    {
+      "ref": "J2",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.032765000000012,
+        21.450000000000003,
+        34.082764999999995,
+        25.974999999999994
+      ],
+      "value": "Protected battery flex lap REVIEW",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "J201",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        28.151999999999987,
+        26.177000000000007,
+        32.24199999999999,
+        28.997000000000014
+      ],
+      "value": "6 service pads / custom fixture REVIEW",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "J901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        41.647999999999996,
+        4.001999999999995,
+        44.84800000000001,
+        9.001999999999995
+      ],
+      "value": "20449-001E-03",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "J902",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        37.59800000000001,
+        8.400000000000006,
+        40.798,
+        13.400000000000006
+      ],
+      "value": "20449-001E-03",
+      "sheet": "/nrf_lte_rf/"
+    },
+    {
+      "ref": "L1",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.531000000000006,
+        34.68799999999999,
+        40.730999999999995,
+        38.587999999999994
+      ],
+      "value": "1uH XGL3512-102MEC",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "L1401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        72.725,
+        43.92500000000001,
+        75.275,
+        46.07499999999999
+      ],
+      "value": "0.47uH DFE201612E / LAND NOT QUALIFIED",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "L2",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        5.8559999999999945,
+        31.227000000000004,
+        8.605999999999995,
+        34.577
+      ],
+      "value": "0.47uH DFE252012F-R47M=P2",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "L3",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        37.879999999999995,
+        29.22999999999999,
+        40.83000000000001,
+        31.580000000000013
+      ],
+      "value": "2.2uH DFE201612E-2R2M=P2",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "L901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        37.66900000000001,
+        2.5079999999999956,
+        39.57900000000001,
+        3.4980000000000047
+      ],
+      "value": "9.1nH 5%",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "LS401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        5.099999999999994,
+        31.0,
+        18.099999999999994,
+        39.0
+      ],
+      "value": "AS01208MS-SC12-WP-R",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "M501",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        2.0019999999999953,
+        31.078000000000003,
+        5.852000000000004,
+        35.928
+      ],
+      "value": "307-105 / L",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "M502",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        40.00200000000001,
+        16.001999999999995,
+        43.852000000000004,
+        20.852000000000004
+      ],
+      "value": "307-105 / R",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "Q1",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.72399999999999,
+        31.426999999999992,
+        40.17400000000001,
+        35.33699999999999
+      ],
+      "value": "2N7002",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "Q1201",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        79.125,
+        25.049999999999997,
+        80.875,
+        26.950000000000003
+      ],
+      "value": "SSM3K15AMFV / CONDITIONAL",
+      "sheet": "/USB VBUS detect/"
+    },
+    {
+      "ref": "Q501",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        35.80699999999999,
+        7.057000000000002,
+        39.71700000000001,
+        10.507000000000005
+      ],
+      "value": "PMV20XNER",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "Q502",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        6.055999999999997,
+        34.855999999999995,
+        9.506,
+        38.76599999999999
+      ],
+      "value": "PMV20XNER",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "Q901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -2.9549999999999983,
+        -28.724999999999994,
+        0.9549999999999983,
+        -25.275000000000006
+      ],
+      "value": "PMV20XNER",
+      "sheet": "/nrf_reset/"
+    },
+    {
+      "ref": "R1",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        30.363,
+        23.635000000000005,
+        31.263000000000005,
+        25.034999999999997
+      ],
+      "value": "3.01k 1%",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R10",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        25.090999999999994,
+        24.650999999999996,
+        26.491,
+        25.551000000000002
+      ],
+      "value": "100k",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "R107",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        39.595,
+        10.510999999999996,
+        40.495000000000005,
+        11.911000000000001
+      ],
+      "value": "100k",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "R11",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.004999999999995,
+        13.281999999999996,
+        37.91499999999999,
+        14.272000000000006
+      ],
+      "value": "100R",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "R111",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        39.721000000000004,
+        7.057998999999995,
+        41.12100000000001,
+        7.957999000000001
+      ],
+      "value": "100k",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "R114",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        29.960000000000008,
+        37.101,
+        31.360000000000014,
+        38.001000000000005
+      ],
+      "value": "10k",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "R12",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        36.84,
+        10.417000000000002,
+        38.24000000000001,
+        11.316999999999993
+      ],
+      "value": "100k",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "R1201",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        82.04499999999999,
+        25.504999999999995,
+        83.95500000000001,
+        26.495000000000005
+      ],
+      "value": "33k 1% / VBUS gate series",
+      "sheet": "/USB VBUS detect/"
+    },
+    {
+      "ref": "R1202",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        85.04499999999999,
+        25.504999999999995,
+        86.95500000000001,
+        26.495000000000005
+      ],
+      "value": "100k 1% / gate pulldown",
+      "sheet": "/USB VBUS detect/"
+    },
+    {
+      "ref": "R1203",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        88.04499999999999,
+        25.504999999999995,
+        89.95500000000001,
+        26.495000000000005
+      ],
+      "value": "47k 1% / sense pullup",
+      "sheet": "/USB VBUS detect/"
+    },
+    {
+      "ref": "R13",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        30.363,
+        21.126999999999995,
+        31.763000000000005,
+        22.027
+      ],
+      "value": "10k",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "R14",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        40.83500000000001,
+        31.245000000000005,
+        42.235000000000014,
+        32.14500000000001
+      ],
+      "value": "267k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R1401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.275,
+        44.625,
+        119.725,
+        45.375
+      ],
+      "value": "665k 0.1%",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1402",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.275,
+        44.625,
+        128.725,
+        45.375
+      ],
+      "value": "8.45k 0.1%",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1403",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.275,
+        53.625,
+        65.725,
+        54.375
+      ],
+      "value": "91k 0.1%",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1404",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.275,
+        53.625,
+        74.725,
+        54.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1405",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.275,
+        53.625,
+        119.725,
+        54.375
+      ],
+      "value": "100R QOD",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1406",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        126.29499999999999,
+        53.025000000000006,
+        129.705,
+        54.974999999999994
+      ],
+      "value": "50mR 1% >=0.25W / Kelvin",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1407",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.275,
+        62.625,
+        65.725,
+        63.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "R1408",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        100.275,
+        71.625,
+        101.725,
+        72.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1409",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        109.275,
+        71.625,
+        110.725,
+        72.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1410",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.275,
+        71.625,
+        119.725,
+        72.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1411",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.275,
+        71.625,
+        128.725,
+        72.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1412",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.275,
+        80.625,
+        65.725,
+        81.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1413",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.275,
+        80.625,
+        74.725,
+        81.375
+      ],
+      "value": "100R",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1414",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        82.275,
+        80.625,
+        83.725,
+        81.375
+      ],
+      "value": "10k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1415",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        91.275,
+        80.625,
+        92.725,
+        81.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "R1416",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.275,
+        89.625,
+        65.725,
+        90.375
+      ],
+      "value": "4.99k 0.1% / provisional 0.3992A",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1417",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.275,
+        89.625,
+        74.725,
+        90.375
+      ],
+      "value": "10k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1418",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        82.275,
+        89.625,
+        83.725,
+        90.375
+      ],
+      "value": "10k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1419",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        91.275,
+        89.625,
+        92.725,
+        90.375
+      ],
+      "value": "100k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1420",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        100.275,
+        89.625,
+        101.725,
+        90.375
+      ],
+      "value": "100k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1421",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        109.275,
+        89.625,
+        110.725,
+        90.375
+      ],
+      "value": "100k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1422",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        118.275,
+        89.625,
+        119.725,
+        90.375
+      ],
+      "value": "100k 0.1%",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "R1423",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        100.275,
+        98.625,
+        101.725,
+        99.375
+      ],
+      "value": "100k",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "R1424",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        127.275,
+        98.625,
+        128.725,
+        99.375
+      ],
+      "value": "1M / no valid sample when isolation off",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "R1425",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        64.275,
+        107.625,
+        65.725,
+        108.375
+      ],
+      "value": "1M / no valid sample when isolation off",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "R1426",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        73.275,
+        107.625,
+        74.725,
+        108.375
+      ],
+      "value": "1M / no valid sample when isolation off",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "R15",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        9.510000000000005,
+        34.855999999999995,
+        10.409999999999997,
+        36.256
+      ],
+      "value": "4.7k",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R16",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        35.81899899999999,
+        36.90199999999999,
+        36.718999,
+        38.30199999999999
+      ],
+      "value": "4.7k",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R17",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        29.05600000000001,
+        37.101,
+        29.95599999999999,
+        38.501000000000005
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R1701",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        307.335,
+        -66.485,
+        308.665,
+        -65.515
+      ],
+      "value": "100k",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1703",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        315.335,
+        -66.485,
+        316.665,
+        -65.515
+      ],
+      "value": "33R",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1704",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        323.335,
+        -66.485,
+        324.665,
+        -65.515
+      ],
+      "value": "33R",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1705",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        331.335,
+        -66.485,
+        332.665,
+        -65.515
+      ],
+      "value": "100k",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1706",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        299.335,
+        -52.485,
+        300.665,
+        -51.515
+      ],
+      "value": "100k",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1707",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        307.335,
+        -52.485,
+        308.665,
+        -51.515
+      ],
+      "value": "100k",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1708",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        315.335,
+        -52.485,
+        316.665,
+        -51.515
+      ],
+      "value": "100k",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1709",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        323.335,
+        -52.485,
+        324.665,
+        -51.515
+      ],
+      "value": "2.21k 1% / provisional ILIM",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1710",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        331.335,
+        -52.485,
+        332.665,
+        -51.515
+      ],
+      "value": "100k / fault pullup",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1711",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        299.335,
+        -38.485,
+        300.665,
+        -37.515
+      ],
+      "value": "100k / READY pullup",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1712",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        307.335,
+        -38.485,
+        308.665,
+        -37.515
+      ],
+      "value": "1k / provisional MR pulldown",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1721",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        299.335,
+        -24.485,
+        300.665,
+        -23.515
+      ],
+      "value": "10k 1% / ADC ratio calibration required",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1722",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        307.335,
+        -24.485,
+        308.665,
+        -23.515
+      ],
+      "value": "10k 1% / ADC ratio calibration required",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1723",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        315.335,
+        -24.485,
+        316.665,
+        -23.515
+      ],
+      "value": "10k 1% / ADC ratio calibration required",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R1724",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        323.335,
+        -24.485,
+        324.665,
+        -23.515
+      ],
+      "value": "10k 1% / ADC ratio calibration required",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "R18",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        26.876000000000005,
+        30.195999999999998,
+        28.27600000000001,
+        31.096000000000004
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R19",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        39.257000000000005,
+        21.126999999999995,
+        40.65700000000001,
+        22.027
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R2",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        9.709999999999994,
+        31.00299899999999,
+        11.11,
+        31.902998999999994
+      ],
+      "value": "5.23k 1%",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R20",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        143.3,
+        28.55000000000001,
+        144.7,
+        29.44999999999999
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R201",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.989000000000004,
+        22.031000000000006,
+        32.88900000000001,
+        23.430999999999997
+      ],
+      "value": "10k",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "R202",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        44.054,
+        20.855999999999995,
+        44.95400000000001,
+        22.256
+      ],
+      "value": "10k",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "R203",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        11.114000000000004,
+        31.00200000000001,
+        12.513999999999996,
+        31.901999999999987
+      ],
+      "value": "10k",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "R206",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        23.001999999999995,
+        6.109999999999999,
+        23.902,
+        7.510000000000005
+      ],
+      "value": "100k",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "R209",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        26.876000000000005,
+        31.099999999999994,
+        28.27600000000001,
+        32.0
+      ],
+      "value": "10k",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R21",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        21.930000000000007,
+        37.50999999999999,
+        22.83,
+        38.91
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R210",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.766999999999996,
+        21.126999999999995,
+        33.167,
+        22.027
+      ],
+      "value": "10k",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R211",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        155.045,
+        28.504999999999995,
+        156.95499999999998,
+        29.495000000000005
+      ],
+      "value": "22R",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R212",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        29.55600000000001,
+        25.281000000000006,
+        31.466000000000008,
+        26.271
+      ],
+      "value": "22R",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R22",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        35.792,
+        25.83,
+        36.69200000000001,
+        27.230000000000004
+      ],
+      "value": "47k 1%",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "R230",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        167.04500000000002,
+        28.504999999999995,
+        168.95499999999998,
+        29.495000000000005
+      ],
+      "value": "330R 1%",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R231",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        27.379999999999995,
+        25.819999999999993,
+        28.370000000000005,
+        27.730000000000004
+      ],
+      "value": "330R 1%",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "R3",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        13.921999999999997,
+        31.00299899999999,
+        15.322000000000003,
+        31.902998999999994
+      ],
+      "value": "30.1k 1%",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R4",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.151999999999987,
+        25.281000000000006,
+        29.551999999999992,
+        26.180999999999997
+      ],
+      "value": "100k",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R401",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        43.90100000000001,
+        25.86,
+        44.80099999999999,
+        27.260000000000005
+      ],
+      "value": "2k",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "R403",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        29.789999999999992,
+        19.83,
+        31.69999999999999,
+        20.819999999999993
+      ],
+      "value": "33R",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "R404",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        2.0019999999999953,
+        35.855999999999995,
+        3.912000000000006,
+        36.846000000000004
+      ],
+      "value": "33R",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "R405",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        41.58000000000001,
+        36.90199999999999,
+        42.56999999999999,
+        38.81200000000001
+      ],
+      "value": "33R",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "R5",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        2.906000000000006,
+        35.596000000000004,
+        4.8160000000000025,
+        36.58600000000001
+      ],
+      "value": "0R ARM / DNP",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R501",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        59.04499999999999,
+        40.504999999999995,
+        60.95500000000001,
+        41.495000000000005
+      ],
+      "value": "330R",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "R502",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        27.596000000000004,
+        6.596000000000004,
+        28.99600000000001,
+        7.495999999999995
+      ],
+      "value": "30.1k 0.5%",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "R503",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        71.04499999999999,
+        40.504999999999995,
+        72.95500000000001,
+        41.495000000000005
+      ],
+      "value": "330R",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "R504",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        25.896,
+        33.21000000000001,
+        26.796000000000006,
+        34.610000000000014
+      ],
+      "value": "30.1k 0.5%",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "R6",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        37.68100000000001,
+        10.510999999999996,
+        39.59100000000001,
+        11.501000000000005
+      ],
+      "value": "100R",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R7",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.151999999999987,
+        37.101,
+        29.051999999999992,
+        38.501000000000005
+      ],
+      "value": "100k",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R8",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        39.721000000000004,
+        8.935000000000002,
+        40.62100000000001,
+        10.334999999999994
+      ],
+      "value": "10k",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R9",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        9.510000000000005,
+        36.75999999999999,
+        10.909999999999997,
+        37.66
+      ],
+      "value": "10k",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "R901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -9.745000000000005,
+        -48.474999,
+        -8.254999999999995,
+        -47.525001
+      ],
+      "value": "10k 5%",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "R902",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        7.2549999999999955,
+        -44.474999,
+        8.745000000000005,
+        -43.525001
+      ],
+      "value": "71.5k 0.5%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R903",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        10.254999999999995,
+        -44.474999,
+        11.745000000000005,
+        -43.525001
+      ],
+      "value": "10k 0.5%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R904",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        13.254999999999995,
+        -44.474999,
+        14.745000000000005,
+        -43.525001
+      ],
+      "value": "10k 1%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R905",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        16.254999999999995,
+        -44.474999,
+        17.745000000000005,
+        -43.525001
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R906",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        19.254999999999995,
+        -44.474999,
+        20.745000000000005,
+        -43.525001
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R907",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -9.745000000000005,
+        -24.474998999999997,
+        -8.254999999999995,
+        -23.525001000000003
+      ],
+      "value": "1k 1%",
+      "sheet": "/nrf_reset/"
+    },
+    {
+      "ref": "R908",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -6.7450000000000045,
+        -24.474998999999997,
+        -5.2549999999999955,
+        -23.525001000000003
+      ],
+      "value": "330R 1%",
+      "sheet": "/nrf_reset/"
+    },
+    {
+      "ref": "R909",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        -3.7450000000000045,
+        -24.474998999999997,
+        -2.2549999999999955,
+        -23.525001000000003
+      ],
+      "value": "30.1k 0.5%",
+      "sheet": "/nrf_reset/"
+    },
+    {
+      "ref": "R912",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        13.254999999999995,
+        -30.474998999999997,
+        14.745000000000005,
+        -29.525001000000003
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "R913",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        16.254999999999995,
+        -30.474998999999997,
+        17.745000000000005,
+        -29.525001000000003
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "R914",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        7.2549999999999955,
+        -41.474999,
+        8.745000000000005,
+        -40.525001
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "R915",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        25.254999999999995,
+        -41.474999,
+        26.745000000000005,
+        -40.525001
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "R916",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        28.254999999999995,
+        -41.474999,
+        29.745000000000005,
+        -40.525001
+      ],
+      "value": "100R 1%",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "R917",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        31.254999999999995,
+        -41.474999,
+        32.745000000000005,
+        -40.525001
+      ],
+      "value": "100k 1%",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "R918",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        40.153999999999996,
+        5.593001000000001,
+        41.644000000000005,
+        6.542998999999995
+      ],
+      "value": "0R / tune with antenna",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "R919",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.10400000000001,
+        9.991000999999997,
+        37.593999999999994,
+        10.940999000000005
+      ],
+      "value": "0R / tune with antenna",
+      "sheet": "/nrf_lte_rf/"
+    },
+    {
+      "ref": "R920",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        24.254999999999995,
+        -29.474998999999997,
+        25.745000000000005,
+        -28.525001000000003
+      ],
+      "value": "0R",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "R921",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        27.254999999999995,
+        -29.474998999999997,
+        28.745000000000005,
+        -28.525001000000003
+      ],
+      "value": "0R",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "R922",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        30.254999999999995,
+        -29.474998999999997,
+        31.745000000000005,
+        -28.525001000000003
+      ],
+      "value": "0R",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "R923",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        27.254999999999995,
+        -26.474998999999997,
+        28.745000000000005,
+        -25.525001000000003
+      ],
+      "value": "20k 1%",
+      "sheet": "/nrf_esim/"
+    },
+    {
+      "ref": "RN101",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        50.0,
+        -2.700000000000003,
+        52.0,
+        -1.2999999999999972
+      ],
+      "value": "4x100k 5% EXB18V104JX",
+      "sheet": "/isolated-bias-arrays/"
+    },
+    {
+      "ref": "RN102",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        53.0,
+        -2.700000000000003,
+        55.0,
+        -1.2999999999999972
+      ],
+      "value": "4x100k 5% EXB18V104JX",
+      "sheet": "/isolated-bias-arrays/"
+    },
+    {
+      "ref": "SW1",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        18.102000000000004,
+        31.00200000000001,
+        22.852000000000004,
+        34.25200000000001
+      ],
+      "value": "B3U-1000P / Ship wake",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "SW201",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        18.775000000000006,
+        34.375,
+        21.224999999999994,
+        38.125
+      ],
+      "value": "EVPBB1AAE000 / Read",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "SW202",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        23.325000000000003,
+        17.775000000000006,
+        27.075000000000003,
+        20.224999999999994
+      ],
+      "value": "EVPBB1AAE000 / Stop",
+      "sheet": "/service_and_rf/"
+    },
+    {
+      "ref": "TP1101",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        86.975,
+        16.974999999999994,
+        89.025,
+        19.025000000000006
+      ],
+      "value": "HOST_SWDIO / FIXTURE REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "TP1102",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        89.975,
+        16.974999999999994,
+        92.025,
+        19.025000000000006
+      ],
+      "value": "HOST_SWCLK / FIXTURE REVIEW",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "TP901",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        23.227000000000004,
+        2.227000000000004,
+        24.777,
+        3.777000000000001
+      ],
+      "value": "NRF_SWDCLK",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "TP902",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        25.227000000000004,
+        2.227000000000004,
+        26.777,
+        3.777000000000001
+      ],
+      "value": "NRF_SWDIO",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "TP903",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        27.227000000000004,
+        2.227000000000004,
+        28.776999999999987,
+        3.777000000000001
+      ],
+      "value": "NRF_RESET_OD",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "TP904",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        29.227000000000004,
+        2.227000000000004,
+        30.776999999999987,
+        3.777000000000001
+      ],
+      "value": "NRF_GPIO_3V3",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "TP905",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        31.227000000000004,
+        2.227000000000004,
+        32.77699999999999,
+        3.777000000000001
+      ],
+      "value": "GND",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "TP906",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        33.227000000000004,
+        2.227000000000004,
+        34.77699999999999,
+        3.777000000000001
+      ],
+      "value": "NRF_VDD",
+      "sheet": "/nrf_debug/"
+    },
+    {
+      "ref": "U1",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        32.57599999999999,
+        34.143,
+        36.52600000000001,
+        37.69300000000001
+      ],
+      "value": "BQ25628RYKR",
+      "sheet": "/power_charger/"
+    },
+    {
+      "ref": "U101",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        24.001999999999995,
+        20.604,
+        26.762,
+        23.364000000000004
+      ],
+      "value": "PCAL6416AEX1Z",
+      "sheet": "/control_rehber-v10-control/"
+    },
+    {
+      "ref": "U1401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        63.525000000000006,
+        43.17500000000001,
+        66.475,
+        46.82499999999999
+      ],
+      "value": "TPS63802_DLA / CONDITIONAL",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "U1402",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        80.92500000000001,
+        52.275000000000006,
+        85.07499999999999,
+        55.724999999999994
+      ],
+      "value": "TPS22918_DBV / CONDITIONAL",
+      "sheet": "/lid_supply/"
+    },
+    {
+      "ref": "U1403",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        72.025,
+        61.17500000000001,
+        75.975,
+        64.82499999999999
+      ],
+      "value": "TPS3431_DRB / CONDITIONAL",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "U1404",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        81.375,
+        61.57499999999999,
+        84.625,
+        64.42500000000001
+      ],
+      "value": "SN74LVC1G11_DCK / CONDITIONAL",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "U1405",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        90.375,
+        61.57499999999999,
+        93.625,
+        64.42500000000001
+      ],
+      "value": "SN74LVC1G08_DCK / CONDITIONAL",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "U1406",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        98.695,
+        61.724999999999994,
+        103.305,
+        64.275
+      ],
+      "value": "SN74LVC1G74_DCU / CONDITIONAL",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "U1407",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        108.375,
+        61.57499999999999,
+        111.625,
+        64.42500000000001
+      ],
+      "value": "SN74LVC1G125_DCK / CONDITIONAL",
+      "sheet": "/lid_interlock/"
+    },
+    {
+      "ref": "U1408",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        97.79499999999999,
+        79.225,
+        104.20500000000001,
+        82.775
+      ],
+      "value": "INA301A1_DGK / CONDITIONAL",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "U1409",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        107.92500000000001,
+        79.275,
+        112.07499999999999,
+        82.725
+      ],
+      "value": "TMAG5273A1_DBV / CONDITIONAL",
+      "sheet": "/lid_sense/"
+    },
+    {
+      "ref": "U1410",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        81.42500000000001,
+        97.07499999999999,
+        84.525,
+        100.92500000000001
+      ],
+      "value": "TMUX1511_RSV / CONDITIONAL",
+      "sheet": "/lid_adc_isolation/"
+    },
+    {
+      "ref": "U1601",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        224.325,
+        44.07499999999999,
+        225.675,
+        45.92500000000001
+      ],
+      "value": "TMAG3001A1YBGR / CONDITIONAL",
+      "sheet": "/Independent input Hall sensors/"
+    },
+    {
+      "ref": "U1602",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        229.325,
+        44.07499999999999,
+        230.675,
+        45.92500000000001
+      ],
+      "value": "TMAG3001A1YBGR / CONDITIONAL",
+      "sheet": "/Independent input Hall sensors/"
+    },
+    {
+      "ref": "U1701",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        315.325,
+        -38.875,
+        316.675,
+        -37.125
+      ],
+      "value": "TPS22950YBHR",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "U1702",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        323.075,
+        -39.4,
+        324.925,
+        -36.6
+      ],
+      "value": "TXU0202DTTR",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "U1703",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        330.775,
+        -39.075,
+        333.225,
+        -36.925
+      ],
+      "value": "TPS3703A5330DSER",
+      "sheet": "/Serial camera bridge host candidate/"
+    },
+    {
+      "ref": "U2",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        8.619,
+        32.8245,
+        10.543000000000006,
+        35.65950000000001
+      ],
+      "value": "TPS63811YFFR",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "U201",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        75.62,
+        1.7399999999999949,
+        80.38,
+        6.260000000000005
+      ],
+      "value": "STM32U575OIY6Q / CONDITIONAL",
+      "sheet": "/mcu_core/"
+    },
+    {
+      "ref": "U202",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        113.55000000000001,
+        58.69999999999999,
+        116.44999999999999,
+        61.30000000000001
+      ],
+      "value": "TPS3808G33DRVR",
+      "sheet": "/reset_and_clock/"
+    },
+    {
+      "ref": "U3",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        37.91999999999999,
+        11.822000000000003,
+        40.120000000000005,
+        14.272000000000006
+      ],
+      "value": "TPS22992RXPR",
+      "sheet": "/power_modem_rail/"
+    },
+    {
+      "ref": "U4",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        40.849999999999994,
+        28.689999999999998,
+        43.30000000000001,
+        31.24000000000001
+      ],
+      "value": "TPS62840DLCR",
+      "sheet": "/power_logic_and_sense/"
+    },
+    {
+      "ref": "U401",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        113.994,
+        89.03899999999999,
+        116.006,
+        90.96100000000001
+      ],
+      "value": "MAX98357AEWL+T",
+      "sheet": "/audio_speech/"
+    },
+    {
+      "ref": "U501",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        17.644000000000005,
+        31.951999999999998,
+        19.513999999999996,
+        33.50200000000001
+      ],
+      "value": "TPS7A0230PDQNR",
+      "sheet": "/haptic_motors/"
+    },
+    {
+      "ref": "U901",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        24.301000000000002,
+        4.695999999999998,
+        36.001000000000005,
+        17.396
+      ],
+      "value": "nRF9151-LACA / revision TBD",
+      "sheet": "/nrf_module/"
+    },
+    {
+      "ref": "U902",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        8.549999999999997,
+        -49.3,
+        11.450000000000003,
+        -46.7
+      ],
+      "value": "TPS3808G01DRVR",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "U903",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        13.625,
+        -49.1,
+        16.375,
+        -46.9
+      ],
+      "value": "SN74AUP1G17DRLR",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "U904",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        18.900000000000006,
+        -49.225,
+        21.099999999999994,
+        -46.775
+      ],
+      "value": "TPS22992RXPR",
+      "sheet": "/nrf_sequencer/"
+    },
+    {
+      "ref": "U905",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        9.075000000000003,
+        -35.400000000000006,
+        10.924999999999997,
+        -32.599999999999994
+      ],
+      "value": "TXU0202DTTR",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "U906",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        16.075000000000003,
+        -35.400000000000006,
+        17.924999999999997,
+        -32.599999999999994
+      ],
+      "value": "TXU0202DTTR",
+      "sheet": "/nrf_uart/"
+    },
+    {
+      "ref": "U907",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        36.67400000000001,
+        3.5019999999999953,
+        40.07400000000001,
+        6.902000000000001
+      ],
+      "value": "SKY65943-11",
+      "sheet": "/nrf_gnss_rf/"
+    },
+    {
+      "ref": "U908",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        27.064999999999998,
+        -48.775,
+        28.935000000000002,
+        -47.225
+      ],
+      "value": "TPS7A0218PDQNR",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "U909",
+      "face": "F",
+      "courtyard_body_XY_mm": [
+        34.224999999999994,
+        -48.925,
+        35.775000000000006,
+        -47.075
+      ],
+      "value": "TXU0101DTQR / LOAD AND ASSEMBLY TBD",
+      "sheet": "/nrf_gnss_power/"
+    },
+    {
+      "ref": "U910",
+      "face": "B",
+      "courtyard_body_XY_mm": [
+        34.50999999999999,
+        20.855999999999995,
+        40.360000000000014,
+        27.706000000000003
+      ],
+      "value": "ST4SIM-200M / provisioned SKU TBD",
+      "sheet": "/nrf_esim/"
+    }
+  ],
+  "ERC_errors": 0,
+  "ERC_warnings": 4,
+  "DRC_violations": 181,
+  "DRC_new_geometry_or_port_violations": 0,
+  "five_inherited_after_camera_migration_dangling_copper_warnings_retained": true,
+  "schematic_parity_violations": 0,
+  "native_unrouted_edges": 750,
+  "all_required_health_camera_functions_preserved_in_board_scoped_intent_graph": true,
+  "static_health_flex_and_full_body_fit_not_proven": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_health_host_main.py": "35d02ad67b9656ff602f271eaa9d199433b938376a4999002ff7c3435b4aba8a",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "scripts/build_health_host_main.py": "37babe10603e74b64c0d705df1e23d7a72a137ac2691771f2a98b5270b423495",
+    "hardware/v10/research/split-camera-main/netlist.xml": "390599c7bc3cd0375ff9c03067ee92c005b2a2040b9366a473d9192d963f27f1",
+    "hardware/v10/research/split-camera-main/rehber-v27-split-camera-main.kicad_pcb": "7b4aeb4bed30509fc82a005d672523545db65dca9db7b2cd6418c0878c624fbf",
+    "hardware/v10/research/split-camera-main/drc.json": "cb0912fd6e8891a3b0a9c17b3b27c3e0e95ee1b0bbb07fed1933eb31e164b323",
+    "hardware/v10/research/under-battery-health/netlist.xml": "9808a9423a5e42d0ca587e7a0acdbc302dd382206f4cc4af1ee8e1eddb956494",
+    "hardware/v10/research/under-battery-health/native-check.json": "35e04575a0a8d857b0cfbf8664cd6abcfeb68ff8d3470dd319378a6a1e9f041f",
+    "hardware/v10/research/compact-moving-camera/netlist.xml": "4811097e71ca9a80374ae3368ac068aa5acdf1aeb87403484d9c7d07989d9f8e"
+  },
+  "port_net_equivalence_mutation_cases": {
+    "different_net_pin_swaps_rejected": 113,
+    "same_net_pin_swaps_intentionally_net_equivalent": 7,
+    "single_unique_contact_opens_rejected": 10,
+    "single_duplicate_contact_opens_not_detectable_by_net_topology": 6
+  },
+  "port_topology_mutation_scope_not_contact_redundancy_current_return_or_parasitic_validation": true
+}

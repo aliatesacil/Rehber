@@ -1,0 +1,95 @@
+[
+  {
+    "ref": "U703",
+    "value": "TPS7A2015PDQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND",
+      "3": "CAM_CORE_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "1.5V external core candidate; P variant active discharge; current,thermal,ramps,module mode and connector still unqualified",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C707",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C708",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C709",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R701",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "13DQNR non-discharge variant:2.2uF*10k=22ms nominal; off dwell250ms candidate, not a measured discharge bound.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  }
+]

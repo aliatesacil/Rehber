@@ -1,0 +1,106 @@
+REHBER 47 x 41 x 9,85 mm — kamera/ses ve nRF9151 ortak uygulama profili
+2026-10-06; derleme ve deterministik test kanıtı, fiziksel cihaz testi değildir.
+
+GÜNCEL KAPSAM
+firmware/RehberV11Assistive/RehberV11Assistive.ino, önceki GPS/rota uygulamasına
+OV3660 kamera çekimini, MAX98357A WLP ses çıkışını ve çevrimdışı Türkçe kurulum
+bildirimini ekler. Tek TCA9539 sahibi radyo, kamera ve amplifikatör çıkışlarını
+aynı gölge kayıt ve geri okuma denetimiyle yönetir. Önceki RehberV11Navigation
+ve Nordic RehberNrf91Nav kaynakları/ikili dosyaları değiştirilmedi.
+
+Eşleşen Nordic hedefi:
+release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-combined.hex
+Yeni ESP32 hedefi:
+release/firmware/nrf9151-peripherals/esp32/RehberV11Assistive.ino.merged.bin
+Bu dosyalar fiziksel karta yüklenmedi. Modem firmware'i, aktif eSIM profili,
+APN veya bulut kimlik bilgisi bu derlemeye eklenmez. Eski Quectel/UBX güç ve
+UART sürücüleri bu hedefe bağlanmaz.
+
+KOMUTLAR VE KULLANICI DAVRANIŞI
+USB CDC: g = GPS tanısı; v = kayıtlı rota; d = UART kapalı programlama güç modu;
+x/s = STOP; r = açık hata kurtarma isteği; ? = durum. Android H/F rota protokolü,
+NVS yaz/geri oku/CRC makbuzu korunur. Üç saniyelik READ, kayıtlı rotayı başlatır.
+
+c = yalnız JPEG çekim tanısı. Kamera güç sırasından sonra sensör kimliği okunur,
+1600x1200 JPEG alınır, ilk iki kare atılır; en fazla 512 KiB kopya PSRAM'de tutulur.
+Kamera kapanışı tamamlanınca yalnız bayt sayısı bildirilir. Fotoğraf otomatik
+olarak USB'ye, telefona veya internete gönderilmez. STOP/yeni çekim eski kopyayı
+serbest bırakır. En az 2 MiB PSRAM algılanmadan kamera işçisi başlatılmaz.
+
+a veya kısa READ = çevrimdışı Türkçe kurulum bildirimi. Bu aşamada hücresel OCR
+uygulamaya bağlanmadığından fotoğraf çekildi/okundu izlenimi verilmez. Mevcut
+Setup bildiriminin metni: "Yazı okuma kurulumu tamamlanmamış. Bağlantı ayarlarının
+yapılması gerekiyor." Ayarların yapılması tek başına yeterli değildir; Nordic
+LTE/TLS/OCR ve yanıt-ses akışı da yazılımda tamamlanmalıdır. c komutu son kullanıcı
+okuma akışı değil, fiziksel devreye alma için sınırlı sürücü tanısıdır.
+
+PAYLAŞILAN GÜÇ VE STOP
+NrfSystemController, dondurulmuş NrfBoardController radyo sıralamasını korur;
+denetleyici karşılaştırması, tek ek radyo başlatma koşulunu doğrular: kamera
+çıkışları güvenli 0x0008 durumunda ve AMP kapalı olmalıdır. Yalnız IOX bit0..4 ve
+bit6 çevre birimi API'sinden erişilebilir. Radyo Off değilken kamera/ses yazımı,
+kamera açıkken AMP etkinleştirme ve AMP açıkken kamera kontrolü reddedilir.
+Fiziksel voltaj/zamanlama yeterliliği bu mantık testinden çıkarılamaz.
+
+Normal STOP, önce yeni işleri engeller ve kamera işçisini iptal eder. SDK kamera
+DMA/deinit/SCCB temizliği işçiye aittir. Temizlik bitmeden kamera rayları kesilmez.
+İşçi tamamlandıktan sonra OV3660 için Core -> Analog -> IO ters sırası kullanılır.
+STOP, bir sonraki başlangıç basamağından önce işlenir; iptalden sonra ek kamera
+rayı açılmaz. I/O tamamlanma zamanının eski poll zamanıyla karıştırılmaması
+sıfır olmayan gecikmeli testlerde denetlenir.
+
+IOX/I2C hatasında SharedResetGuard, XCLK'yi durdurup işçiyi iptal eder; I2S DMA ve
+host çıkışlarını susturur. İşçi/DMA temizliği kanıtlanana kadar fiziksel IOX RESET
+LOW komutunu bekletir; bus yazımı, UART başlatma ve reset bırakma engellenir.
+Ana radyo güç kontrollerini erken kesmez. Tamamlanma sonrası reset uygulanır;
+otomatik tekrar yoktur, r ile sıralı kurtarma gerekir. DMA/SCCB temizliği başarısız
+veya belirsizse bekleme sürer ve yazılımsal kurtarma reddedilir. 12 saniyelik çekim
+süresi iptal isteği üretir; işçi temizliği için kanıtlanmış bir üst süre değildir.
+Fiziksel reset, kilitlenen işlemci veya ani besleme kaybı bu düzenekle çözülmüş
+sayılmaz. Bekletilen reset sırasında fiziksel kamera raylarının kapalı olduğu
+iddia edilmez.
+
+Ses kapanışında normal yol AMP'yi kapatır, ardından DMA/kuyruk temizlenir.
+Hatalı/erişilemeyen IOX yolunda önce host saatleri susturulur ve ortak reset
+koruması devreye girer. Yeni GPIO susturma kodu LOW ön yükler, çevre birimi
+bağlantısını ayırır ve pull-up açmadan çıkış yapılandırır. I2S temizlik hatası
+kilitlenir; ikinci kanal açılmaz. Konuşma sırasında IOX kayıtları 20 ms hedef
+aralıkla denetlenir. Bütün süreler prototip yazılım korumalarıdır; fiziksel gerçek
+zaman, iş parçacığı/I2C kilit gecikmesi veya akustik güvenlilik kanıtı değildir.
+
+DEVRE İLE BAĞLANTI
+Güncel 238 parçalı native KiCad adayının U201 simgesinden 18 GPIO/net bağı okunur.
+DVP: XCLK11, PCLK12, HREF13, VSYNC14, D0..D3=15..18, D4=21, D5=33,D6=34,D7=35.
+SCCB: ortak I2C0 GPIO5/6, OV3660 0x3C, 16 bit kayıt adresi; başka adres taranmaz.
+Güç: U701=TPS7A2018 (IO1.8V), U702=TPS7A2028 (Analog2.8V),
+U703=TPS7A2015 (Core1.5V). Derleme bunu REHBER_CAMERA_MODEL=3660 ve
+REHBER_CAMERA_CORE_MV=1500 ile kilitler. Kesin sensör modülü/sipariş kodu ve
+Molex FPC eşleşmesi henüz nitelendirilmemiştir.
+Ses: U401 MAX98357AEWL+T, I2S38/39/40; R403/R404/R405 üzerinden C1/C3/B1.
+REHBER_AUDIO_GAIN_DB=6, önceki WLP profilinin Q15=23197 sayısal telafisini kullanır.
+16 kHz mono PCM, standart stereo16 I2S'e kopyalanır; boş kuyruk eski veriyi yinelemez.
+Gerçek hoparlör düzeyi, anlaşılabilirlik, saat ve kesilme davranışı ölçülmedi.
+
+DOĞRULAMA / YENİDEN ÜRETİM
+python3 scripts/build_v11_peripherals.py
+source scripts/env.sh
+python3 scripts/check_v11_peripherals.py
+python3 scripts/validate_v11_peripherals.py
+
+602 önceki radyo/probe senaryosu yeni controller sınıfında yeniden çalıştırılır.
+397 yeni ortak güç/kamera oturumu denetimi; tüm 130 başlangıç iptal noktasında
+rayların tekrar açılmaması için 1000'er adımlık ek gözlem; 24 kamera/SCCB ve
+20 I2S sürücü senaryosu; gerçek yeni sketch üzerinde 32 bütünleşik denetim vardır.
+ASan+UBSan kullanılır; sandbox içinde LeakSanitizer kapalıdır. ESP32-S3 gerçek
+Arduino 3.3.2 / IDF5.5 derlemesi, OV3660/SCCB ve Helix bağlantıları, QSPI PSRAM,
+8MB flash başlıkları ve birleşik imaj bölümleri kontrol edilir. Host testlerinde
+SDK/GPIO/NVS/UART/MP3 çözümü modellenir; bu donanım çalışması değildir.
+
+DEVAM EDEN İŞ
+Nordic LTE kayıt/veri/TLS/OCR aktarımı ve ESP32 istemcisi; saat ve CA doğrulama
+politikası; gerçek iki basışlı READ/yöneltme/çekim/yanıt-konuşma akışı; düşük güç
+zamanlaması açık. IMEI/operatör kabulü ve eSIM profil yüklemesi doğrulanmadı.
+47x41x9.85 mm, tek geniş asimetrik kordon ve toka dahil <=60 g hedefleri korunur.
+Bu yazılım çalışması, 238 parçanın tam sığdığını veya PCB'nin üretime hazır olduğunu
+göstermez: güncel ana kart 0 yol, 499 bağlantısız öğe ve 185 DRC bulgusu içerir;
+tam yerleşim araması UNKNOWN'dır. Pil ömrü ve toplam ağırlık ölçülmedi.

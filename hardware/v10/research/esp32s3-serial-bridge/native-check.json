@@ -1,0 +1,76 @@
+{
+  "status": "PASS_XTENSA_UART1_ISR_SAME_CORE_MEMW_CAPTURE_AND_ESP_IMAGE_AUDIT",
+  "native_application_BIN_bytes": 353616,
+  "ELF_machine": 94,
+  "ESP_image_chip_ID": 9,
+  "image_checksum_and_validation_hash_valid": true,
+  "merged_app_identical": true,
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 2031616
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 2097152,
+      "size": 2031616
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "size": 65536
+    }
+  ],
+  "native_calls_to_actual_SDK_camera": true,
+  "global_DRAM_data_and_bss_bytes": 53320,
+  "SDK_dynamic_DMA_frame_task_heap_not_budgeted": true,
+  "four_ISR_blocks_MEMW_and_no_std_atomic_helpers": [
+    "rehber::bridge::EspUart::irq()",
+    "rehber::bridge::BridgeRuntime<rehber::bridge::EspCameraBackend, rehber::bridge::EspUart>::rxFromIsr(unsigned char, unsigned long)",
+    "rehber::bridge::BridgeRuntime<rehber::bridge::EspCameraBackend, rehber::bridge::EspUart>::faultFromIsr()",
+    "rehber::bridge::BridgeRuntime<rehber::bridge::EspCameraBackend, rehber::bridge::EspUart>::txFromIsr(unsigned char&)"
+  ],
+  "same_core_required_core1": true,
+  "camera_worker_core0": true,
+  "TX_pad_low_requested_not_physically_acknowledged": true,
+  "camera_headers_byte_identical_to_parent": true,
+  "native_bridge_session_and_UART1_bound": true,
+  "UART1_candidate_TX_RX_GPIO": [
+    38,
+    39
+  ],
+  "UART1_baud": 2000000,
+  "stock_UART_driver_install_not_linked": true,
+  "RX_ISR_timestamp_bias_ms": 2,
+  "physical_latency_qualified": false,
+  "default_UART_closed": true,
+  "default_no_camera_pins_or_qualifications": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_esp32s3_serial_bridge.py": "1137e280160b1083dd133230b29e0a6e04be87f2a23e507cd300a691a66784f4",
+    "firmware/esp32/RehberCameraBridge/CameraSource.h": "1d515577ad3ef9213182dc3509250a42cbfe9b350d6a443453b52818d7eee781",
+    "firmware/esp32/RehberCameraBridge/EspCameraBackend.h": "1d85a5fad16f6cbef5e593d72bac0ecec1954efa1360c6ddbbe357fa263d3ca1"
+  }
+}

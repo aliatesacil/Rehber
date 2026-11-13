@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-06",
+  "scope": "Architecture leads, no electrical substitution",
+  "modem_keepout": {
+    "source": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "page_1based": 59,
+    "printed_page": 58,
+    "same_face_clearance_mm": 3,
+    "source_purpose": "soldering quality and maintenance",
+    "decision": "Retain; no unqualified smaller courtyard credited."
+  },
+  "nRF93M1": {
+    "source": "https://www.nordicsemi.com/Products/nRF93M1",
+    "package_mm": [
+      15.8,
+      17.7,
+      2.4
+    ],
+    "supply_V": [
+      3.3,
+      4.5
+    ],
+    "location_types": [
+      "Wi-Fi scan",
+      "cell location"
+    ],
+    "independent_GNSS_integrated": false,
+    "decision": "No footprint reduction relative to EG800Q. Different4.5Vceiling is a potential power-architecture lead, not a qualified direct-battery replacement;3.3Vfloor, all load transients, SYS supply behavior, AT/API changes and RF remain."
+  },
+  "ST4SIM300M": {
+    "source": "https://www.st.com/resource/en/data_brief/st4sim-300m.pdf",
+    "revision": "DB5207 Rev5 January2026",
+    "numeric_tables_read": [
+      8,
+      9,
+      13
+    ],
+    "manufacturer_pin_orientation_visually_verified": false,
+    "conditional_topology_coupon": "esim-escape-review.kicad_pcb",
+    "exact_WLCSP_order_code": null,
+    "unused_pin_state_qualified": false
+  },
+  "mainboard_changed": false,
+  "full_fit_proven": false,
+  "physical_test": false
+}

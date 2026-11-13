@@ -1,0 +1,133 @@
+{
+ "status": "V73_POC_PRINT_CHECK",
+ "all_ok": true,
+ "parts": [
+  {
+   "part": "base",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 22.78,
+   "petg_g": 28.9,
+   "size_mm": [
+    80.0,
+    63.0,
+    26.4
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 4500.7,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 12,
+   "widest_bridge_mm": 4.5,
+   "ok": true
+  },
+  {
+   "part": "lid-dev",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 4.34,
+   "petg_g": 5.5,
+   "size_mm": [
+    70.0,
+    63.0,
+    4.2
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 2597.6,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "ok": true
+  },
+  {
+   "part": "lid-closed",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 5.8,
+   "petg_g": 7.4,
+   "size_mm": [
+    70.0,
+    63.0,
+    4.2
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 3516.6,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "ok": true
+  },
+  {
+   "part": "hood",
+   "copies": 2,
+   "watertight": true,
+   "volume_cm3": 0.72,
+   "petg_g": 0.9,
+   "size_mm": [
+    32.1,
+    17.4,
+    1.7
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 555.1,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "ok": true
+  },
+  {
+   "part": "drum",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.69,
+   "petg_g": 0.9,
+   "size_mm": [
+    13.0,
+    13.0,
+    18.7
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 112.9,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 3,
+   "widest_bridge_mm": 10.8,
+   "ok": true
+  },
+  {
+   "part": "caps",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.36,
+   "petg_g": 0.5,
+   "size_mm": [
+    16.6,
+    7.6,
+    5.1
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 90.6,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "ok": true
+  }
+ ],
+ "petg_total_g": 45.0,
+ "rules": {
+  "bed_mm": [
+   220,
+   220,
+   250
+  ],
+  "max_bridge_mm": 15.0,
+  "max_overhang_deg_from_vertical": 45,
+  "min_bed_contact_mm2": 40.0
+ },
+ "note": "geometry check without a slicer; slice once and look at the preview before printing",
+ "physical_test": false
+}

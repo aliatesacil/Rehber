@@ -1,0 +1,116 @@
+REHBER v11 — nRF9151 için gerçek ESP32 host firmware'i
+2026-10-06
+
+Gövde hedefi 47 × 41 × 9,85 mm; 10,7 mm karşılaştırma sürümü korunur.
+Tek geniş asimetrik kordon ve toka dahil <=60 g hedefi değişmedi. Bu yazılım
+çalışması tam yerleşim, kamera kablosu uyumu, ağırlık veya pil ömrü kanıtı değildir.
+
+YENİ ÇALIŞAN DERLEME HEDEFİ
+firmware/RehberV11/RehberV11.ino; ESP32-S3 / ESP32-S3-PICO-1-N8R2,
+8 MB flash, QIO, Quad PSRAM, Arduino-ESP32 3.3.2 / ESP-IDF 5.5.
+İkili dosyalar release/firmware/nrf9151-host-bringup/ altında bulunur.
+Bu, gerçek ESP32 hedefinde derlenmiş güç/seri bağlantı devreye alma
+uygulamasıdır. Tam yardımcı bileklik uygulaması veya nRF9151 uygulaması değildir.
+Eski RehberV10 EG800Q/MIA-M10Q sürücüleri bu hedefe bağlanmadı. Eski
+yayınlanmış firmware dosyaları korunur; yeni donanımda kullanılmaz.
+
+GÜÇ SIRASI
+Önce doğrudan IOX reseti ve host TX/RTS LOW. Ana güç ve buck pinlerine,
+GPIO beslemesinin kapalı geri bildirimi alınmadan yeni kesme komutu verilmez.
+IOX latches ve polarity yazılır/geri okunur, ardından direction ayarlanır.
+Çıkış maskesi 0x4fff; boş8/10/14 bitleri OUTPUT LOW; güvenli latch 0x0008
+(kamera PWDN yüksek). Girişler CHG_INT, CHG_STAT, NRF_GPIO_PG'dir.
+
+Başlatma yalnız doğrulanmış Off durumundan mümkündür. TPS63811 EN açılır,
+I2C için2ms beklenir; ID ve her yazma geri okunur. CONTROL=0x00, iki VOUT
+registeri0x50, CONTROL=0x20: nominal3,8V. Mevcut devre gibi B silikon ID
+ailesi0x04 kontrol edilir; BOM/gerçek silikon ayrıca doğrulanmalıdır.
+SYS/PRE/NRF_VDD ADC ve buck durumu izlenir.20ms filtre beklemesinden sonra
+iki ayrı iyi ölçümle ana switch açılır. Ana besleme için de iki iyi ölçüm,
+ardından6ms bekleme; sonra GPIO isteği açılır. GPIO PG ve en az12ms bekleme
+sonrasında UART hazırlanır ve iki çevirici OE sırayla açılır.
+
+Kapanış: UART sürücüsü durdurulur, TX/RTS LOW, iki OE LOW, GPIO isteği LOW.
+Bu yazmalar tamamlandıktan10ms sonrasına ait yeni PG LOW okuması alınır;
+ana switch kapatılır, sonra buck kapatılır. VDD <=300mV ve ana PG LOW
+görülmeden Off bildirilmez. Görev gecikmesi, bus hatası, register kayması,
+gerilim veya UART hatası aynı kapatma yolunu kullanır. Ayırma belirsizse
+IOX reseti tutulur; ana besleme için yeni kesme komutu verilmez (Held).
+Held pil tüketmeye devam edebilir; otomatik toparlanma yapılmaz.
+
+PG, çıkış gerilimi ölçümü değildir.10ms bir prototip bekleme payıdır;
+VDD_GPIO'nun gerçek boşalma süresini garanti etmez. Tolerans/rampa,
+GPIO alanı boşalması, dış pil kopması ve ESP32 resetindeki donanım davranışı
+numunesiz doğrulanmadı. Bu firmware mevcut devrenin fiziksel sıralama
+yeterliliğini veya brownout güvenliğini kanıtlamaz.
+
+ZAMANLAMA DÜZELTMESİ
+Önceki, hiçbir uygulamaya bağlanmamış NrfPowerSequence.h dosyası tarihsel
+kanıt olarak değişmeden tutulur. readSupply() çağrısı poll(now) zamanından
+1ms sonra bitince, taze ölçümün sampledAt değeri now'dan büyük olur; eski
+unsigned age hesabı bunu eski ölçüm sayıp Sense/FaultHeld üretir. Ayrı
+regresyon bu durumu yeniden üretir. Yeni NrfBoardController, faz zamanlarını
+onaylı I/O sonrasında kendi HAL saatinden alır ve toplam ölçüm süresini
+25ms ile sınırlar.602 senaryolu denetimin güç testlerinde sıfır olmayan
+I/O gecikmesi kullanılır.
+
+GERÇEK ESP32 ADAPTÖRÜ
+UART0: TX43 / RX44 / RTS37 / CTS36,115200,8N1,CTS+RTS donanımsal akış
+kontrolü, RX eşiği64. Konsol yalnız USB CDC'dir. UART yazmaları FIFO'ya
+kısmi ilerleme ile gönderilir; CTS beklenirken bloklanmaz. Taşma/parite/
+çerçeve hatası üst katmana hata olarak döner. Başka görev sürücüye erişemez.
+I2C100kHz ve5ms işlem timeout'u, register readback; GPIO seviye readback'i
+için en fazla1ms bekleme. Bunlar test edilmiş gerçek zaman/WCET garantisi
+değildir. IDF kilitleri yalnız tek sahip görev sözleşmesiyle kullanılır.
+
+ADC1 kanalları SYS GPIO4/ch3, PRE GPIO1/ch0, NRF_VDD GPIO2/ch1.
+Her ray için dört taze eFuse kalibrasyonlu örnek ve nominal47k/47k x2
+ölçekleme kullanılır. Bu, monte edilmiş direnç bölücü hata kalibrasyonu
+değildir. Doygun ADC, eksik kalibrasyon ve yanlış görev erişimi reddedilir.
+Adaptör hata sırasında kendi başına ana güç kesmez.
+
+USB GELİŞTİRME KOMUTLARI (115200, satır sonu LF)
+status: güç/arıza/probe durumunu ve son VDD ölçümünü gösterir.
+start: besleme sırasını başlatır. Hazır olduktan500ms sonra AT+CGMM gönderir.
+       Yalnız nRF9151-LACA satırı ve ardından OK kabul edilir. Kısmi UART
+       gönderimleri korunur.5s timeout, çerçeve hatası veya yanlış kimlikte
+       kontrollü kapanış istenir. Bu komut şebekeye kayıt veya eSIM kurulumu yapmaz.
+debug: yalnız SWD programlama için aynı sırayla beslemeleri açar. TX/RTS LOW,
+       UART/flow OE kapalı kalır; AT yanıtı beklemeden gücü korur. PG/gerilim
+       izlenmeye devam eder. Gerçek SWD aparatının erişimi/geri beslemesi açık.
+stop: sıralı kapanış. Fiziksel STOP da aynı işi yapar; basılıyken start/debug
+      reddedilir. Off/arıza geri bildirimi için loop çalışmaya devam etmelidir.
+recover: yalnız Fault/Held durumundan, operatörün açık isteğiyle IOX reset ve
+         başlatma kontrollerini yeniden uygular. Paylaşılan kamera/ses alanları da
+         IOX resetinden etkilenir. Hata nedeni giderilmediyse yine kilitlenir.
+
+Bu konsol bir mühendislik arayüzüdür. Kullanıcıya yönelik READ/OCR,
+seslendirme, rota ve titreşim akışı henüz bu yeni hedefe taşınmadı.
+TP904 debugger'ın yalnız VDD_GPIO referans algılaması içindir; buradan
+besleme uygulanmaz. Bu çalışmada cihaza yazılım yüklenmedi.
+
+KALAN NORDIC ENTEGRASYONU
+nRF9151 için kendi uygulaması ve doğru modem firmware'i ayrıca derlenip
+yüklenmelidir. Standart DK/Serial Modem binary'sinin varsayılan pinleri bu
+kartın UART pinleriyle aynı değildir. RX/CTS pull-up, dört hatlı bağlantı,
+DTR/RI bulunmaması, COEX0/GNSS LNA kontrolü ve düşük güç davranışı özel kart
+yapılandırmasına işlenmelidir. Yeni host'un model-probe kodu tek başına
+Nordic uygulamasını, GNSS veya LTE iletişimini gerçekleştirmez.
+Nordic/ESP32 arasında GNSS, TLS/OCR ve Android kurulum entegrasyonu açık.
+Türkiye operatör eSIM profili, LTE-M kabulü, IMEI ve sahada bağlantı onaylı değil.
+
+DENETİM VE YENİDEN ÜRETME
+scripts/build_v11_nrf_host.py gerçek ESP32 imajını derler, link sembollerini,
+chip/flash başlıklarını, checksum/hash ve önceki binary'lerin korunduğunu denetler.
+source scripts/env.sh
+python3 scripts/check_v11_nrf_host.py
+Kontrol,11GPIO sözleşmesini gerçek KiCad sembolü/netleriyle,3 ekGPIO,
+5IOX rolü ve FB901 sonrası ADC bölücüsüyle karşılaştırır. ASan/UBSan testleri
+600+ controller/probe senaryosu,29 HAL senaryosu ve tarihsel saat regresyonudur.
+LeakSanitizer sandbox nedeniyle kapalıdır. Son sayılar reports/check.json'da.
+Testler sahte çevre birimleriyle çalışır; gerçek karta/şebekeye ait sonuç değildir.
+Önceki fiziksel PCB ve mekanik adaylar değiştirilmedi.
+
+Kaynaklar: sources.json. Kullanılan paket: Arduino-ESP32 3.3.2, IDF5.5 yerel
+başlıkları; TI TCA9539/TPS63811 ve Nordic güç sıralaması için korunmuş devre
+kaynakları. Yeni firmware tam uygulama/üretim onayı olarak değerlendirilmemelidir.

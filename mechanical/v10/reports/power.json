@@ -1,0 +1,65 @@
+{
+  "status": "ALL runtime currents and efficiency UNMEASURED; capacity is catalog value, not a tested pack",
+  "capacity_mAh": 270,
+  "usable_fraction": 0.8,
+  "scenarios": [
+    {
+      "scenario": "light",
+      "idle_mA": 1.5,
+      "navigation_mA": 25,
+      "navigation_h": 2,
+      "ocr_mA": 450,
+      "ocr_s": 30,
+      "ocr_count": 10,
+      "audio_mA": 60,
+      "audio_s": 20,
+      "daily_mAh": 123.62,
+      "hours": 41.9
+    },
+    {
+      "scenario": "heavy",
+      "idle_mA": 3,
+      "navigation_mA": 60,
+      "navigation_h": 4,
+      "ocr_mA": 700,
+      "ocr_s": 60,
+      "ocr_count": 20,
+      "audio_mA": 60,
+      "audio_s": 20,
+      "daily_mAh": 538.67,
+      "hours": 9.6
+    },
+    {
+      "scenario": "continuous_navigation",
+      "idle_mA": 1.5,
+      "navigation_mA": 35,
+      "navigation_h": 24,
+      "ocr_mA": 0,
+      "ocr_s": 0,
+      "ocr_count": 0,
+      "audio_mA": 0,
+      "audio_s": 0,
+      "daily_mAh": 840.0,
+      "hours": 6.2
+    }
+  ],
+  "peak": {
+    "assumed_cell_min_V": 3.3,
+    "assumed_efficiency": 0.85,
+    "modem_rail_V": 3.8,
+    "modem_rail_A": 2,
+    "other_load_allowance_W": 1.5,
+    "estimated_cell_A": 3.244,
+    "catalog_cell_A": 4.05,
+    "nominal_margin_A": 0.806,
+    "qualified": false
+  },
+  "HV_warning": "4.35V cell exceeds 4.3V modem limit. Dedicated regulated rail required. No direct battery connection.",
+  "limits": [
+    "No promised runtime",
+    "Catalog C-rate is not a voltage-sag or thermal guarantee",
+    "Charging to 4.2V reduces available capacity by an uncharacterized amount",
+    "Battery/PCM/NTC and regulator selection are open",
+    "Navigation paused during capture/audio in these mutually exclusive scenarios"
+  ]
+}

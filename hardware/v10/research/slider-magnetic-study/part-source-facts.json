@@ -1,0 +1,103 @@
+{
+  "checked_on": "2026-10-24",
+  "TI": {
+    "source": "https://www.ti.com/lit/ds/symlink/tmag3001.pdf",
+    "document": "SLYS053C; May2025",
+    "candidate_MPN": "TMAG3001A1YBGR",
+    "package_max_mm": [
+      0.824,
+      1.316,
+      0.5
+    ],
+    "pin_map": {
+      "A1": "VCC",
+      "A2": "ADDR",
+      "B1": "INT",
+      "B2": "GND",
+      "C1": "SDA",
+      "C2": "SCL"
+    },
+    "address_by_ADDR_7bit": {
+      "GND": "0x34",
+      "VCC": "0x35",
+      "SDA": "0x36",
+      "SCL": "0x37"
+    },
+    "VCC_V": [
+      1.65,
+      3.6
+    ],
+    "A1_range0_typical_linear_mT": 37,
+    "A1_range1_typical_linear_mT": 75,
+    "range0_typical_noise_uT_X_Z_low_noise_avg32": [
+      16,
+      9
+    ],
+    "A1_range0_max_offset_uT": 750,
+    "A1_range0_typical_sensitivity_LSB_per_mT": 885,
+    "AVG0_lower4_result_bits_zero": true,
+    "AVG_nonzero_16bit_result": true,
+    "X_element_to_Z_mm": 0.1,
+    "decoupling_minimum_uF": 0.01,
+    "active_three_axis_low_noise_at3V3_typ_max_mA": [
+      3,
+      4.8
+    ],
+    "sleep_typical_nA": 40,
+    "package_pin_active_location_visual_review_pages": [
+      3,
+      14,
+      80,
+      81
+    ]
+  },
+  "S03": {
+    "source": "https://www.supermagnete.de/data_sheet_S-03-01-N.pdf",
+    "candidate_MPN": "S-03-01-N",
+    "diameter_mm": 3,
+    "height_mm": 1,
+    "dimension_tolerance_mm": 0.1,
+    "Br_T": [
+      1.37,
+      1.42
+    ],
+    "catalog_mass_g": 0.0537,
+    "magnetization": "axial N48",
+    "source_data_date": "2026-10-11",
+    "local_PDF_download_unavailable_HTTP": 403,
+    "web_primary_PDF_read": true
+  },
+  "S02": {
+    "source": "https://www.supermagnete.de/data_sheet_S-02-0.7-N.pdf",
+    "candidate_MPN": "S-02-0.7-N",
+    "diameter_mm": 2,
+    "height_mm": 0.7,
+    "dimension_tolerance_mm": 0.1,
+    "Br_T": [
+      1.32,
+      1.37
+    ],
+    "catalog_mass_g": 0.0167,
+    "magnetization": "axial N45",
+    "source_data_date": "2026-10-11",
+    "web_primary_PDF_read": true
+  },
+  "project_model_not_vendor_specification": {
+    "active_point_gaps_mm": [
+      2,
+      2.5,
+      3,
+      3.5
+    ],
+    "active_point_X_locations_mm": [
+      -2.25,
+      2.25
+    ],
+    "gap_tolerance_mm": 0.2,
+    "array_X_alignment_tolerance_mm": 0.05,
+    "uniform_field_stress_mT": 0.2,
+    "gradient_stress_mT_per_mm": 0.05,
+    "fringing_steel_and_real_fields_measured": false
+  },
+  "source_pdf_local_sha256": "c7fd54098bb2b096a273f891314829731ddcef75538bdde3bb32d06d40f818a1"
+}

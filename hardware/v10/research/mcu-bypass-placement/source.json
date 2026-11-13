@@ -1,0 +1,14 @@
+{
+  "manufacturer": "Espressif",
+  "accessed": "2026-10-03",
+  "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#power-supply",
+  "manufacturer_guidance_summary": "Place decoupling at power pins with short ground return; RF power needs local bulk and filtering. Full reference includes copper widths and ground vias. This work implements component proximity only.",
+  "project_rules": "C202/C203/C204/C205/C207/C208 same face within1.5mm pad-centre L1; shared RF bulk C206 within3mm ofboth pins2/3. The manufacturer does not specify these numerical limits.",
+  "limits": [
+    "Shared RF bulk topology and effective capacitance are not qualified.",
+    "Existing0402 geometries and values retained; no capacitor substitution.",
+    "Ground return/vias/plane and actual traces not routed.",
+    "Six-layer wearable is not the vendor four-layer reference; stack-up and RF validation remain.",
+    "No live power, memory, radio or camera test."
+  ]
+}

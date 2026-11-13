@@ -1,0 +1,22 @@
+{
+  "scope": "Geometry validator mutations, not firmware or physical tests",
+  "cases": [
+    {
+      "case": "GNSS capacitor moved away",
+      "rejected": true
+    },
+    {
+      "case": "Crystal moved to wrong face",
+      "rejected": true
+    },
+    {
+      "case": "Crystal courtyard gap removed",
+      "rejected": true
+    }
+  ],
+  "source_sha256": {
+    "hardware/v10/research/clock-gnss-placement/whole-board-cp/problem.json": "d70bce1ebec1de23d9da0329b1fb51c9a838fa29c1113fa56dc5bb7780cad4e4",
+    "hardware/v10/research/clock-gnss-placement/whole-board-cp/repacked-priority-hint.json": "007d5e53bce329b05af89a33e45a6b21ab6976ece34a130249491f2eacfcca56",
+    "scripts/functional_placement.py": "ff7230895c82ff215de98d778ab0aa0000af589f14ac1db51faadeeaf94dc4fe"
+  }
+}

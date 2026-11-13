@@ -1,0 +1,34 @@
+{
+  "status": "PRIMARY_SOURCE_REQUIREMENTS_IDENTIFIED_NOT_HARDWARE_QUALIFIED",
+  "sources": [
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/gnd.html",
+      "requirement": "Solid ground planes and many metal-filled ground vias;15/40notsolecapacitor return."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/thermal_design.html",
+      "requirement": "Pad108mainPAthermalpath;25.5C/W applies74x54x1.2mm6layer highcopper measurement board,notwearable."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/vdd.html",
+      "requirement": "VDD>=3.0V under load;PDN<0.2ohm10kHz..50kHz;lowDCRbead/shortgrounds."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/power_supply/vdd_supply_impedance.html",
+      "requirement": "PDN<0.2ohm3.75kHz..50kHz;source/batteryimpedance and filter matter."
+    }
+  ],
+  "VDD_impedance_target_ohm_max_exclusive": 0.2,
+  "review_frequency_range_Hz": [
+    3750,
+    50000
+  ],
+  "broader_frequency_range_selected_due_to_primary_page_difference": true,
+  "source_impedance_boundary": "At module VDDpin14 includes battery/regulator dynamics,filter and PCBreturns;nominal capacitor value alone insufficient.",
+  "wearable_active_source": "regulatedmodemrail;DKsource/stackdifferent",
+  "battery_regulator_filter_DCbias_ESR_models_qualified": false,
+  "PDN_frequency_validation_pass": false,
+  "ground_shadow_changed": false,
+  "no_reference_passive_value_copied_without_power_network_review": true,
+  "goal_complete": false
+}

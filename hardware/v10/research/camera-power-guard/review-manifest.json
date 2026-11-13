@@ -1,0 +1,45 @@
+{
+  "stage": "software_bridge_power_guard_component_only",
+  "current_native_firmware_KiCad_or_mechanics_changed": false,
+  "GPIO_ADC_UART_OCR_real_backend_not_bound": true,
+  "independent_hardware_cutoff": false,
+  "qualified_hardware_profile_shipped": false,
+  "full_JPEG_decode_or_new_capture_verified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/camera-window-interlock/review-manifest.json",
+      "unchanged_files": 44,
+      "SHA256": "f44db44d0cc617ea333022896efa1e1432316abded1d2312f91843fbe6e82c90"
+    },
+    {
+      "manifest": "hardware/v10/research/stm32u575-input-raw/review-manifest.json",
+      "unchanged_files": 171,
+      "SHA256": "50ca1ebc2ca8624a01501b6268a2c14d1e30dd379b4e2d37ebf043e3d4ad843d"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-serial-sender/review-manifest.json",
+      "unchanged_files": 39,
+      "SHA256": "885682660dc120bce6f7869297453c2c7afe23ad54b716ef784d414bbd169d73"
+    }
+  ],
+  "files": {
+    "firmware/protocol/BridgePowerGuard.h": "0d31e9f925fb451484e362fcdf83e441af41c95f85c2f101167822d86e03ccdf",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "hardware/v10/research/camera-power-guard/README.md": "682739d60f343c1d35d9b5fc6c3fcfe38582cd277c2cf10f432425710d7128f0",
+    "hardware/v10/research/camera-power-guard/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-power-guard/arm-size.log": "ab72fd135ab1a4720d202d1027f1be6ab67cbf93eaf2e2f3eeedd986e5447ddd",
+    "hardware/v10/research/camera-power-guard/arm-symbols.log": "be2bdbd294be3a701156c1465f4c39443dd747720354688a822b50af5734a8d8",
+    "hardware/v10/research/camera-power-guard/arm-undefined.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-power-guard/arm-wrapper.cpp": "d3a93496783b02a2882652589d4ad9fcdde1baa0c28aa9f82eaf0d493f0d0903",
+    "hardware/v10/research/camera-power-guard/bridge-power-guard.o": "8247267d380e927862ff9276e6a6867a324286ffb0d6de1703d7314405a95305",
+    "hardware/v10/research/camera-power-guard/bridge-power-guard.su": "d0b710854eaa6c0a6f01236b8d63234bb434a0cb3624c1cf6e15be550c8c7e88",
+    "hardware/v10/research/camera-power-guard/host-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-power-guard/host-test.log": "5ed30f089a804b7302ee95f13680cf09e2e50ef83de4a64f5bf57ca82ed947cc",
+    "hardware/v10/research/camera-power-guard/test-check.json": "1b7a3dc1c87b6c38386e5905458ed06156ccf871f0d8086e398d850484328410",
+    "scripts/package_bridge_power_guard.py": "b9998615ad6b13cc519559375c32c337254217d06dc5e8fa64a756c02d77c98d",
+    "scripts/test_bridge_power_guard.py": "64ada32bbbc43bf7237ce02c550c866ed1d757deef9a96d20422567ed8d0d210",
+    "tests/bridge_power_guard_test.cpp": "e87e3cf6c70e4bfa09f1ec27984c2a37e23417c45d3fd1743486df887f7ede13"
+  }
+}

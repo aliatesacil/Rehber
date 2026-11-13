@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/ov3660-profile/ov3660-core.kicad_sch</source>
+    <date>2026-10-03T18:45:12+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>OV3660 / External 1.5V core / DRAFT</title>
+        <company/>
+        <rev>0.11-study</rev>
+        <date/>
+        <source>ov3660-core.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C707">
+      <value>2.2uF 10V X5R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ov3660-core.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>493f0ab4-c725-5434-bd16-782b42cf29b5</tstamps>
+    </comp>
+    <comp ref="C708">
+      <value>2.2uF 10V X5R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ov3660-core.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de5d4f36-6f8d-541b-9d47-c776ea0deda2</tstamps>
+    </comp>
+    <comp ref="C709">
+      <value>100nF 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ov3660-core.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4de1e0ff-def8-529e-b021-37569a43bfbd</tstamps>
+    </comp>
+    <comp ref="R701">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ov3660-core.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4fe70359-fe9e-51f7-bdf3-b4ea8c6ca6b6</tstamps>
+    </comp>
+    <comp ref="U703">
+      <value>TPS7A2015PDQNR</value>
+      <footprint>RehberCamera:TI_DQN0004A_TPS7A20</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps7a20.pdf</datasheet>
+      <fields>
+        <field name="Footprint">RehberCamera:TI_DQN0004A_TPS7A20</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps7a20.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberCamera" part="TPS7A20_DQN" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ov3660-core.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12e5292f-2e57-5b45-a29b-bb4d9bbf540d</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberCamera" part="TPS7A20_DQN">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7A20_DQN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="power_out"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IN" type="power_in"/>
+        <pin num="5" name="EP_GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/ov3660-profile/../../electrical/libraries/Device.kicad_sym</uri>
+    </library>
+    <library logical="RehberCamera">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/ov3660-profile/../../electrical/libraries/RehberCamera.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="CAM_CORE_EN" class="Default">
+      <node ref="U703" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="2" name="CAM_DVDD" class="Default">
+      <node ref="C708" pin="1" pintype="passive"/>
+      <node ref="C709" pin="1" pintype="passive"/>
+      <node ref="R701" pin="1" pintype="passive"/>
+      <node ref="U703" pin="1" pinfunction="OUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="GND" class="Default">
+      <node ref="C707" pin="2" pintype="passive"/>
+      <node ref="C708" pin="2" pintype="passive"/>
+      <node ref="C709" pin="2" pintype="passive"/>
+      <node ref="R701" pin="2" pintype="passive"/>
+      <node ref="U703" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U703" pin="5" pinfunction="EP_GND" pintype="passive"/>
+    </net>
+    <net code="4" name="MCU_3V3" class="Default">
+      <node ref="C707" pin="1" pintype="passive"/>
+      <node ref="U703" pin="4" pinfunction="IN" pintype="power_in"/>
+    </net>
+  </nets>
+</export>

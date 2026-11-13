@@ -1,0 +1,312 @@
+{
+  "status": "CONDITIONAL_DIVIDER_ARITHMETIC_ONLY_NOT_READY_THRESHOLDS",
+  "nominal_divider_gain": 2,
+  "nominal_Thevenin_ohms": 5000,
+  "nominal_filter_tau_ms": 0.5,
+  "nominal_filter_corner_Hz": 318.30988618379064,
+  "nominal_load_uA_at_1_8V": 90,
+  "nominal_load_uA_at_3_8V": 190,
+  "nominal_two_rail_dissipation_mW": 0.884,
+  "resistor_assumptions": {
+    "initial_tolerance_fraction": 0.01,
+    "TCR_ppm_per_K": 100,
+    "reference_temperature_C": 25,
+    "screen_temperature_C": [
+      -40,
+      85
+    ],
+    "conditional_individual_R_ohms": [
+      9835.65,
+      10165.65
+    ],
+    "conditional_division_ratio_range": [
+      0.49175053621514603,
+      0.508249463784854
+    ]
+  },
+  "leakage_example_bound_uA": 1,
+  "leakage_bound_is_project_assumption_not_verified_ADC_limit": true,
+  "resistor_and_assumed_leakage_examples": [
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.8950821749999999,
+      "estimated_rail_error_mV_with_nominal_gain2": -9.835650000000307
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.904917825,
+      "estimated_rail_error_mV_with_nominal_gain2": 9.835649999999863
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.910082175,
+      "estimated_rail_error_mV_with_nominal_gain2": -9.835650000000085
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.9199178250000001,
+      "estimated_rail_error_mV_with_nominal_gain2": 9.835650000000085
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.8950821749999998,
+      "estimated_rail_error_mV_with_nominal_gain2": -9.835650000000307
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9049178249999996,
+      "estimated_rail_error_mV_with_nominal_gain2": 9.835649999999418
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.970082175,
+      "estimated_rail_error_mV_with_nominal_gain2": -9.835650000000307
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9799178249999998,
+      "estimated_rail_error_mV_with_nominal_gain2": 9.835649999999418
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.9098500709742616,
+      "estimated_rail_error_mV_with_nominal_gain2": 19.70014194852321
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.9198479986512127,
+      "estimated_rail_error_mV_with_nominal_gain2": 39.69599730242535
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.9250975548878073,
+      "estimated_rail_error_mV_with_nominal_gain2": 20.19510977561456
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.9350954825647584,
+      "estimated_rail_error_mV_with_nominal_gain2": 40.1909651295167
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.9263489985439695,
+      "estimated_rail_error_mV_with_nominal_gain2": 52.6979970879391
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9363469262209205,
+      "estimated_rail_error_mV_with_nominal_gain2": 72.69385244184123
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 2.0025864181116977,
+      "estimated_rail_error_mV_with_nominal_gain2": 55.172836223395194
+    },
+    {
+      "upper_ohms": 9835.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 2.0125843457886483,
+      "estimated_rail_error_mV_with_nominal_gain2": 75.16869157729644
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.8801520013487872,
+      "estimated_rail_error_mV_with_nominal_gain2": -39.69599730242557
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.8901499290257383,
+      "estimated_rail_error_mV_with_nominal_gain2": -19.70014194852343
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.8949045174352417,
+      "estimated_rail_error_mV_with_nominal_gain2": -40.1909651295167
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.9049024451121928,
+      "estimated_rail_error_mV_with_nominal_gain2": -20.19510977561456
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.863653073779079,
+      "estimated_rail_error_mV_with_nominal_gain2": -72.69385244184167
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.8736510014560301,
+      "estimated_rail_error_mV_with_nominal_gain2": -52.69799708793954
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.9374156542113512,
+      "estimated_rail_error_mV_with_nominal_gain2": -75.16869157729778
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 9835.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9474135818883023,
+      "estimated_rail_error_mV_with_nominal_gain2": -55.172836223395635
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.8949171749999999,
+      "estimated_rail_error_mV_with_nominal_gain2": -10.165650000000248
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.9050828249999999,
+      "estimated_rail_error_mV_with_nominal_gain2": 10.165649999999804
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 0.909917175,
+      "estimated_rail_error_mV_with_nominal_gain2": -10.165650000000026
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 1.83,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 0.920082825,
+      "estimated_rail_error_mV_with_nominal_gain2": 10.165650000000026
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.8949171749999998,
+      "estimated_rail_error_mV_with_nominal_gain2": -10.165650000000248
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.8,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9050828249999996,
+      "estimated_rail_error_mV_with_nominal_gain2": 10.16564999999936
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": -1e-06,
+      "ADC_node_V": 1.969917175,
+      "estimated_rail_error_mV_with_nominal_gain2": -10.165650000000248
+    },
+    {
+      "upper_ohms": 10165.65,
+      "lower_ohms": 10165.65,
+      "rail_V": 3.95,
+      "assumed_signed_leakage_A": 1e-06,
+      "ADC_node_V": 1.9800828249999998,
+      "estimated_rail_error_mV_with_nominal_gain2": 10.16564999999936
+    }
+  ],
+  "capacitor_upper_assumption_F": 1.265e-07,
+  "capacitor_upper_assumes_bias_does_not_increase_C": true,
+  "conditional_max_tau_ms": 0.6429773624999999,
+  "conditional_10ms_step_residual_fraction": 1.7602371952754986e-07,
+  "settling_is_not_a_rail_measurement": true,
+  "total_ADC_reference_noise_temperature_leakage_error_budget_mV": null,
+  "ready_threshold_qualified": false,
+  "direct_PPGlowvoltage_bulk_cap_uF_unchanged": 24.8,
+  "ADC_caps_are_behind_10k_upper_not_direct_LDO_bypass": true,
+  "conditional_off_MCU_pin_zero_clamp_upper_current_uA": {
+    "logic_1_83V": 186.0578609446249,
+    "LED_3_95V": 401.6003009460484
+  },
+  "zero_clamp_current_is_not_off_state_approval": true,
+  "fast_transients_overcurrent_and_LED_current_not_measured": true,
+  "single_open_short_faults_not_safely_covered": true,
+  "ADC_node_functional_range_and_unpowered_injection_not_qualified": true,
+  "firmware_ADC_and_power_sequence_implemented": false,
+  "physical_test": false,
+  "full_fit_mass_runtime_proven": false,
+  "goal_complete": false,
+  "sha256": {
+    "scripts/screen_wrist_vitals_rail_sense.py": "21157ed3bc1ce20bb63f10b59b098f8c1f6c5de29613db2a05e44f2e55cd3f03",
+    "hardware/v10/research/wrist-vitals/rail-sense/netlist.xml": "dec482b31d87502834804ca0c433cab60e5376f5234a4495f750a6ab96b62144"
+  }
+}

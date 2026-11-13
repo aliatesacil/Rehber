@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scenarios": 112,
+  "output": "112 nRF power sequence scenarios passed",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "command": "g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g tests/nrf_power_sequence_test.cpp -o /tmp/rehber-nrf-power-tests; ASAN_OPTIONS=detect_leaks=0 /tmp/rehber-nrf-power-tests",
+  "sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer"
+  ],
+  "leak_sanitizer": false,
+  "leak_sanitizer_reason": "LeakSanitizer unavailable under environment ptrace; first attempt failed for this environment reason, then rerun with detect_leaks=0.",
+  "physical_test": false,
+  "adapter_integrated": false,
+  "source_sha256": {
+    "tests/nrf_power_sequence_test.cpp": "02c094d26fe8e2c2c78ba6aa6568233533b6856033e72bdb0262109b8fd870c4",
+    "firmware/RehberV11/NrfPowerSequence.h": "fb0ea7fe08bb0826d19fe1a988f955d816c5b2e719637398f371b62bc92ec295"
+  }
+}

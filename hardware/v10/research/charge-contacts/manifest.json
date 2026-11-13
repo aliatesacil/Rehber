@@ -1,0 +1,78 @@
+{
+  "active_board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_limit_g": 60,
+  "pad_diameter_mm": 2.2,
+  "pitch_mm": 3.2,
+  "case_hole_diameter_mm": 2.4,
+  "courtyard_mm": [
+    7,
+    4
+  ],
+  "old_J1_reservation_mm": [
+    6,
+    4
+  ],
+  "pad_z_mm": 2.6,
+  "board_thickness_mm": 0.6,
+  "case_floor_mm": 1,
+  "probe": {
+    "mpn": "P19-2221",
+    "scope": "external prototype fixture only",
+    "sleeve": "S19-501",
+    "head_diameter_mm": 1.5,
+    "head_diameter_tolerance_mm": 0.1,
+    "free_projection_mm": 4.04,
+    "projection_tolerance_mm": 0.2,
+    "travel_mm": 2.54,
+    "travel_tolerance_mm": 0.1,
+    "current_A": 3,
+    "contact_resistance_max_ohm": 0.1,
+    "nominal_compression_mm": 1.6933333333333334,
+    "force_N": 0.88,
+    "force_tolerance_N": 0.18
+  },
+  "sleeve": {
+    "length_mm": 17.4,
+    "length_tolerance_mm": 0.2,
+    "body_diameter_mm": 1.31,
+    "body_diameter_tolerance_mm": 0.01,
+    "ring_diameter_mm": 1.44,
+    "ring_diameter_tolerance_mm": 0.02,
+    "recommended_fixture_hole_mm": 1.4
+  },
+  "assumptions": {
+    "radial_alignment_budget_mm": 0.2,
+    "pad_radius_loss_mm": 0.05,
+    "case_hole_radius_loss_mm": 0.05,
+    "board_z_tolerance_mm": 0.1,
+    "fixture_stop_tolerance_mm": 0.1,
+    "charger_input_limit_max_A": 0.923
+  },
+  "sources": [
+    {
+      "url": "https://content.harwin.com/asset/943a31c2-15c0-4a3e-9c71-08412a4560fb/DRG-01938-Technical-Drawing-Datasheet-P19-XX21-pdf.pdf",
+      "drawing": "P19-XX21 issue6 2017-07-20 sheet2/2",
+      "sha256": "7ef314808cd842ba1180748b1b9aa193a43464ce5d431f9826e8c372fd2ce9ef",
+      "visually_checked_on": "2026-10-03"
+    },
+    {
+      "url": "https://content.harwin.com/asset/d6edcbce-8b1e-4756-a304-1826bf0b228a/DRG-02209-Technical-Drawing-Datasheet-S19-501-pdf.pdf",
+      "drawing": "S19-501 issue5 2018-12-18",
+      "sha256": "0c784cc2b639fdbfa42f02aae95634ea43fdbd850e18ab1ec5d5c62f90238996",
+      "visually_checked_on": "2026-10-03"
+    }
+  ],
+  "active_PCB_modified": false,
+  "placed_in_wearable": false,
+  "fixture_retention_designed": false,
+  "polarity_protection_complete": false,
+  "ESD_complete": false,
+  "seal_complete": false,
+  "physical_test": false,
+  "full_fit_proven": false
+}

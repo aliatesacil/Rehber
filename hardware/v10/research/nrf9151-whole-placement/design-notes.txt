@@ -1,0 +1,93 @@
+REHBER — 47 × 41 × 9,85 mm / kordon-toka dâhil ≤60 g hedefi
+2026-10-09 — tam yerleşim araması ve gerçek merkez toprak bakırı
+
+Açılacak güncel tam devre:
+  full-ground-board/rehber-v11-ground.kicad_pro
+  238 parça, 771 bağlı pin-ağ, 6 katman / 0,6 mm PCB hedefi.
+  Önceki 79 doğrulanmış parça konumu korunur; 159 parça hâlâ taslaktır.
+  36 toprak viasının ve iki iç katman bakır alanının gerçek geometrisi
+  tam devreye aktarılmıştır. ERC 0; DRC 263 bulgu / 499 açık bağlantı.
+  256 eski bulguya, taslak konumdaki U703/R717 ile 7 yeni bulgu eklenir.
+  Bu bulgular görünür bırakıldı; tam yerleşim çözümü onları da gidermeli.
+  Henüz tam sığma, devre bağlantıları ve üretim yeterliliği kanıtlanmadı.
+
+Ayrı, kontrollü 79 parçalı kart:
+  ground-network/rehber-ground-network.kicad_pcb
+  DRC 0 / 199 açık bağlantı. Önceki kartta 207 açık bağlantı vardı.
+  Dokuz merkez GND pedi 105–113, ped başına dört via ile bağlanır.
+  36 via: bakır çap 0,60 mm / delik 0,30 mm / halka 0,15 mm.
+  In1.Cu ve In4.Cu üzerinde merkez ped alanının iki dolu GND bölgesi.
+  Her pedin dört ayrı via ile, 36 vianın her iki tek adalı bakır dolgu
+  ile temas ettiği gerçek KiCad bağlantı grafiğinden kontrol edildi.
+  Dokuz ped tek bakır kümesidir. Yalnız aynı ağ adını taşımaları kontrol
+  edilmedi; fiziksel pad-via-zone komşulukları ve dolu adalar denetlendi.
+  Diğer çevre GND pedleri, besleme/işaret yolları ve tam düzlemler açık.
+  Kaynak 79 parçanın konumu/ped ağı değişmez. U201/U2 içindeki koşullu
+  0,15 mm ped kuralları öncekiyle aynıdır; genel açıklık 0,20 mm,
+  kart kenarı açıklığı 0,50 mm. DRC dışlaması yok.
+
+Üretim/ısıl sınırlar:
+  Ped içindeki vialar için doldurma ve üst yüz kapaması gerekir.
+  Normal açık delikli via süreci bu taslağın onaylanmış lehim süreci
+  olarak kabul edilmemeli. Üretici kabulü/teklif alınmadı. Metal dolgu
+  üreticinin ısıl yönergesinde tercih edilir; bu kart için gerçek ısıl
+  direnci hesaplanmış veya ölçülmüş değildir.
+  İç dolgu merkez alanıyla sınırlıdır; RF dış pedleri 35/42'nin altında
+  değildir. Bu, anten hattının 50 Ω empedansını veya RF performansını
+  doğrulamaz. Altı katmanın dielektrik/bakır yığını henüz onaysızdır.
+  Nordic'in yayımladığı ısıl değerler farklı bir 74×54×1,2 mm kartta
+  ölçülmüştür; 47×41×9,85 mm bilekliğe doğrudan uygulanamaz.
+  Pil, deri teması, kapalı kasa ve düşük sinyalde LTE ısısı ölçülmedi.
+
+Tam devre araması:
+  185 model girdisi, 236 serbest fiziksel parça ve iki sabit fiziksel
+  parça rezerviyle tam 238 parçalık devreyi temsil eder.
+  Aynı geometri/orijin alanı olan ve dış elektriksel kural ucu olmayan
+  grupların isim permütasyonları azaltıldı. Yedi DVP grubu korunur;
+  parça, karşı yüz rezervi, bakır kenar kutusu veya pin kuralı silinmez.
+  240 gerçek DVP grubu permütasyonu, 10 ayırıcı karşı örnek ve 336 küçük
+  uygun yerleşimde bu sıralamanın fiziksel geometriyi koruduğu sınandı.
+  Yüz başına gerekli alan üst sınırları da eklendi. 2.356 gerçek seçenek
+  ve yüz birleşimi bağımsız dikdörtgen döşemeyle eşleşti; 720 küçük
+  yerleşim ve bilinen 79 parçalık tanık sınırlar içinde kaldı.
+  Radyo 33 parça sabitlendiğinde alan kapasitesi: F 227,590158 mm²,
+  B 719,002124 mm². 38 yüz/bölge eşitsizliğinin gerekli alan gevşetmesi
+  OPTIMAL aldı; bu gerçek sığma veya yerleşim tanığı değildir.
+  Tam 185 girdi, konumlar serbest (iki yön dalı sabit):180 s UNKNOWN.
+  88 zorunlu grup, radyo 33 sabit:180 s UNKNOWN.
+  Tam 185 girdi, radyo 33 sabit, yüz alan kuralları:180 s UNKNOWN.
+  Hiçbiri olanaksızlık kanıtı değildir. Tam çözüm KiCad'e uygulanmadı.
+
+Sonraki iş:
+  139 fiziksel parça içeren 88 zorunlu grubun bir bütün olarak çözümü,
+  ardından 97 bağımsız R/C ve bütün yollar. Ön/arka yüz baskısını
+  azaltan gerçek tedarikçi paketleri/çip gruplanması değerlendirilebilir.
+  Korunan RF karşı yüz alanı şu anda muhafazakâr toprak/via rezervidir;
+  doğrulanmış iç dönüş ve ısıl tasarım olmadan sırf sığdırmak için
+  kaldırılmadı. Merkezdeki yeni bakır, rezervin tamamını serbest bırakmaz.
+  Kamera/FPC, anten/kablo, kordon denge/konforu, toplam ağırlık, gerçek
+  pil süresi ve Türkiye eSIM/IMEI kabulü önceki açık gereksinimlerdir.
+  Kasa ve yazılım bu adımda değişmedi. Android APK ve önceki ESP32/
+  Nordic kaynakları/gerçek hedef derlemeleri korunur; fiziksel kullanım
+  ve şebeke testleri yapılmadı. Hedef tamamlandı olarak işaretlenmedi.
+
+Yeniden üretim:
+  scripts/env.sh; .tools/placement-python/bin/python ile:
+  tests/placement/geometry_symmetry_oracle.py
+  tests/placement/area_constraints_oracle.py
+  scripts/solve_v11_whole_geometry.py --mode all --seconds 180 --label ...
+  scripts/analyze_v11_area_domains.py --mode all --freeze-radio
+  scripts/solve_v11_capacity_geometry.py --mode all --freeze-radio --seconds 180 --label ...
+  scripts/build_v11_ground_network.py
+  scripts/check_v11_ground_connectivity.py
+  scripts/integrate_v11_ground_network.py
+  scripts/check_v11_ground_transfer.py
+  scripts/preview_v11_ground_network.py
+  scripts/validate_v11_whole_placement.py
+  Sonuçlar ayrı aday klasörlerinde üretilmeli; donmuş kanıtlar değiştirilmemeli.
+
+Birincil yönergeler:
+  https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/gnd.html
+  https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/thermal_design.html
+  https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/pcb_stack_up.html
+  https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/component_placement.html

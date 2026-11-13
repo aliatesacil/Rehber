@@ -1,0 +1,534 @@
+[
+  {
+    "ref": "J1",
+    "value": "BATTERY 1S protected",
+    "lib": "Connector:Conn_01x02_Pin",
+    "footprint": "Rehber:Wire_2",
+    "pins": {
+      "1": "BAT_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      4,
+      27
+    ],
+    "sch": [
+      28,
+      35
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "F1",
+    "value": "MF-NSMF050-2 0.5A",
+    "lib": "Device:Polyfuse",
+    "footprint": "Fuse:Fuse_1206_3216Metric",
+    "pins": {
+      "1": "BAT_RAW",
+      "2": "BAT_FUSED"
+    },
+    "xy": [
+      3,
+      31
+    ],
+    "sch": [
+      63,
+      35
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "SW1",
+    "value": "JS102011SAQN ON/OFF",
+    "lib": "Switch:SW_SPDT",
+    "footprint": "Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN",
+    "pins": {
+      "1": "VBAT",
+      "2": "BAT_FUSED",
+      "3": null
+    },
+    "xy": [
+      5,
+      19
+    ],
+    "sch": [
+      100,
+      35
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "J2",
+    "value": "XIAO BAT solder wires",
+    "lib": "Connector:Conn_01x02_Pin",
+    "footprint": "Rehber:Wire_2",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND"
+    },
+    "xy": [
+      8,
+      7
+    ],
+    "sch": [
+      140,
+      35
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "U2",
+    "value": "MCP1700T-3002E/TT",
+    "lib": "Regulator_Linear:MCP1700x-300xxTT",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GND",
+      "2": "VMOTOR",
+      "3": "VBAT"
+    },
+    "xy": [
+      21,
+      30
+    ],
+    "sch": [
+      55,
+      67
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C1",
+    "value": "1uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND"
+    },
+    "xy": [
+      17,
+      29
+    ],
+    "sch": [
+      25,
+      66
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C2",
+    "value": "1uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      25,
+      29
+    ],
+    "sch": [
+      90,
+      66
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C3",
+    "value": "47uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_1210_3225Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      21,
+      35
+    ],
+    "sch": [
+      125,
+      66
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "U1",
+    "value": "Seeed XIAO nRF52840 (non-Sense)",
+    "lib": "Rehber:XIAO_nRF52840",
+    "footprint": "Rehber:XIAO_2x7_Socket",
+    "pins": {
+      "1": "MOTOR_L",
+      "2": "MOTOR_R",
+      "3": "BUTTON_READ",
+      "4": "USB_SENSE",
+      "5": null,
+      "6": null,
+      "7": "GPS_RX",
+      "8": "GPS_TX",
+      "9": "BUTTON_STOP",
+      "10": null,
+      "11": "GPS_EN",
+      "12": null,
+      "13": "GND",
+      "14": "USB5V"
+    },
+    "xy": [
+      21,
+      11
+    ],
+    "sch": [
+      230,
+      40
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "R5",
+    "value": "1M 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "USB5V",
+      "2": "USB_SENSE"
+    },
+    "xy": [
+      35,
+      7
+    ],
+    "sch": [
+      195,
+      82
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "R6",
+    "value": "1M 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "USB_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      35,
+      11
+    ],
+    "sch": [
+      230,
+      82
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C6",
+    "value": "10nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "USB_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      35,
+      15
+    ],
+    "sch": [
+      265,
+      82
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "Q1",
+    "value": "AO3400A",
+    "lib": "Transistor_FET:Q_NMOS_GSD",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GATE_L",
+      "2": "GND",
+      "3": "DRAIN_L"
+    },
+    "xy": [
+      9,
+      36
+    ],
+    "sch": [
+      90,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "R1",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "MOTOR_L",
+      "2": "GATE_L"
+    },
+    "xy": [
+      5,
+      35
+    ],
+    "sch": [
+      28,
+      110
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "R3",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "GATE_L",
+      "2": "GND"
+    },
+    "xy": [
+      9,
+      40
+    ],
+    "sch": [
+      60,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "D1",
+    "value": "SS14",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_L"
+    },
+    "xy": [
+      11,
+      28
+    ],
+    "sch": [
+      125,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "J3",
+    "value": "MOTOR LEFT",
+    "lib": "Connector:Conn_01x02_Pin",
+    "footprint": "Rehber:Wire_2",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_L"
+    },
+    "xy": [
+      10,
+      24
+    ],
+    "sch": [
+      168,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C4",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_L"
+    },
+    "xy": [
+      14,
+      33
+    ],
+    "sch": [
+      203,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "Q2",
+    "value": "AO3400A",
+    "lib": "Transistor_FET:Q_NMOS_GSD",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GATE_R",
+      "2": "GND",
+      "3": "DRAIN_R"
+    },
+    "xy": [
+      33,
+      36
+    ],
+    "sch": [
+      90,
+      157
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "R2",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "MOTOR_R",
+      "2": "GATE_R"
+    },
+    "xy": [
+      29,
+      35
+    ],
+    "sch": [
+      28,
+      157
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "R4",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "GATE_R",
+      "2": "GND"
+    },
+    "xy": [
+      33,
+      40
+    ],
+    "sch": [
+      60,
+      157
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "D2",
+    "value": "SS14",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_R"
+    },
+    "xy": [
+      35,
+      28
+    ],
+    "sch": [
+      125,
+      157
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "J4",
+    "value": "MOTOR RIGHT",
+    "lib": "Connector:Conn_01x02_Pin",
+    "footprint": "Rehber:Wire_2",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_R"
+    },
+    "xy": [
+      34,
+      24
+    ],
+    "sch": [
+      168,
+      157
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C5",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_R"
+    },
+    "xy": [
+      38,
+      33
+    ],
+    "sch": [
+      203,
+      157
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "SW2",
+    "value": "READ / REPEAT",
+    "lib": "Switch:SW_Push",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "pins": {
+      "1": "BUTTON_READ",
+      "2": "GND"
+    },
+    "xy": [
+      11,
+      46
+    ],
+    "sch": [
+      248,
+      112
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "SW3",
+    "value": "STOP",
+    "lib": "Switch:SW_Push",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "pins": {
+      "1": "BUTTON_STOP",
+      "2": "GND"
+    },
+    "xy": [
+      31,
+      46
+    ],
+    "sch": [
+      248,
+      155
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "J5",
+    "value": "GNSS cable to J6",
+    "lib": "Connector:Conn_01x05_Pin",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND",
+      "3": "GPS_EN",
+      "4": "GPS_TX",
+      "5": "GPS_RX"
+    },
+    "xy": [
+      15.92,
+      40.5
+    ],
+    "sch": [
+      176,
+      35
+    ],
+    "rotation": 90
+  }
+]

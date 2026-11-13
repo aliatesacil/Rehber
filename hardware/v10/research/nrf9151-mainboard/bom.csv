@@ -1,0 +1,239 @@
+ref,value,footprint,source,note,dnp
+U1,BQ25628RYKR,RehberPower:TI_RYK0018A_BQ25628_REVIEW,https://www.ti.com/lit/ds/symlink/bq25628.pdf,Requires qualified protected battery pack and charger profile; R_ARM omitted initially,False
+L1,1uH XGL3512-102MEC,RehberPower:Coilcraft_XGL3512,https://www.coilcraft.com/getmedia/224873f4-ad46-4ca9-b3ca-8ee48be0a630/xgl3512.pdf,Manufacturer land; marked start lead1 to SW. 1.2mm max. Charge/system peak and thermal qualification pending.,False
+C1,47nF 10V,Capacitor_SMD:C_0402_1005Metric,,Bootstrap capacitor; not to ground,False
+C2,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,,,False
+C3,1uF 10V,Capacitor_SMD:C_0402_1005Metric,,,False
+C4,10uF 10V,Capacitor_SMD:C_0603_1608Metric,,,False
+C5,22uF 10V,Capacitor_SMD:C_0603_1608Metric,,,False
+C6,22uF 10V,Capacitor_SMD:C_0603_1608Metric,,,False
+C7,10uF 10V,Capacitor_SMD:C_0603_1608Metric,,,False
+R1,3.01k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,"KILIM 2250..2750 Aohm; nominal 0.831A, maximum 0.923A including resistor -1%; external limit must remain enabled",False
+R2,5.23k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,"Panasonic ERJ2RKF5231X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. With pack103AT-2 10k NTC and30.1k parallel; never replace NTC with fixed resistor. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF5231X",False
+R3,30.1k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,"Panasonic ERJ2RKF3012X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF3012X",False
+R4,100k,RehberCompact:Panasonic_ERJ1RH_0201,,"Charging disabled when Q1 is off, including MCU reset",False
+Q1,2N7002,Package_TO_SOT_SMD:SOT-23,https://assets.nexperia.com/documents/data-sheet/2N7002.pdf,Nexperia 2N7002 candidate; SOT23 max2.5x3.0x1.1mm lead/body envelope. RDSon not guaranteed at3.3V; CE sink/leakage across temperature and GPIO drive need qualification.,False
+R5,0R ARM / DNP,Resistor_SMD:R_0402_1005Metric,,Do not populate until cell charge voltage/current/temperature profile and firmware watchdog behavior are qualified,True
+R6,100R,Resistor_SMD:R_0402_1005Metric,,"Panasonic ERJ2RKF1000X candidate;0402,1%,0.1W. Generic land and assembly unqualified.",False
+R7,100k,RehberCompact:Panasonic_ERJ1RH_0201,,"Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W. Gate pulldown; leakage/temperature qualification pending.",False
+R8,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+R9,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+J1,5V charging contacts REVIEW,RehberCharge:Rehber_Charge_2Pads_REVIEW,,Dedicated regulated 5V >=1A source; pogo contact geometry/input ESD and polarity protection pending,False
+J2,Protected battery flex lap REVIEW,RehberBatteryFlex:BatteryFlex_Lap_3Net_REVIEW,Project custom battery flex; no selected factory pack,"Protected-pack three-net lap candidate. No paste; process, strain relief, protected-pack exit, current/thermal rating unqualified. Full opposite-face assembly support reservation required. No raw-cell soldering.",False
+SW1,B3U-1000P / Ship wake,RehberPower:Omron_B3U_1000P,https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf,"QON typical5V/250k gives20uA; minimum contact-load reference10uA/1V is not guaranteed lifetime. Recessed actuator,sealing and hardware wake/reset test pending.",False
+U2,TPS63811YFFR,RehberPower:TI_YFF0015_TPS63811,https://www.ti.com/lit/ds/symlink/tps63810.pdf,"I2C 0x75; both VOUT registers 0x50, CONTROL range=0; EN must be high to program",False
+L2,0.47uH DFE252012F-R47M=P2,RehberLteInductor:Murata_DFE252012F,https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0017_PDF_INDUCTOR,Conditional smaller L2 candidate. Reference spec J(E)TE243A-0017D-01; 1.2mm max body; effective-L/current/thermal/transient qualification OPEN. Keep copper/vias out below core except electrodes. Not production approved.,False
+C8,10uF 10V,Capacitor_SMD:C_0603_1608Metric,,TPS63811 requires >=5uF effective including DC bias,False
+C9,22uF 10V,Capacitor_SMD:C_0603_1608Metric,,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,False
+C10,22uF 10V,Capacitor_SMD:C_0603_1608Metric,,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,False
+C11,22uF 10V,Capacitor_SMD:C_0603_1608Metric,,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,False
+C12,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,,False
+R10,100k,RehberCompact:Panasonic_ERJ1RH_0201,,Converter disabled during GPIO high-impedance/reset,False
+U3,TPS22992RXPR,RehberPower:TI_RXP0008A_TPS22992,https://www.ti.com/lit/ds/symlink/tps22992.pdf,"VBIAS tied to PRE_3V8, NOT SYS: VIN must not exceed VBIAS. Standard TPS22992 has no S-variant short-circuit feature.",False
+C13,1uF 10V,Capacitor_SMD:C_0402_1005Metric,,TI TPS22992 section11 recommends1uF in most cases; exact SKU/DC-bias and transient response must be qualified,False
+C14,4.7nF 50V C0G,Capacitor_SMD:C_0402_1005Metric,,CT can reach15V: rated>=30V required. Slew candidate; VBIAS5V formula cannot qualify3.8V timing,False
+R11,100R,Resistor_SMD:R_0402_1005Metric,,Controlled discharge resistor; verify pulse rating against total output capacitance,False
+R12,100k,RehberCompact:Panasonic_ERJ1RH_0201,,Independent hardware load isolation during MCU reset,False
+R13,10k,RehberCompact:Panasonic_ERJ1RH_0201,,PG is valid only while VBIAS is powered; firmware also requires valid ADC measurement,False
+C15,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,,GRM188R60J476ME15 family candidate; effective transient storage must be measured,False
+C16,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,,GRM188R60J476ME15 family candidate; effective transient storage must be measured,False
+C17,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,,GRM188R60J476ME15 family candidate; effective transient storage must be measured,False
+C18,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,,False
+U4,TPS62840DLCR,RehberPower:TI_DLC0008B_TPS62840,https://www.ti.com/lit/ds/symlink/tps62840.pdf,750mA rail for MCU/GNSS/camera only; audio and motors must use separate SYS-fed rails,False
+L3,2.2uH DFE201612E-2R2M=P2,RehberPower:Murata_DFE201612E,https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0006_PDF_INDUCTOR?lastModifiedDatetime=20250708072023,Manufacturer land; max2.2x1.8x1.2mm. Keep copper/vias out from under core except electrodes. Current/thermal/assembly qualification pending.,False
+R14,267k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,"TPS62840 DLC table: 3.3V setting, not interchangeable with TPS62842",False
+C19,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,,GRM155R61A475MEAAD reference candidate,False
+C20,22uF 6.3V,Capacitor_SMD:C_0603_1608Metric,,Verify effective LC filter values per datasheet,False
+C21,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,,False
+R15,4.7k,RehberCompact:Panasonic_ERJ1RH_0201,,"100kHz initial bus target; verify rise time before enabling faster bus. Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly unqualified.",False
+R16,4.7k,RehberCompact:Panasonic_ERJ1RH_0201,,"Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly and bus rise time unqualified.",False
+R17,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,Divider 1:2; ADC calibration and pin allocation required,False
+R18,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C22,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",False
+R19,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,"ADC now senses after FB901; U901 supply, not pre-bead switched main rail.",False
+R20,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C23,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",False
+R21,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,Divider 1:2; ADC calibration and pin allocation required,False
+R22,47k 1%,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C24,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",False
+C25,100nF 50V X7R,Capacitor_SMD:C_0402_1005Metric,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1H104K050BB,"TDK C1005X7R1H104K050BB candidate;100nF +/-10%,50V,X7R,body1.00x0.50x0.50 +/-0.05mm. IPC0402 land vs TDK recommended land, DC-bias and assembly qualification pending",False
+U101,TCA9539RTWR,RehberControl:TI_RTW0024B_TCA9539,,"nRF control on existing IOX bits5/7/9/11/15; unused bits8/10/14 physically NC, configure outputLOW in new firmware.",
+R107,100k,RehberCompact:Panasonic_ERJ1RH_0201,,Default bias; downstream domain isolation is required,
+R111,100k,RehberCompact:Panasonic_ERJ1RH_0201,,"Reset pulldown; Panasonic ERJ2RKF1003X candidate,0402,1%,0.1W; land/assembly and reset timing unqualified.",
+R114,10k,RehberCompact:Panasonic_ERJ1RH_0201,,Default bias; downstream domain isolation is required,
+C101,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,,
+C102,1uF 10V,Capacitor_SMD:C_0402_1005Metric,,,
+U201,ESP32-S3-PICO-1-N8R2,RehberPico:ESP32_S3_PICO_1_N8R2_LGA57_REVIEW,https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf,SiP candidate; integrated40MHzcrystal and bypass;57pin engineering land not qualified; N8R2 only,False
+C201,22uF 10V X5R,RehberPico:TDK_C1608_22uF_REVIEW,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R1A226M080AC,"Bulk candidate;22uFnominal +/-20%,max1.8x1.0x1.0mm;DCbias/effectiveC and transient load unqualified",False
+C202,100nF,Capacitor_SMD:C_0402_1005Metric,,External0.1uF atSiP supply entry perFig5-1; place and route ground return with bulk,False
+U202,TPS3808G33DRVR,RehberSupervisor:TI_DRV0006_TPS3808_REVIEW,https://www.ti.com/lit/ds/symlink/tps3808.pdf,"DRV WSON pin map differs from DBV. EP7 to GND. CT3 remains open, nominal20ms.3.07V threshold. Max0.8mm + assumed0.15mm solder. B-side candidate with C210 bypass; no full fit or assembly qualification.",False
+C210,100nF,Capacitor_SMD:C_0402_1005Metric,,At supervisor pin6,False
+R201,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C211,1uF,Capacitor_SMD:C_0402_1005Metric,,RC plus supervisor; validate discharge and power ramp,False
+R202,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+R203,10k,RehberCompact:Panasonic_ERJ1RH_0201,,"Panasonic ERJ2RKF1002X candidate,0402,1%,0.1W; land/assembly and boot timing unqualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1002X",False
+R204,10k,RehberCompact:Panasonic_ERJ1RH_0201,,Deterministic JTAG selection,False
+R205,10k,RehberCompact:Panasonic_ERJ1RH_0201,,Download boot requires low when GPIO0 is low,False
+R206,100k,RehberCompact:Panasonic_ERJ1RH_0201,,"GPIO45 strapping LOW; never high until boot completed and qualified charge profile. Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W; land/assembly unqualified.",False
+R209,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C214,100nF,Capacitor_SMD:C_0402_1005Metric,,1ms nominal RC; firmware stable debounce must exceed 10ms switch bounce.,False
+R230,330R 1%,Resistor_SMD:R_0402_1005Metric,,"Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI.",False
+SW201,EVPBB1AAE000 / Read,RehberTactile:Panasonic_EVPBB1AAE000,https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_2616s.pdf,"1N; 0.5+/-0.1mm height; 0.08mm travel; <=10ms bounce. 0.32mA steady/10mA nominal peak. Four physical terminals, two logical contacts. Large guided case plunger, seal and accessibility unqualified.",False
+R210,10k,RehberCompact:Panasonic_ERJ1RH_0201,,,False
+C215,100nF,Capacitor_SMD:C_0402_1005Metric,,1ms nominal RC; firmware stable debounce must exceed 10ms switch bounce.,False
+R231,330R 1%,Resistor_SMD:R_0402_1005Metric,,"Limit100nF discharge into button to about10mA at3.3V; pressed input about0.105V with10k pullup. Validate leakage,tolerance and EMI.",False
+SW202,EVPBB1AAE000 / Stop,RehberTactile:Panasonic_EVPBB1AAE000,https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_2616s.pdf,"1N; 0.5+/-0.1mm height; 0.08mm travel; <=10ms bounce. 0.32mA steady/10mA nominal peak. Four physical terminals, two logical contacts. Large guided case plunger, seal and accessibility unqualified.",False
+R211,22R,Resistor_SMD:R_0402_1005Metric,,Close to MCU; impedance routing and ESD stage pending,False
+R212,22R,Resistor_SMD:R_0402_1005Metric,,Close to MCU,False
+J201,6 service pads / custom fixture REVIEW,RehberService:Fixture_2x3_P1p27_D0p9_REVIEW,https://ingun.com/en/products/GKS-050-series/GKS-050-0012,"Custom PCB contacts only; six original USB/sense/BOOT/reset nets retained. Not compatible with Tag-Connect.1.27mm pitch;no solder/no drilling;keyed external fixture and full opposite-face support required. Pin2 high-impedance target-voltage sense ONLY; no external power injection. USB12Mbps,finish,alignment andfixture load remain unqualified.",False
+C216,DNP RF tune,Capacitor_SMD:C_0402_1005Metric,,RF match tuned with final antenna and enclosure,True
+L203,0R / RF tune,Resistor_SMD:R_0402_1005Metric,,"LegacyL203reference retained for net traceability;series0R candidate in antenna tuning pi network, not qualified antenna match",False
+C217,DNP RF tune,Capacitor_SMD:C_0402_1005Metric,,Antenna-side shunt,True
+J202,20449-001E-03,RehberCompactRF:IPEX_20449_MHF4_Mated_REVIEW,,50ohm route and real antenna/coax attachment not yet designed,False
+U401,MAX98357AEWL+T,RehberAudioSmall:MAX98357_W91F1_6dB,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf?isDownload=true,"WLP6dB: B2 tiedA2/SYS, R402 removed. RequiresREHBER_AUDIO_GAIN_DB=6 digital-3dB compensation. Both10uF/100nF retained; I2S/leftchannel/SD unchanged. Assembly/heat/sound unqualified.",False
+C401,10uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At VDD A2; effective capacitance under bias must be checked,False
+C402,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,"At VDD A2, short ground return",False
+R401,2k,RehberCompact:Panasonic_ERJ1RH_0201,,SD series resistance per datasheet when VDD may be below3.3V logic; existing R107100k pulls AMP_EN low on reset,False
+R403,33R,Resistor_SMD:R_0402_1005Metric,,Place near MCU; validate edge rate,False
+R404,33R,Resistor_SMD:R_0402_1005Metric,,Place near MCU,False
+R405,33R,Resistor_SMD:R_0402_1005Metric,,Place near MCU,False
+LS401,AS01208MS-SC12-WP-R,RehberSpeaker:PUI_AS01208MS_SC12_REVIEW,https://api.puiaudio.com/file/3227349b-f609-45d7-8701-506dd10fd557.pdf,"8ohm +/-15%; rated input 0.3W, maximum input 0.5W; nominal mass 0.8g. BOTH terminals driven; neither is ground. No paste. Provisional contacts: acoustic cavity, spring preload, body/contact datum and polarity orientation remain unqualified. Published IPX8 does not qualify this enclosure.",False
+U501,TPS7A0230PDQNR,RehberMotorSmall:TI_DQN0004A_TPS7A02_REVIEW,https://www.ti.com/lit/ds/symlink/tps7a02.pdf,"3.0V/200mA motor LDO, same function; DQN pin remap with EP5 explicitly grounded. Always-enabled from SYS. Max0.4mm package plus assumed0.15mm solder; caps retained. Local0.10mm copper process, effective C, heat, motor transient and final assembly unqualified.",False
+C501,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.,False
+C502,4.7uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.,False
+Q501,PMV20XNER,Package_TO_SOT_SMD:SOT-23,https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf,Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.,False
+R501,330R,Resistor_SMD:R_0402_1005Metric,,GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed,False
+R502,30.1k 0.5%,RehberCompact:Panasonic_ERJ1RH_0201,https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ1RHD3012C,"ERJ1RHD3012C, 30.1k +/-0.5%, 50ppm/K; local gate pulldown. Replaces 47k with upstream100k removed; 330R series retained. Comparative DC screen only; startup, power-off, drain transients and thermal corners unqualified.",False
+D501,"BAT54H,115",Diode_SMD:D_SOD-123F,https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf,Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.,False
+M501,307-105 / L,RehberHaptic:Motor_Lead_Termination_2Pads,https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf,OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.,False
+C503,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,Near motor cable termination; not a verified EMI filter,False
+Q502,PMV20XNER,Package_TO_SOT_SMD:SOT-23,https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf,Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.,False
+R503,330R,Resistor_SMD:R_0402_1005Metric,,GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed,False
+R504,30.1k 0.5%,RehberCompact:Panasonic_ERJ1RH_0201,https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ1RHD3012C,"ERJ1RHD3012C, 30.1k +/-0.5%, 50ppm/K; local gate pulldown. Replaces 47k with upstream100k removed; 330R series retained. Comparative DC screen only; startup, power-off, drain transients and thermal corners unqualified.",False
+D502,"BAT54H,115",Diode_SMD:D_SOD-123F,https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf,Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.,False
+M502,307-105 / R,RehberHaptic:Motor_Lead_Termination_2Pads,https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf,OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.,False
+C504,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,Near motor cable termination; not a verified EMI filter,False
+U701,TPS7A2018PDQNR,RehberCamera:TI_DQN0004A_TPS7A20,https://www.ti.com/lit/ds/symlink/tps7a20.pdf,OV3660: 1.8V IO / 2.8V analog / 1.5V core; 300mA LDO. DQN mask-defined pads and local0.10mm copper clearance require fab review.,False
+C701,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At IN4; effective inputC>=1uF,False
+C702,2.2uF 16V X5R REVIEW,RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW,,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",False
+C703,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At FFC supply pin,False
+U702,TPS7A2028PDQNR,RehberCamera:TI_DQN0004A_TPS7A20,https://www.ti.com/lit/ds/symlink/tps7a20.pdf,OV3660: 1.8V IO / 2.8V analog / 1.5V core; 300mA LDO. DQN mask-defined pads and local0.10mm copper clearance require fab review.,False
+C704,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At IN4; effective inputC>=1uF,False
+C705,2.2uF 16V X5R REVIEW,RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW,,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",False
+C706,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At FFC supply pin,False
+U703,TPS7A2015PDQNR,RehberCamera:TI_DQN0004A_TPS7A20,https://www.ti.com/product/TPS7A20/part-details/TPS7A2015PDQNR,OV3660 experimental external DVDD=1.5V; active-discharge P variant; original DQN footprint/pins/caps/10k discharge retained. Requires camera3660 firmware and qualified external-DVDD module.,False
+C707,2.2uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,,At IN4; effective inputC>=1uF,False
+C708,2.2uF 16V X5R REVIEW,RehberLdoCaps:TDK_C1005_2u2_16V_REVIEW,,"At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",False
+C709,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At FFC supply pin,False
+R701,10k,RehberCompact:Panasonic_ERJ1RH_0201,,"External10k bleed retained beside U703 active discharge. 250ms software off dwell is an assumption, not a measured discharge bound.",False
+U704,TXU0104DTRR,RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY,https://www.ti.com/lit/ds/symlink/txu0104.pdf,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.,False
+C710,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCA1,False
+C711,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCB11,False
+U705,TXU0104DTRR,RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY,https://www.ti.com/lit/ds/symlink/txu0104.pdf,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.,False
+C712,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCA1,False
+C713,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCB11,False
+U706,TXU0104DTRR,RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY,https://www.ti.com/lit/ds/symlink/txu0104.pdf,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.,False
+C714,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCA1,False
+C715,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCB11,False
+R702,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R703,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R704,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R705,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R706,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R707,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R708,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R709,22R,Resistor_SMD:R_0402_1005Metric,,"Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",False
+R710,22R,Resistor_SMD:R_0402_1005Metric,,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins,False
+R711,22R,Resistor_SMD:R_0402_1005Metric,,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins,False
+R712,22R,Resistor_SMD:R_0402_1005Metric,,Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins,False
+U707,TXU0104DTRR,RehberCandidates:TI_DTR0012A_TXU0104_REFERENCE_ONLY,https://www.ti.com/lit/ds/symlink/txu0104.pdf,Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.,False
+C716,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCA1,False
+C717,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At translatorVCCB11,False
+R713,22R,Resistor_SMD:R_0402_1005Metric,,Clock source termination near U707; MCU must hold XCLK low before rail ramps and after stopping capture,False
+R714,47k,RehberCompact:Panasonic_ERJ1RH_0201,,Standby while control outputs disabled,False
+R715,47k,RehberCompact:Panasonic_ERJ1RH_0201,,Reset asserted while control outputs disabled,False
+R716,100k,RehberCompact:Panasonic_ERJ1RH_0201,,Clock low when isolated,False
+U708,TCA9406YZPR,RehberSccb:TI_YZP0008_TCA9406,https://www.ti.com/lit/ds/symlink/tca9406.pdf,"YZP ball remap; same TCA9406 SCCB isolation/function as DCU.1.8V A/3.3V B, OE from CAM_RESET_N_CMD. Both100nF bypass retained. Max0.5mm package height; assembly, bus waveform and full route unqualified.",False
+C718,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At TCA9406VCCA,False
+C719,100nF 10V,Capacitor_SMD:C_0402_1005Metric,,At TCA9406VCCB,False
+R717,4.7k,RehberCompact:Panasonic_ERJ1RH_0201,,Includes internal10k; verify rise time and aggregate low current with module pullups,False
+R718,4.7k,RehberCompact:Panasonic_ERJ1RH_0201,,Includes internal10k; verify rise time and aggregate low current with module pullups,False
+J701,OV3660 interface / F32R UNQUALIFIED,Connector_FFC-FPC:Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal,https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html,"24pin0.5mm bottom-contact,2mm-high. Stock KiCad candidate footprint; manufacturer drawing download403 prevented visual comparison. FPC contact side,pin1,flex bend,optical axis and lens focus NOT proven. Join AGND/DGND near connector. Retained connector placeholder only: OV3660 FPC pin1/contact side/thickness/mating are NOT qualified; do not manufacture from this interface.",False
+RN101,4x100k 5% EXB18V104JX,RehberArray:Panasonic_EXB18V_1p4x0p6_P0p4,https://industrial.panasonic.com/ww/products/pt/resistor-network-array/models/EXB18V104JX,"Four electrically isolated100k elements; replaces R102,R103,R104,R105. 5%/200ppm tolerance screened separately; no production or startup qualification.",
+RN102,4x100k 5% EXB18V104JX,RehberArray:Panasonic_EXB18V_1p4x0p6_P0p4,https://industrial.panasonic.com/ww/products/pt/resistor-network-array/models/EXB18V104JX,"Pairs2-7/3-6 supply UART/FLOW OE100k pulldowns, replacing R910/R911. Pair4-5 unused and both ends GND. Pair1-8 camera IO unchanged.",
+U901,nRF9151-LACA / revision TBD,RehberRadio:nRF9151_LGA113_12p1x11p1,https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/pin.html,,
+C901,1uF 10V,RehberRadio:DK_0201,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C902,1uF 10V,RehberRadio:DK_0201,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C903,47uF 10V,RehberRadio:C_0805_2012Metric,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C904,10uF 10V,RehberRadio:C_0603_1608Metric,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C905,100nF 6.3V,RehberRadio:DK_0201,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C906,4.7uF 6.3V,RehberRadio:C_0402_1005Metric,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+C907,4.7uF 6.3V,RehberRadio:C_0402_1005Metric,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+FB901,22R@100MHz 6A 8mR,RehberRadio:DK_BLM18,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+R901,10k 5%,RehberRadio:DK_0201,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+U902,TPS3808G01DRVR,RehberRadio:Supervisor_DRV,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+U903,SN74AUP1G17DRLR,RehberRadio:TI_DRL0005A_AUP1G17,https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf,,
+U904,TPS22992RXPR,RehberRadio:Switch_RXP,https://www.ti.com/lit/ds/symlink/tps22992.pdf,,
+R902,71.5k 0.5%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+R903,10k 0.5%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+R904,10k 1%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+R905,100k 1%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+R906,100k 1%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+R914,100k 1%,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+C909,100nF 6.3V,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+C910,1nF C0G 50V,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+C911,100nF 6.3V,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+C912,1uF 10V,RehberRadio:DK_0201,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+C913,2.2nF C0G 50V,RehberRadio:C_0402_1005Metric,https://www.ti.com/lit/ds/symlink/tps3808.pdf,,
+U905,TXU0202DTTR,RehberRadio:Translator_DTT,https://www.ti.com/lit/ds/symlink/txu0202.pdf,,
+U906,TXU0202DTTR,RehberRadio:Translator_DTT,https://www.ti.com/lit/ds/symlink/txu0202.pdf,,
+R912,100k 1%,RehberRadio:DK_0201,,,
+R913,100k 1%,RehberRadio:DK_0201,,,
+C914,100nF 6.3V,RehberRadio:DK_0201,,,
+C915,100nF 6.3V,RehberRadio:DK_0201,,,
+C916,100nF 6.3V,RehberRadio:DK_0201,,,
+C917,100nF 6.3V,RehberRadio:DK_0201,,,
+Q901,PMV20XNER,RehberRadio:SOT23,https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf,,
+R907,1k 1%,RehberRadio:DK_0201,,,
+R908,330R 1%,RehberRadio:DK_0201,,,
+R909,30.1k 0.5%,RehberRadio:DK_0201,,,
+C918,100nF 6.3V,RehberRadio:DK_0201,,,
+U908,TPS7A0218PDQNR,RehberRadio:LDO_DQN,https://www.ti.com/lit/ds/symlink/tps7a02.pdf,,
+U909,TXU0102DTTR,RehberRadio:Translator_DTT,https://www.ti.com/lit/ds/symlink/txu0102.pdf,,
+C919,1uF 10V,RehberRadio:C_0402_1005Metric,,,False
+C920,1uF 10V / Ceff>=0.5uF,RehberRadio:C_0402_1005Metric,,,False
+C921,100nF 6.3V,RehberRadio:DK_0201,,,False
+C922,100nF 6.3V,RehberRadio:DK_0201,,,False
+R915,100k 1%,RehberRadio:DK_0201,,,False
+R916,100R 1%,RehberRadio:DK_0201,,,False
+R917,100k 1%,RehberRadio:DK_0201,,,False
+U907,SKY65943-11,RehberRadio:SKY65943_11_REVIEW,https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2801-2900/SKY65943-11_204404H.pdf,,
+L901,9.1nH 5%,RehberRadio:L_0402,,,False
+C923,100nF 6.3V,RehberRadio:DK_0201,,,False
+C924,100pF C0G,RehberRadio:DK_0201,,,False
+C925,39pF C0G / DC block,RehberRadio:DK_0201,,,False
+R918,0R / tune with antenna,RehberRadio:DK_0201,,,False
+C926,DNP / RF match,RehberRadio:DK_0201,,,True
+C927,DNP / RF match,RehberRadio:DK_0201,,,True
+D901,TPD1E01B04DPYR,RehberRadio:TI_DPY0002A_TPD1E01B04,https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf,,
+J901,20449-001E-03,RehberRadio:MHF4,https://www.i-pex.com/product/mhf-4,Passive antenna interface; mated connector/cable reserve included. Antenna and RF tuning unqualified.,False
+J902,20449-001E-03,RehberRadio:MHF4,https://www.i-pex.com/product/mhf-4,Passive antenna interface; mated connector/cable reserve included. Antenna and RF tuning unqualified.,False
+R919,0R / tune with antenna,RehberRadio:DK_0201,,,False
+C928,DNP / RF match,RehberRadio:DK_0201,,,True
+C929,DNP / RF match,RehberRadio:DK_0201,,,True
+C908,100nF 6.3V,RehberRadio:DK_0201,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html,,
+U910,ST4SIM-200M / provisioned SKU TBD,RehberRadio:ST_MFF2,https://www.st.com/resource/en/data_brief/st4sim-200m.pdf,MFF2 pin map (NOT ISO card-contact numbering). SGP.02 M2M: bootstrap/SM-SR/profile and Turkey acceptance NOT confirmed. No consumer QR assumption.,False
+R920,0R,RehberRadio:DK_0201,,,False
+R921,0R,RehberRadio:DK_0201,,,False
+R922,0R,RehberRadio:DK_0201,,,False
+C930,10pF C0G,RehberRadio:DK_0201,,,False
+C931,10pF C0G,RehberRadio:DK_0201,,,False
+C932,10pF C0G,RehberRadio:DK_0201,,,False
+R923,20k 1%,RehberRadio:DK_0201,,,False
+C933,1uF 10V / ST bypass,RehberRadio:C_0402_1005Metric,,,False
+TP901,NRF_SWDCLK,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False
+TP902,NRF_SWDIO,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False
+TP903,NRF_RESET_OD,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False
+TP904,NRF_GPIO_3V3,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False
+TP905,GND,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False
+TP906,NRF_VDD,RehberServicePads:TestPad_D1mm_ProbeAccess_D1p5mm,https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html,"1mm probe contact; fixture alignment/access unqualified. GPIO rail contact is debugger voltage SENSE ONLY, never a supply input.",False

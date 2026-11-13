@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-06",
+  "hardware": {
+    "components": 237,
+    "connected_pin_nets": 771,
+    "removed_refs": [
+      "R109",
+      "R110",
+      "R207",
+      "R208"
+    ],
+    "changed_value_refs": [
+      "R502",
+      "R504",
+      "R607",
+      "R609"
+    ],
+    "surviving_native_geometry_unchanged": true,
+    "unrelated_schematic_objects_unchanged": true,
+    "ERC_violations": 0,
+    "tracks": 0,
+    "placement_entries": 179,
+    "independent_RC": 124,
+    "functional_rules": 8,
+    "hard_pairs": 3,
+    "remaining_overlaps": 62,
+    "overlap_area_mm2": 25.154629,
+    "full_fit_proven": false,
+    "electrical_qualified": false,
+    "physical_test": false,
+    "source_sha256": {
+      "scripts/check_v11_bias_consolidation.py": "1b92e34dd888a507c5549d6908250a80bc86bec40ca62c31660b3ccba2b503bf",
+      "hardware/v10/research/bias-consolidation/manifest.json": "ba82a1cbf19f9edef3e3acf9348c86bddb2e6d9d0566a1179cc3fefd5da9426a",
+      "hardware/v10/research/bias-consolidation/design.json": "d5debadc3a91913074a1c257f381e777cc81727984e8fdf153e0648c19a41258",
+      "hardware/v10/research/bias-consolidation/bom.csv": "6c39497a9e5860a69a117573a0d59ac43df6781c43ebf9124fa5a32d1205b764",
+      "hardware/v10/research/bias-consolidation/rehber-pico1.kicad_pcb": "fa41905d6f363b5d3beaea072ec7e0431ad2d188d4a920a5ccb2963b167ee847",
+      "hardware/v10/research/bias-consolidation/candidate.net.xml": "82eb04e6d7baf7daa6bf96be5dc4eb43b2dd57c4f0b3cf7e6876894567c4bcaf",
+      "hardware/v10/research/bias-consolidation/problem.json": "bfbac4b1f0a178d1658e3344f914aa552977a87c542981d4c9179e51fc69b07c",
+      "hardware/v10/research/bias-consolidation/seed.json": "34bc19751e1726780bfcc8f21d79a774295b9ac62ab224b8cfc84451430c423d",
+      "hardware/v10/research/bias-consolidation/reports/erc.json": "8e016873198af746c9b92b5c835cf65bbc64b1b3712929429e14e5b091e770ff",
+      "hardware/v10/research/bias-consolidation/camera_power_core.kicad_sch": "a33d91c52e2c5359eae770811891844e131439178b847243a0109a45799257d9",
+      "hardware/v10/research/bias-consolidation/service_and_rf.kicad_sch": "cff8f56322d2ee94f8dfc3b951e0e5ff6c16bdaf871a6e1dcebdf5489541e7e0",
+      "hardware/v10/research/bias-consolidation/gnss_power_uart.kicad_sch": "cc9b6a196851d0d3c75301fb4bba5a1890ad7177943ce63669ae38ecef8bf086",
+      "hardware/v10/research/bias-consolidation/lte_modem.kicad_sch": "b248e0b439970d4494726cc5593fc1522f8a60bce795e1e7854810389e7dbc40",
+      "hardware/v10/research/bias-consolidation/lte_esim.kicad_sch": "a167718eb35b2b5a1b9fad6b690cabee96003248d9fcad157dac7343250ce2ed",
+      "hardware/v10/research/bias-consolidation/mcu_core.kicad_sch": "6ca41d245870aae29364b975f6ef214e205ead01650815af2e95ef273623c8da",
+      "hardware/v10/research/bias-consolidation/reset_and_clock.kicad_sch": "5956679f6e84563214d823f2c0bfc5f2388d41e6f840767b8828cb8a1a38676d",
+      "hardware/v10/research/bias-consolidation/camera_control_bus.kicad_sch": "2c55c492abe5a9e0b8ea3e80bebf67d1b6718752bb355588c63ea1e14f2b692e",
+      "hardware/v10/research/bias-consolidation/power_charger.kicad_sch": "036598fec4d1436b11fb271a6b40f26a6618853d793f8e7e70ef2d53b08d30b7",
+      "hardware/v10/research/bias-consolidation/lte_service.kicad_sch": "5a3e1394967925b04c883039429ce7c2f05a8f890267c218c3781199993304b8",
+      "hardware/v10/research/bias-consolidation/haptic_motors.kicad_sch": "50357ed9a4f16671a34428634df2bc6b30f9b0ac25cf0d2b885f6311568e68df",
+      "hardware/v10/research/bias-consolidation/power_logic_and_sense.kicad_sch": "ced1218fbac4882ebd9557afc45a87acd7d29c03edd50d0f8ebec4be793de051",
+      "hardware/v10/research/bias-consolidation/power_modem_rail.kicad_sch": "e14a35c7f4d265c025a0e369d05e597e67f5a969de9b4dba7e9dfb3c82589eee",
+      "hardware/v10/research/bias-consolidation/camera_data.kicad_sch": "cebcc63b120028896a5c63330f7ac83673b9c74fd0ed0493fe53a2bcf205d8fd",
+      "hardware/v10/research/bias-consolidation/lte_level_shift.kicad_sch": "0775832b798754f0f21a3cab67713be5e0ad123cf5043e6ab96752a7baf4431d",
+      "hardware/v10/research/bias-consolidation/rehber-pico1.kicad_sch": "f34666648e3c0d1654c200911ceb2cd69e6f986ace8ebf880afdc13e37ca76c4",
+      "hardware/v10/research/bias-consolidation/control_rehber-v10-control.kicad_sch": "e3cf0d7771c2f47ed517dbabdfea04801239746007f1ab08699326d4408ae8d6",
+      "hardware/v10/research/bias-consolidation/gnss_receiver.kicad_sch": "836aed13b2d645bd386a4fe7c7da9cbadd598bbc5da1a922adfdcc4259ddd2e4",
+      "hardware/v10/research/bias-consolidation/audio_speech.kicad_sch": "2ed899e2e66c7488e66f46a76b83c8f7148b5a25859f0d2b64a17e9e90be4678",
+      "hardware/v10/research/bias-consolidation/camera_power_io_analog.kicad_sch": "2cff7f558a67e2bec44732a01e7b2cca149fa1ca8036f34dccc43afa3a458cf2",
+      "hardware/v10/research/bias-consolidation/lte_key_reset.kicad_sch": "237308f07938e41e095c5979cf7e45d437a312336328b0dcf3d84148697723fa",
+      "hardware/v10/research/bias-consolidation/camera_connector.kicad_sch": "becec73fa72add171e8b1759e031d2b6cfb09123185cec940745fce8288ba77c",
+      "hardware/v10/research/bias-consolidation/camera_sync.kicad_sch": "34502b02229af29446becb8a9a62ff22572457d6154abececcde80a05d019940"
+    }
+  },
+  "host_haptic_scenarios": 30,
+  "previous_bug_reproduced": true,
+  "all_four_target_builds": [
+    {
+      "report": "hardware/v10/electrical/reports/target-build.json",
+      "flash_bytes": 751975,
+      "static_RAM_bytes": 43612,
+      "passed": true
+    },
+    {
+      "report": "hardware/v10/research/pico1-candidate/firmware/reports/target-build.json",
+      "flash_bytes": 751975,
+      "static_RAM_bytes": 43612,
+      "passed": true
+    },
+    {
+      "report": "hardware/v10/research/audio-wlp-candidate/firmware/reports/target-build.json",
+      "flash_bytes": 751999,
+      "static_RAM_bytes": 43612,
+      "passed": true
+    },
+    {
+      "report": "hardware/v10/research/camera3660-coherent-candidate/firmware/reports/target-build.json",
+      "flash_bytes": 751907,
+      "static_RAM_bytes": 43612,
+      "passed": true
+    }
+  ],
+  "all_required_CP_status": "UNKNOWN",
+  "CP_wall_seconds": 50.208851598,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "electrical_qualified": false,
+  "source_sha256": {
+    "scripts/check_v11_bias_release.py": "de168843c7a94726168be5c9ebe826410d07780051324e0a18ece230f6eb5604",
+    "hardware/v10/research/bias-consolidation/README.md": "894e409d84583f947c5c0a68d0934498742fe9fd1325c6f7989183d86138e571",
+    "hardware/v10/research/bias-consolidation/reports/schematic-visual-review.json": "44f78ab770902f533316e72fc3db2db8d7def9c31bb59bf8d97838fc60e92874",
+    "hardware/v10/electrical/reports/target-build.json": "94ed74a0bf598d60779fdc5d2cc88ab13999363142aac51f813f605444faca75",
+    "hardware/v10/research/pico1-candidate/firmware/reports/target-build.json": "b1ba4f9a7d8dacadb719f5f7e6004dad035d06d812ec9259ac84cf00c735bfcf",
+    "hardware/v10/research/audio-wlp-candidate/firmware/reports/target-build.json": "b7bc3b7bd2661e43e9ff9c26b068bf16509f8c25f4295fcf9696aa393d3528fa",
+    "hardware/v10/research/camera3660-coherent-candidate/firmware/reports/target-build.json": "5444994f25be6a6bd9c3c13b2d53b9339ac26ebf34d2029a1e792f5757c9eb75",
+    "hardware/v10/research/bias-consolidation/reports/check.json": "810aa8995104bb89a803fdc96c869f163882678846d6bddb904fb02714582d45",
+    "hardware/v10/research/bias-consolidation/reports/haptic-regression.json": "387eb9d9b26e6ee8ce9e67e1bf99705dc82478e2847337f1566badea49ee6253",
+    "hardware/v10/research/bias-consolidation/electrical-screen.json": "1fffbb4c9a65636bab87144c9cd368d6380b87b3ae814b7cf82fc904e2f9889c",
+    "hardware/v10/research/bias-consolidation/all-required-cp.json": "2655f988415e95180b8a9d31b5f398406a92771011295cd28f2a51ac69577eab"
+  }
+}

@@ -1,0 +1,7813 @@
+{
+  "status": "PASS",
+  "kicad_version": "9.0.2+dfsg-1",
+  "entries": 185,
+  "physical_parts": 238,
+  "changed_entries": [
+    "U701",
+    "U702",
+    "U703",
+    "U704",
+    "U705",
+    "U706",
+    "U707"
+  ],
+  "original_options_preserved": true,
+  "all_original_rules_preserved": true,
+  "new_options": 28,
+  "new_native_member_courtyard_checks": 84,
+  "new_native_pad_item_rotation_and_net_checks": 652,
+  "transformed_functional_point_names": [],
+  "new_native_functional_point_checks": 0,
+  "exact_pad_rotation_tolerance_um": 0,
+  "source_PCB_saved_or_modified": false,
+  "all_input_hashes_unchanged": true,
+  "seed_mapping": "All legacy option indices and coordinates retain their original meaning; 0->4, 1->5, 2->6, 3->7 are the new half-turn alternatives for each target group.",
+  "source_sha256": {
+    "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
+    "hardware/v10/research/molex-camera-candidate/initial-hint.json": "9efc998bfcbc6067110242c3e1aa2944b9989824371cb2e1c45e4b7734945917",
+    "hardware/v10/research/molex-camera-candidate/rehber-molex-camera.kicad_pcb": "b7d1d3b80280971e162e39edc85eb9d59ec79678e7b9fa47c8bd4074136d06c8",
+    "hardware/v10/research/molex-camera-candidate/design.json": "e59487e30bbadbc1d26a4d5d58405f50bc3a677c9ba07b0d105342e10b72d571",
+    "scripts/extend_v11_rotation_options.py": "c795cbf1fe14deacbbc4f664e4aaf086d2e15a99a80f9988b9229e46d020afb0",
+    "scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b"
+  },
+  "problem_sha256": "2322922fe36318da0ff4c244bbb8c25966788fdd63a00136231be8b8e7f0094a",
+  "initial_hint_sha256": "0e8b251d908af94760df964d41ef4da9026d5099853e8386d19ce4d54668faff",
+  "checks": [
+    {
+      "entry": "U701",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 8,
+      "members": [
+        {
+          "ref": "U701",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            640,
+            0,
+            2514,
+            1554
+          ],
+          "native_courtyard_um": [
+            642,
+            2,
+            2512,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1577,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C701",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1580,
+            1514,
+            4594
+          ],
+          "native_courtyard_um": [
+            2,
+            1582,
+            1512,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                757,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                757,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C702",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1845,
+            1835,
+            2949,
+            3589
+          ],
+          "native_courtyard_um": [
+            1847,
+            1837,
+            2947,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2397,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2397,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U701",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 7,
+      "members": [
+        {
+          "ref": "U701",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            435,
+            1554,
+            2309
+          ],
+          "native_courtyard_um": [
+            2,
+            437,
+            1552,
+            2307
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1372
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C701",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            1435,
+            4594,
+            2949
+          ],
+          "native_courtyard_um": [
+            1582,
+            1437,
+            4592,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                2192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                2192
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C702",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            0,
+            3589,
+            1104
+          ],
+          "native_courtyard_um": [
+            1837,
+            2,
+            3587,
+            1102
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2312,
+                552
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                552
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U701",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U701",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            435,
+            0,
+            2309,
+            1554
+          ],
+          "native_courtyard_um": [
+            437,
+            2,
+            2307,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1372,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C701",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1435,
+            1580,
+            2949,
+            4594
+          ],
+          "native_courtyard_um": [
+            1437,
+            1582,
+            2947,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2192,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2192,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C702",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1835,
+            1104,
+            3589
+          ],
+          "native_courtyard_um": [
+            2,
+            1837,
+            1102,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                552,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                552,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U701",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U701",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            640,
+            1554,
+            2514
+          ],
+          "native_courtyard_um": [
+            2,
+            642,
+            1552,
+            2512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1577
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C701",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            0,
+            4594,
+            1514
+          ],
+          "native_courtyard_um": [
+            1582,
+            2,
+            4592,
+            1512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                757
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                757
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C702",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            1845,
+            3589,
+            2949
+          ],
+          "native_courtyard_um": [
+            1837,
+            1847,
+            3587,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2312,
+                2397
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                2397
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U702",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 8,
+      "members": [
+        {
+          "ref": "U702",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            640,
+            0,
+            2514,
+            1554
+          ],
+          "native_courtyard_um": [
+            642,
+            2,
+            2512,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_ANALOG_EN",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1577,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C704",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1580,
+            1514,
+            4594
+          ],
+          "native_courtyard_um": [
+            2,
+            1582,
+            1512,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                757,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                757,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C705",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1845,
+            1835,
+            2949,
+            3589
+          ],
+          "native_courtyard_um": [
+            1847,
+            1837,
+            2947,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                2397,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2397,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U702",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 7,
+      "members": [
+        {
+          "ref": "U702",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            435,
+            1554,
+            2309
+          ],
+          "native_courtyard_um": [
+            2,
+            437,
+            1552,
+            2307
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_ANALOG_EN",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1372
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C704",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            1435,
+            4594,
+            2949
+          ],
+          "native_courtyard_um": [
+            1582,
+            1437,
+            4592,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                2192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                2192
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C705",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            0,
+            3589,
+            1104
+          ],
+          "native_courtyard_um": [
+            1837,
+            2,
+            3587,
+            1102
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                2312,
+                552
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                552
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U702",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U702",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            435,
+            0,
+            2309,
+            1554
+          ],
+          "native_courtyard_um": [
+            437,
+            2,
+            2307,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_ANALOG_EN",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1372,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C704",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1435,
+            1580,
+            2949,
+            4594
+          ],
+          "native_courtyard_um": [
+            1437,
+            1582,
+            2947,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2192,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2192,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C705",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1835,
+            1104,
+            3589
+          ],
+          "native_courtyard_um": [
+            2,
+            1837,
+            1102,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                552,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                552,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U702",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U702",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            640,
+            1554,
+            2514
+          ],
+          "native_courtyard_um": [
+            2,
+            642,
+            1552,
+            2512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_ANALOG_EN",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1577
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C704",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            0,
+            4594,
+            1514
+          ],
+          "native_courtyard_um": [
+            1582,
+            2,
+            4592,
+            1512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                757
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                757
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C705",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            1845,
+            3589,
+            2949
+          ],
+          "native_courtyard_um": [
+            1837,
+            1847,
+            3587,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_AVDD",
+              "offset_um": [
+                2312,
+                2397
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                2397
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U703",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 8,
+      "members": [
+        {
+          "ref": "U703",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            640,
+            0,
+            2514,
+            1554
+          ],
+          "native_courtyard_um": [
+            642,
+            2,
+            2512,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                2007,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2007,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_CORE_EN",
+              "offset_um": [
+                1147,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1147,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1577,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C707",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1580,
+            1514,
+            4594
+          ],
+          "native_courtyard_um": [
+            2,
+            1582,
+            1512,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                757,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                757,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C708",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1845,
+            1835,
+            2949,
+            3589
+          ],
+          "native_courtyard_um": [
+            1847,
+            1837,
+            2947,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                2397,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2397,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U703",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 7,
+      "members": [
+        {
+          "ref": "U703",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            435,
+            1554,
+            2309
+          ],
+          "native_courtyard_um": [
+            2,
+            437,
+            1552,
+            2307
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                1102,
+                942
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                942
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_CORE_EN",
+              "offset_um": [
+                452,
+                1802
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1802
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1372
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C707",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            1435,
+            4594,
+            2949
+          ],
+          "native_courtyard_um": [
+            1582,
+            1437,
+            4592,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                2192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                2192
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C708",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            0,
+            3589,
+            1104
+          ],
+          "native_courtyard_um": [
+            1837,
+            2,
+            3587,
+            1102
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                2312,
+                552
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                552
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U703",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U703",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            435,
+            0,
+            2309,
+            1554
+          ],
+          "native_courtyard_um": [
+            437,
+            2,
+            2307,
+            1552
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                942,
+                1102
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                942,
+                452
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_CORE_EN",
+              "offset_um": [
+                1802,
+                452
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1802,
+                1102
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1372,
+                777
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C707",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1435,
+            1580,
+            2949,
+            4594
+          ],
+          "native_courtyard_um": [
+            1437,
+            1582,
+            2947,
+            4592
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2192,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                2192,
+                3862
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C708",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            1835,
+            1104,
+            3589
+          ],
+          "native_courtyard_um": [
+            2,
+            1837,
+            1102,
+            3587
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                552,
+                2312
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                552,
+                3112
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U703",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 13,
+      "members": [
+        {
+          "ref": "U703",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            640,
+            1554,
+            2514
+          ],
+          "native_courtyard_um": [
+            2,
+            642,
+            1552,
+            2512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                1102,
+                2007
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                452,
+                2007
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "3",
+              "net": "CAM_CORE_EN",
+              "offset_um": [
+                452,
+                1147
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "4",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1102,
+                1147
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                777,
+                1577
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C707",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1580,
+            0,
+            4594,
+            1514
+          ],
+          "native_courtyard_um": [
+            1582,
+            2,
+            4592,
+            1512
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2312,
+                757
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3862,
+                757
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C708",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            1835,
+            1845,
+            3589,
+            2949
+          ],
+          "native_courtyard_um": [
+            1837,
+            1847,
+            3587,
+            2947
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DVDD",
+              "offset_um": [
+                2312,
+                2397
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                3112,
+                2397
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U704",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 6,
+      "members": [
+        {
+          "ref": "U704",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D0_1V8",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D1_1V8",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D2_1V8",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D3_1V8",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D3_BUF",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D2_BUF",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D1_BUF",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D0_BUF",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C710",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C711",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U704",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 9,
+      "members": [
+        {
+          "ref": "U704",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D0_1V8",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D1_1V8",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D2_1V8",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D3_1V8",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D3_BUF",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D2_BUF",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D1_BUF",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D0_BUF",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C710",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C711",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U704",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 11,
+      "members": [
+        {
+          "ref": "U704",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D0_1V8",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D1_1V8",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D2_1V8",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D3_1V8",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D3_BUF",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D2_BUF",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D1_BUF",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D0_BUF",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C710",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C711",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U704",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 10,
+      "members": [
+        {
+          "ref": "U704",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D0_1V8",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D1_1V8",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D2_1V8",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D3_1V8",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D3_BUF",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D2_BUF",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D1_BUF",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D0_BUF",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C710",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C711",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U705",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 6,
+      "members": [
+        {
+          "ref": "U705",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D4_1V8",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D5_1V8",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D6_1V8",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D7_1V8",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D7_BUF",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D6_BUF",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D5_BUF",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D4_BUF",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C712",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C713",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U705",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 9,
+      "members": [
+        {
+          "ref": "U705",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D4_1V8",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D5_1V8",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D6_1V8",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D7_1V8",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D7_BUF",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D6_BUF",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D5_BUF",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D4_BUF",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C712",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C713",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U705",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 11,
+      "members": [
+        {
+          "ref": "U705",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D4_1V8",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D5_1V8",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D6_1V8",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D7_1V8",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D7_BUF",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D6_BUF",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D5_BUF",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D4_BUF",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C712",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C713",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U705",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 10,
+      "members": [
+        {
+          "ref": "U705",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_D4_1V8",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_D5_1V8",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_D6_1V8",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "CAM_D7_1V8",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "CAM_D7_BUF",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_D6_BUF",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_D5_BUF",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_D4_BUF",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C712",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C713",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U706",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 6,
+      "members": [
+        {
+          "ref": "U706",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_PCLK_1V8",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_HREF_1V8",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_VSYNC_1V8",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_VSYNC_BUF",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_HREF_BUF",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_PCLK_BUF",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C714",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C715",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U706",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 9,
+      "members": [
+        {
+          "ref": "U706",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_PCLK_1V8",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_HREF_1V8",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_VSYNC_1V8",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_VSYNC_BUF",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_HREF_BUF",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_PCLK_BUF",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C714",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C715",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U706",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 11,
+      "members": [
+        {
+          "ref": "U706",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_PCLK_1V8",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_HREF_1V8",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_VSYNC_1V8",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_VSYNC_BUF",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_HREF_BUF",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_PCLK_BUF",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C714",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C715",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U706",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 10,
+      "members": [
+        {
+          "ref": "U706",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_PCLK_1V8",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_HREF_1V8",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_VSYNC_1V8",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_VSYNC_BUF",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_HREF_BUF",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_PCLK_BUF",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C714",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C715",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U707",
+      "source_option": 0,
+      "new_option": 4,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 2,
+      "allowed_origin_cells": 6,
+      "members": [
+        {
+          "ref": "U707",
+          "side": "F",
+          "absolute_angle": 180.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_XCLK",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_PWDN_CMD",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_RESET_N_CMD",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_RESET_N_1V8",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_PWDN_1V8",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_XCLK_BUF",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C716",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C717",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U707",
+      "source_option": 1,
+      "new_option": 5,
+      "rigid_rotation_degrees": 180,
+      "result_side": "F",
+      "result_rotation": 3,
+      "allowed_origin_cells": 9,
+      "members": [
+        {
+          "ref": "U707",
+          "side": "F",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_XCLK",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_PWDN_CMD",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_RESET_N_CMD",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_RESET_N_1V8",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_PWDN_1V8",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_XCLK_BUF",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C716",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C717",
+          "side": "F",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U707",
+      "source_option": 2,
+      "new_option": 6,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 2,
+      "allowed_origin_cells": 11,
+      "members": [
+        {
+          "ref": "U707",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            85,
+            0,
+            2089,
+            2704
+          ],
+          "native_courtyard_um": [
+            87,
+            2,
+            2087,
+            2702
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                572,
+                2042
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_XCLK",
+              "offset_um": [
+                867,
+                1722
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_PWDN_CMD",
+              "offset_um": [
+                587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_RESET_N_CMD",
+              "offset_um": [
+                867,
+                982
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                572,
+                662
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                1087,
+                502
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                1602,
+                662
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_RESET_N_1V8",
+              "offset_um": [
+                1307,
+                982
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_PWDN_1V8",
+              "offset_um": [
+                1587,
+                1352
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_XCLK_BUF",
+              "offset_um": [
+                1307,
+                1722
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1602,
+                2042
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                1087,
+                2202
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C716",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            0,
+            2735,
+            974,
+            4609
+          ],
+          "native_courtyard_um": [
+            2,
+            2737,
+            972,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                487,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                487,
+                4152
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C717",
+          "side": "B",
+          "absolute_angle": 270.0,
+          "reservation_rect_um": [
+            1200,
+            2735,
+            2174,
+            4609
+          ],
+          "native_courtyard_um": [
+            1202,
+            2737,
+            2172,
+            4607
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                1687,
+                3192
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                1687,
+                4152
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "U707",
+      "source_option": 3,
+      "new_option": 7,
+      "rigid_rotation_degrees": 180,
+      "result_side": "B",
+      "result_rotation": 3,
+      "allowed_origin_cells": 10,
+      "members": [
+        {
+          "ref": "U707",
+          "side": "B",
+          "absolute_angle": 90.0,
+          "reservation_rect_um": [
+            0,
+            85,
+            2704,
+            2089
+          ],
+          "native_courtyard_um": [
+            2,
+            87,
+            2702,
+            2087
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 2,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 3,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 4,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 5,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 6,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            },
+            {
+              "pad_item": 7,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 8,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 9,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 10,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 11,
+              "number": "",
+              "net": "",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 12,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                2042,
+                1602
+              ]
+            },
+            {
+              "pad_item": 13,
+              "number": "2",
+              "net": "CAM_XCLK",
+              "offset_um": [
+                1722,
+                1307
+              ]
+            },
+            {
+              "pad_item": 14,
+              "number": "3",
+              "net": "CAM_PWDN_CMD",
+              "offset_um": [
+                1352,
+                1587
+              ]
+            },
+            {
+              "pad_item": 15,
+              "number": "4",
+              "net": "CAM_RESET_N_CMD",
+              "offset_um": [
+                982,
+                1307
+              ]
+            },
+            {
+              "pad_item": 16,
+              "number": "5",
+              "net": "GND",
+              "offset_um": [
+                662,
+                1602
+              ]
+            },
+            {
+              "pad_item": 17,
+              "number": "6",
+              "net": "GND",
+              "offset_um": [
+                502,
+                1087
+              ]
+            },
+            {
+              "pad_item": 18,
+              "number": "7",
+              "net": "",
+              "offset_um": [
+                662,
+                572
+              ]
+            },
+            {
+              "pad_item": 19,
+              "number": "8",
+              "net": "CAM_RESET_N_1V8",
+              "offset_um": [
+                982,
+                867
+              ]
+            },
+            {
+              "pad_item": 20,
+              "number": "9",
+              "net": "CAM_PWDN_1V8",
+              "offset_um": [
+                1352,
+                587
+              ]
+            },
+            {
+              "pad_item": 21,
+              "number": "10",
+              "net": "CAM_XCLK_BUF",
+              "offset_um": [
+                1722,
+                867
+              ]
+            },
+            {
+              "pad_item": 22,
+              "number": "11",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                2042,
+                572
+              ]
+            },
+            {
+              "pad_item": 23,
+              "number": "12",
+              "net": "CAM_IO_EN",
+              "offset_um": [
+                2202,
+                1087
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C716",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            1200,
+            4609,
+            2174
+          ],
+          "native_courtyard_um": [
+            2737,
+            1202,
+            4607,
+            2172
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "MCU_3V3",
+              "offset_um": [
+                3192,
+                1687
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                1687
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "C717",
+          "side": "B",
+          "absolute_angle": 0.0,
+          "reservation_rect_um": [
+            2735,
+            0,
+            4609,
+            974
+          ],
+          "native_courtyard_um": [
+            2737,
+            2,
+            4607,
+            972
+          ],
+          "pad_items": [
+            {
+              "pad_item": 0,
+              "number": "1",
+              "net": "CAM_DOVDD",
+              "offset_um": [
+                3192,
+                487
+              ]
+            },
+            {
+              "pad_item": 1,
+              "number": "2",
+              "net": "GND",
+              "offset_um": [
+                4152,
+                487
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "full_fit_proven": false,
+  "routing_qualified": false,
+  "physical_test": false
+}

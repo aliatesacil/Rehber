@@ -1,0 +1,372 @@
+{
+  "status": "PASS_CAPTURE_REQUEST_READY_GO_END_ACK_DONE_SESSION_COMPONENTS_ONLY",
+  "tests": {
+    "session": {
+      "synthetic_cases": 340,
+      "host_session_bytes": 168,
+      "bridge_session_bytes": 776,
+      "actual_power_guard_receiver_sender_store_joint_test": true,
+      "physical_test": false
+    },
+    "ownership": {
+      "synthetic_cases": 83,
+      "host_store_bytes": 80,
+      "full_512KiB_joint_transfer": true,
+      "physical_test": false
+    },
+    "power-guard": {
+      "synthetic_cases": 93,
+      "host_guard_bytes": 72,
+      "physical_test": false
+    },
+    "receiver": {
+      "synthetic_cases": 7076,
+      "max_image_bytes": 524288,
+      "Receiver_bytes": 1184,
+      "Stream_bytes": 584,
+      "physical_test": false
+    },
+    "sender": {
+      "synthetic_cases": 1420,
+      "max_image_bytes": 524288,
+      "host_sender_bytes": 664,
+      "physical_test": false
+    }
+  },
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "LSan_reason": "unsupported ptrace environment",
+  "independent_Python_struct_zlib_control_vectors": 6,
+  "control_wire_bytes": 32,
+  "capture_wait_ms": 4000,
+  "GO_and_DONE_wait_ms": 1000,
+  "session_from_original_request_ms": 8000,
+  "retries_ms": 200,
+  "long_capture_does_not_consume_receiver_initial_idle_window": true,
+  "host_store_timestamp_is_original_request_time": true,
+  "actual_Guard_Receiver_Sender_Store_joint_test": true,
+  "full_512KiB_transfer_readback": true,
+  "final_END_ACK_loss_keeps_power_on_until_DONE": true,
+  "four_END_ACK_losses_then_success_tested": true,
+  "no_DONE_means_no_OCR_handoff": true,
+  "global_8000ms_deadline_under_slow_progress_tested": true,
+  "all_qualification_flags_default_false": true,
+  "control_CRC_not_authentication": true,
+  "capture_driver_is_synthetic_not_physical_capture_freshness_proof": true,
+  "UART_stream_dispatcher_DMA_GPIO_ADC_OCR_TLS_TTS_actual_backend_bound": false,
+  "persistent_epoch_provider_implemented": false,
+  "native_firmware_KiCad_mechanics_changed": false,
+  "complete_native_firmware_link": false,
+  "ESP32_Xtensa_target_built": false,
+  "ARM_component_sizes": {
+    "bridge_session_bytes": 768,
+    "host_session_bytes": 152
+  },
+  "ARM_size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   6226\t      0\t    920\t   7146\t   1bea\t/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/camera-capture-session/camera-capture-session.o\n",
+  "ARM_object_SHA256": "4ac311d67c32f0705cb41ab4e69af0567b2e4e7f762bc0450574a307def8ac58",
+  "ARM_per_function_stack_not_call_chain": [
+    {
+      "function": "void rehber::camera::clearPacket(Packet&)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "uint32_t rehber::camera::u32(const uint8_t*)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "uint64_t rehber::camera::u64(const uint8_t*)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::p32(uint8_t*, uint32_t)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "uint32_t rehber::camera::crcStep(uint32_t, const uint8_t*, size_t)",
+      "bytes": 12,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::decode(const uint8_t*, size_t, Packet&)",
+      "bytes": 40,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::HostFrameStore::available() const",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::HostFrameStore::invalidate()",
+      "bytes": 12,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::HostFrameStore::poll(uint32_t)",
+      "bytes": 12,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::HostFrameStore::matches(const rehber::camera::OcrToken&, uint32_t)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::validControl(const Control&)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::decodeControl(const uint8_t*, size_t, Control&)",
+      "bytes": 48,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::identity(const Control&, const Control&)",
+      "bytes": 12,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::sameFrame(const Control&, const Control&)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool Link::discardLink()",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void Driver::cancel()",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void host_init(void*, rehber::camera::HostFrameStore&, rehber::camera::Receiver<rehber::camera::HostFrameStore>&, Guard&, Link&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool host_job(Host&, uint32_t, rehber::camera::OcrJobInfo&)",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void bridge_init(void*, Driver&, Link&)",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "bool control_encode(const rehber::camera::Control&, uint8_t*, size_t)",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Receiver<Sink>::invalidate() [with Sink = rehber::camera::HostFrameStore]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Receiver<Sink>::cancel() [with Sink = rehber::camera::HostFrameStore]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::Receiver<Sink>::tick(uint32_t) [with Sink = rehber::camera::HostFrameStore]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Receiver<Sink>::acknowledge(const rehber::camera::Packet&, const uint8_t*, size_t) [with Sink = rehber::camera::HostFrameStore]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "rehber::camera::Result rehber::camera::Receiver<Sink>::accept(const uint8_t*, size_t, uint32_t) [with Sink = rehber::camera::HostFrameStore]",
+      "bytes": 600,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::latch(rehber::camera::PowerFault) [with IO = Backend]",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::cancel() [with IO = Backend]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::HostCaptureSession<Guard, Link>::fail() [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::HostCaptureSession<Guard, Link>::send(rehber::camera::ControlOp) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]",
+      "bytes": 56,
+      "type": "static"
+    },
+    {
+      "function": "void host_fault(Host&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void host_destroy(Host&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void host_stop(Host&)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::BridgePowerGuard<IO>::canAcquire(uint32_t, bool, bool) [with IO = Backend]",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "bool host_request(Host&, uint64_t, uint32_t, uint32_t, bool)",
+      "bytes": 32,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::HostCaptureSession<Guard, Link>::poll(uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void host_poll(Host&, uint32_t, bool)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::HostCaptureSession<Guard, Link>::image(const uint8_t*, size_t, uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]",
+      "bytes": 1128,
+      "type": "static"
+    },
+    {
+      "function": "bool host_image(Host&, const uint8_t*, size_t, uint32_t, bool)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::sealCaptureForOcr(HostFrameStore&, Receiver<HostFrameStore>&, Guard&, uint32_t, bool, OcrJobInfo&) [with Guard = BridgePowerGuard<Backend>]",
+      "bytes": 32,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::HostCaptureSession<Guard, Link>::control(const uint8_t*, size_t, uint32_t, bool) [with Guard = rehber::camera::BridgePowerGuard<Backend>; Link = Link]",
+      "bytes": 72,
+      "type": "static"
+    },
+    {
+      "function": "bool host_control(Host&, const uint8_t*, size_t, uint32_t, bool)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Sender<Source>::release() [with Source = Driver]",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Sender<Source>::powerLost() [with Source = Driver]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgeCaptureSession<Driver, Link>::fail() [with Driver = Driver; Link = Link]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::BridgeCaptureSession<Driver, Link>::send(rehber::camera::ControlOp) [with Driver = Driver; Link = Link]",
+      "bytes": 56,
+      "type": "static"
+    },
+    {
+      "function": "void bridge_fault(Bridge&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void bridge_off(Bridge&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void bridge_destroy(Bridge&)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Sender<Source>::fail() [with Source = Driver]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Sender<Source>::tick(uint32_t) [with Source = Driver]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "rehber::camera::AckResult rehber::camera::Sender<Source>::acceptAck(const uint8_t*, size_t, uint32_t) [with Source = Driver]",
+      "bytes": 576,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::Sender<Source>::next(rehber::camera::Packet&, uint32_t) [with Source = Driver]",
+      "bytes": 32,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgeCaptureSession<Driver, Link>::poll(uint32_t) [with Driver = Driver; Link = Link]",
+      "bytes": 576,
+      "type": "static"
+    },
+    {
+      "function": "void bridge_poll(Bridge&, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::BridgeCaptureSession<Driver, Link>::control(const uint8_t*, size_t, uint32_t) [with Driver = Driver; Link = Link]",
+      "bytes": 80,
+      "type": "static"
+    },
+    {
+      "function": "bool bridge_control(Bridge&, const uint8_t*, size_t, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool bridge_image(Bridge&, const uint8_t*, size_t, uint32_t)",
+      "bytes": 24,
+      "type": "static"
+    }
+  ],
+  "heap_allocator_dependencies": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_camera_capture_session.py": "aa4aed9a4d7b1181843936d9d8e2e92a6a2b71afc4c93547cae9df70326cf97b",
+    "hardware/v10/research/camera-capture-session/arm-wrapper.cpp": "a30dfcb434caca5f6a112dce90321eac082238a1ae8d98a8fc86423077c4816d",
+    "firmware/protocol/CameraCaptureSession.h": "be425c6b47a2343200e6c39df4edf5976e0e97f72ede8f7b9931f8405729e2d3",
+    "firmware/protocol/HostFrameStore.h": "af50f854fbd171ac44c7fd16a2aed8b34f9d21af686a88c839557407243ef601",
+    "firmware/protocol/BridgePowerGuard.h": "0d31e9f925fb451484e362fcdf83e441af41c95f85c2f101167822d86e03ccdf",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "firmware/protocol/CameraSender.h": "7b116aefbec57ee48a3ee4a4b7004ee7cba0300af02d4ce4958ec5751b2c36d6",
+    "tests/camera_capture_session_test.cpp": "421b05df42f534c895126e28fcb46552fc36c0a94550ce9beae565812b70c75a",
+    "tests/host_frame_store_test.cpp": "889a8c68dd8b617e14ffe0645902d089c0967b65db59af6e6336796c5780cb77",
+    "tests/bridge_power_guard_test.cpp": "e87e3cf6c70e4bfa09f1ec27984c2a37e23417c45d3fd1743486df887f7ede13",
+    "tests/camera_transfer_test.cpp": "83acb27d285fbacaa69d3b9a34aa6a3da7faa5ce3afeedeb4814c00d5292c178",
+    "tests/camera_sender_test.cpp": "02a738518e38e3b876b95323458d24653d6212e5b40174c753ed2b3df00b24f6"
+  }
+}

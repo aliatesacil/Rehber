@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "local buck geometry, copper paths and CAD anchors only",
+  "local_route_lengths_mm": {
+    "VIN_to_input_cap": 1.845,
+    "SW_to_inductor": 1.85,
+    "inductor_to_output_cap": 1.425,
+    "VOS_sense_to_output_cap": 7.424
+  },
+  "SW_vias": 0,
+  "core_surface_copper_keepout_verified": true,
+  "regulator_output_connected_to_MCU": true,
+  "SYS_upstream_source_connected": true,
+  "datasheet_output_rating_A": 0.75,
+  "full_load_budget_verified": false,
+  "total_direct_nominal_output_capacitance_uF": 42.1,
+  "direct_capacitors_uF": {
+    "C20": 22.0,
+    "C21": 0.1,
+    "C101": 0.1,
+    "C102": 1.0,
+    "C201": 10.0,
+    "C202": 0.1,
+    "C203": 0.1,
+    "C204": 0.1,
+    "C205": 0.1,
+    "C210": 0.1,
+    "C306": 1.0,
+    "C308": 0.1,
+    "C606": 0.1,
+    "C608": 0.1,
+    "C701": 2.2,
+    "C704": 2.2,
+    "C707": 2.2,
+    "C711": 0.1,
+    "C713": 0.1,
+    "C715": 0.1,
+    "C716": 0.1,
+    "C719": 0.1
+  },
+  "RF_branch_additional_nominal_uF": 11,
+  "nominal_capacitance_is_not_effective_capacitance": true,
+  "LC_stability_verified": false,
+  "actual_output_voltage_measured": false,
+  "height_allocations_mm": {
+    "U4_package_max": 1,
+    "U4_with_solder": 1.2,
+    "L3_package_max": 1.2,
+    "L3_with_solder": 1.4
+  },
+  "full_fit_proven": false,
+  "manufacturing_ready": false,
+  "next": [
+    "Qualify charger SYS path and connect battery/input interfaces",
+    "Select exact output capacitors and verify DC-bias curves and total LC behavior",
+    "Measure simultaneous camera/GNSS/MCU peak current and brownout margin",
+    "Qualify the zero nominal L3-to-shell allowance beyond allocated solder thickness"
+  ]
+}

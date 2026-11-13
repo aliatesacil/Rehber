@@ -1,0 +1,2272 @@
+[
+  {
+    "ref": "U1",
+    "value": "XIAO nRF52840 non-Sense",
+    "lib": "RehberV03:XIAO",
+    "footprint": "RehberV03:XIAO_2x7",
+    "pins": {
+      "1": "MOTOR_L",
+      "2": "MOTOR_R",
+      "3": "BUTTON_READ",
+      "4": "USB_SENSE",
+      "5": "HOST_SDA",
+      "6": "HOST_SCL",
+      "7": "GPS_RX",
+      "8": "GPS_TX",
+      "9": "BUTTON_STOP",
+      "10": "CAM_EN",
+      "11": "GPS_EN",
+      "12": "HOST_3V3",
+      "13": "GND",
+      "14": "NRF_5V"
+    },
+    "xy": [
+      13,
+      13
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "U2",
+    "value": "XIAO ESP32-S3 Sense OV3660",
+    "lib": "RehberV03:XIAO",
+    "footprint": "RehberV03:XIAO_2x7",
+    "pins": {
+      "1": "LTE_EN",
+      "2": "KEY_DRIVE",
+      "3": "MODEM_ON",
+      "4": "AMP_ENABLE",
+      "5": "CAM_SDA",
+      "6": "CAM_SCL",
+      "7": "CAM_TX",
+      "8": "CAM_RX",
+      "9": "I2S_BCLK",
+      "10": "I2S_LRCLK",
+      "11": "I2S_DATA",
+      "12": "CAM_3V3",
+      "13": "GND",
+      "14": "ESP_5V"
+    },
+    "xy": [
+      43,
+      13
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      196.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "D1",
+    "value": "SS14 MCU reverse block",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "NRF_5V",
+      "2": "SYS_5V"
+    },
+    "xy": [
+      26.5,
+      10.5
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "D2",
+    "value": "SS14 MCU reverse block",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "ESP_5V",
+      "2": "CAM_5V"
+    },
+    "xy": [
+      29.5,
+      14.5
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      196.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "U3",
+    "value": "EG915U-EU AT firmware",
+    "lib": "RehberV03:EG915U_EU_AT",
+    "footprint": "RehberV03:EG915U_LGA126",
+    "pins": {
+      "3": "GND",
+      "31": "GND",
+      "48": "GND",
+      "50": "GND",
+      "54": "GND",
+      "55": "GND",
+      "58": "GND",
+      "59": "GND",
+      "61": "GND",
+      "62": "GND",
+      "67": "GND",
+      "68": "GND",
+      "69": "GND",
+      "70": "GND",
+      "71": "GND",
+      "72": "GND",
+      "73": "GND",
+      "74": "GND",
+      "79": "GND",
+      "80": "GND",
+      "81": "GND",
+      "82": "GND",
+      "89": "GND",
+      "90": "GND",
+      "91": "GND",
+      "100": "GND",
+      "101": "GND",
+      "102": "GND",
+      "15": "MODEM_KEY",
+      "17": "MODEM_RESET",
+      "20": "MODEM_STATUS",
+      "29": "MODEM_1V8",
+      "32": "LTE_3V8",
+      "33": "LTE_3V8",
+      "52": "LTE_3V8",
+      "53": "LTE_3V8",
+      "34": "MODEM_RX",
+      "35": "MODEM_TX",
+      "43": "SIM_VCC",
+      "44": "SIM_RST_RAW",
+      "45": "SIM_IO_RAW",
+      "46": "SIM_CLK_RAW",
+      "47": "GND",
+      "60": "ANT_RAW",
+      "8": "MODEM_USB5V",
+      "9": "MODEM_DP",
+      "10": "MODEM_DM",
+      "22": "MODEM_DBG_RX",
+      "23": "MODEM_DBG_TX",
+      "75": "MODEM_BOOT"
+    },
+    "xy": [
+      43,
+      44
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      85.09,
+      139.7
+    ]
+  },
+  {
+    "ref": "U4",
+    "value": "ST4SIM-200M provisioned MFF2",
+    "lib": "RehberV03:ST4SIM_200M",
+    "footprint": "RehberV03:ST_MFF2_5x6_DRAFT",
+    "pins": {
+      "1": "GND",
+      "3": "SIM_IO",
+      "6": "SIM_CLK",
+      "7": "SIM_RST",
+      "8": "SIM_VCC"
+    },
+    "xy": [
+      29.5,
+      24.5
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      250.19,
+      54.61
+    ]
+  },
+  {
+    "ref": "R1",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SIM_RST_RAW",
+      "2": "SIM_RST"
+    },
+    "xy": [
+      57.0,
+      41.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      54.61
+    ]
+  },
+  {
+    "ref": "R2",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SIM_CLK_RAW",
+      "2": "SIM_CLK"
+    },
+    "xy": [
+      57.0,
+      44.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      54.61
+    ]
+  },
+  {
+    "ref": "R3",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SIM_IO_RAW",
+      "2": "SIM_IO"
+    },
+    "xy": [
+      57.0,
+      48.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      670.5600000000001,
+      54.61
+    ]
+  },
+  {
+    "ref": "R4",
+    "value": "20k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SIM_IO",
+      "2": "SIM_VCC"
+    },
+    "xy": [
+      57.0,
+      30.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      250.19,
+      118.11
+    ]
+  },
+  {
+    "ref": "C1",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SIM_VCC",
+      "2": "GND"
+    },
+    "xy": [
+      54.0,
+      27.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      118.11
+    ]
+  },
+  {
+    "ref": "C2",
+    "value": "1uF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SIM_VCC",
+      "2": "GND"
+    },
+    "xy": [
+      57.5,
+      27.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      118.11
+    ]
+  },
+  {
+    "ref": "U5",
+    "value": "TXU0202DCUR",
+    "lib": "RehberV03:TXU0202DCU",
+    "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    "pins": {
+      "1": "MODEM_TX",
+      "2": "GND",
+      "3": "CAM_3V3",
+      "4": "CAM_RX",
+      "5": "CAM_TX",
+      "6": "CAM_3V3",
+      "7": "MODEM_1V8",
+      "8": "MODEM_RX"
+    },
+    "xy": [
+      27.5,
+      34.5
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      670.5600000000001,
+      118.11
+    ]
+  },
+  {
+    "ref": "U14",
+    "value": "TXU0202DCUR status isolation",
+    "lib": "RehberV03:TXU0202DCU",
+    "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    "pins": {
+      "1": "MODEM_STATUS",
+      "2": "GND",
+      "3": "CAM_3V3",
+      "4": "MODEM_ON",
+      "5": "GND",
+      "6": "CAM_3V3",
+      "7": "MODEM_1V8"
+    },
+    "xy": [
+      22.5,
+      41.0
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      250.19,
+      181.61
+    ]
+  },
+  {
+    "ref": "R5",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "MODEM_ON",
+      "2": "GND"
+    },
+    "xy": [
+      27.5,
+      45.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      181.61
+    ]
+  },
+  {
+    "ref": "C3",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      19.0,
+      41.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      181.61
+    ]
+  },
+  {
+    "ref": "C4",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MODEM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      20.0,
+      37.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      670.5600000000001,
+      181.61
+    ]
+  },
+  {
+    "ref": "C5",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      24.5,
+      29.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      250.19,
+      245.11
+    ]
+  },
+  {
+    "ref": "C6",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MODEM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      25.0,
+      26.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      245.11
+    ]
+  },
+  {
+    "ref": "C7",
+    "value": "2.2uF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MODEM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      34.0,
+      27.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      245.11
+    ]
+  },
+  {
+    "ref": "Q1",
+    "value": "2N7002 modem PWRKEY",
+    "lib": "Transistor_FET:2N7002",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "KEY_GATE",
+      "2": "GND",
+      "3": "MODEM_KEY"
+    },
+    "xy": [
+      27.0,
+      38.5
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      670.5600000000001,
+      245.11
+    ]
+  },
+  {
+    "ref": "R6",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "KEY_DRIVE",
+      "2": "KEY_GATE"
+    },
+    "xy": [
+      18.0,
+      37.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      250.19,
+      308.61
+    ]
+  },
+  {
+    "ref": "R7",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "KEY_GATE",
+      "2": "GND"
+    },
+    "xy": [
+      17.0,
+      41.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      308.61
+    ]
+  },
+  {
+    "ref": "R8",
+    "value": "0R RF series",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "ANT_RAW",
+      "2": "ANT_LTE"
+    },
+    "xy": [
+      36.0,
+      26.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      308.61
+    ]
+  },
+  {
+    "ref": "J1",
+    "value": "LTE antenna U.FL",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+    "pins": {
+      "1": "ANT_LTE",
+      "2": "GND"
+    },
+    "xy": [
+      27.5,
+      30.5
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      670.5600000000001,
+      308.61
+    ]
+  },
+  {
+    "ref": "J2",
+    "value": "Modem USB and boot service",
+    "lib": "Connector_Generic:Conn_01x06",
+    "footprint": "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical",
+    "pins": {
+      "1": "GND",
+      "2": "MODEM_USB5V",
+      "3": "MODEM_DP",
+      "4": "MODEM_DM",
+      "5": "MODEM_BOOT",
+      "6": "MODEM_1V8"
+    },
+    "xy": [
+      55.5,
+      60.5
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      250.19,
+      372.11
+    ]
+  },
+  {
+    "ref": "J3",
+    "value": "Debug / reset",
+    "lib": "Connector_Generic:Conn_01x04",
+    "footprint": "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical",
+    "pins": {
+      "1": "GND",
+      "2": "MODEM_DBG_TX",
+      "3": "MODEM_DBG_RX",
+      "4": "MODEM_RESET"
+    },
+    "xy": [
+      25.5,
+      48.0
+    ],
+    "group": "radio",
+    "rotation": 0,
+    "sch": [
+      389.89,
+      372.11
+    ]
+  },
+  {
+    "ref": "C8",
+    "value": "220uF 6.3V low ESR",
+    "lib": "Device:C",
+    "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      36.0,
+      61.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      372.11
+    ]
+  },
+  {
+    "ref": "C9",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      51.5,
+      64.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      670.5600000000001,
+      372.11
+    ]
+  },
+  {
+    "ref": "C10",
+    "value": "100pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      57.0,
+      55.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      250.19,
+      435.61
+    ]
+  },
+  {
+    "ref": "C11",
+    "value": "33pF C0G",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      57.0,
+      51.5
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      389.89,
+      435.61
+    ]
+  },
+  {
+    "ref": "C12",
+    "value": "100uF 6.3V low ESR",
+    "lib": "Device:C",
+    "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      28.0,
+      56.0
+    ],
+    "group": "radio",
+    "rotation": 90,
+    "sch": [
+      529.59,
+      435.61
+    ]
+  },
+  {
+    "ref": "U6",
+    "value": "TCA9517DGKR",
+    "lib": "RehberV03:TCA9517DGK",
+    "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+    "pins": {
+      "1": "HOST_3V3",
+      "2": "HOST_SCL",
+      "3": "HOST_SDA",
+      "4": "GND",
+      "5": "CAM_EN",
+      "6": "CAM_SDA",
+      "7": "CAM_SCL",
+      "8": "CAM_3V3"
+    },
+    "xy": [
+      19.5,
+      28.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      323.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "R9",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "HOST_SDA",
+      "2": "HOST_3V3"
+    },
+    "xy": [
+      6.0,
+      26.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "R10",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "HOST_SCL",
+      "2": "HOST_3V3"
+    },
+    "xy": [
+      10.5,
+      28.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "R11",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CAM_SDA",
+      "2": "CAM_3V3"
+    },
+    "xy": [
+      13.5,
+      28.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "R12",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CAM_SCL",
+      "2": "CAM_3V3"
+    },
+    "xy": [
+      16.0,
+      32.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C13",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "HOST_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      18.0,
+      32.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C14",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      20.0,
+      32.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "U7",
+    "value": "MAX17048G+T10",
+    "lib": "RehberV03:MAX17048G",
+    "footprint": "Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm",
+    "pins": {
+      "1": "GND",
+      "2": "BAT",
+      "3": "BAT",
+      "4": "GND",
+      "6": "GND",
+      "7": "HOST_SCL",
+      "8": "HOST_SDA",
+      "9": "GND"
+    },
+    "xy": [
+      6.5,
+      30.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C15",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "BAT",
+      "2": "GND"
+    },
+    "xy": [
+      5.5,
+      34.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "U8",
+    "value": "MAX98357AETE+",
+    "lib": "Audio:MAX98357A",
+    "footprint": "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+    "pins": {
+      "1": "I2S_DATA",
+      "2": "GND",
+      "3": "GND",
+      "4": "AMP_SD",
+      "7": "CAM_5V",
+      "8": "CAM_5V",
+      "9": "SPK_P",
+      "10": "SPK_N",
+      "11": "GND",
+      "14": "I2S_LRCLK",
+      "15": "GND",
+      "16": "I2S_BCLK",
+      "17": "GND"
+    },
+    "xy": [
+      50.5,
+      26.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      704.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "R13",
+    "value": "2k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "AMP_ENABLE",
+      "2": "AMP_SD"
+    },
+    "xy": [
+      56.5,
+      21.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "R14",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "AMP_SD",
+      "2": "GND"
+    },
+    "xy": [
+      54.5,
+      20.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "C16",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_5V",
+      "2": "GND"
+    },
+    "xy": [
+      45.0,
+      26.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "C17",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "CAM_5V",
+      "2": "GND"
+    },
+    "xy": [
+      47.0,
+      26.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "J4",
+    "value": "8 ohm speaker floating output",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "pins": {
+      "1": "SPK_P",
+      "2": "SPK_N"
+    },
+    "xy": [
+      57.5,
+      15.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      577.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "J5",
+    "value": "Qi 5V input <=500mA",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "pins": {
+      "1": "CHARGE_5V",
+      "2": "GND"
+    },
+    "xy": [
+      3.5,
+      61.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      323.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "J6",
+    "value": "Protected 1S LiPo +10k NTC",
+    "lib": "Connector_Generic:Conn_01x03",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+    "pins": {
+      "1": "BAT_RAW",
+      "2": "GND",
+      "3": "BAT_NTC"
+    },
+    "xy": [
+      10.5,
+      61.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "F1",
+    "value": "3A fuse 0467003.NR",
+    "lib": "Device:Fuse",
+    "footprint": "Fuse:Fuse_0603_1608Metric",
+    "pins": {
+      "1": "BAT_RAW",
+      "2": "BAT"
+    },
+    "xy": [
+      7.5,
+      57.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      577.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "U9",
+    "value": "BQ24074RGTR 250mA",
+    "lib": "Battery_Management:BQ24074RGT",
+    "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+    "pins": {
+      "1": "BAT_NTC",
+      "2": "BAT",
+      "3": "BAT",
+      "4": "GND",
+      "5": "CHARGE_5V",
+      "6": "GND",
+      "8": "GND",
+      "10": "SYS_RAW",
+      "11": "SYS_RAW",
+      "12": "CHG_ILIM",
+      "13": "CHARGE_5V",
+      "14": null,
+      "15": "CHG_ITERM",
+      "16": "CHG_ISET",
+      "17": "GND"
+    },
+    "xy": [
+      10.5,
+      51.5
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      704.85,
+      54.61
+    ]
+  },
+  {
+    "ref": "R15",
+    "value": "3.57k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CHG_ISET",
+      "2": "GND"
+    },
+    "xy": [
+      14.0,
+      48.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "R16",
+    "value": "4.12k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CHG_ILIM",
+      "2": "GND"
+    },
+    "xy": [
+      7.0,
+      53.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "R17",
+    "value": "1k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CHG_ITERM",
+      "2": "GND"
+    },
+    "xy": [
+      17.5,
+      52.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C18",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "CHARGE_5V",
+      "2": "GND"
+    },
+    "xy": [
+      5.0,
+      53.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C19",
+    "value": "4.7uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "BAT",
+      "2": "GND"
+    },
+    "xy": [
+      10.5,
+      56.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "C20",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      15.5,
+      52.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      118.11
+    ]
+  },
+  {
+    "ref": "SW1",
+    "value": "JS102011SAQN ON",
+    "lib": "Switch:SW_SPDT",
+    "footprint": "Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "SYSTEM_EN",
+      "3": "GND"
+    },
+    "xy": [
+      6.0,
+      43.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "R18",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SYSTEM_EN",
+      "2": "GND"
+    },
+    "xy": [
+      7.5,
+      36.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "U10",
+    "value": "TPS63070RNMR SYS_5V",
+    "lib": "RehberV03:TPS63070RNM",
+    "footprint": "RehberV03:TI_RNM0015A_DRAFT",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": null,
+      "3": "U10_AUX",
+      "4": "GND",
+      "5": "U10_FB",
+      "6": null,
+      "7": "SYS_5V",
+      "8": "SYS_5V",
+      "9": "U10_L2",
+      "10": "GND",
+      "11": "U10_L1",
+      "12": "SYS_RAW",
+      "13": "SYS_RAW",
+      "14": "SYSTEM_EN",
+      "15": "GND"
+    },
+    "xy": [
+      18.0,
+      60.5
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      323.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "L10",
+    "value": "1.5uH XAL4020-152MEC",
+    "lib": "Device:L",
+    "footprint": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+    "pins": {
+      "1": "U10_L1",
+      "2": "U10_L2"
+    },
+    "xy": [
+      23.0,
+      60.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "R19",
+    "value": "523k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "SYS_5V",
+      "2": "U10_FB"
+    },
+    "xy": [
+      16.5,
+      64.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "R20",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "U10_FB",
+      "2": "GND"
+    },
+    "xy": [
+      19.5,
+      64.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "C21",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "U10_AUX",
+      "2": "GND"
+    },
+    "xy": [
+      14.5,
+      60.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C22",
+    "value": "10uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      18.0,
+      56.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C23",
+    "value": "10uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      20.5,
+      55.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C24",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_5V",
+      "2": "GND"
+    },
+    "xy": [
+      25.0,
+      55.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C25",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_5V",
+      "2": "GND"
+    },
+    "xy": [
+      27.0,
+      60.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C26",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_5V",
+      "2": "GND"
+    },
+    "xy": [
+      23.0,
+      64.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "U11",
+    "value": "TPS63070RNMR LTE_3V8",
+    "lib": "RehberV03:TPS63070RNM",
+    "footprint": "RehberV03:TI_RNM0015A_DRAFT",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": null,
+      "3": "U11_AUX",
+      "4": "GND",
+      "5": "U11_FB",
+      "6": null,
+      "7": "LTE_3V8",
+      "8": "LTE_3V8",
+      "9": "U11_L2",
+      "10": "GND",
+      "11": "U11_L1",
+      "12": "SYS_RAW",
+      "13": "SYS_RAW",
+      "14": "LTE_EN",
+      "15": "GND"
+    },
+    "xy": [
+      40.5,
+      63.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "L11",
+    "value": "1.5uH XAL4020-152MEC",
+    "lib": "Device:L",
+    "footprint": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+    "pins": {
+      "1": "U11_L1",
+      "2": "U11_L2"
+    },
+    "xy": [
+      45.5,
+      63.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      196.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "R21",
+    "value": "374k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "U11_FB"
+    },
+    "xy": [
+      38.5,
+      67.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "R22",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "U11_FB",
+      "2": "GND"
+    },
+    "xy": [
+      42.0,
+      67.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "C27",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "U11_AUX",
+      "2": "GND"
+    },
+    "xy": [
+      36.5,
+      66.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "C28",
+    "value": "10uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      33.0,
+      61.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "C29",
+    "value": "10uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "xy": [
+      49.5,
+      61.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "C30",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      52.0,
+      61.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "C31",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      49.5,
+      65.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "C32",
+    "value": "22uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "LTE_3V8",
+      "2": "GND"
+    },
+    "xy": [
+      47.0,
+      67.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      450.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "R23",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "LTE_EN",
+      "2": "GND"
+    },
+    "xy": [
+      34.5,
+      66.0
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "U12",
+    "value": "TPS22919DCKR",
+    "lib": "RehberV03:TPS22919DCK",
+    "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "pins": {
+      "1": "SYS_5V",
+      "2": "GND",
+      "3": "CAM_EN",
+      "5": "CAM_5V",
+      "6": "CAM_5V"
+    },
+    "xy": [
+      30.0,
+      18.0
+    ],
+    "group": "power",
+    "rotation": 0,
+    "sch": [
+      704.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "R24",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CAM_EN",
+      "2": "GND"
+    },
+    "xy": [
+      25.0,
+      17.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      435.61
+    ]
+  },
+  {
+    "ref": "C33",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "CAM_5V",
+      "2": "GND"
+    },
+    "xy": [
+      27.0,
+      19.5
+    ],
+    "group": "power",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      435.61
+    ]
+  },
+  {
+    "ref": "U13",
+    "value": "MCP1700T-3002E/TT",
+    "lib": "Regulator_Linear:MCP1700x-300xxTT",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GND",
+      "2": "VMOTOR",
+      "3": "BAT"
+    },
+    "xy": [
+      14.5,
+      35.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      704.85,
+      181.61
+    ]
+  },
+  {
+    "ref": "C34",
+    "value": "1uF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "BAT",
+      "2": "GND"
+    },
+    "xy": [
+      13.5,
+      32.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C35",
+    "value": "1uF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      21.0,
+      48.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "C36",
+    "value": "47uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_1210_3225Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      13.5,
+      40.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "Q2",
+    "value": "AO3400A",
+    "lib": "Transistor_FET:Q_NMOS_GSD",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GATE_L",
+      "2": "GND",
+      "3": "DRAIN_L"
+    },
+    "xy": [
+      6.0,
+      49.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "R25",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "MOTOR_L",
+      "2": "GATE_L"
+    },
+    "xy": [
+      3.0,
+      49.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "R26",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "GATE_L",
+      "2": "GND"
+    },
+    "xy": [
+      3.0,
+      52.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      245.11
+    ]
+  },
+  {
+    "ref": "D3",
+    "value": "SS14 motor flyback",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_L"
+    },
+    "xy": [
+      15.0,
+      44.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "J7",
+    "value": "Motor L",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_L"
+    },
+    "xy": [
+      10.5,
+      33.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      196.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "C37",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      2.5,
+      22.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "Q3",
+    "value": "AO3400A",
+    "lib": "Transistor_FET:Q_NMOS_GSD",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "GATE_R",
+      "2": "GND",
+      "3": "DRAIN_R"
+    },
+    "xy": [
+      18.0,
+      48.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "R27",
+    "value": "100R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "MOTOR_R",
+      "2": "GATE_R"
+    },
+    "xy": [
+      23.0,
+      48.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      577.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "R28",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "GATE_R",
+      "2": "GND"
+    },
+    "xy": [
+      21.0,
+      51.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      704.85,
+      308.61
+    ]
+  },
+  {
+    "ref": "D4",
+    "value": "SS14 motor flyback",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SMA",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_R"
+    },
+    "xy": [
+      23.0,
+      44.5
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      69.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "J8",
+    "value": "Motor R",
+    "lib": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "DRAIN_R"
+    },
+    "xy": [
+      23.0,
+      33.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      196.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "C38",
+    "value": "100nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "VMOTOR",
+      "2": "GND"
+    },
+    "xy": [
+      23.5,
+      22.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "J9",
+    "value": "GNSS to v0.2 J6",
+    "lib": "Connector_Generic:Conn_01x05",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+    "pins": {
+      "1": "BAT",
+      "2": "GND",
+      "3": "GPS_EN",
+      "4": "GPS_TX",
+      "5": "GPS_RX"
+    },
+    "xy": [
+      2.5,
+      26.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      450.85,
+      372.11
+    ]
+  },
+  {
+    "ref": "SW2",
+    "value": "READ",
+    "lib": "Switch:SW_Push",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "pins": {
+      "1": "BUTTON_READ",
+      "2": "GND"
+    },
+    "xy": [
+      28.5,
+      4.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      577.85,
+      372.11
+    ],
+    "dnp": true,
+    "assembly_note": "Remote sealed-lid switch wired to same pads"
+  },
+  {
+    "ref": "SW3",
+    "value": "STOP",
+    "lib": "Switch:SW_Push",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "pins": {
+      "1": "BUTTON_STOP",
+      "2": "GND"
+    },
+    "xy": [
+      28.5,
+      66.0
+    ],
+    "group": "control",
+    "rotation": 0,
+    "sch": [
+      704.85,
+      372.11
+    ],
+    "dnp": true,
+    "assembly_note": "Remote sealed-lid switch wired to same pads"
+  },
+  {
+    "ref": "R29",
+    "value": "1M",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "CHARGE_5V",
+      "2": "USB_SENSE"
+    },
+    "xy": [
+      23.0,
+      51.5
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      69.85,
+      435.61
+    ]
+  },
+  {
+    "ref": "R30",
+    "value": "1M",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "USB_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      22.5,
+      55.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      196.85,
+      435.61
+    ]
+  },
+  {
+    "ref": "C39",
+    "value": "10nF",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "USB_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      16.0,
+      56.0
+    ],
+    "group": "control",
+    "rotation": 90,
+    "sch": [
+      323.85,
+      435.61
+    ]
+  }
+]

@@ -1,0 +1,101 @@
+{
+ "status": "V68_POC_CASE_CHECK",
+ "all_ok": true,
+ "geometry": {
+  "outer_mm": [
+   62.0,
+   46.0,
+   26.0
+  ],
+  "wall_mm": 1.8,
+  "floor_mm": 1.6,
+  "lid_mm": 1.6,
+  "drum_top_above_lid_mm": 0.5,
+  "min_printable_wall_ok": true
+ },
+ "probes": [
+  {
+   "probe": 1,
+   "label": "modules vs each other",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 2,
+   "label": "modules vs case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 3,
+   "label": "drum -45..+45 vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 4,
+   "label": "camera inside the drum",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 5,
+   "label": "camera view (+/-20 deg at -45/0/+45) vs case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 6,
+   "label": "key caps pass through the lid",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 7,
+   "label": "USB-C plug path to the XIAO",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 8,
+   "label": "skin-to-PPG sensor path through the floor",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 9,
+   "label": "servo horn vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     20.5,
+     5.0,
+     16.0
+    ],
+    [
+     20.5,
+     13.0,
+     24.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 11,
+   "label": "camera at -45/+45 vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "module_sizes": "ESTIMATES (poc68.scad header); measure and rerun",
+ "physical_test": false
+}

@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-06",
+  "source": "https://www.pdbattery.com/high-rate-rc-lipo-battery-cell-list.html",
+  "scope": "Four exact catalog rows, dimensions taken from table not inferred from MPN; necessary screens only",
+  "current_bay_XY_mm": [
+    19,
+    28
+  ],
+  "maximum_complete_pack_on_bare_mainboard_mm": 5.2,
+  "height_formula": "8.85 lid underside - 3.20 PCB top - .25 lower allowance - .20 lid gap",
+  "required_peak_current_scenario_A": 3.2442067736185387,
+  "capacity_preservation_target_mAh": 270,
+  "candidates": [
+    {
+      "mpn": "PD502030H20",
+      "capacity_mAh": 180,
+      "catalog_cell_TH_W_L_mm": [
+        5,
+        20,
+        30
+      ],
+      "published_positive_tolerance_mm": [
+        0.2,
+        0.5,
+        0.5
+      ],
+      "maximum_cell_TH_W_L_mm": [
+        5.2,
+        20.5,
+        30.5
+      ],
+      "continuous_C": 20,
+      "catalog_current_A": 3.5999999999999996,
+      "current_screen_pass": true,
+      "retain_at_least_current270mAh_pass": false,
+      "existing_bay_XY_pass": false,
+      "above_bare_mainboard_height_pass": true,
+      "protected_pack_qualified": false,
+      "selected": false
+    },
+    {
+      "mpn": "PD452530H15",
+      "capacity_mAh": 240,
+      "catalog_cell_TH_W_L_mm": [
+        4.5,
+        25,
+        30
+      ],
+      "published_positive_tolerance_mm": [
+        0.2,
+        0.5,
+        0.5
+      ],
+      "maximum_cell_TH_W_L_mm": [
+        4.7,
+        25.5,
+        30.5
+      ],
+      "continuous_C": 15,
+      "catalog_current_A": 3.5999999999999996,
+      "current_screen_pass": true,
+      "retain_at_least_current270mAh_pass": false,
+      "existing_bay_XY_pass": false,
+      "above_bare_mainboard_height_pass": true,
+      "protected_pack_qualified": false,
+      "selected": false
+    },
+    {
+      "mpn": "PD552035H15",
+      "capacity_mAh": 280,
+      "catalog_cell_TH_W_L_mm": [
+        5.5,
+        20,
+        35
+      ],
+      "published_positive_tolerance_mm": [
+        0.2,
+        0.5,
+        0.5
+      ],
+      "maximum_cell_TH_W_L_mm": [
+        5.7,
+        20.5,
+        35.5
+      ],
+      "continuous_C": 15,
+      "catalog_current_A": 4.2,
+      "current_screen_pass": true,
+      "retain_at_least_current270mAh_pass": true,
+      "existing_bay_XY_pass": false,
+      "above_bare_mainboard_height_pass": false,
+      "protected_pack_qualified": false,
+      "selected": false
+    },
+    {
+      "mpn": "PD402247H20",
+      "capacity_mAh": 300,
+      "catalog_cell_TH_W_L_mm": [
+        4,
+        22,
+        47
+      ],
+      "published_positive_tolerance_mm": [
+        0.2,
+        0.5,
+        0.5
+      ],
+      "maximum_cell_TH_W_L_mm": [
+        4.2,
+        22.5,
+        47.5
+      ],
+      "continuous_C": 20,
+      "catalog_current_A": 6.0,
+      "current_screen_pass": true,
+      "retain_at_least_current270mAh_pass": true,
+      "existing_bay_XY_pass": false,
+      "above_bare_mainboard_height_pass": true,
+      "protected_pack_qualified": false,
+      "selected": false
+    }
+  ],
+  "conclusion": "No sampled row passes all screens; no new cell selected. PCM, insulation, NTC, swelling, contact resistance and sag remain unqualified.",
+  "full_fit_proven": false,
+  "physical_test": false
+}

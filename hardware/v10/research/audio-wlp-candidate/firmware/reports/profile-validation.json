@@ -1,0 +1,48 @@
+{
+  "scope": "Host ASan/UBSan tests of actual AudioSpeech output and fixed point profile; nominal analogue gain only",
+  "profiles": [
+    {
+      "hardware_gain_dB": 3,
+      "scenarios": 9,
+      "passed": true,
+      "all_PCM16_codes": true,
+      "volume_cases": [
+        0,
+        1,
+        25,
+        50,
+        99,
+        100,
+        "UINT_MAX"
+      ]
+    },
+    {
+      "hardware_gain_dB": 6,
+      "scenarios": 9,
+      "passed": true,
+      "all_PCM16_codes": true,
+      "volume_cases": [
+        0,
+        1,
+        25,
+        50,
+        99,
+        100,
+        "UINT_MAX"
+      ]
+    }
+  ],
+  "unsupported_gain_compile_rejected": true,
+  "original_3dB_output_bit_exact": true,
+  "compensation_6dB_Q15": 23197,
+  "partial_write_ramp_preserved": true,
+  "STOP_prevents_further_writes": true,
+  "physical_test": false,
+  "acoustic_level_qualified": false,
+  "sha256": {
+    "firmware/RehberV10/AudioBoardProfile.h": "3a753201c9d36358430423167750a5512ffdef76fca05eedc3b565ada6e520ea",
+    "firmware/RehberV10/AudioSpeech.h": "bd9e446a6935e527414e6745884e0bafd5b8a2c09e5c6b2743c3e40ddaa16533",
+    "tests/audio_profile_v11_test.cpp": "f3d841b4517f3f2a22c1e4148e97d35d88a16b4e52e1a2d148a8ce86ad09b320",
+    "scripts/test_v11_audio_profile.py": "409e84f270159108e8eb513c1861e8e22b4ddc6886328e810afd6b34a79048ba"
+  }
+}

@@ -1,0 +1,59 @@
+Electrical characteristics                                                                                          STM32U575xx
+
+
+                Output voltage levels
+                Unless otherwise specified, the parameters given in the table below are derived from tests
+                performed under the ambient temperature and supply voltage conditions summarized in
+                Table 32. All I/Os are CMOS- and TTL-compliant (FT OR TT unless otherwise specified).
+
+            Table 94. Output voltage characteristics (all I/Os except FT_t I/Os in VBAT mode,
+                                         and FT_o I/Os(1))(2)(3)
+  Symbol                   Parameter                             Conditions                     Min                Max            Unit
+
+    VOL        Output low-level voltage               CMOS port(4), |IIO| = 8 mA,                 -                 0.4
+    VOH        Output high-level voltage              2.7 V ≤ VDDIOx ≤ 3.6 V                VDDIOx - 0.4             -
+   VOL(5)      Output low-level voltage               TTL port(4),|IIO| = 8 mA,                   -                 0.4
+   VOH(5)      Output high-level voltage              2.7 V ≤ VDDIOx ≤ 3.6 V                     2.4                 -
+   VOL(5)      Output low-level voltage               All I/Os, |IIO| = 20 mA,                    -                 1.3
+   VOH(5)      Output high-level voltage              2.7 V ≤ VDDIOx ≤ 3.6 V                VDDIOx - 1.3             -
+   VOL(5)      Output low-level voltage               |IIO| = 4 mA,                               -                 0.4
+   VOH(5)      Output high-level voltage              1.58 V ≤ VDDIOx ≤ 3.6 V               VDDIOx - 0.4             -             V
+   VOL(5)      Output low-level voltage               |IIO| = 1 mA,                               -                 0.4
+   VOH(5)      Output high-level voltage              1.08 V ≤ VDDIOx <3.6 V                VDDIOx - 0.4             -
+                                                      |IIO| = 20 mA,
+                                                                                                  -                 0.4
+                                                      2.7 V ≤ VDDIOx ≤ 3.6 V
+               Output low-level voltage for           |IIO| = 10 mA,
+ VOLFM+(5)                                                                                        -                 0.4
+               a FT_f I/O pin in FM+ mode             1.58 V ≤ VDDIOx ≤ 3.6 V
+                                                      |IIO| = 2 mA,
+                                                                                                  -                 0.4
+                                                      1.08 V ≤ VDDIOx < 3.6 V
+1. FT_t I/O characteristics are degraded only in VBAT mode (refer to Table 95). FT_o I/O characteristics are provided in this
+   table for revision X devices. FT_o I/O characteristics are provided in Table 95 for all other device revisions.
+2. The I/O structure options listed in this table can be a concatenation of options including the option explicitly listed. For
+   instance TT_a refers to any TT I/O with _a option. TT_xx refers to any TT I/O and FT_xx refers to any FT I/O.
+3. The IIO current sourced or sunk by the device must always respect the absolute maximum rating specified in Table 30:
+   Current characteristics, and the sum of the currents sourced or sunk by all the I/Os (I/O ports and control pins) must always
+   respect the absolute maximum ratings ΣIIO.
+4. TTL and CMOS outputs are compatible with JEDEC standards JESD36 and JESD52.
+5. Specified by design. Not tested in production.
+
+
+    Table 95. Output voltage characteristics for FT_t I/Os in VBAT mode, and for FT_o I/Os(1) (2)
+  Symbol              Parameter                              Conditions                          Min               Max            Unit
+
+    VOL       Output low-level voltage                                                            -                 0.4
+                                             |IIO| = 0.5 mA, 2.7 V ≤ VSW ≤ 3.6 V
+    VOH       Output high-level voltage                                                      VSW - 0.4               -
+                                                                                                                                   V
+    VOL       Output low-level voltage                                                            -                 0.4
+                                             |IIO| = 0.25 mA, 1.58 V ≤ VSW ≤ 3.6 V
+    VOH       Output high-level voltage                                                      VSW - 0.4               -
+1. Specified by design. Not tested in production.
+2. FT_o I/Os output voltage characteristics are provided in Table 94 for revision X devices.
+
+
+
+
+232/346                                                   DS13737 Rev 10

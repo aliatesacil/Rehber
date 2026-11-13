@@ -1,0 +1,123 @@
+{
+  "NCS": "3.2.4",
+  "toolchain": "Zephyr SDK0.17.0",
+  "modules": [
+    {
+      "name": "mcuboot",
+      "revision": "ncs-v3.2.4",
+      "path": "bootloader/mcuboot",
+      "url": "https://codeload.github.com/nrfconnect/sdk-mcuboot/tar.gz/ncs-v3.2.4",
+      "archive_sha256": "bb4819db9ba3cdcd81fe8e7277a611a81879c93257f0d645a3d3a215715beb3f"
+    },
+    {
+      "name": "qcbor",
+      "revision": "751d36583a9ce1a640900c57e13c9b6b8f3a2ba2",
+      "path": "modules/tee/tf-m/qcbor",
+      "url": "https://codeload.github.com/laurencelundblade/QCBOR/tar.gz/751d36583a9ce1a640900c57e13c9b6b8f3a2ba2",
+      "archive_sha256": "9d4ed8ffcf6ce1cef991d1bc90cf43509f0904e3dc55e588ee5e98c1652c3fd7"
+    },
+    {
+      "name": "mbedtls",
+      "revision": "ncs-v3.2.4",
+      "path": "modules/crypto/mbedtls",
+      "url": "https://codeload.github.com/nrfconnect/sdk-mbedtls/tar.gz/ncs-v3.2.4",
+      "archive_sha256": "a098664fe2bff78227b49add5677dffe2776b076735e7019de27a5d4a4b2c8a3"
+    },
+    {
+      "name": "oberon-psa-crypto",
+      "revision": "ncs-v3.2.4",
+      "path": "modules/crypto/oberon-psa-crypto",
+      "url": "https://codeload.github.com/nrfconnect/sdk-oberon-psa-crypto/tar.gz/ncs-v3.2.4",
+      "archive_sha256": "b3e2fb9a9f792c35a3602934e0ddded1e7b72a403f101d796de36530376fd85f"
+    },
+    {
+      "name": "nrfxlib",
+      "revision": "v3.2.4",
+      "path": "nrfxlib",
+      "url": "https://codeload.github.com/nrfconnect/sdk-nrfxlib/tar.gz/v3.2.4",
+      "archive_sha256": "1878d601039ceb4998da64419952aec0e5d400afc92f668f6af6d9a3d1f4ed72"
+    },
+    {
+      "name": "trusted-firmware-m",
+      "revision": "ncs-v3.2.4",
+      "path": "modules/tee/tf-m/trusted-firmware-m",
+      "url": "https://codeload.github.com/nrfconnect/sdk-trusted-firmware-m/tar.gz/ncs-v3.2.4",
+      "archive_sha256": "006c3aa4b3b8a6431c3ae68b66a5e20402df91eff813cb19db833cd06249e413"
+    },
+    {
+      "name": "psa-arch-tests",
+      "revision": "ecd6864211894fca9d3cc4d87908f7b974c2a7d4",
+      "path": "modules/tee/tf-m/psa-arch-tests",
+      "url": "https://codeload.github.com/nrfconnect/sdk-psa-arch-tests/tar.gz/ecd6864211894fca9d3cc4d87908f7b974c2a7d4",
+      "archive_sha256": "d2aa5ad418137910deb4c501a566e0fbe0e2db7e5280ac273513436cdef85c9b"
+    },
+    {
+      "name": "cjson",
+      "revision": "c6af068b7f05207b28d68880740e4b9ec1e4b50a",
+      "path": "modules/lib/cjson",
+      "url": "https://codeload.github.com/nrfconnect/sdk-cjson/tar.gz/c6af068b7f05207b28d68880740e4b9ec1e4b50a",
+      "archive_sha256": "0d1f8d42367983d30fddf77bc88e6adbc11c404d70aa759cd22a74ef0ce52fec"
+    },
+    {
+      "name": "cmsis",
+      "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+      "path": "modules/hal/cmsis",
+      "url": "https://codeload.github.com/zephyrproject-rtos/cmsis/tar.gz/512cc7e895e8491696b61f7ba8066b4a182569b8",
+      "archive_sha256": "425f802d1a4e7c962738572cd193fb41dfa1e83e1b75469f8f3f2158a7168e2b"
+    },
+    {
+      "name": "cmsis_6",
+      "revision": "30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74",
+      "path": "modules/hal/cmsis_6",
+      "url": "https://codeload.github.com/zephyrproject-rtos/CMSIS_6/tar.gz/30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74",
+      "archive_sha256": "2abdac3b892f0c9786bd15fc18728aa05463d919df726f9a837ed51457975bd3"
+    },
+    {
+      "name": "hal_nordic",
+      "revision": "0dbbf4794156ca09dc2d4bad8c42dcdb54acd662",
+      "path": "modules/hal/nordic",
+      "url": "https://codeload.github.com/zephyrproject-rtos/hal_nordic/tar.gz/0dbbf4794156ca09dc2d4bad8c42dcdb54acd662",
+      "archive_sha256": "be91eb1b863292cbae07e1139ceb4974e40a7a18b87e59298b91e8757caf991e"
+    },
+    {
+      "name": "segger",
+      "revision": "cf56b1d9c80f81a26e2ac5727c9cf177116a4692",
+      "path": "modules/debug/segger",
+      "url": "https://codeload.github.com/zephyrproject-rtos/segger/tar.gz/cf56b1d9c80f81a26e2ac5727c9cf177116a4692",
+      "archive_sha256": "582f9ab966c6814bf60ed7eb24f2d57570d3d14e53b8f61a8ecc21e2c9342bad"
+    },
+    {
+      "name": "zcbor",
+      "revision": "9b07780aca6fb21f82a241ba386ad9b379809337",
+      "path": "modules/lib/zcbor",
+      "url": "https://codeload.github.com/zephyrproject-rtos/zcbor/tar.gz/9b07780aca6fb21f82a241ba386ad9b379809337",
+      "archive_sha256": "ffe8dc4c3f65f655b373f50a04b02bd28e82178da00f53a9ea8ef110ea985e9c"
+    }
+  ],
+  "official_sdk_archive_sha256": {
+    "zephyr-sdk-0.17.0_linux-x86_64_minimal.tar.xz": "0514d2c684dfb5f6327374bfed0b3dcf727ff1500195d26b3730f98252fed095",
+    "toolchain_linux-x86_64_arm-zephyr-eabi.tar.xz": "c3992a788a0896ecc87f7fb3a3be3f234ec0509220bd4e9dbd99b22edd55e97f"
+  },
+  "upstream_commits": {
+    "nrf": "4c3fc0d44534f387a2d623eb1c85cbd2ffc8bcb6",
+    "zephyr": "9673eec759087fd0f5bffb8d31f2be6b2aa1635f"
+  },
+  "critical_sdk_files_sha256": {
+    "nrf/west.yml": "e544efa62cca0ba2d30bda43cfb7737a68efba5d0962f61219ce406a05b92379",
+    "nrf/VERSION": "da37b62b234fc08c3abe13174a58e80da0d1c4cfc5dcf4378e9317e81d4f5c3d",
+    "nrf/scripts/tools-versions-linux.yml": "f536217a7e67dc7c13762317729a5c106870ece3bed7a2c5d3340f5be8be3bb7",
+    "zephyr/west.yml": "43aee5de56b5f5e278a3151402e5f1acf415bd82eba11d212f1da71dc2a0bf1d",
+    "zephyr/VERSION": "08fc739b966cdde018b06dfaabf9ab7a7f85f57787bd5f2f6cd71ff53fe5f1b9",
+    "nrf/lib/nrf_modem_lib/nrf_modem_lib.c": "f9389c789e327780d078ceeadd7c3d95c9a444579996d8720154de5c254e1c32",
+    "nrf/lib/nrf_modem_lib/fault.c": "c4e884d61d978ded9e32e5a8e1fbce9319c7862685ce13259ac197bd8a38f8e7",
+    "nrfxlib/nrf_modem/include/nrf_modem_gnss.h": "c531ef9d42f8719acdab83b7c9053827ddbf67aeb2d393b4407107edbbf742b8",
+    "nrfxlib/nrf_modem/include/nrf_modem_at.h": "eb128cc526f792d0a3efbe8f12ecdcfc4ea0997c8f20143ba48d15760662e19a",
+    "zephyr/drivers/serial/uart_nrfx_uarte.c": "b54b69d03c499cf8aefbf14c925d98efb80b331711b6ad7c5da1d22d1cd4b4b7",
+    "zephyr/drivers/pinctrl/pinctrl_nrf.c": "a7908c009f3d7215f769e41a0850625a56ebaae5f3ceb13a9165a81e33a25e56",
+    "nrf/boards/nordic/thingy91x/Kconfig.defconfig.nrf9151": "ee61cfa45c5e3ed86b4e5b61a17f3eebc409c4a6e961f3b93f193542b0d5d6ad"
+  },
+  "source_archives": {
+    "nrf": "e35787536726a8e329e365e637c9d7c0db7563963e955b0721bda65a87b03875",
+    "zephyr": "e2d869e963fb64cd4a623461377c95978064364aacdbbcf3ef0af88689c77bad"
+  }
+}

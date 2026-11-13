@@ -1,0 +1,42 @@
+ref,value,net,original_footprint,role,decision,reason
+C12,100nF 10V,PRE_3V8,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C18,100nF 10V,LTE_3V8,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C21,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C22,100nF 10V,ADC_PRE,Capacitor_SMD:C_0402_1005Metric,ADC divider filter,withhold_substitution,Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design
+C23,100nF 10V,ADC_LTE,Capacitor_SMD:C_0402_1005Metric,ADC divider filter,withhold_substitution,Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design
+C24,100nF 10V,ADC_SYS,Capacitor_SMD:C_0402_1005Metric,ADC divider filter,withhold_substitution,Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design
+C25,100nF 50V X7R,CHG_PMID,Capacitor_SMD:C_0402_1005Metric,charger high-voltage bypass,withhold_substitution,Original 50V X7R requirement is not met by either 10V/25V X5R candidate
+C101,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C202,100nF,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C203,100nF,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C204,100nF,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C205,100nF,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C208,100nF,MCU_VDD_SPI,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C210,100nF,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C214,100nF,BUTTON_READ,Capacitor_SMD:C_0402_1005Metric,button input RC filter,withhold_substitution,Capacitance depends on instantaneous button voltage; nominal RC/software-debounce assumptions need review
+C215,100nF,BUTTON_STOP,Capacitor_SMD:C_0402_1005Metric,button input RC filter,withhold_substitution,Capacitance depends on instantaneous button voltage; nominal RC/software-debounce assumptions need review
+C302,100nF 10V,GNSS_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C308,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C309,100nF 10V,GNSS_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C402,100nF 10V,SYS,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C503,100nF 10V,MOTOR_3V0,Capacitor_SMD:C_0402_1005Metric,motor cable bypass,withhold_substitution,EMI spectrum and cable transient/voltage stress need qualification
+C504,100nF 10V,MOTOR_3V0,Capacitor_SMD:C_0402_1005Metric,motor cable bypass,withhold_substitution,EMI spectrum and cable transient/voltage stress need qualification
+C601,100nF 10V,LTE_3V8,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C606,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C607,100nF 10V,LTE_VDD_EXT_1V8,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C608,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C609,100nF 10V,LTE_VDD_EXT_1V8,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C614,100nF 10V 10%,LTE_SIM_VDD,Capacitor_SMD:C_0402_1005Metric,eUICC local bypass,withhold_substitution,Resolve modem/eUICC recommended bypass conflict and voltage modes before replacement
+C703,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C706,100nF 10V,CAM_AVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C709,100nF 10V,CAM_DVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C710,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C711,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C712,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C713,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C714,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C715,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C716,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C717,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C718,100nF 10V,CAM_DOVDD,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application
+C719,100nF 10V,MCU_3V3,Capacitor_SMD:C_0402_1005Metric,supply bypass,withhold_substitution,No guaranteed effective-C minimum or PDN impedance/placement validation for this application

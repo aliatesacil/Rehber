@@ -1,0 +1,83 @@
+47 × 41 × 9,85 mm bileklik hedefi — sıralı nRF9151 referansı
+Tarih: 2026-10-06. Durum: elektrik incelemesi; üretim dosyası değildir.
+
+nrf9151-sequenced-review.kicad_pro dosyasını KiCad9 ile açın. Beş alt sayfa,
+40 fiziksel parça ve bir fiziksel olmayan dış arayüz sözleşmesi bulunur.
+35 × 30 mm kart sınırı yalnız inceleme grubunundur. Pil, ESP32/kamera, ses,
+antenler ve tüm diğer devrelerin bu alana sığdığı anlamına gelmez.
+Asıl hedef 47 × 41 × 9,85 mm ve kordon/toka dahil en fazla60g olarak korunur.
+
+Eklenen devre
+U902 TPS3808G01DRVR, FB901 sonrasındaki VDD'yi izler. CT açık bırakılır.
+U903 SN74AUP1G17DRLR, U902 ile U904 arasındaki mantık seviyesini düzeltir.
+U904 TPS22992RXPR, VDD_GPIO3.3V'yi anahtarlarken QOD kullanılmaz.
+U905/U906 TXU0202DTTR, TX/RX ve RTS/CTS için ayrı güç alanları sağlar.
+Q901 PMV20XNER,1k seri direnç ve100nF ile nRESET'i açık drenajla sürer.
+ENABLE10k ile VDD'yi izler; dış ana besleme anahtarı güç çevrimini yönetir.
+Önceki çekirdekteki C908 SIM bypass'tır; nRESET bypass yeni C918'dir.
+
+Kontrollerin kapsamı
+150 bağlı şema–PCB pin eşleşmesi, ERC0 ve geometrik DRC0 kontrol edildi.
+PCB üzerinde0yol ve114bağlantısız öğe bulunur. ERC0, boundary sayfasındaki
+tanımlanmış dış sürücü varsayımları için geçerlidir; dış devreler uygulanmadı.
+Yeni DRL footprint'inin5pedi TI çizimiyle karşılaştırıldı:0,67×0,30mm,
+0,5mm dikey adım,1,48mm sıra aralığı. Kaynak görseller sources klasöründe.
+
+R902/R903 için yalnız başlangıç toleransı±0,5%, karşılaştırıcı±2% ve
+SENSE±25nA ile düşen eşik3,2047..3,3983V; yükselen en yüksek eşik3,5002V.
+Direnç sıcaklık sürüklenmesi/yaşlanma bu sayılara dahil değildir. BOM'daki
+yeni pasif MPN'ler sipariş öncesi üretici kataloğu ve montajla doğrulanmalıdır.
+MR'nin iç70k minimum pull-up'ı sebebiyle dış pull-down10k seçildi; hesap
+1uA dış kaçak varsayar. TCA9539 açılış, VOH ve kaçak uçları tam doğrulanmadı.
+U903 için DC tampon hesabı yalnız veri sayfasındaki3,0V tablo noktasında
+yapıldı. Tam MCU besleme toleransı/sıcaklığı ve kalkış rampası onaylanmadı.
+U904 CT2,2nF/50V; rampanın gerçek süresi henüz ölçülmedi. PG, çıkış gerilimi
+ölçümü değildir. QOD'nin açık olması çıkışı sıfıra zorlamaz.
+
+Güç ve pil
+Ek dirençler akım tüketir. Örneğin MR10k yüksekken3,3V'ta330uA;
+iki100k nRF giriş pull-down'u yüksekken toplam66uA tüketir. Yeni devre için
+bütün durumları/sızıntıları içeren pil ömrü hesabı yapılmadı. Modülün kendi
+LTE/GNSS yükleri, anten koşulları ve operatör güç modları ayrıca gerekir.
+
+Deneysel yazılım
+firmware/RehberV11/NrfPowerSequence.h taşınabilir sıralama politikasıdır;
+ESP32 uygulamasına, Nordic yazılımına veya çalışan cihaz profiline bağlanmadı.
+Eski ModemPower kendi hata kolunda ana gücü keser; doğrudan sarmalamayın.
+Yeni adaptör güç kesme yetkisini bu sıralayıcıda tutmalı, I2C işlemlerini
+sınırlı süreyle ve geri okuyarak yapmalı, taze PG/gerilim örnekleri sağlamalı.
+
+Açılışta ana besleme hazır olduktan sonra6ms beklenir, GPIO isteği açılır.
+U902 ayrıca12..28ms geciktirir. UART yalnız GPIO PG sonrasında açılır.
+Kapanış: host TX/RTS LOW, iki OE LOW, GPIO isteği LOW;10ms prototip bekleme
+süresinden sonraya ait taze PG LOW örneği geldikten sonra ana güç kesilir.
+10ms süre donanım üst sınırı değildir; numune üzerinde doğrulanmalıdır.
+Eski PG örneğiyle kapanış tamamlanmaz. Hata sırasında bütün ayırma işlemleri
+denenir. Başarısızlıkta doğrudan IOX reset tutulur, ana güç için yeni kesme
+komutu verilmez; FaultHeld kilitlenir. Bu durum pili tüketmeye devam edebilir.
+Paylaşılan IOX reseti kamera/ses gibi başka işlevleri de etkiler. Kurtarma
+uygulama tarafından açıkça yapılmalı; otomatik yeniden deneme yoktur.
+Harici pil kopması/hızlı brownout için sıralama garantisi verilemez.
+
+112 host senaryosu AddressSanitizer ve UndefinedBehaviorSanitizer ile geçti.
+LeakSanitizer bu ortamın ptrace kısıtı nedeniyle kapalıydı. Gerçek kart,
+I2C adaptörü, MCU zamanlaması veya LTE/GNSS protokolü test edilmedi.
+
+Açık entegrasyon işleri
+RF anten/matching, GNSS LNA/filtre, eSIM devresi/profil/IMEI, debug erişimi;
+Nordic UART uygulaması/akış kontrolü ve LTE-GNSS zaman paylaşımı;
+ana kart netlist/firmware eşleştirmesi, PCB yolları ve tam mekanik yerleşim;
+başlangıç/kapanış/brownout, sıcaklık, UART kapalı-durum kaçağı ve EMC/RF;
+numune olmadan doğrulanamayan ağırlık, pil süresi ve bilekte kullanım.
+
+Birincil kaynaklar
+Nordic güç sıralaması:
+https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/enable_sequence.html
+Nordic host örneği:
+https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/powering_circuit_ex.html
+Nordic reset:
+https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/nreset.html
+https://www.ti.com/lit/ds/symlink/tps3808.pdf
+https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf
+https://www.ti.com/lit/ds/symlink/tps22992.pdf
+https://www.ti.com/lit/ds/symlink/txu0202.pdf

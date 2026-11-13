@@ -1,0 +1,122 @@
+REHBER — nRF9151 hücresel aktarım ve OCR istemcisi, 2026-10-06
+
+Durum
+Nordic uygulaması ve TF-M gerçek ARM hedefinde derlendi. Yeni ESP32 C++
+istemcisi gerçek Xtensa derleyicisiyle nesne dosyasına derlendi; bu nesne
+bir Arduino uygulaması veya yüklenebilir firmware değildir. Güncel
+RehberV11Assistive uygulamasının kısa READ davranışı hâlâ kurulum bildirimidir.
+Bu çalışma henüz iki basışlı READ/kamera/GPS/güç akışına bağlanmadı.
+Fiziksel modem, TLS el sıkışması, eSIM hattı veya bulut OCR çalıştırılmadı.
+47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefleri değişmedi.
+
+Kaynak ve çıktılar
+firmware/nordic/RehberNrf91Cell: UART/GNSS ve ayrı hücresel işçi uygulaması.
+firmware/protocol/NrfCellWire.h: C/C++ ortak COBS + CRC32 çerçevesi.
+firmware/protocol/NrfCellPolicy.h: giriş, UTC ve modem yanıt kuralları.
+firmware/RehberV11Cellular/NrfCellClient.h: parçalara bölünmüş UART istemcisi.
+firmware/RehberV11Cellular/NrfOcrTransfer.h: JPEG POST ve HTTP/ses yanıtı denetimi.
+release/firmware/nrf9151-cellular/nordic: uygulama, TF-M, tam birleşik HEX.
+reports/esp32-client-compile-probe.o: yalnız derleme/ABI kanıtı; yüklenemez.
+Önceki KiCad, mekanik ve firmware kanıtları değiştirilmedi.
+
+Uygulama önkoşulları — entegrasyonda gerçek davranışla sağlanmalı
+- Tek UART sahibi, doğru nRF9151 model sorgusu ve tamamlanmış güç sıralaması.
+- Taze, ilerleyen GNSS ölçümleriyle hazırlanmış UTC; sabit tarih veya telefon
+  varmış varsayımı yok. Bu aktarım API'si saniye cinsinden UTC alır; saatin
+  kaynağını kendisi doğrulamaz. GNSS zamanı da kriptografik kimlik kanıtı değildir.
+- GNSS durduruldu cevabı alınmalı; sonra UART'a ilk sıfır gönderilir.
+  Nordic bu açılış boyunca ikili moda geçer. ASCII komutuna dönüş için güç
+  çevrimi gerekir. GPS ve LTE aynı anda modeme komut vermez.
+- Her açılışta farklı, rastgele, sıfır olmayan 64 bit oturum kimliği; her HTTP
+  isteği için 32 küçük harfli onaltılık karakterden oluşan farklı istek kimliği.
+  Bu kimlikleri üst uygulama oluşturmalı; CRC kimlik doğrulama değildir.
+- JPEG/CA belleği borrowsInputs() false olana kadar geçerli ve değişmez kalmalı.
+  İstek parçaları istemciye kopyalanır. Başlık/token aktarım bitiminde silinir.
+- poll en fazla 200 ms arayla çağrılmalı. STOP cancel() ister; Stopping devam
+  ederken poll sürmeli. Done veya Fault ardından mevcut nRF güç sıralayıcısı
+  radyoyu kapatmalı. resetAfterPowerOff yalnız fiziksel kapatma tamamlanınca
+  çağrılmalı. Hata durumunda otomatik JPEG yeniden gönderimi yapılmaz.
+- Aktarım sınıfı ses çalmaz. Done yalnız doğrulanmış HTTP gövdesini sunar.
+  MP3 çözümleme/oynatma ve borç alınmış ses belleğinin yaşamı üst uygulamaya
+  aittir; radyo kapalı ve kamera/ses güç kilitleri sağlanmadan oynatılmamalı.
+
+Protokol
+Her COBS çerçevesinin sonu 0. Çözülmüş baytlar: RC, sürüm 1, işlem 1 bayt,
+oturum 64 LE, istek 32 LE, durum 16 LE, uzunluk 16 LE, en çok 768 bayt, CRC32LE.
+CRC32/ISO-HDLC ilk 20 bayt + yükü kapsar. İlk CONFIG istek 1; sonraki istekler
+sırayla artar. Oturum/id/op/CRC uyuşmazlığı oturumu bitirir.
+Normalde bir istek bekleyebilir; yalnız ABORT ikinci bekleyen istek olabilir.
+ABORT çerçevesi alınır alınmaz iptal bayrağı kurulur; cevap işçi sırasından gelir.
+
+İşlemler: CONFIG1, CA2, OPEN3, SEND4, RECV5, CLOSE6, ABORT7.
+CONFIG: APN uzunluğu 8, host uzunluğu 8, CA uzunluğu 16 LE, UTC saniye 64 LE,
+APN baytları, host baytları. APN/host en çok 63 bayt; HTTP host DNS adı olmalı.
+CA: ofset 16 LE + en çok 766 bayt; sıralı ve kesintisiz aktarım.
+OPEN/RECV/CLOSE/ABORT boş; SEND en çok 768 bayt.
+OK0, AGAIN1, EOF2; hatalar16..27 ortak başlıkta isimleriyle tanımlı.
+AGAIN veri yok demektir, EOF yerine geçmez. Hata yanıtında yük yoktur.
+
+LTE/TLS politikası
+Tek APN ve tek sunucu:443; mevcut yapı yalnız LTE-M sistem modunu kullanır.
+IPv4/IPv6 DNS sonuçlarından ilk sonuç denenir; diğer adreslere geri dönüş yok.
+APN kullanıcı adı/şifresi, roaming kısıt politikası, SIM PIN açma, profil yükleme,
+operatör seçimi veya IMEI kaydı eklenmedi. APN ve etkin hat dışarıdan sağlanmalı.
+
+CA kapalı modem durumunda uygulamaya ayrılmış37141 güvenlik etiketine yazılır
+ve okunarak karşılaştırılır. Aynı CA gereksiz yere yazılmaz. Karşılaştırma
+hatası 'farklı sertifika' sayılmaz; belirsiz hata eski kaydı silmez.
+CA tek LF satır sonlu PEM sertifikası,128..3584 bayt; CRLF/çoklu zincir kabul
+edilmez. Mevcut Android/önceki modem ayarlarının4096 bayt sınırı bu arayüzde
+geçerli değildir. Üst ayar akışı yeni sınırı ayrıca uygulamalı.3584 sınırı,
+SDK'nin4096 baytlık credential okuma tamponunda yanıt alanı bırakır.
+PEM zarf denetimi DER geçerliliği kanıtı değildir; gerçek modem kontrol eder.
+
+Şebeke saati güncellemesi kapatılır; modem saati verilen UTC ve geçen monoton
+süreyle ayarlanır, TLS öncesi/sonrası tekrar okunur. %XNETTIME okumasında0 veya
+0,0 kabul edilir; etkin güncelleme reddedilir. CEREG 0 içindeki durum1/5 sonrası
+CGATT 1 aranır;3/90 reddedilir, diğer durumlarda180 s üst sınırı vardır.
+TLS 1.2, zorunlu CA/host doğrulaması, iki ECDHE AES128 GCM şifre takımı ve
+kapatılmış/temizlenmiş oturum önbelleği kullanılır. Geçersiz sertifikayı veya
+saati yok sayan seçenek yok. Yerel UART protokolü TLS yerine geçmez.
+
+Bağlanma30 s, SEND 10 s, oturum300 s; istemci bütün OCR akışına295 s sınır koyar.
+İşlemcideki DNS/AT/credential/close SDK çağrıları bloklanabilir; STOP bayrağı
+bu çağrıları kesebildiği iddiası yok. Ayrı işçi UART alımını ayırır, döndüklerinde
+iptal denetlenir. Gerçek zamanlama, iş parçacığı yarışı, yığın tepe kullanımı ve
+modem arızasında fiziksel kapatma hâlâ cihaz üzerinde sınanmalı.
+
+Gönderim kotası512 KiB+640 bayt; alım kotası256000+4096 bayt. HTTP ayrıştırıcı
+8192 bayta kadar başlık tanısa da bağlantı kotası daha dardır; büyük başlıklarla
+maksimum sesin toplamı bu kotayı aşarsa reddedilir. İzin verilen gövde256000 bayt.
+POST /v1/read: JPEG, Bearer token, X-Request-Id, Accept:audio/mpeg,
+Accept-Encoding:identity, Connection:close. Yönlendirme ve chunked yanıt yok.
+HTTP 200, sabit Content-Length, doğru istek kimliği, audio/mpeg ve
+mp3_16000_mono bildirimleri gerekir. Eksik/fazla veri, HTML, gzip, farklı kimlik
+reddedilir. Sıfır bayt okuma başarı sayılmaz. Tam gövdeden sonra başarılı CLOSE
+veya gerçek EOF sınırı gerekir; CLOSE hatası ses üretmez. Bu sınıf MP3'ün
+çözülebilirliğini kanıtlamaz; sonraki ses çözücüsü bunu ayrıca denetler.
+
+Doğrulama
+reports/target-build.json: ARM uygulama87.088 flash / 39.119 ayrılmış RAM bayt;
+TF-M 32.052 flash / 10.264 RAM bayt. Bölüm sınırları ve birleşik HEX tam birleşimi.
+reports/esp32-client-compile.json: Xtensa 32 bit ET_REL nesnesi, uygulama değil.
+reports/check.json: 12.606 tel/istemci, 357 gerçek backend,136 gerçek Nordic
+UART/işçi adımı/GPS regresyonu,346 istemci+backend+HTTP birleşik denetimi.
+ASan+UBSan açık; radyo/socket/sertifika API'leri taklit. En büyük512 KiB JPEG
+ve256000 bayt ses, kısmi I/O, bozuk çerçeve, erken STOP ve CLOSE hatası kapsanır.
+831 önceki benzersiz dosyanın hash'i korunur. Çok sayıda CRC mutasyonu ayrı
+assertion sayılır; bu sayı fiziksel senaryo sayısı veya ürün güvenilirliği değildir.
+
+Tekrar üretim (SDK indirme veya cihaz yükleme yapmaz)
+python3 scripts/build_v11_cellular_client.py --toolchain <esp-x32/2507>
+<NCS_Python> scripts/build_v11_nordic_cellular.py --sdk <NCS3.2.4> --toolchain <ZephyrSDK0.17.0>
+python3 scripts/check_v11_cellular.py --sdk <NCS3.2.4>
+python3 scripts/validate_v11_cellular.py
+
+Açık işler
+NrfOcrTransfer'i RehberV11Assistive'in iki basışlı READ, GNSS saati, kamera,
+radyo kapatma ve ses sırasına bağlamak; gerçek ESP32 uygulamasını derlemek.
+Android/NVS ayar sınırları, kalıcı CA/token ve rastgele kimlik akışı uyarlanmalı.
+Bulut servisinin gerçek TLS/CA yapısı ve eSIM/APN/IMEI/operatör kabulü doğrulanmalı.
+Tam 238 parça yerleşim/yollar/antenler, kamera FPC eşleşmesi ve kablo yolu,
+47×41×9,85 mm tam katman uyumu,60 g, pil ömrü ve fiziksel kullanım açık.

@@ -1,0 +1,66 @@
+{
+  "stage": "camera_serial_sender_joint_transfer_component_v1",
+  "current_native_firmware_KiCad_or_mechanics_changed": false,
+  "sender_receiver_components_not_bound_to_capture_UART_storage_or_OCR": true,
+  "full_JPEG_decode_or_new_capture_verified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/camera-serial-transfer/review-manifest.json",
+      "unchanged_files": 19,
+      "SHA256": "999bab201fb55bda9f255b4382f237350108bc3d8154ef3ea52b100b0512d927"
+    },
+    {
+      "manifest": "hardware/v10/research/stm32u575-input-raw/review-manifest.json",
+      "unchanged_files": 171,
+      "SHA256": "50ca1ebc2ca8624a01501b6268a2c14d1e30dd379b4e2d37ebf043e3d4ad843d"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-flex-leads/review-manifest.json",
+      "unchanged_files": 477,
+      "SHA256": "d367f15f64b81c9079478ee750995ae31d5c0baf260022e5ff3c979cb117b75f"
+    }
+  ],
+  "files": {
+    "firmware/protocol/CameraSender.h": "7b116aefbec57ee48a3ee4a4b7004ee7cba0300af02d4ce4958ec5751b2c36d6",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "hardware/v10/research/camera-serial-sender/README.md": "23d243620870d136ec28adceca63a26889b22bd85869b16a1bde279643b75e36",
+    "hardware/v10/research/camera-serial-sender/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-sender/arm-size.log": "7b475747164d27bd1d0589965dfc3124331b2da5b53b5f1a6a6f0686ef5e14d2",
+    "hardware/v10/research/camera-serial-sender/arm-symbols.log": "7f8d0b8e0699ede205d8fc92265027cb4450725a3109cd60b5e5d6794c89c14b",
+    "hardware/v10/research/camera-serial-sender/arm-undefined.log": "819e4c552dd6fc5e564dc1b9d9216d443ae0e84eaebd34c7310cdb02fe20b4a2",
+    "hardware/v10/research/camera-serial-sender/arm-wrapper.cpp": "9ab2c53be1509d9147dc31f3922469e21a345fd87fab4afad69d977b5eb94009",
+    "hardware/v10/research/camera-serial-sender/camera-joint-transfer.o": "8e8b34f99ac4b252781bc397723b35649ed05a83550e30894d103bf42bd1da50",
+    "hardware/v10/research/camera-serial-sender/camera-joint-transfer.su": "687a93d7fb891c318eb1eb11acae4f27760821a536bafe54621bee0f48cc0e11",
+    "hardware/v10/research/camera-serial-sender/codec-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-sender/receiver-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-sender/receiver-test.log": "7287d4204c35b2165bbafb37724e8c7d0b0be7c156f83ab1e977791ae59f500e",
+    "hardware/v10/research/camera-serial-sender/sender-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-sender/sender-test.log": "2c1c839d09c9734b2e4ac790d4d7ed066ab07cec2093ea23548837ce6d3e036e",
+    "hardware/v10/research/camera-serial-sender/test-check.json": "9668a007bf8e5dd8dcd821b0f33f40857b3ed0d428c1f2238271b286c2ab9c22",
+    "hardware/v10/research/camera-serial-sender/wire-interop.log": "c08ef242eb7757cf3706252e9575366c15c1fd81a59d5784d28eb8b23e4e7451",
+    "hardware/v10/research/camera-serial-transfer/README.md": "ddd9062a10d80144ca3f76aafa9652d1594667da296325cc466d6d9f80c0146d",
+    "hardware/v10/research/camera-serial-transfer/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-transfer/arm-size.log": "7b870dba38481796134af8c831858c9d65c1963d1b6b7420bdf9f30f7d914365",
+    "hardware/v10/research/camera-serial-transfer/arm-symbols.log": "019926701c0a1425508e3d2bfb3063da0ca02a5a4f113a4f429e8b91320cb172",
+    "hardware/v10/research/camera-serial-transfer/arm-undefined.log": "819e4c552dd6fc5e564dc1b9d9216d443ae0e84eaebd34c7310cdb02fe20b4a2",
+    "hardware/v10/research/camera-serial-transfer/arm-wrapper.cpp": "80a50fe41778f7e86c070ac488e180647f489a5c75c65732692f18fe208a6cb2",
+    "hardware/v10/research/camera-serial-transfer/camera-transfer.o": "18b23c1afd4ad7ccacf11d9bdf822585ee059b2d28ca583ca973a7c3efdfa3ee",
+    "hardware/v10/research/camera-serial-transfer/camera-transfer.su": "893f03ad42ee499d7460b3970f20bec2f84bd31a29e736c4fc7411419fcfe377",
+    "hardware/v10/research/camera-serial-transfer/codec-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-serial-transfer/host-test.log": "7287d4204c35b2165bbafb37724e8c7d0b0be7c156f83ab1e977791ae59f500e",
+    "hardware/v10/research/camera-serial-transfer/interop-test.log": "c08ef242eb7757cf3706252e9575366c15c1fd81a59d5784d28eb8b23e4e7451",
+    "hardware/v10/research/camera-serial-transfer/interop-vectors.json": "09fb9e018a8efdeb53609811f359855973750f12722007fdd986da54ce2d5d6e",
+    "hardware/v10/research/camera-serial-transfer/review-manifest.json": "999bab201fb55bda9f255b4382f237350108bc3d8154ef3ea52b100b0512d927",
+    "hardware/v10/research/camera-serial-transfer/test-check.json": "bce505fa4b4a8880a15f37a874673a4b50a90ba0993773a0415d75f005fbb249",
+    "hardware/v10/research/camera-serial-transfer/test-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/package_camera_serial_sender.py": "3fb2b63389240f98925e3005301b0127455b3dd1b43c1aeef0e0a2b21d3477f7",
+    "scripts/package_camera_serial_transfer.py": "a6276739cab670582020c8cbf0462842cb6cb33928969bd98ec598eb639f2df9",
+    "scripts/test_camera_serial_sender.py": "355e05f838ae068a9d893b2e02c823f1b2e2035bdbe36b596692dc7d7b69165b",
+    "scripts/test_camera_serial_transfer.py": "762854cd69b3380ec9d34b9be9a0784ccd62058333172a0649500af46e2643f1",
+    "tests/camera_sender_test.cpp": "02a738518e38e3b876b95323458d24653d6212e5b40174c753ed2b3df00b24f6",
+    "tests/camera_transfer_codec.cpp": "0ddea22b2d8a99d3690f9ce26fcd746e238877765fe6d06c568ca7017ff052d3",
+    "tests/camera_transfer_test.cpp": "83acb27d285fbacaa69d3b9a34aa6a3da7faa5ce3afeedeb4814c00d5292c178"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "scope": "Native saved variant comparison and conditional electrical screen; no global repack or physical approval",
+  "references_checked": 254,
+  "other_footprint_signatures_unchanged": 251,
+  "pin_net_mappings_preserved": true,
+  "unchanged_input_caps": [
+    "C701",
+    "C704",
+    "C707"
+  ],
+  "applications": [
+    {
+      "ref": "C702",
+      "regulator": "U701",
+      "output_pin": "1",
+      "nominal_rail_V": 1.8,
+      "graph_screen_V": 2,
+      "nets": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "rail_max_from_LDO_spec_V": 1.83,
+      "illustrative_uF_interval": [
+        0.8262,
+        1.03275
+      ],
+      "output_pad_distance_mm": 1.271299,
+      "old_courtyard_mm": [
+        139.634,
+        117.14,
+        141.144,
+        120.15
+      ],
+      "new_courtyard_mm": [
+        139.839,
+        118.145,
+        140.939,
+        119.895
+      ],
+      "conditional_area_difference_mm2": 2.6201,
+      "new_court_inside_old": true,
+      "effective_C_guaranteed": false
+    },
+    {
+      "ref": "C705",
+      "regulator": "U702",
+      "output_pin": "1",
+      "nominal_rail_V": 2.8,
+      "graph_screen_V": 3,
+      "nets": {
+        "1": "CAM_AVDD",
+        "2": "GND"
+      },
+      "rail_max_from_LDO_spec_V": 2.842,
+      "illustrative_uF_interval": [
+        0.5508,
+        0.6885
+      ],
+      "output_pad_distance_mm": 1.271299,
+      "old_courtyard_mm": [
+        128.979,
+        132.644,
+        131.989,
+        134.154
+      ],
+      "new_courtyard_mm": [
+        129.984,
+        132.849,
+        131.734,
+        133.949
+      ],
+      "conditional_area_difference_mm2": 2.6201,
+      "new_court_inside_old": true,
+      "effective_C_guaranteed": false
+    },
+    {
+      "ref": "C708",
+      "regulator": "U703",
+      "output_pin": "1",
+      "nominal_rail_V": 1.3,
+      "graph_screen_V": 1.5,
+      "nets": {
+        "1": "CAM_DVDD",
+        "2": "GND"
+      },
+      "rail_max_from_LDO_spec_V": 1.33,
+      "illustrative_uF_interval": [
+        0.9639,
+        1.2393
+      ],
+      "output_pad_distance_mm": 1.271299,
+      "old_courtyard_mm": [
+        127.45,
+        131.204,
+        128.96,
+        134.214
+      ],
+      "new_courtyard_mm": [
+        127.655,
+        132.209,
+        128.755,
+        133.959
+      ],
+      "conditional_area_difference_mm2": 2.6201,
+      "new_court_inside_old": true,
+      "effective_C_guaranteed": false
+    }
+  ],
+  "conditional_courtyard_area_difference_mm2": 7.8603,
+  "count_change": 0,
+  "baseline_placed": 226,
+  "baseline_outside": 28,
+  "source_library_paths_checked": true,
+  "input_3p6V_sensitivity_uF": [
+    0.447525,
+    0.585225
+  ],
+  "active_board_unchanged": true,
+  "production_area_credit_mm2": 0,
+  "effective_C_guaranteed": false,
+  "complete_routing": false,
+  "physical_test": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "hardware/v10/research/modem-tolerance/joint-placement/joint-xy-review.kicad_pcb": "be1c687f0cd75759532a9f213b08ca67de63522646835ffd4b149ad671a78dc1",
+    "hardware/v10/research/camera-ldo-caps/joint-placement/joint-xy-review.kicad_pcb": "e0dce568bb6c0f0f11daf25445e1eb3b6e46769e996168026a0f27e841692dd2",
+    "hardware/v10/research/camera-ldo-caps/sources.json": "520db14e900046650ec115a0f77bf70c7c0ead7bf603322698bdc0684af7273f",
+    "hardware/v10/research/camera-ldo-caps/manifest.json": "5616ea9a60d518e4bf3997e3f71e021deb7a8863d589f59ac1d11a42001b7ec7"
+  }
+}

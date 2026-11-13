@@ -1,0 +1,44 @@
+{
+  "scope": "Exact necessary three-entry geometry check only: U901,J701,SW202 plus all unchanged fixed/excluded areas. Original full F rectangles tile their reservation boxes; pair-cell extreme inequalities exhaust nonoverlap. No CP-SAT used. Other235physical parts and functional/RF/thermal/routing qualification remain outside this proof.",
+  "old_stop": {
+    "problem_sha256": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+    "fixed_stop_anchors": 1,
+    "orientation_pairs": 16,
+    "origin_cell_pairs_checked": 16,
+    "feasible_cell_pairs": 0,
+    "feasible": false,
+    "example_placements": []
+  },
+  "relocated_stop": {
+    "problem_sha256": "e4d976c47e854c44d1b2a03db68bf4d5dac60c47846c9e417bef54dd795df618",
+    "fixed_stop_anchors": 1,
+    "orientation_pairs": 16,
+    "origin_cell_pairs_checked": 48,
+    "feasible_cell_pairs": 8,
+    "feasible": true,
+    "example_placements": [
+      [
+        {
+          "ref": "U901",
+          "option": 0,
+          "x": 23000,
+          "y": 2000
+        },
+        {
+          "ref": "J701",
+          "option": 1,
+          "x": 36246,
+          "y": 4000
+        },
+        {
+          "ref": "SW202",
+          "option": 0,
+          "x": 23123,
+          "y": 17398
+        }
+      ]
+    ]
+  },
+  "full_fit_proven": false,
+  "physical_test": false
+}

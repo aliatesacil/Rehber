@@ -1,0 +1,1093 @@
+{
+  "scope": "Full-circuit or explicitly partial/restricted searches; no solution applied; UNKNOWN is not infeasibility",
+  "runs": [
+    {
+      "file": "search-all-required-free-1um.json",
+      "minimum_optional_passives": 128,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": null,
+      "conflicts": 51171,
+      "branches": 831720,
+      "essential_only": false,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 62.51466894199257,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": null,
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "passive_symmetry_classes": [
+        [
+          "R1",
+          "R10",
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105",
+          "R106",
+          "R107",
+          "R108",
+          "R109",
+          "R110",
+          "R112",
+          "R113",
+          "R114",
+          "R13",
+          "R17",
+          "R18",
+          "R2",
+          "R20",
+          "R201",
+          "R202",
+          "R203",
+          "R204",
+          "R205",
+          "R206",
+          "R207",
+          "R208",
+          "R209",
+          "R21",
+          "R210",
+          "R22",
+          "R3",
+          "R306",
+          "R307",
+          "R4",
+          "R401",
+          "R502",
+          "R504",
+          "R602",
+          "R603",
+          "R604",
+          "R605",
+          "R607",
+          "R609",
+          "R613",
+          "R616",
+          "R701",
+          "R714",
+          "R715",
+          "R716",
+          "R717",
+          "R718",
+          "R8",
+          "R9"
+        ],
+        [
+          "R111",
+          "R15",
+          "R16",
+          "R19",
+          "R7"
+        ],
+        [
+          "C101",
+          "C211",
+          "C214",
+          "C215",
+          "C216",
+          "C217",
+          "C22",
+          "C23",
+          "C24",
+          "C301",
+          "C304",
+          "C305",
+          "C306",
+          "C307",
+          "C308",
+          "C309",
+          "C503",
+          "C504",
+          "C604",
+          "C605",
+          "C606",
+          "C607",
+          "C608",
+          "C609",
+          "C610",
+          "C611",
+          "C612",
+          "C613",
+          "C703",
+          "C706",
+          "C709"
+        ],
+        [
+          "R211",
+          "R212",
+          "R230",
+          "R231",
+          "R301",
+          "R302",
+          "R303",
+          "R304",
+          "R305",
+          "R403",
+          "R404",
+          "R405",
+          "R5",
+          "R501",
+          "R503",
+          "R6",
+          "R601",
+          "R606",
+          "R608",
+          "R610",
+          "R611",
+          "R612",
+          "R614",
+          "R615",
+          "R702",
+          "R703",
+          "R704",
+          "R705",
+          "R706",
+          "R707",
+          "R708",
+          "R709",
+          "R710",
+          "R711",
+          "R712",
+          "R713"
+        ]
+      ],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "27dd090924504d6448cd0871e9833dcff501651e6cf39b2d566dd94044f3a9b4",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f"
+      }
+    },
+    {
+      "file": "search-anchored-essential-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": "9aa2a72b7fccfef89d9bb9c6b1e25e981ef87a285ced16865c41797ba7addb43",
+      "conflicts": 147569,
+      "branches": 981468,
+      "essential_only": true,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 60.01687879499514,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": "b21fe876275bd2a1b59ceac41bc22dde5de252244425fcf24a16d18750174d0f",
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "27dd090924504d6448cd0871e9833dcff501651e6cf39b2d566dd94044f3a9b4",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f"
+      }
+    },
+    {
+      "file": "search-anneal-anchored-repair-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": "83ab45b6a3dd634f3edfe9b73e1559f13f8c934f41ac93dec2383065ee5cc172",
+      "conflicts": 5095,
+      "branches": 95525,
+      "essential_only": true,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 60.023980605008546,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": "07614c17c581523a57c790ddd5616ded2f20ea0c9a29ecc3eb00326a2c8ca402",
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "strip_area_cuts": [],
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "676973d933caa624c8379d1febab5d28a1eb56aaedbb4372c798bd5babddbbb6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_capacity.py": "21b323967abd63380163cdda5fa8e6ef24506d7e3afd44e2b26e62133dd0ce73"
+      }
+    },
+    {
+      "file": "search-anneal-options-locked-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": true,
+      "hint_sha256": "83ab45b6a3dd634f3edfe9b73e1559f13f8c934f41ac93dec2383065ee5cc172",
+      "conflicts": 133304,
+      "branches": 1935626,
+      "essential_only": true,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 60.01613832701696,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": null,
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "strip_area_cuts": [],
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "676973d933caa624c8379d1febab5d28a1eb56aaedbb4372c798bd5babddbbb6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_capacity.py": "21b323967abd63380163cdda5fa8e6ef24506d7e3afd44e2b26e62133dd0ce73"
+      }
+    },
+    {
+      "file": "search-dense-anchored-essential-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": null,
+      "conflicts": 0,
+      "branches": 0,
+      "essential_only": true,
+      "status": "INFEASIBLE",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 0.027783253986854106,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": "a95c80cf6b15a91b3adf2c15e5f37c76f320679bf76ca7f4d9d0ff0731138688",
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "27dd090924504d6448cd0871e9833dcff501651e6cf39b2d566dd94044f3a9b4",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f"
+      }
+    },
+    {
+      "file": "search-dense-free-mcu-essential-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": null,
+      "conflicts": 104653,
+      "branches": 629747,
+      "essential_only": true,
+      "status": "INFEASIBLE",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 25.921781287004706,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": "448f26358f3a3aa52894cde0f6c654b4a3c31b2d4af6f1fe5ed187f0c585d551",
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "27dd090924504d6448cd0871e9833dcff501651e6cf39b2d566dd94044f3a9b4",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f"
+      }
+    },
+    {
+      "file": "search-insertion-conflict-repair-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": "87b9f0304c627a9e813c03e3683670f1a006c2f5d8ce47a0f2e60ea3ed382be3",
+      "conflicts": 9173,
+      "branches": 24254,
+      "essential_only": true,
+      "status": "INFEASIBLE",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 1.0067011550127063,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": "96f22a24fdac67a211705c900d382f2e423d0cf2cd72d1568b93edb7c41dd2be",
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "strip_area_cuts": [],
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "676973d933caa624c8379d1febab5d28a1eb56aaedbb4372c798bd5babddbbb6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_capacity.py": "21b323967abd63380163cdda5fa8e6ef24506d7e3afd44e2b26e62133dd0ce73"
+      }
+    },
+    {
+      "file": "search-origins-essential-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": "9aa2a72b7fccfef89d9bb9c6b1e25e981ef87a285ced16865c41797ba7addb43",
+      "conflicts": 13842,
+      "branches": 1541065,
+      "essential_only": true,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 60.0,
+      "elapsed_seconds": 60.02471018797951,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": null,
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "7ddac6b3f4d935bdb01b14c783bee56636d3ac50428ad841e7091596a7d388c6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b"
+      }
+    },
+    {
+      "file": "search-origins-strips-all-required-1um.json",
+      "minimum_optional_passives": 128,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": null,
+      "conflicts": 449,
+      "branches": 88009,
+      "essential_only": false,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 120.0,
+      "elapsed_seconds": 120.06884913900285,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": null,
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "strip_area_cuts": [
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 39000,
+          "capacity_um2": 193351250
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 21125,
+          "capacity_um2": 0
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 21125,
+          "hi": 31000,
+          "capacity_um2": 99998750
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 31000,
+          "hi": 39000,
+          "capacity_um2": 93352500
+        },
+        {
+          "side": "F",
+          "axis": 0,
+          "lo": 34508,
+          "hi": 45000,
+          "capacity_um2": 97179200
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 39000,
+          "capacity_um2": 890045500
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 21125,
+          "capacity_um2": 397673000
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 21125,
+          "hi": 31000,
+          "capacity_um2": 158646250
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 31000,
+          "hi": 39000,
+          "capacity_um2": 333726250
+        },
+        {
+          "side": "B",
+          "axis": 0,
+          "lo": 34508,
+          "hi": 45000,
+          "capacity_um2": 351581500
+        }
+      ],
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [
+        [
+          "R1",
+          "R10",
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105",
+          "R106",
+          "R107",
+          "R108",
+          "R109",
+          "R110",
+          "R112",
+          "R113",
+          "R114",
+          "R13",
+          "R17",
+          "R18",
+          "R2",
+          "R20",
+          "R201",
+          "R202",
+          "R203",
+          "R204",
+          "R205",
+          "R206",
+          "R207",
+          "R208",
+          "R209",
+          "R21",
+          "R210",
+          "R22",
+          "R3",
+          "R306",
+          "R307",
+          "R4",
+          "R401",
+          "R502",
+          "R504",
+          "R602",
+          "R603",
+          "R604",
+          "R605",
+          "R607",
+          "R609",
+          "R613",
+          "R616",
+          "R701",
+          "R714",
+          "R715",
+          "R716",
+          "R717",
+          "R718",
+          "R8",
+          "R9"
+        ],
+        [
+          "R111",
+          "R15",
+          "R16",
+          "R19",
+          "R7"
+        ],
+        [
+          "C101",
+          "C211",
+          "C214",
+          "C215",
+          "C216",
+          "C217",
+          "C22",
+          "C23",
+          "C24",
+          "C301",
+          "C304",
+          "C305",
+          "C306",
+          "C307",
+          "C308",
+          "C309",
+          "C503",
+          "C504",
+          "C604",
+          "C605",
+          "C606",
+          "C607",
+          "C608",
+          "C609",
+          "C610",
+          "C611",
+          "C612",
+          "C613",
+          "C703",
+          "C706",
+          "C709"
+        ],
+        [
+          "R211",
+          "R212",
+          "R230",
+          "R231",
+          "R301",
+          "R302",
+          "R303",
+          "R304",
+          "R305",
+          "R403",
+          "R404",
+          "R405",
+          "R5",
+          "R501",
+          "R503",
+          "R6",
+          "R601",
+          "R606",
+          "R608",
+          "R610",
+          "R611",
+          "R612",
+          "R614",
+          "R615",
+          "R702",
+          "R703",
+          "R704",
+          "R705",
+          "R706",
+          "R707",
+          "R708",
+          "R709",
+          "R710",
+          "R711",
+          "R712",
+          "R713"
+        ]
+      ],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "676973d933caa624c8379d1febab5d28a1eb56aaedbb4372c798bd5babddbbb6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_capacity.py": "21b323967abd63380163cdda5fa8e6ef24506d7e3afd44e2b26e62133dd0ce73"
+      }
+    },
+    {
+      "file": "search-origins-strips-essential-1um.json",
+      "minimum_optional_passives": 0,
+      "optimality_scope": "Exported geometry with selected grid and any locked hinted options; not physical or unrestricted optimum",
+      "placement_grid_um": 1,
+      "hint_options_locked": false,
+      "hint_sha256": "9aa2a72b7fccfef89d9bb9c6b1e25e981ef87a285ced16865c41797ba7addb43",
+      "conflicts": 174426,
+      "branches": 1731678,
+      "essential_only": true,
+      "status": "UNKNOWN",
+      "version": "9.14.6206",
+      "time_limit_seconds": 120.0,
+      "elapsed_seconds": 120.03522184499889,
+      "problem_sha256": "a1e81fc8e439b01af53cf73e845ba720fd29106744de21d8d3f01acb8b328aac",
+      "placements": [],
+      "unplaced": [],
+      "optimality_proven": false,
+      "full_fit_proven": false,
+      "applied": false,
+      "anchor_sha256": null,
+      "functional_pairs": 8,
+      "merge_touching_reserves": true,
+      "fixed_origin_cells": true,
+      "origin_cell_count": 8411,
+      "strip_area_cuts": [
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 39000,
+          "capacity_um2": 193351250
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 21125,
+          "capacity_um2": 0
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 21125,
+          "hi": 31000,
+          "capacity_um2": 99998750
+        },
+        {
+          "side": "F",
+          "axis": 1,
+          "lo": 31000,
+          "hi": 39000,
+          "capacity_um2": 93352500
+        },
+        {
+          "side": "F",
+          "axis": 0,
+          "lo": 34508,
+          "hi": 45000,
+          "capacity_um2": 97179200
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 39000,
+          "capacity_um2": 890045500
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 2000,
+          "hi": 21125,
+          "capacity_um2": 397673000
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 21125,
+          "hi": 31000,
+          "capacity_um2": 158646250
+        },
+        {
+          "side": "B",
+          "axis": 1,
+          "lo": 31000,
+          "hi": 39000,
+          "capacity_um2": 333726250
+        },
+        {
+          "side": "B",
+          "axis": 0,
+          "lo": 34508,
+          "hi": 45000,
+          "capacity_um2": 351581500
+        }
+      ],
+      "impossible_fixed_options": [
+        {
+          "ref": "U2",
+          "option": 1
+        },
+        {
+          "ref": "U2",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 0
+        },
+        {
+          "ref": "U1",
+          "option": 1
+        },
+        {
+          "ref": "U1",
+          "option": 2
+        },
+        {
+          "ref": "U1",
+          "option": 3
+        },
+        {
+          "ref": "U1",
+          "option": 5
+        },
+        {
+          "ref": "U201",
+          "option": 0
+        },
+        {
+          "ref": "U201",
+          "option": 1
+        },
+        {
+          "ref": "U201",
+          "option": 2
+        },
+        {
+          "ref": "U201",
+          "option": 3
+        },
+        {
+          "ref": "U604",
+          "option": 1
+        },
+        {
+          "ref": "U604",
+          "option": 3
+        }
+      ],
+      "passive_symmetry_classes": [],
+      "presence_hints_respect_required_counts": true,
+      "dynamic_rectangle_options_before": 1504,
+      "dynamic_rectangle_options_after": 1132,
+      "solver_source_sha256": {
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/solve_v11_power_groups.py": "676973d933caa624c8379d1febab5d28a1eb56aaedbb4372c798bd5babddbbb6",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_rectangles.py": "1bdae192f1a979381405def056b3297dcda5663b265de00e7fd3d901ec5f044f",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+        "/home/garipadam/Desktop/t\u00fcbitak/scripts/placement_capacity.py": "21b323967abd63380163cdda5fa8e6ef24506d7e3afd44e2b26e62133dd0ce73"
+      }
+    }
+  ],
+  "full_fit_proven": false,
+  "applied": false
+}

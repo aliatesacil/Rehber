@@ -1,0 +1,281 @@
+{
+  "status": "TWO_NATIVE_PARTS_MOVED_TO_F_FOR_FLEX_CLEARANCE_NOT_COMPLETE_HOST",
+  "poses": {
+    "U101": {
+      "before_XY_mm": [
+        25.382000000000005,
+        21.983999999999995
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        25.382,
+        21.984
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 180.0
+    },
+    "R403": {
+      "before_XY_mm": [
+        30.745000000000005,
+        20.325000000000003
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        31,
+        22.5
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 0.0
+    }
+  },
+  "all282_other_footprint_blocks_exact": true,
+  "all545_source_copper_exact": true,
+  "assigned_physical_pad_group_splits": {},
+  "selected_DRC": [
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1709 mm)",
+      "items": [
+        {
+          "description": "Pad E2 [AMP_EN] of U101 on F.Cu",
+          "pos": {
+            "x": 125.782,
+            "y": 121.184
+          },
+          "uuid": "f316d163-3c51-4bc8-a45e-15f234ac0489"
+        },
+        {
+          "description": "Pad 2 [GND] of C23 on F.Cu",
+          "pos": {
+            "x": 125.215,
+            "y": 120.815
+          },
+          "uuid": "2a7269f4-c6cf-4076-8692-42e911a4af18"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Items shorting two nets (nets NRF_RESET_CMD and GND)",
+      "items": [
+        {
+          "description": "Pad E4 [NRF_RESET_CMD] of U101 on F.Cu",
+          "pos": {
+            "x": 124.982,
+            "y": 121.184
+          },
+          "uuid": "c006728b-c524-4e28-8fb2-5d0429ab72ee"
+        },
+        {
+          "description": "Pad 2 [GND] of C23 on F.Cu",
+          "pos": {
+            "x": 125.215,
+            "y": 120.815
+          },
+          "uuid": "2a7269f4-c6cf-4076-8692-42e911a4af18"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Items shorting two nets (nets unconnected-(U101-P1_2-PadE5) and ADC_NRF_VDD)",
+      "items": [
+        {
+          "description": "Pad E5 [unconnected-(U101-P1_2-PadE5)] of U101 on F.Cu",
+          "pos": {
+            "x": 124.582,
+            "y": 121.184
+          },
+          "uuid": "c2f8cb9a-ee9a-44c6-84ae-83a65aac0253"
+        },
+        {
+          "description": "Pad 1 [ADC_NRF_VDD] of C23 on F.Cu",
+          "pos": {
+            "x": 124.255,
+            "y": 120.815
+          },
+          "uuid": "9f7d85d5-4d30-4776-9c48-b30e9d2c5809"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Items shorting two nets (nets I2S_BCLK and GND)",
+      "items": [
+        {
+          "description": "Pad 1 [I2S_BCLK] of R403 on F.Cu",
+          "pos": {
+            "x": 130.49,
+            "y": 122.5
+          },
+          "uuid": "915f02c0-5b98-4953-8db8-5668510fd33b"
+        },
+        {
+          "description": "Pad 2 [GND] of J2 on F.Cu",
+          "pos": {
+            "x": 129.307765,
+            "y": 123.375
+          },
+          "uuid": "c1286829-c7b5-468e-b818-f7b5e2894590"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.0278 mm)",
+      "items": [
+        {
+          "description": "Pad 2 [AUDIO_BCLK] of R403 on F.Cu",
+          "pos": {
+            "x": 131.51,
+            "y": 122.5
+          },
+          "uuid": "7fac25ae-57c1-4ef7-b302-9c5febe7ed5b"
+        },
+        {
+          "description": "Pad 1 [BAT_PACK] of J2 on F.Cu",
+          "pos": {
+            "x": 132.807765,
+            "y": 123.375
+          },
+          "uuid": "4a132289-f1e5-4831-8a32-9f6c8092763d"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint U101",
+          "pos": {
+            "x": 125.382,
+            "y": 121.984
+          },
+          "uuid": "5929f1b9-e6e4-4c59-8909-b32b8a565bad"
+        },
+        {
+          "description": "Footprint C23",
+          "pos": {
+            "x": 124.735,
+            "y": 120.815
+          },
+          "uuid": "8a5b9248-54c0-4751-a8ef-da492ddb3a84"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    },
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint R403",
+          "pos": {
+            "x": 131.0,
+            "y": 122.5
+          },
+          "uuid": "6dca0605-2d03-46fa-bb6b-3f7742f06db2"
+        },
+        {
+          "description": "Footprint J2",
+          "pos": {
+            "x": 128.807765,
+            "y": 123.675
+          },
+          "uuid": "8bc16cbf-753f-41a5-bc5b-e8c92775e9b4"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    },
+    {
+      "description": "Front solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad E4 [NRF_RESET_CMD] of U101 on F.Cu",
+          "pos": {
+            "x": 124.982,
+            "y": 121.184
+          },
+          "uuid": "c006728b-c524-4e28-8fb2-5d0429ab72ee"
+        },
+        {
+          "description": "Pad 2 [GND] of C23 on F.Cu",
+          "pos": {
+            "x": 125.215,
+            "y": 120.815
+          },
+          "uuid": "2a7269f4-c6cf-4076-8692-42e911a4af18"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    },
+    {
+      "description": "Front solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad E5 [unconnected-(U101-P1_2-PadE5)] of U101 on F.Cu",
+          "pos": {
+            "x": 124.582,
+            "y": 121.184
+          },
+          "uuid": "c2f8cb9a-ee9a-44c6-84ae-83a65aac0253"
+        },
+        {
+          "description": "Pad 1 [ADC_NRF_VDD] of C23 on F.Cu",
+          "pos": {
+            "x": 124.255,
+            "y": 120.815
+          },
+          "uuid": "9f7d85d5-4d30-4776-9c48-b30e9d2c5809"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    },
+    {
+      "description": "Front solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad 1 [I2S_BCLK] of R403 on F.Cu",
+          "pos": {
+            "x": 130.49,
+            "y": 122.5
+          },
+          "uuid": "915f02c0-5b98-4953-8db8-5668510fd33b"
+        },
+        {
+          "description": "Pad 2 [GND] of J2 on F.Cu",
+          "pos": {
+            "x": 129.307765,
+            "y": 123.375
+          },
+          "uuid": "c1286829-c7b5-468e-b818-f7b5e2894590"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    }
+  ],
+  "native_whole_DRC_ratsnest": [
+    345,
+    704
+  ],
+  "schematic_parity": 0,
+  "source_sha256": {
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "80cf05a02ce72a475100f579b1c3d9d00906b556114cf1edc21bdc939b3670f2",
+    "hardware/v10/research/upper-flex-clearance/native-all-tracks.json": "f268fa3b44c4f35a1432736c8ae9c8515f4ecbc1ed4f9e31e655d1c9a500095f",
+    "hardware/v10/research/upper-flex-clearance/host/netlist.xml": "5be87ee5f0846c8235dbaf5f599c6479d57cd70d28e5887ecceec6947fbe5613",
+    "hardware/v10/research/upper-flex-clearance/host/erc.json": "f8bedab0ba1c73791cb113df564e5d126c3043644611ac2601b7cef3857ef7aa",
+    "scripts/place_upper_flex_clearance_v53.py": "f7a2a59a0187aaca583f7744f0a82bb2aaf3a65094cc6cf1a39ba1fd1d52c10c"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

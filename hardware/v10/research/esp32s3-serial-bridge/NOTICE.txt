@@ -1,0 +1,15 @@
+Current native serial camera bridge candidate, 2026-10-27.
+Arduino-ESP32 3.3.11; ESP-IDFv5.5.5 bundled libraries; Xtensa2601.
+The checked external SDK/header/library/compiler hashes are in target-build-check.json.
+SDK/compiler and their full source/license trees are external, not archived.
+Upstream source and original component notices:
+https://github.com/espressif/arduino-esp32/tree/3.3.11
+https://github.com/espressif/esp-idf/tree/v5.5.5
+https://github.com/espressif/esp32-arduino-lib-builder
+https://github.com/espressif/esp32-camera
+Arduino core components include LGPL notices; IDF/camera components include
+Apache-2.0 and SCCB MIT notices. Install the recorded upstream versions and
+retain their original notices. Precompiled camera archive exact-source revision
+is not inferred from reviewing the current upstream source; its hash is recorded.
+This target uses SDK SCCB and direct UART1 interrupt handling, not the earlier
+v10 custom SCCB/MP3 application. No device was flashed or physically qualified.

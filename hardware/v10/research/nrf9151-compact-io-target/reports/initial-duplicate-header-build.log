@@ -1,0 +1,191 @@
+In file included from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:4,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/SharedResetGuard.h:2,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/AssistivePeripherals.h:2,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/RehberV11CompactIO.ino:4:
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:6:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_UART_TX'
+    6 | constexpr uint8_t NRF_UART_TX = 43;       // ESP32 -> U905 -> nRF pin57 RX
+      |                   ^~~~~~~~~~~
+In file included from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:4,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/Esp32NrfBoard.h:9,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/RehberV11CompactIO.ino:1:
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:6:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_UART_TX' previously defined here
+    6 | constexpr uint8_t NRF_UART_TX = 43;       // ESP32 -> U905 -> nRF pin57 RX
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:7:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_UART_RX'
+    7 | constexpr uint8_t NRF_UART_RX = 44;       // ESP32 <- U905 <- nRF pin56 TX
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:7:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_UART_RX' previously defined here
+    7 | constexpr uint8_t NRF_UART_RX = 44;       // ESP32 <- U905 <- nRF pin56 TX
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:8:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_UART_RTS'
+    8 | constexpr uint8_t NRF_UART_RTS = 37;      // ESP32 -> U906 -> nRF pin59 CTS
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:8:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_UART_RTS' previously defined here
+    8 | constexpr uint8_t NRF_UART_RTS = 37;      // ESP32 -> U906 -> nRF pin59 CTS
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:9:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_UART_CTS'
+    9 | constexpr uint8_t NRF_UART_CTS = 36;      // ESP32 <- U906 <- nRF pin58 RTS
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:9:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_UART_CTS' previously defined here
+    9 | constexpr uint8_t NRF_UART_CTS = 36;      // ESP32 <- U906 <- nRF pin58 RTS
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:10:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_BUCK_EN'
+   10 | constexpr uint8_t NRF_BUCK_EN = 41;      // TPS63811 EN
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:10:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_BUCK_EN' previously defined here
+   10 | constexpr uint8_t NRF_BUCK_EN = 41;      // TPS63811 EN
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:11:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_MAIN_REQ'
+   11 | constexpr uint8_t NRF_MAIN_REQ = 42;     // Main TPS22992 ON
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:11:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_MAIN_REQ' previously defined here
+   11 | constexpr uint8_t NRF_MAIN_REQ = 42;     // Main TPS22992 ON
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:12:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::NRF_MAIN_PG'
+   12 | constexpr uint8_t NRF_MAIN_PG = 47;      // Main switch gate state, not voltage
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:12:19: note: 'constexpr const uint8_t rehber_v11::pins::NRF_MAIN_PG' previously defined here
+   12 | constexpr uint8_t NRF_MAIN_PG = 47;      // Main switch gate state, not voltage
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:13:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::ADC_NRF_VDD'
+   13 | constexpr uint8_t ADC_NRF_VDD = 2;       // R19/R20 divider AFTER FB901
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:13:19: note: 'constexpr const uint8_t rehber_v11::pins::ADC_NRF_VDD' previously defined here
+   13 | constexpr uint8_t ADC_NRF_VDD = 2;       // R19/R20 divider AFTER FB901
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:14:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::IOX_RESET_N'
+   14 | constexpr uint8_t IOX_RESET_N = 48;      // Direct expander reset/fault hold
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:14:19: note: 'constexpr const uint8_t rehber_v11::pins::IOX_RESET_N' previously defined here
+   14 | constexpr uint8_t IOX_RESET_N = 48;      // Direct expander reset/fault hold
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:15:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::PWR_SDA'
+   15 | constexpr uint8_t PWR_SDA = 5;
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:15:19: note: 'constexpr const uint8_t rehber_v11::pins::PWR_SDA' previously defined here
+   15 | constexpr uint8_t PWR_SDA = 5;
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:16:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::PWR_SCL'
+   16 | constexpr uint8_t PWR_SCL = 6;
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:16:19: note: 'constexpr const uint8_t rehber_v11::pins::PWR_SCL' previously defined here
+   16 | constexpr uint8_t PWR_SCL = 6;
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:18:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::ADDRESS'
+   18 | constexpr uint8_t ADDRESS = 0x20; // PCAL6416AEX1Z, ADDR tied to GND.
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:18:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::ADDRESS' previously defined here
+   18 | constexpr uint8_t ADDRESS = 0x20; // PCAL6416AEX1Z, ADDR tied to GND.
+      |                   ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:19:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::NRF_GPIO_REQ'
+   19 | constexpr uint8_t NRF_GPIO_REQ = 5;
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:19:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::NRF_GPIO_REQ' previously defined here
+   19 | constexpr uint8_t NRF_GPIO_REQ = 5;
+      |                   ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:20:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::NRF_UART_OE'
+   20 | constexpr uint8_t NRF_UART_OE = 7;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:20:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::NRF_UART_OE' previously defined here
+   20 | constexpr uint8_t NRF_UART_OE = 7;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:21:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::NRF_RESET_CMD'
+   21 | constexpr uint8_t NRF_RESET_CMD = 9;
+      |                   ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:21:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::NRF_RESET_CMD' previously defined here
+   21 | constexpr uint8_t NRF_RESET_CMD = 9;
+      |                   ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:22:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::NRF_FLOW_OE'
+   22 | constexpr uint8_t NRF_FLOW_OE = 11;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:22:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::NRF_FLOW_OE' previously defined here
+   22 | constexpr uint8_t NRF_FLOW_OE = 11;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:23:19: error: redefinition of 'constexpr const uint8_t rehber_v11::pins::iox::NRF_GPIO_PG'
+   23 | constexpr uint8_t NRF_GPIO_PG = 15;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:23:19: note: 'constexpr const uint8_t rehber_v11::pins::iox::NRF_GPIO_PG' previously defined here
+   23 | constexpr uint8_t NRF_GPIO_PG = 15;
+      |                   ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:25:20: error: redefinition of 'constexpr const uint16_t rehber_v11::pins::iox::UNUSED_OUTPUT_LOW_MASK'
+   25 | constexpr uint16_t UNUSED_OUTPUT_LOW_MASK = (1u << 8) | (1u << 10) | (1u << 14);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardPins.h:25:20: note: 'constexpr const uint16_t rehber_v11::pins::iox::UNUSED_OUTPUT_LOW_MASK' previously defined here
+   25 | constexpr uint16_t UNUSED_OUTPUT_LOW_MASK = (1u << 8) | (1u << 10) | (1u << 14);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:7:12: error: multiple definition of 'enum class rehber_v11::NrfRail'
+    7 | enum class NrfRail { System, BeforeSwitch, Main };
+      |            ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:7:12: note: previous definition here
+    7 | enum class NrfRail { System, BeforeSwitch, Main };
+      |            ^~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:10:8: error: redefinition of 'struct rehber_v11::NrfBoardHal'
+   10 | struct NrfBoardHal {
+      |        ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:10:8: note: previous definition of 'struct rehber_v11::NrfBoardHal'
+   10 | struct NrfBoardHal {
+      |        ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:22:7: error: redefinition of 'class rehber_v11::NrfExpander'
+   22 | class NrfExpander {
+      |       ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:22:7: note: previous definition of 'class rehber_v11::NrfExpander'
+   22 | class NrfExpander {
+      |       ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:91:12: error: multiple definition of 'enum class rehber_v11::NrfBoardState'
+   91 | enum class NrfBoardState { Uninitialized, ResetWait, ReleaseWait, Disarming,
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:91:12: note: previous definition here
+   91 | enum class NrfBoardState { Uninitialized, ResetWait, ReleaseWait, Disarming,
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:93:12: error: multiple definition of 'enum class rehber_v11::NrfStartMode'
+   93 | enum class NrfStartMode { Serial, Programming };
+      |            ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:93:12: note: previous definition here
+   93 | enum class NrfStartMode { Serial, Programming };
+      |            ^~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:94:12: error: multiple definition of 'enum class rehber_v11::NrfBoardFault'
+   94 | enum class NrfBoardFault { None, Bus, Supply, Sense, UnexpectedGpio,
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:94:12: note: previous definition here
+   94 | enum class NrfBoardFault { None, Bus, Supply, Sense, UnexpectedGpio,
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:96:8: error: redefinition of 'struct rehber_v11::NrfBoardSupply'
+   96 | struct NrfBoardSupply {uint16_t system=0,pre=0,main=0;bool mainPg=false,gpioPg=false;uint32_t sampledAt=0;};
+      |        ^~~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:96:8: note: previous definition of 'struct rehber_v11::NrfBoardSupply'
+   96 | struct NrfBoardSupply {uint16_t system=0,pre=0,main=0;bool mainPg=false,gpioPg=false;uint32_t sampledAt=0;};
+      |        ^~~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:101:7: error: redefinition of 'class rehber_v11::NrfBoardController'
+  101 | class NrfBoardController {
+      |       ^~~~~~~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfBoardController.h:101:7: note: previous definition of 'class rehber_v11::NrfBoardController'
+  101 | class NrfBoardController {
+      |       ^~~~~~~~~~~~~~~~~~
+In file included from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfPositionClient.h:2,
+                 from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/RehberV11CompactIO.ino:5:
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:6:8: error: redefinition of 'struct rehber_v11::NrfSerialIo'
+    6 | struct NrfSerialIo {
+      |        ^~~~~~~~~~~
+In file included from /home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/Esp32NrfBoard.h:10:
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:6:8: note: previous definition of 'struct rehber_v11::NrfSerialIo'
+    6 | struct NrfSerialIo {
+      |        ^~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:13:12: error: multiple definition of 'enum class rehber_v11::NrfProbeState'
+   13 | enum class NrfProbeState { Idle, Sending, Waiting, Matched, Failed };
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:13:12: note: previous definition here
+   13 | enum class NrfProbeState { Idle, Sending, Waiting, Matched, Failed };
+      |            ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:15:7: error: redefinition of 'class rehber_v11::NrfModelProbe'
+   15 | class NrfModelProbe {
+      |       ^~~~~~~~~~~~~
+/home/garipadam/Desktop/tübitak/firmware/RehberV11CompactIO/NrfModelProbe.h:15:7: note: previous definition of 'class rehber_v11::NrfModelProbe'
+   15 | class NrfModelProbe {
+      |       ^~~~~~~~~~~~~
+
+Used library Version Path
+Wire         3.3.2   /tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/libraries/Wire
+
+Used platform Version Path
+esp32:esp32   3.3.2   /tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2
+Error during build: exit status 1

@@ -1,0 +1,60 @@
+                                                                 Table 27. Alternate function AF0 to AF7(1)
+132/346
+
+
+
+
+                                                                                                                                                           Pinout, pin description and alternate functions
+                                     AF0           AF1           AF2             AF3             AF4             AF5              AF6            AF7
+
+                                                                              ADF1/I2C4/
+                          Port                                               OCTOSPIM_P1/        DCMI/      DCMI/I2C4/MDF1/    I2C3/MDF1/
+                                  CRS/LPTIM1/     LPTIM1/     LPTIM1/2/3/
+                                                                             OTG_FS/SAI1/     I2C1/2/3/4/   OCTOSPIM_P1/2/    OCTOSPIM_P2/    USART1/2/3
+                                    SYS_AF       TIM1/2/5/8   TIM1/2/3/4/5
+                                                                              SPI2/TIM1/8/      LPTIM3         SPI1/2/3           SPI3
+                                                                               USART2
+
+                           PA0         -         TIM2_CH1     TIM5_CH1        TIM8_ETR             -               -           SPI3_RDY      USART2_CTS
+                                                                                                                                               USART2_
+                           PA1    LPTIM1_CH2     TIM2_CH2     TIM5_CH2             -         I2C1_SMBA         SPI1_SCK            -         RTS/USART2_
+                                                                                                                                                  DE
+                           PA2         -         TIM2_CH3     TIM5_CH3             -               -           SPI1_RDY            -         USART2_TX
+                           PA3         -         TIM2_CH4     TIM5_CH4         SAI1_CK1            -               -               -         USART2_RX
+                                                                             OCTOSPIM_P1
+                           PA4         -             -             -                               -           SPI1_NSS        SPI3_NSS      USART2_CK
+DS13737 Rev 10
+
+
+
+
+                                                                                _NCS
+                           PA5     CSLEEP        TIM2_CH1     TIM2_ETR        TIM8_CH1N       PSSI_D14         SPI1_SCK            -         USART3_RX
+                                                                                             DCMI_PIXCL
+                           PA6     CDSTOP       TIM1_BKIN     TIM3_CH1        TIM8_BKIN        K/PSSI_        SPI1_MISO            -         USART3_CTS
+                                                                                                PDCK
+                 Port A
+
+
+
+
+                           PA7     SRDSTOP      TIM1_CH1N     TIM3_CH2        TIM8_CH1N       I2C3_SCL        SPI1_MOSI            -         USART3_TX
+                           PA8       MCO         TIM1_CH1          -           SAI1_CK2            -           SPI1_RDY            -         USART1_CK
+                           PA9         -        TIM1_CH2           -           SPI2_SCK            -        DCMI_D0/PSSI_D0        -         USART1_TX
+                           PA10   CRS_SYNC       TIM1_CH3     LPTIM2_IN2       SAI1_D1             -        DCMI_D1/PSSI_D1        -         USART1_RX
+                           PA11        -         TIM1_CH4     TIM1_BKIN2           -               -          SPI1_MISO            -         USART1_CTS
+                                                                                                                                               USART1_
+                                                                                                                              OCTOSPIM_
+                           PA12        -        TIM1_ETR           -               -               -          SPI1_MOSI                      RTS/USART1_
+                                                                                                                               P2_NCS
+                                                                                                                                                  DE
+
+
+
+
+                                                                                                                                                           STM32U575xx
+                           PA13   JTMS/SWDIO     IR_OUT            -               -               -               -               -              -
+                           PA14   JTCK/SWCLK    LPTIM1_CH1         -               -         I2C1_SMBA        I2C4_SMBA            -              -
+                                                                                                                                               USART3_
+                           PA15      JTDI        TIM2_CH1     TIM2_ETR        USART2_RX            -           SPI1_NSS        SPI3_NSS      RTS/USART3_
+                                                                                                                                                  DE

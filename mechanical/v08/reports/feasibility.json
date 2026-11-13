@@ -1,0 +1,195 @@
+{
+  "geometry_checks": "PASS for declared requirement envelopes ONLY",
+  "requested_body_mm": [
+    41,
+    35,
+    10.7
+  ],
+  "requested_mass_limit_g": 60,
+  "parts": {
+    "base": {
+      "watertight": true,
+      "volume_mm3": 2837.383,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          41.0,
+          35.0,
+          9.5
+        ]
+      ]
+    },
+    "lid": {
+      "watertight": true,
+      "volume_mm3": 1589.89,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          41.0,
+          35.0,
+          1.2
+        ]
+      ]
+    },
+    "window": {
+      "watertight": true,
+      "volume_mm3": 25.092,
+      "bounds_mm": [
+        [
+          -4.0,
+          -4.0,
+          0.0
+        ],
+        [
+          4.0,
+          4.0,
+          0.5
+        ]
+      ]
+    },
+    "button": {
+      "watertight": true,
+      "volume_mm3": 11.762,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          0.6
+        ]
+      ]
+    },
+    "board": {
+      "watertight": true,
+      "volume_mm3": 684.962,
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          5.3
+        ],
+        [
+          39.0,
+          33.0,
+          5.9
+        ]
+      ]
+    },
+    "strap_short": {
+      "watertight": true,
+      "volume_mm3": 1968.343,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          55.0,
+          24.0,
+          1.5
+        ]
+      ]
+    },
+    "strap_long": {
+      "watertight": true,
+      "volume_mm3": 5110.29,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          145.0,
+          24.0,
+          1.5
+        ]
+      ]
+    },
+    "buckle": {
+      "watertight": true,
+      "volume_mm3": 257.819,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          8.0,
+          28.0,
+          2.5
+        ]
+      ]
+    },
+    "keeper": {
+      "watertight": true,
+      "volume_mm3": 310.683,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          27.0,
+          5.0
+        ]
+      ]
+    }
+  },
+  "electronics_pairwise_envelope_check": true,
+  "envelopes_vs_shell_intersection": "empty",
+  "old_battery_volume_mm3": 15960,
+  "entire_new_body_bounding_volume_mm3": 15354.499999999998,
+  "candidate_battery_envelope_volume_mm3": 2827.2,
+  "weight_budget_g": {
+    "shell lid glass seals and assembly hardware": 9,
+    "PCB all electronic components and RF shielding": 8,
+    "protected battery pack and NTC": 9,
+    "camera with flex": 2.5,
+    "speaker": 2,
+    "two actuators": 2,
+    "three antennas and RF flex": 1.5,
+    "short long strap and keeper": 12,
+    "closure": 4
+  },
+  "allocated_g": 50.0,
+  "unallocated_margin_g": 10.0,
+  "CAD_density_based_estimates": {
+    "PC_shell_and_lid_g": 5.3127276000000005,
+    "silicone_straps_and_keeper_g": 8.27603392,
+    "metal_buckle_envelope_g": 2.062552
+  },
+  "density_assumptions_g_cm3": {
+    "PC": 1.2,
+    "silicone": 1.12,
+    "steel": 8
+  },
+  "actual_complete_mass_g": null,
+  "target_achieved": false,
+  "fit_qualified": false,
+  "limitations": [
+    "Custom camera <=8x8x3.2mm including optics is not sourced; stock M0031 21x12.5x5.85 does not fit this allocation",
+    "Battery dimensions capacity pulse current protection and NTC are not supplier verified",
+    "FPC antenna geometry grounding and wrist detuning not designed; dimensions are reservations",
+    "No complete schematic footprints pin mapping copper routing RF/thermal or production validation",
+    "Integrated strap slot retention and water/dust seals are not detailed",
+    "Single ESP32 firmware port and lower speaker power limit not implemented",
+    "Old dual-MCU firmware must not be flashed as v08 firmware"
+  ]
+}

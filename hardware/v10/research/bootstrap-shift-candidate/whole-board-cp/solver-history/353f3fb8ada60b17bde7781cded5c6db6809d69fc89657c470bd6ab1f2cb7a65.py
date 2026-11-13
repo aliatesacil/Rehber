@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Exact single-group free-space reinsertion with functional diamond bounds.
+
+This repairs a hint without shrinking reservations or moving omitted passives
+into the device. Every accepted step must reduce original-model conflicts.
+"""
+from pathlib import Path
+import argparse,copy,hashlib,json,math,random
+from placement_origins import allowed_origins
+from placement_rectangles import overlaps
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/bootstrap-shift-candidate/whole-board-cp'
+ap=argparse.ArgumentParser();ap.add_argument('--hint',default='anneal-essential-hint.json');ap.add_argument('--output',default='insertion-essential-hint.json');args=ap.parse_args()
+assert all(Path(v).name==v for v in [args.hint,args.output])
+d=json.loads((O/'problem.json').read_text());initial=json.loads((O/args.hint).read_text());sha=hashlib.sha256((O/'problem.json').read_bytes()).hexdigest();assert initial['problem_sha256']==sha
+es={e['ref']:e for e in d['entries']};state={v['ref']:copy.deepcopy(v) for v in initial['placements']}
+assert not d['functional_gaps']
+def boxes(ref,pose=None):
+    v=pose or state[ref];o=es[ref]['options'][v['option']];x,y=v['x'],v['y']
+    return [dict(ref=m['ref'],entry=ref,side=m['side'],rect=[m['rect'][0]+x,m['rect'][1]+y,m['rect'][2]+x,m['rect'][3]+y]) for m in o['members']+o['shadows']]
+def conflicts():
+    result=[];prior=[]
+    for ref in state:
+        for m in boxes(ref):
+            for other in prior:
+                if m['side']==other['side'] and overlaps(m['rect'],other['rect']):
+                    a,b=m['rect'],other['rect'];area=(min(a[2],b[2])-max(a[0],b[0]))*(min(a[3],b[3])-max(a[1],b[1]))
+                    result.append(dict(entries=[ref,other['entry']],members=[m['ref'],other['ref']],area_um2=area))
+            prior.append(m)
+    return result
+def point(name):
+    p=d['functional_points'][name]
+    if 'fixed_um' in p:return [*p['fixed_um'],p['side']]
+    v=state[p['entry']];o=p['options'][v['option']];return [v['x']+o['offset_um'][0],v['y']+o['offset_um'][1],o['side']]
+def diamonds(ref,option):
+    ulo,vlo=-1000000,-1000000;uhi,vhi=1000000,1000000
+    for rule in d['functional_pairs']:
+        pa,pb=[d['functional_points'][rule[k]] for k in ['from','to']]
+        aa=pa.get('entry')==ref;bb=pb.get('entry')==ref;limit=rule['max_L1_um']-2
+        if not aa and not bb:continue
+        if aa and bb:
+            a,b=pa['options'][option],pb['options'][option]
+            if a['side']!=b['side'] or sum(abs(x-y) for x,y in zip(a['offset_um'],b['offset_um']))>limit:return None
+            continue
+        p=pa if aa else pb;other=point(rule['to'] if aa else rule['from']);v=p['options'][option]
+        if other[2]!=v['side']:return None
+        x,y=other[0]-v['offset_um'][0],other[1]-v['offset_um'][1]
+        ulo=max(ulo,x+y-limit);uhi=min(uhi,x+y+limit)
+        vlo=max(vlo,x-y-limit);vhi=min(vhi,x-y+limit)
+    return (ulo,uhi,vlo,vhi) if ulo<=uhi and vlo<=vhi else None
+def cell_point(cell,diamond,preferred):
+    a,b,c,z=cell;ulo,uhi,vlo,vhi=diamond
+    left=max(a,ulo-z,vlo+b,math.ceil((ulo+vlo)/2));right=min(c,uhi-b,vhi+z,math.floor((uhi+vhi)/2))
+    if left>right:return None
+    x=min(right,max(left,preferred[0]));lower=max(b,ulo-x,x-vhi);upper=min(z,uhi-x,x-vlo)
+    assert lower<=upper
+    return x,min(upper,max(lower,preferred[1]))
+history=[];start=conflicts()
+for sweep in range(20):
+    current=conflicts()
+    if not current:break
+    scores={ref:sum(v['area_um2'] for v in current if ref in v['entries']) for ref in state}
+    changed=False
+    for ref in sorted(scores,key=scores.get,reverse=True):
+        if not scores[ref]:continue
+        fixed=copy.deepcopy(d);fixed['fixed']=list(d['fixed'])+[m for r in state if r!=ref for m in boxes(r)]
+        candidates=[];old=state[ref]
+        for index,option in enumerate(es[ref]['options']):
+            bounds=diamonds(ref,index)
+            if bounds is None:continue
+            for cell in allowed_origins(fixed,es[ref],option):
+                xy=cell_point(cell,bounds,(old['x'],old['y']))
+                if xy is not None:
+                    distance=abs(xy[0]-old['x'])+abs(xy[1]-old['y'])+(100 if index!=old['option'] else 0)
+                    candidates.append((distance,index,*xy))
+        if not candidates:continue
+        _,index,x,y=min(candidates);before=conflicts();state[ref]=dict(ref=ref,option=index,x=x,y=y);after=conflicts()
+        assert len(after)<len(before),(ref,len(before),len(after))
+        history.append(dict(ref=ref,before=old,after=state[ref],remaining_conflicts=len(after)));changed=True
+    if not changed:break
+violations=conflicts()
+from functional_placement import check_functional_solution
+pairs=check_functional_solution(d,dict(placements=list(state.values())))
+report=dict(solver='Exact free-space reinsertion, preserving every original reserved rectangle',status='FEASIBLE' if not violations else 'INVALID_HINT',problem_sha256=sha,placements=list(state.values()),unplaced=sorted(set(es)-set(state)),essential_only=True,full_fit_proven=False,applied=False,optimality_proven=False,initial_conflicts=len(start),violations=violations,functional_pairs=pairs,moves=history,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [O/args.hint,O/'problem.json',Path(__file__),R/'scripts/placement_origins.py']})
+(O/args.output).write_text(json.dumps(report,indent=2)+'\n')
+print(report['status'],'conflicts',len(start),'->',len(violations),'accepted moves',len(history),'functional rules',len(pairs))

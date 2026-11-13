@@ -1,0 +1,114 @@
+{
+  "status": "PASS_FORWARD_MOUNT_NATIVE_CONTACT_CLEARANCE_AND_TYPED_TOPOLOGY_NOT_STRENGTH",
+  "supports": [
+    {
+      "center_mm": [
+        31.8,
+        28.8
+      ],
+      "native_edge_gap_mm": 4.25,
+      "nearest_F_courtyard_gap_mm": 1.1929999999999978,
+      "nearest_F_courtyard_ref": "R713",
+      "nearest_native_F_pad_bbox_gap_mm": 1.3679999999999986,
+      "nearest_F_pad_ref": "R713.2"
+    },
+    {
+      "center_mm": [
+        31.8,
+        38.2
+      ],
+      "native_edge_gap_mm": 0.3499999999999943,
+      "nearest_F_courtyard_gap_mm": 0.466000000000001,
+      "nearest_F_courtyard_ref": "C709",
+      "nearest_native_F_pad_bbox_gap_mm": 0.7659999999999982,
+      "nearest_F_pad_ref": "C709.2"
+    },
+    {
+      "center_mm": [
+        44.0,
+        36.8
+      ],
+      "native_edge_gap_mm": 0.319238815542516,
+      "nearest_F_courtyard_gap_mm": 5.7510196399790345,
+      "nearest_F_courtyard_ref": "C712",
+      "nearest_native_F_pad_bbox_gap_mm": 6.157253102313179,
+      "nearest_F_pad_ref": "C712.1"
+    }
+  ],
+  "actual_native_board_edges_and_all_F_pad_bboxes_checked": true,
+  "mount_origin_mm": [
+    23.25,
+    23.95,
+    2.85
+  ],
+  "native_outline_world_XY_mm": [
+    [
+      44.95,
+      37.15
+    ],
+    [
+      42.95,
+      39.15
+    ],
+    [
+      23.25,
+      39.15
+    ],
+    [
+      23.25,
+      23.95
+    ],
+    [
+      44.95,
+      23.95
+    ],
+    [
+      44.95,
+      37.15
+    ]
+  ],
+  "support_triangle_covers_PCB_geometric_centroid_NOT_mass_CG": true,
+  "source_board_has_no_tracks_or_drills_so_future_routing_REQUIRES_reaudit": true,
+  "contact_diameter_mm": 1.2,
+  "part_volume_mm3": {
+    "polymer": 209.214289369,
+    "steel": 43.671304908,
+    "insulation": 10.917826227,
+    "frame_bond": 1.103663193,
+    "camera_bond": 6.17471875,
+    "spacers": 1.69169034,
+    "PCB_bond": 0.338338068
+  },
+  "mass_coefficients_g_per_density_g_cm3": {
+    "polymer": 0.209214289369,
+    "steel": 0.043671304908,
+    "insulation": 0.010917826227,
+    "frame_bond": 0.001103663193,
+    "camera_bond": 0.0061747187500000005,
+    "spacers": 0.00169169034,
+    "PCB_bond": 0.000338338068
+  },
+  "mass_formula": "sum(volume_mm3 / 1000 * selected_density_g_cm3); camera/PCB/glass/straps/etc excluded",
+  "no_material_grade_density_or_actual_weight_claimed": true,
+  "PCB_bond_area_probe": {
+    "label": "PCB_bond_contact_area_unit_height",
+    "part": "none",
+    "probe": 14,
+    "angle_deg": 0.0,
+    "status": "CONTACT_AREA_UNIT_HEIGHT_PROXY",
+    "volume_mm3": 3.38327084,
+    "native_warnings": [],
+    "contact_area_mm2": 3.38327084,
+    "extrusion_for_area_mm": 1.0
+  },
+  "bond_area_is_NOT_bond_strength_or_retention_qualification": true,
+  "source_sha256": {
+    "scripts/audit_guard_fit_mount.py": "1a901e5ef43f428ff45a740f5db15479e25e139904239866f6a5a841269adc3a",
+    "hardware/v10/research/front-socket-clearance-moving/rehber-clearance-moving-camera.kicad_pcb": "fad03e2a3e9569ba0b3833c085b53e2e6c77bd8923224cf93e81d8d285add091",
+    "hardware/v10/research/front-socket-clearance-moving/native-check.json": "525efe0f5afa281e964d37036870fa5baad56775e16cf4fdb6926a1182ea54e9",
+    "hardware/v10/research/guard-fit-mount/build-check.json": "c50392a61d20e928e111ae806c0f40599fadb9d2b97c0c1e47b3b98ae261f778",
+    "hardware/v10/research/guard-fit-mount/native-check.json": "d677aa2571aa82a29447308d826c04aa0f28be41e553cb48727966f844f73179"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,207 @@
+{
+  "status": "V59_CORNER_CAMERA_CHECK",
+  "all_ok": true,
+  "probes": [
+    {
+      "probe": 1,
+      "label": "drum -45..+45 sweep vs internal bodies",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "label": "drum sweep vs case (0.10 mm bore)",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "label": "camera envelope inside drum",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "label": "required view wedges vs case, wipers, keys",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 5,
+      "label": "drum sweep vs main PCB plane",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "label": "power card + parts + switches vs bore, bodies, case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 7,
+      "label": "keys (rest/pressed) vs drum sweep and wipers",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 8,
+      "label": "key actuators vs bodies, card parts, case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 9,
+      "label": "speaker duct vs bodies and case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 10,
+      "label": "vent vs bodies and case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 11,
+      "label": "wiper lips vs drum",
+      "volume_mm3": 8e-05,
+      "expected": "contact",
+      "ok": true
+    },
+    {
+      "probe": 12,
+      "label": "camera at -45/0/+45 vs bodies, case, PCB",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 14,
+      "label": "pressed key caps vs case",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 15,
+      "label": "keypad sheet vs card parts, switches, bodies",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    },
+    {
+      "probe": 16,
+      "label": "moved servo vs case, power card, keypad sheet",
+      "volume_mm3": 0.0,
+      "expected": "empty",
+      "ok": true
+    }
+  ],
+  "drum": {
+    "axis_YZ_mm": [
+      5.9,
+      7.1
+    ],
+    "radius_mm": 4.25,
+    "journal_radius_mm": 2.0,
+    "exposed_barrel_X_mm": [
+      26.9,
+      42.1
+    ],
+    "radial_clearance_mm": 0.1,
+    "tilt_deg": [
+      -45,
+      45
+    ],
+    "protrusion_above_roof_mm": 1.5,
+    "camera_envelope_mm": [
+      6.0,
+      6.0,
+      4.4
+    ],
+    "camera_selection": "hardware/v10/research/drum-camera-v58/camera-selection.json",
+    "volume_change_on_tilt": "none (rotates in place): no bellows pumping, one vent is enough",
+    "seals": "two LSR wiper lips along the drum (sand/dust), V-ring seals on both journals (IP67 boundary), bonded PC window"
+  },
+  "view_requirement": {
+    "tilt_pm45": "+/-15 deg clear",
+    "tilt_pm30": "+/-25 deg clear",
+    "tilt_0": "+/-30 deg clear"
+  },
+  "card": {
+    "status": "OPTIMAL",
+    "placed": 32,
+    "outline_mm": [
+      [
+        23.0,
+        30.9
+      ],
+      [
+        45.4,
+        30.9
+      ],
+      [
+        45.4,
+        37.5
+      ],
+      [
+        44.9,
+        37.5
+      ],
+      [
+        44.9,
+        38.9
+      ],
+      [
+        43.6,
+        38.9
+      ],
+      [
+        43.6,
+        39.7
+      ],
+      [
+        23.0,
+        39.7
+      ]
+    ],
+    "switch_centres_mm": {
+      "SW202": [
+        28.9,
+        36.95
+      ],
+      "SW201": [
+        39.3,
+        36.95
+      ]
+    },
+    "crossing_nets_note": "16 from the v53 netlist; 15 after v57 removed SW1 (CHG_QON becomes card-internal)"
+  },
+  "layout": {
+    "view": "top view, +X right, +Y up (as in the preview sheet)",
+    "keys": "top-right corner (X 24.4..43.8, Y 31..39.6), flush silicone keypad, 9.0 x 8.6 mm caps, centres 10.4 mm apart",
+    "camera": "bottom-right corner (drum X 25.5..43.5, axis Y 5.9)",
+    "servo": "moved +6.9 mm in Y (Y 10.5..25.5) with its thin steel roof patch",
+    "speaker_grille": "top-left corner over LS401, 3 x 3 holes (pitch 1.2) inside the acoustic duct",
+    "vent": "one Gore VE80510 near the bottom-left corner (7, 7), 3 x 3 holes (pitch 1.3)",
+    "closed_height_mm": 9.85,
+    "height_at_drum_mm": 11.35
+  },
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_corner_camera_v59.py": "eb211e645b57343c1a884f63ed7aae0a38ea15efc682ffcc7dc77927b40199af",
+    "mechanical/v59-corner-camera/corner59.scad": "dc42d07966f594acb6e60bc6059a8e5c4e2f5057494669c5a855b5eac6fb5dc5",
+    "hardware/v10/research/drum-camera-v58/packing-plan.json": "d00674bd266204ceb0bc5efb960bb75b203c1b0c405190ecf6ffaff516d1f420"
+  }
+}

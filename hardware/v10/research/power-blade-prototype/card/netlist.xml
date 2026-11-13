@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/power-blade-prototype/card/rehber-power-blade.kicad_sch</source>
+    <date>2026-10-29T21:36:13+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/">
+      <title_block>
+        <title>REHBER / switch-card / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>switch-card.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>rehber-power-blade.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C13">
+      <value>1uF 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>4aed746e-22dd-589e-b64a-bef68227bb5c</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>4.7nF 50V C0G</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>5646ba29-e4ee-52c8-ae67-c75aa1384133</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>47uF 6.3V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>4c75e580-e3ba-5c40-b093-0665d6d112b2</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>100nF 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>57be6fad-1e4a-555d-b996-97920a91f1ec</tstamps>
+    </comp>
+    <comp ref="C902">
+      <value>1uF 10V</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <datasheet>https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</datasheet>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet">https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>7bde20dd-50bf-5163-aae1-af7a06436335</tstamps>
+    </comp>
+    <comp ref="J2102">
+      <value>STATIC power lap / UNQUALIFIED</value>
+      <footprint>PowerBlade:LAP12</footprint>
+      <fields>
+        <field name="Footprint">PowerBlade:LAP12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerBlade" part="LAP12" description=""/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>76d1c6a0-2ee0-5fda-b0ba-77370d584e24</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>9d63da2c-ea77-5408-b639-37d92d2d84e4</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>100k</value>
+      <footprint>RehberCompact:Panasonic_ERJ1RH_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberCompact:Panasonic_ERJ1RH_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>9452673d-c239-58e5-8c6d-3e0d52b03802</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>TPS22992RXPR</value>
+      <footprint>RehberPower:TI_RXP0008A_TPS22992</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps22992.pdf</datasheet>
+      <fields>
+        <field name="Footprint">RehberPower:TI_RXP0008A_TPS22992</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps22992.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberPower" part="TPS22992RXP" description=""/>
+      <property name="Sheetname" value="Power blade prototype"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <sheetpath names="/Power blade prototype/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>e752893f-23b1-578c-a831-96f6ab17f8cf</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerBlade" part="LAP12">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LAP12</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="IN" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="OUT" type="passive"/>
+        <pin num="6" name="OUT" type="passive"/>
+        <pin num="7" name="GND" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="REQ" type="passive"/>
+        <pin num="10" name="GND" type="passive"/>
+        <pin num="11" name="PG" type="passive"/>
+        <pin num="12" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberPower" part="TPS22992RXP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS22992RXP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBIAS" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="PG" type="open_collector"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="QOD" type="passive"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+        <pin num="7" name="CT" type="passive"/>
+        <pin num="8" name="ON" type="input"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/power-blade-prototype/card/project-libraries/Device.kicad_sym</uri>
+    </library>
+    <library logical="PowerBlade">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/power-blade-prototype/card/PowerBlade.kicad_sym</uri>
+    </library>
+    <library logical="RehberPower">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/power-blade-prototype/card/project-libraries/RehberPower.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="GND" class="Default">
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C902" pin="2" pintype="passive"/>
+      <node ref="J2102" pin="10" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="12" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="4" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="7" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="8" pinfunction="GND" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="2" name="NRF_MAIN_3V8" class="Default">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C902" pin="1" pintype="passive"/>
+      <node ref="J2102" pin="5" pinfunction="OUT" pintype="passive"/>
+      <node ref="J2102" pin="6" pinfunction="OUT" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="NRF_MAIN_CT" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="4" name="NRF_MAIN_PG" class="Default">
+      <node ref="J2102" pin="11" pinfunction="PG" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="PG" pintype="open_collector"/>
+    </net>
+    <net code="5" name="NRF_MAIN_QOD" class="Default">
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="QOD" pintype="passive"/>
+    </net>
+    <net code="6" name="NRF_MAIN_REQ" class="Default">
+      <node ref="J2102" pin="9" pinfunction="REQ" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="7" name="PRE_3V8" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="J2102" pin="1" pinfunction="IN" pintype="passive"/>
+      <node ref="J2102" pin="2" pinfunction="IN" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VBIAS" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="VIN" pintype="power_in"/>
+    </net>
+  </nets>
+</export>

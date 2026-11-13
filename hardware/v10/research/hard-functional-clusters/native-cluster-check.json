@@ -1,0 +1,125 @@
+{
+  "status": "PASS_NATIVE_GEOMETRY_AND_PIN_DISTANCE",
+  "gallery_parts": 9,
+  "pin_checks": [
+    {
+      "view": 0,
+      "rule": {
+        "from": "U201:2",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.0985
+    },
+    {
+      "view": 0,
+      "rule": {
+        "from": "U201:3",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.4985
+    },
+    {
+      "view": 0,
+      "rule": {
+        "from": "C202:1",
+        "to": "C201:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 2.834
+    },
+    {
+      "view": 1,
+      "rule": {
+        "from": "U201:2",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.4045
+    },
+    {
+      "view": 1,
+      "rule": {
+        "from": "U201:3",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.4985
+    },
+    {
+      "view": 1,
+      "rule": {
+        "from": "C202:1",
+        "to": "C201:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 2.998
+    },
+    {
+      "view": 2,
+      "rule": {
+        "from": "U201:2",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.4045
+    },
+    {
+      "view": 2,
+      "rule": {
+        "from": "U201:3",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.4985
+    },
+    {
+      "view": 2,
+      "rule": {
+        "from": "C202:1",
+        "to": "C201:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      "native_L1_mm": 1.859
+    }
+  ],
+  "original_view_intentionally_intersects": true,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/build_v11_hard_cluster_gallery.py": "4503c18252baa4d4bd94ff00442f0f1dd08fd55aa5eba7d432ad67f74aa1d6bf",
+    "hardware/v10/research/lte-inductor-2520/rehber-pico1.kicad_pcb": "16530ec1c389bfd0012a18bec85be46b2da14ed0724b16154b3d3da7c08d6d88",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/problem.json": "70693455c090eb11bbff761554733a5d7e67e39c6bea325b0dbbcf5231af7166",
+    "hardware/v10/research/lte-flexible-power/whole-board-cp/initial-hint.json": "4a763ec468a9d2fa68ea944fb9b1082c19a02ff2f8fc61fff0f53fac41a3cf5f",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/initial-hint.json": "d1bb80d3a368961d0f47e240d0ae69905f1f9a03d221fd25255b06e475b3746d",
+    "hardware/v10/research/hard-functional-clusters/whole-board-cp/full-hint.json": "9d97f46b19ec9a7f4d4e8b42882791a0f793f822b6cb59dc896d9f2475fb0f5b"
+  },
+  "gallery_sha256": "b75a15bdd5215497ee7b9bf9e3c4cc820b88534aae1873c7463915399e15159b"
+}

@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-30",
+  "status": "BATTERY_MAIN_BODY_REQUIRED_HDI_STACK_NOT_APPROVED",
+  "reviewed_CAD_PCB_unchanged": true,
+  "v49_checkpoint_deliverables_and_reports_verified": {
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pro": "e0517f34359faba0671e6baf88a0e807b51c57233450214d5135ead593e6b1a7",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_sch": "2ec4b5391eeab817e547f9ad62052d0662789af33d8e45bdc0c2ed32399c2066",
+    "hardware/v10/research/core-power-routing/README.md": "f95d280485f2667130dab4a3f4a2cd11097acd3c9e04906eac88dc8d6a09a3ba",
+    "hardware/v10/research/core-power-routing/hdi-process-requirements.json": "1f6d9a3b78c499a07e02b1388304529cbe6fa444a4019314475e3d34d9627a32",
+    "hardware/v10/research/core-power-routing/routing-check.json": "822cffe8c43a639d42cb06c4d9710d735735d7c667d98b53c4d424901fe7ee91",
+    "hardware/v10/research/core-power-routing/native-check.json": "cc99bf8d0374b6bb64d4e47c990f59c7e7f138ae2b0365e20a34c54f3feb5a12",
+    "hardware/v10/research/core-power-routing/render-check.json": "58690de337c45810477f86ef1979ffa6e19b4ed8f8c2520cbe90503025a9df41"
+  },
+  "source_sha256": {
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "scripts/audit_body_battery_hdi_v50.py": "c27d65cda0385b6cd919fe0f068824632242cdce1f416192d148fdd1259d2200"
+  },
+  "user_constraints": {
+    "closed_body_mm": [
+      47,
+      41,
+      9.85
+    ],
+    "CAD_axis_order": "X47,Y41,Z9.85",
+    "total_mass_including_strap_g": 60,
+    "battery_servo_camera_in_main_body": true,
+    "strap_battery_allowed": false
+  },
+  "battery_nominal_reservation": {
+    "origin_mm": [
+      1.9,
+      2.9,
+      1.81
+    ],
+    "size_mm": [
+      19.0,
+      28.0,
+      7.1
+    ],
+    "maximum_mm": [
+      20.9,
+      30.9,
+      8.91
+    ],
+    "inside_external_AABB": true,
+    "top_to_external_envelope_mm": 0.94,
+    "top_gap_is_NOT_internal_lid_or_swelling_clearance": true,
+    "supplier_maximum_dimensions_swelling_retention_insulation_NOT_qualified": true,
+    "whole_assembly_fit": false
+  },
+  "native_stack": {
+    "layers": [
+      {
+        "name": "F.Mask",
+        "type": "Top Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "name": "F.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "name": "dielectric 1",
+        "type": "prepreg",
+        "thickness_mm": 0.06
+      },
+      {
+        "name": "In1.Cu",
+        "type": "copper",
+        "thickness_mm": 0.018
+      },
+      {
+        "name": "dielectric 2",
+        "type": "core",
+        "thickness_mm": 0.154
+      },
+      {
+        "name": "In2.Cu",
+        "type": "copper",
+        "thickness_mm": 0.018
+      },
+      {
+        "name": "dielectric 3",
+        "type": "prepreg",
+        "thickness_mm": 0.06
+      },
+      {
+        "name": "B.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "name": "B.Mask",
+        "type": "Bottom Solder Mask",
+        "thickness_mm": 0.01
+      }
+    ],
+    "nominal_thickness_mm": 0.4,
+    "buried_core_mm": 0.154
+  },
+  "JLCPCB_specific_HDI_process_screen": {
+    "source": "https://jlcpcb.com/help/article/hdi-pcb-capabilities-faq",
+    "retrieved": "2026-10-30",
+    "finished_min_mm": 0.5,
+    "buried_core_min_mm": 0.3,
+    "current_thickness_pass": false,
+    "current_core_pass": false,
+    "same_native_stack_with_only_core_changed_to_minimum_total_mm": 0.546,
+    "arithmetic_NOT_orderable_stack": true,
+    "general_FR4_04mm_capability_does_not_override_specific_HDI_limits": true
+  },
+  "other_public_evidence": [
+    {
+      "source": "https://hiberxen.com/hdi-pcb-capabilities/",
+      "assessment": "Page lists four-layer 0.4mm but table is titled Rigid-Flex PCB Capabilities; no explicit 0.1mm laser/core/fill stack approval. Not accepted for this design."
+    },
+    {
+      "source": "https://www.szjhpcba.com/en/proview-59.html",
+      "assessment": "Search excerpt advertises four-layer 0.4mm HDI; page could not be fetched. Lead only, not verified feature combination or approval."
+    }
+  ],
+  "decision": {
+    "retain_v49_as_electrical_research_candidate": true,
+    "release_for_manufacture": false,
+    "silently_increase_PCB_or_body_thickness": false,
+    "reuse_v48_mechanical_proof_after_stack_change": false,
+    "local_025_01_via_rule_adopted": false
+  },
+  "next_work": [
+    "Obtain a publicly documented compatible thin HDI stack or derive thicker-PCB mechanical candidate and rerun all geometry checks.",
+    "Complete MCU 3V3, remaining ground pins and signals under the selected process.",
+    "Validate battery maximum/swelling/insulation/retention and full enclosure fit without moving battery to strap."
+  ],
+  "physical_test": false,
+  "goal_complete": false
+}

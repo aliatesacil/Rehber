@@ -1,0 +1,105 @@
+REHBER — birleşik ESP32 okuma uygulaması, 2026-10-06
+
+Ne değişti
+RehberV11Read, önceki tek IOX sahibi/kamera/ses/navigasyon sürücülerini ve
+nRF9151 hücresel istemcisini aynı gerçek ESP32-S3 uygulamasına bağlar.
+Kısa READ artık yalnız kurulum bildirimi değildir: ayarlar varsa GPS saatini
+hazırlar, Türkçe hazır açıklamasını tamamlar ve yeni bir ikinci basışı bekler.
+Kayıtlı rota için üç saniyelik READ ve Android USB aktarımı korunur.
+Gövde hedefi 47 × 41 × 9,85 mm; tek geniş asimetrik kordon/toka dahil ≤60 g.
+Bu yazılım çalışması tam PCB yerleşimi veya fiziksel ürün doğrulaması değildir.
+
+Kullanım sırası
+1. Android üzerinden APN, hizmet alan adı, erişim anahtarı ve CA kaydedilir.
+   Yalnız ayar kaydı yapılır; eSIM etkinleştirme veya IMEI kaydı yapılmaz.
+2. Kısa READ: iki kısa sol titreşim isteğin alındığını bildirir. Radyo açılır,
+   gerçek model sorgusu yapılır, ilerleyen iki geçerli GNSS ölçümünün UTC'si
+   alınır. GNSS durdurma cevabından sonra radyo güç sırasıyla kapatılır.
+3. Türkçe AimReady bildirimi tamamlanır. Hazırlık/ses sırasında tutulan düğmenin
+   bırakılması çekim başlatmaz. En fazla 30 saniye içinde yeni kısa basış gerekir.
+4. İkinci basış OV3660 çekimini başlatır. Bu aşamada titreşim onayı yoktur.
+   Kamera çalışanı çekim ve SDK temizliğini bitirir; sonra kamera rayları kapanır.
+5. Radyo yeniden açılır, model tekrar denetlenir. Yeni oturum/istek kimlikleriyle
+   nRF9151 TLS üzerinden JPEG gönderilir. Tam HTTP yanıtı doğrulanır.
+6. CLOSE yanıtı sonrası radyo güç sırasıyla kapatılır. Yalnız Off durumunda ses
+   başlatılır; MP3 çözümleyici bitmeden yanıt belleği silinmez. Bittiğinde JPEG,
+   ses ve aktarım durumları temizlenir. Sonraki okuma GPS saatini yeniden alır.
+STOP her aşamada iptal ve mevcut güç sırasını ister. Takılı kamera temizliği,
+reset veya kapanma kanıtı yerine zaman aşımı kullanılarak geçiştirilmez.
+
+Dosyalar ve eşleşen hedefler
+firmware/RehberV11Read/RehberV11Read.ino: uygulama ve USB/READ sahipliği.
+BoardReadSession.h: aşamaların gerçek sürücülere bağlanması, temizlik ve ses.
+NrfReadClock.h: sınırlı GNSS takvim kaydı; Esp32ReadIds.h: kimlik üretimi.
+NrfCellularSettings.h / Esp32NrfSettings.h: RCF1 ve ayrı NVS kaydı.
+release/firmware/nrf9151-read/esp32/RehberV11Read.ino.merged.bin: 8 MB ESP32 imajı.
+release/firmware/nrf9151-cellular/nordic/rehber-nrf9151-combined.hex: eşleşen
+Nordic uygulaması + TF-M. Eski yalnız-GPS Nordic hedefi hücresel RPC sunmaz.
+Nordic modem firmware'i, SIM profili ve özel hizmet ayarları pakette değildir.
+Bu turda cihaz yüklemesi yapılmadı; pin/güç/SWD devreye alma koşulları önceki
+nrf9151-peripherals ve nrf9151-cellular teknik notlarında korunur.
+
+Ayarlar ve Android
+Mevcut Android APK ve kaynakları değişmedi; RCF1 kayıtları yeni parser ile
+sınandı. K/P ayar, H/F rota işaretleri aynı kaldı. USB aktarımı yalnız boşta,
+READ basılı ve STOP bırakılmışken kabul edilir. İşlem sırasında ayar yazılmaz.
+RCF1 alım çerçevesi en fazla 4366 bayt; Nordic CA alanı en fazla 3584 baytlık
+tek LF PEM'dir. Bu daha dar alan koşulu cihazda uygulanır. Android'in önceki
+4096 baytlık CA sınırına uyan her kayıt bu yeni hedefte kabul edilmeyebilir.
+3854 bayt, Nordic alanlarının birlikte izin verdiği en büyük normal kayıttır.
+Geçersiz kayıt flash'a yazılmaz. Yazma veya geri okuma belirsizliği canlı ayarı
+kapatır. Temizle kaydı desteklenir; bu adli incelemeye karşı silme değildir.
+NVS: routes bölümü / nrfcell namespace / rcf1 anahtarı. Navigation ve eski
+cellular namespace'leri değiştirilmez. Prototip NVS şifrelenmemiştir; token/CA
+seri konsola okunmaz veya yazdırılmaz. Genel dağıtım imajında özel ayar yoktur.
+
+Zaman, kimlikler ve sınırlar
+GPS istemcisinin utcQualified koşulu gerekir; aynı ölçümü tekrar almak saat
+kaynağını yenilemez. Yakalama yaşı <2500 ms, takvim 2020–2099. Kayıt 10 dakika
+sonra geçersizdir; çekim öncesi altı dakika, aktarım öncesi beş dakika pay aranır.
+Bu bir kriptografik saat doğrulaması veya ölçülmüş zaman hassasiyeti değildir.
+GNSS/ilk güç hazırlığı 120 s, hazır bildirimi ve ikinci basış bekleme ayrı ayrı
+30 s, üst okuma oturumu çekimi 10 s, OCR aktarımı 295 s ile sınırlıdır. Kamera
+alt sürücüsünün 12 s iptal eşiği ayrıca vardır; hiçbir eşik temizlik tamamlandı
+anlamına gelmez. Nordic SDK'de bloklanabilen çağrı sınırları önceki notta geçerli.
+
+ID üreticisi yalnız başlangıçta, ADC/RF/kamera/ses başlatılmadan önce SAR
+entropisini açar; mbedTLS CTR-DRBG'yi tohumlayıp kaynağı kapatır. Çalışma sırasında
+ADC kullanılırken yeniden açmaz. Her işlem 64 bit oturum ve 128 bit HTTP istek
+kimliği üretir. Bunlar TLS anahtarı veya erişim anahtarı değildir. Bu prototip
+bir açılışta 4096 okumayla sınırlı; yeniden tohumlama politikası tamamlanana kadar
+sınırda yeni okuma reddedilir ve yeniden başlatma gerekir. İlgili üretici kaynakları
+sources.json içinde; testlerde RNG/DRBG API'leri taklit edilir, entropi ölçülmedi.
+
+Hata davranışı
+Yanlış istek kimliği, HTTP hata yanıtı, eksik gövde veya CLOSE hatası okunan
+metin gibi çalınmaz. Hata türüne göre çevrimdışı Türkçe bildirim seçilir.
+Kamera açıkken güç/IOX arızası hemen okuma temizliğine geçer; çalışan quiescent
+olana kadar paylaşılan reset ertelenir. Ses arızasında çözümleyici önce durur,
+sonra yanıt belleği serbest bırakılır. Held/Fault güç durumu otomatik yeniden
+başlatılmaz; donanım devreye alma sırasında r kurtarma komutu kullanılır.
+
+Doğrulamanın kapsamı
+reports/target-build.json gerçek Arduino 3.3.2 / IDF 5.5 / ESP32-S3 derlemesini,
+8 MB QIO flash ve QSPI PSRAM profilini, sembolleri ve imaj bütünlüğünü kaydeder.
+reports/check.json senaryo ve hash sonuçlarını verir. Gerçek sketch, kamera
+çalışan kabuğu, güç sıralayıcı, JPEG/HTTP istemcisi ve gerçek Nordic cell.c testte
+birlikte çalıştırılır. GPIO, GNSS, SDK socket/sertifika çağrıları ve MP3 çözümleme
+alt API'leri taklit edilir. Gerçek radyo/TLS/servis veya fiziksel ses denenmedi.
+Saat/kimlik sarmalanması, ayar bozulması/kesilmesi, tekrar okuma, rota dönüşü,
+11 ayrı aşamada STOP, kamera/ses güç arızası, UTC yokluğu ve bozuk yanıt kapsanır.
+
+Tekrar üretim
+python3 scripts/build_v11_read.py
+python3 scripts/check_v11_read.py --sdk <NCS3.2.4>
+python3 scripts/validate_v11_read.py
+Build mevcut yerel Arduino/NCS/JDK araçlarını kullanır; indirme veya cihaz
+programlama yapmaz. Gerekirse scripts/env.sh araç yollarını kurar.
+
+Kalan işler
+Düşük güç/bekleme politikası ve batarya bütçesi: uygulama şu anda 1 ms loop ile
+çalışır, uzun pil ömrü iddiası yok. 4096 işlem sınırının yeniden tohumlama politikası,
+üretim NVS koruması ve fiziksel watchdog/güç kesme davranışı da açık.
+Gerçek eSIM/APN/IMEI/operatör, TLS/CA/hizmet, GPS, çekim kalitesi ve ses doğrulanmalı.
+Tam 238 parça yerleşimi/yolları/antenler, kamera SKU–FPC eşleşmesi/kablo yolu,
+47 × 41 × 9,85 mm tam katman uyumu, ≤60 g ve ölçülmüş pil ömrü henüz çözülmedi.

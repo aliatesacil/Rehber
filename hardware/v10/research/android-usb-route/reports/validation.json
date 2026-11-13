@@ -1,0 +1,50 @@
+{
+  "scope": "Java encoding/protocol unit tests and real C++ route classes with simulated USB/storage/GPIO; target APK and firmware built separately",
+  "java_unit_suites": [
+    {
+      "name": "org.rehber.bileklik.CellularSettingsTest",
+      "tests": 8
+    },
+    {
+      "name": "org.rehber.bileklik.UsbRouteTest",
+      "tests": 7
+    },
+    {
+      "name": "org.rehber.bileklik.NavigationTest",
+      "tests": 7
+    }
+  ],
+  "cross_language_routes": 21,
+  "physical_start_host_cases": 3433,
+  "actual_USB_or_phone_test": false,
+  "blind_user_test": false,
+  "BLE_v10_implemented": false,
+  "APN_settings_transfer": false,
+  "automatic_route_start_after_upload": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "android/app/src/main/java/org/rehber/bileklik/UsbRouteTransfer.java": "705cd7cae122b5ab67f63521ebc7d450b6a9ec44aa588d28e9452212fa7b004b",
+    "android/app/src/main/java/org/rehber/bileklik/MainActivity.java": "f023c9fddf762b1647195ebc07114a832d36e238901209fc6b8aa6cdaaaea275",
+    "android/app/src/main/java/org/rehber/bileklik/Ui.java": "517c0169fbc66cb226579b25d5c43e296b777c2f97a18edb3f5732dd8686945d",
+    "android/app/src/main/java/org/rehber/bileklik/BleLink.java": "6baece5761ce6593c097b6249724d1496055828421f1a2de841805d111abe4f8",
+    "android/app/src/main/java/org/rehber/bileklik/CellularSetupActivity.java": "d932a5e18da44e69a2512261489549d19a2822cb5cc792dc4b033e919b49f307",
+    "android/app/src/main/java/org/rehber/bileklik/Navigation.java": "2380901228e3cef02a0c6f7c9d7bafe4a6e6309c5090f272425ff9e35040b0df",
+    "android/app/src/main/java/org/rehber/bileklik/CellularSettingsBinary.java": "2affff3001b4a7e1ecfca97f4a9261e546e7f5fd3c015f989a5f1dea4ac52281",
+    "android/app/src/main/java/org/rehber/bileklik/Protocol.java": "09baa0a9a976a1c889a77d897d78a4421af1b257ae3dca258f03c8b0f92f2cf4",
+    "android/app/src/main/java/org/rehber/bileklik/RouteBinary.java": "4b0d87327d004eb56dbf5f86307af0172a4fb8d87deda5ece3daf98dc41428f1",
+    "android/app/src/main/java/org/rehber/bileklik/UsbRouteLink.java": "6d318f87ff409ec65ab3e206a720c218b253989ca64a0ea952d962b3ab820cbe",
+    "android/app/build.gradle": "892bd69a832cbebc2dd967b346488c7097015e506c38ac8952ee0893732f1611",
+    "android/app/src/main/AndroidManifest.xml": "ccc1e9b1672087ccbbb668a3e657c90629a13011f10e86e43330ec4ceaf4eabb",
+    "android/app/src/test/java/org/rehber/bileklik/UsbRouteTest.java": "11a20a32724a84d7f30ee7a1b152ddbd4d17098b14c46ebf37e43729de40faf0",
+    "firmware/RehberV10/RehberV10.ino": "26f01845e2f61ee18c899dd7885917c9cbf1edc2d1ff80777d712f9d4671305b",
+    "firmware/RehberV10/ReadSession.h": "f0a62dba05c4fc3a3837222bb1ffb8202dfd1026707d01e7e5140d3663b6cfdb",
+    "firmware/RehberV10/RouteStart.h": "024af4e8ee5d98fc0a0b459f26beeb84407c3889b2a70c102a439f81fed55bfd",
+    "firmware/RehberV10/RouteUpload.h": "5a00bdf636b2e991f2f3f4696580b426d8d618839632863c09f7c104c5041c5c",
+    "firmware/RehberV10/RouteGuidance.h": "35d633da7d49a68b6832f5597ae73fb735ff734a5f3d57b8122b77d406d1ef64",
+    "firmware/RehberV10/RouteStore.h": "41971f90dbe67acf605c69151f3a27bdf739199b175a2c823433ff665f512589",
+    "tests/RouteInterop.java": "6db65ad85b6407ae3316e8ae0763d066638c3a110a4668e7ab1252c972339e19",
+    "tests/route_interop_v10_test.cpp": "fc5423bd0d6f803dbba05a94e9c79e803eacd393f15d5ecd11376c2ce6f85232",
+    "tests/physical_route_v10_test.cpp": "12cd9905bc4df9290ba7d7fe8ab9689262895940a86d60fdf902b1e8ec3ac86e",
+    "scripts/check_v11_usb_route.py": "746f654d7ce6fec82cfb34f9b2c16fcf1b2694d9d1a6a423dc71f3560ce4af26"
+  }
+}

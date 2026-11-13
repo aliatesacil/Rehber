@@ -1,0 +1,21 @@
+{
+  "retrieved": "2026-10-06",
+  "sources": [
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/random.html",
+      "use": "Runtime entropy-source exclusion with ADC; early hardware seed then software DRBG."
+    }
+  ],
+  "pinned_local_IDF": "5.5-07e9bf49-v1",
+  "SDK_headers_sha256": {
+    "esp_hw_support/include/esp_random.h": "ed9b73e4c6a74e2de0e4c2807d6172b8bfbbb9060efbf3a89228859c02fb34c9",
+    "bootloader_support/include/bootloader_random.h": "27168710f9bc067a988e4cda1b54d3347f2989d14864e0dcbc0d717f04956063",
+    "mbedtls/mbedtls/include/mbedtls/ctr_drbg.h": "13ec5b11efb86bf284e9e5e1b5f92bf1ad28e137173fab0ff6e7e966b416f61d"
+  },
+  "reused_evidence": [
+    "hardware/v10/research/nrf9151-peripherals/validation.json",
+    "hardware/v10/research/nrf9151-cellular/validation.json",
+    "hardware/v10/research/android-cellular-settings/reports/validation.json"
+  ],
+  "hardware_entropy_quality_measured": false
+}

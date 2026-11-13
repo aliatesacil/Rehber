@@ -1,0 +1,28 @@
+{
+  "datasheet": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+  "revision": "DS11811Rev9September2024",
+  "source_text_checked": [
+    "WHO_AM_I0x44",
+    "CTRL1ODR100HzLP4",
+    "CTRL2BDU_IF_ADD_INC",
+    "CTRL3/CTRL4/CTRL5interruptsdisabled",
+    "CTRL6range2gODR/2lowpass",
+    "FIFO_CTRLcontinuous",
+    "FIFO_SAMPLESoverrun/count",
+    "firstsamplediscard",
+    "OUT_X/Y/Zlow2bitszero14bitmode"
+  ],
+  "protocol_source_text_not_hardware_measurement": true,
+  "startup_and_timing_deadlines_are_project_policies": true,
+  "nominal_microG_conversion_is_not_physical_calibration": true,
+  "hardware_C1563_caveat": {
+    "ST_section4_recommends": "100nFceramic+10uFaluminumnearVDDpin9",
+    "staged_C1563": "10uFMLCCcandidate",
+    "exact_reference_match": false,
+    "effective_C_ESR_damping_transient_acceptance_pending": true
+  },
+  "current_firmware_not_modified_or_relinked": true,
+  "CortexM33_compile_probe_not_application": true,
+  "physical_test": false,
+  "goal_complete": false
+}

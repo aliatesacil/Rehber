@@ -1,0 +1,1096 @@
+{
+  "source_sha256": {
+    "scripts/investigate_v11_rf26_side_proof.py": "20d277c44273c1dbdd852efb8de9312a4da2b13704466d89c4425ad8c100452f",
+    "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
+    "hardware/v10/research/nrf9151-full-packing/reports/investigate-radio-full26.json": "499ef5bee420de2ddfc2f0c11e795f4e16a9fcbc6ccb62841df4032afb592fae",
+    "scripts/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
+    "scripts/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c",
+    "scripts/investigate_v11_radio_branches.py": "59c17bff1ec3034481dd5a27a89ad6ef1306a5f767588191a4146e86e1779f59"
+  },
+  "certificate_status": "PASS",
+  "proof": "Same-face disjoint occupied rectangles imply at least one separating side. The module pin-to-boundary distance plus the smallest paired-pad margin is a lower bound on total L1 distance for that side. Every side excluded by the added constraint exceeds the unchanged limit, even before its nonnegative pad margin is included.",
+  "tables": [
+    {
+      "entry": "C903",
+      "module_option": 0,
+      "pin": "U901:14",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 11977,
+        "above": 7602,
+        "below": 4102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 777,
+        "right": 777,
+        "above": 777,
+        "below": 777
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1504,
+        "right": 12754,
+        "above": 8379,
+        "below": 4879
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C903",
+      "module_option": 1,
+      "pin": "U901:14",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 7602,
+        "right": 4102,
+        "above": 11977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 777,
+        "right": 777,
+        "above": 777,
+        "below": 777
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 8379,
+        "right": 4879,
+        "above": 12754,
+        "below": 1504
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C903",
+      "module_option": 2,
+      "pin": "U901:14",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 11977,
+        "right": 727,
+        "above": 4102,
+        "below": 7602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 777,
+        "right": 777,
+        "above": 777,
+        "below": 777
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 12754,
+        "right": 1504,
+        "above": 4879,
+        "below": 8379
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C903",
+      "module_option": 3,
+      "pin": "U901:14",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 4102,
+        "right": 7602,
+        "above": 727,
+        "below": 11977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 777,
+        "right": 777,
+        "above": 777,
+        "below": 777
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4879,
+        "right": 8379,
+        "above": 1504,
+        "below": 12754
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C904",
+      "module_option": 0,
+      "pin": "U901:14",
+      "max_L1_um": 1998,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 11977,
+        "above": 7602,
+        "below": 4102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 732,
+        "right": 732,
+        "above": 732,
+        "below": 732
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1459,
+        "right": 12709,
+        "above": 8334,
+        "below": 4834
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C904",
+      "module_option": 1,
+      "pin": "U901:14",
+      "max_L1_um": 1998,
+      "module_pin_to_boundary_um": {
+        "left": 7602,
+        "right": 4102,
+        "above": 11977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 732,
+        "right": 732,
+        "above": 732,
+        "below": 732
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 8334,
+        "right": 4834,
+        "above": 12709,
+        "below": 1459
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C904",
+      "module_option": 2,
+      "pin": "U901:14",
+      "max_L1_um": 1998,
+      "module_pin_to_boundary_um": {
+        "left": 11977,
+        "right": 727,
+        "above": 4102,
+        "below": 7602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 732,
+        "right": 732,
+        "above": 732,
+        "below": 732
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 12709,
+        "right": 1459,
+        "above": 4834,
+        "below": 8334
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C904",
+      "module_option": 3,
+      "pin": "U901:14",
+      "max_L1_um": 1998,
+      "module_pin_to_boundary_um": {
+        "left": 4102,
+        "right": 7602,
+        "above": 727,
+        "below": 11977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 732,
+        "right": 732,
+        "above": 732,
+        "below": 732
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4834,
+        "right": 8334,
+        "above": 1459,
+        "below": 12709
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C905",
+      "module_option": 0,
+      "pin": "U901:65",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 9102,
+        "right": 3602,
+        "above": 727,
+        "below": 10977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 9564,
+        "right": 4064,
+        "above": 1189,
+        "below": 11439
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C905",
+      "module_option": 1,
+      "pin": "U901:65",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 10977,
+        "above": 3602,
+        "below": 9102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1189,
+        "right": 11439,
+        "above": 4064,
+        "below": 9564
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C905",
+      "module_option": 2,
+      "pin": "U901:65",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 3602,
+        "right": 9102,
+        "above": 10977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4064,
+        "right": 9564,
+        "above": 11439,
+        "below": 1189
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C905",
+      "module_option": 3,
+      "pin": "U901:65",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 10977,
+        "right": 727,
+        "above": 9102,
+        "below": 3602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 11439,
+        "right": 1189,
+        "above": 9564,
+        "below": 4064
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C906",
+      "module_option": 0,
+      "pin": "U901:65",
+      "max_L1_um": 2498,
+      "module_pin_to_boundary_um": {
+        "left": 9102,
+        "right": 3602,
+        "above": 727,
+        "below": 10977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 9559,
+        "right": 4059,
+        "above": 1184,
+        "below": 11434
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C906",
+      "module_option": 1,
+      "pin": "U901:65",
+      "max_L1_um": 2498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 10977,
+        "above": 3602,
+        "below": 9102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1184,
+        "right": 11434,
+        "above": 4059,
+        "below": 9559
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C906",
+      "module_option": 2,
+      "pin": "U901:65",
+      "max_L1_um": 2498,
+      "module_pin_to_boundary_um": {
+        "left": 3602,
+        "right": 9102,
+        "above": 10977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4059,
+        "right": 9559,
+        "above": 11434,
+        "below": 1184
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C906",
+      "module_option": 3,
+      "pin": "U901:65",
+      "max_L1_um": 2498,
+      "module_pin_to_boundary_um": {
+        "left": 10977,
+        "right": 727,
+        "above": 9102,
+        "below": 3602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 11434,
+        "right": 1184,
+        "above": 9559,
+        "below": 4059
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C907",
+      "module_option": 0,
+      "pin": "U901:24",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 3102,
+        "right": 9602,
+        "above": 10977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 3559,
+        "right": 10059,
+        "above": 11434,
+        "below": 1184
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C907",
+      "module_option": 1,
+      "pin": "U901:24",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 10977,
+        "right": 727,
+        "above": 9602,
+        "below": 3102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 11434,
+        "right": 1184,
+        "above": 10059,
+        "below": 3559
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C907",
+      "module_option": 2,
+      "pin": "U901:24",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 9602,
+        "right": 3102,
+        "above": 727,
+        "below": 10977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 10059,
+        "right": 3559,
+        "above": 1184,
+        "below": 11434
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C907",
+      "module_option": 3,
+      "pin": "U901:24",
+      "max_L1_um": 1498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 10977,
+        "above": 3102,
+        "below": 9602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 457,
+        "right": 457,
+        "above": 457,
+        "below": 457
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1184,
+        "right": 11434,
+        "above": 3559,
+        "below": 10059
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C925",
+      "module_option": 0,
+      "pin": "U901:42",
+      "max_L1_um": 3998,
+      "module_pin_to_boundary_um": {
+        "left": 11977,
+        "right": 727,
+        "above": 10102,
+        "below": 1602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 12439,
+        "right": 1189,
+        "above": 10564,
+        "below": 2064
+      },
+      "excluded_sides": [
+        "left",
+        "above"
+      ],
+      "retained_sides": [
+        "right",
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C925",
+      "module_option": 1,
+      "pin": "U901:42",
+      "max_L1_um": 3998,
+      "module_pin_to_boundary_um": {
+        "left": 10102,
+        "right": 1602,
+        "above": 727,
+        "below": 11977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 10564,
+        "right": 2064,
+        "above": 1189,
+        "below": 12439
+      },
+      "excluded_sides": [
+        "left",
+        "below"
+      ],
+      "retained_sides": [
+        "right",
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C925",
+      "module_option": 2,
+      "pin": "U901:42",
+      "max_L1_um": 3998,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 11977,
+        "above": 1602,
+        "below": 10102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1189,
+        "right": 12439,
+        "above": 2064,
+        "below": 10564
+      },
+      "excluded_sides": [
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "left",
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C925",
+      "module_option": 3,
+      "pin": "U901:42",
+      "max_L1_um": 3998,
+      "module_pin_to_boundary_um": {
+        "left": 1602,
+        "right": 10102,
+        "above": 11977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 2064,
+        "right": 10564,
+        "above": 12439,
+        "below": 1189
+      },
+      "excluded_sides": [
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "left",
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "R919",
+      "module_option": 0,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 8602,
+        "right": 4102,
+        "above": 10977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 9064,
+        "right": 4564,
+        "above": 11439,
+        "below": 1189
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "R919",
+      "module_option": 1,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 10977,
+        "right": 727,
+        "above": 4102,
+        "below": 8602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 11439,
+        "right": 1189,
+        "above": 4564,
+        "below": 9064
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "R919",
+      "module_option": 2,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 4102,
+        "right": 8602,
+        "above": 727,
+        "below": 10977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4564,
+        "right": 9064,
+        "above": 1189,
+        "below": 11439
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "R919",
+      "module_option": 3,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 10977,
+        "above": 8602,
+        "below": 4102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1189,
+        "right": 11439,
+        "above": 9064,
+        "below": 4564
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C928",
+      "module_option": 0,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 8602,
+        "right": 4102,
+        "above": 10977,
+        "below": 727
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 9064,
+        "right": 4564,
+        "above": 11439,
+        "below": 1189
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "retained_sides": [
+        "below"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C928",
+      "module_option": 1,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 10977,
+        "right": 727,
+        "above": 4102,
+        "below": 8602
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 11439,
+        "right": 1189,
+        "above": 4564,
+        "below": 9064
+      },
+      "excluded_sides": [
+        "left",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "right"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C928",
+      "module_option": 2,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 4102,
+        "right": 8602,
+        "above": 727,
+        "below": 10977
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 4564,
+        "right": 9064,
+        "above": 1189,
+        "below": 11439
+      },
+      "excluded_sides": [
+        "left",
+        "right",
+        "below"
+      ],
+      "retained_sides": [
+        "above"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    },
+    {
+      "entry": "C928",
+      "module_option": 3,
+      "pin": "U901:35",
+      "max_L1_um": 3498,
+      "module_pin_to_boundary_um": {
+        "left": 727,
+        "right": 10977,
+        "above": 8602,
+        "below": 4102
+      },
+      "minimum_paired_pad_margin_um": {
+        "left": 462,
+        "right": 462,
+        "above": 462,
+        "below": 462
+      },
+      "independent_minimum_L1_by_separation_side_um": {
+        "left": 1189,
+        "right": 11439,
+        "above": 9064,
+        "below": 4564
+      },
+      "excluded_sides": [
+        "right",
+        "above",
+        "below"
+      ],
+      "retained_sides": [
+        "left"
+      ],
+      "every_excluded_side_exceeds_limit": true
+    }
+  ],
+  "original_entry_options_preserved": true,
+  "original_functional_point_arrays_preserved": true,
+  "original_option_ids_preserved": true,
+  "restriction_mechanism": "Equality on original U901/J701 option variable; no option filtering or ID remapping.",
+  "fixed_options": {},
+  "camera_union_equivalence": [
+    {
+      "options": [
+        0,
+        2
+      ],
+      "union": "same full F-face bounding rectangle",
+      "physical_cable_orientation_or_mating_equivalence_claimed": false
+    },
+    {
+      "options": [
+        1,
+        3
+      ],
+      "union": "same full F-face bounding rectangle",
+      "physical_cable_orientation_or_mating_equivalence_claimed": false
+    }
+  ],
+  "search_scope": "Original necessary 26-entry RF model remains UNKNOWN; no feasible placement or infeasibility claim. This certificate proves only the logical redundancy of added constraints.",
+  "full_fit_proven": false,
+  "applied": false
+}

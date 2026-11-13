@@ -1,0 +1,30 @@
+{
+  "scope": "MCU, buck, charger, converter and load-switch local placement and copper islands only",
+  "passed": true,
+  "inside_candidate_count": 80,
+  "staged_outside_count": 172,
+  "local_connected_islands": 38,
+  "local_connections": 116,
+  "track_segments": 488,
+  "ground_vias": 68,
+  "signal_power_vias": 69,
+  "crystal_clock_pin_nominal_body_gap_mm": 3.65,
+  "main_3V3_branch_width_mm": 0.635,
+  "regulator_output_connected": true,
+  "regulator_SYS_source_connected": true,
+  "crystal_clock_vias": 0,
+  "MCU_CAD_alignment": true,
+  "supervisor_CAD_alignment": true,
+  "full_fit_proven": false,
+  "ground_return_complete": false,
+  "local_ground_network_present": true,
+  "fabrication_ready": false,
+  "unresolved": [
+    "Full-device ground returns, EMI and thermal behavior not qualified",
+    "MCU via-in-pad resin fill/copper cap process needs manufacturer approval",
+    "Local 3.3V branches connected; SYS linked to charger; battery/input connectors and transient integrity unqualified",
+    "LTE assembly courtyard exceeds outline; assembly access unqualified",
+    "Crystal/passive heights and total tolerance stack not qualified",
+    "PWR reservation replaced by U3 and local passives; modem storage now placed; remaining interfaces still unplaced"
+  ]
+}

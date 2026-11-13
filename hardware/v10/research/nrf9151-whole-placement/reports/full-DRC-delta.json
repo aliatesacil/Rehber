@@ -1,0 +1,173 @@
+{
+  "old_findings": 256,
+  "current_findings": 263,
+  "new_findings": [
+    {
+      "description": "Items shorting two nets (nets CAM_CORE_EN and GND)",
+      "items": [
+        {
+          "description": "Pad 3 [CAM_CORE_EN] of U703 on B.Cu",
+          "pos": {
+            "x": 127.142,
+            "y": 107.961
+          },
+          "uuid": "36843d6a-3fc2-4b46-8d8a-0595521f7224"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 126.901,
+            "y": 107.796
+          },
+          "uuid": "d5e4e235-343b-4e7e-88fd-565bed5f9cb1"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Items shorting two nets (nets GND and CAM_DOVDD)",
+      "items": [
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 127.701,
+            "y": 107.796
+          },
+          "uuid": "94949013-dfc5-4681-9654-8acaae738a51"
+        },
+        {
+          "description": "Pad 2 [CAM_DOVDD] of R717 on B.Cu",
+          "pos": {
+            "x": 127.996,
+            "y": 107.95
+          },
+          "uuid": "b1eb8d4a-6da8-4d73-9cdb-568b3ee9c311"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0200 mm)",
+      "items": [
+        {
+          "description": "Pad 2 [CAM_DOVDD] of R717 on B.Cu",
+          "pos": {
+            "x": 127.996,
+            "y": 107.95
+          },
+          "uuid": "b1eb8d4a-6da8-4d73-9cdb-568b3ee9c311"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 127.701,
+            "y": 107.796
+          },
+          "uuid": "94949013-dfc5-4681-9654-8acaae738a51"
+        }
+      ],
+      "severity": "error",
+      "type": "hole_clearance"
+    },
+    {
+      "description": "Hole clearance violation (board minimum hole clearance 0.2500 mm; actual 0.0128 mm)",
+      "items": [
+        {
+          "description": "Pad 3 [CAM_CORE_EN] of U703 on B.Cu",
+          "pos": {
+            "x": 127.142,
+            "y": 107.961
+          },
+          "uuid": "36843d6a-3fc2-4b46-8d8a-0595521f7224"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 126.901,
+            "y": 107.796
+          },
+          "uuid": "d5e4e235-343b-4e7e-88fd-565bed5f9cb1"
+        }
+      ],
+      "severity": "error",
+      "type": "hole_clearance"
+    },
+    {
+      "description": "Hole clearance violation (board minimum hole clearance 0.2500 mm; actual 0.1421 mm)",
+      "items": [
+        {
+          "description": "Pad 4 [MCU_3V3] of U703 on B.Cu",
+          "pos": {
+            "x": 126.492,
+            "y": 107.961
+          },
+          "uuid": "64300e4b-11af-41d6-8718-6e8804a84df4"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 126.901,
+            "y": 107.796
+          },
+          "uuid": "d5e4e235-343b-4e7e-88fd-565bed5f9cb1"
+        }
+      ],
+      "severity": "error",
+      "type": "hole_clearance"
+    },
+    {
+      "description": "Rear solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 127.701,
+            "y": 107.796
+          },
+          "uuid": "94949013-dfc5-4681-9654-8acaae738a51"
+        },
+        {
+          "description": "Pad 2 [CAM_DOVDD] of R717 on B.Cu",
+          "pos": {
+            "x": 127.996,
+            "y": 107.95
+          },
+          "uuid": "b1eb8d4a-6da8-4d73-9cdb-568b3ee9c311"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    },
+    {
+      "description": "Rear solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad [<no net>] of U703 on B.Mask",
+          "pos": {
+            "x": 127.142,
+            "y": 107.961
+          },
+          "uuid": "398faec5-013e-49db-adf9-20d88a71326b"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 126.901,
+            "y": 107.796
+          },
+          "uuid": "d5e4e235-343b-4e7e-88fd-565bed5f9cb1"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    }
+  ],
+  "removed_findings": [],
+  "scope": "All new findings involve unplaced U703/R717 and added GND vias; whole board remains incomplete.",
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-edge-placement/full-core-board/pcb-check.json": "3b749fcf22c76cf71134632fe229f5e9ac0b4dfa626dfef310ec893c10154921",
+    "hardware/v10/research/nrf9151-whole-placement/full-ground-board/pcb-check.json": "e38a51b5d73071aa854c1409c0c4f9b9b31f34eca78fe4e25f7dfe9a64c5d3f3"
+  }
+}

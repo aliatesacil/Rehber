@@ -1,0 +1,43 @@
+{
+  "url": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+  "revision": "V1.1",
+  "sections": [
+    "3.4.1",
+    "3.4.2",
+    "3.4.3"
+  ],
+  "printed_pages": [
+    27,
+    28
+  ],
+  "accessed_date": "2026-10-03",
+  "requirements": {
+    "VBAT_pins": [
+      "42",
+      "43"
+    ],
+    "operating_range_V": [
+      3.3,
+      4.3
+    ],
+    "supply_current_at_least_A": 2,
+    "bulk_capacitance_guidance_uF": 100,
+    "ceramic_filter_values": [
+      "100nF",
+      "33pF",
+      "10pF"
+    ],
+    "ceramic_filter_placement": "close to VBAT pins",
+    "VBAT_trace_width_at_least_mm": 2
+  },
+  "design_interpretation": {
+    "HF_pad_XY_limit_mm": 1.6,
+    "bulk_pad_XY_limit_mm": 2.5,
+    "numeric_limits_from_manufacturer": false,
+    "backside_placement_selected_by_designer": true,
+    "measured_effective_capacitance": false,
+    "three_47uF_nominal_not_proof_of_100uF_effective": true,
+    "local_via_and_ground_return_qualification_pending": true
+  },
+  "scope": "Source text reviewed; geometry/loops and source TVS recommendation do not prove protection or operational approval"
+}

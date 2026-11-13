@@ -1,0 +1,188 @@
+{
+  "scope": "Nominal catalog envelopes and explicit assumed allowances ONLY",
+  "PCB_contact_tolerance_mm": 0.001,
+  "geometry_pass": true,
+  "body_mm": [
+    47,
+    41,
+    10.7
+  ],
+  "parts": {
+    "base": {
+      "volume_mm3": 3334.2050103545334,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          9.7
+        ]
+      ]
+    },
+    "lid": {
+      "volume_mm3": 1571.2958328051652,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          1.0
+        ]
+      ]
+    },
+    "board": {
+      "volume_mm3": 585.6,
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          2.6
+        ],
+        [
+          45.0,
+          39.0,
+          3.2
+        ]
+      ]
+    },
+    "window": {
+      "volume_mm3": 144.86207051525005,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          21.8,
+          13.3,
+          0.5
+        ]
+      ]
+    },
+    "button": {
+      "volume_mm3": 11.76204999972,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          0.6
+        ]
+      ]
+    },
+    "strap_short": {
+      "volume_mm3": 3216.473090494772,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          55.0,
+          24.0,
+          3.6
+        ]
+      ]
+    },
+    "strap_long": {
+      "volume_mm3": 6358.419316949116,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          145.0,
+          24.0,
+          3.6
+        ]
+      ]
+    },
+    "buckle": {
+      "volume_mm3": 257.81925990753103,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          8.0,
+          28.0,
+          2.5
+        ]
+      ]
+    },
+    "keeper": {
+      "volume_mm3": 310.6828662742066,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          27.0,
+          5.0
+        ]
+      ]
+    }
+  },
+  "boolean": {
+    "shell": "empty for modeled envelopes only",
+    "PCB": "empty for modeled envelopes only",
+    "strap": "empty for modeled envelopes only",
+    "PCB_vs_shell": "empty"
+  },
+  "mass_allocation_g": {
+    "shell glass buttons seals and fixtures": 10,
+    "PCB electronics and shielding": 9,
+    "protected battery and NTC": 8,
+    "camera flex connector": 3,
+    "speaker contacts acoustic seal": 2,
+    "two motors and wiring": 1.5,
+    "antennas coax and matching": 2,
+    "straps keeper": 12,
+    "closure": 4
+  },
+  "allocated_g": 51.5,
+  "margin_g": 8.5,
+  "CAD_density_estimates_g": {
+    "PC_shell_lid": 5.8866010117916385,
+    "silicone_straps_keeper": 11.071844306564268,
+    "steel_buckle": 2.062554079260248
+  },
+  "actual_mass_g": null,
+  "hardware_qualified": false,
+  "target_achieved": false,
+  "unresolved": [
+    "Complete pack maximum dimensions, NTC, PCM, swelling and cell charge limits not confirmed",
+    "BATCONN is a BM25 candidate reservation only; main electrical J2 is still DF65; straight battery FPC conflicts with SUP/U202; raised R3mm path added but pack exit, carrier, mating lands and assembly unresolved",
+    "Camera FFC pinout, connector placement, optical center and bending path not verified",
+    "Antenna routing within strap, coax and wrist RF performance not designed",
+    "Motor pocket and cable strain relief only proposed; manufacturability and skin comfort pending",
+    "Shared electrical PCB has partial MCU routes; most footprints are outside the outline and complete fit is not proven",
+    "MCU moved to match electrical PCB; PWR reservation replaced by U3 and five local passives; U2/L2/C8/C12 placed separately at upper right; output bulk placed in right top strip with BATCONN0.65mm left shift; load-switch output/control and C15-C18 local storage now routed; C601-C603 bypass connected; 24modem GND pads connected and2mm main VBAT corridor present; narrow fanouts/current/RF/input protection and full placement unresolved; ADC_LTE divider/filter placed, other ADC channels remain staged",
+    "Charger L1 uses entire1.4mm lower allowance;CHG reservation replaced by Q1/R5/R6/R7/R206 envelopes; input protection/contact allocation absent; C25 and NTC envelopes included; other capacitor heights and loop qualification remain open",
+    "Clock and MCU passives now placed electrically; their complete height/tolerance envelopes are not yet in this coarse mechanical model",
+    "Speaker spring preload, acoustic cavity, water seal and sound level pending",
+    "HV battery must NEVER directly supply EG800Q: 4.35V exceeds modem 4.3V limit",
+    "Single-MCU firmware port, current budget validation and RF/thermal measurements pending"
+  ]
+}

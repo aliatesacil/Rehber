@@ -1,0 +1,41 @@
+{
+  "scope": "Three-part bypass coupon only. Signal pins each have one endpoint; DRC0unconnected does NOT prove external SCCB/control routing.",
+  "components": 3,
+  "tracks": 5,
+  "through_vias": 3,
+  "ground_plane": "B.Cu",
+  "clearance_mm": 0.2,
+  "track_mm": 0.15,
+  "via_diameter_mm": 0.4,
+  "via_drill_mm": 0.2,
+  "source_pad_geometry_preserved": true,
+  "DRC_violations": 0,
+  "DRC_unconnected": 0,
+  "DRC_exclusions": 0,
+  "all8_native_orientations_via_shadows_verified": true,
+  "full_front_route_corridor_reserved": true,
+  "external_signal_nets_unrouted": [
+    "PWR_SDA",
+    "PWR_SCL",
+    "CAM_SDA_1V8",
+    "CAM_SCL_1V8",
+    "CAM_RESET_N_CMD"
+  ],
+  "ground_plane_connection_to_mainboard_qualified": false,
+  "minimum_ball_copper_gap_mm": 0.27,
+  "minimum_ball_mask_web_mm": 0.19,
+  "paste_gap_mm": 0.25,
+  "mask_margin_project_choice_mm": 0.04,
+  "stencil_example_mm": 0.1,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "assembly_qualified": false,
+  "sha256": {
+    "hardware/v10/research/sccb-yzp-candidate/sccb-bypass-coupon.kicad_pcb": "240adc63da8f8f9162de98ca1b52430c307f06ced41b4b14b15377d9e0f6ea5d",
+    "hardware/v10/research/sccb-yzp-candidate/reports/coupon-drc.json": "8146544c989479d388b2da8ffbbef9a5ea2eb990c4288ca0cba3732b33c155f2",
+    "hardware/v10/research/sccb-yzp-candidate/sccb-bypass-coupon.kicad_pro": "40e52d62817a6d47fe98901fbb0015a84f36fe68589a5616355f083008a1b078",
+    "hardware/v10/research/sccb-yzp-candidate/RehberSccb.pretty/C_0402_1005Metric_NoSilk.kicad_mod": "fe4852c55c67875c95e1a31540416352d24c6d24632a5869834fc86859f934dc",
+    "scripts/check_v11_sccb_coupon.py": "61ce86eedcdfbd4d16128cffcad84a9ca7b1f91847ed91a3c85f9d5a1d8f2b1f",
+    "scripts/build_v11_sccb_coupon.py": "cc3961babc757313e648018eff631cd260771d8ab4e96d3b7d2b2bc2184062f0"
+  }
+}

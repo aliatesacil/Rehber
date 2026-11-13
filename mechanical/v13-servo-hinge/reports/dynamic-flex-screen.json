@@ -1,0 +1,51 @@
+{
+  "status": "NECESSARY_DYNAMIC_FLEX_SCREEN_NOT_A_SELECTED_CABLE",
+  "source": "https://www.minco.com/wp-content/uploads/Designing-a-Flex-Circuit-for-Flexibility.pdf",
+  "source_printed_pages": [
+    6,
+    7
+  ],
+  "source_year": 2024,
+  "source_dynamic_ratio_example": 30,
+  "ratio_is_not_a_universal_minimum_or_cycle_life_guarantee": true,
+  "single_layer_in_dynamic_bend": true,
+  "balanced_neutral_axis_required": true,
+  "reinforced_connector_fingers_must_stay_out_of_cyclic_bend": true,
+  "actual_unreinforced_camera_flex_thickness_mm": null,
+  "actual_dynamic_flex_SKU": null,
+  "examples": [
+    {
+      "thickness_mm": 0.1,
+      "inside_radius_mm": 3.0,
+      "full_U_loop_outer_diameter_mm": 6.2,
+      "free_vertical_allocation_mm": 7.75,
+      "necessary_vertical_U_loop_check": true,
+      "thickness_is_unqualified_example": true,
+      "route_or_fatigue_qualified": false
+    },
+    {
+      "thickness_mm": 0.15,
+      "inside_radius_mm": 4.5,
+      "full_U_loop_outer_diameter_mm": 9.3,
+      "free_vertical_allocation_mm": 7.75,
+      "necessary_vertical_U_loop_check": false,
+      "thickness_is_unqualified_example": true,
+      "route_or_fatigue_qualified": false
+    },
+    {
+      "thickness_mm": 0.3,
+      "inside_radius_mm": 9.0,
+      "full_U_loop_outer_diameter_mm": 18.6,
+      "free_vertical_allocation_mm": 7.75,
+      "necessary_vertical_U_loop_check": false,
+      "thickness_is_unqualified_example": true,
+      "route_or_fatigue_qualified": false
+    }
+  ],
+  "maximum_thickness_for_this_full_vertical_U_loop_mm": 0.125,
+  "screen_scope": "Only full vertical180deg U loop between1mmfloor and9.25mmroof,0.25mm clearance each;not all flex shapes/locations,no horizontal/spiral impossibility proof. Stock connector-end reinforced0.3mm is not a claim that its free bend zone is0.3mm.",
+  "actual_endpoint_path_or_signal_integrity_proven": false,
+  "physical_cycles_measured": null,
+  "physical_pinch_or_durability_proven": false,
+  "goal_complete": false
+}

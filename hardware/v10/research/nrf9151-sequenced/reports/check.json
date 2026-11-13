@@ -1,0 +1,32 @@
+{
+  "components": 40,
+  "matched_pin_nets": 150,
+  "erc_violations": 0,
+  "erc_scope": "Uses explicit nonphysical external contract: host, supplies, RF/eSIM and debug. ERC0 does not implement those blocks.",
+  "geometric_drc_violations": 0,
+  "unconnected_items": 114,
+  "tracks": 0,
+  "falling_threshold_V": [
+    3.2047192733208965,
+    3.398246512876884
+  ],
+  "rising_threshold_max_V": 3.5001400151381903,
+  "mr_default_low_max_V": 0.46403258426966293,
+  "supervisor_delay_min_ms": 12,
+  "nordic_required_delay_ms": 6,
+  "direct_connection_rejected": {
+    "supervisor_VOL_max": 0.4,
+    "switch_VIL_max": 0.35
+  },
+  "buffer_check_at_3V_only": {
+    "input_low_margin_V": 0.48,
+    "input_high_margin_V": 0.6292,
+    "output_low_margin_V": 0.24999999999999997
+  },
+  "buffer_land_terminals_checked": 5,
+  "full_voltage_temperature_qualification": false,
+  "startup_brownout_transients_qualified": false,
+  "uart_off_leakage_budget_qualified": false,
+  "whole_board_fit": false,
+  "physical_test": false
+}

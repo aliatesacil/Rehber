@@ -1,0 +1,182 @@
+{
+  "scope": "Proposed actual replacement slots, preserved dimensions/constraints, not a routed or feasible board",
+  "problem_sha256": "35cb45f41af7b8a684428760c657ddfa8079cbce6f93cbf7f9eaf8a1f2bea038",
+  "steps": [
+    {
+      "step": 0,
+      "placed": {
+        "ref": "J1",
+        "x": 25500,
+        "y": 26000,
+        "option": 0
+      },
+      "released": [
+        "J601",
+        "U302"
+      ],
+      "released_area_mm2": 23.811432,
+      "remaining_mandatory": [
+        "J601",
+        "Q501",
+        "U302"
+      ]
+    },
+    {
+      "step": 1,
+      "placed": {
+        "ref": "J601",
+        "x": 33000,
+        "y": 26500,
+        "option": 2
+      },
+      "released": [
+        "J202",
+        "TP604"
+      ],
+      "released_area_mm2": 22.621732,
+      "remaining_mandatory": [
+        "J202",
+        "Q501",
+        "TP604",
+        "U302"
+      ]
+    },
+    {
+      "step": 2,
+      "placed": {
+        "ref": "J202",
+        "x": 41796,
+        "y": 21500,
+        "option": 0
+      },
+      "released": [
+        "J301",
+        "SW202"
+      ],
+      "released_area_mm2": 33.872332,
+      "remaining_mandatory": [
+        "J301",
+        "Q501",
+        "SW202",
+        "TP604",
+        "U302"
+      ]
+    },
+    {
+      "step": 3,
+      "placed": {
+        "ref": "J301",
+        "x": 19000,
+        "y": 31000,
+        "option": 2
+      },
+      "released": [
+        "Q602",
+        "SW1",
+        "Y301"
+      ],
+      "released_area_mm2": 39.182388,
+      "remaining_mandatory": [
+        "Q501",
+        "Q602",
+        "SW1",
+        "SW202",
+        "TP604",
+        "U302",
+        "Y301"
+      ]
+    },
+    {
+      "step": 4,
+      "placed": {
+        "ref": "SW202",
+        "x": 32000,
+        "y": 21500,
+        "option": 1
+      },
+      "released": [
+        "U202"
+      ],
+      "released_area_mm2": 14.347916,
+      "remaining_mandatory": [
+        "Q501",
+        "Q602",
+        "SW1",
+        "TP604",
+        "U202",
+        "U302",
+        "Y301"
+      ]
+    },
+    {
+      "step": 5,
+      "placed": {
+        "ref": "SW1",
+        "x": 28500,
+        "y": 24000,
+        "option": 1
+      },
+      "released": [
+        "U501"
+      ],
+      "released_area_mm2": 14.347916,
+      "remaining_mandatory": [
+        "Q501",
+        "Q602",
+        "TP604",
+        "U202",
+        "U302",
+        "U501",
+        "Y301"
+      ]
+    },
+    {
+      "step": 6,
+      "placed": {
+        "ref": "U501",
+        "x": 18500,
+        "y": 33500,
+        "option": 0
+      },
+      "released": [
+        "SW201"
+      ],
+      "released_area_mm2": 15.469516,
+      "remaining_mandatory": [
+        "Q501",
+        "Q602",
+        "SW201",
+        "TP604",
+        "U202",
+        "U302",
+        "Y301"
+      ]
+    },
+    {
+      "step": 7,
+      "placed": {
+        "ref": "SW201",
+        "x": 23000,
+        "y": 21500,
+        "option": 0
+      },
+      "released": [
+        "J201",
+        "U705"
+      ],
+      "released_area_mm2": 44.344476,
+      "remaining_mandatory": [
+        "J201",
+        "Q501",
+        "Q602",
+        "TP604",
+        "U202",
+        "U302",
+        "U705",
+        "Y301"
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.36464690600405447,
+  "full_fit_proven": false
+}

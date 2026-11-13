@@ -1,0 +1,86 @@
+{
+  "status": "MCU_NOMINAL_RESERVATION_SCREEN",
+  "courtyard_body_XY_mm": [
+    35.120000000000005,
+    18.939999999999998,
+    39.879999999999995,
+    23.459999999999994
+  ],
+  "package_height_max_mm": 0.59,
+  "additional_process_allowance_mm": 0.1,
+  "process_allowance_IS_project_assumption": true,
+  "native_B_plane_nominal_mm": 2.0,
+  "native_B_plane_screen_mm": [
+    1.96,
+    2.04
+  ],
+  "reservation_Z_mm": [
+    1.27,
+    2.04
+  ],
+  "primary_package_source": "https://www.st.com/resource/en/datasheet/stm32u575qi.pdf",
+  "source_revision": "DS13737 Rev10 July2024 Table157 pages318-319",
+  "results": [
+    {
+      "label": "case",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "servo_cell_health",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "clutch_Hall",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "merged_card_holder",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "mcu_export",
+      "empty": false,
+      "volume_mm3": 16.566704000000033,
+      "bounds_mm": [
+        [
+          35.12,
+          18.94,
+          1.27
+        ],
+        [
+          39.88,
+          23.46,
+          2.04
+        ]
+      ],
+      "watertight": true
+    }
+  ],
+  "all4_queries_empty": true,
+  "camera_continuous_sweep_NOT_checked_here": true,
+  "full_fit_proven": false,
+  "assembly_process_or_physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/host-mcu-inside/host/rehber-v47-mcu-inside.kicad_pcb": "52a55c157936fb66680b2f1fdbeff0015afad42ff6165d360404972f9281629f",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v22-input-feedback/rehber_input_feedback.scad": "27bf7c2cd28ccf1589786be50dbcc4ebaad0a46b56d518d709101376dbe084c1",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v40-vertical-esim/vertical_esim.scad": "121ed1832a1242856437b01aa603f72e390807d2dafddfe3451f45c2137db197",
+    "mechanical/v43-merged-sim-power/merged_sim_power.scad": "b99d509426708cb5c7d22c89ec3187fc883a4db78c3633124c5f251bcc9a53d7",
+    "mechanical/v45-host-mcu-inside/host_mcu_inside.scad": "51a1d137f0ec107e7206d16a2e0699d508ae4236c7a552094f5d5a5abd7d29f5",
+    "scripts/check_host_mcu_inside_mechanics.py": "e683ffaa5bbe1b065ec6f280cbbb53e38eb7154c3cad80f0c52414ee99c18ae6",
+    "scripts/power_host_native_utils.py": "6cc9962809c7906fd6d6fe6f0f10fd353519505f34284e3c71f0fc2c56fe4f72"
+  }
+}

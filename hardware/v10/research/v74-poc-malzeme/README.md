@@ -1,0 +1,80 @@
+# v74 — PoC malzeme listesi (Excel)
+
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v76 son kasa](../../../../mechanical/v76-poc-son/README.md) (önce v73, v74, v75).
+
+v76 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+
+| Sayfa | İçerik |
+|---|---|
+| Özet | Kategori toplamları, mağaza başına kargo, bütçe sınırı |
+| Elektronik | Cihaza giren modüller, GPS, pil, kasa baskısı, kayış (19 satır) |
+| Küçük Parçalar | Direnç, kondansatör, transistör, tuş, header, kablo (18 satır) |
+| Aletler | Havya ve ince uç, stant, multimetre, yan keski, cımbız, tornavida, silikon tabancası, kumpas, eğe, el matkabı… (20 satır) |
+| Sarf Malzeme | Lehim teli, lehim pastası, silikon çubuğu, yapıştırıcı, bant (9 satır) |
+| Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
+| Baskı | 6 STL, adetler, gramajlar, baskı ayarları |
+| Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci |
+| Montaj | Masa testi, ölçü, lehim, kart demeti, montaj ve kayış adımları (26 adım, v76 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+
+## Toplamlar (KDV dahil, varsayılan seçimlerle)
+
+| | TL |
+|---|---|
+| Cihazın parçaları | 3.018 |
+| Kargo (hepsi birlikte sipariş edilirse) | 150 |
+| **PoC cihaz maliyeti** | **3.168** |
+| Aletler (hiç alet yokmuş gibi) | 2.704 |
+| Sarf malzeme | 711 |
+| Her şey dahil | 6.583 |
+
+- Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
+- Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 13 Kasım (3): son hata taraması (v76)
+
+- LR9102 (400 mA) yerine **TPS7333QDR** (500 mA, SOIC-8, Direnc.net).
+- TP4056'nın şarj akımı için **4,7 kΩ** direnç eklendi; Montaj sayfasına adımı yazıldı.
+- Kart demetine 5 V eklendi. 1N5819'un görevi: MB 5 V → TP4056.
+- Bağlantılar sayfasına eklenenler: hoparlörün köprü bağlantısı, microSD uyarısı, I²C gerilim kontrolü, TPS7333 bacakları.
+- Ayrıntılar [v76](../../../../mechanical/v76-poc-son/README.md) belgesinde.
+
+## 13 Kasım (2): v75, GPS geri geldi, satın alma taraması
+
+- GPS yeniden listede (zorunlu). Kasa ve pin planı için bkz. [v75](../../../../mechanical/v75-poc-gps/README.md).
+- Bütün ürünlerin stoku ve fiyatı 13 Kasım'da yeniden okundu ("stokta 13 Kas"). Tükenen pertinaks, lehim teli, JST ve sünger için stokta olanlar konuldu.
+- **ESP32-CAM setinde "Son 1 Ürün"** yazıyor: ilk o sipariş edilmeli.
+
+## 13 Kasım: v74 kasası
+
+- **GPS çıkarıldı:** ESP32-CAM'de GPS'e boş pin kalmıyor. Ayrıntı [v74 kasası](../../../../mechanical/v74-poc-gelistirme/README.md) belgesinde. Cihaz maliyeti 3.083 TL'den 2.836 TL'ye indi.
+- **Kasa 8 parça oldu:** Yeni ara raf eklendi. Baskı ve Montaj sayfaları v74'e göre yazıldı.
+- **Kart demeti 2 × 6 header çiftiyle bağlanıyor:** Bunun için listedeki header'lar yetiyor.
+
+## v72 listesinden farkı
+
+- "Küçük parçalar ≈60 TL" tahmini satır satır açıldı: 253 TL. Breadboard ve test kabloları dahil.
+- Titreşim sürücüsü: AO3400 MOSFET bu mağazalarda yok, 2N7000 ise 3,3 V'ta tam açılmıyor. Yerine **BC337 + 1 kΩ baz direnci + 1N4148**. Yazılım değişmiyor.
+- LR9102 küçük bir SMD parça (SOT23-5) ve SOT23 adaptör kartı bulunamadı. İnce kabloyla lehimlenecek; bu yüzden lehim pastası zorunlu, bir de yedek regülatör var.
+- Kasa ve kayış tahmini (100 TL) ayrıldı: baskı ≈70 TL + 22 mm kumaş saat kayışı ≈150 TL (ikisi de tahmin).
+  - Önce velkro düşünülmüştü. Ama Robotistan'daki velkro kendinden yapışkanlı iki ayrı şerit; sırt sırta yapıştırılınca ≈3 mm oluyor ve kasanın 2,5 mm'lik kayış yuvasına girmiyor.
+- Isıl dişliler listede ama "Al?" = Hayır (v73'te gerekmiyor).
+
+## Montaj aletlerinin denetimi (7 Kasım)
+
+Montaj sayfasındaki her adıma gereken alet ve malzeme yazıldı. Betik, her birinin alışveriş listelerinden birinde bulunduğunu kontrol ediyor; eksik varsa dosyayı üretmiyor.
+
+Denetim sırasında eksik çıkıp eklenenler:
+- **İnce havya ucu (1 mm, ZD-30B için B2-1), zorunlu:** LR9102'yi lehimlemek için.
+- **Dijital kumpas, önerilenden zorunluya alındı:** Ölçü adımı ve servo kolunu Ø12 mm'ye kesmek için.
+- **El matkabı + 1,5 / 2 mm uç ve iğne eğe seti, önerilen:** Dar basılan delikleri ve yuvaları açmak için.
+
+## Fiyat kaynakları
+
+- 6–7 Kasım'da mağaza sayfalarında okundu. "stokta 7 Kas": arama sonucunda sepete ekle düğmesi vardı.
+- Robotistan'ın küçük parça fiyatları adet fiyatı ("Fiyat 1 adet fiyatıdır").
+- Trendyol ürünleri 7 Kasım'da yeniden bakılmadı.
+- Sarı hücreler tahmin: kasa baskısı, tuşlar, maket bıçağı, kumpas, gözlük, kablo, yapıştırıcı, alkol, kargo ücreti.
+
+**Sınırlar:**
+- Sipariş verilmedi; stok her gün değişiyor.
+- Ses süzgecinin değerleri öneri (2 × 1 kΩ + 10 nF); fiziksel test yapılmadı.

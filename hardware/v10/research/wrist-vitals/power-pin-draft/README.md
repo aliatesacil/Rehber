@@ -1,0 +1,19 @@
+# Sağlık devresi için ayrı 1,8 V besleme
+
+[Dört sayfalı KiCad projesi](wrist-vitals-power-integrated.kicad_pro), önceki kontrol taslağına U1506 TPS7A2018PDQNR regülatörünü ekler. MAX86141, MAX32664C, TCA9406 ve TXS0102'nin 1,8 V tarafları bu çıkışı kullanır. Giriş MCU_3V3'tür. Kamera CAM_DOVDD, GNSS LNA_1V8 ve SIM_1V8 hatlarıyla birleştirilmez. Ana 310 parçalı kart ve firmware değiştirilmedi; bu ayrı bir alt devre incelemesidir.
+
+TPS7A20, ayrı enable ve düşük gürültülü analog besleme için seçildi. DQN paketinde pin1 OUT, pin2 GND, pin3 EN, pin4 IN, pad5 GND kullanılır. Enable'ın iç pulldown'u açılışta kapalı tutar. **PE10 / ball J7 yalnız öneridir:** mevcut ana kart XML'inde boş ve BoardPins.h atamalarında kullanılmıyor; ana MCU'ya uygulanmadı. Önceki PE7/H8 reset bırakma, PE8/J9 MFIO ve PE9/K8 arayüz enable önerileri korunur.
+
+C1520 giriş ve C1521 çıkış için 2,2 µF nominaldir. [Koşullu değer kontrolü](conditional-power-screen.json), ±%20 tolerans ve en az %50 DC bias kapasite korunumu varsayımıyla her biri için en az 0,88 µF verir. 1,8 V çıkışına bağlı toplam nominal kapasite 14,6 µF'tır. **Bunlar seçilmiş gerçek MLCC özellikleri değildir:** kesin SKU, ESR, bias/sıcaklık davranışı, yerleşim ve başlangıç akımı doğrulanmalı.
+
+Regülatörün düşük çıkış voltajı tolerans tablosu, giriş en az 2,3 V ve yük 1–300 mA iken 1,77–1,83 V aralığını destekler. Bu aralık hub/AFE ve çeviricilerin çalışma aralıkları içindedir; 1 mA altındaki bekleme yükünün doğruluğunu aynı satır kanıtlamaz. MCU_3V3 hattının gerçek yük kapasitesi, düşüşleri, ısı dağılımı ve tüm modüllerle eşzamanlı akım bütçesi henüz doğrulanmadı. Kaynak: [TI TPS7A20 Rev H](https://www.ti.com/lit/ds/symlink/tps7a20.pdf), basılı sayfa 4–7. Kaynak tabloları metinden incelendi; PDF görsel çapraz kontrolü bekliyor. Dışa aktarılan yeni güç sayfası görsel olarak incelendi.
+
+[Native kontrol](native-check.json), altı IC'nin 71 terminalini, beş hub–AFE SPI/kesme yolunu, ayrı voltaj ağlarını, VCORE'un yalnız bypassa bağlı olmasını, boş DNC/NC uçlarını, regülatör bağlantılarını ve referans çakışmalarını kontrol eder. 28 kısmi fiziksel sembol vardır; tamamlanmış BOM değildir. GND_VITALS adı bu yeni kopyada ana kartın GND adıyla birleştirildi; gerçek yönlendirmede LED darbelerinin dönüşü fotodiyot/analog dönüşten uzak tutulmalı. Ortak net adı düzgün fiziksel dönüş yolu kanıtı değildir.
+
+Güç sıralaması için tasarım şartı: reset etkin, arayüz çeviricileri kapalıyken logic beslemesini aç; rail kararlılığını doğrula; hub'ın MFIO/boot protokolünü uygula. Kapatmada protokolü bitir/iptal et, çeviricileri kapat, reseti etkin tut, sonra logic beslemesini kes. Gerçek sürücü ve rail ölçüm yolu henüz yok; sabit bir bekleme süresi rail doğrulaması sayılmaz. SPI/IMU üzerinden ters besleme olasılığı da ölçülmedi.
+
+**PPG_VLED hâlâ beslemesizdir.** Bu çalışma LED regülatörü, anahtarı veya yeterli LED akımı sağlamaz. MAX86141'in LED besleme gereksinimi 3,1–5,5 V'tur; mevcut hatlara doğrudan bağlamak için gerekli transient/akım/headroom doğrulaması yapılmadı. Kesin LED/fotodiyotlar, kristal, uyumlu IMU/algoritma, ayak izleri, yazılım sürücüsü, optik pencere, tam PCB yerleşimi ve gerçek sağlık ölçümü açık.
+
+Servo, hareketli kamera ve batarya tamamen ana gövdede kalır. Kapalı 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefi korunur. 57,4 g mekanik pilot bütçesi sağlık elektroniğini içermez; tam sığma, toplam ağırlık, pil ömrü, sıkışma koruması ve dayanıklılık kanıtlanmadı. Tıbbi doğruluk iddiası yoktur.
+
+Kontroller proje çalışma alanında `python3 scripts/check_wrist_vitals_power.py` ve `python3 scripts/check_wrist_vitals_power_limits.py` ile çalıştırılır. Native kontrol mevcut ana kart XML'i ve BoardPins.h'yi de kullanır; inceleme ZIP'i tam ana proje yerine geçmez. Önceki kontrol/hub/AFE paketleri değiştirilmedi.

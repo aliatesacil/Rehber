@@ -1,0 +1,1475 @@
+{
+  "scope": "Eight rigid camera groups with three conditional0402 output capacitors; no electrical qualification",
+  "source_board_sha256": "e0dce568bb6c0f0f11daf25445e1eb3b6e46769e996168026a0f27e841692dd2",
+  "source_url": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+  "source_revision": "SCES937B February2025;section8.4.1,page26",
+  "manufacturer_requirement": "Place bypass capacitors close to both supply pins;0.1uF recommended. No numeric distance limit stated.",
+  "design_distance_limit_mm": null,
+  "distance_limit_basis": "Chosen geometric placement target, not a TI guaranteed electrical limit",
+  "nominal_capacitance_nF": null,
+  "capacitors_shrunk": true,
+  "courtyard_clearances_shrunk": false,
+  "capacitance_bias_qualified": false,
+  "loop_impedance_qualified": false,
+  "cells": [
+    {
+      "ref": "U704",
+      "capacitors": [
+        "C710",
+        "C711"
+      ],
+      "power_pins": [
+        "1",
+        "11"
+      ],
+      "design_distance_limit_mm": 1.2,
+      "kind": "TXU0104",
+      "capacitor_values": [
+        "100nF 10V",
+        "100nF 10V"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U704",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C710",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C711",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "F:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U704",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C710",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C711",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U704",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C710",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C711",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U704",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C710",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C711",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U705",
+      "capacitors": [
+        "C712",
+        "C713"
+      ],
+      "power_pins": [
+        "1",
+        "11"
+      ],
+      "design_distance_limit_mm": 1.2,
+      "kind": "TXU0104",
+      "capacitor_values": [
+        "100nF 10V",
+        "100nF 10V"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U705",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C712",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C713",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "F:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U705",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C712",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C713",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U705",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C712",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C713",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U705",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C712",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C713",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U706",
+      "capacitors": [
+        "C714",
+        "C715"
+      ],
+      "power_pins": [
+        "1",
+        "11"
+      ],
+      "design_distance_limit_mm": 1.2,
+      "kind": "TXU0104",
+      "capacitor_values": [
+        "100nF 10V",
+        "100nF 10V"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U706",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C714",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C715",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "F:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U706",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C714",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C715",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U706",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C714",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C715",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U706",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C714",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C715",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U707",
+      "capacitors": [
+        "C716",
+        "C717"
+      ],
+      "power_pins": [
+        "1",
+        "11"
+      ],
+      "design_distance_limit_mm": 1.2,
+      "kind": "TXU0104",
+      "capacitor_values": [
+        "100nF 10V",
+        "100nF 10V"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U707",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C716",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C717",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "F:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U707",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C716",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C717",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:0": {
+          "w": 2174,
+          "h": 4609,
+          "members": [
+            {
+              "ref": "U707",
+              "rect": [
+                85,
+                1905,
+                2089,
+                4609
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C716",
+              "rect": [
+                1200,
+                0,
+                2174,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C717",
+              "rect": [
+                0,
+                0,
+                974,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        },
+        "B:1": {
+          "w": 4609,
+          "h": 2174,
+          "members": [
+            {
+              "ref": "U707",
+              "rect": [
+                1905,
+                85,
+                4609,
+                2089
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C716",
+              "rect": [
+                0,
+                0,
+                1874,
+                974
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C717",
+              "rect": [
+                0,
+                1200,
+                1874,
+                2174
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.1531370256825508,
+            1.1531370256825508
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U701",
+      "capacitors": [
+        "C701",
+        "C702"
+      ],
+      "power_pins": [
+        "4",
+        "1"
+      ],
+      "design_distance_limit_mm": 1.35,
+      "kind": "TPS7A20 input/output",
+      "capacitor_values": [
+        "2.2uF 10V X5R",
+        "2.2uF 16V X5R REVIEW"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U701",
+              "rect": [
+                435,
+                3040,
+                2309,
+                4594
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C701",
+              "rect": [
+                1435,
+                0,
+                2949,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C702",
+              "rect": [
+                0,
+                1005,
+                1104,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "F:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U701",
+              "rect": [
+                3040,
+                640,
+                4594,
+                2514
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C701",
+              "rect": [
+                0,
+                0,
+                3014,
+                1514
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C702",
+              "rect": [
+                1005,
+                1845,
+                2759,
+                2949
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U701",
+              "rect": [
+                640,
+                3040,
+                2514,
+                4594
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C701",
+              "rect": [
+                0,
+                0,
+                1514,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C702",
+              "rect": [
+                1845,
+                1005,
+                2949,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U701",
+              "rect": [
+                3040,
+                435,
+                4594,
+                2309
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C701",
+              "rect": [
+                0,
+                1435,
+                3014,
+                2949
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C702",
+              "rect": [
+                1005,
+                0,
+                2759,
+                1104
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U702",
+      "capacitors": [
+        "C704",
+        "C705"
+      ],
+      "power_pins": [
+        "4",
+        "1"
+      ],
+      "design_distance_limit_mm": 1.35,
+      "kind": "TPS7A20 input/output",
+      "capacitor_values": [
+        "2.2uF 10V X5R",
+        "2.2uF 16V X5R REVIEW"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U702",
+              "rect": [
+                435,
+                3040,
+                2309,
+                4594
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C704",
+              "rect": [
+                1435,
+                0,
+                2949,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C705",
+              "rect": [
+                0,
+                1005,
+                1104,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "F:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U702",
+              "rect": [
+                3040,
+                640,
+                4594,
+                2514
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C704",
+              "rect": [
+                0,
+                0,
+                3014,
+                1514
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C705",
+              "rect": [
+                1005,
+                1845,
+                2759,
+                2949
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U702",
+              "rect": [
+                640,
+                3040,
+                2514,
+                4594
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C704",
+              "rect": [
+                0,
+                0,
+                1514,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C705",
+              "rect": [
+                1845,
+                1005,
+                2949,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U702",
+              "rect": [
+                3040,
+                435,
+                4594,
+                2309
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C704",
+              "rect": [
+                0,
+                1435,
+                3014,
+                2949
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C705",
+              "rect": [
+                1005,
+                0,
+                2759,
+                1104
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U703",
+      "capacitors": [
+        "C707",
+        "C708"
+      ],
+      "power_pins": [
+        "4",
+        "1"
+      ],
+      "design_distance_limit_mm": 1.35,
+      "kind": "TPS7A20 input/output",
+      "capacitor_values": [
+        "2.2uF 10V X5R",
+        "2.2uF 16V X5R REVIEW"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U703",
+              "rect": [
+                435,
+                3040,
+                2309,
+                4594
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C707",
+              "rect": [
+                1435,
+                0,
+                2949,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C708",
+              "rect": [
+                0,
+                1005,
+                1104,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "F:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U703",
+              "rect": [
+                3040,
+                640,
+                4594,
+                2514
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C707",
+              "rect": [
+                0,
+                0,
+                3014,
+                1514
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C708",
+              "rect": [
+                1005,
+                1845,
+                2759,
+                2949
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:0": {
+          "w": 2949,
+          "h": 4594,
+          "members": [
+            {
+              "ref": "U703",
+              "rect": [
+                640,
+                3040,
+                2514,
+                4594
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C707",
+              "rect": [
+                0,
+                0,
+                1514,
+                3014
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C708",
+              "rect": [
+                1845,
+                1005,
+                2949,
+                2759
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        },
+        "B:1": {
+          "w": 4594,
+          "h": 2949,
+          "members": [
+            {
+              "ref": "U703",
+              "rect": [
+                3040,
+                435,
+                4594,
+                2309
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C707",
+              "rect": [
+                0,
+                1435,
+                3014,
+                2949
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C708",
+              "rect": [
+                1005,
+                0,
+                2759,
+                1104
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.2712985487288184,
+            1.2712985487288184
+          ]
+        }
+      }
+    },
+    {
+      "ref": "U708",
+      "capacitors": [
+        "C718",
+        "C719"
+      ],
+      "power_pins": [
+        "3",
+        "7"
+      ],
+      "design_distance_limit_mm": 1.5,
+      "kind": "TCA9406",
+      "capacitor_values": [
+        "100nF 10V",
+        "100nF 10V"
+      ],
+      "variants": {
+        "F:0": {
+          "w": 8424,
+          "h": 2554,
+          "members": [
+            {
+              "ref": "U708",
+              "rect": [
+                1905,
+                0,
+                6519,
+                2554
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C718",
+              "rect": [
+                0,
+                1040,
+                1874,
+                2014
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C719",
+              "rect": [
+                6550,
+                540,
+                8424,
+                1514
+              ],
+              "absolute_angle": 0.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.395,
+            1.395
+          ]
+        },
+        "F:1": {
+          "w": 2554,
+          "h": 8424,
+          "members": [
+            {
+              "ref": "U708",
+              "rect": [
+                0,
+                1905,
+                2554,
+                6519
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C718",
+              "rect": [
+                1040,
+                6550,
+                2014,
+                8424
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C719",
+              "rect": [
+                540,
+                0,
+                1514,
+                1874
+              ],
+              "absolute_angle": 90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.395,
+            1.395
+          ]
+        },
+        "B:0": {
+          "w": 8424,
+          "h": 2554,
+          "members": [
+            {
+              "ref": "U708",
+              "rect": [
+                1905,
+                0,
+                6519,
+                2554
+              ],
+              "absolute_angle": 180.0
+            },
+            {
+              "ref": "C718",
+              "rect": [
+                6550,
+                1040,
+                8424,
+                2014
+              ],
+              "absolute_angle": 0.0
+            },
+            {
+              "ref": "C719",
+              "rect": [
+                0,
+                540,
+                1874,
+                1514
+              ],
+              "absolute_angle": 180.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.395,
+            1.395
+          ]
+        },
+        "B:1": {
+          "w": 2554,
+          "h": 8424,
+          "members": [
+            {
+              "ref": "U708",
+              "rect": [
+                0,
+                1905,
+                2554,
+                6519
+              ],
+              "absolute_angle": -90.0
+            },
+            {
+              "ref": "C718",
+              "rect": [
+                1040,
+                0,
+                2014,
+                1874
+              ],
+              "absolute_angle": 90.0
+            },
+            {
+              "ref": "C719",
+              "rect": [
+                540,
+                6550,
+                1514,
+                8424
+              ],
+              "absolute_angle": -90.0
+            }
+          ],
+          "power_pad_center_distances_mm": [
+            1.395,
+            1.395
+          ]
+        }
+      }
+    }
+  ],
+  "additional_sources": [
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "revision": "SBVS338H July2024",
+      "section": "7.4.1",
+      "page": 31,
+      "requirement": "Keep input/output capacitors close; use copper for thermal performance; avoid thermal via under DQN exposed pad"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+      "revision": "SCPS221G November2018",
+      "section": "11.1",
+      "page": 23,
+      "requirement": "Keep supply bypass close to VCCA,VCCB and GND;short signal traces"
+    }
+  ],
+  "limitations": [
+    "Numeric distance targets1.2/1.35/1.5mm are design choices,not manufacturer limits.",
+    "Ground return,thermal copper,actual effective capacitance and complete routing not qualified.",
+    "FFC supply bypass C703/C706/C709 not included.",
+    "TDK0402 output candidates only; effectiveC and ESR are unqualified. Input capacitors unchanged."
+  ],
+  "conditional_output_capacitors": [
+    "C702",
+    "C705",
+    "C708"
+  ]
+}

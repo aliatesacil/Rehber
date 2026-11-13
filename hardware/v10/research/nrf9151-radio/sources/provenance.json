@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-06",
+  "primary_sources": [
+    {
+      "url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2801-2900/SKY65943-11_204404H.pdf",
+      "facts": "SKY pin map,1.62..3.3V,VEN relative to VCC,9.1nH interstage and package/land guidance;25C table is not full-temperature RF guarantee.",
+      "visual_pages_1based_this_turn": [
+        2,
+        3,
+        4,
+        8,
+        9
+      ],
+      "download_sha256": "5dad0eac28e64f1e1928d432588763496badf4b10d575df8f122fee070d91e74"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0102.pdf",
+      "facts": "DTT1B2Y2GND3VCCA4A2 5A1 6OE7VCCB8B1Y; <=100uA output guarantee only; high input3.3 to low supply1.8.",
+      "visual_pages_1based_this_turn": [
+        7,
+        8
+      ],
+      "download_sha256": "bb3caaf66cfc7cdc78b7640dad5db655ce5403f02848aa5bf4d5f78dca1a9d3b"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+      "facts": "TPS7A0218PDQNR1.8V DQN; reused audited land; Cout effective>=0.5uF; startup<=1.2ms under listed conditions.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf",
+      "facts": "DPY preferred SMD land;0.3x0.5 exposed metal,pitch0.7,copper extension0.07; recommended input+/-3.6V receive-only candidate.",
+      "visual_pages_1based_this_turn": [
+        22
+      ],
+      "download_sha256": "5222dc8e1a92dd54d3e03765a06bc1338fee12329b745d7db71204609d411447"
+    },
+    {
+      "url": "https://www.st.com/resource/en/data_brief/st4sim-200m.pdf",
+      "facts": "MFF2 top-view1GND2SWIO3IO4NC5NC6CLK7RST8VCC;100nF+1uF supply bypass and20k IO pullup; no provisioned Turkey SKU qualification.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/coex_if.html",
+      "facts": "COEX0 supplied by VDD_GPIO;100k external pulldown;100R..1k series;total load<=50pF. OldDK100nF not copied.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/gps_if.html",
+      "facts": "GPS50ohm/DC-grounded;pre-LNA filter and external LNA recommended;ground return/routing/ESD required for RF qualification.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/ant_if.html",
+      "facts": "ANT50ohm/DC-grounded;matching depends on specific antenna/case;route loss target<=0.5dB.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/uicc_if.html",
+      "facts": "ClassC1.8V;optional100..220nF bypass and discrete signal bypass<=22pF. Neither supplies explicit combined ST current/load qualification.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/ip/radio_lte/doc/simif_lte_m/frontpage.html",
+      "facts": "UICC per ETSITS102221;modem controls supply/clock/reset;power saving requires compatible card.",
+      "visual_pages_1based_this_turn": []
+    },
+    {
+      "url": "https://www.i-pex.com/sites/default/files/downloads/pdf/2D_MHF_4_RECEPTACLE_20449_1C22.pdf",
+      "facts": "Footprint reuses prior primary-reviewed no-copper/no-resist polygon;shared mask required by that geometry. Source hash retained in compact-interfaces/manifest.json.",
+      "visual_pages_1based_this_turn": []
+    }
+  ],
+  "reviewed_native_sheets": [
+    "gnss_power",
+    "gnss_rf",
+    "lte_rf",
+    "esim"
+  ],
+  "passive_mpn_catalog_and_derating_fully_qualified": false,
+  "not_selected": [
+    {
+      "part": "TXU0101DTQR",
+      "reason": "DTQ package considered,not used;reused audited DTT8 geometry."
+    },
+    {
+      "part": "ESD166-B2-W0201",
+      "reason": "Official datasheet download returned empty/404; no validated land/pin selection. No component or claimed area."
+    }
+  ],
+  "footprint_review_deviations": {
+    "sky": "Outer10 pads normalize NordicDK imported U2;central copper uses DK1.45x2.802,mask/paste reconstructed with top-left chamfer. Ground plane/vias not yet routed.",
+    "dpy": "Preferred soldermask-defined exposed0.3x0.5,copper0.44x0.64,mask/paste separate.",
+    "mhf4": "Only these footprints allow shared mask apertures; original copper/keepout unchanged."
+  }
+}

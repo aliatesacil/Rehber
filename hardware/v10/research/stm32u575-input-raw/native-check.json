@@ -1,0 +1,34 @@
+{
+  "status": "PASS_NATIVE_ELF_HEX_BIN_GPIO_NETS_AND_RAW_DIAGNOSTIC_BINDING",
+  "native_ARM_binary_bytes": 133208,
+  "GPIO_bindings": 58,
+  "parent_files_preserved": 81,
+  "changed_parent_files": [
+    "transport_hardware.cpp",
+    "TransportHardware.h",
+    "main.cpp"
+  ],
+  "added_headers": [
+    "InputRawApi.h",
+    "InputRawPolicy.h",
+    "Stm32InputRaw.h"
+  ],
+  "one_existing_I2C1_and_ADC1_owner": true,
+  "raw_request_symbols_retained": true,
+  "main_calls_raw_session_poll": true,
+  "raw_diagnostic_HAL_bound": true,
+  "calibrated_slider_provider_bound": false,
+  "default_motion_qualifications_false": true,
+  "main_cpp_host_executed": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_u575_input_raw_native.py": "f90949f6be3e26f996abbb05a12a1fe37330229b3ab1b40063688096cd1f8304",
+    "firmware/stm32/RehberU575InputRaw/main.cpp": "87152ac0c2606d022d947c9db0b71695fbf3c8c5db02824671fac4ff0ae44578",
+    "firmware/stm32/RehberU575InputRaw/transport_hardware.cpp": "d6b173e6523d483b1fe38ef4d9617d418ab60e861cdd2e44ad998b9e4e76c50b",
+    "firmware/stm32/RehberU575InputRaw/Stm32InputRaw.h": "b6992c603400bf671a7161921c602642325998e1bf9da74e30029e3b9682ea2c",
+    "hardware/v10/research/stm32u575-input-raw/target-build-check.json": "ddd6069bda4b4c6836a21580cce1bfa45ea54711e637b6d45010444acea285ea",
+    "hardware/v10/research/stm32u575-input-raw/test-check.json": "d93d0072376a6a8f465cf093f0da857b6bbebf5d36ff86f2dfbc15fd316c8770",
+    "hardware/v10/research/slider-feedback-circuit/netlist.xml": "8480ee80544fe4b3f398473ff428178397c9cd4fe7a94fe1f2b8f1f301a2f64c"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "Internal functional cluster repair only; other movable entries may overlap",
+  "groups": [
+    {
+      "group": [
+        "C201",
+        "C202",
+        "U201"
+      ],
+      "status": "OPTIMAL",
+      "objective": 1357.0,
+      "elapsed_seconds": 0.25081445602700114,
+      "changes": [
+        {
+          "before": {
+            "ref": "C201",
+            "option": 6,
+            "x": 34529,
+            "y": 16723
+          },
+          "after": {
+            "ref": "C201",
+            "x": 34186,
+            "y": 16723,
+            "option": 6
+          }
+        },
+        {
+          "before": {
+            "ref": "C202",
+            "option": 5,
+            "x": 35485,
+            "y": 13833
+          },
+          "after": {
+            "ref": "C202",
+            "x": 35485,
+            "y": 13326,
+            "option": 5
+          }
+        },
+        {
+          "before": {
+            "ref": "U201",
+            "option": 4,
+            "x": 35952,
+            "y": 8669
+          },
+          "after": {
+            "ref": "U201",
+            "x": 36459,
+            "y": 8669,
+            "option": 4
+          }
+        }
+      ]
+    }
+  ],
+  "hard_pairs": [
+    [
+      "C201",
+      "C202"
+    ],
+    [
+      "C201",
+      "U201"
+    ],
+    [
+      "C202",
+      "U201"
+    ]
+  ],
+  "full_fit_proven": false,
+  "source_sha256": {
+    "hardware/v10/research/lte-flexible-power/whole-board-cp/problem.json": "2ebae2e240f341c16186ea5339c09bb5250b0d91af403b6b14d2cbde1ddd84c2",
+    "hardware/v10/research/lte-flexible-power/whole-board-cp/initial-hint.json": "4a763ec468a9d2fa68ea944fb9b1082c19a02ff2f8fc61fff0f53fac41a3cf5f",
+    "scripts/seed_v11_hard_clusters.py": "1f0a36ee964d2a0d058930ee50e444876e890c79da0e248c162e946d8feb8cfb"
+  }
+}

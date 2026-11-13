@@ -1,0 +1,34 @@
+{
+  "status": "PASS_SHARED_PRE_SOURCE_AND_MOCKED_EFFECTS",
+  "previous_turn": "progress: added switched LED source candidate and current/inrush screen; shared owner was missing",
+  "total_scenarios": 2964,
+  "new_shared_PRE_scenarios": 585,
+  "uncertain_IO_injection_points": 569,
+  "existing_camera_servo_navigation_regressions": 2379,
+  "assertions": 1266278,
+  "flash_binary_bytes": 117980,
+  "source_delta": [
+    "NrfBoardController.h",
+    "NrfHostApplication.h"
+  ],
+  "health_supply_CAN_be_held_without_modem_in_controller": true,
+  "normal_modem_stop_preserves_health_lease": true,
+  "last_health_release_while_modem_discharge_cuts_PRE": true,
+  "human_STOP_requests_health_release": true,
+  "failed_health_isolation_keeps_PRE_and_latches_Held": true,
+  "default_HAL_rejects_health_acquisition": true,
+  "main_health_GPIO_adapter_bound": false,
+  "sensor_driver_bound": false,
+  "actual_health_current_or_LED_pulses_enabled": false,
+  "full_hardware_fit_or_thermal_or_noise_or_current_qualified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/stm32u575-shared-pre/read-test-check.json": "d3aef346a0dde377f29bf67835a30c2597827f3f17821d92bc9d6160cd81030c",
+    "hardware/v10/research/stm32u575-shared-pre/native-check.json": "069dcd8d54130d8b2ac9c58d627ef2f4d68f0debdfd34cf20a4c1f8110aa03ac",
+    "hardware/v10/research/stm32u575-shared-pre/target-build-check.json": "e6c22f555867849b082dc27d6fb10b89021170484cb60c49d2f2671f6fe0bac7",
+    "firmware/stm32/RehberU575SharedPre/NrfBoardController.h": "6c64e428116a84fe00a3768032204f467bf9f296e421c50163956fea52ef51a9",
+    "firmware/stm32/RehberU575SharedPre/NrfHostApplication.h": "d0c1e1ea2766dfe48193cfcc97f9987d90616039a2a4d0fa901c257e76ca5c22",
+    "firmware/stm32/RehberU575SharedPre/Stm32NrfBoard.h": "37f0e747928b8323df74caab10b972622fa08c74319df6f38142c1ca62bf666f"
+  }
+}

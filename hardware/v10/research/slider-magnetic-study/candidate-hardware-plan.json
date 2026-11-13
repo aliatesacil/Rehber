@@ -1,0 +1,78 @@
+{
+  "status": "PROVISIONAL_HARDWARE_PLAN_NOT_ADDED_TO_KICAD",
+  "parts_to_add": [
+    {
+      "planned_ref": "U1601",
+      "MPN": "TMAG3001A1YBGR",
+      "pins": {
+        "A1": "MCU_3V3",
+        "A2": "GND",
+        "B1": null,
+        "B2": "GND",
+        "C1": "PWR_SDA",
+        "C2": "PWR_SCL"
+      },
+      "planned_I2C_7bit": "0x34"
+    },
+    {
+      "planned_ref": "U1602",
+      "MPN": "TMAG3001A1YBGR",
+      "pins": {
+        "A1": "MCU_3V3",
+        "A2": "PWR_SCL",
+        "B1": null,
+        "B2": "GND",
+        "C1": "PWR_SDA",
+        "C2": "PWR_SCL"
+      },
+      "planned_I2C_7bit": "0x37"
+    },
+    {
+      "planned_ref": "C1601",
+      "value": "100nF, ceramic, voltage/MPN qualification pending",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "planned_ref": "C1602",
+      "value": "100nF, ceramic, voltage/MPN qualification pending",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      }
+    }
+  ],
+  "magnet_candidate": "S-02-0.7-N",
+  "input_magnet_retention_and_environmental_seal_qualified": false,
+  "prefer_small_magnet_for_envelope_mass_and_range_headroom_only": true,
+  "production_choice_qualified": false,
+  "physical_input_accuracy_qualified": false,
+  "INT_unconnected_requires_I2C_trigger_only_and_interrupt_masked_configuration_to_be_reviewed": true,
+  "ADDR_only_sampled_in_standby_or_continuous": true,
+  "sleep_requires_explicit_address_register_latch_before_mode_change": true,
+  "proposed_sleep_address_register_0x0C_values": {
+    "U1601": "0x69",
+    "U1602": "0x6F"
+  },
+  "actual_transport_driver_addresses_already_used": [
+    "0x19",
+    "0x20",
+    "0x35",
+    "0x3C",
+    "0x75"
+  ],
+  "all_powered_bus_branches_address_and_capacitance_qualified": false,
+  "new_I2C_or_ADC_HAL_owner_allowed": false,
+  "planned_power_supply_domain": "MCU_3V3; must operate with servo rail off",
+  "planned_read_mode": "standby one-shot; freeze/read/audit, CRC and conversion-counter policy pending",
+  "raw_gain_offset_temperature_and_absolute_stroke_calibration_required": true,
+  "paired_sensor_timing_and_Hall_skew_qualification_required": true,
+  "existing_native_reference_count": 354,
+  "new_parts_are_only_plan_not_native_refs": true,
+  "current_KiCad_and_3D_changed": false,
+  "shared_transport_path": "firmware/stm32/RehberU575ClutchFeedback/transport_hardware.cpp",
+  "physical_test": false,
+  "goal_complete": false
+}

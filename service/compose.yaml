@@ -1,0 +1,28 @@
+services:
+  ocr:
+    build: .
+    environment:
+      REHBER_TOKEN: ${REHBER_TOKEN:?Set a random device token}
+    read_only: true
+    tmpfs:
+      - /tmp:size=96m,mode=1777
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 64
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+  https:
+    image: caddy:2
+    environment:
+      REHBER_DOMAIN: ${REHBER_DOMAIN:?Set a DNS name pointing to this server}
+    ports: ["443:443", "80:80"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

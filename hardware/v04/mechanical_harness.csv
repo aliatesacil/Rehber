@@ -1,0 +1,10 @@
+Item,Qty,Connection_or_change,Status
+Qi receiver Adafruit 1901,1,"5V output -> v0.3 J5 pin1; GND -> J5 pin2; never connect to BAT",Candidate actual revision and temperature test pending
+R16 input current limit,1,"Replace v0.3 3.09k with 4.12k 1% on CHG_ILIM; nominal limit 376mA",Applied in v0.4 KiCad; v0.3 preserved
+READ switch,1,"Remote normally-open tactile contact between BUTTON_READ and GND; omit onboard SW2",Membrane clamp actuator stack to verify
+STOP switch,1,"Remote normally-open tactile contact between BUTTON_STOP and GND; omit onboard SW3",Membrane clamp actuator stack to verify
+GNSS board,1,"v0.2 GNSS J6 to v0.3 J9 1:1; all five wires stay inside case",No external cable passage
+Left motor,1,"v0.3 J7; motor inside left lower case near soft contact pad",Directional separation test pending
+Right motor,1,"v0.3 J8; motor inside right lower case near soft contact pad",Directional separation test pending
+Speaker,1,"v0.3 J4; 8 ohm; 20x15x4 mm maximum reserved envelope",Acoustic membrane and exact speaker pending
+LTE FPC antenna,1,"U.FL at v0.3 J1; retain entirely inside plastic wall",Vendor envelope and on-body RF test pending

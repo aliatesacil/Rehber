@@ -1,0 +1,102 @@
+{
+  "observed_date": "2026-10-03",
+  "retrieval": "primary product pages via web and browser; graph visually read",
+  "land_diagram_url": "https://product.tdk.com/system/files/dam/img/product/capacitor/ceramic/mlcc/010101_mlcc-a_la0402.png",
+  "land_definition": {
+    "PA": "inner copper gap",
+    "PB": "each pad length",
+    "PC": "each pad width"
+  },
+  "land_ranges_mm": {
+    "PA": [
+      0.25,
+      0.35
+    ],
+    "PB": [
+      0.2,
+      0.3
+    ],
+    "PC": [
+      0.25,
+      0.35
+    ]
+  },
+  "parts": [
+    {
+      "mpn": "C0603X5R1A104K030BC",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1A104K030BC",
+      "nominal_nF": 100,
+      "tolerance_percent": 10,
+      "voltage_rating_V": 10,
+      "dielectric": "X5R",
+      "operating_C": [
+        -55,
+        85
+      ],
+      "size_max_mm": [
+        0.63,
+        0.33,
+        0.33
+      ],
+      "graph_readings": [
+        {
+          "DC_V": 2,
+          "approximate_nF_interval": [
+            60,
+            75
+          ]
+        },
+        {
+          "DC_V": 4,
+          "approximate_nF_interval": [
+            35,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "mpn": "C0603X5R1E104K030BB",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1E104K030BB",
+      "nominal_nF": 100,
+      "tolerance_percent": 10,
+      "voltage_rating_V": 25,
+      "dielectric": "X5R",
+      "operating_C": [
+        -55,
+        85
+      ],
+      "size_max_mm": [
+        0.63,
+        0.33,
+        0.33
+      ],
+      "graph_readings": [
+        {
+          "DC_V": 5,
+          "approximate_nF_interval": [
+            40,
+            50
+          ]
+        },
+        {
+          "DC_V": 10,
+          "approximate_nF_interval": [
+            15,
+            25
+          ]
+        }
+      ]
+    }
+  ],
+  "graph_limitations": [
+    "Broad visually estimated intervals of the displayed typical/reference curve, not exported CSV.",
+    "Intervals express reading uncertainty only; they are not a tolerance envelope for manufactured parts.",
+    "Temperature, AC excitation, aging, lot spread and operating-frequency impedance are not qualified.",
+    "A voltage rating does not guarantee nominal capacitance at that voltage.",
+    "No scalar multiplication of nominal tolerance and X5R drift is presented as a guaranteed biased minimum."
+  ],
+  "minimum_effective_capacitance_guaranteed_nF": null,
+  "electrical_qualified": false,
+  "Murata_status": "GRM033R61A104KE15 remains unevaluated for DC bias. SimSurfing requires license acceptance; not accepted. Do not reuse either TDK curve for Murata."
+}

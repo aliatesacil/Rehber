@@ -1,0 +1,48 @@
+{
+  "status": "UNMEASURED scenarios, no runtime promise",
+  "capacity_mAh_assumed_not_sourced": 300,
+  "usable_fraction": 0.8,
+  "currents": "At battery terminals including regulators; mutually exclusive states. Navigation paused during capture/audio. No new hardware/firmware measurement.",
+  "scenarios": [
+    {
+      "scenario": "occasional_navigation",
+      "assumed_idle_mA": 1.5,
+      "assumed_navigation_mA": 25,
+      "navigation_h_day": 2,
+      "ocr_count_day": 10,
+      "assumed_ocr_mA": 450,
+      "ocr_seconds_each": 30,
+      "audio_seconds_each": 20,
+      "assumed_audio_mA": 60,
+      "daily_mAh": 123.62,
+      "illustrative_hours": 46.6
+    },
+    {
+      "scenario": "heavy_use",
+      "assumed_idle_mA": 3,
+      "assumed_navigation_mA": 60,
+      "navigation_h_day": 4,
+      "ocr_count_day": 20,
+      "assumed_ocr_mA": 700,
+      "ocr_seconds_each": 60,
+      "audio_seconds_each": 20,
+      "assumed_audio_mA": 60,
+      "daily_mAh": 538.67,
+      "illustrative_hours": 10.7
+    },
+    {
+      "scenario": "continuous_navigation",
+      "assumed_idle_mA": 1.5,
+      "assumed_navigation_mA": 35,
+      "navigation_h_day": 24,
+      "ocr_count_day": 0,
+      "assumed_ocr_mA": 0,
+      "ocr_seconds_each": 0,
+      "audio_seconds_each": 0,
+      "assumed_audio_mA": 0,
+      "daily_mAh": 840.0,
+      "illustrative_hours": 6.9
+    }
+  ],
+  "peak_current_warning": "Average budget does not establish LTE peak-current delivery, voltage droop, battery protection or thermal behavior."
+}

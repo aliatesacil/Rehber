@@ -1,0 +1,502 @@
+{
+  "status": "NATIVE_ESCAPE_CHECKED",
+  "body_target_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "product_components": 1,
+  "diagnostic_port_footprints": 21,
+  "connected_pads": 21,
+  "microvias": 6,
+  "outer_port_through_vias": 6,
+  "tracks": 25,
+  "copper_layers": 6,
+  "nominal_board_thickness_mm": 0.6,
+  "track_width_mm": 0.1,
+  "microvia_pad_mm": 0.25,
+  "microvia_hole_mm": 0.1,
+  "annular_ring_mm": 0.075,
+  "layers": [
+    "F.Cu",
+    "In1.Cu"
+  ],
+  "DRC_violations": 0,
+  "unconnected": 2,
+  "native_connectivity": [
+    {
+      "pad": "A1",
+      "net": "IOX_RESET_N",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "A2",
+      "net": "MCU_3V3",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "A3",
+      "net": "MCU_3V3",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "A4",
+      "net": "PWR_SCL",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "A5",
+      "net": "GND",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "B1",
+      "net": "CAM_IO_EN",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "B3",
+      "net": "IOX_INT_N",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 3
+    },
+    {
+      "pad": "B4",
+      "net": "PWR_SDA",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 4
+    },
+    {
+      "pad": "B5",
+      "net": "NRF_GPIO_PG",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "C1",
+      "net": "CAM_CORE_EN",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "C2",
+      "net": "CAM_PWDN_CMD",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 3
+    },
+    {
+      "pad": "C3",
+      "net": "CAM_ANALOG_EN",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 4
+    },
+    {
+      "pad": "C5",
+      "net": "CHG_STAT",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "D1",
+      "net": "CAM_RESET_N_CMD",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "D2",
+      "net": "NRF_UART_OE",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 4
+    },
+    {
+      "pad": "D4",
+      "net": "CHG_INT",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 4
+    },
+    {
+      "pad": "D5",
+      "net": "NRF_FLOW_OE",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "E1",
+      "net": "NRF_GPIO_REQ",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "E2",
+      "net": "AMP_EN",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "E3",
+      "net": "GND",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    },
+    {
+      "pad": "E4",
+      "net": "NRF_RESET_CMD",
+      "native_pad_via_track_path": true,
+      "port_native_path": true,
+      "reachable_copper_items": 1
+    }
+  ],
+  "routes": [
+    {
+      "pad": "A1",
+      "net": "IOX_RESET_N",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -0.8,
+        -2
+      ],
+      "track_uuids": [
+        "b3b7df55-780a-49fb-b346-bc7b6b13a8f5"
+      ],
+      "microvia": false,
+      "port_reference": "P_A1"
+    },
+    {
+      "pad": "A2",
+      "net": "MCU_3V3",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -0.4,
+        -2
+      ],
+      "track_uuids": [
+        "8bfef0a7-c3c3-494f-a8a6-032c0a92a5c5"
+      ],
+      "microvia": false,
+      "port_reference": "P_A2"
+    },
+    {
+      "pad": "A3",
+      "net": "MCU_3V3",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        0.0,
+        -2
+      ],
+      "track_uuids": [
+        "e501d20c-01df-4452-bfcd-2c0b0096ec61"
+      ],
+      "microvia": false,
+      "port_reference": "P_A3"
+    },
+    {
+      "pad": "A4",
+      "net": "PWR_SCL",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        0.4,
+        -2
+      ],
+      "track_uuids": [
+        "de60cbf8-c47b-4446-a891-f44821db951c"
+      ],
+      "microvia": false,
+      "port_reference": "P_A4"
+    },
+    {
+      "pad": "A5",
+      "net": "GND",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        0.8,
+        -2
+      ],
+      "track_uuids": [
+        "d5bdd77f-596f-413f-bd58-09222bb77107"
+      ],
+      "microvia": false,
+      "port_reference": "P_A5"
+    },
+    {
+      "pad": "B1",
+      "net": "CAM_IO_EN",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -2,
+        -0.4
+      ],
+      "track_uuids": [
+        "f4e4250c-7ee1-468e-bba3-cd58b4ca23cc"
+      ],
+      "microvia": false,
+      "port_reference": "P_B1"
+    },
+    {
+      "pad": "B3",
+      "net": "IOX_INT_N",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        0,
+        -3
+      ],
+      "track_uuids": [
+        "ab21bbae-ff1d-4c69-b052-cf86341026da"
+      ],
+      "microvia": true,
+      "port_reference": "P_B3"
+    },
+    {
+      "pad": "B4",
+      "net": "PWR_SDA",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        3,
+        -1.1
+      ],
+      "track_uuids": [
+        "7519276b-57b3-4dbb-b40a-c42c5a0f9125",
+        "082259f2-50b7-4708-9bdd-9c9dd78c2deb"
+      ],
+      "microvia": true,
+      "port_reference": "P_B4"
+    },
+    {
+      "pad": "B5",
+      "net": "NRF_GPIO_PG",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        2,
+        -0.4
+      ],
+      "track_uuids": [
+        "43f82edb-62c8-4150-8c73-58fec58a5e82"
+      ],
+      "microvia": false,
+      "port_reference": "P_B5"
+    },
+    {
+      "pad": "C1",
+      "net": "CAM_CORE_EN",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -2,
+        0.0
+      ],
+      "track_uuids": [
+        "c9c08e4d-6b88-4f78-9e2e-78fa4781badc"
+      ],
+      "microvia": false,
+      "port_reference": "P_C1"
+    },
+    {
+      "pad": "C2",
+      "net": "CAM_PWDN_CMD",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        -3,
+        0
+      ],
+      "track_uuids": [
+        "335ff208-d592-43a2-8ed9-e5ac2741c060"
+      ],
+      "microvia": true,
+      "port_reference": "P_C2"
+    },
+    {
+      "pad": "C3",
+      "net": "CAM_ANALOG_EN",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        3,
+        0.8
+      ],
+      "track_uuids": [
+        "17926289-39cb-4570-89e6-42e23dd96ad2",
+        "9f0a43ac-7bf2-4a9b-bee2-734717c6f619"
+      ],
+      "microvia": true,
+      "port_reference": "P_C3"
+    },
+    {
+      "pad": "C5",
+      "net": "CHG_STAT",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        2,
+        0.0
+      ],
+      "track_uuids": [
+        "620608a1-aa03-44d4-b0fc-17223560a0d5"
+      ],
+      "microvia": false,
+      "port_reference": "P_C5"
+    },
+    {
+      "pad": "D1",
+      "net": "CAM_RESET_N_CMD",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -2,
+        0.4
+      ],
+      "track_uuids": [
+        "dc47f1da-8d0e-40aa-9187-caa54b376db6"
+      ],
+      "microvia": false,
+      "port_reference": "P_D1"
+    },
+    {
+      "pad": "D2",
+      "net": "NRF_UART_OE",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        -0.9,
+        3
+      ],
+      "track_uuids": [
+        "b35b549e-77c5-4fa1-bde0-996c1315d767",
+        "ce20d18a-8f55-44f1-b2ab-82239de24031"
+      ],
+      "microvia": true,
+      "port_reference": "P_D2"
+    },
+    {
+      "pad": "D4",
+      "net": "CHG_INT",
+      "layer": "In1.Cu",
+      "end_relative_mm": [
+        0.9,
+        3
+      ],
+      "track_uuids": [
+        "2cb1d5f0-f787-4e3b-96d7-88785fe436d1",
+        "00ac4bb0-17c9-4755-b5c6-e6b66386214d"
+      ],
+      "microvia": true,
+      "port_reference": "P_D4"
+    },
+    {
+      "pad": "D5",
+      "net": "NRF_FLOW_OE",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        2,
+        0.4
+      ],
+      "track_uuids": [
+        "f08fbc78-8769-4347-8007-847f37220e13"
+      ],
+      "microvia": false,
+      "port_reference": "P_D5"
+    },
+    {
+      "pad": "E1",
+      "net": "NRF_GPIO_REQ",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -0.8,
+        2
+      ],
+      "track_uuids": [
+        "d3bd41dd-72a6-465a-8186-9710a523ac80"
+      ],
+      "microvia": false,
+      "port_reference": "P_E1"
+    },
+    {
+      "pad": "E2",
+      "net": "AMP_EN",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        -0.4,
+        2
+      ],
+      "track_uuids": [
+        "ba92de7c-d880-4c9d-9225-a5bf371e1540"
+      ],
+      "microvia": false,
+      "port_reference": "P_E2"
+    },
+    {
+      "pad": "E3",
+      "net": "GND",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        0.0,
+        2
+      ],
+      "track_uuids": [
+        "5ee7e5fe-42ca-4b9c-925c-7d2d40fd381c"
+      ],
+      "microvia": false,
+      "port_reference": "P_E3"
+    },
+    {
+      "pad": "E4",
+      "net": "NRF_RESET_CMD",
+      "layer": "F.Cu",
+      "end_relative_mm": [
+        0.4,
+        2
+      ],
+      "track_uuids": [
+        "c4ab185f-12ec-420b-b597-db097fcf0a2e"
+      ],
+      "microvia": false,
+      "port_reference": "P_E4"
+    }
+  ],
+  "default_track_and_other_component_clearance_unchanged": true,
+  "required_max_outer_dielectric_mm": 0.1,
+  "stackup_qualified": false,
+  "filled_capped_via_in_pad_required": true,
+  "fabricator_accepted": false,
+  "firmware_changed": false,
+  "active_board_changed": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "scope": "All21 assigned pads have local escape paths and separate diagnostic routing ports; six inner signal pads use F-to-In1 laser microvias plus external through-via ports. Supply/GND pairs are not joined, capacitors/full circuit absent. Ports are not product connectors.0.6mm stackup not yet authored/approved.",
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-compact-io/compact-io-review.kicad_pcb": "ed35f63dcbaa3e3fa7af848e4b3ec1432f2091175ad747c27bba03f094193e56",
+    "hardware/v10/research/nrf9151-compact-io/compact-io-review.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-compact-io/review.json": "b0169e869823e63086c62d6dcb265f64c961a7df9b73a6a780d94dd6ab771d02",
+    "scripts/build_v11_compact_io_escape.py": "7046c3f5c6827769f34c566e2bb14a4e53ee05512575c8daf6316df54f6cd8eb"
+  },
+  "sources": [
+    {
+      "url": "https://jlcpcb.com/help/article/hdi-pcb-capabilities-faq",
+      "updated": "2026-09-07",
+      "basis": "0.1mm laser holes;filled planarized blind vias;ring>=0.075mm;hole-edge spacing>=0.24mm;AR<=1:1. Exact0.6mm stackup/0.08mm mask bridge not accepted."
+    },
+    {
+      "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+      "basis": "isMicroVia,memberOfGroup,annular_width,clearance and hole_clearance rules."
+    }
+  ]
+}

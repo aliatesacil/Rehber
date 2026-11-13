@@ -1,0 +1,148 @@
+{
+  "part": "DFE252012F-R47M=P2",
+  "source": {
+    "date": "2026-10-04",
+    "part": "DFE252012F-R47M=P2",
+    "reference_url": "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0017_PDF_INDUCTOR",
+    "revision": "J(E)TE243A-0017D-01",
+    "pdf_sha256": "3765c42afd2f36eae8d7b14ba8272dd4a287a937ab7b6e2e8daa0ed75df780cc",
+    "visual_review_pages": [
+      1,
+      2,
+      5
+    ],
+    "text_review_pages": [
+      7
+    ],
+    "nominal_body_mm": [
+      2.5,
+      2.0
+    ],
+    "body_tolerance_mm": 0.2,
+    "maximum_height_mm": 1.2,
+    "land_pad_mm": [
+      0.8,
+      2.0
+    ],
+    "land_gap_mm": 1.2,
+    "land_outer_span_mm": 2.8,
+    "L_uH": 0.47,
+    "L_tolerance_percent": 20,
+    "DCR_max_mohm": 23,
+    "Isat_30pct_A": 6.7,
+    "Itemp_40C_A": 4.9,
+    "thermal_test_board_layers": 6,
+    "mass_typ_g": 0.0331,
+    "source_scope": "Manufacturer reference specifications; not end-product qualification",
+    "acquisition": "Downloaded original manufacturer PDF to /tmp; browser redirect failed, direct authorized download succeeded."
+  },
+  "scenarios": [
+    {
+      "name": "nominal",
+      "Vin_V": 3.3,
+      "Vout_V": 3.9329999999999994,
+      "efficiency_assumed": 0.9,
+      "frequency_assumed_Hz": 2000000.0,
+      "L_assumed_H": 4.7e-07,
+      "average_A": 2.648484848484848,
+      "peak_A": 2.93099616841279,
+      "rms_A": 2.653502630100377,
+      "required_Isat_with_20pct_margin_A": 3.5171954020953478,
+      "Isat_6p7A_screen_pass": true,
+      "DC_copper_loss_reference_W": 0.16194475278284118,
+      "measured": false
+    },
+    {
+      "name": "tolerance_and_30pct_drop",
+      "Vin_V": 3.3,
+      "Vout_V": 3.9329999999999994,
+      "efficiency_assumed": 0.85,
+      "frequency_assumed_Hz": 2000000.0,
+      "L_assumed_H": 2.6320000000000003e-07,
+      "average_A": 2.80427807486631,
+      "peak_A": 3.3087625747376346,
+      "rms_A": 2.8193634727326966,
+      "required_Isat_with_20pct_margin_A": 3.9705150896851613,
+      "Isat_6p7A_screen_pass": true,
+      "DC_copper_loss_reference_W": 0.18282263900172552,
+      "measured": false
+    },
+    {
+      "name": "lower_frequency_sensitivity",
+      "Vin_V": 3.1,
+      "Vout_V": 3.9329999999999994,
+      "efficiency_assumed": 0.8,
+      "frequency_assumed_Hz": 1500000.0,
+      "L_assumed_H": 2.6320000000000003e-07,
+      "average_A": 3.1717741935483863,
+      "peak_A": 4.003299764593894,
+      "rms_A": 3.2079011507984005,
+      "required_Isat_with_20pct_margin_A": 4.803959717512673,
+      "Isat_6p7A_screen_pass": true,
+      "DC_copper_loss_reference_W": 0.23668448524575514,
+      "measured": false
+    },
+    {
+      "name": "low_input_sensitivity",
+      "Vin_V": 2.5,
+      "Vout_V": 3.9329999999999994,
+      "efficiency_assumed": 0.8,
+      "frequency_assumed_Hz": 1500000.0,
+      "L_assumed_H": 2.6320000000000003e-07,
+      "average_A": 3.9329999999999994,
+      "peak_A": 5.08659964305872,
+      "rms_A": 3.9889956604165078,
+      "required_Isat_with_20pct_margin_A": 6.103919571670463,
+      "Isat_6p7A_screen_pass": true,
+      "DC_copper_loss_reference_W": 0.3659779867128998,
+      "measured": false
+    },
+    {
+      "name": "converter_input_floor_sensitivity",
+      "Vin_V": 2.2,
+      "Vout_V": 3.9329999999999994,
+      "efficiency_assumed": 0.8,
+      "frequency_assumed_Hz": 1500000.0,
+      "L_assumed_H": 2.6320000000000003e-07,
+      "average_A": 4.46931818181818,
+      "peak_A": 5.697012249962124,
+      "rms_A": 4.525175788701382,
+      "required_Isat_with_20pct_margin_A": 6.836414699954548,
+      "Isat_6p7A_screen_pass": false,
+      "DC_copper_loss_reference_W": 0.4709759661289311,
+      "measured": false
+    }
+  ],
+  "converter_recommended_L_nH": [
+    390,
+    560
+  ],
+  "zero_bias_tolerance_interval_nH": [
+    376,
+    564
+  ],
+  "nominal_matches_recommendation_but_full_tolerance_and_bias_not_qualified": true,
+  "boost_current_limit_max_A_at_TI_test_condition": 6.5,
+  "inductor_30pct_rating_exceeds_fault_current_limit": true,
+  "nominal_rating_margin_above_6p5A_A": 0.2,
+  "margin_is_not_fault_qualification": true,
+  "decision": "CONDITIONAL_CANDIDATE; Four assumed load scenarios pass Isat margin screen; the2.2V converter-input-floor sensitivity fails. Physical stability, thermal, transients and fault conditions remain unqualified.",
+  "limitations": [
+    "Frequencies, efficiencies and DC inductance reductions are assumptions, not guaranteed corners.",
+    "6.7A at30% inductance reduction is only0.2A above the TI6.5A max boost current limit; no temperature/overshoot margin or sustained fault handling is demonstrated.",
+    "Nominal0.47uH +/-20% already spans376..564nH; TI390..560nH interpretation and effective-L stability unresolved for old and new parts.",
+    "DC copper loss excludes AC/core losses; manufacturer4.9A thermal figure applies to its6layer test board, not this wearable.",
+    "Rated DC current is the smaller of Isat and thermal ratings, not6.7A continuous at arbitrary temperature.",
+    "Full power routing and mechanical thermal behavior remain open."
+  ],
+  "TI_source": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps63810.pdf",
+    "revision": "SLVSEK4C",
+    "sha256": "0f96fceae24087f6c6c696aeab27876c0479d3bf968b813d998d6a8ab5271559",
+    "pages_reviewed": [
+      4,
+      5,
+      26
+    ]
+  }
+}

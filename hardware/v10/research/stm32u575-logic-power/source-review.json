@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-23",
+  "component": "hardware/v10/research/health-logic-power/README.md",
+  "current_hardware": "hardware/v10/research/wrist-vitals/rail-sense/rehber-v22-health-sense.kicad_pro",
+  "application_bound": true,
+  "measured_profile_supplied": false,
+  "trusted_profile_contract_not_authentication_or_physical_proof": true,
+  "host_VDDA_proof_age_ms": 75,
+  "host_VDDA_proof_survives_health_GPIO_epoch_change_but_not_ADC_failure": true,
+  "post_GPIO_change_health_rail_scans_still_required": true,
+  "manual_ADC_and_sequence_ADC_use_same_monitor": true,
+  "STOP_defers_normal_health_lease_release_to_sequence": true,
+  "source_supply_fault_can_remove_lease_externally_never_claimed_verified": true,
+  "motion_grant_uses_LogicPowerSequence_ready_in_actual_ARM": true,
+  "logic_and_OE_positive_requests_only_LED_and_hub_reset_release_remain_LOW": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "firmware/health/LogicPowerSequence.h": "a2c4f1649be5a2757399ddeef931a33e9362de9941747bfd1deec72531053356",
+    "hardware/v10/research/wrist-vitals/rail-sense/netlist.xml": "dec482b31d87502834804ca0c433cab60e5376f5234a4495f750a6ab96b62144"
+  }
+}

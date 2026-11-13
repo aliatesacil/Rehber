@@ -1,0 +1,158 @@
+{
+  "status": "CONDITIONAL_XY_COLUMN_AND_CATALOG_HEIGHT_STUDY_ONLY",
+  "parent_board_sha256": "9a1747394519c32691c615b95d126a16a359a089dac5bbabdcca282efc84dccd",
+  "script_sha256": "87783ab17a5b9e80666656775d9fdf9923457e19c7506ca26225fd177d3e7c4a",
+  "0603_library_source": "hardware/v10/research/vdd-filter-route/project-libraries/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+  "0603_library_sha256": "6817e127719273e03bb0a41f8d885aaa677ba6bbce6ee8292b2f18223e2ec419",
+  "body_limit_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "battery_servo_closed_camera_all_in_main_body": true,
+  "native_board_modified": false,
+  "candidate_is_routed": false,
+  "courtyards_mm": {
+    "U901_shifted": [
+      26.300000000000004,
+      5.650000000000006,
+      38.99999999999999,
+      17.349999999999994
+    ],
+    "C904_existing": [
+      23.665000000000006,
+      9.265,
+      25.534999999999997,
+      10.235
+    ],
+    "C903_22uF_proposal": [
+      24.690000000000005,
+      10.335000000000004,
+      26.199999999999996,
+      13.344999999999995
+    ],
+    "C934_22uF_proposal": [
+      24.690000000000005,
+      13.445000000000004,
+      26.199999999999996,
+      16.454999999999995
+    ],
+    "FB901_vertical_proposal": [
+      24.720000000000006,
+      6.025,
+      26.169999999999995,
+      8.775
+    ]
+  },
+  "pair_gaps": [
+    {
+      "a": "U901_shifted",
+      "b": "C904_existing",
+      "gap_mm": 0.7650000000000078,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "U901_shifted",
+      "b": "C903_22uF_proposal",
+      "gap_mm": 0.10000000000000851,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "U901_shifted",
+      "b": "C934_22uF_proposal",
+      "gap_mm": 0.10000000000000851,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "U901_shifted",
+      "b": "FB901_vertical_proposal",
+      "gap_mm": 0.13000000000000966,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C904_existing",
+      "b": "C903_22uF_proposal",
+      "gap_mm": 0.10000000000000497,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C904_existing",
+      "b": "C934_22uF_proposal",
+      "gap_mm": 3.210000000000004,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C904_existing",
+      "b": "FB901_vertical_proposal",
+      "gap_mm": 0.4900000000000001,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C903_22uF_proposal",
+      "b": "C934_22uF_proposal",
+      "gap_mm": 0.10000000000000853,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C903_22uF_proposal",
+      "b": "FB901_vertical_proposal",
+      "gap_mm": 1.5600000000000038,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C934_22uF_proposal",
+      "b": "FB901_vertical_proposal",
+      "gap_mm": 4.6700000000000035,
+      "overlap_mm2": 0.0
+    }
+  ],
+  "foreign_B_courtyard_overlaps": [],
+  "existing_F_servo_shadow_mm2": {
+    "C903": 4.140000000000006,
+    "FB901": 3.217499999999985
+  },
+  "U901_required_shift_mm": [
+    0.65,
+    0
+  ],
+  "RF_thermal_vias_zones_and_VDD_route_must_follow_shift": true,
+  "47uF_0805_reference_height_max_mm": 1.45,
+  "47uF_calculated_gap_to_existing_RF_insulation_mm": -0.010000000000000009,
+  "22uF_0603_reference_part": "GRM188R61A226ME15D",
+  "22uF_reference_dimensions_upper_mm": [
+    1.8,
+    1.0,
+    1.0
+  ],
+  "22uF_calculated_gap_to_existing_RF_insulation_mm": 0.43999999999999995,
+  "solder_height_project_allowance_mm": 0.15,
+  "XY_each_part_and_pocket_project_allowance_mm": 0.04,
+  "proposed_pocket_left_mm": 24.75,
+  "cap_body_left_gap_with_project_XY_allowances_mm": 0.11500000000000199,
+  "left_bond_flange_before_after_mm": [
+    2.0,
+    1.75
+  ],
+  "additional_rectangular_pocket_cut_area_mm2": 3.25,
+  "bond_corner_shape_strength_and_sealing_NOT_verified": true,
+  "two22_nominal_total_uF": 44,
+  "two22_tolerance_only_interval_uF": [
+    35.2,
+    52.8
+  ],
+  "old47_tolerance_only_interval_uF": [
+    37.6,
+    56.4
+  ],
+  "nominal_tolerance_overlap_is_NOT_electrical_equivalence": true,
+  "DC_bias_ESR_temperature_aging_supply_impedance_NOT_verified": true,
+  "ferrite_height_MPN_and_mount_NOT_verified": true,
+  "full_fit_mass_runtime_safe_motion_health_and_fabrication_NOT_verified": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "sources": [
+    "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R61A226ME15-02A.pdf",
+    "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A476ME15-01A.pdf",
+    "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/vdd.html"
+  ]
+}

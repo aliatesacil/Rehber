@@ -1,0 +1,181 @@
+{
+  "status": "DAUGHTER_NATIVE_ROUTES_CREATED_PENDING_INDEPENDENT_DRC_AND_GRAPH_ACCEPTANCE",
+  "routes": [
+    {
+      "net": "SIM_1V8",
+      "target": "R923.1",
+      "search_visited": 30604,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 242
+    },
+    {
+      "net": "SIM_1V8",
+      "target": "U910.8",
+      "search_visited": 117952,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 494
+    },
+    {
+      "net": "SIM_1V8",
+      "target": "C933.1",
+      "search_visited": 57685,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 508
+    },
+    {
+      "net": "SIM_1V8",
+      "target": "C908.1",
+      "search_visited": 131549,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 511
+    },
+    {
+      "net": "ESIM_CLK",
+      "target": "C932.1",
+      "search_visited": 15055,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 172
+    },
+    {
+      "net": "ESIM_CLK",
+      "target": "U910.6",
+      "search_visited": 164750,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 461
+    },
+    {
+      "net": "ESIM_IO",
+      "target": "C931.1",
+      "search_visited": 9697,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 130
+    },
+    {
+      "net": "ESIM_IO",
+      "target": "R923.2",
+      "search_visited": 9005,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 176
+    },
+    {
+      "net": "ESIM_IO",
+      "target": "U910.3",
+      "search_visited": 2144,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 141
+    },
+    {
+      "net": "ESIM_RST",
+      "target": "C930.1",
+      "search_visited": 16219,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 207
+    },
+    {
+      "net": "ESIM_RST",
+      "target": "U910.7",
+      "search_visited": 108450,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 398
+    },
+    {
+      "net": "GND",
+      "target": "return_4",
+      "search_visited": 32,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 33
+    },
+    {
+      "net": "GND",
+      "target": "C930.2",
+      "search_visited": 310,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 42
+    },
+    {
+      "net": "GND",
+      "target": "return_6",
+      "search_visited": 64,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 65
+    },
+    {
+      "net": "GND",
+      "target": "C931.2",
+      "search_visited": 902,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 88
+    },
+    {
+      "net": "GND",
+      "target": "C932.2",
+      "search_visited": 13752,
+      "own_pad_via_fallback_used": true,
+      "grid_steps": 121
+    },
+    {
+      "net": "GND",
+      "target": "return_8",
+      "search_visited": 96,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 97
+    },
+    {
+      "net": "GND",
+      "target": "U910.1",
+      "search_visited": 3301,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 200
+    },
+    {
+      "net": "GND",
+      "target": "C908.2",
+      "search_visited": 177125,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 535
+    },
+    {
+      "net": "GND",
+      "target": "C933.2",
+      "search_visited": 181699,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 550
+    }
+  ],
+  "route_order": [
+    "SIM_1V8",
+    "ESIM_CLK",
+    "ESIM_IO",
+    "ESIM_RST",
+    "GND"
+  ],
+  "track_via_count": 348,
+  "via_in_pad_or_pad_close_cases": [
+    {
+      "net": "GND",
+      "location_mm": [
+        0.775,
+        5.125
+      ],
+      "filled_capped_process_qualification_required": true
+    }
+  ],
+  "filled_capped_via_process_qualified": false,
+  "grid_mm": 0.025,
+  "through_via_diameter_drill_mm": [
+    0.5,
+    0.3
+  ],
+  "signal_power_width_mm": [
+    0.15,
+    0.2
+  ],
+  "native_clearance_mm": 0.2,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/route_vertical_esim.py": "10c850e7f60b81e1f24702c136bc5c16891ecd86a491362e0404cf3f8f95d02c",
+    "scripts/kicad_sheet_writer.py": "41b1e2e6a824ac3a6177ac2ab323c746441234cc5ef53d0513411aff7f12ad9f",
+    "hardware/v10/research/vertical-esim/card/unrouted.kicad_pcb": "bf60acd1cd602f7c804dbb2f04d4e1eb5e59ed1fafac2a612367d14531499fd8"
+  }
+}

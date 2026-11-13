@@ -1,0 +1,42 @@
+{
+  "accessed": "2026-10-07",
+  "Arduino": "3.3.2",
+  "IDF_binary": "idf-release_v5.5-07e9bf49-v1",
+  "local_pinned_files_sha256": {
+    "/tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/cores/esp32/esp32-hal-cpu.c": "c8694deed685dfbe146460e156395d2bd7b3133c09533077c83d9baaebed7f27",
+    "/tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/cores/esp32/esp32-hal-misc.c": "032063b739be84ef3d2e72b935158591e0f0895bda12aea61803930311d77b5d",
+    "/tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/cores/esp32/HWCDC.h": "0c1f3968eb7d4d39a7575b6f3b6aee843eced7ed0afac05f5a7d27ecb47d9561",
+    "/tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/cores/esp32/HWCDC.cpp": "8238d208409ac8a9e74e5960360a5e59c4f2f85dc2339fd96442a62297d5ff45",
+    "/tmp/rehber-v03-tools/data/packages/esp32/tools/esp32-arduino-libs/idf-release_v5.5-07e9bf49-v1/esp32s3/qio_qspi/include/sdkconfig.h": "a84a23451a3b9965db8e43a05f944919d466ab475dabfd827041e43b47f3974e",
+    "/tmp/rehber-v03-tools/data/packages/esp32/tools/esp32-arduino-libs/idf-release_v5.5-07e9bf49-v1/esp32s3/include/hal/esp32s3/include/hal/clk_tree_ll.h": "df215658b1538ce20fb37799d2dbd560a6b291d993ab8cc2128ecfab326567c4",
+    "/tmp/rehber-v03-tools/data/packages/esp32/tools/esp32-arduino-libs/idf-release_v5.5-07e9bf49-v1/esp32s3/include/soc/esp32s3/include/soc/clk_tree_defs.h": "03f8e38c8816a2306773235bc6687323c9f7a7c4143794e01f87754b7add35de",
+    "/tmp/rehber-v03-tools/data/packages/esp32/tools/esp32-arduino-libs/idf-release_v5.5-07e9bf49-v1/esp32s3/include/esp_driver_usb_serial_jtag/include/driver/usb_serial_jtag.h": "88e03e1650895708da6844ab0c1409bc717ac3c0e775cef2e3e3531e67558b50",
+    "/tmp/rehber-v03-tools/data/packages/esp32/tools/esp32-arduino-libs/idf-release_v5.5-07e9bf49-v1/esp32s3/include/esp_hw_support/include/esp_sleep.h": "6a6dbac894c67beb2d3c536fccd7037dbc3074625c219a4565f8c4b972f2de13"
+  },
+  "primary_urls": [
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-guides/usb-serial-jtag-console.html",
+      "finding": "Manual light sleep can interrupt USB CDC and may require physical reconnect; not enabled."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/espressif/esp-idf/v5.5/components/esp_hw_support/port/esp32s3/rtc_clk.c",
+      "finding": "Tagged v5.5 S3 uses480MHzPLL for80/240CPU. Corroborates pinned local API; not claimed exact binary commit source."
+    }
+  ],
+  "pinned_config": {
+    "PM_ENABLE": false,
+    "FREERTOS_USE_TICKLESS_IDLE": false,
+    "FREERTOS_HZ": 1000,
+    "ESP_TIMER_IMPL_SYSTIMER": true,
+    "FREERTOS_SYSTICK_USES_SYSTIMER": true,
+    "flash_MHz": 80,
+    "PSRAM_MHz": 80
+  },
+  "hardware_USB_VBUS_sense": false,
+  "CPU_IDLE_MHz": 80,
+  "CPU_ACTIVE_MHz": 240,
+  "APB_Hz": 80000000,
+  "light_sleep_enabled": false,
+  "measured_current_mA": null,
+  "measured_runtime_hours": null
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-04",
+  "scope": "GNSS UTC/session holdover and modem RTC write/readback integrated into READ and existing native TLS uploader; simulated tests and target builds only",
+  "utc_holdover_limit_ms": 300000,
+  "minimum_cache_headroom_ms": 60000,
+  "READ_clock_acquisition_limit_ms": 120000,
+  "modem_time_readback_tolerance_ms": 2000,
+  "CTZU_query_before_persistent_write": true,
+  "CTZU_verified_zero": true,
+  "CCLK_written_UTC_and_readback_required": true,
+  "TLS_and_JPEG_follow_clock_confirmation": true,
+  "GPS_stopped_before_camera_modem": true,
+  "STOP_clears_clock_and_stops_GPS": true,
+  "tests": {
+    "session_clock": 23,
+    "libc_AT_date_encodings": 36525,
+    "READ": 50,
+    "cellular": 212,
+    "GNSS_UTC": 40
+  },
+  "target_profiles": [
+    "4MB default",
+    "PICO1-N8R2 8MB/Quad2MB"
+  ],
+  "synthetic_APN_OCR_build": true,
+  "physical_test": false,
+  "GNSS_clock_cryptographically_authenticated": false,
+  "long_term_holdover_qualified": false,
+  "CA_provisioning_implemented": false,
+  "full_goal_complete": false,
+  "primary_source": "https://quectel.com/content/uploads/2024/02/Quectel_EG800Q-EUEG915Q-NA_AT_Commands_Manual_V1.0.pdf",
+  "source_sections": [
+    "6.6 CTZU",
+    "10.2 CCLK"
+  ],
+  "source_sha256": {
+    "firmware/RehberV10/SessionUtcClock.h": "67097de82651b4e627570cd66254b58276d5cf5ed87ed31007daf1c99f3f90a2",
+    "firmware/RehberV10/CellularOcrUpload.h": "dcef0b9cc10c8d7d7061fe658981f2e7734971b138b05bcdf58f89009747eb15",
+    "firmware/RehberV10/ReadSession.h": "87b76ed504512b9b48ee1a28eceed198f04d556f228d739291a40e7fa31c1885",
+    "firmware/RehberV10/RehberV10.ino": "812808647287e42d50f2f43e4d100808d2f519717e9948e8c4650f0596e3c465",
+    "firmware/RehberV10/MODEM_CLOCK.md": "a963dc91907e04e5825b19e2210f40b6add313d34ce53b9b78d10bb3ce2f326c",
+    "tests/session_utc_clock_v10_test.cpp": "c5ea036eee8f385ea4a94f65ec8142c365e3f766da61420d9d76425a0b401f60",
+    "tests/cellular_ocr_v10_test.cpp": "414ee1c2ee7b1bf76c972f08028e06490d6e127a402069a0b970e168bd83fa4c",
+    "tests/read_session_v10_test.cpp": "bd3822b02712e8ade5df69ba1d0eff23d87d82664dc1a53684f42bb3cf61c2ec",
+    "scripts/build_v10_firmware.sh": "8f7b4d586d9f953f741f1effb3e19215d9bd6aa032ff8d5fd38e694fd58c8043",
+    "scripts/build_v11_pico1_firmware.py": "a84ff16f23897a87d4b91c7fc03544beaa362e87f8de23463995880b27f39d82",
+    "scripts/check_v10_pdp_target.sh": "bfb6c505d74eec084772e1639cca20c3645229d02c872601fff35122dd9506ca",
+    "hardware/v10/electrical/reports/session-utc-clock-test.txt": "457bfa04585c46c35eb308bfa5f39259f6cd602996f38330af1165efc20ad34e",
+    "hardware/v10/electrical/reports/cellular-ocr-test.txt": "6df56ed211a5d5a8fc9fec50b2545b6b3d3c2de79093ab03c745e66b24edab43",
+    "hardware/v10/electrical/reports/read-session-test.txt": "9570d1e372a85d5abe66eb39b65391af5925976e6fee4e8c6ff88698a1220c8a",
+    "hardware/v10/electrical/reports/gnss-utc-test.txt": "18fb8bb514339fbacffd5207d35368ccde7e5b5645c7dd2589332993e74ec369",
+    "hardware/v10/electrical/reports/target-build.json": "eb0c84c3c5bcebe5e2712e86adb5caaf762f857fc52e96a13aee23eb0acbc029",
+    "hardware/v10/electrical/reports/pdp-target-build.json": "69765d3e2f71fb2d85b16bc974c7ed3610ccfd51a4f4520d8860972706afc245",
+    "hardware/v10/research/pico1-candidate/firmware/reports/target-build.json": "c3c4d80d2c1e7460b07b193646d9a85aa2d0f1ce91fe6a85619d9cd610d17145"
+  }
+}

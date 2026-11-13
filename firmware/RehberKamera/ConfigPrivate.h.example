@@ -1,0 +1,9 @@
+#pragma once
+#define REHBER_APN "OPERATOR_SUPPLIED_APN"
+#define REHBER_URL "https://YOUR_SERVER/v1/read"
+#define REHBER_TOKEN "YOUR_RANDOM_DEVICE_TOKEN_AT_LEAST_32_CHARACTERS"
+// Full PEM root CA that validates YOUR_SERVER. Never use setInsecure().
+#define REHBER_ROOT_CA R"PEM(-----BEGIN CERTIFICATE-----
+REPLACE_WITH_REAL_CA
+-----END CERTIFICATE-----
+)PEM"

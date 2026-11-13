@@ -1,0 +1,34 @@
+"""Package the bounded motion binding review, preserving original source layout."""
+from pathlib import Path
+import hashlib,json,zipfile
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-motion-bus';F=R/'firmware/stm32/RehberU575MotionBus';D=R/'release/firmware/stm32u575-motion-bus'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+# Reject outdated build/test evidence rather than packaging unreviewed changes.
+for name in ['target-build-check.json','read-test-check.json','native-check.json']:
+ proof=json.loads((O/name).read_text())
+ for rel,h in {**proof.get('source_sha256',{}),**proof.get('artifacts',{})}.items():assert sha(R/rel)==h,rel
+frozen=[]
+for stage in ['stm32u575-vitals-pins','wrist-vitals/motion-sensor','lis2dw12-fifo-driver']:
+ proof=json.loads((R/'hardware/v10/research'/stage/'review-manifest.json').read_text())
+ for rel,h in proof['files'].items():assert sha(R/rel)==h,rel
+ frozen.append({'stage':stage,'files_unchanged':len(proof['files'])})
+files={p for p in F.rglob('*')if p.is_file()}|{p for p in D.iterdir()if p.is_file()}
+files|={p for p in O.rglob('*')if p.is_file()and p.name not in ['review-manifest.json','package-check.json']}
+files|={R/'firmware/health'/q for q in ['VitalReadingGate.h','Lis2dw12Fifo.h','MotionBusAccess.h']}
+files|={p for p in (R/'tests').glob('u575_motion_bus*test.cpp')}
+files|={R/'tests'/q for q in ['lis2dw12_fifo_test.cpp','u575_vitals_pins_regression_hooks.cpp','u575_nrf_host_fixture.h','u575_flash_fixture.h']}
+files|={p for p in (R/'tests/u575_lid_stubs').rglob('*')if p.is_file()}
+files|={R/'hardware/v10/research/stm32u575-lid-capture/synthetic-uxga.jpg',R/'hardware/current-requirements.json'}
+files|={R/'scripts'/q for q in ['build_u575_motion_bus.py','test_u575_motion_bus.py','check_u575_motion_bus_native.py','package_u575_motion_bus.py']}
+b=json.loads((O/'target-build-check.json').read_text());t=json.loads((O/'read-test-check.json').read_text())
+manifest={'stage':'stm32-motion-bus-FIFO-and-power-epoch-binding','binary_bytes':b['binary_bytes'],'tests_scopes':'mocked exhaustive register/value and register/length scans; fault/lifecycle/GPIO and inherited camera/lid/power/navigation regressions; not physical tests','mocked_scenarios_and_combinations':sum(q['scenarios']for q in t['tests']),'assertions':sum(q['assertions']for q in t['tests']),'motion_FIFO_HAL_application_poll_bound':True,'automatic_health_start':False,'health_logic_power_enable_implemented':False,'hub_host_feed_implemented':False,'physical_test':False,'production_ready':False,'goal_complete':False,'frozen_parent_manifests_verified':frozen,'files':{str(p.relative_to(R)):sha(p)for p in sorted(files)}}
+m=O/'review-manifest.json';m.write_text(json.dumps(manifest,indent=2)+'\n');files.add(m)
+z=R/'release/rehber-stm32-hareket-sensoru-baglantisi-inceleme.zip'
+with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as a:
+ for p in sorted(files):a.write(p,str(p.relative_to(R)))
+with zipfile.ZipFile(z)as a:
+ assert a.testzip()is None
+ assert set(a.namelist())=={str(p.relative_to(R))for p in files}
+ for p in files:assert hashlib.sha256(a.read(str(p.relative_to(R)))).hexdigest()==sha(p)
+check={'status':'PASS_BUILD_TEST_NATIVE_SOURCE_AND_ZIP_HASHES','ZIP':str(z.relative_to(R)),'zip_sha256':sha(z),'ZIP_files':len(files),'ZIP_bytes':z.stat().st_size,'manifest_files':len(manifest['files']),'frozen_parent_manifests_verified':frozen,'physical_test':False,'goal_complete':False}
+(O/'package-check.json').write_text(json.dumps(check,indent=2)+'\n');print(json.dumps(check))

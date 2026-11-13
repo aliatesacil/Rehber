@@ -1,0 +1,82 @@
+{
+  "accessed_date": "2026-10-03",
+  "sources": [
+    {
+      "part": "BQ25628",
+      "url": "https://www.ti.com/lit/ds/symlink/bq25628.pdf",
+      "revision": "SLUSEG4C February2025",
+      "section": "11.1",
+      "printed_page": 76,
+      "requirements": [
+        "Prioritize small PMID bypass then bulk capacitor; short same-layer PMID/GND path.",
+        "SYS,REGN,VBUS,BAT capacitors close; ground via arrays and internal ground return.",
+        "Inductor to SYS capacitors; wide inner-layer SW connection through multiple vias.",
+        "BTST capacitor on opposite PCB face; I2C away from SW."
+      ],
+      "implemented_in_this_study": [
+        "C25 nearer than C4;C25 positive/GND pad proximity",
+        "Grouped SYS/REGN/VBUS/BAT capacitors and inductor",
+        "C1 opposite U1"
+      ],
+      "not_implemented": [
+        "Actual wide copper and via arrays",
+        "Ground and SW paths,thermal and EMI qualification",
+        "SDA/SCL avoidance of noisy copper"
+      ]
+    },
+    {
+      "part": "TPS63811",
+      "url": "https://www.ti.com/lit/gpn/TPS63811",
+      "revision": "SLVSEK4C February2020",
+      "section": "11.1",
+      "printed_page": 34,
+      "requirements": [
+        "Input/output capacitors close,smallest bypass closest.",
+        "Short wide current paths;layer stack suitable for power and ground."
+      ],
+      "implemented_in_this_study": [
+        "L2,C8-C12 rigid group;C12 nearest output bypass"
+      ],
+      "not_implemented": [
+        "DSBGA escape and via process",
+        "Wide power copper,ground return and loop qualification"
+      ]
+    },
+    {
+      "part": "TPS22992",
+      "url": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+      "revision": "SLVSFT0A December2021",
+      "section": "12.1",
+      "printed_page": 20,
+      "requirements": [
+        "Keep input/output capacitors and traces short;wide VIN,VOUT,GND."
+      ],
+      "implemented_in_this_study": [
+        "C13/C18 grouped with U3;CT,QOD,EN passives included"
+      ],
+      "not_implemented": [
+        "Copper widths,ground return,pulse discharge and slew qualification"
+      ]
+    },
+    {
+      "part": "TPS62840",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62840.pdf",
+      "revision": "SLVSEC6D March2020",
+      "section": "11.1",
+      "printed_page": 28,
+      "requirements": [
+        "Input capacitor closest to VIN/GND;low-impedance ground and short wide power paths.",
+        "Sense output at output capacitor,away from SW/noise."
+      ],
+      "implemented_in_this_study": [
+        "U4,L3,C19-C21,R14 rigid group and pad proximity"
+      ],
+      "not_implemented": [
+        "VOS route to capacitor and separation from SW",
+        "Ground return,current paths,inductor core keepout and thermal qualification"
+      ]
+    }
+  ],
+  "all_numeric_XY_targets_are_design_choices": true,
+  "no_footprint_shrink_or_part_omission": true
+}

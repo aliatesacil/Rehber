@@ -1,0 +1,44 @@
+{
+  "status": "OPTICAL_STUDY_BOX_REQUIRES_PCB_AND_CASE_WINDOW_NOT_PLACED",
+  "study_box_mm": [
+    4,
+    33,
+    0,
+    19,
+    39,
+    3.5
+  ],
+  "results": [
+    {
+      "part": "pcb",
+      "intersection_mm3": 54.0
+    },
+    {
+      "part": "floor",
+      "intersection_mm3": 90.0
+    },
+    {
+      "part": "BAT",
+      "intersection_mm3": 0
+    },
+    {
+      "part": "camera",
+      "intersection_mm3": 0
+    },
+    {
+      "part": "servo",
+      "intersection_mm3": 0
+    }
+  ],
+  "mainPCB_aperture_or_rearchitecture_required": true,
+  "existing310_parts_not_removed": true,
+  "sensor_and_LED_PD_geometry_not_defined": true,
+  "other_parts_FPC_bypass_and_full3D_not_checked": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_wrist_optics_envelope.py": "c650b99d46cedd62553559abf9c13f8016d6f734045a40acbfdb2e828e72dab8",
+    "hardware/v10/research/wrist-vitals/optics-envelope/probe.scad": "b60c1ca408ed04f48e5b46d01c9b323608589284275db2da7f91aa39458c7e23",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8"
+  }
+}

@@ -1,0 +1,5 @@
+(version 1)
+# ONLY intra-footprint YFP pads. Other geometry retains0.2mm global rule.
+(rule "YFP internal source land spacing0.15mm"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1701') && B.memberOfFootprint('U1701')")
+ (constraint clearance (min 0.15mm)))

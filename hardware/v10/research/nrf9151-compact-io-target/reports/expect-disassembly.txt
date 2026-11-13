@@ -1,0 +1,29 @@
+
+/home/garipadam/Desktop/tübitak/release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42040358 <_ZN10rehber_v1111NrfExpander6expectEhh$isra$0>:
+42040358:	006136        	entry	a1, 48
+4204035b:	080c      	movi.n	a8, 0
+4204035d:	0f4182        	s8i	a8, a1, 15
+42040360:	0288      	l32i.n	a8, a2, 0
+42040362:	71fb      	addi.n	a7, a1, 15
+42040364:	6888      	l32i.n	a8, a8, 24
+42040366:	02ad      	mov.n	a10, a2
+42040368:	03cd      	mov.n	a12, a3
+4204036a:	07dd      	mov.n	a13, a7
+4204036c:	0b2c      	movi.n	a11, 32
+4204036e:	0008e0        	callx8	a8
+42040371:	0a2d      	mov.n	a2, a10
+42040373:	aa8c      	beqz.n	a10, 42040381 <_ZN10rehber_v1111NrfExpander6expectEhh$isra$0+0x29>
+42040375:	0f0122        	l8ui	a2, a1, 15
+42040378:	c02240        	sub	a2, a2, a4
+4204037b:	40f220        	nsau	a2, a2
+4204037e:	412520        	srli	a2, a2, 5
+42040381:	f01d      	retw.n

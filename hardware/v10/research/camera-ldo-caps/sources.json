@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-03",
+  "mpn": "C1005X5R1C225K050BC",
+  "product_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X5R1C225K050BC",
+  "characterization_url": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c1005x5r1c225k050bc.pdf",
+  "retrieval": "Product table, DC-bias graph and land diagram visually read in browser. PDF download returned HTTP403; no local PDF/CSV claimed.",
+  "nominal_uF": 2.2,
+  "tolerance_percent": 10,
+  "rated_V": 16,
+  "dielectric": "X5R",
+  "temperature_C": [
+    -55,
+    85
+  ],
+  "max_LWT_mm": [
+    1.05,
+    0.55,
+    0.55
+  ],
+  "land_ranges_mm": {
+    "PA": [
+      0.3,
+      0.5
+    ],
+    "PB": [
+      0.35,
+      0.45
+    ],
+    "PC": [
+      0.4,
+      0.6
+    ]
+  },
+  "selected_land_mm": {
+    "PA": 0.4,
+    "PB": 0.4,
+    "PC": 0.5
+  },
+  "graph_readings": [
+    {
+      "V": 1.5,
+      "approximate_uF": [
+        1.4,
+        1.8
+      ]
+    },
+    {
+      "V": 2,
+      "approximate_uF": [
+        1.2,
+        1.5
+      ]
+    },
+    {
+      "V": 3,
+      "approximate_uF": [
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "V": 3.6,
+      "approximate_uF": [
+        0.65,
+        0.85
+      ]
+    }
+  ],
+  "graph_limit": "Reference only, not guaranteed. Intervals are broad visual reading uncertainty, not lot/temperature bounds.",
+  "LDO": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "revision": "SBVS338H July2024",
+    "effective_output_min_uF": 0.47,
+    "effective_output_max_uF": 200,
+    "ESR_max_ohm": 0.1,
+    "input_effective_recommendation_uF": 0.47,
+    "pages": [
+      5,
+      6,
+      27
+    ],
+    "local_pdf_sha256": "663a9ff5bca608643e711652cba00e7b8bf955c0993a9b86fa108d24d58b8ddc"
+  },
+  "sensitivity_factors": {
+    "initial_tolerance": 0.9,
+    "temperature": 0.85,
+    "extra_aging_reserve_assumption": 0.9
+  },
+  "factors_limit": "Multiplying independent factors is only a sensitivity illustration, not a manufacturer-guaranteed combined bias/temperature/aging minimum.",
+  "chosen_effective_budget_uF": 0.5,
+  "production_qualified": false
+}

@@ -1,0 +1,97 @@
+{
+  "status": "Full 242-component schematic and unrouted native PCB candidate; not qualified or fully placed",
+  "manufacturer": "Espressif",
+  "candidate_variant": "ESP32-S3-PICO-1-N8R2",
+  "source_url": "https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf",
+  "source_version": "1.2",
+  "accessed": "2026-10-03",
+  "source_pdf_sha256": "44daca9121111a9c7df437e18c3c153258a20e68fe57fcd3bd9be593ad162979",
+  "visually_reviewed_printed_pages": [
+    28,
+    29,
+    30
+  ],
+  "pin_table_checked": "Table 2-1; all 35 used GPIOs match firmware and package pins",
+  "drawing_visually_checked": true,
+  "pin_compatibility_checked": true,
+  "external_circuit_verified": true,
+  "external_circuit_verification_scope": "Reference schematic comparison only; no physical power/RF test",
+  "internal_parts_removed": [
+    "C203",
+    "C204",
+    "C205",
+    "C206",
+    "C207",
+    "C208",
+    "C209",
+    "C212",
+    "C213",
+    "L201",
+    "L202",
+    "Y201"
+  ],
+  "external_supply_network": "22uF + 100nF at common 3.3V entry; reset/straps and antenna tuning retained",
+  "package_max_mm": [
+    7.1,
+    7.1,
+    1.06
+  ],
+  "package_terminal_dimensions_mm": {
+    "pitch": 0.4,
+    "EP_nominal": 4.0,
+    "EP_max": 4.1,
+    "terminal_length_nominal": 0.325,
+    "terminal_width_nominal": 0.2,
+    "body_terminal_offset_nominal": 0.075
+  },
+  "footprint_created": true,
+  "land_pattern_origin": "Project-derived engineering land based on package drawing; manufacturer recommended PCB land not supplied in source",
+  "land_pattern_qualified": false,
+  "stencil_and_vias_qualified": false,
+  "bulk_candidate": {
+    "mpn": "C1608X5R1A226M080AC",
+    "manufacturer": "TDK",
+    "source_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X5R1A226M080AC",
+    "status_at_access": "Production",
+    "nominal_uF": 22,
+    "tolerance_percent": 20,
+    "voltage_V": 10,
+    "dielectric": "X5R",
+    "max_body_mm": [
+      1.8,
+      1.0,
+      1.0
+    ],
+    "reflow_PA_PB_PC_range_mm": [
+      0.6,
+      0.8
+    ],
+    "selected_PA_PB_PC_mm": 0.7,
+    "effective_C_at_3p3V_qualified": false
+  },
+  "height_screen": {
+    "board_lower_z_mm": 2.6,
+    "floor_top_z_mm": 1.0,
+    "minimum_gap_mm": 0.2,
+    "max_bottom_assembled_height_mm": 1.4,
+    "solder_allowance_assumption_mm": 0.15,
+    "U201_assembled_max_mm": 1.21,
+    "C201_assembled_max_mm": 1.15,
+    "only_two_parts_checked": true,
+    "full_stack_qualified": false
+  },
+  "rejected_bulk_candidate": {
+    "mpn": "GRM21BR61C226ME44L",
+    "reason": "max 1.45mm body + assumed 0.15mm solder = 1.60mm exceeds 1.40mm lower-face allowance",
+    "source_url": "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61C226ME44%23"
+  },
+  "active_design_changed": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "next_checks": [
+    "Build 242-part placement model from candidate native footprints; old bare MCU crystal/bypass rules no longer apply. Retain GNSS, power, camera, LTE, RF, drill, motor and height constraints.",
+    "Place external SiP bulk/100nF at appropriate supply entry with short ground return; qualify effective capacitance and power ramps.",
+    "Qualify engineering land, stencil and EP via/ground scheme before manufacturing.",
+    "Compile isolated N8R2 firmware target without overwriting released default profile; no physical test available."
+  ]
+}

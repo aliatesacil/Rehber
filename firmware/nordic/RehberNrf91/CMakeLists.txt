@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.21.0)
+list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(rehber_nrf91)
+target_sources(app PRIVATE src/main.c src/protocol.c)
+target_compile_options(app PRIVATE -Wall -Wextra -Werror)

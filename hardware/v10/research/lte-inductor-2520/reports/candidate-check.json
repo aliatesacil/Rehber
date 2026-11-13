@@ -1,0 +1,133 @@
+{
+  "components": 241,
+  "logical_pin_net_matches": 779,
+  "unchanged_other_native_footprints": 240,
+  "ERC_violations": 0,
+  "U2_native_pair_checks": [
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "A2",
+          "A3"
+        ],
+        "to_ref": "C8",
+        "to_pin": "1",
+        "net": "SYS",
+        "XY_limit_mm": 1.5,
+        "opposite_face": false
+      },
+      "distance_mm": 1.383988800532721
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "E2",
+          "E3"
+        ],
+        "to_ref": "C9",
+        "to_pin": "1",
+        "net": "PRE_3V8",
+        "XY_limit_mm": 3.4,
+        "opposite_face": false
+      },
+      "distance_mm": 2.696780487915173
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "E2",
+          "E3"
+        ],
+        "to_ref": "C10",
+        "to_pin": "1",
+        "net": "PRE_3V8",
+        "XY_limit_mm": 3.8,
+        "opposite_face": false
+      },
+      "distance_mm": 2.588846268127947
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "E2",
+          "E3"
+        ],
+        "to_ref": "C11",
+        "to_pin": "1",
+        "net": "PRE_3V8",
+        "XY_limit_mm": 2.7,
+        "opposite_face": false
+      },
+      "distance_mm": 1.9081208033036063
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "E2",
+          "E3"
+        ],
+        "to_ref": "C12",
+        "to_pin": "1",
+        "net": "PRE_3V8",
+        "XY_limit_mm": 1.2,
+        "opposite_face": false
+      },
+      "distance_mm": 1.111125555461668
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "B2",
+          "B3"
+        ],
+        "to_ref": "L2",
+        "to_pin": "1",
+        "net": "BB_LX1",
+        "XY_limit_mm": 3.2,
+        "opposite_face": false
+      },
+      "distance_mm": 3.094769781421552
+    },
+    {
+      "rule": {
+        "from_ref": "U2",
+        "from_pins": [
+          "D2",
+          "D3"
+        ],
+        "to_ref": "L2",
+        "to_pin": "2",
+        "net": "BB_LX2",
+        "XY_limit_mm": 3.2,
+        "opposite_face": false
+      },
+      "distance_mm": 3.0320949853195565
+    }
+  ],
+  "model_entries": 183,
+  "required_independent_RCs": 128,
+  "group_rotations_checked": 8,
+  "changed_footprints": [
+    "L2"
+  ],
+  "native_centre_unchanged": true,
+  "new_footprint_core_keepout_present": true,
+  "power_qualified": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/check_v11_inductor_2520.py": "5192275a9bb1719e07f93812793a42abe94dfdb305eb3fe0515e080d0481db44",
+    "hardware/v10/research/lte-inductor-2520/rehber-pico1.kicad_pcb": "16530ec1c389bfd0012a18bec85be46b2da14ed0724b16154b3d3da7c08d6d88",
+    "hardware/v10/research/lte-inductor-2520/design.json": "7cd71fa2861512569c148b4713359ae8ea02b38924a48503648b832fee665964",
+    "hardware/v10/research/lte-inductor-2520/candidate.net.xml": "6a808147178121146819347c4e7f1b21ef33ca63452769c2221aba0b6fe310da",
+    "hardware/v10/research/lte-inductor-2520/reports/erc.json": "9290fa601744b3c4ca74e19bd54f22f0ca32a722fdcf607e246c5fe4ff93a870",
+    "hardware/v10/research/lte-inductor-2520/whole-board-cp/problem.json": "41c131de9ec74f483d7a30ba5931b6389b039aceb11b30154b9bd2c8fdfa8f91",
+    "hardware/v10/research/lte-inductor-2520/source.json": "65dd44e9df74d684571569a9d585ed1a01a899b548a42d12addc58c295c978ea",
+    "hardware/v10/research/lte-inductor-2520/footprints/RehberLteInductor.pretty/Murata_DFE252012F.kicad_mod": "12c9eac2dc6880ea759c823018bc1e5107cfc2c3621eb2ac8a73cd279f3af06d"
+  }
+}

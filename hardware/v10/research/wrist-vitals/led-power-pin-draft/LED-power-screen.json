@@ -1,0 +1,62 @@
+{
+  "status": "CANDIDATE_ONLY_SHARED_RAIL_INRUSH_AND_CURRENT_UNQUALIFIED",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/tps22916.pdf",
+    "https://www.ti.com/lit/ds/symlink/tps63810.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf"
+  ],
+  "switch": "TPS22916CYFPR",
+  "input": "PRE_3V8/U2 before U3",
+  "main_converter_not_changed": true,
+  "additional_converter_or_inductor": false,
+  "GPIO_proposal": "PE3/ballC15",
+  "GPIO_not_applied": true,
+  "enable_internal_pulldown_default_off": true,
+  "current_limit_present": false,
+  "matched_datasheet_static_checkpoint": {
+    "VIN_V": 3.6,
+    "current_A": 0.2,
+    "RON_max_ohm_at_Tmax85C": 0.12,
+    "calculated_VOUT_V": 3.576,
+    "calculated_switch_loss_W": 0.0048000000000000004,
+    "not_whole_design_qualification": true
+  },
+  "input_caps_nominal_uF": {
+    "C10": 22.0,
+    "C11": 22.0,
+    "C12": 0.1,
+    "C13": 1.0,
+    "C9": 22.0,
+    "C1522": 1.0
+  },
+  "output_caps_nominal_uF": {
+    "C1504": 10.0,
+    "C1523": 0.1
+  },
+  "charge_sharing_stress_screen": {
+    "assumed_PRE_V": 3.8,
+    "assumed_cap_tolerance_fraction": 0.2,
+    "assumed_input_bias_retention_fraction": 0.5,
+    "PRE_effective_min_uF": 27.24,
+    "output_cap_max_uF": 12.12,
+    "hypothetical_no_source_charge_result_V": 2.6298780487804874,
+    "below_AFE_VLED_minimum": true,
+    "ignores_regulator_response_and_slow_ramp": true,
+    "not_prediction_of_real_droop": true
+  },
+  "switch_rise_time_and_QOD_typical_not_safe_fixed_delays": true,
+  "LED_VF_driver_compliance_and_algorithm_current_profile_unknown": true,
+  "simultaneous_LTE_LED_capacity_unqualified": true,
+  "shared_rail_owner_not_implemented": true,
+  "existing_modem_stop_can_remove_PRE": true,
+  "no_sensor_or_LED_enable_in_main_firmware": true,
+  "measured_current_thermal_transients_optics_runtime": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_wrist_vitals_led_budget.py": "fea89ab3d2261dce36a56e3f1e0c6615057e92f210bf2d53d103cad636a978a8",
+    "hardware/v10/research/wrist-vitals/led-power-pin-draft/netlist.xml": "fc60d53157a1d0a7c45c6f7b4be083e85fa3634cac56b4708df0c0299329b7e6",
+    "hardware/v10/research/servo-camera-circuit/full-candidate/netlist.xml": "81b27b8a35b74f4588d78281957792e47a95fa960aa5f0ce4dc9466315a13a4b",
+    "firmware/RehberV10/ModemPower.h": "a97a0e559c51c6f779c235ae98499f56dfc64d682f6bf3398c7d026afc896a23",
+    "firmware/stm32/RehberU575PassiveHold/NrfBoardController.h": "dc96c7106d2847c4550c36a2159f2784e140aa1ec782ecf1c19316eff67e6995"
+  }
+}

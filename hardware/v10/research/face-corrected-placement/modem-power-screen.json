@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-06",
+  "scope": "Power architecture screen, no modem or supply replacement",
+  "nRF93M1": {
+    "variant": "LABA",
+    "source": "https://www.nordicsemi.com/Products/nRF93M1",
+    "supply_V": [
+      3.3,
+      4.5
+    ],
+    "nominal_package_mm": [
+      15.8,
+      17.7,
+      2.4
+    ],
+    "independent_GNSS_integrated": false
+  },
+  "module_supply": {
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf93m1/page/chapters/power_management.html-power_supply_system",
+    "VDD_pins": "Both fed by one supply; bulk/HF decoupling required",
+    "LDO_OUT_V": 1.8,
+    "LDO_OUT_max_mA": 120
+  },
+  "voltage_monitor": {
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf93m1/page/chapters/power_management.html-power_supply_monitoring",
+    "reported_low_alarm_V": 2.8,
+    "minimum_operating_V": 3.3,
+    "alarm_below_operating_floor_V": 0.5,
+    "only_active_mode": true,
+    "conclusion": "Internal alarm is not a continuous3.3V supply guard; host monitoring still needed."
+  },
+  "current": {
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf93m1/page/chapters/power_management.html-current_consumption",
+    "B3_RMC_average_typical_A": 0.605,
+    "conditions": "3.8V,25C,conducted50ohm load,23dBm QPSK1RB5MHz",
+    "maximum_peak_A": null,
+    "conclusion": "Typical average is not a worst-case transmit current or guaranteed droop bound."
+  },
+  "charger": {
+    "source": "https://www.ti.com/lit/ds/symlink/bq25628.pdf",
+    "revision": "SLUSEG4C",
+    "printed_page": 9,
+    "SYS_offset_above_BAT_typical_V": 0.05,
+    "SYS_offset_max_V": null,
+    "VREG_accuracy_percent": 0.4,
+    "accuracy_temperature_C": [
+      -10,
+      85
+    ],
+    "hypothetical_VREG_set_V": 4.35,
+    "hypothetical_BAT_high_V": 4.3674,
+    "SYS_using_typical_offset_V": 4.4174,
+    "nRF_ceiling_margin_typical_only_V": 0.08260000000000023,
+    "conclusion": "Positive typical margin is not a guaranteedSYSceiling;4.35Vset also exceeds a4.35Vcell ceiling after tolerance. Exact pack/charge setting remains unqualified."
+  },
+  "host_interface": {
+    "source": "https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/device_guides/nrf93m1/nrf93m1_custom_board.html",
+    "version": "3.4.99 documentation",
+    "IO_V": 1.8,
+    "required_review": [
+      "UART flow control",
+      "POWERKEY/reset",
+      "DTR wake and RI",
+      "serial recovery",
+      "AT-command replacement"
+    ],
+    "conclusion": "Existing Quectel-specific firmware and footprint are not a drop-in match."
+  },
+  "decision": "No supply regulator removal or mainboard substitution. More voltage headroom thanEG800Q is real, but no qualified current/SYS envelope or full interface mapping.",
+  "credited_area_gain_mm2": 0,
+  "native_board_modified": false,
+  "firmware_modified": false,
+  "physical_test": false
+}

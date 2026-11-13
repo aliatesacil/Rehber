@@ -1,0 +1,54 @@
+{
+  "status": "PASS_NATIVE_OUTLINE_ENTRY_XY_WITH_POWER_PROXIMITY_REPORTED",
+  "SiP_power_proximity_screen": [
+    {
+      "ref": "C1801",
+      "nearest_SiP_pin2_or3_L1_mm": 1.3915,
+      "same_face_as_SiP": true,
+      "inherited_project_target_max_L1_mm": 1.5,
+      "project_target_met": true,
+      "current_short_connection_XY_target_met": true,
+      "bypass_requires_unqualified_via_path": false,
+      "not_manufacturer_trace_or_PI_qualification": true
+    },
+    {
+      "ref": "C1802",
+      "nearest_SiP_pin2_or3_L1_mm": 0.6625,
+      "same_face_as_SiP": false,
+      "inherited_project_target_max_L1_mm": 1.5,
+      "project_target_met": false,
+      "current_short_connection_XY_target_met": true,
+      "bypass_requires_unqualified_via_path": true,
+      "not_manufacturer_trace_or_PI_qualification": true
+    }
+  ],
+  "power_proximity_targets_in_XY_solver": true,
+  "native_main_outline_matches_source_PCB": true,
+  "main_XY_translation_mm": [
+    -100,
+    -100
+  ],
+  "main_Z_is_unqualified_mechanical_candidate": true,
+  "entry_strip_local_um": [
+    300.0,
+    -2200.0,
+    14850.0,
+    300.0
+  ],
+  "entry_strip_global_closed_mm": [
+    23.55,
+    23.6,
+    38.1,
+    26.1
+  ],
+  "entry_strip_vs_B_courtyards_conflicts": [],
+  "nominal_2p5mm_entry_is_not_complete_FPC_lead_or_actuator_or_mating_proof": true,
+  "height_checks_must_not_be_replaced_by_this_XY_check": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_compact_access.py": "aaf2cc6229834b54968174db9d294632f67cea6a05a0343c049eee5ab7ef122c",
+    "hardware/v10/research/compact-moving-camera/native-main-outline.json": "b89816de5a9e83ef00722581d61046942a8bed97345a21b4bbfa6d7265be37ad",
+    "hardware/v10/research/serial-bridge-host-circuit/rehber-v26-serial-bridge-host.kicad_pcb": "aaa579e0518e6cbc915a415e2e187d4e6eb7e4e4fb79fb0088191a5af5410431"
+  }
+}

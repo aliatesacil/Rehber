@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "board": "rehber_nrf9151/nrf9151/ns",
+  "NCS": "3.2.4",
+  "Zephyr_SDK": "0.17.0",
+  "compiler": "arm-zephyr-eabi-gcc (Zephyr SDK 0.17.0) 12.2.0",
+  "images": {
+    "rehber-nrf9151-app": {
+      "machine": "EM_ARM",
+      "entry": 45849,
+      "flash_binary_bytes": 67588,
+      "allocated_RAM_bytes": 17420
+    },
+    "tfm_s": {
+      "machine": "EM_ARM",
+      "entry": 2377,
+      "flash_binary_bytes": 32052,
+      "allocated_RAM_bytes": 10264
+    }
+  },
+  "combined_hex_exact_union": true,
+  "secure_flash_start": 0,
+  "application_flash_start": 32768,
+  "Nordic_application_built": true,
+  "flashed": false,
+  "physical_test": false,
+  "ESP32_GNSS_integration": true,
+  "complete_firmware": false,
+  "modem_firmware_included": false,
+  "modem_firmware_candidate": "2.0.4; SDK3.2.4 compatibility inferred from Nordic patch rule, not tested on board",
+  "source_sha256": {
+    "firmware/nordic/RehberNrf91/prj.conf": "3b360f5415bcc93683572866d666e481d8fd6f6009713df2128439476d5d3f7c",
+    "firmware/nordic/RehberNrf91/CMakeLists.txt": "e45609f99ca411e796d1f4e7d5721e3d084b69b42a1d1cc18e830354c8b12336",
+    "firmware/nordic/RehberNrf91Nav/prj.conf": "3b360f5415bcc93683572866d666e481d8fd6f6009713df2128439476d5d3f7c",
+    "firmware/nordic/RehberNrf91Nav/CMakeLists.txt": "8e00dfb414fbabf64f33ed5c6e8234266dc6e499c7448d9e4d7ea0b1cb4fcff7",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/Kconfig.defconfig": "3766b9ee6077ccda28eb9d2b7cac6c1c4e3eff10494488efe92df865d24c07f2",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/board.yml": "00a91be454eadf04fd60d8d1d1278dcb8c522e5e8207b558290e3cf49790c56d",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/rehber_nrf9151_nrf9151_ns_defconfig": "17137863aa46f95b840ab06a8e73ea918aea0ee0c5935eb55ad0623873f0a75a",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/board.cmake": "45b2142a9568e2abdd0d6d729bb8d613732da06cd01814aaa4fd4003e3ad1901",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/rehber_nrf9151_nrf9151_ns.dts": "700d4ce56680b92f254ef42c472439c1afee9d9d1111a4422881aa94259ae6e1",
+    "firmware/nordic/boards/rehber/rehber_nrf9151/Kconfig.rehber_nrf9151": "1b377b0f7f913335144420f80a342ee27925700d04a6ee195fc2283f741a5051",
+    "firmware/nordic/RehberNrf91/src/protocol.h": "87f0918174b05801c674f2f1a1f7c057c2611ae0ba85eb18a253cf024f127349",
+    "firmware/nordic/RehberNrf91/src/protocol.c": "c7508ea6e32b1dfcbee692ab683e208fbd998c909d6e322ae7800c043e78e89d",
+    "firmware/nordic/RehberNrf91/src/main.c": "29fa76e1a52b39d79428a5557538570f06ae1ad83cb6c6fd67b1541d80e6e114",
+    "firmware/nordic/RehberNrf91Nav/src/main.c": "0d926533311ddc0413b5230092ef69fd0389c38211f077d03e8602d9396f2065",
+    "firmware/nordic/RehberNrf91Nav/src/nav_sample.h": "6dbd9b26b616515a11e9b9105a71eef99f08388ad2a83e293ea0e1116c6df17b",
+    "release/firmware/nrf9151-navigation/nordic/tfm_s.map": "06b58df42be45cff66f15c8932524a170e1a9edd96876582b755e22f7e8a8609",
+    "release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-app.elf": "c197c62d590f7746b18d6eca0a28fb5504f2fb73135f7550548d97bdaf5ae84d",
+    "release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-app.map": "d85b8c084170335db665c09945bffec7a9e34258617c2e51dee38adb8139f12b",
+    "release/firmware/nrf9151-navigation/nordic/tfm_s.elf": "b27e8c21ab711944fc1f82a14f6c928142cba70a9722e101ee85d1492d07bb1e",
+    "release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-combined.hex": "be42639cb6d6e7e18d25f7a7e6ac6f038fdb28ec6fdae9cb7a87978f9ebaf78d",
+    "release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-app.bin": "3a9d84e753005344298c5e1dcac3790b41d6d78fe51bc19f2c05aec66d99e724",
+    "release/firmware/nrf9151-navigation/nordic/tfm_s.hex": "e6a27307f8cb8a6c35b2b17fb661bc9b29787362646e0bd3e1350171df305e74",
+    "release/firmware/nrf9151-navigation/nordic/tfm_s.bin": "05807eafb88ee2b7b7275e1123cbd90cd133122bc133afd9326ecab092053f7a",
+    "release/firmware/nrf9151-navigation/nordic/rehber-nrf9151-app.hex": "7039f9a5f80834fb06f58c40d82e39cf5eeede826702277f5696623dc1a2907c",
+    "scripts/build_v11_nordic_navigation.py": "c02676a75af562493d726e7b2de5d03904ff5748f5fcc6d5b89907c33b4e4b58",
+    "hardware/v10/research/nrf9151-application/sdk-lock.json": "3882b9577d734f73ff063dbb908ae96cb487e0947f1049c9b5d8f89de01bd41c",
+    "firmware/protocol/NrfPositionWire.h": "517d27ce8b38da6a55bd1a28e88691262cf8056b90c0289b9eaea1b52da316fe"
+  }
+}

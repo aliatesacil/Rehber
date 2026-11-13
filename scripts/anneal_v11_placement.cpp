@@ -1,0 +1,113 @@
+// Integer geometry heuristic. A zero score must still pass independent Python
+// verification; nonzero output is an invalid hint, never a placed PCB.
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <vector>
+using namespace std;
+struct Rect { int s,l,t,r,b; };
+struct Option { vector<Rect> rects; vector<array<int,4>> cells; };
+struct Pose { int o,x,y; };
+struct Point { int e; vector<array<int,3>> offsets; };
+struct Pair { int a,b,limit; };
+vector<vector<Option>> entries; vector<Point> points; vector<Pair> pairs;
+vector<Pose> state,best; vector<vector<int>> clusters;
+mt19937 rng(47041985);
+int ri(int n) { return int(rng()%n); }
+double unit() {return double(rng())/double(rng.max());}
+array<int,3> point(const Point& p) {
+    if(p.e<0)return p.offsets[0];
+    const auto& q=state[p.e];auto v=p.offsets[q.o];v[0]+=q.x;v[1]+=q.y;return v;
+}
+double paircost(int i,int j) {
+    auto a=state[i],b=state[j];double c=0;
+    for(auto r:entries[i][a.o].rects)for(auto s:entries[j][b.o].rects)if(r.s==s.s){
+        int dx=min(a.x+r.r,b.x+s.r)-max(a.x+r.l,b.x+s.l);
+        int dy=min(a.y+r.b,b.y+s.b)-max(a.y+r.t,b.y+s.t);
+        if(dx>0&&dy>0)c+=double(dx)*dy/1e6+min(dx,dy)/20000.0;
+    }
+    return c;
+}
+double functional() {
+    double c=0;
+    for(auto p:pairs){auto a=point(points[p.a]),b=point(points[p.b]);
+        int excess=max(0,abs(a[0]-b[0])+abs(a[1]-b[1])-p.limit);
+        c+=excess/1000.0+double(excess)*excess/1e6;
+        if(a[2]!=b[2])c+=100;
+    }
+    return c;
+}
+double energy(vector<double>* blame=nullptr) {
+    double c=functional();
+    if(blame)blame->assign(state.size(),.01);
+    for(int i=0;i<int(state.size());++i)for(int j=0;j<i;++j){
+        double v=paircost(i,j);c+=v;if(blame){(*blame)[i]+=v;(*blame)[j]+=v;}
+    }
+    return c;
+}
+bool project(int i,Pose& pose) {
+    auto& cs=entries[i][pose.o].cells;if(cs.empty())return false;
+    long long distance=1LL<<60;Pose chosen=pose;
+    for(auto r:cs){int x=clamp(pose.x,r[0],r[2]),y=clamp(pose.y,r[1],r[3]);
+        long long v=llabs(x-pose.x)+llabs(y-pose.y);
+        if(v<distance){distance=v;chosen={pose.o,x,y};}
+    }
+    pose=chosen;return true;
+}
+Pose random_pose(int i){
+    int o;do{o=ri(entries[i].size());}while(entries[i][o].cells.empty());
+    auto r=entries[i][o].cells[ri(entries[i][o].cells.size())];
+    return {o,r[0]+ri(r[2]-r[0]+1),r[1]+ri(r[3]-r[1]+1)};
+}
+int main(int argc,char** argv){
+    double seconds=argc>1?stod(argv[1]):60;
+    int n;cin>>n;entries.resize(n);state.resize(n);clusters.resize(n);
+    for(int i=0;i<n;++i){int k;cin>>k;entries[i].resize(k);
+        for(auto& o:entries[i]){int nr,nc;cin>>nr>>nc;o.rects.resize(nr);o.cells.resize(nc);
+            for(auto& r:o.rects)cin>>r.s>>r.l>>r.t>>r.r>>r.b;
+            for(auto& r:o.cells)cin>>r[0]>>r[1]>>r[2]>>r[3];
+        }
+        cin>>state[i].o>>state[i].x>>state[i].y;
+        if(state[i].o<0||!project(i,state[i]))state[i]=random_pose(i);
+    }
+    int np;cin>>np;points.resize(np);
+    for(auto& p:points){int k;cin>>p.e>>k;p.offsets.resize(k);for(auto& v:p.offsets)cin>>v[0]>>v[1]>>v[2];}
+    int nk;cin>>nk;pairs.resize(nk);for(auto& p:pairs)cin>>p.a>>p.b>>p.limit;
+    if(!cin){cerr<<"Invalid input\n";return 2;}
+    for(int i=0;i<n;++i){clusters[i]={i};bool changed=true;
+        while(changed){changed=false;for(auto p:pairs){int a=points[p.a].e,b=points[p.b].e;if(a<0||b<0)continue;
+            bool aa=find(clusters[i].begin(),clusters[i].end(),a)!=clusters[i].end();
+            bool bb=find(clusters[i].begin(),clusters[i].end(),b)!=clusters[i].end();
+            if(aa!=bb){clusters[i].push_back(aa?b:a);changed=true;}
+        }}
+    }
+    best=state;double current=energy(),score=current;long long iterations=0;
+    const auto start=chrono::steady_clock::now();vector<double> blame;
+    while(score>0&&chrono::duration<double>(chrono::steady_clock::now()-start).count()<seconds){
+        if(iterations%100000==0&&iterations){state=best;current=energy();}
+        int i=ri(n);if(ri(4)!=0){energy(&blame);double sum=0;for(double v:blame)sum+=v;
+            double pick=unit()*sum;for(int j=0;j<n;++j)if((pick-=blame[j])<=0){i=j;break;}}
+        auto before=state;int type=ri(100);auto q=state[i];
+        if(type<35){int scale=ri(3)==0?3000:500;q.x+=ri(2*scale+1)-scale;q.y+=ri(2*scale+1)-scale;project(i,q);state[i]=q;}
+        else if(type<50)state[i]=random_pose(i);
+        else if(type<65){q.o=ri(entries[i].size());if(project(i,q))state[i]=q;}
+        else if(type<90){int j=ri(n);if(i!=j){auto a=entries[i][q.o].rects;auto b=entries[j][state[j].o].rects;
+            auto r=a[ri(a.size())],s=b[ri(b.size())];switch(ri(4)){
+                case 0:q.x=state[j].x+s.r-r.l;break;case 1:q.x=state[j].x+s.l-r.r;break;
+                case 2:q.y=state[j].y+s.b-r.t;break;case 3:q.y=state[j].y+s.t-r.b;break;}
+            project(i,q);state[i]=q;}}
+        else {int dx=ri(4001)-2000,dy=ri(4001)-2000;
+            for(int j:clusters[i]){auto v=state[j];v.x+=dx;v.y+=dy;project(j,v);state[j]=v;}}
+        double next=energy();double phase=double(iterations%100000)/100000;
+        double temperature=1.5*pow(.0003/1.5,phase);
+        if(next<=current||unit()<exp((current-next)/temperature))current=next;
+        else state=before;
+        if(current<score){score=current;best=state;}
+        ++iterations;
+    }
+    state=best;score=energy();cout.precision(17);cout<<score<<' '<<iterations<<'\n';
+    for(auto v:best)cout<<v.o<<' '<<v.x<<' '<<v.y<<'\n';
+}

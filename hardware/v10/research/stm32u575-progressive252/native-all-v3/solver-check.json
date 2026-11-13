@@ -1,0 +1,2552 @@
+{
+  "status": "FEASIBLE",
+  "max_seconds": 120,
+  "wall_seconds": 120.189473183,
+  "elapsed_including_solve_seconds": 120.40918355099984,
+  "solver_run": true,
+  "entries": 197,
+  "movable_members": 250,
+  "total_product_parts": 252,
+  "all_origins_free": true,
+  "all_native_options_free": true,
+  "mandatory_entries": 197,
+  "optional_entries": 0,
+  "member_shadow_boxes": 304,
+  "pair_disjunctions": 45308,
+  "hull_disjoint_pairs_eliminated": 50,
+  "initial_collisions": 14,
+  "functional_pairs": 71,
+  "electrical_gaps": 7,
+  "hard_nonoverlap_pairs": 3,
+  "native_edge_constraint_terms": 3918,
+  "occupied_area_constraints": [
+    {
+      "side": "F",
+      "capacity_um2": 610101250,
+      "entries": 197,
+      "exact_union_area_per_option": true,
+      "rule_logically_redundant": true
+    },
+    {
+      "side": "B",
+      "capacity_um2": 937745000,
+      "entries": 197,
+      "exact_union_area_per_option": true,
+      "rule_logically_redundant": true
+    }
+  ],
+  "progress": [
+    {
+      "wall_seconds": 28.109802327,
+      "objective": 74.0,
+      "bound": 0.0,
+      "independent_collisions": 45,
+      "independent_score": 97.015471
+    },
+    {
+      "wall_seconds": 28.894692384000003,
+      "objective": 45.0,
+      "bound": 0.0,
+      "independent_collisions": 45,
+      "independent_score": 97.015471
+    },
+    {
+      "wall_seconds": 36.068132317,
+      "objective": 44.0,
+      "bound": 0.0,
+      "independent_collisions": 43,
+      "independent_score": 97.14565300000001
+    },
+    {
+      "wall_seconds": 37.212384589,
+      "objective": 40.0,
+      "bound": 0.0,
+      "independent_collisions": 38,
+      "independent_score": 94.109441
+    },
+    {
+      "wall_seconds": 39.147610469,
+      "objective": 32.0,
+      "bound": 0.0,
+      "independent_collisions": 29,
+      "independent_score": 86.09859100000001
+    },
+    {
+      "wall_seconds": 39.839967455,
+      "objective": 31.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 85.34389100000001
+    },
+    {
+      "wall_seconds": 40.795635097,
+      "objective": 30.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 86.21684800000001
+    },
+    {
+      "wall_seconds": 40.930595427,
+      "objective": 29.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 86.21684800000001
+    },
+    {
+      "wall_seconds": 41.039243394,
+      "objective": 28.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 86.21684800000001
+    },
+    {
+      "wall_seconds": 41.110809958000004,
+      "objective": 27.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 86.21684800000001
+    },
+    {
+      "wall_seconds": 41.175255235,
+      "objective": 26.0,
+      "bound": 0.0,
+      "independent_collisions": 26,
+      "independent_score": 86.21684800000001
+    },
+    {
+      "wall_seconds": 42.475074574000004,
+      "objective": 24.0,
+      "bound": 0.0,
+      "independent_collisions": 23,
+      "independent_score": 85.459032
+    },
+    {
+      "wall_seconds": 42.533864518,
+      "objective": 23.0,
+      "bound": 0.0,
+      "independent_collisions": 23,
+      "independent_score": 85.459032
+    },
+    {
+      "wall_seconds": 45.527297701,
+      "objective": 22.0,
+      "bound": 0.0,
+      "independent_collisions": 22,
+      "independent_score": 84.890368
+    },
+    {
+      "wall_seconds": 55.389375659,
+      "objective": 21.0,
+      "bound": 0.0,
+      "independent_collisions": 21,
+      "independent_score": 83.84964000000001
+    },
+    {
+      "wall_seconds": 57.60774987400001,
+      "objective": 20.0,
+      "bound": 0.0,
+      "independent_collisions": 20,
+      "independent_score": 82.126664
+    },
+    {
+      "wall_seconds": 63.668756727,
+      "objective": 19.0,
+      "bound": 0.0,
+      "independent_collisions": 19,
+      "independent_score": 82.26112
+    },
+    {
+      "wall_seconds": 100.52424732600001,
+      "objective": 17.0,
+      "bound": 0.0,
+      "independent_collisions": 17,
+      "independent_score": 81.33985
+    },
+    {
+      "wall_seconds": 105.166292365,
+      "objective": 16.0,
+      "bound": 0.0,
+      "independent_collisions": 16,
+      "independent_score": 79.61687400000001
+    },
+    {
+      "wall_seconds": 115.281600307,
+      "objective": 15.0,
+      "bound": 0.0,
+      "independent_collisions": 15,
+      "independent_score": 77.023722
+    }
+  ],
+  "checkpoint_count": 20,
+  "model_stats": "optimization model '': (model_fingerprint: 0xb373586f0bddc18b)\n#Variables: 276'806 (#bools: 45'305 in objective) (276'760 primary variables)\n  - 273'580 Booleans in [0,1]\n  - 411 different domains in [0,54193544] with a largest complexity of 1.\n  - 46 constants in {0,1,2000,3646,16000,17398,183 ... ,15469516,18707316,28044016,107757816,148687616} \n#kBoolOr: 45'393 (#enforced: 77) (#literals: 271'874)\n#kElement: 2'247\n#kLinear1: 8'531 (#enforced: 8'523)\n#kLinear2: 46'985 (#enforced: 46'158) (#complex_domain: 39'320)\n#kLinear3: 111'322 (#enforced: 111'322)\n#kLinearN: 67'304 (#enforced: 67'018) (#terms: 270'690)\n#kTable: 197",
+  "conflicts": 18553,
+  "branches": 1835366,
+  "workers": 2,
+  "random_seed": 47041985,
+  "repair_hint": false,
+  "hint_conflict_limit": 100,
+  "source_sha256": {
+    "scripts/solve_v11_u575_native_all252_v3.py": "3cda31bfdcea6ff001f0b5f5e9a1997b4d6a1336c4d2887f0d01b5a00c4f2100",
+    "hardware/v10/research/stm32u575-usb-vbus/full252-problem.json": "4ea16bbe7f77a1ecc241e11482d7c29f6f6925fd9b5e85f45bc91b3f02084d30",
+    "hardware/v10/research/stm32u575-progressive252/group-repair-hint.json": "ad1d0e49f34070f70d8adfda09f27c3c8edbfbc0dd49d1e44c5e35096bb80269",
+    "scripts/edge_placement_constraints.py": "a4ea1ddfca2f2e80acda7aaf56d18e2b67c2c548baaa3b0f9f5d36cda315c1c4",
+    "scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+    "scripts/placement_area_constraints.py": "274993075ef39812c0666ddaf3c067593aee4d693e28d19dfe27914da9ea2ad7",
+    "scripts/placement_fixed_union.py": "f18f6c4f5e2cf12d654ce4b0e50ebc7c1e55e2167e2676d16d00d24fed90f835",
+    "scripts/placement_neighborhood.py": "cfeb78561776f67435ad385877de271e8c2908f35dd10ea61406d31ecbe07931",
+    "scripts/nrf_placement_audit.py": "8cd3d3cedd8446be8e54c3e8065bd8d5933209d974eebddf6c27ad6ea04492b7",
+    "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+    "scripts/functional_placement.py": "ff7230895c82ff215de98d778ab0aa0000af589f14ac1db51faadeeaf94dc4fe"
+  },
+  "body_target_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "overlap_soft_for_optimization": true,
+  "all_reservations_retained": true,
+  "applied": false,
+  "full_fit_proven": false,
+  "production_ready": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "placements": [
+    {
+      "ref": "J1",
+      "option": 1,
+      "x": 23000,
+      "y": 22964
+    },
+    {
+      "ref": "R2",
+      "option": 2,
+      "x": 30508,
+      "y": 31471
+    },
+    {
+      "ref": "R4",
+      "option": 1,
+      "x": 4000,
+      "y": 32104
+    },
+    {
+      "ref": "R111",
+      "option": 3,
+      "x": 23750,
+      "y": 30296
+    },
+    {
+      "ref": "R203",
+      "option": 1,
+      "x": 40245,
+      "y": 37329
+    },
+    {
+      "ref": "R16",
+      "option": 3,
+      "x": 21735,
+      "y": 31325
+    },
+    {
+      "ref": "R10",
+      "option": 0,
+      "x": 35482,
+      "y": 26462
+    },
+    {
+      "ref": "R206",
+      "option": 3,
+      "x": 27004,
+      "y": 23767
+    },
+    {
+      "ref": "R15",
+      "option": 3,
+      "x": 4000,
+      "y": 37896
+    },
+    {
+      "ref": "R13",
+      "option": 2,
+      "x": 7066,
+      "y": 35810
+    },
+    {
+      "ref": "R201",
+      "option": 3,
+      "x": 15294,
+      "y": 36796
+    },
+    {
+      "ref": "R3",
+      "option": 0,
+      "x": 3696,
+      "y": 31200
+    },
+    {
+      "ref": "R1",
+      "option": 3,
+      "x": 27004,
+      "y": 22363
+    },
+    {
+      "ref": "R7",
+      "option": 2,
+      "x": 23200,
+      "y": 3129
+    },
+    {
+      "ref": "R18",
+      "option": 3,
+      "x": 43896,
+      "y": 10004
+    },
+    {
+      "ref": "U706",
+      "option": 2,
+      "x": 32276,
+      "y": 26175
+    },
+    {
+      "ref": "R114",
+      "option": 2,
+      "x": 41766,
+      "y": 26277
+    },
+    {
+      "ref": "R210",
+      "option": 1,
+      "x": 2200,
+      "y": 31225
+    },
+    {
+      "ref": "R22",
+      "option": 0,
+      "x": 23225,
+      "y": 2200
+    },
+    {
+      "ref": "R715",
+      "option": 1,
+      "x": 30952,
+      "y": 26175
+    },
+    {
+      "ref": "R502",
+      "option": 0,
+      "x": 36117,
+      "y": 20126
+    },
+    {
+      "ref": "U704",
+      "option": 2,
+      "x": 15294,
+      "y": 31325
+    },
+    {
+      "ref": "R9",
+      "option": 3,
+      "x": 43896,
+      "y": 35565
+    },
+    {
+      "ref": "R717",
+      "option": 1,
+      "x": 28150,
+      "y": 27871
+    },
+    {
+      "ref": "R504",
+      "option": 2,
+      "x": 35359,
+      "y": 30011
+    },
+    {
+      "ref": "R716",
+      "option": 1,
+      "x": 18100,
+      "y": 32629
+    },
+    {
+      "ref": "R202",
+      "option": 3,
+      "x": 37215,
+      "y": 30749
+    },
+    {
+      "ref": "U707",
+      "option": 6,
+      "x": 7066,
+      "y": 31201
+    },
+    {
+      "ref": "R21",
+      "option": 1,
+      "x": 42096,
+      "y": 37200
+    },
+    {
+      "ref": "R401",
+      "option": 0,
+      "x": 38589,
+      "y": 2200
+    },
+    {
+      "ref": "R718",
+      "option": 2,
+      "x": 43371,
+      "y": 26286
+    },
+    {
+      "ref": "R20",
+      "option": 3,
+      "x": 40198,
+      "y": 37000
+    },
+    {
+      "ref": "R714",
+      "option": 2,
+      "x": 21386,
+      "y": 37896
+    },
+    {
+      "ref": "R701",
+      "option": 0,
+      "x": 35978,
+      "y": 27596
+    },
+    {
+      "ref": "U705",
+      "option": 7,
+      "x": 36556,
+      "y": 8168
+    },
+    {
+      "ref": "R17",
+      "option": 0,
+      "x": 23225,
+      "y": 4113
+    },
+    {
+      "ref": "R107",
+      "option": 1,
+      "x": 18100,
+      "y": 31225
+    },
+    {
+      "ref": "R19",
+      "option": 0,
+      "x": 30048,
+      "y": 26175
+    },
+    {
+      "ref": "R8",
+      "option": 3,
+      "x": 41740,
+      "y": 37371
+    },
+    {
+      "ref": "R209",
+      "option": 0,
+      "x": 33355,
+      "y": 36425
+    },
+    {
+      "ref": "C214",
+      "option": 0,
+      "x": 28174,
+      "y": 26175
+    },
+    {
+      "ref": "C23",
+      "option": 3,
+      "x": 17383,
+      "y": 34479
+    },
+    {
+      "ref": "R211",
+      "option": 2,
+      "x": 30391,
+      "y": 30127
+    },
+    {
+      "ref": "D501",
+      "option": 2,
+      "x": 24779,
+      "y": 2000
+    },
+    {
+      "ref": "R704",
+      "option": 3,
+      "x": 27004,
+      "y": 27946
+    },
+    {
+      "ref": "R231",
+      "option": 0,
+      "x": 32590,
+      "y": 37681
+    },
+    {
+      "ref": "U703",
+      "option": 2,
+      "x": 34073,
+      "y": 17058
+    },
+    {
+      "ref": "C503",
+      "option": 3,
+      "x": 35918,
+      "y": 2325
+    },
+    {
+      "ref": "D502",
+      "option": 2,
+      "x": 29233,
+      "y": 2000
+    },
+    {
+      "ref": "R702",
+      "option": 3,
+      "x": 28530,
+      "y": 30089
+    },
+    {
+      "ref": "R501",
+      "option": 0,
+      "x": 20961,
+      "y": 31325
+    },
+    {
+      "ref": "R403",
+      "option": 0,
+      "x": 36050,
+      "y": 37681
+    },
+    {
+      "ref": "Q502",
+      "option": 2,
+      "x": 17468,
+      "y": 31025
+    },
+    {
+      "ref": "R709",
+      "option": 3,
+      "x": 43000,
+      "y": 14235
+    },
+    {
+      "ref": "R503",
+      "option": 0,
+      "x": 19004,
+      "y": 31325
+    },
+    {
+      "ref": "U701",
+      "option": 3,
+      "x": 25797,
+      "y": 32572
+    },
+    {
+      "ref": "C504",
+      "option": 3,
+      "x": 37323,
+      "y": 28875
+    },
+    {
+      "ref": "J201",
+      "option": 1,
+      "x": 24934,
+      "y": 12964
+    },
+    {
+      "ref": "U501",
+      "option": 7,
+      "x": 21734,
+      "y": 32490
+    },
+    {
+      "ref": "R703",
+      "option": 2,
+      "x": 5193,
+      "y": 36714
+    },
+    {
+      "ref": "C706",
+      "option": 0,
+      "x": 30716,
+      "y": 37701
+    },
+    {
+      "ref": "R705",
+      "option": 3,
+      "x": 42902,
+      "y": 10004
+    },
+    {
+      "ref": "R713",
+      "option": 1,
+      "x": 40090,
+      "y": 2400
+    },
+    {
+      "ref": "R230",
+      "option": 1,
+      "x": 34508,
+      "y": 20298
+    },
+    {
+      "ref": "U702",
+      "option": 7,
+      "x": 40186,
+      "y": 34051
+    },
+    {
+      "ref": "R404",
+      "option": 3,
+      "x": 28811,
+      "y": 34881
+    },
+    {
+      "ref": "SW1",
+      "option": 0,
+      "x": 18100,
+      "y": 35746
+    },
+    {
+      "ref": "C703",
+      "option": 2,
+      "x": 2325,
+      "y": 35995
+    },
+    {
+      "ref": "SW201",
+      "option": 1,
+      "x": 18398,
+      "y": 34373
+    },
+    {
+      "ref": "SW202",
+      "option": 0,
+      "x": 23323,
+      "y": 17398
+    },
+    {
+      "ref": "C24",
+      "option": 3,
+      "x": 24823,
+      "y": 32572
+    },
+    {
+      "ref": "M502",
+      "option": 0,
+      "x": 41146,
+      "y": 16931
+    },
+    {
+      "ref": "Q501",
+      "option": 3,
+      "x": 28303,
+      "y": 26175
+    },
+    {
+      "ref": "R707",
+      "option": 3,
+      "x": 34365,
+      "y": 29013
+    },
+    {
+      "ref": "R708",
+      "option": 3,
+      "x": 40705,
+      "y": 11013
+    },
+    {
+      "ref": "U708",
+      "option": 6,
+      "x": 37404,
+      "y": 16658
+    },
+    {
+      "ref": "R710",
+      "option": 3,
+      "x": 40362,
+      "y": 26066
+    },
+    {
+      "ref": "R405",
+      "option": 3,
+      "x": 41165,
+      "y": 8841
+    },
+    {
+      "ref": "R212",
+      "option": 2,
+      "x": 40152,
+      "y": 7013
+    },
+    {
+      "ref": "C215",
+      "option": 2,
+      "x": 42801,
+      "y": 27571
+    },
+    {
+      "ref": "M501",
+      "option": 0,
+      "x": 3212,
+      "y": 31075
+    },
+    {
+      "ref": "R712",
+      "option": 3,
+      "x": 37323,
+      "y": 32772
+    },
+    {
+      "ref": "C22",
+      "option": 3,
+      "x": 7107,
+      "y": 36714
+    },
+    {
+      "ref": "R711",
+      "option": 1,
+      "x": 35056,
+      "y": 36425
+    },
+    {
+      "ref": "C709",
+      "option": 2,
+      "x": 12539,
+      "y": 31325
+    },
+    {
+      "ref": "R706",
+      "option": 3,
+      "x": 27063,
+      "y": 26032
+    },
+    {
+      "ref": "R5",
+      "option": 1,
+      "x": 29054,
+      "y": 27361
+    },
+    {
+      "ref": "U3",
+      "option": 4,
+      "x": 37192,
+      "y": 12799
+    },
+    {
+      "ref": "U2",
+      "option": 31,
+      "x": 9240,
+      "y": 32566
+    },
+    {
+      "ref": "C202",
+      "option": 0,
+      "x": 31638,
+      "y": 18300
+    },
+    {
+      "ref": "U401",
+      "option": 3,
+      "x": 41766,
+      "y": 10428
+    },
+    {
+      "ref": "U4",
+      "option": 6,
+      "x": 38317,
+      "y": 27980
+    },
+    {
+      "ref": "C211",
+      "option": 0,
+      "x": 28951,
+      "y": 18054
+    },
+    {
+      "ref": "U1",
+      "option": 14,
+      "x": 30391,
+      "y": 31121
+    },
+    {
+      "ref": "Q1",
+      "option": 2,
+      "x": 24748,
+      "y": 35521
+    },
+    {
+      "ref": "R6",
+      "option": 3,
+      "x": 4199,
+      "y": 35982
+    },
+    {
+      "ref": "U101",
+      "option": 5,
+      "x": 38247,
+      "y": 2045
+    },
+    {
+      "ref": "C201",
+      "option": 0,
+      "x": 33529,
+      "y": 18572
+    },
+    {
+      "ref": "U202",
+      "option": 2,
+      "x": 23308,
+      "y": 29968
+    },
+    {
+      "ref": "RN101",
+      "option": 3,
+      "x": 16283,
+      "y": 36796
+    },
+    {
+      "ref": "RN102",
+      "option": 1,
+      "x": 36117,
+      "y": 21030
+    },
+    {
+      "ref": "C15",
+      "option": 7,
+      "x": 41486,
+      "y": 13917
+    },
+    {
+      "ref": "C16",
+      "option": 6,
+      "x": 37936,
+      "y": 19532
+    },
+    {
+      "ref": "C17",
+      "option": 5,
+      "x": 36513,
+      "y": 10342
+    },
+    {
+      "ref": "C901",
+      "option": 1,
+      "x": 36513,
+      "y": 15580
+    },
+    {
+      "ref": "C902",
+      "option": 3,
+      "x": 36183,
+      "y": 18572
+    },
+    {
+      "ref": "C903",
+      "option": 1,
+      "x": 30208,
+      "y": 13604
+    },
+    {
+      "ref": "C904",
+      "option": 0,
+      "x": 32964,
+      "y": 15560
+    },
+    {
+      "ref": "C905",
+      "option": 1,
+      "x": 24883,
+      "y": 5602
+    },
+    {
+      "ref": "C906",
+      "option": 3,
+      "x": 23805,
+      "y": 7300
+    },
+    {
+      "ref": "C907",
+      "option": 3,
+      "x": 36513,
+      "y": 13329
+    },
+    {
+      "ref": "C908",
+      "option": 4,
+      "x": 39222,
+      "y": 21067
+    },
+    {
+      "ref": "C909",
+      "option": 7,
+      "x": 2175,
+      "y": 33011
+    },
+    {
+      "ref": "C910",
+      "option": 7,
+      "x": 2258,
+      "y": 31517
+    },
+    {
+      "ref": "C911",
+      "option": 5,
+      "x": 43000,
+      "y": 5763
+    },
+    {
+      "ref": "C912",
+      "option": 3,
+      "x": 32884,
+      "y": 2557
+    },
+    {
+      "ref": "C913",
+      "option": 1,
+      "x": 29533,
+      "y": 2480
+    },
+    {
+      "ref": "C914",
+      "option": 0,
+      "x": 33710,
+      "y": 26827
+    },
+    {
+      "ref": "C915",
+      "option": 2,
+      "x": 30086,
+      "y": 27579
+    },
+    {
+      "ref": "C916",
+      "option": 3,
+      "x": 28352,
+      "y": 2312
+    },
+    {
+      "ref": "C917",
+      "option": 1,
+      "x": 25528,
+      "y": 2620
+    },
+    {
+      "ref": "C918",
+      "option": 4,
+      "x": 23175,
+      "y": 20602
+    },
+    {
+      "ref": "C919",
+      "option": 3,
+      "x": 34508,
+      "y": 24036
+    },
+    {
+      "ref": "C920",
+      "option": 3,
+      "x": 36438,
+      "y": 24588
+    },
+    {
+      "ref": "C921",
+      "option": 1,
+      "x": 19413,
+      "y": 32319
+    },
+    {
+      "ref": "C922",
+      "option": 3,
+      "x": 21921,
+      "y": 32589
+    },
+    {
+      "ref": "C923",
+      "option": 0,
+      "x": 38308,
+      "y": 7722
+    },
+    {
+      "ref": "C924",
+      "option": 2,
+      "x": 36814,
+      "y": 7728
+    },
+    {
+      "ref": "C925",
+      "option": 2,
+      "x": 36019,
+      "y": 3360
+    },
+    {
+      "ref": "C926",
+      "option": 0,
+      "x": 42666,
+      "y": 4371
+    },
+    {
+      "ref": "C927",
+      "option": 0,
+      "x": 39969,
+      "y": 5964
+    },
+    {
+      "ref": "C928",
+      "option": 0,
+      "x": 36513,
+      "y": 8730
+    },
+    {
+      "ref": "C929",
+      "option": 0,
+      "x": 38308,
+      "y": 12888
+    },
+    {
+      "ref": "C930",
+      "option": 4,
+      "x": 37717,
+      "y": 21046
+    },
+    {
+      "ref": "C931",
+      "option": 6,
+      "x": 35765,
+      "y": 28875
+    },
+    {
+      "ref": "C932",
+      "option": 5,
+      "x": 36763,
+      "y": 20308
+    },
+    {
+      "ref": "C933",
+      "option": 7,
+      "x": 40362,
+      "y": 22363
+    },
+    {
+      "ref": "D901",
+      "option": 3,
+      "x": 40044,
+      "y": 7872
+    },
+    {
+      "ref": "FB901",
+      "option": 2,
+      "x": 34508,
+      "y": 17074
+    },
+    {
+      "ref": "J901",
+      "option": 2,
+      "x": 41545,
+      "y": 5325
+    },
+    {
+      "ref": "J902",
+      "option": 3,
+      "x": 36513,
+      "y": 9684
+    },
+    {
+      "ref": "L901",
+      "option": 2,
+      "x": 37535,
+      "y": 3320
+    },
+    {
+      "ref": "Q901",
+      "option": 7,
+      "x": 41521,
+      "y": 22363
+    },
+    {
+      "ref": "R901",
+      "option": 5,
+      "x": 43371,
+      "y": 32557
+    },
+    {
+      "ref": "R902",
+      "option": 7,
+      "x": 36892,
+      "y": 2175
+    },
+    {
+      "ref": "R903",
+      "option": 6,
+      "x": 10109,
+      "y": 31175
+    },
+    {
+      "ref": "R904",
+      "option": 2,
+      "x": 41084,
+      "y": 2175
+    },
+    {
+      "ref": "R905",
+      "option": 6,
+      "x": 43331,
+      "y": 4000
+    },
+    {
+      "ref": "R906",
+      "option": 7,
+      "x": 9155,
+      "y": 31175
+    },
+    {
+      "ref": "R907",
+      "option": 7,
+      "x": 40191,
+      "y": 32419
+    },
+    {
+      "ref": "R908",
+      "option": 3,
+      "x": 38337,
+      "y": 37200
+    },
+    {
+      "ref": "R909",
+      "option": 6,
+      "x": 18398,
+      "y": 37871
+    },
+    {
+      "ref": "R912",
+      "option": 6,
+      "x": 22999,
+      "y": 37852
+    },
+    {
+      "ref": "R913",
+      "option": 2,
+      "x": 35978,
+      "y": 2175
+    },
+    {
+      "ref": "R914",
+      "option": 3,
+      "x": 34528,
+      "y": 22542
+    },
+    {
+      "ref": "R915",
+      "option": 1,
+      "x": 39291,
+      "y": 37331
+    },
+    {
+      "ref": "R916",
+      "option": 2,
+      "x": 23175,
+      "y": 3104
+    },
+    {
+      "ref": "R917",
+      "option": 3,
+      "x": 34528,
+      "y": 27781
+    },
+    {
+      "ref": "R918",
+      "option": 2,
+      "x": 40049,
+      "y": 6918
+    },
+    {
+      "ref": "R919",
+      "option": 0,
+      "x": 38007,
+      "y": 8682
+    },
+    {
+      "ref": "R920",
+      "option": 6,
+      "x": 23175,
+      "y": 2175
+    },
+    {
+      "ref": "R921",
+      "option": 6,
+      "x": 19892,
+      "y": 37852
+    },
+    {
+      "ref": "R922",
+      "option": 6,
+      "x": 25510,
+      "y": 22010
+    },
+    {
+      "ref": "R923",
+      "option": 3,
+      "x": 35482,
+      "y": 24588
+    },
+    {
+      "ref": "U901",
+      "option": 1,
+      "x": 24809,
+      "y": 4354
+    },
+    {
+      "ref": "U902",
+      "option": 4,
+      "x": 3212,
+      "y": 31221
+    },
+    {
+      "ref": "U903",
+      "option": 4,
+      "x": 40246,
+      "y": 4809
+    },
+    {
+      "ref": "U904",
+      "option": 2,
+      "x": 30680,
+      "y": 2311
+    },
+    {
+      "ref": "U905",
+      "option": 2,
+      "x": 31856,
+      "y": 26271
+    },
+    {
+      "ref": "U906",
+      "option": 2,
+      "x": 26482,
+      "y": 2000
+    },
+    {
+      "ref": "U907",
+      "option": 1,
+      "x": 36565,
+      "y": 4318
+    },
+    {
+      "ref": "U908",
+      "option": 2,
+      "x": 35482,
+      "y": 23034
+    },
+    {
+      "ref": "U909",
+      "option": 0,
+      "x": 20367,
+      "y": 32519
+    },
+    {
+      "ref": "U910",
+      "option": 5,
+      "x": 34508,
+      "y": 22021
+    },
+    {
+      "ref": "J701",
+      "option": 3,
+      "x": 37521,
+      "y": 13842
+    },
+    {
+      "ref": "NRF_DEBUG",
+      "option": 11,
+      "x": 23225,
+      "y": 5844
+    },
+    {
+      "ref": "C1101",
+      "option": 0,
+      "x": 29038,
+      "y": 17080
+    },
+    {
+      "ref": "C1102",
+      "option": 3,
+      "x": 32473,
+      "y": 19301
+    },
+    {
+      "ref": "C1103",
+      "option": 3,
+      "x": 28094,
+      "y": 19301
+    },
+    {
+      "ref": "C1104",
+      "option": 5,
+      "x": 32783,
+      "y": 17244
+    },
+    {
+      "ref": "C1105",
+      "option": 0,
+      "x": 30912,
+      "y": 17080
+    },
+    {
+      "ref": "C1106",
+      "option": 2,
+      "x": 27077,
+      "y": 18327
+    },
+    {
+      "ref": "C1107",
+      "option": 3,
+      "x": 29068,
+      "y": 19301
+    },
+    {
+      "ref": "C1108",
+      "option": 5,
+      "x": 27024,
+      "y": 19543
+    },
+    {
+      "ref": "C1109",
+      "option": 3,
+      "x": 30108,
+      "y": 19301
+    },
+    {
+      "ref": "C1110",
+      "option": 3,
+      "x": 27120,
+      "y": 19301
+    },
+    {
+      "ref": "C1111",
+      "option": 5,
+      "x": 28677,
+      "y": 17118
+    },
+    {
+      "ref": "C1112",
+      "option": 6,
+      "x": 30191,
+      "y": 19640
+    },
+    {
+      "ref": "C1113",
+      "option": 0,
+      "x": 27164,
+      "y": 17068
+    },
+    {
+      "ref": "C1114",
+      "option": 1,
+      "x": 31302,
+      "y": 19274
+    },
+    {
+      "ref": "TP1101",
+      "option": 3,
+      "x": 33864,
+      "y": 2000
+    },
+    {
+      "ref": "TP1102",
+      "option": 3,
+      "x": 28662,
+      "y": 36946
+    },
+    {
+      "ref": "U201",
+      "option": 4,
+      "x": 28019,
+      "y": 16634
+    },
+    {
+      "ref": "Q1201",
+      "option": 3,
+      "x": 24325,
+      "y": 18963
+    },
+    {
+      "ref": "R1201",
+      "option": 5,
+      "x": 26802,
+      "y": 17629
+    },
+    {
+      "ref": "R1202",
+      "option": 6,
+      "x": 24669,
+      "y": 20602
+    },
+    {
+      "ref": "R1203",
+      "option": 6,
+      "x": 23596,
+      "y": 21596
+    }
+  ],
+  "independent_collisions": 15,
+  "independent_collision_score": 77.023722,
+  "objective": 15.0,
+  "objective_bound": 0.0,
+  "full_audit": {
+    "entries": 197,
+    "violations": [
+      {
+        "kind": "overlap",
+        "entries": [
+          "SW201",
+          "SW1"
+        ],
+        "members": [
+          "SW201",
+          "SW1"
+        ],
+        "area_um2": 7628724
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U901",
+          "J201"
+        ],
+        "members": [
+          "U901",
+          "J201"
+        ],
+        "area_um2": 11561456
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U901",
+          "C903"
+        ],
+        "members": [
+          "U901",
+          "C903"
+        ],
+        "area_um2": 6956356
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U901",
+          "C904"
+        ],
+        "members": [
+          "U901",
+          "C904"
+        ],
+        "area_um2": 4514972
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U901",
+          "C905"
+        ],
+        "members": [
+          "U901",
+          "C905"
+        ],
+        "area_um2": 1425276
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U901",
+          "J201"
+        ],
+        "members": [
+          "U901_GROUND",
+          "J201"
+        ],
+        "area_um2": 11561456
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U902",
+          "M501"
+        ],
+        "members": [
+          "U902",
+          "M501"
+        ],
+        "area_um2": 7562016
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U904",
+          "U901"
+        ],
+        "members": [
+          "U904",
+          "U901"
+        ],
+        "area_um2": 905844
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U906",
+          "U901"
+        ],
+        "members": [
+          "U906",
+          "U901"
+        ],
+        "area_um2": 834300
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "J701",
+          "U401"
+        ],
+        "members": [
+          "J701",
+          "C401"
+        ],
+        "area_um2": 3707220
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "NRF_DEBUG",
+          "C906"
+        ],
+        "members": [
+          "NRF_DEBUG_SUPPORT",
+          "C906"
+        ],
+        "area_um2": 1825276
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U201",
+          "U901"
+        ],
+        "members": [
+          "U201",
+          "U901_GROUND"
+        ],
+        "area_um2": 2019936
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U201",
+          "C1111"
+        ],
+        "members": [
+          "U201",
+          "C1111"
+        ],
+        "area_um2": 4563196
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "U201",
+          "C1112"
+        ],
+        "members": [
+          "U201",
+          "C1112"
+        ],
+        "area_um2": 3924288
+      },
+      {
+        "kind": "overlap",
+        "entries": [
+          "Q1201",
+          "SW202"
+        ],
+        "members": [
+          "Q1201",
+          "SW202"
+        ],
+        "area_um2": 3120656
+      }
+    ],
+    "score": 77.023722,
+    "functional_pairs": [
+      {
+        "from": "C202:1",
+        "to": "C201:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2623,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U202:1",
+        "to": "C210:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1200,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1075,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U901:14",
+        "to": "C903:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1246,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:14",
+        "to": "C904:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1299,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:65",
+        "to": "C905:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:65",
+        "to": "C906:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1443,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:24",
+        "to": "C907:1",
+        "net": "NRF_DEC0",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1384,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "FB901:2",
+        "to": "C904:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2998,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "FB901:1",
+        "to": "C901:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1619,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "FB901:1",
+        "to": "C902:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1333,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U902:1",
+        "to": "C909:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1337,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U902:2",
+        "to": "C910:1",
+        "net": "NRF_VDD_SENSE",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U903:5",
+        "to": "C911:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U904:1",
+        "to": "C912:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1998,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U904:7",
+        "to": "C913:1",
+        "net": "NRF_GPIO_CT",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1303,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U905:3",
+        "to": "C914:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1208,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U905:7",
+        "to": "C915:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U906:3",
+        "to": "C916:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U906:7",
+        "to": "C917:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1104,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U908:4",
+        "to": "C919:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1351,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U908:1",
+        "to": "C920:1",
+        "net": "LNA_1V8",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 985,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U909:1",
+        "to": "C921:1",
+        "net": "NRF_GPIO_3V3",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1259,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U909:6",
+        "to": "C922:1",
+        "net": "LNA_1V8",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 959,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U907:3",
+        "to": "C923:1",
+        "net": "LNA_1V8",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1494,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U907:3",
+        "to": "C924:1",
+        "net": "LNA_1V8",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1418,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U907:7",
+        "to": "L901:1",
+        "net": "GNSS_FILTER_OUT",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1225,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "L901:2",
+        "to": "U907:8",
+        "net": "GNSS_AMP_IN",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1275,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U907:10",
+        "to": "C925:1",
+        "net": "GNSS_LNA_OUT",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1067,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "C925:2",
+        "to": "U901:42",
+        "net": "GPS_RF_50R",
+        "max_L1_um": 4000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2814,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U907:5",
+        "to": "R918:2",
+        "net": "GNSS_LNA_IN",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1287,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "R918:1",
+        "to": "J901:1",
+        "net": "GNSS_ANT",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2498,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "D901:1",
+        "to": "J901:1",
+        "net": "GNSS_ANT",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+        "actual_L1_um": 2998,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "C926:1",
+        "to": "J901:1",
+        "net": "GNSS_ANT",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+        "actual_L1_um": 2998,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "C927:1",
+        "to": "U907:5",
+        "net": "GNSS_LNA_IN",
+        "max_L1_um": 1800,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1787,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:35",
+        "to": "R919:1",
+        "net": "LTE_RF_50R",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 3386,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "R919:2",
+        "to": "J902:1",
+        "net": "LTE_ANT",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2151,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "C928:1",
+        "to": "U901:35",
+        "net": "LTE_RF_50R",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1940,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "C929:1",
+        "to": "J902:1",
+        "net": "LTE_ANT",
+        "max_L1_um": 3000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+        "actual_L1_um": 2324,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U910:8",
+        "to": "C908:1",
+        "net": "SIM_1V8",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U910:8",
+        "to": "C933:1",
+        "net": "SIM_1V8",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1631,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U910:7",
+        "to": "C930:1",
+        "net": "ESIM_RST",
+        "max_L1_um": 1800,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1284,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U910:3",
+        "to": "C931:1",
+        "net": "ESIM_IO",
+        "max_L1_um": 1800,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1157,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U910:6",
+        "to": "C932:1",
+        "net": "ESIM_CLK",
+        "max_L1_um": 1800,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1798,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U3:6",
+        "to": "C15:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 5000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 3291,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U3:6",
+        "to": "C16:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 5500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 5342,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U3:6",
+        "to": "C17:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 5500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 5271,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U901:19",
+        "to": "U910:8",
+        "net": "SIM_1V8",
+        "max_L1_um": 15000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 10796,
+        "actual_faces": [
+          0,
+          1
+        ]
+      },
+      {
+        "from": "U3:6",
+        "to": "FB901:1",
+        "net": "NRF_MAIN_3V8",
+        "max_L1_um": 8000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 5544,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U101:A2",
+        "to": "C101:1",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "net": "MCU_3V3",
+        "scope": "EX1 local retained bypass;1.5mm project limit, not measured transient qualification",
+        "actual_L1_um": 1270,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U101:A3",
+        "to": "C102:1",
+        "max_L1_um": 1500,
+        "same_face": true,
+        "net": "MCU_3V3",
+        "scope": "EX1 local retained bypass;1.5mm project limit, not measured transient qualification",
+        "actual_L1_um": 1470,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U201:A1",
+        "to": "C202:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1456,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:B18",
+        "to": "C1101:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 911,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:J1",
+        "to": "C1102:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1209,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:K16",
+        "to": "C1103:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1217,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:C1",
+        "to": "C1104:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U201:A11",
+        "to": "C1105:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:C17",
+        "to": "C1106:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1191,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:J17",
+        "to": "C1107:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1004,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:J17",
+        "to": "C1108:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U201:H16",
+        "to": "C1109:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:H16",
+        "to": "C1110:1",
+        "net": "MCU_3V3",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:A17",
+        "to": "C1111:1",
+        "net": "MCU_VDD11",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1046,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U201:K2",
+        "to": "C1112:1",
+        "net": "MCU_VDD11",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1036,
+        "actual_faces": [
+          1,
+          1
+        ]
+      },
+      {
+        "from": "U201:A17",
+        "to": "C1113:1",
+        "net": "MCU_VDD11",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1498,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:K2",
+        "to": "C1114:1",
+        "net": "MCU_VDD11",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 348,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "U201:G17",
+        "to": "C211:1",
+        "net": "MCU_EN",
+        "max_L1_um": 1500,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Pad-center projected L1 <=1.498mm after2um numerical guard. Either face allowed by AN5373; via stack/actual path and ground return still require native routing qualification.",
+        "actual_L1_um": 1382,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "J201:2",
+        "to": "R1201:1",
+        "net": "USB_DOCK_VBUS",
+        "max_L1_um": 4000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Projected pad-center limit;actual routed length,ground return,HDI and assembly not qualified.",
+        "actual_L1_um": 2113,
+        "actual_faces": [
+          0,
+          1
+        ]
+      },
+      {
+        "from": "R1201:2",
+        "to": "Q1201:1",
+        "net": "USB_VBUS_GATE",
+        "max_L1_um": 3000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Projected pad-center limit;actual routed length,ground return,HDI and assembly not qualified.",
+        "actual_L1_um": 2866,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "R1202:1",
+        "to": "Q1201:1",
+        "net": "USB_VBUS_GATE",
+        "max_L1_um": 2000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Projected pad-center limit;actual routed length,ground return,HDI and assembly not qualified.",
+        "actual_L1_um": 1998,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "R1203:2",
+        "to": "Q1201:3",
+        "net": "USB_VBUS_N",
+        "max_L1_um": 3000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Projected pad-center limit;actual routed length,ground return,HDI and assembly not qualified.",
+        "actual_L1_um": 2967,
+        "actual_faces": [
+          1,
+          0
+        ]
+      },
+      {
+        "from": "Q1201:3",
+        "to": "U201:E11",
+        "net": "USB_VBUS_N",
+        "max_L1_um": 6000,
+        "same_face": false,
+        "numeric_limit_is_project_assumption": true,
+        "scope": "Projected pad-center limit;actual routed length,ground return,HDI and assembly not qualified.",
+        "actual_L1_um": 5441,
+        "actual_faces": [
+          0,
+          1
+        ]
+      }
+    ],
+    "hard_pairs_pass": true,
+    "member_and_shadow_area_mm2": {
+      "F": 554.8845280000003,
+      "B": 803.9842299999998
+    },
+    "status": "INVALID_HINT",
+    "full_fit_proven": false,
+    "applied": false,
+    "minimum_separations_checked": 7
+  },
+  "edge_audit": {
+    "pad_envelopes_checked": 929,
+    "violations": [],
+    "clearance_um": 500,
+    "guard_um": 2,
+    "conservative_not_complete_DRC": true
+  }
+}

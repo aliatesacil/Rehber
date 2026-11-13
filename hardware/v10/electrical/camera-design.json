@@ -1,0 +1,908 @@
+[
+  {
+    "ref": "U701",
+    "value": "TPS7A2018PDQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND",
+      "3": "CAM_IO_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C701",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C702",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C703",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "U702",
+    "value": "TPS7A2028PDQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND",
+      "3": "CAM_ANALOG_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C704",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "C705",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "C706",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_AVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_io_analog",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "U703",
+    "value": "TPS7A2013DQNR",
+    "lib": "RehberCamera:TPS7A20_DQN",
+    "footprint": "RehberCamera:TI_DQN0004A_TPS7A20",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND",
+      "3": "CAM_CORE_EN",
+      "4": "MCU_3V3",
+      "5": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "1.8V IO /2.8V analog /1.3V core. 300mA LDO. Core13DQNR lacks active discharge (noP); external10k bleed. DQN mask-defined pads and local0.10mm copper clearance require fab review.",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C707",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At IN4; effective inputC>=1uF",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C708",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At OUT1; effective outputC>=0.5uF, nominal>=1uF; verify DC bias/temp",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "C709",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "At FFC supply pin",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R701",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "group": "camera_power_core",
+    "note": "13DQNR non-discharge variant:2.2uF*10k=22ms nominal; off dwell250ms candidate, not a measured discharge bound.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "U704",
+    "value": "TXU0104RUTR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCamera:TI_RUT0012A_TXU0104",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_D0_1V8",
+      "10": "CAM_D0_BUF",
+      "3": "CAM_D1_1V8",
+      "9": "CAM_D1_BUF",
+      "4": "CAM_D2_1V8",
+      "8": "CAM_D2_BUF",
+      "5": "CAM_D3_1V8",
+      "7": "CAM_D3_BUF"
+    },
+    "group": "camera_data",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C710",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C711",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "U705",
+    "value": "TXU0104RUTR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCamera:TI_RUT0012A_TXU0104",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_D4_1V8",
+      "10": "CAM_D4_BUF",
+      "3": "CAM_D5_1V8",
+      "9": "CAM_D5_BUF",
+      "4": "CAM_D6_1V8",
+      "8": "CAM_D6_BUF",
+      "5": "CAM_D7_1V8",
+      "7": "CAM_D7_BUF"
+    },
+    "group": "camera_data",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C712",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "C713",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_data",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "U706",
+    "value": "TXU0104RUTR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCamera:TI_RUT0012A_TXU0104",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "6": "GND",
+      "11": "MCU_3V3",
+      "12": "CAM_IO_EN",
+      "2": "CAM_PCLK_1V8",
+      "10": "CAM_PCLK_BUF",
+      "3": "CAM_HREF_1V8",
+      "9": "CAM_HREF_BUF",
+      "4": "CAM_VSYNC_1V8",
+      "8": "CAM_VSYNC_BUF",
+      "5": "GND",
+      "7": null
+    },
+    "group": "camera_sync",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C714",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_sync",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C715",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_sync",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R702",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D0_BUF",
+      "2": "CAM_D0"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R703",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D1_BUF",
+      "2": "CAM_D1"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R704",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D2_BUF",
+      "2": "CAM_D2"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "R705",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D3_BUF",
+      "2": "CAM_D3"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R706",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D4_BUF",
+      "2": "CAM_D4"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R707",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D5_BUF",
+      "2": "CAM_D5"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R708",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D6_BUF",
+      "2": "CAM_D6"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "R709",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_D7_BUF",
+      "2": "CAM_D7"
+    },
+    "group": "camera_data",
+    "note": "Place near translator output, not sensor. Match data/PCLK propagation; no timing qualification yet.",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R710",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_PCLK_BUF",
+      "2": "CAM_PCLK"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R711",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_HREF_BUF",
+      "2": "CAM_HREF"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R712",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_VSYNC_BUF",
+      "2": "CAM_VSYNC"
+    },
+    "group": "camera_sync",
+    "note": "Close to buffer; PCLK>=setup/hold margin must be measured on ESP32 pins",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "U707",
+    "value": "TXU0104RUTR",
+    "lib": "RehberCamera:TXU0104RUT",
+    "footprint": "RehberCamera:TI_RUT0012A_TXU0104",
+    "pins": {
+      "1": "MCU_3V3",
+      "6": "GND",
+      "11": "CAM_DOVDD",
+      "12": "CAM_IO_EN",
+      "2": "CAM_XCLK",
+      "10": "CAM_XCLK_BUF",
+      "3": "CAM_PWDN_CMD",
+      "9": "CAM_PWDN_1V8",
+      "4": "CAM_RESET_N_CMD",
+      "8": "CAM_RESET_N_1V8",
+      "5": "GND",
+      "7": null
+    },
+    "group": "camera_control_bus",
+    "note": "Fixed A->B. OE from CAM_IO_EN; power-off isolation/Ioff. Unused inputGND/outputNC. DVP skew and PCLK sampling not yet qualified.",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C716",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At translatorVCCA1",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C717",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At translatorVCCB11",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R713",
+    "value": "22R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_XCLK_BUF",
+      "2": "CAM_XCLK_1V8"
+    },
+    "group": "camera_control_bus",
+    "note": "Clock source termination near U707; MCU must hold XCLK low before rail ramps and after stopping capture",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R714",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_PWDN_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Standby while control outputs disabled",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R715",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_RESET_N_1V8",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "Reset asserted while control outputs disabled",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R716",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_XCLK_1V8",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "Clock low when isolated",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "U708",
+    "value": "TCA9406DCUR",
+    "lib": "RehberCamera:TCA9406DCU",
+    "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    "pins": {
+      "1": "PWR_SDA",
+      "2": "GND",
+      "3": "CAM_DOVDD",
+      "4": "CAM_SDA_1V8",
+      "5": "CAM_SCL_1V8",
+      "6": "CAM_RESET_N_CMD",
+      "7": "MCU_3V3",
+      "8": "PWR_SCL"
+    },
+    "group": "camera_control_bus",
+    "note": "SCCB A1.8V/B3.3V; OE5.5V-tolerant. Enabled only when camera reset released. Internal10k pullups on both sides; existing host4.7k remains. Serialize shared I2C transactions.",
+    "source": "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+    "dnp": false,
+    "xy": [
+      68.58,
+      187.96
+    ]
+  },
+  {
+    "ref": "C718",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "CAM_DOVDD",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At TCA9406VCCA",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "C719",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "group": "camera_control_bus",
+    "note": "At TCA9406VCCB",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "R717",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_SDA_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Includes internal10k; verify rise time and aggregate low current with module pullups",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R718",
+    "value": "4.7k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_SCL_1V8",
+      "2": "CAM_DOVDD"
+    },
+    "group": "camera_control_bus",
+    "note": "Includes internal10k; verify rise time and aggregate low current with module pullups",
+    "source": "",
+    "dnp": false,
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "J701",
+    "value": "F32R-1A7H1-11024 / M0031",
+    "lib": "RehberCamera:M0031_FFC",
+    "footprint": "Connector_FFC-FPC:Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal",
+    "pins": {
+      "1": null,
+      "2": "GND",
+      "3": "CAM_SDA_1V8",
+      "4": "CAM_AVDD",
+      "5": "CAM_SCL_1V8",
+      "6": "CAM_RESET_N_1V8",
+      "7": "CAM_VSYNC_1V8",
+      "8": "CAM_PWDN_1V8",
+      "9": "CAM_HREF_1V8",
+      "10": "CAM_DVDD",
+      "11": "CAM_DOVDD",
+      "12": "CAM_D7_1V8",
+      "13": "CAM_XCLK_1V8",
+      "14": "CAM_D6_1V8",
+      "15": "GND",
+      "16": "CAM_D5_1V8",
+      "17": "CAM_PCLK_1V8",
+      "18": "CAM_D4_1V8",
+      "19": "CAM_D0_1V8",
+      "20": "CAM_D3_1V8",
+      "21": "CAM_D1_1V8",
+      "22": "CAM_D2_1V8",
+      "23": null,
+      "24": null,
+      "MP": "GND"
+    },
+    "group": "camera_connector",
+    "note": "24pin0.5mm bottom-contact,2mm-high. Stock KiCad candidate footprint; manufacturer drawing download403 prevented visual comparison. FPC contact side,pin1,flex bend,optical axis and lens focus NOT proven. Join AGND/DGND near connector.",
+    "source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html",
+    "dnp": false,
+    "xy": [
+      68.58,
+      88.9
+    ]
+  }
+]

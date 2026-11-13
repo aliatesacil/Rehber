@@ -1,0 +1,5 @@
+(version 1)
+# Conditional fabrication only. Does not permit0.15mm tracks or vias.
+(rule "PCAL6416AEX1 internal pad spacing - conditional"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
+ (constraint clearance (min 0.15mm)))

@@ -1,0 +1,80 @@
+{
+  "status": "COMPOSITE_CARRIER_DECK_CANDIDATE_NOT_QUALIFIED",
+  "steel_Z_mm": [
+    3.9,
+    4.1
+  ],
+  "dielectric_Z_mm": [
+    3.85,
+    3.9
+  ],
+  "frame_and_camera_bond_Z_mm": [
+    4.1,
+    4.15
+  ],
+  "spacer_diameter_mm": 1.2,
+  "spacer_Z_mm": [
+    3.35,
+    3.85
+  ],
+  "PCB_bond_Z_mm": [
+    3.25,
+    3.35
+  ],
+  "support_centers_mm": [
+    [
+      31.8,
+      28.8
+    ],
+    [
+      33.0,
+      38.4
+    ],
+    [
+      44.0,
+      28.8
+    ]
+  ],
+  "support_triangle_area_mm2": 58.55999999999998,
+  "support_footprints_and_project_0p19_extra_clearance_outside_F_courts_and_tool_strip": true,
+  "keepout_world_XY_mm": [
+    28.499999618530275,
+    23.273398033941998,
+    35.519998931884764,
+    27.534479261640985
+  ],
+  "keepout_method": "five inverse-posed coil meshes triangle-clipped Z3.75..4.25, unionXY plus0.15 each side",
+  "camera_X_shift_from_v34_mm": -0.0625,
+  "local_camera_pockets_min_nominal_side_wall_mm": 0.1875,
+  "camera_nominal_max_envelope_side_gap_mm": 0.1,
+  "pocket_strength_and_mount_tolerances_NOT_qualified": true,
+  "camera_profile_mating_SKU_rails_and_FPC_NOT_qualified": true,
+  "old_polymer_below_Z4p15_removed_with_nominal_socket_relief_to4p55": true,
+  "hinge_core_preservation_must_be_native_checked": true,
+  "port_axial_X_mm": [
+    28.5,
+    35.52
+  ],
+  "port_inner_outer_radius_mm": [
+    1.55,
+    3.33
+  ],
+  "project_outer_port_radial_gap_mm": 0.16033004730858336,
+  "PCB_contact_adhesive_plane_excluded_from_collision_query_separate_area_probe": true,
+  "metal_grade_dielectric_adhesive_structural_force_and_fatigue_NOT_selected_or_qualified": true,
+  "main_PCB_firmware_and_native_moving_PCB_NOT_modified": true,
+  "source_sha256": {
+    "hardware/v10/research/camera-carrier-deck/coil-profile.json": "d33657aa2045c7590b07f9e287f770f41f642622d12621d53bb636e9aa9a1020",
+    "hardware/v10/research/front-socket-clearance-moving/height-policy.json": "9b91921cd2a401d65269b91733b957739622efa95a9f4d6fd68e9fd3f80301e4",
+    "hardware/v10/research/front-socket-clearance-moving/native-check.json": "525efe0f5afa281e964d37036870fa5baad56775e16cf4fdb6926a1182ea54e9",
+    "mechanical/v37-camera-carrier-deck/camera_carrier_deck.scad": "26a4fc5baec11c713e822abe00268c13a4848311606d659232f48e554380b893",
+    "mechanical/v37-camera-carrier-deck/stl/coil_0p0.stl": "dfc1933200f2d8b6b4e3a97766a056146fccb459a49fa93cdd235e7a48435b9a",
+    "mechanical/v37-camera-carrier-deck/stl/coil_11p25.stl": "8b24860a43780d72f073369675619c44a371dec2e6cfe4d46985165e837e09d6",
+    "mechanical/v37-camera-carrier-deck/stl/coil_22p5.stl": "656988a130c1566cb3ab3eae67ffed51fe8d541af2fb692109caea0b68bb9735",
+    "mechanical/v37-camera-carrier-deck/stl/coil_33p75.stl": "27e821c67633e8195844cb215b4995120e6097ddc16b65ee75e5db5d4a393453",
+    "mechanical/v37-camera-carrier-deck/stl/coil_45p0.stl": "f6cd84796e7a504f91aad16d7a267c02adf3719247d8fbd3be1a0b82d328cf54",
+    "scripts/build_camera_carrier_deck.py": "b5fb227bd934ecf064693b942e07bcd68f4e2b98f06edbcfd21887034bd35fdd"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

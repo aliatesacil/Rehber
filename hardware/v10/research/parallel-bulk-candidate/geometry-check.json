@@ -1,0 +1,63 @@
+{
+  "status": "PASS_SIX_SCOPED_ENVELOPE_PROBES_NOT_FULL_FIT",
+  "catalog_cap_MPN": "GRM158R61A226ME15D",
+  "reference_upper_body_mm": [
+    1.2,
+    0.7,
+    0.8
+  ],
+  "project_solder_height_mm": 0.15,
+  "project_XY_allowance_mm": 0.04,
+  "bank_swept_bottom_top_Z_mm": [
+    1.01,
+    2.04
+  ],
+  "bank_calculated_gap_to_nominal_RF_insulation_mm": 0.64,
+  "bank_nominal_min_left_pocket_gap_after_part_XY_allowance_mm": 0.055,
+  "bank_min_left_gap_if_pocket_has_additional_project_0p04_XY_allowance_mm": 0.015,
+  "left_gap_is_small_and_supplier_mount_floor_pocket_tolerances_NOT_qualified": true,
+  "case_pocket_or_bond_NOT_changed": true,
+  "shifted_RF_envelope_is_existing_unqualified_package_mount_screen": true,
+  "ferrite_height_NOT_in_this_geometry_proof": true,
+  "results": [
+    {
+      "probe": "bank_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "bank_shifted_RF",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "bank_servo",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "bank_battery",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "bank_health",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "shifted_RF_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    }
+  ],
+  "source_sha256": {
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v29-parallel-bulk/parallel_bulk.scad": "2dbcb38ceb8521773c1af49dcb1a7df4106c46443e8e14be7856c12558194918",
+    "scripts/screen_parallel_bulk_height.py": "cbd49225101c3b365a30b9a1496b9fd485e3a413cdfc7f70da8c4f8f647d3337"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

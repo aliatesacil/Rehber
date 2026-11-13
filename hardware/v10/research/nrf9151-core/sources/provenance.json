@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-06",
+  "coordinate_source": {
+    "url": "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/dev-kits/nrf9151-dk/hardware-files/nrf9151-development-kit---hardware-files-1_0_0.zip",
+    "zip_sha256": "535974f95549ea418a6004861a7b2c3daa47606082e5b5d106d35012283f1af3",
+    "entry": "nRF9151 Development Kit - Hardware files 1_0_0/PCA10171-nRF9151 Development Board 1_0_1/Altium Designer files/400797.PcbDoc",
+    "PcbDoc_sha256": "a23b62879bbbaed286968f7a79d704552d2d91af68770088d8da9265dc92eeaf",
+    "module": "M1 / nRF9151-LACAA0A / LGA50P1210X1110X130-113N",
+    "importer": "KiCad9.0.2 ALTIUM_DESIGNER with a loaded settings project; coordinates extracted after setting footprintorientation0",
+    "caveats": [
+      "Importer emits unsupported layer warnings",
+      "Pin1 split into numbered rectangle and unnumbered chamfer copper",
+      "Imported pin1 mask=-5mm and paste=-2147.483637mm are invalid and not reused",
+      "112other padpositions normalized to exact metric drawing; greatest difference0.00037mm",
+      "DK2024decoupling not copied; current2026guideline/BOM used"
+    ],
+    "retained_data": "dk-imported-pads.json",
+    "rights": "Nordic technical reference; original disclaimer retained; full third-party DK not repackaged"
+  },
+  "BOM": {
+    "url": "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/sip/nrf91x1-sip/nrf9151_bill_of_materials_bom_v1.1.zip",
+    "zip_sha256": "3c53b6346e0d4ab9d7b53f807a14f8397a0185562e3dbcccdbad4690ae9c49e1",
+    "entry": "nRF9151_BOM_v1.1.xlsx",
+    "release": "1.1",
+    "checked_against": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html"
+  },
+  "visual_review": {
+    "method": "Official Nordic drawings viewed in browser; native generated core.png and schematic.png inspected locally",
+    "reviewed": [
+      "Pin1top-left and pad numbering direction in top view",
+      "Pin1chamfer/corner0.7mm and signal0.3x0.45mm copper",
+      "Inner square1.6mm and rectangular1.6x1.95mm ground pads",
+      "Copper/mask spacing and unconnected reservedpadrepresentation",
+      "Native screenshot labels and retained warnings"
+    ],
+    "URLs": [
+      "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/pin.html",
+      "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/footprint.html",
+      "https://docs.nordicsemi.com/viewer/attachment/1TuQQNK40JNdvRFzNCNBuw/BKCMr9LAG4NN4x0Is57qMQ-1TuQQNK40JNdvRFzNCNBuw",
+      "https://docs.nordicsemi.com/viewer/attachment/1TuQQNK40JNdvRFzNCNBuw/mBZttpmjxuyPrcGQO15KeQ-1TuQQNK40JNdvRFzNCNBuw"
+    ],
+    "assembly_qualified": false
+  },
+  "passive_lands": {
+    "DK_0201": {
+      "source_refs": [
+        "C27",
+        "R1"
+      ],
+      "pad_centers_x_mm": [
+        -0.285,
+        0.285
+      ],
+      "pad_XY_mm": [
+        0.27,
+        0.3
+      ]
+    },
+    "DK_BLM18": {
+      "source_ref": "FB1",
+      "pad_centers_x_mm": [
+        -0.675,
+        0.675
+      ],
+      "pad_XY_mm": [
+        0.75,
+        0.8
+      ]
+    },
+    "larger_capacitors": "Existing project KiCad C0402/C0603/C0805 libraries. Generic land patterns; component thickness and assembly process still require review."
+  },
+  "input_sha256": {
+    "hardware/v10/research/nrf9151-core/sources/dk-imported-pads.json": "f4806bdc9af3e058b79468e23470db6b042468e4e8bc1ff2879c999a923eb157",
+    "hardware/v10/research/nrf9151-core/sources/nordic-disclaimer.txt": "e61bf5bf033bdd8d140382de65ad76d06c1118c200981411f141a87f1cef6561",
+    "scripts/build_v11_nrf9151_core.py": "24cdc5958deffad0265af147316153d620dffbdef6176af431c444793f105831",
+    "scripts/kicad_sheet_writer.py": "41b1e2e6a824ac3a6177ac2ab323c746441234cc5ef53d0513411aff7f12ad9f",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "hardware/v10/research/resistor-array-candidate/camera_power_core.kicad_sch": "a33d91c52e2c5359eae770811891844e131439178b847243a0109a45799257d9",
+    "hardware/v10/research/resistor-array-candidate/service_and_rf.kicad_sch": "cff8f56322d2ee94f8dfc3b951e0e5ff6c16bdaf871a6e1dcebdf5489541e7e0",
+    "hardware/v10/research/resistor-array-candidate/gnss_power_uart.kicad_sch": "cc9b6a196851d0d3c75301fb4bba5a1890ad7177943ce63669ae38ecef8bf086",
+    "hardware/v10/research/resistor-array-candidate/lte_modem.kicad_sch": "b248e0b439970d4494726cc5593fc1522f8a60bce795e1e7854810389e7dbc40",
+    "hardware/v10/research/resistor-array-candidate/lte_esim.kicad_sch": "a167718eb35b2b5a1b9fad6b690cabee96003248d9fcad157dac7343250ce2ed",
+    "hardware/v10/research/resistor-array-candidate/mcu_core.kicad_sch": "6ca41d245870aae29364b975f6ef214e205ead01650815af2e95ef273623c8da",
+    "hardware/v10/research/resistor-array-candidate/reset_and_clock.kicad_sch": "5956679f6e84563214d823f2c0bfc5f2388d41e6f840767b8828cb8a1a38676d",
+    "hardware/v10/research/resistor-array-candidate/camera_control_bus.kicad_sch": "2c55c492abe5a9e0b8ea3e80bebf67d1b6718752bb355588c63ea1e14f2b692e",
+    "hardware/v10/research/resistor-array-candidate/power_charger.kicad_sch": "036598fec4d1436b11fb271a6b40f26a6618853d793f8e7e70ef2d53b08d30b7",
+    "hardware/v10/research/resistor-array-candidate/lte_service.kicad_sch": "5a3e1394967925b04c883039429ce7c2f05a8f890267c218c3781199993304b8",
+    "hardware/v10/research/resistor-array-candidate/haptic_motors.kicad_sch": "50357ed9a4f16671a34428634df2bc6b30f9b0ac25cf0d2b885f6311568e68df",
+    "hardware/v10/research/resistor-array-candidate/power_logic_and_sense.kicad_sch": "ced1218fbac4882ebd9557afc45a87acd7d29c03edd50d0f8ebec4be793de051",
+    "hardware/v10/research/resistor-array-candidate/power_modem_rail.kicad_sch": "e14a35c7f4d265c025a0e369d05e597e67f5a969de9b4dba7e9dfb3c82589eee",
+    "hardware/v10/research/resistor-array-candidate/camera_data.kicad_sch": "cebcc63b120028896a5c63330f7ac83673b9c74fd0ed0493fe53a2bcf205d8fd",
+    "hardware/v10/research/resistor-array-candidate/lte_level_shift.kicad_sch": "2f41a33c1293194fdbe4090e26821dac48b11e642234b47b17cbe2b4bda15518",
+    "hardware/v10/research/resistor-array-candidate/rehber-pico1.kicad_sch": "76ccf2a6c2512f0b2ca0b33eee1d2b36a32bff092c0c641fb330cf8d621c40ac",
+    "hardware/v10/research/resistor-array-candidate/control_rehber-v10-control.kicad_sch": "816e7c327e16c3356da448ece27cd68146cb606685625b8d69004cd7f3ca5a41",
+    "hardware/v10/research/resistor-array-candidate/gnss_receiver.kicad_sch": "836aed13b2d645bd386a4fe7c7da9cbadd598bbc5da1a922adfdcc4259ddd2e4",
+    "hardware/v10/research/resistor-array-candidate/isolated-bias-arrays.kicad_sch": "29f1f833ec890d44cba1c7dbb2f5728628d83a3c1cfc09b3bf4038ac3ba735d7",
+    "hardware/v10/research/resistor-array-candidate/audio_speech.kicad_sch": "2ed899e2e66c7488e66f46a76b83c8f7148b5a25859f0d2b64a17e9e90be4678",
+    "hardware/v10/research/resistor-array-candidate/camera_power_io_analog.kicad_sch": "2cff7f558a67e2bec44732a01e7b2cca149fa1ca8036f34dccc43afa3a458cf2",
+    "hardware/v10/research/resistor-array-candidate/lte_key_reset.kicad_sch": "237308f07938e41e095c5979cf7e45d437a312336328b0dcf3d84148697723fa",
+    "hardware/v10/research/resistor-array-candidate/camera_connector.kicad_sch": "becec73fa72add171e8b1759e031d2b6cfb09123185cec940745fce8288ba77c",
+    "hardware/v10/research/resistor-array-candidate/camera_sync.kicad_sch": "34502b02229af29446becb8a9a62ff22572457d6154abececcde80a05d019940",
+    "hardware/v10/research/resistor-array-candidate/rehber-pico1.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/pico1-candidate/footprints/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod": "da1d55c1ce050af8e8efefd063ae4cd5a272b187cd36c37eca8c28c5f278fb08",
+    "hardware/v10/research/pico1-candidate/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod": "6817e127719273e03bb0a41f8d885aaa677ba6bbce6ee8292b2f18223e2ec419",
+    "hardware/v10/research/pico1-candidate/footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod": "4f88d912a06c5e2e3b8151311be72f6ac49eea68d52b4e1beaeaa067916555cc"
+  }
+}

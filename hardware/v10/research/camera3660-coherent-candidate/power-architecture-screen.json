@@ -1,0 +1,22 @@
+{
+  "scope": "Preliminary alternative PMIC screen only; no schematic substitution",
+  "device": "MAX20360",
+  "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/max20360.pdf",
+  "revision": "Rev11 July2025",
+  "source_read_date": "2026-10-04",
+  "facts": {
+    "package_mm": [
+      4.88,
+      4.19
+    ],
+    "bucks_mA": [
+      400,
+      400,
+      600
+    ],
+    "buckboost_W": 1.5,
+    "absolute_max_continuous_BAT_SYS_CHGIN_mA": 1000
+  },
+  "decision": "Not selected as a direct replacement for the complete existing charger/modem/logic power path. 1.5W converter does not cover the LTE rail design peak; 1A continuous BAT/SYS absolute maximum is not an operating guarantee for the existing high-current path. A bypass architecture would require a new complete power/ship-mode/charge audit. Smaller package alone is insufficient evidence of suitability.",
+  "existing_circuit_changed": false
+}

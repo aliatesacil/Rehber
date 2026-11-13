@@ -1,0 +1,19 @@
+# LED beslemesi: mevcut 3,8 V hattan anahtarlanan aday devre
+
+[Beş sayfalı KiCad projesi](wrist-vitals-led-integrated.kicad_pro), önceki hub/AFE/kontrol/1,8 V taslağını korur; U1507 **TPS22916CYFPR** ve iki yerel kondansatör ekler. Anahtar, ana kartın U2 TPS63811 çıkışı PRE_3V8'ten beslenir; çıkışı PPG_VLED'dir. Ana kartta yeni bir dönüştürücü veya bobin eklenmez. Bu tercih alan ve parça sayısını azaltmayı amaçlar; gerçek kütle veya tam sığma kazancı ölçülmedi.
+
+TPS22916C yavaş açılan, aktif yüksek, çıkış deşarjlı adaydır. YFP pin tablosu: A1 OUT, A2 IN, B1 GND, B2 ON. **PE3 / ball C15 yalnız enable önerisidir:** mevcut ana kart XML'inde boş ve BoardPins.h atamalarında kullanılmıyor. İç smart pulldown açılışta kapalı tutar. GPIO/ana PCB/firmware değiştirilmedi. Kaynak: [TI TPS22916 Rev F](https://www.ti.com/lit/ds/symlink/tps22916.pdf), basılı sayfa 3–7. Pin tablosu metinden incelendi; kaynak PDF görsel çapraz kontrolü bekliyor. Yeni KiCad LED ve root sayfalarının dışa aktarılan görünüşleri incelendi.
+
+[Native kontrol](native-check.json), yedi IC'nin 75 terminalini, beş hub–AFE SPI/kesme yolunu, regülatör/anahtar bağlantılarını ve referans çakışmalarını denetledi. Devre 31 kısmi fiziksel sembol içerir; gerçek LED/fotodiyotlar ve bütün güç/ölçüm devresi henüz tamamlanmış değildir. Ayak izleri ve ana karta birleşim yapılmadı.
+
+**Ortak güç yönetimi henüz uygulanmadı.** Güncel STM32 `NrfBoardController.h`, kapanışta NRF_MAIN_REQ ardından NRF_BUCK_EN'i düşürür; bu PRE_3V8'i de kaldırır. Mevcut eski ModemPower sürücüsü de aynı kaynağı kapatır. Sensör ölçümü sürerken bu davranış kullanılamaz. Gelecek ortak sahip, PRE hattını programlayıp doğrulamalı; sağlık devresi isteği sürerken kaynağı tutmalı; modem anahtarını ayrı yönetmeli; hata/enerji kaybında ölçümleri geçersiz kılmalı. Aynı dönüştürücü için ikinci bağımsız I²C sahibi açılmamalı. Mevcut yazılımda sağlık LED anahtarı etkinleştirilmedi.
+
+PRE_3V8 adı gerilim kanıtı değildir. Mevcut kaynak U2, 0x50 voltaj koduyla 3,8 V'a programlanır ve geri okunur; sensörün açılması için taze, kalibre edilmiş rail doğrulaması da gerekir. Başlangıçta LED GPIO düşük tutulmalı. Kapatmada AFE darbeleri durdurulmalı, LED anahtarı kapatılmalı, sonra PRE kullanım hakkı bırakılmalı. Tipik yükselme/deşarj süreleri garantili sabit bekleme süreleri sayılmadı.
+
+[Güç ön incelemesi](LED-power-screen.json): mevcut PRE kondansatörleri 67,1 µF nominal; C1522 ile 68,1 µF olur. LED tarafında C1504 + C1523 toplam 10,1 µF nominaldir. Yalnız yük paylaşımı modelinde, dönüştürücüden hiç şarj gelmediği ve belirtilen tolerans/bias varsayımları altında 3,1 V altına düşülebilir. **Bu gerçek açılış gerilimi tahmini değildir:** dönüştürücü cevabı ve yavaş rampa modele dahil değildir. Kondansatör bankası tek başına gerilim düşüşünü onaylamaz; gerçek inrush/rail ölçümü gerekir.
+
+Veri sayfasındaki 3,6 V / 200 mA / en çok 85°C direnç kontrol noktası, anahtarın statik kaybı için incelendi; bütün gerilim/akım/zaman koşullarını kanıtlamaz. Anahtar akım sınırlamaz. Eşzamanlı LTE + optik LED akımı, gerçek LED ileri gerilimi/sürücü headroom'u, algoritmanın darbeleri, RF gürültüsü, ısı ve pil ömrü doğrulanmadı. 2 A anahtar sınıfı, kartın bu akımı verebildiği anlamına gelmez. Giriş dönüştürücüsü kaynağı: [TI TPS63811](https://www.ti.com/product/TPS63811).
+
+Servo, kamera ve batarya tamamen ana gövdede kalır. Kapalı 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefi korunur. 57,4 g mekanik bütçe sağlık elektroniğini içermez. Optik yerleşim, gerçek ayak izleri/tüm PCB, sürücüler, fiziksel sağlık ölçümü, ergonomi, sıkışma koruması ve dayanıklılık tamamlanmadı. Tıbbi doğruluk iddiası yoktur.
+
+Kontroller: çalışma alanında `python3 scripts/check_wrist_vitals_led.py` ve `python3 scripts/check_wrist_vitals_led_budget.py`. Mevcut ana kart XML'i, BoardPins.h ve sürücü kaynakları da kontrol girdileridir. İnceleme ZIP'i tam ana proje yerine geçmez; önceki aşamalar değiştirilmedi.

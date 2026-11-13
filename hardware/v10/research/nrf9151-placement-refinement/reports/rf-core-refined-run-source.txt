@@ -1,0 +1,11 @@
+exec(open('/tmp/rehber_rf_core.py').read().split('trials=[]')[0])
+prev=json.loads((OUT/'reports/rf-core.json').read_text());s=set(prev['free_refs']);trials=[]
+for ref in ['SW201','C904','C925','J701']:
+ q=project(s-{ref});poses={a['ref']:a for a in hint['placements'] if a['ref'] in s-{ref}}
+ result,rec=solve_subset(q,poses,set(poses),seconds=30,symmetry=True,compact=True,fixed_intervals=True)
+ t=dict(removed=ref,status=rec['status'],remaining=sorted(s-{ref}),wall_seconds=rec.get('wall_seconds'))
+ if result:t['solution']=list(result.values());t['audit']=audit(q,t['solution'])
+ trials.append(t);print(ref,rec['status'],rec.get('wall_seconds'),flush=True)
+ if rec['status'].startswith('INFEASIBLE'):s.remove(ref)
+rec=dict(scope='Necessary-core refinement; omitted other parts; no full fit.',free_refs=sorted(s),trials=trials,problem=project(s),full_fit_proven=False)
+(OUT/'reports/rf-core-refined.json').write_text(json.dumps(rec,indent=2)+'\n')

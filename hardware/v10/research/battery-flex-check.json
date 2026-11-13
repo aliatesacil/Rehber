@@ -1,0 +1,65 @@
+{
+  "scope": "nominal static raised FPC geometry with assumed cell exit, passive heights and mating plane",
+  "checks": {
+    "components_with_assumed_passive_heights": "empty nominal intersection",
+    "SUP_clearance_3p2mm": "empty nominal intersection",
+    "support_allowance": "empty nominal intersection",
+    "PCB": "empty nominal intersection",
+    "shell": "empty nominal intersection"
+  },
+  "watertight": true,
+  "bounds_mm": [
+    [
+      22.2,
+      21.25,
+      3.89999
+    ],
+    [
+      38.85,
+      26.25,
+      8.45
+    ]
+  ],
+  "volume_mm3": 14.004184500000065,
+  "radius_mm": 3.0,
+  "SUP_clearance_lower_bound_mm": 3.2,
+  "nominal_lid_clearance_mm": 0.4,
+  "assumed_carrier_and_adhesive_allowance_mm": 0.25,
+  "remaining_nominal_SUP_clearance_lower_bound_mm": 2.95,
+  "straight_distance_before_connector_mm": 3.067267082079617,
+  "trace_scenario": {
+    "length_mm": 18.67244826784858,
+    "width_each_power_trace_mm": 2,
+    "copper_thickness_mm": 0.07,
+    "cell_current_A": 3.244,
+    "temperature_C": 20,
+    "pair_resistance_ohm": 0.0045987572591101354,
+    "pair_voltage_drop_V": 0.01491836854855328,
+    "pair_loss_W": 0.04839518757150685,
+    "exclusions": [
+      "contact land neck-down",
+      "plating",
+      "solder",
+      "battery PCM",
+      "cell tabs",
+      "temperature rise"
+    ]
+  },
+  "copper_complete": false,
+  "carrier_complete": false,
+  "pack_selected": false,
+  "manufacturing_qualified": false,
+  "full_fit": false,
+  "assumptions": [
+    "0.15mm constant thickness; bend only at assembly, not cyclic wrist motion",
+    "Protected battery needs top-edge flex exit at specified height; no such pack selected",
+    "C210 and R202 under the corridor provisionally limited to1mm assembled height above PCB",
+    "Connector mating plane inferred from0.7mm catalog mated height; actual FPC plane not confirmed",
+    "No solder joints, vias, stiffener transitions or trace neck-down in either bend"
+  ],
+  "input_SHA256": {
+    "mechanical/v11/interface.json": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "hardware/v10/electrical/placement.json": "19d5c1f0226766f275591f2fd01ea0473381f189855620c729e7c4a125f91ae9"
+  }
+}

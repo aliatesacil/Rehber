@@ -1,0 +1,71 @@
+{
+  "stage": "camera_capture_request_ready_go_end_ack_done_session_components_only",
+  "native_firmware_KiCad_mechanics_changed": false,
+  "capture_and_transfer_deadlines_separate": true,
+  "final_END_ACK_then_DONE_before_handoff": true,
+  "actual_capture_DMA_GPIO_UART_ADC_OCR_bound": false,
+  "persistent_epoch_provider": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/camera-host-frame-store/review-manifest.json",
+      "unchanged_files": 27,
+      "SHA256": "d3982ba144702e0294a629097ad345ab7a084115854ac2e06aa4d61c3fb980b3"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-power-guard/review-manifest.json",
+      "unchanged_files": 16,
+      "SHA256": "0c6a1b0986225e8306355a5575bfbec3af820cc09744fd84a5d5aff637241388"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-window-interlock/review-manifest.json",
+      "unchanged_files": 44,
+      "SHA256": "f44db44d0cc617ea333022896efa1e1432316abded1d2312f91843fbe6e82c90"
+    },
+    {
+      "manifest": "hardware/v10/research/stm32u575-input-raw/review-manifest.json",
+      "unchanged_files": 171,
+      "SHA256": "50ca1ebc2ca8624a01501b6268a2c14d1e30dd379b4e2d37ebf043e3d4ad843d"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-serial-sender/review-manifest.json",
+      "unchanged_files": 39,
+      "SHA256": "885682660dc120bce6f7869297453c2c7afe23ad54b716ef784d414bbd169d73"
+    }
+  ],
+  "files": {
+    "firmware/protocol/BridgePowerGuard.h": "0d31e9f925fb451484e362fcdf83e441af41c95f85c2f101167822d86e03ccdf",
+    "firmware/protocol/CameraCaptureSession.h": "be425c6b47a2343200e6c39df4edf5976e0e97f72ede8f7b9931f8405729e2d3",
+    "firmware/protocol/CameraSender.h": "7b116aefbec57ee48a3ee4a4b7004ee7cba0300af02d4ce4958ec5751b2c36d6",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "firmware/protocol/HostFrameStore.h": "af50f854fbd171ac44c7fd16a2aed8b34f9d21af686a88c839557407243ef601",
+    "hardware/v10/research/camera-capture-session/README.md": "ede70d406fe167af0fe753e9214e3680d738ca05016b7a7b316b5f0b5a1b29ad",
+    "hardware/v10/research/camera-capture-session/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/arm-size.log": "4e71a5e7ef11798b6fca483ab1876069e54e56e4a51511c3d9457b3b2308bba7",
+    "hardware/v10/research/camera-capture-session/arm-symbols.log": "b60ae0a69efdf131782ea818eb9928ecc979eaa1ea20f6d92f1a93629035b535",
+    "hardware/v10/research/camera-capture-session/arm-undefined.log": "819e4c552dd6fc5e564dc1b9d9216d443ae0e84eaebd34c7310cdb02fe20b4a2",
+    "hardware/v10/research/camera-capture-session/arm-wrapper.cpp": "a30dfcb434caca5f6a112dce90321eac082238a1ae8d98a8fc86423077c4816d",
+    "hardware/v10/research/camera-capture-session/camera-capture-session.o": "4ac311d67c32f0705cb41ab4e69af0567b2e4e7f762bc0450574a307def8ac58",
+    "hardware/v10/research/camera-capture-session/camera-capture-session.su": "9869a4da81139365a621a2e1e119bb5ed30c23d39dceea6f791208c0fe7064dc",
+    "hardware/v10/research/camera-capture-session/codec-test.log": "b2da5acc7575d7ffb4de3e096e3c161943327846d009bcb86d49f743da96f729",
+    "hardware/v10/research/camera-capture-session/ownership-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/ownership-test.log": "34a7cad535ad224cbb8f31a08f60a8bc7537a5a1654436249f1cb580c7f2c6df",
+    "hardware/v10/research/camera-capture-session/power-guard-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/power-guard-test.log": "5ed30f089a804b7302ee95f13680cf09e2e50ef83de4a64f5bf57ca82ed947cc",
+    "hardware/v10/research/camera-capture-session/receiver-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/receiver-test.log": "7287d4204c35b2165bbafb37724e8c7d0b0be7c156f83ab1e977791ae59f500e",
+    "hardware/v10/research/camera-capture-session/sender-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/sender-test.log": "2c1c839d09c9734b2e4ac790d4d7ed066ab07cec2093ea23548837ce6d3e036e",
+    "hardware/v10/research/camera-capture-session/session-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-capture-session/session-test.log": "3ee6f58364d3d556735d9351dbaef24cbe41382180e80b1af6dcf3dcb22858e9",
+    "hardware/v10/research/camera-capture-session/test-check.json": "3978400b95b527b86ccfb9fd7ca29c14deb8047377f432630d096d62221e8c61",
+    "scripts/package_camera_capture_session.py": "8702f185d081201ea481c0ecf4b14079d03de0bd1deb3ed97aa2ff665fb3a248",
+    "scripts/test_camera_capture_session.py": "aa4aed9a4d7b1181843936d9d8e2e92a6a2b71afc4c93547cae9df70326cf97b",
+    "tests/bridge_power_guard_test.cpp": "e87e3cf6c70e4bfa09f1ec27984c2a37e23417c45d3fd1743486df887f7ede13",
+    "tests/camera_capture_session_test.cpp": "421b05df42f534c895126e28fcb46552fc36c0a94550ce9beae565812b70c75a",
+    "tests/camera_sender_test.cpp": "02a738518e38e3b876b95323458d24653d6212e5b40174c753ed2b3df00b24f6",
+    "tests/camera_transfer_test.cpp": "83acb27d285fbacaa69d3b9a34aa6a3da7faa5ce3afeedeb4814c00d5292c178",
+    "tests/host_frame_store_test.cpp": "889a8c68dd8b617e14ffe0645902d089c0967b65db59af6e6336796c5780cb77"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "status": "PASS_NATIVE_NETLIST_PATHS_RETURNS_AND_SCOPED_GEOMETRY_NOT_PI",
+  "main_refs": 297,
+  "main_health_camera_total_refs": 407,
+  "XML_pin_nodes": 1031,
+  "all_source_pin_nodes_preserved": true,
+  "new_parallel_pin_nodes": 4,
+  "unmodified_source_objects_preserved": true,
+  "signal_checks": [
+    {
+      "source": [
+        "U3",
+        "6"
+      ],
+      "target": [
+        "FB901",
+        "1"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "FB901",
+        "2"
+      ],
+      "target": [
+        "C903",
+        "1"
+      ],
+      "net": "NRF_VDD",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C903",
+        "1"
+      ],
+      "target": [
+        "C934",
+        "1"
+      ],
+      "net": "NRF_VDD",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C934",
+        "1"
+      ],
+      "target": [
+        "C935",
+        "1"
+      ],
+      "net": "NRF_VDD",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C903",
+        "1"
+      ],
+      "target": [
+        "C904",
+        "1"
+      ],
+      "net": "NRF_VDD",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C904",
+        "1"
+      ],
+      "target": [
+        "U901",
+        "14"
+      ],
+      "net": "NRF_VDD",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "1"
+      ],
+      "target": [
+        "U3",
+        "2"
+      ],
+      "net": "PRE_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C13",
+        "1"
+      ],
+      "target": [
+        "U3",
+        "2"
+      ],
+      "net": "PRE_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "6"
+      ],
+      "target": [
+        "C18",
+        "1"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C18",
+        "1"
+      ],
+      "target": [
+        "C17",
+        "1"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "C17",
+        "1"
+      ],
+      "target": [
+        "R11",
+        "2"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "8"
+      ],
+      "target": [
+        "R12",
+        "1"
+      ],
+      "net": "NRF_MAIN_REQ",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "7"
+      ],
+      "target": [
+        "C14",
+        "1"
+      ],
+      "net": "NRF_MAIN_CT",
+      "connected_by_native_copper_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "5"
+      ],
+      "target": [
+        "R11",
+        "1"
+      ],
+      "net": "NRF_MAIN_QOD",
+      "connected_by_native_copper_graph": true
+    }
+  ],
+  "ground_return_checks": [
+    {
+      "ref": "U3",
+      "pin": "4",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C13",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C18",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C17",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "R12",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C14",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C903",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C934",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C935",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    },
+    {
+      "ref": "C904",
+      "pin": "2",
+      "old_RF_ground_via_reached": true,
+      "connected_copper_and_plane_nodes": 173
+    }
+  ],
+  "courtyard_gaps": [
+    {
+      "a": "U901",
+      "b": "FB901",
+      "gap_mm": 0.14499999999999602
+    },
+    {
+      "a": "U901",
+      "b": "C903",
+      "gap_mm": 0.11999999999999035
+    },
+    {
+      "a": "U901",
+      "b": "C934",
+      "gap_mm": 0.11999999999999035
+    },
+    {
+      "a": "U901",
+      "b": "C935",
+      "gap_mm": 0.11999999999999035
+    },
+    {
+      "a": "U901",
+      "b": "C904",
+      "gap_mm": 0.5150000000000006
+    },
+    {
+      "a": "FB901",
+      "b": "C903",
+      "gap_mm": 1.589999999999989
+    },
+    {
+      "a": "FB901",
+      "b": "C934",
+      "gap_mm": 3.589999999999989
+    },
+    {
+      "a": "FB901",
+      "b": "C935",
+      "gap_mm": 5.589999999999989
+    },
+    {
+      "a": "FB901",
+      "b": "C904",
+      "gap_mm": 0.4899999999999949
+    },
+    {
+      "a": "C903",
+      "b": "C934",
+      "gap_mm": 0.12999999999999545
+    },
+    {
+      "a": "C903",
+      "b": "C935",
+      "gap_mm": 2.1299999999999955
+    },
+    {
+      "a": "C903",
+      "b": "C904",
+      "gap_mm": 0.12999999999999545
+    },
+    {
+      "a": "C934",
+      "b": "C935",
+      "gap_mm": 0.12999999999999545
+    },
+    {
+      "a": "C934",
+      "b": "C904",
+      "gap_mm": 2.1299999999999955
+    },
+    {
+      "a": "C935",
+      "b": "C904",
+      "gap_mm": 4.1299999999999955
+    }
+  ],
+  "minimum_local_courtyard_gap_mm": 0.11999999999999035,
+  "six_changed_courtyards_proposed_cut_inset_mm": 0.6,
+  "new_copper_proposed_cut_min_clearance_mm": 0.975,
+  "native_Edge_Cuts_NOT_changed": true,
+  "native_copper_graph_and_inner_component_nodes_used": true,
+  "DRC_violations": 159,
+  "new_DRC_pair_types": 0,
+  "schematic_parity_issues": 0,
+  "ERC_errors": 0,
+  "ERC_warnings": 4,
+  "unrouted_edges": 730,
+  "new_copper_objects": 345,
+  "removed_parent_filter_objects": 240,
+  "DC_bias_PI_ferrite_height_case_strength_and_full_fit_NOT_qualified": true,
+  "physical_test": false,
+  "goal_complete": false
+}

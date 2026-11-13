@@ -1,0 +1,292 @@
+{
+ "status": "V66_CHEAP_SINGLE_UNIT",
+ "fx_USD_TRY": 49.94,
+ "units_built": 1,
+ "labour": "team assembly",
+ "v62_full": {
+  "usd_ex_vat": 204.37,
+  "try_ex_vat": 10206,
+  "try_with_vat": 12247,
+  "customs_usd": 17.0,
+  "labour_usd": 0
+ },
+ "v66_full": {
+  "usd_ex_vat": 155.67,
+  "try_ex_vat": 7774,
+  "try_with_vat": 9329,
+  "customs_usd": 17.0
+ },
+ "saving_try_with_vat": 2918,
+ "if_workshop_has_no_consumables_try_with_vat": 10348,
+ "groups_usd": {
+  "silicon": 53.07,
+  "camera": 8.0,
+  "electromech": 22.6,
+  "mechanical": 8.0,
+  "fixed": 47.0
+ },
+ "changes": [
+  {
+   "old_item": "TMAG5273 drum angle",
+   "new_item": "TMAG5273 drum angle",
+   "old_usd": 1.5,
+   "new_usd": 0.64,
+   "delta_usd": -0.86,
+   "basis": "quote: LCSC C3716049 TMAG5273A1QDBVR 0.6385 USD qty 1",
+   "trade_off": null
+  },
+  {
+   "old_item": "MAX98357 speech amplifier",
+   "new_item": "MAX98357 speech amplifier",
+   "old_usd": 2.6,
+   "new_usd": 0.5,
+   "delta_usd": -2.1,
+   "basis": "quote: LCSC C2682619 MAX98357AEWL+T 0.4998 USD qty 1",
+   "trade_off": null
+  },
+  {
+   "old_item": "LIS2DW12 accelerometer",
+   "new_item": "LIS2DW12 accelerometer",
+   "old_usd": 1.6,
+   "new_usd": 0.36,
+   "delta_usd": -1.24,
+   "basis": "quote: LCSC C189624 LIS2DW12TR 0.3555 USD (stock 0 on 5 Nov 2026: JLC global sourcing / DigiKey)",
+   "trade_off": null
+  },
+  {
+   "old_item": "OV3660 + M5 lens custom 6x6 mm module sample",
+   "new_item": "off-the-shelf OV3660 24-pin FPC module (ESP32-CAM pinout)",
+   "old_usd": 30.0,
+   "new_usd": 8.0,
+   "delta_usd": -22.0,
+   "basis": "quote: Electropeak 4.95 USD qty 1; +3 USD margin for a second source / shipping share",
+   "trade_off": "module is not 6 x 6 mm and has its own lens holder: the drum camera pocket must be re-checked; J4 pin order = standard 24-pin pinout"
+  },
+  {
+   "old_item": "LS401 micro speaker",
+   "new_item": "generic IP67 12 x 8 mm 8 ohm micro speaker (CS12-00P43-02-1X class)",
+   "old_usd": 3.0,
+   "new_usd": 1.5,
+   "delta_usd": -1.5,
+   "basis": "est: LS401 real qty-1 price is 5.41-6.34 USD (findchips); IP67 15 x 11 mm Same Sky CMS-15113 is 1.90-2.44 USD",
+   "trade_off": "speaker footprint LS1 changes; acoustic level and IP67 paperwork must be checked"
+  },
+  {
+   "old_item": "passives: minimum cut lots (~35 values)",
+   "new_item": "passives: minimum cut lots (~20 values after merging)",
+   "old_usd": 10.0,
+   "new_usd": 6.0,
+   "delta_usd": -4.0,
+   "basis": "est: ~0.3 USD per 0201/0402 cut lot",
+   "trade_off": "value merges must be checked against each datasheet before the BOM is frozen"
+  },
+  {
+   "old_item": "solder paste, flux",
+   "new_item": "solder paste, flux",
+   "old_usd": 5.0,
+   "new_usd": 0.0,
+   "delta_usd": -5.0,
+   "basis": "school / Deneyap workshop stock (assumption)",
+   "trade_off": "buy them if the workshop has none: +5 USD"
+  },
+  {
+   "old_item": "consumable packs: silicone kit, adhesives, coating, pogo pins",
+   "new_item": "consumable packs: silicone kit, adhesives, coating, pogo pins",
+   "old_usd": 12.0,
+   "new_usd": 0.0,
+   "delta_usd": -12.0,
+   "basis": "school / Deneyap workshop stock (assumption)",
+   "trade_off": "buy them if the workshop has none: +12 USD"
+  }
+ ],
+ "kept": [
+  "nRF9151 LTE-M/GNSS + eSIM",
+  "TMC2300 silent drum drive",
+  "LiPo with PCM + NTC from a named maker",
+  "MAX30101"
+ ],
+ "rows": [
+  {
+   "group": "silicon",
+   "item": "MAX30101 PPG",
+   "usd": 11.7,
+   "basis": "quote: LCSC qty 1"
+  },
+  {
+   "group": "silicon",
+   "item": "ESP32-S3FH4R2 + 40 MHz crystal + chip antenna",
+   "usd": 4.6,
+   "basis": "quote: LCSC C3013940 3.99 USD qty 1; crystal + antenna est 0.6"
+  },
+  {
+   "group": "silicon",
+   "item": "TMC2300 stepper driver",
+   "usd": 3.42,
+   "basis": "quote: DigiKey qty 1"
+  },
+  {
+   "group": "silicon",
+   "item": "TMAG5273 drum angle",
+   "usd": 0.64,
+   "basis": "quote: LCSC C3716049 TMAG5273A1QDBVR 0.6385 USD qty 1"
+  },
+  {
+   "group": "silicon",
+   "item": "MAX98357 speech amplifier",
+   "usd": 0.5,
+   "basis": "quote: LCSC C2682619 MAX98357AEWL+T 0.4998 USD qty 1"
+  },
+  {
+   "group": "silicon",
+   "item": "power: BQ25628, TPS63802, TPS62840",
+   "usd": 5.3,
+   "basis": "est: LCSC qty 1"
+  },
+  {
+   "group": "silicon",
+   "item": "LDOs (camera 1.8/2.8 V), load switches, supervisors",
+   "usd": 4.0,
+   "basis": "est"
+  },
+  {
+   "group": "silicon",
+   "item": "logic / level shift (few)",
+   "usd": 1.5,
+   "basis": "est"
+  },
+  {
+   "group": "silicon",
+   "item": "LIS2DW12 accelerometer",
+   "usd": 0.36,
+   "basis": "quote: LCSC C189624 LIS2DW12TR 0.3555 USD (stock 0 on 5 Nov 2026: JLC global sourcing / DigiKey)"
+  },
+  {
+   "group": "silicon",
+   "item": "ERM driver FET + diode",
+   "usd": 0.4,
+   "basis": "est"
+  },
+  {
+   "group": "camera",
+   "item": "off-the-shelf OV3660 24-pin FPC module (ESP32-CAM pinout)",
+   "usd": 8.0,
+   "basis": "quote: Electropeak 4.95 USD qty 1; +3 USD margin for a second source / shipping share"
+  },
+  {
+   "group": "electromech",
+   "item": "6 mm lead-screw micro linear stepper",
+   "usd": 2.5,
+   "basis": "est: marketplace listings from ~1.3 USD"
+  },
+  {
+   "group": "electromech",
+   "item": "3 V coin ERM (>= 11,000 rpm, tau <= 50 ms; tested spec)",
+   "usd": 0.6,
+   "basis": "est"
+  },
+  {
+   "group": "electromech",
+   "item": "generic IP67 12 x 8 mm 8 ohm micro speaker (CS12-00P43-02-1X class)",
+   "usd": 1.5,
+   "basis": "est: LS401 real qty-1 price is 5.41-6.34 USD (findchips); IP67 15 x 11 mm Same Sky CMS-15113 is 1.90-2.44 USD"
+  },
+  {
+   "group": "electromech",
+   "item": "LiPo 270 mAh with PCM/NTC",
+   "usd": 6.0,
+   "basis": "est"
+  },
+  {
+   "group": "electromech",
+   "item": "tactile switches x2",
+   "usd": 1.2,
+   "basis": "est"
+  },
+  {
+   "group": "electromech",
+   "item": "ePTFE vent",
+   "usd": 0.5,
+   "basis": "est"
+  },
+  {
+   "group": "electromech",
+   "item": "gel pads, V-rings, magnet, pin, rail",
+   "usd": 3.0,
+   "basis": "est"
+  },
+  {
+   "group": "mechanical",
+   "item": "resin, PC window, Al frame blank, silicone used, buckle",
+   "usd": 8.0,
+   "basis": "est"
+  },
+  {
+   "group": "fixed",
+   "item": "passives: minimum cut lots (~20 values after merging)",
+   "usd": 6.0,
+   "basis": "est: ~0.3 USD per 0201/0402 cut lot"
+  },
+  {
+   "group": "fixed",
+   "item": "main board 4-layer, 5 pcs (JLC)",
+   "usd": 7.0,
+   "basis": "est"
+  },
+  {
+   "group": "fixed",
+   "item": "3 small cards panelised, 5 pcs",
+   "usd": 2.0,
+   "basis": "est"
+  },
+  {
+   "group": "fixed",
+   "item": "FFC jumper instead of the static flex",
+   "usd": 2.0,
+   "basis": "est"
+  },
+  {
+   "group": "fixed",
+   "item": "stencils (main + panel)",
+   "usd": 5.0,
+   "basis": "est"
+  },
+  {
+   "group": "fixed",
+   "item": "solder paste, flux",
+   "usd": 0.0,
+   "basis": "school / Deneyap workshop stock (assumption)"
+  },
+  {
+   "group": "fixed",
+   "item": "consumable packs: silicone kit, adhesives, coating, pogo pins",
+   "usd": 0.0,
+   "basis": "school / Deneyap workshop stock (assumption)"
+  },
+  {
+   "group": "fixed",
+   "item": "shipping: one JLC/LCSC parcel + one marketplace parcel",
+   "usd": 25.0,
+   "basis": "est"
+  },
+  {
+   "group": "silicon",
+   "item": "nRF9151-LACA LTE-M/NB-IoT/GNSS SiP",
+   "usd": 20.65,
+   "basis": "quote: findchips qty-1 listing 20.65 USD; DigiKey EU 17.43 EUR qty 1 (Mouser 23.06)"
+  },
+  {
+   "group": "electromech",
+   "item": "ST4SIM-200M eSIM",
+   "usd": 3.0,
+   "basis": "est"
+  },
+  {
+   "group": "electromech",
+   "item": "LTE flex antenna + GNSS chip antenna + u.FL",
+   "usd": 4.3,
+   "basis": "est"
+  }
+ ],
+ "physical_test": false,
+ "purchase_made": false
+}

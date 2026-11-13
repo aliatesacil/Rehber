@@ -1,0 +1,71 @@
+{
+  "status": "EXACT_FIXED_UNION_PASS",
+  "cases": [
+    {
+      "case": "all183free",
+      "face": "F",
+      "old_rectangles": 17,
+      "union_rectangles": 12,
+      "boundary_slabs_checked": 12,
+      "exact_union_equal": true,
+      "area_mm2": 980.89875
+    },
+    {
+      "case": "all183free",
+      "face": "B",
+      "old_rectangles": 6,
+      "union_rectangles": 5,
+      "boundary_slabs_checked": 6,
+      "exact_union_equal": true,
+      "area_mm2": 653.255
+    },
+    {
+      "case": "hold88",
+      "face": "F",
+      "old_rectangles": 163,
+      "union_rectangles": 53,
+      "boundary_slabs_checked": 54,
+      "exact_union_equal": true,
+      "area_mm2": 1394.63609
+    },
+    {
+      "case": "hold88",
+      "face": "B",
+      "old_rectangles": 529,
+      "union_rectangles": 82,
+      "boundary_slabs_checked": 118,
+      "exact_union_equal": true,
+      "area_mm2": 1240.918778
+    },
+    {
+      "case": "release21",
+      "face": "F",
+      "old_rectangles": 126,
+      "union_rectangles": 46,
+      "boundary_slabs_checked": 47,
+      "exact_union_equal": true,
+      "area_mm2": 1255.57853
+    },
+    {
+      "case": "release21",
+      "face": "B",
+      "old_rectangles": 72,
+      "union_rectangles": 21,
+      "boundary_slabs_checked": 37,
+      "exact_union_equal": true,
+      "area_mm2": 957.237856
+    }
+  ],
+  "physical_reservations_unchanged": true,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/check_v11_ground_fixed_union.py": "47df70259e0dec0dd2a10db0af0196fa5bcb656688c465c01257ed356e3705cf",
+    "hardware/v10/research/nrf9151-compact-complete/ground-group-problem.json": "ef5dbfb8e6c401673d396f50813977b1933473a636b4e6f953ec5c50d8d274aa",
+    "hardware/v10/research/nrf9151-compact-complete/reports/micro-six-part-extension.json": "ab3127105d13de146e2c728087735620fee6ffbd646192abb85cd4ec70aacbf1",
+    "scripts/placement_union_fixed.py": "5ecda8b107eb1962a3916b109ed400a582ec1440b74e1b9d6b5d8acec2c2a888",
+    "scripts/placement_union_intervals.py": "d87763152226583e91fa8490472817de73be9ded319afe730328c25d4b6d9511",
+    "scripts/placement_fixed_union.py": "f18f6c4f5e2cf12d654ce4b0e50ebc7c1e55e2167e2676d16d00d24fed90f835",
+    "scripts/whole_placement_solver.py": "40aeee6d70852fb5a27ad021bdcd7eefb1dabe22f4ebb5c9c760a03d5eeab47a",
+    "scripts/edge_placement_constraints.py": "a4ea1ddfca2f2e80acda7aaf56d18e2b67c2c548baaa3b0f9f5d36cda315c1c4"
+  }
+}

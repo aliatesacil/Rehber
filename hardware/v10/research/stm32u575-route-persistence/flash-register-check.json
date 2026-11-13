@@ -1,0 +1,31 @@
+{
+  "status": "FLASH_TEST_CONSTANTS_MATCH_REAL_ST_SDK",
+  "constants": {
+    "FLASH_PAGE_SIZE": 8192,
+    "FLASH_ECCR_ADDR_ECC": 1048575,
+    "FLASH_ECCR_BK_ECC": 2097152,
+    "FLASH_ECCR_SYSF_ECC": 4194304,
+    "FLASH_ECCR_ECCC": 1073741824,
+    "FLASH_ECCR_ECCD": 2147483648,
+    "FLASH_OPTR_TZEN": 2147483648,
+    "FLASH_OPTR_SWAP_BANK": 1048576,
+    "ICACHE_CR_EN": 1,
+    "DCACHE_CR_EN": 1,
+    "FLASH_TYPEERASE_PAGES": 2,
+    "FLASH_BANK_2": 2,
+    "FLASH_TYPEPROGRAM_QUADWORD": 1
+  },
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_v11_u575_flash_registers.py": "889dfb49abd1d94f6683e4cd4e744b43940bd3ace85d51c5494beedf7c54f317",
+    "tests/u575_flash_stubs/stm32u5xx_hal.h": "c1ee9fc8464b4d856926d3616bccc96d97aa41c5c8b617c02d056bc1a9c37b9f",
+    "hardware/v10/research/stm32u575-route-persistence/flash-register-contract.c": "0fc450b26be1793e3ae6582675fb7e8c585a2fb22f273a54cd88dae6d528ad38",
+    "hardware/v10/research/stm32u575-route-persistence/flash-register-contract.bin": "dfe2d47a9e5576805ec43c7f918eca9c7910ed28bcbb580056b2d6d216ec5155",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/device/Include/stm32u575xx.h": "854b9a7b5534b1bce610ece61cd975e5380010bb398ce3c4b6d1768c00232c77",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Inc/stm32u5xx_hal_flash.h": "304651ba7695ac5279325ea0e47d542a8564b910d987a340a47628dba9bb5508",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Src/stm32u5xx_hal_flash.c": "62304b32a4eb7bfafb12b77543fc6f5d8aea0b95039c1f89b188e84be82e5e96",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Src/stm32u5xx_hal_flash_ex.c": "7db04e6f195fb3c22925f0c4007910a016ea25a6842e09939825319998fbfb66",
+    "firmware/stm32/RehberU575Persistent/flash_hardware.cpp": "9e313604e1ca4e0d8621b2517e40c813820e53340fdeef7dd7e7dfff9b53fa28"
+  }
+}

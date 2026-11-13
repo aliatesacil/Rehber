@@ -1,0 +1,97 @@
+{
+  "TPS22950": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+    "document": "SLVSFJ2B RevB",
+    "visually_reviewed_printed_pages": [
+      4,
+      21,
+      22,
+      23
+    ],
+    "max_body_mm": [
+      0.726,
+      1.126,
+      0.4
+    ],
+    "drawing": "YBH0006-C02/4226594A03/2021",
+    "Cu_diameter_mm": 0.2,
+    "pitch_mm": 0.4,
+    "paste_roundsquare_mm": 0.21,
+    "paste_corner_radius_mm": 0.05,
+    "mask_radial_expansion_mm_project_choice": 0.025,
+    "current_limit_row_test_R_kohm": 2.21,
+    "current_limit_row_min_typ_max_mA": [
+      380,
+      500,
+      620
+    ],
+    "current_limit_row_condition": "VIN-VOUT=0.5V,-40..125C; resistor tolerance not separately characterized",
+    "auto_retry_not_latch_off": true,
+    "FLT_is_not_PG_or_direct_current_limit_alarm": true,
+    "physical_test": false
+  },
+  "TPS3703A5330": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps3703.pdf",
+    "document": "SBVS249B/November2020",
+    "local_pdf_pages_visually_reviewed": [
+      37,
+      38,
+      39
+    ],
+    "pin_and_threshold_timing_MR_tables_text_reviewed_pages": [
+      4,
+      6,
+      7,
+      16,
+      28,
+      29
+    ],
+    "six_pin_DSE_not_DRV_no_center_EP": true,
+    "pins": {
+      "1": "SENSE",
+      "2": "VDD",
+      "3": "CT",
+      "4": "RESET_N",
+      "5": "GND",
+      "6": "MR_N"
+    },
+    "max_body_mm": [
+      1.55,
+      1.55,
+      0.8
+    ],
+    "drawing": "DSE0006A4200552B01_2024",
+    "land1_mm": [
+      0.8,
+      0.25
+    ],
+    "other5lands_mm": [
+      0.7,
+      0.25
+    ],
+    "row_span_mm": 1.2,
+    "pitch_mm": 0.5,
+    "left_SMD_mask_shrink_project_mm": 0.025,
+    "right_NSMD_mask_expansion_project_mm": 0.025,
+    "CT_open_delay_ms_min_typ_max": [
+      7,
+      10,
+      13
+    ],
+    "tPD_detect_max_us_conditioned": [
+      30,
+      "5percent overdrive,Rpull10k,Cload10pF;actual100kboardnotqualified"
+    ],
+    "MR_pullup_ohm_typ_only": 100000,
+    "threshold_window_nominal_V": [
+      3.135,
+      3.465
+    ],
+    "threshold_accuracy_percent_max": 0.7,
+    "hysteresis_percent_min_typ_max": [
+      0.3,
+      0.55,
+      0.8
+    ]
+  }
+}

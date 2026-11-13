@@ -1,0 +1,38 @@
+{
+  "status": "PASS_NATIVE_CONTROL_LEVEL_BOUNDARY_DRAFT",
+  "hub_terminals": 25,
+  "translator_terminals": 8,
+  "control_translator_terminals": 8,
+  "reset_buffer_terminals": 5,
+  "proposed_GPIO_balls": {
+    "H8": "PE7",
+    "J9": "PE8",
+    "K8": "PE9"
+  },
+  "GPIOs_still_NC_in_mainboard_and_absent_in_firmware": true,
+  "mainboard_or_GPIO_hardware_not_modified": true,
+  "AFE_terminals": 20,
+  "interchip_SPI_and_INT_paths_checked": 5,
+  "VCORE_only_bypass": true,
+  "DNC_and_NC_unconnected": true,
+  "host_sensor_I2C_nets_separated_by_translator": true,
+  "existing_host_pullups_3V3_verified": true,
+  "new_physical_symbol_count": 25,
+  "new_references_do_not_collide": true,
+  "MFIO_reset_controls_not_directly_bound_to3V3": true,
+  "clock_part_and_load_parasitics_pending": true,
+  "regulators_optics_IMU_firmware_footprints_physical_measurement_and_fullPCB_not_complete": true,
+  "source_PDF_visual_review_pending": true,
+  "medical_accuracy_verified": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_wrist_vitals_control.py": "4a127eb5773533f43f7a4c5570e87080128c0a757e77fc4a4c189af72b9e684d",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/pin-contract.json": "9fdcc9cfb483bfcc89cf22f10a2575d06444618ef21860e9ac76e67a05757d30",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/netlist.xml": "fbc75cccca2709b702c5e46447337f8e1fdbf4abb23eebadfe8fd75e32c4e51e",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/health-hub.kicad_sch": "2171f4c903b5c6cf9a59010a03a1b79f32e1b5fc02797615bb645554a990b98c",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/health-control.kicad_sch": "bbea4727215c977a69e61de54e761c6ec1dce81c3a2b94250849254f073adf8c",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/wrist-vitals-control-integrated.kicad_sch": "06d93b74c024d396d3c038a1d7e211b425abd0aba9eb5a2cff902608bbecf443",
+    "hardware/v10/research/wrist-vitals/control-pin-draft/health-afe.kicad_sch": "783ee9d2e90be3b7bac5e38a6d7052b680970dbc8888e0f6307db183fa05d320",
+    "hardware/v10/research/servo-camera-circuit/full-candidate/netlist.xml": "81b27b8a35b74f4588d78281957792e47a95fa960aa5f0ce4dc9466315a13a4b"
+  }
+}

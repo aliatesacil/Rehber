@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,sys,copy,hashlib
+R=Path('/home/garipadam/Desktop/tübitak');sys.path.insert(0,str(R/'scripts'))
+from refine_v11_nrf9151_placement import project,rf_closure,BASE,OUT,read,sha
+from nrf_placement_solver import solve_subset
+from nrf_placement_audit import audit
+p=read(BASE/'problem.json');h=read(BASE/'initial-hint.json');s=rf_closure(p)|{'SW201','SW202'};q=project(p,s)
+poses={a['ref']:a for a in h['placements'] if a['ref'] in s};maps={}
+for e in q['entries']:
+ ref=e['ref'];ids=[i for i,o in enumerate(e['options']) if o['side']=='F']
+ if ref=='U901':ids=[0];e['region']=[27200,4000,39904,15704]
+ maps[ref]=ids;e['options']=[e['options'][i] for i in ids]
+ for v in q['functional_points'].values():
+  if v.get('entry')==ref:v['options']=[v['options'][i] for i in ids]
+ if poses[ref]['option'] not in ids:poses[ref]['option']=ids[0]
+ poses[ref]['option']=ids.index(poses[ref]['option'])
+poses['U901']=dict(ref='U901',option=0,x=27200,y=4000)
+seeds={'C904':(3,25500,10870),'C925':(2,40800,13954),'U907':(2,41596,10500),'R919':(3,35000,15800),'J902':(1,32975,17000)}
+for ref,(oldindex,x,y) in seeds.items():poses[ref]=dict(ref=ref,option=maps[ref].index(oldindex),x=x,y=y)
+result,rec=solve_subset(q,poses,s,seconds=60,symmetry=False,compact=True,fixed_intervals=True)
+rec.update(problem=q,option_map=maps,scope='25-entry radio/control cell only; J701 and159other entries omitted. Module anchor fixed as construction choice, front-face propagation and specific start hint.',source_problem_sha256=sha(BASE/'problem.json'),full_fit_proven=False)
+if result:
+ rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+ rec['parent_solution']=[dict(a,option=maps[a['ref']][a['option']]) for a in rec['solution']]
+ rec['parent_subset_audit']=audit(project(p,s),rec['parent_solution'])
+(OUT/'reports/radio-anchored.json').write_text(json.dumps(rec,indent=2)+'\n');print(rec['status'],rec.get('wall_seconds'))

@@ -1,0 +1,68 @@
+{
+  "updated": "2026-10-22",
+  "goal_additions": [
+    "ergonomicfit",
+    "heartrate",
+    "wristSpO2"
+  ],
+  "existing_native_components": 310,
+  "existing_vitals_components": [],
+  "candidate_optical_AFE": "MAX86141",
+  "candidate_algorithm_hub": "MAX32664 Version C",
+  "exact_orderable_SKUs_reference_optics_algorithm_firmware_license_pending": true,
+  "primary_sources": [
+    "https://www.analog.com/en/products/max32664.html",
+    "https://www.analog.com/en/products/max30101.html"
+  ],
+  "why_not_generic_MAX32664A": "Manufacturer pairsA/MAX30101withfinger;C/MAX86141supportswristsHRandSpO2.",
+  "external_red_IR_green_LEDs_and_photodiode_required": true,
+  "existing_IMU_motion_input_needed": true,
+  "standalone_processing_required": true,
+  "host_I2C_must_use_existing_single_owner_arbiter": true,
+  "hub_master_sensor_bus_separate_from_host_bus": true,
+  "PCB_not_modified": true,
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_max_g_includingstrap": 60,
+  "single_strap_width_mm": 24,
+  "asymmetric_arms_mm": [
+    55,
+    145
+  ],
+  "PPG_skin_side_window_and_opaque_optical_barrier_required": true,
+  "skin_contact_comfort_pressure_fit_and_heat_not_verified": true,
+  "possible_skin_optics_study_box_mm": [
+    4,
+    33,
+    0,
+    19,
+    39,
+    3.5
+  ],
+  "study_box_is_not_placement_or_free_area_proof": true,
+  "current_PCB_and_all_parts_must_be_preserved_and_replanned": true,
+  "metal_nrf_rear_cover_must_not_obstruct_optics": true,
+  "no_continuous_measurement_or_battery_runtime_claim": true,
+  "clinical_accuracy_or_medical_alarm_claim": false,
+  "goal_complete": false,
+  "reference_design": "https://www.analog.com/en/resources/reference-designs/maxrefdes103.html",
+  "reference_photodiode_count": 2,
+  "reference_LED_colors": [
+    "red",
+    "infrared",
+    "green"
+  ],
+  "AFE_main_supply_V": 1.8,
+  "AFE_LED_supply_V": [
+    3.1,
+    5.5
+  ],
+  "native_architecture": "architecture/wrist-vitals-functional.kicad_pro",
+  "architecture_is_logical_not_physical_pin_circuit": true,
+  "optical_study_box_conflicts_mainPCB_mm3": 54,
+  "optical_study_box_conflicts_case_floor_mm3": 90,
+  "mainPCB_aperture_or_rearchitecture_required": true
+}

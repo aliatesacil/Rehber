@@ -1,0 +1,60 @@
+{
+  "stage": "host_frame_exclusive_ownership_and_OCR_handoff_component_only",
+  "native_firmware_KiCad_mechanics_changed": false,
+  "no_second_image_allocation_or_handoff_image_copy": true,
+  "actual_capture_DMA_GPIO_UART_ADC_OCR_bound": false,
+  "persistent_epoch_provider": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/camera-power-guard/review-manifest.json",
+      "unchanged_files": 16,
+      "SHA256": "0c6a1b0986225e8306355a5575bfbec3af820cc09744fd84a5d5aff637241388"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-window-interlock/review-manifest.json",
+      "unchanged_files": 44,
+      "SHA256": "f44db44d0cc617ea333022896efa1e1432316abded1d2312f91843fbe6e82c90"
+    },
+    {
+      "manifest": "hardware/v10/research/stm32u575-input-raw/review-manifest.json",
+      "unchanged_files": 171,
+      "SHA256": "50ca1ebc2ca8624a01501b6268a2c14d1e30dd379b4e2d37ebf043e3d4ad843d"
+    },
+    {
+      "manifest": "hardware/v10/research/camera-serial-sender/review-manifest.json",
+      "unchanged_files": 39,
+      "SHA256": "885682660dc120bce6f7869297453c2c7afe23ad54b716ef784d414bbd169d73"
+    }
+  ],
+  "files": {
+    "firmware/protocol/BridgePowerGuard.h": "0d31e9f925fb451484e362fcdf83e441af41c95f85c2f101167822d86e03ccdf",
+    "firmware/protocol/CameraSender.h": "7b116aefbec57ee48a3ee4a4b7004ee7cba0300af02d4ce4958ec5751b2c36d6",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "firmware/protocol/HostFrameStore.h": "af50f854fbd171ac44c7fd16a2aed8b34f9d21af686a88c839557407243ef601",
+    "hardware/v10/research/camera-host-frame-store/README.md": "1a69cd4544226ad25e8d0a94b0f87149b1fed4a9e9a37c63fb4847c17aea1dc3",
+    "hardware/v10/research/camera-host-frame-store/arm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-host-frame-store/arm-size.log": "c39f947afcba665e479c1d245a5ee13ebede90b5e909060f3e96dbe98ba8ae30",
+    "hardware/v10/research/camera-host-frame-store/arm-symbols.log": "654b651b378d1d25a78af406ef38fff3b06b7ace21df92d67a9ed1e540e0efe4",
+    "hardware/v10/research/camera-host-frame-store/arm-undefined.log": "819e4c552dd6fc5e564dc1b9d9216d443ae0e84eaebd34c7310cdb02fe20b4a2",
+    "hardware/v10/research/camera-host-frame-store/arm-wrapper.cpp": "d6dd69d088e6023ba5c49bcb74e74d542ace1b764fb017709f9c3a8b37f8d650",
+    "hardware/v10/research/camera-host-frame-store/host-frame-store.o": "200c8d00808060ed7448178d85c9558e7afbe97592773e0bdfaddf61dc79fa89",
+    "hardware/v10/research/camera-host-frame-store/host-frame-store.su": "65c107b76339840db923779714c4f4f7357986ffb151ce56f5146d24c8da62af",
+    "hardware/v10/research/camera-host-frame-store/ownership-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-host-frame-store/ownership-test.log": "34a7cad535ad224cbb8f31a08f60a8bc7537a5a1654436249f1cb580c7f2c6df",
+    "hardware/v10/research/camera-host-frame-store/power-guard-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-host-frame-store/power-guard-test.log": "5ed30f089a804b7302ee95f13680cf09e2e50ef83de4a64f5bf57ca82ed947cc",
+    "hardware/v10/research/camera-host-frame-store/receiver-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-host-frame-store/receiver-test.log": "7287d4204c35b2165bbafb37724e8c7d0b0be7c156f83ab1e977791ae59f500e",
+    "hardware/v10/research/camera-host-frame-store/sender-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware/v10/research/camera-host-frame-store/sender-test.log": "2c1c839d09c9734b2e4ac790d4d7ed066ab07cec2093ea23548837ce6d3e036e",
+    "hardware/v10/research/camera-host-frame-store/test-check.json": "37478f5c106e38652090a43f98f9c93a6c08c8430cea6a60d9c89c98f342ca83",
+    "scripts/package_host_frame_store.py": "4f71917e51b449d846b383b4541124833fe802ff0527d68ffec6e99f49a20041",
+    "scripts/test_host_frame_store.py": "77544b097f725ddd0eaee79f72fcad971d26777deda788f5b933ab851bb4f000",
+    "tests/bridge_power_guard_test.cpp": "e87e3cf6c70e4bfa09f1ec27984c2a37e23417c45d3fd1743486df887f7ede13",
+    "tests/camera_sender_test.cpp": "02a738518e38e3b876b95323458d24653d6212e5b40174c753ed2b3df00b24f6",
+    "tests/camera_transfer_test.cpp": "83acb27d285fbacaa69d3b9a34aa6a3da7faa5ce3afeedeb4814c00d5292c178",
+    "tests/host_frame_store_test.cpp": "889a8c68dd8b617e14ffe0645902d089c0967b65db59af6e6336796c5780cb77"
+  }
+}

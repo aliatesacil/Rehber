@@ -1,0 +1,876 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/wrist-vitals/power-pin-draft/wrist-vitals-power-integrated.kicad_sch</source>
+    <date>2026-10-23T08:18:51+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>wrist-vitals-power-integrated.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/">
+      <title_block>
+        <title>REHBER / wrist-vitals-afe-pin-draft / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>health-afe.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/">
+      <title_block>
+        <title>REHBER / health-hub / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>health-hub.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/">
+      <title_block>
+        <title>REHBER / health-control / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>health-control.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/Logic supply - LED supply pending/" tstamps="/fd37dc40-66c6-544f-8f80-8b59579bba62/">
+      <title_block>
+        <title>REHBER / health-power / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>health-power.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1501">
+      <value>100n / ANA bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>5cdc8bb6-2443-5ccc-bbac-cd5dce948bc6</tstamps>
+    </comp>
+    <comp ref="C1502">
+      <value>10u / ANA bulk</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>4c971e2d-ac62-5107-903e-9ad7310e3db9</tstamps>
+    </comp>
+    <comp ref="C1503">
+      <value>100n / DIG local - project</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>518aaaf2-b239-5a15-93a0-df57ec80d3a0</tstamps>
+    </comp>
+    <comp ref="C1504">
+      <value>10u / LED bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>90028136-668a-54ee-bd78-91f84dc1fb64</tstamps>
+    </comp>
+    <comp ref="C1505">
+      <value>1u / VREF bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>0e002f64-a34f-52e1-80cd-9e47a9e5e491</tstamps>
+    </comp>
+    <comp ref="R1501">
+      <value>10k / INT pullup - project</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="RES" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>72181d7d-2c14-55ac-a123-871dd6c29d87</tstamps>
+    </comp>
+    <comp ref="U1501">
+      <value>MAX86141ENP+ / FOOTPRINT TBD</value>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="MAX86141ENP" description=""/>
+      <property name="Sheetname" value="Optical AFE pin draft"/>
+      <property name="Sheetfile" value="health-afe.kicad_sch"/>
+      <sheetpath names="/Optical AFE pin draft/" tstamps="/d4bb1c04-442b-5b68-b752-240356bcf9ee/"/>
+      <tstamps>9285ecb2-9c08-57c8-9179-e2d599e37176</tstamps>
+    </comp>
+    <comp ref="C1511">
+      <value>1u / VDD pin11</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>299a775a-460e-539d-8473-4c7007d6bd86</tstamps>
+    </comp>
+    <comp ref="C1512">
+      <value>1u / VDD pin22</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>94255e53-fa3d-5e4d-a4f4-51b158d8f2a8</tstamps>
+    </comp>
+    <comp ref="C1513">
+      <value>1u / VCORE ONLY</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>40a173c8-ccb1-5bf3-b948-b8145cea0a1e</tstamps>
+    </comp>
+    <comp ref="C1514">
+      <value>100n / RST snubber choice</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>d952e0bc-e0ad-5a8e-8a60-2fcacf57765e</tstamps>
+    </comp>
+    <comp ref="C1515">
+      <value>100n / translator A</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>5f501283-19de-5bf9-9e4f-637bc3516255</tstamps>
+    </comp>
+    <comp ref="C1516">
+      <value>100n / translator B</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>dc9be3bd-c61f-56c5-8cee-7fc74601487c</tstamps>
+    </comp>
+    <comp ref="R1511">
+      <value>100R / RST RC provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="RES" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>ed9c7f41-74e8-5138-8bf8-d3863096ae4e</tstamps>
+    </comp>
+    <comp ref="R1512">
+      <value>100k / MFIO boot pull choice</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="RES" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>a35205a6-58eb-5bfe-aef0-c2195fcc4739</tstamps>
+    </comp>
+    <comp ref="R1513">
+      <value>100k / default OE off</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="RES" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>04e5f3e0-e82c-5518-b7ff-ff738a97f64c</tstamps>
+    </comp>
+    <comp ref="U1502">
+      <value>MAX32664GTGC+ / SPI profile</value>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/MAX32664.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/MAX32664.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="MAX32664C_TQFN_SPI" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>3bcdc259-1d4f-549a-b199-be455d0cac03</tstamps>
+    </comp>
+    <comp ref="U1503">
+      <value>TCA9406DCUR / level boundary</value>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tca9406.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tca9406.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="TCA9406_DCU" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>b12c3adb-3938-5d6f-8909-25946d540b74</tstamps>
+    </comp>
+    <comp ref="Y1501">
+      <value>32.768kHz CL6pF / SKU TBD</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CRYSTAL" description=""/>
+      <property name="Sheetname" value="Hub and I2C voltage boundary"/>
+      <property name="Sheetfile" value="health-hub.kicad_sch"/>
+      <sheetpath names="/Hub and I2C voltage boundary/" tstamps="/e9e38c44-e618-5677-b8ea-05cda0ba2791/"/>
+      <tstamps>981e62e8-8803-5015-a9e6-1feba05a9290</tstamps>
+    </comp>
+    <comp ref="C1517">
+      <value>100n / local bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>889f9c8c-5343-56b6-8737-88aceb4ae6c3</tstamps>
+    </comp>
+    <comp ref="C1518">
+      <value>100n / local bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>730903ff-e501-5d9e-a776-87445347aa4d</tstamps>
+    </comp>
+    <comp ref="C1519">
+      <value>100n / local bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>2489e94e-de3a-53bd-970c-96893d825cf7</tstamps>
+    </comp>
+    <comp ref="R1514">
+      <value>100k / reset asserted at boot</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="RES" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>09869865-111a-5c14-9430-495145b92f81</tstamps>
+    </comp>
+    <comp ref="U1504">
+      <value>TXS0102DCUR / MFIO only</value>
+      <datasheet>https://www.ti.com/lit/gpn/TXS0102</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/gpn/TXS0102</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="TXS0102_DCU" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>88d0da4e-452e-5c1e-8ec8-c9d7af0cb7e4</tstamps>
+    </comp>
+    <comp ref="U1505">
+      <value>SN74LVC1G07DCKR / RESET</value>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="LVC1G07_DCK" description=""/>
+      <property name="Sheetname" value="Control voltage interfaces"/>
+      <property name="Sheetfile" value="health-control.kicad_sch"/>
+      <sheetpath names="/Control voltage interfaces/" tstamps="/50580a6d-753d-5b4f-a74b-b9d96272ab3b/"/>
+      <tstamps>b3465e4e-0bd0-52ca-926f-64bda97b4e77</tstamps>
+    </comp>
+    <comp ref="C1520">
+      <value>2.2u nominal / input; effective &gt;=0.47u</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Logic supply - LED supply pending"/>
+      <property name="Sheetfile" value="health-power.kicad_sch"/>
+      <sheetpath names="/Logic supply - LED supply pending/" tstamps="/fd37dc40-66c6-544f-8f80-8b59579bba62/"/>
+      <tstamps>b5946b95-f006-5dfa-b876-00979cd4613b</tstamps>
+    </comp>
+    <comp ref="C1521">
+      <value>2.2u nominal / output; effective &gt;=0.47u</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="CAP" description=""/>
+      <property name="Sheetname" value="Logic supply - LED supply pending"/>
+      <property name="Sheetfile" value="health-power.kicad_sch"/>
+      <sheetpath names="/Logic supply - LED supply pending/" tstamps="/fd37dc40-66c6-544f-8f80-8b59579bba62/"/>
+      <tstamps>f79cf1ff-4792-5da7-b673-2651135e8595</tstamps>
+    </comp>
+    <comp ref="U1506">
+      <value>TPS7A2018PDQNR / logic 1.8V</value>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps7a20.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps7a20.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsHub" part="TPS7A2018_DQN" description=""/>
+      <property name="Sheetname" value="Logic supply - LED supply pending"/>
+      <property name="Sheetfile" value="health-power.kicad_sch"/>
+      <sheetpath names="/Logic supply - LED supply pending/" tstamps="/fd37dc40-66c6-544f-8f80-8b59579bba62/"/>
+      <tstamps>ebe045c2-de35-5a11-8497-bb92867967e2</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="RehberVitalsAFE" part="CAP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CAP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsAFE" part="MAX86141ENP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX86141ENP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="VLED" type="power_in"/>
+        <pin num="A2" name="SCLK" type="input"/>
+        <pin num="A3" name="SDO" type="output"/>
+        <pin num="A4" name="SDI" type="input"/>
+        <pin num="A5" name="CSB" type="input"/>
+        <pin num="B1" name="LED3_DRV" type="output"/>
+        <pin num="B2" name="INT" type="open_collector"/>
+        <pin num="B3" name="GPIO1" type="bidirectional"/>
+        <pin num="B4" name="GPIO2" type="bidirectional"/>
+        <pin num="B5" name="VREF" type="passive"/>
+        <pin num="C1" name="LED2_DRV" type="output"/>
+        <pin num="C2" name="VDD_DIG" type="power_in"/>
+        <pin num="C3" name="GND_DIG" type="power_in"/>
+        <pin num="C4" name="GND_ANA" type="power_in"/>
+        <pin num="C5" name="PD_GND" type="passive"/>
+        <pin num="D1" name="LED1_DRV" type="output"/>
+        <pin num="D2" name="VDD_ANA" type="power_in"/>
+        <pin num="D3" name="PGND" type="power_in"/>
+        <pin num="D4" name="PD2_IN" type="input"/>
+        <pin num="D5" name="PD1_IN" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsAFE" part="RES">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RES</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="CAP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CAP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="CRYSTAL">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CRYSTAL</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="LVC1G07_DCK">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LVC1G07_DCK</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="NC" type="passive"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="Y" type="open_collector"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="MAX32664C_TQFN_SPI">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX32664C_TQFN_SPI</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="MFIO" type="bidirectional"/>
+        <pin num="2" name="ACCEL_CS" type="output"/>
+        <pin num="3" name="NC" type="passive"/>
+        <pin num="4" name="DNC" type="passive"/>
+        <pin num="5" name="DNC" type="passive"/>
+        <pin num="6" name="RSTN" type="input"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="8" name="32KOUT" type="output"/>
+        <pin num="9" name="32KIN" type="input"/>
+        <pin num="10" name="VSS" type="power_in"/>
+        <pin num="11" name="VDD" type="power_in"/>
+        <pin num="12" name="VCORE" type="power_out"/>
+        <pin num="13" name="ACCEL_INT" type="input"/>
+        <pin num="14" name="PPG_INT" type="input"/>
+        <pin num="15" name="NC" type="passive"/>
+        <pin num="16" name="DNC" type="passive"/>
+        <pin num="17" name="DNC" type="passive"/>
+        <pin num="18" name="PPG_CS" type="output"/>
+        <pin num="19" name="SENSOR_SCK" type="output"/>
+        <pin num="20" name="SENSOR_MOSI" type="output"/>
+        <pin num="21" name="SENSOR_MISO" type="input"/>
+        <pin num="22" name="VDD" type="power_in"/>
+        <pin num="23" name="SLAVE_SDA" type="bidirectional"/>
+        <pin num="24" name="SLAVE_SCL" type="input"/>
+        <pin num="EP" name="EP_VSS" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="RES">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RES</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="TCA9406_DCU">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCA9406_DCU</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SDA_B" type="bidirectional"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCCA" type="power_in"/>
+        <pin num="4" name="SDA_A" type="bidirectional"/>
+        <pin num="5" name="SCL_A" type="bidirectional"/>
+        <pin num="6" name="OE" type="input"/>
+        <pin num="7" name="VCCB" type="power_in"/>
+        <pin num="8" name="SCL_B" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="TPS7A2018_DQN">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7A2018_DQN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="power_out"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IN" type="power_in"/>
+        <pin num="5" name="THERMAL_PAD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsHub" part="TXS0102_DCU">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TXS0102_DCU</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B2" type="bidirectional"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCCA" type="power_in"/>
+        <pin num="4" name="A2" type="bidirectional"/>
+        <pin num="5" name="A1" type="bidirectional"/>
+        <pin num="6" name="OE" type="input"/>
+        <pin num="7" name="VCCB" type="power_in"/>
+        <pin num="8" name="B1" type="bidirectional"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="AFE_INT_N" class="Default">
+      <node ref="R1501" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1501" pin="B2" pinfunction="INT" pintype="open_collector"/>
+      <node ref="U1502" pin="14" pinfunction="PPG_INT" pintype="input"/>
+    </net>
+    <net code="2" name="AFE_SPI_CS_N" class="Default">
+      <node ref="U1501" pin="A5" pinfunction="CSB" pintype="input"/>
+      <node ref="U1502" pin="18" pinfunction="PPG_CS" pintype="output"/>
+    </net>
+    <net code="3" name="AFE_SPI_MISO" class="Default">
+      <node ref="U1501" pin="A3" pinfunction="SDO" pintype="output"/>
+      <node ref="U1502" pin="21" pinfunction="SENSOR_MISO" pintype="input"/>
+    </net>
+    <net code="4" name="AFE_SPI_MOSI" class="Default">
+      <node ref="U1501" pin="A4" pinfunction="SDI" pintype="input"/>
+      <node ref="U1502" pin="20" pinfunction="SENSOR_MOSI" pintype="output"/>
+    </net>
+    <net code="5" name="AFE_SPI_SCLK" class="Default">
+      <node ref="U1501" pin="A2" pinfunction="SCLK" pintype="input"/>
+      <node ref="U1502" pin="19" pinfunction="SENSOR_SCK" pintype="output"/>
+    </net>
+    <net code="6" name="GND" class="Default">
+      <node ref="C1501" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1502" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1503" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1504" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1505" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1511" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1512" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1513" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1514" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1515" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1516" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1517" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1518" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1519" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1520" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1521" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1513" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1514" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1501" pin="C3" pinfunction="GND_DIG" pintype="power_in"/>
+      <node ref="U1501" pin="C4" pinfunction="GND_ANA" pintype="power_in"/>
+      <node ref="U1501" pin="C5" pinfunction="PD_GND" pintype="passive"/>
+      <node ref="U1501" pin="D3" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U1502" pin="10" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1502" pin="7" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1502" pin="EP" pinfunction="EP_VSS" pintype="power_in"/>
+      <node ref="U1503" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1504" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1505" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1506" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1506" pin="5" pinfunction="THERMAL_PAD" pintype="passive"/>
+    </net>
+    <net code="7" name="HUB_ACCEL_CS_1V8" class="Default">
+      <node ref="U1502" pin="2" pinfunction="ACCEL_CS" pintype="output"/>
+    </net>
+    <net code="8" name="HUB_ACCEL_INT_1V8" class="Default">
+      <node ref="U1502" pin="13" pinfunction="ACCEL_INT" pintype="input"/>
+    </net>
+    <net code="9" name="HUB_MFIO_1V8" class="Default">
+      <node ref="R1512" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1502" pin="1" pinfunction="MFIO" pintype="bidirectional"/>
+      <node ref="U1504" pin="4" pinfunction="A2" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="HUB_RSTN_FILTERED" class="Default">
+      <node ref="C1514" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1511" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1502" pin="6" pinfunction="RSTN" pintype="input"/>
+    </net>
+    <net code="11" name="HUB_RST_DRAIN" class="Default">
+      <node ref="R1511" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1505" pin="4" pinfunction="Y" pintype="open_collector"/>
+    </net>
+    <net code="12" name="HUB_SCL_1V8" class="Default">
+      <node ref="U1502" pin="24" pinfunction="SLAVE_SCL" pintype="input"/>
+      <node ref="U1503" pin="5" pinfunction="SCL_A" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="HUB_SDA_1V8" class="Default">
+      <node ref="U1502" pin="23" pinfunction="SLAVE_SDA" pintype="bidirectional"/>
+      <node ref="U1503" pin="4" pinfunction="SDA_A" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="HUB_VCORE_BYPASS" class="Default">
+      <node ref="C1513" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1502" pin="12" pinfunction="VCORE" pintype="power_out"/>
+    </net>
+    <net code="15" name="HUB_XIN" class="Default">
+      <node ref="U1502" pin="9" pinfunction="32KIN" pintype="input"/>
+      <node ref="Y1501" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="16" name="HUB_XOUT" class="Default">
+      <node ref="U1502" pin="8" pinfunction="32KOUT" pintype="output"/>
+      <node ref="Y1501" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="17" name="LED1_K" class="Default">
+      <node ref="U1501" pin="D1" pinfunction="LED1_DRV" pintype="output"/>
+    </net>
+    <net code="18" name="LED2_K" class="Default">
+      <node ref="U1501" pin="C1" pinfunction="LED2_DRV" pintype="output"/>
+    </net>
+    <net code="19" name="LED3_K" class="Default">
+      <node ref="U1501" pin="B1" pinfunction="LED3_DRV" pintype="output"/>
+    </net>
+    <net code="20" name="MCU_3V3" class="Default">
+      <node ref="C1516" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1518" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1519" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1520" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1503" pin="7" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U1504" pin="7" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U1505" pin="5" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U1506" pin="4" pinfunction="IN" pintype="power_in"/>
+    </net>
+    <net code="21" name="PD1_K" class="Default">
+      <node ref="U1501" pin="D5" pinfunction="PD1_IN" pintype="input"/>
+    </net>
+    <net code="22" name="PD2_K" class="Default">
+      <node ref="U1501" pin="D4" pinfunction="PD2_IN" pintype="input"/>
+    </net>
+    <net code="23" name="PPG_1V8" class="Default">
+      <node ref="C1501" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1502" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1503" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1511" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1512" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1515" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1517" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1521" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1501" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1512" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="C2" pinfunction="VDD_DIG" pintype="power_in"/>
+      <node ref="U1501" pin="D2" pinfunction="VDD_ANA" pintype="power_in"/>
+      <node ref="U1502" pin="11" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1502" pin="22" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1503" pin="3" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U1504" pin="3" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U1506" pin="1" pinfunction="OUT" pintype="power_out"/>
+    </net>
+    <net code="24" name="PPG_VLED" class="Default">
+      <node ref="C1504" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="A1" pinfunction="VLED" pintype="power_in"/>
+    </net>
+    <net code="25" name="PPG_VREF" class="Default">
+      <node ref="C1505" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="B5" pinfunction="VREF" pintype="passive"/>
+    </net>
+    <net code="26" name="PWR_SCL" class="Default">
+      <node ref="U1503" pin="8" pinfunction="SCL_B" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="PWR_SDA" class="Default">
+      <node ref="U1503" pin="1" pinfunction="SDA_B" pintype="bidirectional"/>
+    </net>
+    <net code="28" name="VITALS_IO_ENABLE_3V3" class="Default">
+      <node ref="R1513" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1503" pin="6" pinfunction="OE" pintype="input"/>
+      <node ref="U1504" pin="6" pinfunction="OE" pintype="input"/>
+    </net>
+    <net code="29" name="VITALS_LOGIC_EN_3V3" class="Default">
+      <node ref="U1506" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="30" name="VITALS_MFIO_3V3" class="Default">
+      <node ref="U1504" pin="1" pinfunction="B2" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="VITALS_RESET_RELEASE_3V3" class="Default">
+      <node ref="R1514" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1505" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="32" name="unconnected-(U1501-GPIO1-PadB3)" class="Default">
+      <node ref="U1501" pin="B3" pinfunction="GPIO1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U1501-GPIO2-PadB4)" class="Default">
+      <node ref="U1501" pin="B4" pinfunction="GPIO2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U1502-DNC-Pad4)" class="Default">
+      <node ref="U1502" pin="4" pinfunction="DNC" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1502-DNC-Pad5)" class="Default">
+      <node ref="U1502" pin="5" pinfunction="DNC" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1502-DNC-Pad16)" class="Default">
+      <node ref="U1502" pin="16" pinfunction="DNC" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1502-DNC-Pad17)" class="Default">
+      <node ref="U1502" pin="17" pinfunction="DNC" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1502-NC-Pad3)" class="Default">
+      <node ref="U1502" pin="3" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1502-NC-Pad15)" class="Default">
+      <node ref="U1502" pin="15" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1504-A1-Pad5)" class="Default">
+      <node ref="U1504" pin="5" pinfunction="A1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1504-B1-Pad8)" class="Default">
+      <node ref="U1504" pin="8" pinfunction="B1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1505-NC-Pad1)" class="Default">
+      <node ref="U1505" pin="1" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

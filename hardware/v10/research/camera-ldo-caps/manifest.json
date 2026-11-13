@@ -1,0 +1,48 @@
+{
+  "scope": "Three output-only substitutions in separate review; supply pad positions preserved; no full repack",
+  "applications": [
+    {
+      "ref": "C702",
+      "regulator": "U701",
+      "output_pin": "1",
+      "nominal_rail_V": 1.8,
+      "graph_screen_V": 2,
+      "nets": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C705",
+      "regulator": "U702",
+      "output_pin": "1",
+      "nominal_rail_V": 2.8,
+      "graph_screen_V": 3,
+      "nets": {
+        "1": "CAM_AVDD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C708",
+      "regulator": "U703",
+      "output_pin": "1",
+      "nominal_rail_V": 1.3,
+      "graph_screen_V": 1.5,
+      "nets": {
+        "1": "CAM_DVDD",
+        "2": "GND"
+      }
+    }
+  ],
+  "sources_sha256": "520db14e900046650ec115a0f77bf70c7c0ead7bf603322698bdc0684af7273f",
+  "source_board_sha256": "be1c687f0cd75759532a9f213b08ca67de63522646835ffd4b149ad671a78dc1",
+  "unchanged_input_caps": [
+    "C701",
+    "C704",
+    "C707"
+  ],
+  "active_board_changed": false,
+  "production_qualified": false,
+  "full_fit_proven": false
+}

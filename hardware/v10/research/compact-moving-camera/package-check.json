@@ -1,0 +1,35 @@
+{
+  "status": "PASS_ISOLATED_SOURCE_AND_EXACT_ZIP_RECORDED_PLACEMENT_NATIVE_ACCESS_HEIGHT_REPLAY",
+  "archive": "release/rehber-kompakt-hareketli-kamera-kicad-inceleme.zip",
+  "ZIP_files": 136,
+  "ZIP_SHA256": "c8a6322f8fd67f2e8eae35d549f7c26cf3b9a6e72f60f76c5f06fd1865f37a30",
+  "native_and_access_reports_identical": true,
+  "height_8_results_match_with_volume_abs_tolerance_mm3": 1e-05,
+  "search_not_repeated_recorded_solver_coordinates_reapplied": true,
+  "native_file_UUID_byte_identity_not_claimed": true,
+  "original_native_renders_reviewed_PNG_replay_not_claimed": true,
+  "external_tools": [
+    "KiCad9.0.2 CLI/pcbnew",
+    "OpenSCAD",
+    "Python/trimesh",
+    "ORTools only for new search"
+  ],
+  "unresolved_height_conflicts_preserved": true,
+  "body_fit": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "replay": "release/rehber-kompakt-hareketli-kamera-paket-denetimi.json",
+  "replay_SHA256": "8e21ed9967e1256393a5a1943d11f6f5365c766c4059e69da5cfd8dd704853f0",
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/moving-camera-circuit/review-manifest.json",
+      "SHA256": "ea00aba82dc6632876b70cf9b004f2eccbc88bae9312698124fc2125915cb598",
+      "verified_files": 110
+    },
+    {
+      "manifest": "hardware/v10/research/serial-bridge-host-circuit/review-manifest.json",
+      "SHA256": "57959868b7a59c944956c3e8c52ff323d47a52b0f039bff80c44e634a05f467c",
+      "verified_files": 504
+    }
+  ]
+}

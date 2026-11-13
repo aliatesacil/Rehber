@@ -1,0 +1,125 @@
+{
+  "scope": "sampled axis-aligned connector envelopes in the CURRENT layout only; no global impossibility claim",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "DF65_top": {
+    "grid_step_mm": 0.1,
+    "orientations_deg": [
+      0,
+      90
+    ],
+    "sampled_valid_positions": 0,
+    "examples": []
+  },
+  "DF65_bottom_height_rejected": true,
+  "DF65_nominal_mated_height_mm": 1.8,
+  "bottom_allocation_mm": 1.4,
+  "BM25_top": {
+    "grid_step_mm": 0.1,
+    "orientations_deg": [
+      0,
+      90
+    ],
+    "sampled_valid_positions": 760,
+    "examples": [
+      {
+        "center": [
+          35.0,
+          22.7
+        ],
+        "size": [
+          5.7,
+          3.4
+        ],
+        "angle": 0
+      },
+      {
+        "center": [
+          35.0,
+          22.8
+        ],
+        "size": [
+          5.7,
+          3.4
+        ],
+        "angle": 0
+      },
+      {
+        "center": [
+          35.0,
+          22.9
+        ],
+        "size": [
+          5.7,
+          3.4
+        ],
+        "angle": 0
+      }
+    ]
+  },
+  "BM25_chosen_center_mm": [
+    38.85,
+    23.75
+  ],
+  "BM25_chosen_allocation_mm": [
+    5.7,
+    3.4,
+    1.5
+  ],
+  "BM25_catalog_mated_height_mm": 0.7,
+  "BM25_provisional_stack_mm": {
+    "mated_connector": 0.7,
+    "FPC": 0.15,
+    "SUS_stiffener": 0.2,
+    "stiffener_adhesive": 0.05,
+    "solder_allowance": 0.1,
+    "retention_and_tolerance_allowance": 0.3
+  },
+  "straight_flat_FPC_swept_rect_mm": [
+    22.2,
+    21.25,
+    38.85,
+    26.25
+  ],
+  "straight_flat_FPC_conflicts": [
+    "ADC_C23",
+    "ADC_R19",
+    "ADC_R20",
+    "C210",
+    "C23",
+    "R19",
+    "R20",
+    "R202",
+    "SUP",
+    "U202"
+  ],
+  "BM25_catalog_power_contact_rating_A": 10,
+  "BM25_catalog_signal_rating_A": 0.3,
+  "BM25_catalog_mating_cycles": 10,
+  "scenario_cell_current_A": 3.244,
+  "BM25_catalog_5mOhm_per_power_contact_pair_loss_W": 0.1052,
+  "main_PCB_J2_still_DF65": true,
+  "BM25_land_and_pin_map_released": false,
+  "battery_FPC_designed": false,
+  "FPC_routing_complete": false,
+  "connector_assembly_qualified": false,
+  "full_fit": false,
+  "next": [
+    "Reconcile current BM25 customer drawing/terminal map with catalog; prepare main and mating FPC lands",
+    "Qualify the nominal raised R3mm flex route, top-edge pack exit, support and mating plane before electrical J2 replacement",
+    "Define protected-pack flex exit, matching polarity, NTC, retention and assembly sequence",
+    "Route battery power and temperature sense; qualify combined flex/connector/PCB current and temperature"
+  ],
+  "input_SHA256": {
+    "mechanical/v11/interface.json": "3e06856df97d43fe390bc284aaaf62fb1e4fe780d50d455ac05c0103ed7ad5ed",
+    "hardware/v10/electrical/placement.json": "19d5c1f0226766f275591f2fd01ea0473381f189855620c729e7c4a125f91ae9",
+    "hardware/v10/electrical/rehber-v10-electrical.kicad_pcb": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+    "hardware/current-requirements.json": "13a315e68120308403747d7bb829bb4924e25fd57ebea422993a296326361b4d"
+  },
+  "source_record": "battery-interface-sources.json",
+  "raised_FPC_geometry_report": "battery-flex-check.json",
+  "raised_FPC_scope": "Separate nominal elevated route avoids the flat-path collision; protected pack exit, carrier, copper and retention remain unqualified"
+}

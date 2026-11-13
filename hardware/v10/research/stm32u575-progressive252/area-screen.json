@@ -1,0 +1,36 @@
+{
+  "status": "AREA_NECESSARY_BOUNDS_ONLY",
+  "faces": [
+    {
+      "face": "F",
+      "available_after_fixed_union_mm2": 610.10125,
+      "independent_minimum_movable_area_mm2": 354.016524,
+      "selected_option_area_sum_mm2": 561.485308,
+      "area_sum_to_capacity_ratio": 0.9203149608364185,
+      "mathematical_area_difference_mm2": 48.615942
+    },
+    {
+      "face": "B",
+      "available_after_fixed_union_mm2": 937.745,
+      "independent_minimum_movable_area_mm2": 298.645312,
+      "selected_option_area_sum_mm2": 797.38345,
+      "area_sum_to_capacity_ratio": 0.8503201296727788,
+      "mathematical_area_difference_mm2": 140.36155
+    }
+  ],
+  "two_face_minimum_movable_area_mm2": 1358.868758,
+  "capacity_sum_mm2": 1547.84625,
+  "member_shadow_shapes": 304,
+  "parts": 252,
+  "scope": "Area sums exclude overlap only within each entry by exact union. Invalid inter-entry overlaps remain counted in each entry sum; ratios are not actual coverage and area difference is not available contiguous space. Separate per-face minima need not be simultaneously realizable. Necessary area screen only, not packing/routing/3D proof.",
+  "physical_test": false,
+  "full_fit_proven": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/stm32u575-usb-vbus/full252-problem.json": "4ea16bbe7f77a1ecc241e11482d7c29f6f6925fd9b5e85f45bc91b3f02084d30",
+    "hardware/v10/research/stm32u575-options252/refine-count/selected-full-hint.json": "38690e8e276301de10b8aae13fc073e862eee338c02437e96eb0742a49b58688",
+    "scripts/placement_area_constraints.py": "274993075ef39812c0666ddaf3c067593aee4d693e28d19dfe27914da9ea2ad7",
+    "scripts/placement_fixed_union.py": "f18f6c4f5e2cf12d654ce4b0e50ebc7c1e55e2167e2676d16d00d24fed90f835",
+    "scripts/edge_placement_constraints.py": "a4ea1ddfca2f2e80acda7aaf56d18e2b67c2c548baaa3b0f9f5d36cda315c1c4"
+  }
+}

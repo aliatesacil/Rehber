@@ -1,0 +1,151 @@
+{
+  "scope": "Analytical screening with explicitly assumed resistor and fault parameters",
+  "input_file": "modem-protection-inputs.json",
+  "nominal_trip_V": 4.116,
+  "nominal_divider_current_at3p8V_uA": 11.07871720116618,
+  "resistor_and_leakage_corners": [
+    {
+      "assumed_TCR_ppm_per_C": 0,
+      "total_resistor_error_fraction": 0.001,
+      "rising": {
+        "min_V": 4.027670663636364,
+        "max_V": 4.22516402972973,
+        "corners_evaluated": 16
+      },
+      "falling": {
+        "min_V": 3.661180164135865,
+        "max_V": 3.8576334891891895,
+        "corners_evaluated": 16
+      },
+      "operating_ceiling_headroom_V": 0.07483597027026967,
+      "sustained_threshold_below_operating_ceiling": true,
+      "guaranteed_recovery_at3p8V": false
+    },
+    {
+      "assumed_TCR_ppm_per_C": 25,
+      "total_resistor_error_fraction": 0.0034999999999999996,
+      "rising": {
+        "min_V": 4.01342240426009,
+        "max_V": 4.240151347039639,
+        "corners_evaluated": 16
+      },
+      "falling": {
+        "min_V": 3.648226126233184,
+        "max_V": 3.871314884420472,
+        "corners_evaluated": 16
+      },
+      "operating_ceiling_headroom_V": 0.059848652960361015,
+      "sustained_threshold_below_operating_ceiling": true,
+      "guaranteed_recovery_at3p8V": false
+    },
+    {
+      "assumed_TCR_ppm_per_C": 50,
+      "total_resistor_error_fraction": 0.005999999999999999,
+      "rising": {
+        "min_V": 3.9992452632206765,
+        "max_V": 4.255213747686117,
+        "corners_evaluated": 16
+      },
+      "falling": {
+        "min_V": 3.63533677415507,
+        "max_V": 3.8850647939637835,
+        "corners_evaluated": 16
+      },
+      "operating_ceiling_headroom_V": 0.04478625231388289,
+      "sustained_threshold_below_operating_ceiling": true,
+      "guaranteed_recovery_at3p8V": false
+    },
+    {
+      "assumed_TCR_ppm_per_C": 100,
+      "total_resistor_error_fraction": 0.011,
+      "rising": {
+        "min_V": 3.9711022258160242,
+        "max_V": 4.285566076541962,
+        "corners_evaluated": 16
+      },
+      "falling": {
+        "min_V": 3.60975020801187,
+        "max_V": 3.912772234277048,
+        "corners_evaluated": 16
+      },
+      "operating_ceiling_headroom_V": 0.014433923458037512,
+      "sustained_threshold_below_operating_ceiling": true,
+      "guaranteed_recovery_at3p8V": false
+    }
+  ],
+  "ideal_transient_sensitivity": [
+    {
+      "assumed_Ceffective_uF": 47,
+      "assumed_net_charging_current_A": 2,
+      "time_to_operating_ceiling_us": 1.7586453013513372,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 47,
+      "assumed_net_charging_current_A": 4,
+      "time_to_operating_ceiling_us": 0.8793226506756686,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 47,
+      "assumed_net_charging_current_A": 6,
+      "time_to_operating_ceiling_us": 0.5862151004504458,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 100,
+      "assumed_net_charging_current_A": 2,
+      "time_to_operating_ceiling_us": 3.7417985135134835,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 100,
+      "assumed_net_charging_current_A": 4,
+      "time_to_operating_ceiling_us": 1.8708992567567417,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 100,
+      "assumed_net_charging_current_A": 6,
+      "time_to_operating_ceiling_us": 1.2472661711711612,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 141.1,
+      "assumed_net_charging_current_A": 2,
+      "time_to_operating_ceiling_us": 5.2796777025675246,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 141.1,
+      "assumed_net_charging_current_A": 4,
+      "time_to_operating_ceiling_us": 2.6398388512837623,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    },
+    {
+      "assumed_Ceffective_uF": 141.1,
+      "assumed_net_charging_current_A": 6,
+      "time_to_operating_ceiling_us": 1.7598925675225081,
+      "note": "Ideal I=C*dV/dt only; omits source waveform, ESL, ESR and switch dynamics"
+    }
+  ],
+  "estimated_eFuse_drop_at2A_V": 0.09,
+  "estimated_eFuse_loss_at2A_W": 0.18,
+  "estimates_use_Ron_specified_at3A": true,
+  "Iq_reference_only_24h_rail_charge_mAh": {
+    "enabled_typ": 10.272,
+    "shutdown_typ": 0.10560000000000001
+  },
+  "battery_runtime_prediction": false,
+  "source_based_findings": [
+    "TVS typical clamps exceed module5V absolute maximum; no guaranteed VCL maximum is provided",
+    "Initial resistor/leakage corners give static headroom, not guaranteed transient compliance",
+    "Only typical OVLO response is specified; cannot prove a worst-case protection bound",
+    "OVLO automatically recovers; L variant is not a latch for this fault",
+    "Some ideal current/capacitance scenarios exhaust headroom before even the typical response"
+  ],
+  "PCB_modified": false,
+  "hardware_qualified": false,
+  "protection_approved": false,
+  "complete_product": false
+}

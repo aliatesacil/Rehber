@@ -1,0 +1,1166 @@
+{
+  "revision": "v11 / latest requested 47 x 41 x 9.85 mm envelope",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_limit_including_strap_g": 60,
+  "board": {
+    "outline_xy": [
+      [
+        23,
+        2
+      ],
+      [
+        43,
+        2
+      ],
+      [
+        45,
+        4
+      ],
+      [
+        45,
+        37
+      ],
+      [
+        43,
+        39
+      ],
+      [
+        4,
+        39
+      ],
+      [
+        2,
+        37
+      ],
+      [
+        2,
+        31
+      ],
+      [
+        23,
+        31
+      ]
+    ],
+    "z": 2.6,
+    "thickness": 0.6,
+    "layers_target": 6,
+    "cutout_reason": "Battery alongside low-mounted L-shaped PCB; camera no longer stacked over battery"
+  },
+  "strap": {
+    "width": 24,
+    "halves": [
+      55,
+      145
+    ],
+    "thickness": 1.5,
+    "root_thickness": 3.6,
+    "root_thick_length": 26,
+    "one_closure": true
+  },
+  "battery_capacity_catalog_mAh": 270,
+  "items": [
+    {
+      "ref": "BAT",
+      "name": "Grepow GRP6418027 270mAh 15C variant",
+      "origin": [
+        3.2,
+        2,
+        1.2
+      ],
+      "size": [
+        19,
+        28,
+        7.1
+      ],
+      "status": "catalog cell + UNQUALIFIED pack/tolerance allowance",
+      "source": "https://www.batteryworkshop.com/battery/Grepow-Rectangular-shape-GRP6418027-270mAh-lithium-battery.html"
+    },
+    {
+      "ref": "CAM",
+      "name": "Arducam M0031 OV2640",
+      "origin": [
+        23.5,
+        26.5,
+        3.3
+      ],
+      "size": [
+        21,
+        12.5,
+        6.15
+      ],
+      "status": "catalog module + assumed height allowance; flex connector path unresolved",
+      "source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html"
+    },
+    {
+      "ref": "LTE",
+      "name": "EG800Q-EU rotated 90 deg",
+      "origin": [
+        24.9,
+        2.1,
+        3.2
+      ],
+      "size": [
+        17.9,
+        16.0,
+        2.75
+      ],
+      "status": "Maximum body17.9x16.0x2.6mm + assumed0.15mm solder envelope; center preserved; not a qualified production stack",
+      "source": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+      "maximum_body_origin_mm": [
+        24.9,
+        2.1,
+        3.35
+      ],
+      "maximum_body_size_mm": [
+        17.9,
+        16.0,
+        2.6
+      ],
+      "assumed_solder_height_mm": 0.15,
+      "source_pdf_sha256": "9a1aafa19d84d9c311b4ff465cd781024f017aa2a783d1f0222489683da31afc"
+    },
+    {
+      "ref": "SPK",
+      "name": "Same Sky CMS-150803-088S-X8",
+      "origin": [
+        4,
+        31.2,
+        3.2
+      ],
+      "size": [
+        15.2,
+        8.2,
+        4.05
+      ],
+      "status": "max body plus uncompressed contact projection allowance; spring compression/retention unqualified",
+      "source": "https://www.sameskydevices.com/product/resource/cms-150803-088s-x8.pdf"
+    },
+    {
+      "ref": "MCU",
+      "name": "ESP32-S3FH4R2",
+      "origin": [
+        26,
+        9.5,
+        1.5
+      ],
+      "size": [
+        7,
+        7,
+        1.1
+      ],
+      "status": "published XY; package+solder height allocation",
+      "source": "https://documentation.espressif.com/esp32_s3_datasheet_en.pdf"
+    },
+    {
+      "ref": "SUP",
+      "name": "TPS3808G33DBVR",
+      "origin": [
+        25.25,
+        21.6,
+        3.2
+      ],
+      "size": [
+        3.1,
+        3.6,
+        1.6
+      ],
+      "status": "TI DBV max body/lead span + mold allowance; 1.45mm height +0.15mm solder allocation",
+      "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf"
+    },
+    {
+      "ref": "BATCONN",
+      "name": "BM25 battery connector CANDIDATE",
+      "origin": [
+        36.0,
+        22.05,
+        3.2
+      ],
+      "size": [
+        5.7,
+        3.4,
+        1.5
+      ],
+      "status": "CANDIDATE envelope only; electrical J2 remains DF65; raised FPC path is nominal only; pack exit and retention NOT qualified",
+      "source": "https://www.hirose.com/product/series/catalogdownload?category=BM25"
+    },
+    {
+      "ref": "IOX",
+      "name": "TCA9539RTWR",
+      "origin": [
+        31.625,
+        25.625,
+        1.6
+      ],
+      "size": [
+        4.15,
+        4.15,
+        1.0
+      ],
+      "status": "maximum package body0.8mm +0.2mm assumed solder; EP and assembly unqualified",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9539.pdf"
+    },
+    {
+      "ref": "IOX_C101",
+      "name": "C101 100nF provisional envelope",
+      "origin": [
+        33.875,
+        24.325,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL generic0402 maximum-height allocation; exact capacitor SKU and effective capacitance unresolved",
+      "source": ""
+    },
+    {
+      "ref": "IOX_C102",
+      "name": "C102 1uF provisional envelope",
+      "origin": [
+        36.525,
+        25.675,
+        1.6
+      ],
+      "size": [
+        0.55,
+        1.05,
+        1.0
+      ],
+      "status": "PROVISIONAL generic0402 maximum-height allocation; exact capacitor SKU and effective capacitance unresolved",
+      "source": ""
+    },
+    {
+      "ref": "I2C_R15",
+      "name": "R15 ERJ2RKF4701X",
+      "origin": [
+        32.125,
+        30.975,
+        2.0
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "I2C_R16",
+      "name": "R16 ERJ2RKF4701X",
+      "origin": [
+        33.925,
+        30.975,
+        2.0
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "IOX_R111",
+      "name": "R111 ERJ2RKF1003X",
+      "origin": [
+        36.725,
+        31.675,
+        2.0
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "MCU_C211",
+      "name": "C211 1uF provisional envelope",
+      "origin": [
+        34.325,
+        14.325,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL generic0402 envelope; exact SKU,height and reset RC timing unresolved",
+      "source": ""
+    },
+    {
+      "ref": "MCU_R203",
+      "name": "R203 ERJ2RKF1002X",
+      "origin": [
+        34.675,
+        17.225,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "GNSS",
+      "name": "MIA-M10Q",
+      "origin": [
+        38,
+        26.5,
+        1.5
+      ],
+      "size": [
+        4.5,
+        4.5,
+        1.1
+      ],
+      "status": "published XY; package+solder height allocation",
+      "source": "https://www.u-blox.com/en/product/mia-m10-series"
+    },
+    {
+      "ref": "ESIM",
+      "name": "ST4SIM-200M MFF2",
+      "origin": [
+        25,
+        26,
+        1.5
+      ],
+      "size": [
+        5,
+        6,
+        1.1
+      ],
+      "status": "published XY; provisioned SKU and package tolerance pending",
+      "source": "https://www.st.com/en/secure-mcus/st4sim-200m.html"
+    },
+    {
+      "ref": "BUCK",
+      "name": "TPS62840DLCR",
+      "origin": [
+        40.0,
+        20.95,
+        1.4
+      ],
+      "size": [
+        1.6,
+        2.1,
+        1.2
+      ],
+      "status": "maximum package envelope +0.2mm solder allocation; assembly not qualified",
+      "source": "https://www.ti.com/lit/ds/symlink/tps62840.pdf"
+    },
+    {
+      "ref": "L3",
+      "name": "DFE201612E-2R2M=P2",
+      "origin": [
+        36.4,
+        20.85,
+        1.2
+      ],
+      "size": [
+        2.2,
+        1.8,
+        1.4
+      ],
+      "status": "maximum body +0.2mm solder allocation; bottom clearance critical",
+      "source": "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0006_PDF_INDUCTOR?lastModifiedDatetime=20250708072023"
+    },
+    {
+      "ref": "CHG_Q1",
+      "name": "Q1 Nexperia 2N7002 candidate",
+      "origin": [
+        5.75,
+        33.3,
+        1.3
+      ],
+      "size": [
+        2.5,
+        3.0,
+        1.3
+      ],
+      "status": "maximum lead/body span and1.1mm height +0.2mm assumed solder; gate-drive and assembly unqualified",
+      "source": "https://assets.nexperia.com/documents/data-sheet/2N7002.pdf"
+    },
+    {
+      "ref": "CHG_R5",
+      "name": "R5 charge-arm DNP allocation",
+      "origin": [
+        9.475,
+        36.725,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "DNP only; hypothetical0402 body allocation, no populated part approved",
+      "source": ""
+    },
+    {
+      "ref": "CHG_R6",
+      "name": "R6 ERJ2RKF1000X",
+      "origin": [
+        4.475,
+        32.025,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "CHG_R7",
+      "name": "R7 ERJ2RKF1003X",
+      "origin": [
+        9.525,
+        34.275,
+        2.0
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "CHG_R206",
+      "name": "R206 ERJ2RKF1003X",
+      "origin": [
+        7.475,
+        32.025,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "maximum ERJ2R body +0.2mm assumed solder; generic land unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "CHARGER",
+      "name": "BQ25628RYKR rotated90",
+      "origin": [
+        20.45,
+        33.5,
+        1.6
+      ],
+      "size": [
+        3.1,
+        2.6,
+        1.0
+      ],
+      "status": "TI max body;0.8mm package +0.2mm solder allocation",
+      "source": "https://www.ti.com/lit/ds/symlink/bq25628.pdf"
+    },
+    {
+      "ref": "L1",
+      "name": "XGL3512-102MEC",
+      "origin": [
+        12.125,
+        33.025,
+        1.2
+      ],
+      "size": [
+        3.35,
+        3.65,
+        1.4
+      ],
+      "status": "maximum body +0.2mm solder allocation; zero spare bottom tolerance",
+      "source": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl3512/"
+    },
+    {
+      "ref": "BOOTCAP",
+      "name": "C1 bootstrap0402 allocation",
+      "origin": [
+        20.4,
+        32.2,
+        3.2
+      ],
+      "size": [
+        1.0,
+        1.4,
+        1.0
+      ],
+      "status": "height/XY reservation only; exact capacitor SKU unqualified",
+      "source": ""
+    },
+    {
+      "ref": "PMIDCAP",
+      "name": "C25 TDK C1005X7R1H104K050BB",
+      "origin": [
+        19.425,
+        34.675,
+        1.85
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.75
+      ],
+      "status": "published maximum body +0.2mm solder allocation; actual assembly/DC-bias unqualified",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1H104K050BB"
+    },
+    {
+      "ref": "NTC_R2",
+      "name": "R2 ERJ2RKF5231X",
+      "origin": [
+        24.225,
+        32.675,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "published ERJ2R maximum body0.4mm +0.2mm solder allocation; generic land/assembly unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "NTC_R3",
+      "name": "R3 ERJ2RKF3012X",
+      "origin": [
+        26.175,
+        32.675,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "published ERJ2R maximum body0.4mm +0.2mm solder allocation; generic land/assembly unqualified",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "ADC_R19",
+      "name": "R19 47k1% provisional0402",
+      "origin": [
+        31.275,
+        21.575,
+        3.2
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "PROVISIONAL body and solder allocation; exact SKU and divider calibration unresolved",
+      "source": ""
+    },
+    {
+      "ref": "ADC_R20",
+      "name": "R20 47k1% provisional0402",
+      "origin": [
+        30.675,
+        23.475,
+        3.2
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "PROVISIONAL body and solder allocation; exact SKU and divider calibration unresolved",
+      "source": ""
+    },
+    {
+      "ref": "ADC_C23",
+      "name": "C23 100nF10V provisional0402",
+      "origin": [
+        29.975,
+        24.625,
+        3.2
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL body and solder allocation; exact SKU and RC/ADC behavior unresolved",
+      "source": ""
+    },
+    {
+      "ref": "LOAD_U3",
+      "name": "TPS22992RXPR",
+      "origin": [
+        27.425,
+        21.5,
+        1.6
+      ],
+      "size": [
+        1.35,
+        1.6,
+        1.0
+      ],
+      "status": "TI RXP max body1.35x1.6x0.8mm +0.2mm assumed solder; assembly unqualified",
+      "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf"
+    },
+    {
+      "ref": "LOAD_C13",
+      "name": "C13 1uF provisional0402",
+      "origin": [
+        25.475,
+        22.225,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU, effective capacitance and height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LOAD_C14",
+      "name": "C14 4.7nF50V C0G provisional0402",
+      "origin": [
+        30.275,
+        22.825,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU, CT ramp and height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LOAD_R11",
+      "name": "R11 100R provisional0402",
+      "origin": [
+        30.475,
+        21.025,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "ERJ2R family max body +0.2mm solder; QOD pulse and actual SKU unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LOAD_R12",
+      "name": "R12 100k provisional0402",
+      "origin": [
+        28.225,
+        24.025,
+        2.0
+      ],
+      "size": [
+        0.55,
+        1.05,
+        0.6
+      ],
+      "status": "ERJ2R family max body +0.2mm solder; actual SKU/assembly unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LOAD_R13",
+      "name": "R13 10k provisional0402",
+      "origin": [
+        25.675,
+        20.025,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "ERJ2R family max body +0.2mm solder; actual SKU/assembly unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C601",
+      "name": "C601 100nF provisional0402",
+      "origin": [
+        23.775,
+        9.325,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU, effective capacitance and assembly height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C602",
+      "name": "C602 33pF C0G provisional0402",
+      "origin": [
+        23.775,
+        10.325,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU, RF behavior and assembly height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C603",
+      "name": "C603 10pF C0G provisional0402",
+      "origin": [
+        23.775,
+        11.325,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU, RF behavior and assembly height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C15",
+      "name": "C15 47uF provisional0603",
+      "origin": [
+        25.8,
+        17.3,
+        1.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height including solder; exact SKU, biased capacitance and transient droop unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C16",
+      "name": "C16 47uF provisional0603",
+      "origin": [
+        23.9,
+        18.1,
+        1.2
+      ],
+      "size": [
+        1.0,
+        1.8,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height including solder; exact SKU, biased capacitance and transient droop unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C17",
+      "name": "C17 47uF provisional0603",
+      "origin": [
+        27.8,
+        19.3,
+        1.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height including solder; exact SKU, biased capacitance and transient droop unqualified",
+      "source": ""
+    },
+    {
+      "ref": "LTE_C18",
+      "name": "C18 100nF provisional0402",
+      "origin": [
+        23.725,
+        13.075,
+        1.6
+      ],
+      "size": [
+        0.55,
+        1.05,
+        1.0
+      ],
+      "status": "PROVISIONAL exact SKU and assembly height unqualified",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_C9",
+      "name": "C9 22uF provisional0603",
+      "origin": [
+        42.35,
+        21.5,
+        3.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height allocation; exact capacitor SKU/effective capacitance unqualified",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_C10",
+      "name": "C10 22uF provisional0603",
+      "origin": [
+        42.35,
+        23.1,
+        3.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height allocation; exact capacitor SKU/effective capacitance unqualified",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_C11",
+      "name": "C11 22uF provisional0603",
+      "origin": [
+        42.35,
+        24.7,
+        3.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height allocation; exact capacitor SKU/effective capacitance unqualified",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_R10",
+      "name": "R10 100k ERJ2R family candidate",
+      "origin": [
+        33.975,
+        19.175,
+        2.0
+      ],
+      "size": [
+        1.05,
+        0.55,
+        0.6
+      ],
+      "status": "ERJ2R maximum envelope +0.2mm assumed solder; exact BOM ordering code and assembly unresolved",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
+    },
+    {
+      "ref": "MCU_C203",
+      "name": "C203 100nF provisional0402 envelope",
+      "origin": [
+        27.325,
+        7.475,
+        1.6
+      ],
+      "size": [
+        0.55,
+        1.05,
+        1.0
+      ],
+      "status": "PROVISIONAL body/height allocation; exact SKU and solder unresolved",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_U2",
+      "name": "TPS63811YFFR",
+      "origin": [
+        36.813,
+        15.8575,
+        1.775
+      ],
+      "size": [
+        1.374,
+        2.285,
+        0.825
+      ],
+      "status": "TI maximum package0.625mm +0.2mm assumed solder allocation; assembly unqualified",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63810.pdf"
+    },
+    {
+      "ref": "CONVERTER_L2",
+      "name": "XFL4012-471MEC",
+      "origin": [
+        39.35,
+        12.35,
+        1.2
+      ],
+      "size": [
+        4.3,
+        4.3,
+        1.4
+      ],
+      "status": "maximum body1.2mm +0.2mm assumed solder uses full lower clearance; current/thermal unqualified",
+      "source": "https://www.coilcraft.com/getmedia/2d7c4d90-1677-4c05-9569-33b6dc7153e7/xfl4012.pdf"
+    },
+    {
+      "ref": "CONVERTER_C8",
+      "name": "C8 10uF provisional0603 envelope",
+      "origin": [
+        36.7,
+        18.7,
+        1.2
+      ],
+      "size": [
+        1.8,
+        1.0,
+        1.4
+      ],
+      "status": "PROVISIONAL body/height allocation; exact SKU, effective capacitance and solder unresolved",
+      "source": ""
+    },
+    {
+      "ref": "CONVERTER_C12",
+      "name": "C12 100nF provisional0402 envelope",
+      "origin": [
+        36.925,
+        14.625,
+        1.6
+      ],
+      "size": [
+        1.05,
+        0.55,
+        1.0
+      ],
+      "status": "PROVISIONAL body/height allocation; exact SKU and solder unresolved",
+      "source": ""
+    },
+    {
+      "ref": "RF",
+      "name": "RF matching area; crystal now outside reservation",
+      "origin": [
+        34,
+        4,
+        1.3
+      ],
+      "size": [
+        9,
+        8,
+        1.3
+      ],
+      "status": "AREA reservation; antennas and matching unresolved",
+      "source": ""
+    },
+    {
+      "ref": "AUDIO",
+      "name": "Audio amplifier and passives",
+      "origin": [
+        32,
+        33,
+        1.5
+      ],
+      "size": [
+        11,
+        5,
+        1.1
+      ],
+      "status": "AREA reservation; exact components pending",
+      "source": ""
+    },
+    {
+      "ref": "HAPTIC_L",
+      "name": "Precision Microdrives 307-105",
+      "origin": [
+        -20,
+        17,
+        1.1
+      ],
+      "size": [
+        9.8,
+        7.1,
+        2.4
+      ],
+      "status": "max motor + tab and adhesive allowance; within strap root",
+      "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf"
+    },
+    {
+      "ref": "HAPTIC_R",
+      "name": "Precision Microdrives 307-105",
+      "origin": [
+        57.2,
+        17,
+        1.1
+      ],
+      "size": [
+        9.8,
+        7.1,
+        2.4
+      ],
+      "status": "max motor + tab and adhesive allowance; within strap root",
+      "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf"
+    }
+  ],
+  "battery_flex_study": {
+    "status": "NOMINAL STATIC ROUTE CANDIDATE; no approved pack/FPC/retention",
+    "width_mm": 5,
+    "thickness_mm": 0.15,
+    "centerline_radius_mm": 3.0,
+    "minimum_inside_radius_mm": 2.925,
+    "minimum_inside_radius_over_thickness": 19.5,
+    "y_range_mm": [
+      21.25,
+      26.25
+    ],
+    "high_center_z_mm": 8.375,
+    "low_center_z_mm": 3.975,
+    "bend_x_range_mm": [
+      27.15,
+      32.93273291792038
+    ],
+    "bend_angle_each_deg": 74.53399004657946,
+    "centerline_length_mm": 18.67244826784858,
+    "battery_exit_required_mm": [
+      22.2,
+      23.75,
+      8.375
+    ],
+    "battery_exit_selected": false,
+    "nominal_SUP_top_mm": 4.8,
+    "nominal_lid_underside_mm": 8.85,
+    "nominal_lid_gap_mm": 0.39999999999999963,
+    "nominal_FPC_to_SUP_gap_mm": 3.2,
+    "carrier_and_adhesive_height_reserved_mm": 0.25,
+    "nominal_SUP_gap_after_carrier_reservation_mm": 2.95,
+    "minimum_straight_distance_to_connector_allocation_mm": 3.067267082079617,
+    "substrate_stack_qualified": false,
+    "copper_routing_complete": false,
+    "carrier_and_retention_designed": false,
+    "thermal_qualified": false,
+    "assembly_qualified": false,
+    "source": "https://www.allflexinc.com/wp-content/uploads/2025/05/322822-PC-AllFlex-Circuit_Heater-Design-Guide-0408b.pdf",
+    "source_scope": "Manufacturer general bend guidance is about10x thickness; layer stack, copper type and actual assembly must still be approved. R3mm is our assumption, not a product guarantee.",
+    "assumptions": [
+      "0.15mm constant thickness; bend only at assembly, not cyclic wrist motion",
+      "Protected battery needs top-edge flex exit at specified height; no such pack selected",
+      "C210 and R202 under the corridor provisionally limited to1mm assembled height above PCB",
+      "Connector mating plane inferred from0.7mm catalog mated height; actual FPC plane not confirmed",
+      "No solder joints, vias, stiffener transitions or trace neck-down in either bend"
+    ]
+  },
+  "warnings": [
+    "9.85 mm is a requested outer limit; 0.30 mm window and 0.10 mm camera clearance are not qualified",
+    "Do not infer optical window strength, retention or waterproofing from this envelope",
+    "Complete pack maximum dimensions, NTC, PCM, swelling and cell charge limits not confirmed",
+    "BATCONN is a BM25 candidate reservation only; main electrical J2 is still DF65; straight battery FPC conflicts with SUP/U202; raised R3mm path added but pack exit, carrier, mating lands and assembly unresolved",
+    "Camera FFC pinout, connector placement, optical center and bending path not verified",
+    "Antenna routing within strap, coax and wrist RF performance not designed",
+    "Motor pocket and cable strain relief only proposed; manufacturability and skin comfort pending",
+    "Shared electrical PCB has partial MCU routes; most footprints are outside the outline and complete fit is not proven",
+    "MCU moved to match electrical PCB; PWR reservation replaced by U3 and five local passives; U2/L2/C8/C12 placed separately at upper right; output bulk placed in right top strip with BATCONN0.65mm left shift; load-switch output/control and C15-C18 local storage now routed; C601-C603 bypass connected; 24modem GND pads connected and2mm main VBAT corridor present; narrow fanouts/current/RF/input protection and full placement unresolved; ADC_LTE divider/filter placed, other ADC channels remain staged",
+    "Charger L1 uses entire1.4mm lower allowance;CHG reservation replaced by Q1/R5/R6/R7/R206 envelopes; input protection/contact allocation absent; C25 and NTC envelopes included; other capacitor heights and loop qualification remain open",
+    "Clock and MCU passives now placed electrically; their complete height/tolerance envelopes are not yet in this coarse mechanical model",
+    "Speaker spring preload, acoustic cavity, water seal and sound level pending",
+    "HV battery must NEVER directly supply EG800Q: 4.35V exceeds modem 4.3V limit",
+    "Single-MCU firmware port, current budget validation and RF/thermal measurements pending",
+    "Two motor-wire passages cut through side walls at the existing strap channels; wire diameter, full lead routing, strain relief, root attachment and seal remain unqualified",
+    "LTE now uses maximum body17.9x16.0x2.6mm plus assumed0.15mm mounting height. Other items remain older coarse envelopes; latest full-BOM review coordinates are not synchronized."
+  ],
+  "fit_qualified": false,
+  "manufacturing_ready": false,
+  "actual_mass_g": null,
+  "axis_note": "User height 47 mm mapped to the horizontal strap axis in CAD; width 41 mm across wrist.",
+  "cover": {
+    "split_z_mm": 8.85,
+    "lid_thickness_mm": 1.0,
+    "window_origin_mm": [
+      23.1,
+      26.1,
+      9.55
+    ],
+    "window_size_mm": [
+      21.8,
+      13.3,
+      0.3
+    ],
+    "window_part_selected": false,
+    "window_mount_and_seal_complete": false,
+    "camera_to_window_nominal_gap_mm": 0.1,
+    "note": "Camera rises through the lid aperture. 0.30 mm optical sheet is an UNSOURCED requirement. No qualified tolerance stack or window retention."
+  },
+  "motor_wire_passages": {
+    "status": "Nominal case-wall openings aligned with existing strap channels only",
+    "openings": [
+      {
+        "side": "left",
+        "origin_mm": [
+          -0.1,
+          19.5,
+          1.5
+        ],
+        "size_mm": [
+          1.2,
+          2,
+          1
+        ]
+      },
+      {
+        "side": "right",
+        "origin_mm": [
+          45.9,
+          19.5,
+          1.5
+        ],
+        "size_mm": [
+          1.2,
+          2,
+          1
+        ]
+      }
+    ],
+    "nominal_clear_width_mm": 2,
+    "nominal_clear_height_mm": 1,
+    "strap_channel_global_y_mm": [
+      19.5,
+      21.5
+    ],
+    "strap_channel_global_z_mm": [
+      1.5,
+      2.5
+    ],
+    "wire_insulation_diameter_qualified": false,
+    "wire_path_to_board_qualified": false,
+    "strain_relief_and_seal_qualified": false,
+    "note": "No solder-pad shrink or relocation. Passages do not establish a complete wire route, minimum bend radius or ingress protection."
+  },
+  "modem_envelope_revision": {
+    "source_record_sha256": "54d78924c6bc03e2a2a8e93b8f392d36ee1966ba0bfea0633d885a27b1e5b04b",
+    "maximum_body_drawing_printed_page": 56,
+    "XY_center_mm": [
+      33.85,
+      10.1
+    ],
+    "envelope_top_mm": 5.95,
+    "previous_nominal_top_mm": 5.6,
+    "scope": "Only LTE envelope updated. Other boxes retain older partial electrical placement; this is not modem-tolerance226/28 full-BOM assembly."
+  }
+}

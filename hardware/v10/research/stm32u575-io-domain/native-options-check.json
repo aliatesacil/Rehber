@@ -1,0 +1,131 @@
+{
+  "status": "EIGHT_NATIVE_STAGGERED_OPTIONS_AND_DEFAULT_RULE_NEGATIVE_PROBE_PASS",
+  "options": [
+    {
+      "side": "F",
+      "rotation_degrees": 0,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.764,
+        4.524
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "F",
+      "rotation_degrees": 90,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.524,
+        4.764
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "F",
+      "rotation_degrees": 180,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.764,
+        4.524
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "F",
+      "rotation_degrees": 270,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.524,
+        4.764
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "B",
+      "rotation_degrees": 0,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.764,
+        4.524
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "B",
+      "rotation_degrees": 90,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.524,
+        4.764
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "B",
+      "rotation_degrees": 180,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.764,
+        4.524
+      ],
+      "reserve_area_mm2": 21.552336
+    },
+    {
+      "side": "B",
+      "rotation_degrees": 270,
+      "numbered_pad_geometry_checks": 90,
+      "mask_shape_checks": 90,
+      "paste_shape_checks": 90,
+      "courtyard_with_stroke_and_2um_external_guard_mm": [
+        4.524,
+        4.764
+      ],
+      "reserve_area_mm2": 21.552336
+    }
+  ],
+  "numbered_pad_checks": 720,
+  "mask_checks": 720,
+  "paste_checks": 720,
+  "physical_parts": 1,
+  "DRC": 0,
+  "unconnected": 14,
+  "expected_ERC_errors": 23,
+  "expected_ERC_warnings": 46,
+  "default_product_rule_negative_probe_violations": 226,
+  "prior_host_footprint_reserve_mm2": 64.866916,
+  "new_isolated_host_footprint_reserve_mm2": 21.552336,
+  "conditional_host_only_reserve_difference_mm2": 43.31458000000001,
+  "conditional_camera_group_bbox_reserves_mm2": 50.35154,
+  "camera_translation_parts_potentially_removed": 15,
+  "camera_power_regulators_retained": true,
+  "scope": "Only footprint-only/local bbox differences. New regulator/bypass/clock/reset/buffers/HDI escape not included; no whole-board free-area, mass or runtime gain credited.",
+  "full_fit_proven": false,
+  "full_circuit_ERC": false,
+  "assembly_qualified": false,
+  "firmware_ported": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_v11_stm32u575_reference.py": "c56ba0b166db0ab89ddf8a4e2ac49235b929e49f0f47ec2e1d08e56fb5e38b15",
+    "hardware/v10/research/stm32u575-io-domain/native-reference/rehber-v11-u575-pin-reference.kicad_pcb": "9d6cc9178b8d4b29b261b58f744cf1f249a6060f19eebc5cd8bb44cf2fa52c49",
+    "hardware/v10/research/stm32u575-io-domain/native-reference/rehber-v11-u575-pin-reference.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/stm32u575-io-domain/native-reference/rehber-v11-u575-pin-reference.kicad_dru": "edc3d49d937cdc01695839ebcbed6d9003a6a1831f2d121316290d26f4ea3f61",
+    "hardware/v10/research/stm32u575-io-domain/pin-domain-check.json": "f656c56ab783f65cef4cb42501da5935bc74044700e81132c4eb902b5e60b88c",
+    "hardware/v10/research/stm32u575-io-domain/native-reference-check.json": "26cf0a2a59f4ffb8b5f78ecbb939d7aec26acefec9f81bf30fda1e02f8e363e5",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-group-problem.json": "52c454e8564ebd098716a07d8f58d7239f5cf4c02b3ce41cc147318022868be4"
+  }
+}

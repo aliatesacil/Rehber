@@ -1,0 +1,15 @@
+Complete252 variable-native model 267 member/shadow boxes; 35187 pair disjunctions
+All-native checkpoint checkpoint-001.json {'wall_seconds': 21.735312156000003, 'objective': 63.0, 'bound': 0.0, 'independent_collisions': 45, 'independent_score': 97.015471}
+Traceback (most recent call last):
+  File "/home/garipadam/Desktop/tübitak/scripts/solve_v11_u575_native_all252_v2.py", line 94, in <module>
+    t=time.monotonic();status=solver.solve(model,progress)
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/garipadam/Desktop/tübitak/.tools/placement-python/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2500, in solve
+    self.__solve_wrapper.solve_and_return_response_wrapper(model.proto)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/garipadam/Desktop/tübitak/.tools/placement-python/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2815, in OnSolutionCallback
+    self.on_solution_callback()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/garipadam/Desktop/tübitak/scripts/solve_v11_u575_native_all252_v2.py", line 85, in on_solution_callback
+    raise AssertionError('Saved rejected candidate: edges='+str(len(e['violations']))+' actual='+str(len(a['violations']))+' objective='+str(self.objective_value))
+AssertionError: Saved rejected candidate: edges=0 actual=45 objective=34.0

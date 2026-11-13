@@ -1,0 +1,202 @@
+{
+  "status": "PASS_LOCAL_POWER_PAD_PATHS_FILLED_GND_AND_NO_NEW_DRC",
+  "refs": 295,
+  "pin_nodes": 1027,
+  "all295_footprint_blocks_and_original60_copper_objects_preserved": true,
+  "root_PCB_objects_except_zone_fill_and_new_items_equal": true,
+  "all_five_source_zone_outlines_rules_and_parameters_preserved_except_refill": true,
+  "all_XML_parts_fields_values_and_pin_nets_preserved": true,
+  "native_signal_path_checks": [
+    {
+      "source": [
+        "U3",
+        "1"
+      ],
+      "target": [
+        "U3",
+        "2"
+      ],
+      "net": "PRE_3V8",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "C13",
+        "1"
+      ],
+      "target": [
+        "U3",
+        "2"
+      ],
+      "net": "PRE_3V8",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "6"
+      ],
+      "target": [
+        "C18",
+        "1"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "C18",
+        "1"
+      ],
+      "target": [
+        "C17",
+        "1"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "C17",
+        "1"
+      ],
+      "target": [
+        "R11",
+        "2"
+      ],
+      "net": "NRF_MAIN_3V8",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "8"
+      ],
+      "target": [
+        "R12",
+        "1"
+      ],
+      "net": "NRF_MAIN_REQ",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "7"
+      ],
+      "target": [
+        "C14",
+        "1"
+      ],
+      "net": "NRF_MAIN_CT",
+      "connected_by_native_pad_track_via_graph": true
+    },
+    {
+      "source": [
+        "U3",
+        "5"
+      ],
+      "target": [
+        "R11",
+        "1"
+      ],
+      "net": "NRF_MAIN_QOD",
+      "connected_by_native_pad_track_via_graph": true
+    }
+  ],
+  "local_GND_paths": [
+    {
+      "ref": "U3",
+      "pin": "4",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    },
+    {
+      "ref": "C13",
+      "pin": "2",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    },
+    {
+      "ref": "C18",
+      "pin": "2",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    },
+    {
+      "ref": "C17",
+      "pin": "2",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    },
+    {
+      "ref": "R12",
+      "pin": "2",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    },
+    {
+      "ref": "C14",
+      "pin": "2",
+      "reached_filled_In1_components": [
+        0,
+        1
+      ],
+      "reached_GND_copper_items_and_component_nodes": 132,
+      "old_RF_ground_via_reached": true
+    }
+  ],
+  "common_filled_In1_component_indices": [
+    1
+  ],
+  "old_RF_ground_via_witness": "068b5350-7676-4f21-bb2c-cd6512d48fec",
+  "native_integer_Boolean_union_of_filled_In1_copper": true,
+  "annular_witness_samples_required": 4,
+  "annular_witness_samples_total": 8,
+  "floating_point_polygon_repair_or_gap_closing_NOT_used": true,
+  "new_vias": 16,
+  "all_new_vias_F_In1_0p3_0p1_microvias": true,
+  "new_copper_items": 378,
+  "DRC_violations": 159,
+  "new_DRC_pair_types": 0,
+  "ERC_errors": 0,
+  "ERC_warnings": 4,
+  "unrouted_edges": 736,
+  "unrouted_reduction": 14,
+  "filled_In1_component_count": 2,
+  "surface_GND_bridge_connects_internal_islands": true,
+  "single_unbroken_ground_plane_NOT_claimed": true,
+  "native_topology_and_nominal_geometry_not_PI_RF_thermal_manufacturing_qualification": true,
+  "source_converter_and_filtered_U901_VDD_feed_not_fully_routed": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_local_modem_power_route.py": "07891f7deaf997b48dd17a901fc502785e058ae882c677aff09139e27e940063",
+    "hardware/v10/research/rear-rf-main/rehber-v31-rear-rf-main.kicad_pcb": "937c0039281af2728156d327309d1c79620edae42289e4f42094ea4a9479d389",
+    "hardware/v10/research/local-modem-power-route/build-check.json": "2d4be0c7bb789093a69b49a3b327d0cdf552b1695ef023b7099ca56645b908fc",
+    "hardware/v10/research/rear-rf-main/build-check.json": "61daecdf153ae928ec34259f06d4621a6d590de887b0db9a89259111a28a6ff8",
+    "hardware/v10/research/rear-rf-main/netlist.xml": "de29a8277b1570a7109673075408dadb7d0cf95310bf6abd8a9a199aae554070",
+    "hardware/v10/research/rear-rf-main/drc.json": "ba26f30462667436b4b6918ecc9a0fe537c17a5db446009e45770007f0e7ae70",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558"
+  }
+}

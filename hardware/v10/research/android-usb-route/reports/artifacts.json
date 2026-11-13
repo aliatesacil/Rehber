@@ -1,0 +1,39 @@
+{
+  "scope": "Build/link, APK signature and byte-level checks only; no device execution",
+  "APK": {
+    "version_code": 3,
+    "version_name": "0.3-usb-route-prototype",
+    "v2_signature_verified": true,
+    "sha256": "23dc62169c06ec796543f20ba4e0194ccd3654d0a67d7f2a9b981a7bb9e4bb1c"
+  },
+  "firmware": [
+    {
+      "report": "hardware/v10/electrical/reports/target-build.json",
+      "report_sha256": "5f0d706ceb6b482abe477adde21e0d628f1984e06a148fc3ef988f791cc29489",
+      "flash_bytes": null,
+      "static_RAM_bytes": null,
+      "USB_identity_and_receipt_embedded": true
+    },
+    {
+      "report": "hardware/v10/research/pico1-candidate/firmware/reports/target-build.json",
+      "report_sha256": "28af7e2637e91982a7ea6b331e8bad909ba930de72b293f2d6a429731c27e678",
+      "flash_bytes": 751931,
+      "static_RAM_bytes": 43612,
+      "USB_identity_and_receipt_embedded": true
+    },
+    {
+      "report": "hardware/v10/research/audio-wlp-candidate/firmware/reports/target-build.json",
+      "report_sha256": "bad0328b194e260d68b4afff72a7fdeb82a57a2c29ab048eb4404e206ec0fa4b",
+      "flash_bytes": 751955,
+      "static_RAM_bytes": 43612,
+      "USB_identity_and_receipt_embedded": true
+    },
+    {
+      "report": "hardware/v10/research/camera3660-coherent-candidate/firmware/reports/target-build.json",
+      "report_sha256": "37e3235a25faff0567be9204e6638ac8c0064634eaa705fe92021ac46f2763de",
+      "flash_bytes": 751875,
+      "static_RAM_bytes": 43612,
+      "USB_identity_and_receipt_embedded": true
+    }
+  ]
+}

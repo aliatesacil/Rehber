@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-23",
+  "datasheet": "https://www.st.com/resource/en/datasheet/stm32u575ag.pdf",
+  "revision": "DS13737Rev10July2024",
+  "VREFINT_calibration_source": "section3.28.4 Table17:14bit ADC1 rawat30C+-5C,VREF3.0V+-10mV,address0x0BFA07A5..07A6",
+  "factory_reference_is_read_by_two_volatile_bytes": true,
+  "SDK_comment_conflict": "PinnedLLheaderhelpercomment mentions16bit,butitsactualmacro scalesdata to14bit;primarydatasheetTable17 explicitly14bit. NoSDKfileschanged.",
+  "ADC_channels": "existingADC1;PA5/H12IN10logic,PA7/K14IN12LED;VREFINT;softwarelong814cycles",
+  "ADC_runtime_error_bound_qualified": false,
+  "rail_ADC_circuit_stage": "hardware/v10/research/wrist-vitals/rail-sense",
+  "HAL_transport_compiled_and_linked_not_host_executed": true,
+  "boot_source_bug_fixed": "OldmaincallsBoardStartupOff andTransportBegincallsitagain,butVitalsPinsBeginrejectssuccessfulreinit. NewTransportBeginchecksreadonlyBoardStartupReady;startupcalledexactlyoncefrommain. Actualboardnotbootmeasured.",
+  "source_sha256": {
+    "hardware/v10/research/servo-camera-circuit/sources/stm32u575.pdf": "f3de0b5e62ad45ed46bdaf8dbebec358edae1fd3305c558c5835589085454345",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Inc/stm32u5xx_ll_adc.h": "176b55524bb236f8d7f464cb65fcdec6c725e0d41138064552477ee5a3712dd4",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Src/stm32u5xx_hal_adc.c": "bf78536557fae70bdd8dea3f80c525956da5438bb90786e47d4253cfea846456",
+    "hardware/v10/research/wrist-vitals/rail-sense/netlist.xml": "dec482b31d87502834804ca0c433cab60e5376f5234a4495f750a6ab96b62144"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

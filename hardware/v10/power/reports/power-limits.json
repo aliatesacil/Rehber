@@ -1,0 +1,130 @@
+{
+  "status": "Design sensitivity arithmetic only; NOT an approved operating envelope",
+  "inputs": {
+    "Vin_min_assumed": 3.3,
+    "Vout_target": 3.8,
+    "modem_peak_A": 2.0,
+    "efficiency_assumed": 0.85,
+    "other_load_W": 1.5
+  },
+  "cell_current_estimate_A": 3.244,
+  "cell_catalog_15C_270mAh_A": 4.05,
+  "BQ25628_recommended_continuous_battery_path_A": 6,
+  "charger_input_limit": {
+    "resistor_ohm": 3010,
+    "tolerance": 0.01,
+    "KILIM_min": 2250,
+    "KILIM_typ": 2500,
+    "KILIM_max": 2750,
+    "minimum_A": 0.74,
+    "nominal_A": 0.831,
+    "maximum_A": 0.923,
+    "condition": "EN_EXTILIM must remain enabled; register IINDPM can further reduce current"
+  },
+  "inductor_sensitivity": [
+    {
+      "frequency_MHz_assumed": 2,
+      "inductance_uH": 0.47,
+      "peak_A": 2.94,
+      "minimum_Isat_with_20_percent_margin_A": 3.528,
+      "within_TI_recommended_390_to_560_nH": true
+    },
+    {
+      "frequency_MHz_assumed": 1.6,
+      "inductance_uH": 0.3008,
+      "peak_A": 3.161,
+      "minimum_Isat_with_20_percent_margin_A": 3.793,
+      "within_TI_recommended_390_to_560_nH": false
+    }
+  ],
+  "inductor_candidate_XFL4012_471": {
+    "Isat_10pct_A": 3.2,
+    "Isat_20pct_A": 5.5,
+    "Isat_30pct_A": 6.7,
+    "decision": "Provisional only: saturation rating alone is insufficient; worst assumed effective L is below the converter recommended range"
+  },
+  "charger_inductor_XGL3512_102": {
+    "L_uH": 1,
+    "tolerance_fraction": 0.2,
+    "DCR_max_ohm_25C": 0.0322,
+    "Isat_at_10_20_30pct_drop_A": [
+      1.9,
+      3.2,
+      4.5
+    ],
+    "Irms_at_20_40C_rise_A": [
+      4.9,
+      6.6
+    ],
+    "sensitivity_assumptions": {
+      "input_max_V": 5.25,
+      "SYS_min_V": 3.3,
+      "frequency_MHz": 1.35,
+      "L_bias_factor": 0.8,
+      "L_tolerance_factor": 0.8,
+      "OTG_enabled": false
+    },
+    "estimated_average_A": 1.468,
+    "estimated_peak_A": 2.228,
+    "peak_with_20pct_margin_A": 2.673,
+    "qualification": "25C sensitivity only. Does not bound charger transients, OTG, frequency or hot-core behavior; R5 remains DNP"
+  },
+  "logic_inductor_DFE201612E_2R2": {
+    "L_uH": 2.2,
+    "tolerance_fraction": 0.2,
+    "DCR_max_ohm": 0.116,
+    "Isat_30pct_drop_A": 2.4,
+    "Irms_40C_rise_A": 1.8,
+    "TPS62840_ILIMF_max_A": 1.4,
+    "sensitivity_assumptions": {
+      "input_V": 5.5,
+      "output_V": 3.3,
+      "output_A": 0.75,
+      "frequency_MHz": 1.44,
+      "L_bias_factor": 0.7,
+      "L_tolerance_factor": 0.8
+    },
+    "estimated_static_peak_A": 1.122,
+    "qualification": "Catalog saturation threshold exceeds specified switch-current limit, but propagation overshoot, temperature and assembled converter remain unmeasured"
+  },
+  "thermal_sensitivity": [
+    {
+      "efficiency_assumed": 0.85,
+      "loss_W": 1.341,
+      "rough_Tj_at_35C_using_TI_80p5_C_per_W": 143.0
+    },
+    {
+      "efficiency_assumed": 0.9,
+      "loss_W": 0.844,
+      "rough_Tj_at_35C_using_TI_80p5_C_per_W": 103.0
+    },
+    {
+      "efficiency_assumed": 0.95,
+      "loss_W": 0.4,
+      "rough_Tj_at_35C_using_TI_80p5_C_per_W": 67.2
+    }
+  ],
+  "thermal_conclusion": "No continuous 2A rating for the bracelet. Junction-to-ambient number is a reference-board metric, not the wrist enclosure. Measure duty, efficiency and cell/board/skin temperatures.",
+  "ADC_divider": {
+    "top_ohm": 47000,
+    "bottom_ohm": 47000,
+    "filter_F": 1e-07,
+    "nominal_time_constant_ms": 2.35,
+    "SYS_divider_current_uA_at_3p8V": 40.43,
+    "driver_initial_settle_ms": 20
+  },
+  "capacitor_requirements": {
+    "TPS63811_input_effective_uF_min": 5,
+    "TPS63811_output_effective_uF_design_min": 16,
+    "nominal_PRE_output_uF": 67.1,
+    "DC_bias_curves_verified": false,
+    "modem_output_nominal_bulk_uF": 141
+  },
+  "full_power_performance_verified": false,
+  "next_actions": [
+    "Qualify effective inductance and select alternate if necessary",
+    "Select exact capacitor ordering codes and inspect bias/temperature curves",
+    "Add temperature policy and measured thermal envelope before wearable use",
+    "Qualify cell/PCM/NTC profile and charger watchdog recovery before fitting R5"
+  ]
+}

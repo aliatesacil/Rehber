@@ -1,0 +1,87 @@
+{
+  "status": "FULL248_DYNAMIC_CORE_NET_NAME_REVISED",
+  "old_net": "MCU_CORE_1V1",
+  "new_net": "MCU_VDD11",
+  "changed_files": [
+    {
+      "file": "mcu_core.kicad_sch",
+      "replacements": 6
+    },
+    {
+      "file": "rehber-v11-u575-3v3.kicad_pcb",
+      "replacements": 7
+    }
+  ],
+  "model_metadata_fields_revised": [
+    "native_candidate_folder",
+    "u575_variant",
+    "functional_sources",
+    "parent_problem_sha256",
+    "core_voltage_revision",
+    "source_sha256"
+  ],
+  "physical_circuit_changed": false,
+  "placement_changed": false,
+  "internal_voltage_depends_on_VOS": true,
+  "voltage_frequency_nominal": [
+    {
+      "VCORE_V": 1.2,
+      "max_MHz": 160
+    },
+    {
+      "VCORE_V": 1.1,
+      "max_MHz": 110
+    },
+    {
+      "VCORE_V": 1.0,
+      "max_MHz": 55
+    },
+    {
+      "VCORE_V": 0.9,
+      "max_MHz": 25
+    }
+  ],
+  "authoritative_ST_URL": "https://www.st.com/resource/en/datasheet/stm32u575oi.pdf",
+  "ST_revision": "DS13737 Rev10",
+  "ST_printed_page": 38,
+  "clock_tree_implemented": false,
+  "new_ARM_firmware": false,
+  "full_fit_proven": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/build_v11_u575_vdd11_candidate.py": "88884e21a9e5b3ca0491fb5fdd9b5b639b2c07094cf50df3a3bd686b4f7bed6b",
+    "hardware/v10/research/stm32u575-placement/full248-problem.json": "84e1be264e14aa1a8075ac2006369e7b23f97da28ad4b65c36b74fc2062bea77",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/BOM-CONDITIONAL.csv": "fd6c85489a4468af5d62cc7a6a3f285c04492f75b052dbb53f36a16cd4a0a88a",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/audio_speech.kicad_sch": "173267d158417a91f4303104171df58540b7b60e1a4f2bb046649e02d6ee5880",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_connector.kicad_sch": "f47b9fc23f2fe408383150862b0636ff8a6858b1fe2b2abf77aeb4f755b3c73d",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_control_bus.kicad_sch": "de68dfeac17c8570d1025cfc2631af3a6ff54d031588412481a9cdd9b5aacfb8",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_data.kicad_sch": "e07826044851bb2dea4904fcb27fcf52752a6da00a8aad8f385fdd1bbd675cf5",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_power_core.kicad_sch": "1ddfbd47073701f8c2e7fe6e68d2e57840c7140ce6f3dfb24979eb556c792bab",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_power_io_analog.kicad_sch": "d5c13ac691949abe2ac0e39df66f33b4ed8506f66fb93315f17dc8ec15de3736",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/camera_sync.kicad_sch": "81ba593bf5ac0bded68c4c02c4758e682944c35b6f87be9290bd356852c95f86",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/control_rehber-v10-control.kicad_sch": "297f24559b65a123d02acd959eec283566c0d35a851c60d57276cbe512c457f7",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/fp-lib-table": "cb9928b657fc9bb0e58f0a20340ce8127a57003dcce8275e0abeb620969bced0",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/haptic_motors.kicad_sch": "d1d063bf7dd4c15ef2f8d6c3e42b4e4ff2357e336b58c2141a9d19c7afc41551",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/isolated-bias-arrays.kicad_sch": "eb82e7fd9bb487ad4b77697aa41151d5dca7643762813c29b72425abee8510e5",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/mcu_core.kicad_sch": "e5372f4639427caf657fbe52c90f9ac1cb17802f77b8cbf6f9e98f3ac404dc3c",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_debug.kicad_sch": "c412fb762f0ec17ea77c466e52c5a883f944cda9175f0a05b5cce24b00e7ac77",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_esim.kicad_sch": "375b89f045652fbae98a01e8ad10b2f0c2ad8c8301c641488f740555924b7a36",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_gnss_power.kicad_sch": "408bd2e447ab1bac0adfd94c43984c58743d0afebbbe71db020995d6c273aba0",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_gnss_rf.kicad_sch": "182885e55b8eb624813c9d7fcbfba98848f2898ddc040f037dad96f8390a0d29",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_lte_rf.kicad_sch": "31d901766ee9c6c99f4b548633481d230ffcd396e678d9a8c1dd6a9514e98b08",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_module.kicad_sch": "eebdec35ff61e458a199a0de4a202d18d10f1bc54e35de6c3e2ab665b835e820",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_reset.kicad_sch": "1bb8befba05128d7a1ba7e19be505145f379a3d4fe3ce6a96196d26e401bd615",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_sequencer.kicad_sch": "8b2927a129273f767c83db116e05f1cc3d547e33ec0aac81028d4136a7d211e4",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/nrf_uart.kicad_sch": "152a899cc7531fb15d106fbc081df5723431e6218a6714baf5d4b7058027a0cb",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/power_charger.kicad_sch": "2202ade1d7434ca6a95c576450563a6a61a15f790a2f04ccf7dfb6297a8f3e8b",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/power_logic_and_sense.kicad_sch": "9cebbf16945d5e6af03aceabf57ca29d91d93feba236493eebbaafe33345a4a0",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/power_modem_rail.kicad_sch": "6667d10425837cb61fda990c2dc3fa290e05b48ebd3d1043c816ac39ed94a878",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/rehber-v11-u575-3v3.kicad_dru": "98657a17a113fbf965b71fd82cc82138fc0c07500b9b4791012ab3c28c64cd73",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/rehber-v11-u575-3v3.kicad_pcb": "519ef00b4a35fb58a4960d60c42293c76f4cec4a83802553cdb9611b26026071",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/rehber-v11-u575-3v3.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/rehber-v11-u575-3v3.kicad_sch": "95267a2f873d06f3b4b3c5b5340f68a75b4b4c725f05000dcaac3cba5fa456c9",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/reset_and_clock.kicad_sch": "6312f1b8b93304d1e8b9981f2d33683fd00ee991a1e216a70ebeb0887160afba",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/service_and_rf.kicad_sch": "9e2123e7f12f55d73f9d5ba1a3ae8c6b3a13936cb580c697d0062e676a6335da",
+    "hardware/v10/research/stm32u575-placement/full-linked-candidate/sym-lib-table": "bf5b333a18b68eaf1cba09aa0501d74fb5e79d07fc4f15b53bd5d53dacc00279"
+  }
+}

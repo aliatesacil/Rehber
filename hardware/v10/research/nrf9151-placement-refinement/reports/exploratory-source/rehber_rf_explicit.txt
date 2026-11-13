@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys,json,copy
+R=Path('/home/garipadam/Desktop/tübitak');sys.path.insert(0,str(R/'scripts'))
+from refine_v11_nrf9151_placement import project,rf_closure,BASE,OUT,read,sha
+from nrf_placement_solver import solve_subset
+from nrf_placement_audit import audit
+p=read(BASE/'problem.json');h=read(BASE/'initial-hint.json');s=rf_closure(p)|{'SW201','SW202'};q=project(p,s)
+poses={a['ref']:a for a in h['placements'] if a['ref'] in s}
+seeds={'U901':(1,25000,4600),'C903':(2,28250,17350),'C904':(0,31800,17350),
+'C905':(2,23500,7725),'C906':(2,23120,8725),'C907':(0,36800,13715)}
+fixed={ref:dict(ref=ref,option=i,x=x,y=y) for ref,(i,x,y) in seeds.items()};check=audit(project(p,set(fixed)),list(fixed.values()));assert not check['violations'],check
+poses.update(fixed)
+# Freeze the constructed10-part local arrangement, retaining all other15radio/control entries.
+result,rec=solve_subset(q,poses,s-set(fixed),seconds=45,symmetry=False,compact=False,fixed_intervals=True,workers=1)
+rec.update(problem=q,constructed_hint=seeds,constructed_audit=check,scope='25-entry radio/control cell only; camera connector and159other entries omitted.6entries fixed as construction choice, not a proof of global infeasibility if this fails.',source_problem_sha256=sha(BASE/'problem.json'),full_fit_proven=False)
+if result:rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+(OUT/'reports/radio-rotated-explicit.json').write_text(json.dumps(rec,indent=2)+'\n');print(rec['status'],rec.get('wall_seconds'))

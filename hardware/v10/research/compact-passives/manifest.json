@@ -1,0 +1,1614 @@
+{
+  "scope": "63 concrete resistor SKU substitutions screened for stated DC bounds; not active production design",
+  "active_board_changed": false,
+  "source_board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "source_design_sha256": "23fe6eb32d8268682f194c6be8684c485aba63a1a6159e0aaf00da70f014c03c",
+  "manufacturer_land_mm": {
+    "inner_gap": 0.35,
+    "outer_span": 0.85,
+    "pad_width": 0.3,
+    "pad_length": 0.25,
+    "pad_center_x": [
+      -0.3,
+      0.3
+    ]
+  },
+  "body_max_mm": [
+    0.63,
+    0.33,
+    0.26
+  ],
+  "courtyard_bbox_mm": [
+    1.4,
+    0.9
+  ],
+  "selected": [
+    {
+      "ref": "R1",
+      "value": "3.01k 1%",
+      "mpn": "ERJ1RHD3011C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CHG_ILIM",
+        "2": "GND"
+      },
+      "nominal_ohm": 3010.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 2979.226512,
+      "worst_DC_power_mW": 10.153642,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 10.408435,
+      "rated_power_used_fraction": 0.279225,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R2",
+      "value": "5.23k 1%",
+      "mpn": "ERJ1RHD5231C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "TS_BIAS",
+        "2": "BAT_NTC"
+      },
+      "nominal_ohm": 5230.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 5176.529788,
+      "worst_DC_power_mW": 5.843683,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.719965,
+      "rated_power_used_fraction": 0.160701,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R3",
+      "value": "30.1k 1%",
+      "mpn": "ERJ1RHD3012C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "BAT_NTC",
+        "2": "GND"
+      },
+      "nominal_ohm": 30100.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 29792.265125,
+      "worst_DC_power_mW": 1.015364,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.027923,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R4",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "SYS",
+        "2": "CHG_CE_N"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R7",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CHG_GATE",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R8",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CHG_STAT",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R9",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CHG_INT",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R10",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "BB_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R12",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_CONNECT",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R13",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_PG",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R14",
+      "value": "267k 1%",
+      "mpn": "ERJ1RHD2673C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_VSET",
+        "2": "GND"
+      },
+      "nominal_ohm": 267000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 264270.25875,
+      "worst_DC_power_mW": 0.114466,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.003148,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R15",
+      "value": "4.7k",
+      "mpn": "ERJ1RHD4701C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "PWR_SCL",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 4700.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 4651.948375,
+      "worst_DC_power_mW": 6.502652,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.00622,
+      "rated_power_used_fraction": 0.178823,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R16",
+      "value": "4.7k",
+      "mpn": "ERJ1RHD4701C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "PWR_SDA",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 4700.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 4651.948375,
+      "worst_DC_power_mW": 6.502652,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.00622,
+      "rated_power_used_fraction": 0.178823,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R17",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "PRE_3V8",
+        "2": "ADC_PRE"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R18",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "ADC_PRE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R19",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_3V8",
+        "2": "ADC_LTE"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R20",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "ADC_LTE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R21",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "SYS",
+        "2": "ADC_SYS"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R22",
+      "value": "47k 1%",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "ADC_SYS",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R101",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_IO_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R102",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_ANALOG_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R103",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_CORE_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R104",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_PWDN_CMD",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R105",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_RESET_N_CMD",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R106",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "GNSS_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R107",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "AMP_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R108",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MODEM_IO_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R109",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MODEM_KEY_CMD",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R110",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MODEM_RESET_CMD",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R111",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "IOX_RESET_N",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R112",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "GNSS_IO_EN",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R113",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "GNSS_PG",
+        "2": "GNSS_EN"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R114",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "IOX_INT_N",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R201",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "MCU_EN"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R202",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "MCU_MR_N"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R203",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "MCU_BOOT_N"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R204",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_STRAP3",
+        "2": "GND"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R205",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_STRAP46",
+        "2": "GND"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R206",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CHARGE_ALLOW",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R207",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MOTOR_L_PWM",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R208",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MOTOR_R_PWM",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R209",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "BUTTON_READ"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R210",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "BUTTON_STOP"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R306",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "GNSS_RX",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R307",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "GNSS_RX_3V3",
+        "2": "GNSS_3V3"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R401",
+      "value": "2k",
+      "mpn": "ERJ1RHD2001C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "AMP_EN",
+        "2": "AUDIO_SD"
+      },
+      "nominal_ohm": 2000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 1979.5525,
+      "worst_DC_power_mW": 15.281231,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 8.484322,
+      "rated_power_used_fraction": 0.420234,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R402",
+      "value": "100k 1%",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "SYS",
+        "2": "AUDIO_GAIN"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R502",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MOTOR_L_GATE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R504",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MOTOR_R_GATE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R602",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_RX",
+        "2": "MCU_3V3"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R603",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_RX_1V8",
+        "2": "LTE_VDD_EXT_1V8"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R604",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "MODEM_STATUS_3V3",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R605",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_RI_3V3",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R607",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_KEY_GATE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R609",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_RESET_GATE",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R613",
+      "value": "20k",
+      "mpn": "ERJ1RHD2002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "ESIM_IO",
+        "2": "LTE_SIM_VDD"
+      },
+      "nominal_ohm": 20000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 19795.525,
+      "worst_DC_power_mW": 1.528123,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.042023,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R616",
+      "value": "4.7k",
+      "mpn": "ERJ1RHD4701C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "LTE_USB_BOOT_N",
+        "2": "LTE_USB_BOOT_TP"
+      },
+      "nominal_ohm": 4700.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 4651.948375,
+      "worst_DC_power_mW": 6.502652,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.00622,
+      "rated_power_used_fraction": 0.178823,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R701",
+      "value": "10k",
+      "mpn": "ERJ1RHD1002C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_DVDD",
+        "2": "GND"
+      },
+      "nominal_ohm": 10000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 9897.7625,
+      "worst_DC_power_mW": 3.056246,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.084047,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R714",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_PWDN_1V8",
+        "2": "CAM_DOVDD"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R715",
+      "value": "47k",
+      "mpn": "ERJ1RHD4702C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_RESET_N_1V8",
+        "2": "GND"
+      },
+      "nominal_ohm": 47000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 46519.48375,
+      "worst_DC_power_mW": 0.650265,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.017882,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R716",
+      "value": "100k",
+      "mpn": "ERJ1RHD1003C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_XCLK_1V8",
+        "2": "GND"
+      },
+      "nominal_ohm": 100000.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 98977.625,
+      "worst_DC_power_mW": 0.305625,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 15,
+      "rated_power_used_fraction": 0.008405,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R717",
+      "value": "4.7k",
+      "mpn": "ERJ1RHD4701C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_SDA_1V8",
+        "2": "CAM_DOVDD"
+      },
+      "nominal_ohm": 4700.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 4651.948375,
+      "worst_DC_power_mW": 6.502652,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.00622,
+      "rated_power_used_fraction": 0.178823,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    },
+    {
+      "ref": "R718",
+      "value": "4.7k",
+      "mpn": "ERJ1RHD4701C",
+      "original_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "footprint": "RehberCompact:Panasonic_ERJ1RH_0201",
+      "pins": {
+        "1": "CAM_SCL_1V8",
+        "2": "CAM_DOVDD"
+      },
+      "nominal_ohm": 4700.0,
+      "voltage_screen_V": 5.5,
+      "ambient_derating_screen_C": 85.0,
+      "R_min_with_tolerance_and_TCR_ohm": 4651.948375,
+      "worst_DC_power_mW": 6.502652,
+      "derated_rating_mW": 36.363636,
+      "working_voltage_limit_V": 13.00622,
+      "rated_power_used_fraction": 0.178823,
+      "DC_screen_passed": true,
+      "pulse_or_fault_qualification": false,
+      "assembly_qualified": false
+    }
+  ],
+  "excluded": [
+    {
+      "ref": "R5",
+      "value": "0R ARM / DNP",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R6",
+      "value": "100R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R11",
+      "value": "100R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R230",
+      "value": "330R 1%",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R231",
+      "value": "330R 1%",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R211",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R212",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R301",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R302",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R303",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R304",
+      "value": "0R RF link",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R305",
+      "value": "100R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R403",
+      "value": "33R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R404",
+      "value": "33R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R405",
+      "value": "33R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R501",
+      "value": "330R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R503",
+      "value": "330R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R601",
+      "value": "0R RF link",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R606",
+      "value": "330R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R608",
+      "value": "330R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R610",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R611",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R612",
+      "value": "0R",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R614",
+      "value": "0R service fit",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R615",
+      "value": "0R service fit",
+      "reason": "zero-ohm/RF/service/current link requires separate current and RF review"
+    },
+    {
+      "ref": "R702",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R703",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R704",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R705",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R706",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R707",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R708",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R709",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R710",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R711",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R712",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    },
+    {
+      "ref": "R713",
+      "value": "22R",
+      "reason": "low resistance: pulse/discharge/edge-termination qualification retained"
+    }
+  ],
+  "capacitor_candidate": {
+    "base_part": "GRM033R61A104KE15",
+    "nominal_nF": 100,
+    "rated_voltage_V": 10,
+    "status": "research only: DC-bias/effective C and exact land not verified; no capacitor substituted",
+    "source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ja-jp"
+  },
+  "limits": [
+    "5.5V per-resistor DC bound is a screening assumption; complete fault/OVLO protection remains unresolved.",
+    "85C ambient electrical derating is not a wearable skin-temperature rating.",
+    "Not below1k: low-ohm pulse, RF and zero-ohm current links are preserved.",
+    "No availability/price or final assembly approval is inferred from manufacturer pages.",
+    "R/C network thresholds and transient behavior need system validation despite unchanged nominal resistance."
+  ]
+}

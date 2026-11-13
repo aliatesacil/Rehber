@@ -1,0 +1,216 @@
+{
+  "revision": "0.7 lightweight shell and asymmetric strap",
+  "units": "mm",
+  "body": {
+    "width": 96,
+    "length": 86,
+    "base_height": 42,
+    "lid_thickness": 5,
+    "structural_wall": 1.2,
+    "base_floor": 1.2,
+    "lid_skin": 1.2,
+    "lid_local_max_thickness": 5,
+    "upper_flange_depth": 2.5,
+    "structural_qualification": false
+  },
+  "main_pcb": {
+    "source": "hardware/v05/rehber-v05.kicad_pcb",
+    "origin": [
+      13,
+      13,
+      15
+    ],
+    "size": [
+      70,
+      60,
+      1.2
+    ],
+    "rotation_degrees": 90
+  },
+  "gnss_pcb": {
+    "source": "hardware/gnss/rehber.kicad_pcb",
+    "origin": [
+      6,
+      18,
+      28
+    ],
+    "size": [
+      50,
+      50,
+      1
+    ],
+    "antenna_max_height": 6.8,
+    "lid_inner_z": 42,
+    "rotation_degrees": 90
+  },
+  "battery_reservation": {
+    "origin": [
+      29,
+      13,
+      6
+    ],
+    "size": [
+      38,
+      60,
+      7
+    ],
+    "swelling_clearance_above": 2,
+    "purchased_cell_verified": false
+  },
+  "qi_receiver_reservation": {
+    "origin": [
+      15,
+      19,
+      3
+    ],
+    "size": [
+      32,
+      48,
+      2
+    ],
+    "candidate": "Adafruit 1901; revision must be measured",
+    "output": "4.8–5.2 V, 500 mA nominal",
+    "connection": "J5 pin1 +5V, pin2 GND; never battery direct",
+    "rotation_degrees": 90
+  },
+  "main_face_seal": {
+    "cross_section": 2,
+    "cross_section_tolerance": 0.05,
+    "groove_depth": 1.5,
+    "groove_depth_tolerance": 0.05,
+    "groove_width": 2.8,
+    "groove_width_tolerance": 0.05,
+    "molded_closed_loop": true,
+    "centerline_offset": 7.5,
+    "centerline_corner_radius": 8
+  },
+  "camera_face_seal": {
+    "cross_section": 1.5,
+    "cross_section_tolerance": 0.04,
+    "groove_depth": 1.125,
+    "groove_depth_tolerance": 0.025,
+    "groove_width": 2.1,
+    "groove_width_tolerance": 0.05
+  },
+  "straps": {
+    "quantity": 1,
+    "width": 50,
+    "thickness": 1.8,
+    "center_y": 43,
+    "lug_gap": 50.4,
+    "screw_bar_diameter": 3,
+    "ear_bore": 3.2,
+    "halves_mm": [
+      55,
+      145
+    ],
+    "closure": "ONE two-prong buckle and keeper, envelope only; retention/fold and supplier mechanical detail pending",
+    "material": "Custom molded silicone candidate; no retail 50mm SKU selected",
+    "wrist_fit_verified": false,
+    "previous_24mm_retail_choice_applicable": false,
+    "length_ratio": 2.636
+  },
+  "protection_target": "IP6X dust and IPX7 temporary immersion; target only, not tested or rated",
+  "physical_water_test_passed": false,
+  "skin_compatibility_verified": false,
+  "production_release": false,
+  "buttons": {
+    "centers": [
+      [
+        74,
+        21
+      ],
+      [
+        23,
+        21
+      ]
+    ],
+    "carrier_origin_z": 40,
+    "switch_pcb_diameter": 7,
+    "switch_pcb_thickness": 0.4,
+    "support_top_z": 44.8,
+    "solder_allowance": 0.05,
+    "switch_actuator_height": 1.6,
+    "switch_height_minus_tolerance": 0.1,
+    "switch_height_plus_tolerance": 0.15,
+    "diaphragm_roof_inner_z": 47.3,
+    "nominal_gap": 0.45,
+    "switch_pcb_routed": false,
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf"
+  },
+  "membrane_lands": {
+    "speaker": {
+      "origin": [
+        21,
+        55
+      ],
+      "size": [
+        12,
+        20
+      ]
+    },
+    "pressure": {
+      "origin": [
+        11.95,
+        39.95
+      ],
+      "size": [
+        12.1,
+        12.1
+      ],
+      "purchased_part_verified": false
+    }
+  },
+  "camera_center": [
+    70,
+    56
+  ],
+  "pressure_vent": {
+    "candidate": "GORE PE30509",
+    "status": "Prototype candidate; intended-use and adhesive qualification pending",
+    "outer_diameter": 9.4,
+    "active_diameter": 5,
+    "thickness_nominal": 0.27,
+    "lid_hole_diameter": 3,
+    "center": [
+      18,
+      46
+    ],
+    "target_rim_inner_diameter": 10.9,
+    "target_rim_outer_diameter": 12.1,
+    "target_rim_height": 0.6,
+    "alignment_target_max_offset": 0.2,
+    "compression_tool_active_relief_diameter": 5.8,
+    "compression_tool_outer_diameter": 8.8,
+    "compression_tool_material": "Shore A 70 elastomer; never rigid printed resin",
+    "qualified_force_newtons": null,
+    "qualified_dwell_seconds": null,
+    "settling_before_test_hours": 24,
+    "manufacturer_source": "https://www.gore.com/products/pressure-vents-portable-electronics",
+    "manufacturer_intended_use_restriction": "Industrial only; medical device manufacturing excluded by supplier. Written application acceptance or another qualified vent required if applicable."
+  },
+  "coordinate_frame": "Global X follows strap around wrist; global Y follows forearm. v05 local [x,y,z] -> [96-y,x,z].",
+  "motors": {
+    "left_center": [
+      9,
+      43,
+      2.5
+    ],
+    "right_center": [
+      87,
+      43,
+      2.5
+    ],
+    "diameter": 10,
+    "height": 3,
+    "wiring": "Map by physical global X; verify LEFT/RIGHT command before use."
+  },
+  "required_clearances_mm": {
+    "GNSS_to_lid": 6.2,
+    "GNSS_carrier_to_header": 0.3,
+    "battery_to_main_PCB": 2,
+    "battery_to_Qi": 1
+  },
+  "liner": "2 mm open lattice with preserved locating-pin islands; contact comfort untested",
+  "retained_functions": "Same battery reservation, Qi, camera, own GNSS, LTE/eSIM and electronics as v06"
+}

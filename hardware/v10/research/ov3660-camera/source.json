@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-03",
+  "candidate": "Seeed-linked OV3660 24-pin module drawing, 2016-12-20",
+  "exact_orderable_module_SKU": null,
+  "sources": {
+    "module": {
+      "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf",
+      "sha256": "c38741e9cf0083322f73a09c53a7a3fb9a89c420700eee8849763e27019e87fa",
+      "visually_checked_pages": [
+        1
+      ]
+    },
+    "sensor": {
+      "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf",
+      "sha256": "5afc0efd12b27a58f87a4cfc4fab1edcdaf86e5e12ea25722df6bf1ab72c81bc",
+      "revision": "preliminary v1.3 May2011",
+      "visually_checked_pages": [
+        27
+      ]
+    },
+    "lifecycle": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/PCN-XIAO_ESP32-S3_Sense_Series_Camera_Upgrade.pdf"
+  },
+  "nominal_dimensions_mm": {
+    "overall": [
+      21.2,
+      12.5,
+      5.3
+    ],
+    "lens_body": [
+      8,
+      8
+    ],
+    "neck_width": 6.5,
+    "tail_length": 4,
+    "reinforced_tail_thickness": 0.3
+  },
+  "supply_V": {
+    "analog": [
+      2.6,
+      3.0
+    ],
+    "io_options": [
+      1.8,
+      2.8
+    ],
+    "core": 1.5
+  },
+  "optical": {
+    "horizontal_FOV_deg": 85,
+    "diagonal_FOV_deg": 102,
+    "side_view_FOV_deg": 103,
+    "focus_distance_qualified": false
+  },
+  "pin_signals": {
+    "1": "NC",
+    "2": "AGND",
+    "3": "SIO_D",
+    "4": "AVDD",
+    "5": "SIO_C",
+    "6": "RESET",
+    "7": "VSYNC",
+    "8": "PWDN",
+    "9": "HREF",
+    "10": "DVDD",
+    "11": "DOVDD",
+    "12": "D7",
+    "13": "MCLK",
+    "14": "D6",
+    "15": "GND",
+    "16": "D5",
+    "17": "PCLK",
+    "18": "D4",
+    "19": "D0",
+    "20": "D3",
+    "21": "D1",
+    "22": "D2",
+    "23": "NC",
+    "24": "NC"
+  },
+  "proposed_pin_nets": {
+    "1": null,
+    "2": "GND",
+    "3": "CAM_SDA_1V8",
+    "4": "CAM_AVDD",
+    "5": "CAM_SCL_1V8",
+    "6": "CAM_RESET_N_1V8",
+    "7": "CAM_VSYNC_1V8",
+    "8": "CAM_PWDN_1V8",
+    "9": "CAM_HREF_1V8",
+    "10": "CAM_DVDD",
+    "11": "CAM_DOVDD",
+    "12": "CAM_D7_1V8",
+    "13": "CAM_XCLK_1V8",
+    "14": "CAM_D6_1V8",
+    "15": "GND",
+    "16": "CAM_D5_1V8",
+    "17": "CAM_PCLK_1V8",
+    "18": "CAM_D4_1V8",
+    "19": "CAM_D0_1V8",
+    "20": "CAM_D3_1V8",
+    "21": "CAM_D1_1V8",
+    "22": "CAM_D2_1V8",
+    "23": null,
+    "24": null
+  },
+  "allocation_rectangles_mm": [
+    {
+      "ref": "CAM_BODY",
+      "rect": [
+        36.05,
+        28.2,
+        44.75,
+        36.9
+      ]
+    },
+    {
+      "ref": "CAM_NECK",
+      "rect": [
+        28.15,
+        28.975,
+        36.05,
+        36.125
+      ]
+    },
+    {
+      "ref": "CAM_TAIL",
+      "rect": [
+        22.875,
+        25.975,
+        28.15,
+        39.125
+      ]
+    }
+  ],
+  "allocation_basis": "Unfolded T outline rotated90deg relative to source. Nominal overall origin23.2,26.3; body at high X. Body tolerance plus assumed0.25mm mounting per side. Tail/neck shoulder enlarged provisionally to cover undimensioned transition; not manufacturer assembly envelope. No folding or under-flex component placement credited.",
+  "candidate_approved": false,
+  "active_camera_changed": false,
+  "full_fit_proven": false,
+  "open": [
+    "Exact purchase SKU and current controlled drawing",
+    "Tail contact width/spacing/5.04 dimension ambiguity and matching connector",
+    "Flex thickness, bend radius, full routing to J701 and shoulder outline",
+    "1.5V DVDD regulator and sensor internal-regulator mode",
+    "Power sequencing and OV3660 16bit SCCB firmware",
+    "Mount, optical window, focus/OCR, thermal, supply current",
+    "No claim that this module is interchangeable with Arducam M0031"
+  ]
+}

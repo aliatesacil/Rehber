@@ -1,0 +1,83 @@
+{
+  "scope": "All-required183entry packing diagnostics, not a native PCB placement or full product validation",
+  "initial_seed": {
+    "file": "hardware/v10/research/aligned-controls/whole-board-cp/runs/area-only/full-seed.json",
+    "required_entries": 183,
+    "independent_required_RCs": 128,
+    "unplaced_entries": 0,
+    "functional_rules_passed": 8,
+    "overlap_count": 151,
+    "overlap_area_mm2": 101.424199,
+    "area_score": 105.147449,
+    "valid_XY_placement": false
+  },
+  "area_only_run": {
+    "file": "hardware/v10/research/aligned-controls/whole-board-cp/runs/area-only/full-hint.json",
+    "required_entries": 183,
+    "independent_required_RCs": 128,
+    "unplaced_entries": 0,
+    "functional_rules_passed": 8,
+    "overlap_count": 229,
+    "overlap_area_mm2": 36.41283,
+    "area_score": 38.12513,
+    "valid_XY_placement": false
+  },
+  "count_weighted_run": {
+    "file": "hardware/v10/research/aligned-controls/whole-board-cp/full-hint.json",
+    "required_entries": 183,
+    "independent_required_RCs": 128,
+    "unplaced_entries": 0,
+    "functional_rules_passed": 8,
+    "overlap_count": 81,
+    "overlap_area_mm2": 34.995025,
+    "area_score": 36.340675,
+    "valid_XY_placement": false
+  },
+  "monotone_repair": {
+    "file": "hardware/v10/research/aligned-controls/whole-board-cp/full-repaired.json",
+    "required_entries": 183,
+    "independent_required_RCs": 128,
+    "unplaced_entries": 0,
+    "functional_rules_passed": 8,
+    "overlap_count": 80,
+    "overlap_area_mm2": 34.985197,
+    "area_score": 36.330497,
+    "valid_XY_placement": false
+  },
+  "restricted_CP_repairs": [
+    {
+      "file": "full-repair-cp.json",
+      "status": "INFEASIBLE",
+      "elapsed_seconds": 1.2013769749901257,
+      "free_entries": 83,
+      "anchored_entries": 100,
+      "scope": "restricted by these anchors; not global infeasibility evidence"
+    },
+    {
+      "file": "full-neighbor-cp.json",
+      "status": "UNKNOWN",
+      "elapsed_seconds": 45.03699249000056,
+      "free_entries": 154,
+      "anchored_entries": 29,
+      "scope": "restricted by these anchors; not global infeasibility evidence"
+    }
+  ],
+  "free_area_mm2": {
+    "F": 193.35124999999994,
+    "B": 890.0455
+  },
+  "minimum_required_reservation_area_mm2": 1055.7208880000003,
+  "area_only_spare_mm2": 27.675861999999597,
+  "area_bound_does_not_prove_fit": true,
+  "first_run_log_note": "Legacy initial_score field in archived first stderr actually reports terminal current-state energy; use independently recomputed seed metrics above. Current runner distinguishes initial/terminal energies.",
+  "native_PCB_applied": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/check_v11_full_search.py": "43e7550b8b4046986cae510661d6555810550d96c3850b5c6d3594071a0c0f3a",
+    "hardware/v10/research/aligned-controls/whole-board-cp/problem.json": "0d7fbed0480ef70b31d2860535f9767468981d23c8161960a32760e36c109173",
+    "hardware/v10/research/aligned-controls/whole-board-cp/full-hint.json": "2a744f2de8519e95912040999944b64f8d32652a41168ab6db2ad56d182503f1",
+    "hardware/v10/research/aligned-controls/whole-board-cp/full-repaired.json": "c1ee3c4cb6e001191975ee2ddb1b6be3a6095ef2fe6118ab54ac5c7b47272508",
+    "hardware/v10/research/aligned-controls/whole-board-cp/full-repair-cp.json": "e8128d986a9cff9886c9db9de49ccbcd25b4be7d2797273174d7f54b2644568b",
+    "hardware/v10/research/aligned-controls/whole-board-cp/full-neighbor-cp.json": "f8850c1bc7284a6765ed11e2a3f75fa1b48035127e87eba0dfcd7fc20ba971c1"
+  }
+}

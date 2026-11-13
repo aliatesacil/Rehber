@@ -1,0 +1,42 @@
+{
+  "status": "HOST_BUTTON_POSE_SCREEN_NOT_ADOPTED",
+  "grid_mm": 0.25,
+  "column_halfwidth_mm": 1.0,
+  "column_Z_mm": [
+    2.6,
+    9.85
+  ],
+  "card_clearance_mm": 1.0,
+  "camera_gap_min_mm": 0.3,
+  "results": [
+    {
+      "ref": "SW201",
+      "value": "EVPBB1AAE000 / Read",
+      "source_XY_mm": [
+        20.0,
+        36.25
+      ],
+      "candidates": 0,
+      "best": []
+    },
+    {
+      "ref": "SW1",
+      "value": "B3U-1000P / Ship wake",
+      "source_XY_mm": [
+        20.477,
+        32.627
+      ],
+      "candidates": 0,
+      "best": []
+    }
+  ],
+  "case_opening_NOT_designed": true,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/screen_host_button_relocation_v56.py": "256fa65f36ea3c3ad06a8e27d4b7c5e952ee5518464917e6e39140011d4ca0a4",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "c1072aa6753c6c38fcfb67ce42ea7494c5a41a49ed9383754c7121d44108e657",
+    "mechanical/v51-host-button-relocation/button_column_screen.scad": "280851d581a412f046318d5193ec025d94265bee6dd81a26d8553699c0886207",
+    "hardware/v10/research/main-camera-reservation/build-check.json": "02ea91f4f3d1a79850563dd753d0ec8f186d075068a5da87f078567821f17e42",
+    "hardware/v10/research/elevated-power-card/packing-plan.json": "ee54ec4e74818844726ad7026497b3065e2543fc051f6def0f580f69143ea404"
+  }
+}

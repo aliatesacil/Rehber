@@ -1,0 +1,37 @@
+{
+  "status": "V57_HOST_SW1_REMOVED",
+  "project": "hardware/v10/research/no-wake-button/host/rehber-v57-two-buttons.kicad_pro",
+  "decision": "SW1 removed: adapter plug-in exits ship/shutdown mode, STM32 IWDG recovers firmware hangs; QON internal 250k pull-up, no external part",
+  "ERC_v56_v57": [
+    {
+      "error": 0,
+      "warning": 4
+    },
+    {
+      "error": 0,
+      "warning": 4
+    }
+  ],
+  "DRC_v56_v57": [
+    344,
+    344
+  ],
+  "unconnected_v56_v57": [
+    499,
+    499
+  ],
+  "parity_v56_v57": [
+    0,
+    0
+  ],
+  "parity_v57": [],
+  "energy_card_crossing_nets_after": 13,
+  "firmware_uses_QON_or_ship_mode": false,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/remove_wake_button_v57.py": "9dd44f6be594060ae30b53aa9a52d520e27020fd0383272aeb57124e59969555",
+    "hardware/v10/research/host-button-relocation/host/rehber-v56-read-button.kicad_pcb": "6647607e9c4f9ae893b5d4497496f864928fb102d15a7eb5cee25beb4310c1df",
+    "hardware/v10/research/no-wake-button/host/rehber-v57-two-buttons.kicad_pcb": "5034f699cf5addd4e18a5e057f419b18936509e7769375f2f23fe1857cf7618d",
+    "hardware/v10/research/no-wake-button/host/power_charger.kicad_sch": "a3fbac3b49653e8393ab220ea1759996b31b1d33c4a93fe07934e81a1adb4e85"
+  }
+}

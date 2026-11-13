@@ -1,0 +1,9 @@
+(version 1)
+# Conditional0.1mm laser holes, filled and capped. No track/other-part relaxation.
+(rule "EX1 internal pad pairs"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "Six EX1 microvia rings"
+ (condition "A.isMicroVia() && A.memberOfGroup('PCAL6416AEX1_HDI_BREAKOUT')") (constraint annular_width (min 0.075mm))
+ (constraint via_diameter (min 0.25mm)))

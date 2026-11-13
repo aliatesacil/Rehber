@@ -1,0 +1,55 @@
+REHBER — nRF9151 incelemesi — 6 Ekim 2026
+
+Hedef: 47 × 41 × 9,85 mm gövde, kordon/toka dahil en çok60g.
+Bu klasör, büyük LTE modemi ile ayrı GPS alıcısını tek çipte toplama
+seçeneğini somutlaştıran KiCad referans bloğudur. Tam bileklik değildir.
+
+Açılacak dosya: nrf9151-core-review.kicad_pro
+PCB: nrf9151-core-review.kicad_pcb
+Şema: nrf9151-core-review.kicad_sch → nRF9151 reference core sayfası
+Görsel: preview/core.png
+Parça listesi: bom.csv
+Karar ve kaynaklar: architecture.json, sources/provenance.json
+
+Turkcell'in2025 yıllık raporu LTE-M hizmetini talep üzerine4.5G kapsama
+alanında sunduğunu belirtiyor. Önceki incelemede bulunamayan şebeke
+kanıtı artık var. Bu bilgi aktif bir hat, uyumlu eSIM profili, hız ölçümü
+veya Türkiye IMEI kabulü anlamına gelmiyor. Diğer operatörler doğrulanmadı.
+Kaynak: https://s.turkcell.com.tr/SiteAssets/Hakkimizda/yatirimci-iliskileri/documents/pdf/20F2025.pdf
+PDF sayfa60, basılı sayfa58.
+
+Donanımda yapılanlar
+113 bakır pedli nRF9151 ayak izi ve bütün pinleri adlandırılmış sembol
+oluşturuldu. Güç bloğunda8 kondansatör, bir ferrit ve bir direnç var.
+47uF/10V0805 dahil üreticinin güncel önerileri kullanıldı; daha küçük
+kondansatörün aynı işi gördüğü varsayılmadı. Gövde azami12,2×11,2×1,3mm.
+0,15mm varsayımsal lehim yüksekliğiyle1,45mm olur; mevcut1,4mm alt yüz
+payına sığdığı kabul edilmez. İlk entegrasyonda üst yüz öngörülür.
+
+Altium içe aktarımı ilk pedin bakırını iki nesneye bölüyor ve hatalı
+maske/pasta değerleri getiriyordu. Bu aktarım doğrudan kopyalanmadı.
+Ölçülü üretici çizimleriyle ped1'in pahı yeniden kuruldu.112 diğer ped
+konumu DK dosyasıyla karşılaştırıldı; en büyük fark0,00037mm.
+113 ayrı pasta açıklığı elektriksel pin sayısına dahil değildir.
+
+Denetim sonucu
+11 gerçek parça,68 bağlı pin–ağ eşleşmesi,0 çizilmiş yol.
+Tam olmayan bu blokta14 ERC bulgusu var:13 dış arayüz etiketi ve
+sürülmeyen SWDCLK girişi. Bulgular gizlenmedi veya kurallarla bastırılmadı.
+PCB geometrisinde0 DRC ihlali, fakat48 bağlantısız öğe var.
+113 tek pedli ağdan oluşan ayrı ayak izi kuponundaDRC0; bu yalnız ped
+geometrisi kontrolüdür, çalışan bir devrenin veya antenin kanıtı değildir.
+
+Tamamlanacak devreler
+SıralıGPIO beslemesi ve açılışta güvenli host arayüzü, ENABLE/nRESET
+seviye devreleri, GNSS LNA/filtre/antenni, LTE uyumlama/antenni, eSIM ve
+filtreleri bu blokta yok.24×24mm çerçeve yalnız inceleme alanıdır;
+tam radyo devresinin veya bileklik PCB'sinin boyutu olarak kullanılamaz.
+
+Kamera ve ses işlemcisi ESP32-S3-PICO1 kalır. GPS ile LTE aynı anda
+kesintisiz çalışmaz. Önerilen yazılım, fotoğraf yüklenirken yönlendirme
+ipuçlarını durdurup yeni GPS konumu geldikten sonra yeniden başlatır.
+Bu politika ve Nordic sürücüsü henüz mevcut yazılıma uygulanmadı.
+
+Ana231 parçalı KiCad adayı ve çalışan derleme profilleri değiştirilmedi.
+Net alan kazancı, pil süresi,60g ve fiziksel sığma doğrulanmış değildir.

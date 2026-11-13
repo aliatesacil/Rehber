@@ -1,0 +1,35 @@
+{
+  "scope": "Five deliberately corrupted WSON circuit/placement inputs rejected; originals unchanged",
+  "cases": [
+    {
+      "case": "RESET_wrong_net",
+      "rejected": true,
+      "last_error": "AssertionError"
+    },
+    {
+      "case": "EP_missing",
+      "rejected": true,
+      "last_error": "AssertionError"
+    },
+    {
+      "case": "CT_connected",
+      "rejected": true,
+      "last_error": "AssertionError"
+    },
+    {
+      "case": "front_face_option",
+      "rejected": true,
+      "last_error": "AssertionError"
+    },
+    {
+      "case": "bypass_removed",
+      "rejected": true,
+      "last_error": "AssertionError"
+    }
+  ],
+  "source_sha256": {
+    "hardware/v10/research/supervisor-drv-candidate/rehber-pico1.kicad_pcb": "085674509eb515612b8df6a96ef5fdf3ceeae869060ecd240f8da1fc208619b3",
+    "hardware/v10/research/supervisor-drv-candidate/whole-board-cp/problem.json": "a6716d42e636a67ecb29e40b279cb59224bebc5ebe2793572c610e1ff2e28745"
+  },
+  "physical_test": false
+}

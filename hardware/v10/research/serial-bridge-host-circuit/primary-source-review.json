@@ -1,0 +1,43 @@
+{
+  "reviewed_on": "2026-10-25",
+  "sources": [
+    {
+      "url": "https://www.st.com/resource/en/datasheet/stm32u575oi.pdf",
+      "document": "DS13737 Rev10, July2024, Table26 pin definitions and Table27 AF0..AF7",
+      "local_parent_file": "hardware/v10/research/servo-camera-circuit/sources/stm32u575.pdf",
+      "SHA256": "f3de0b5e62ad45ed46bdaf8dbebec358edae1fd3305c558c5835589085454345",
+      "verified_claims": [
+        "WLCSP90 MCU U201 existing ball/GPIO bindings retained",
+        "PA4/H14 ADC1_IN9;PA6/F10 ADC1_IN11",
+        "PB6/A13 USART1_TX AF7;PB7/B12 USART1_RX AF7"
+      ]
+    },
+    {
+      "url": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+      "document": "20052 Rev21Sep2022 pp1-2",
+      "verified_claims": [
+        "10k within100ppm/K 1percent range",
+        "value code10K0,toleranceF,TCRK,packagingED => CRCW020110K0FKED",
+        "existing0201candidate footprint reused;assembly notqualified"
+      ]
+    },
+    {
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7R1A103K030BA",
+      "verified_claims": [
+        "Production atreviewtime",
+        "10nF10percent10VDC X7R",
+        "0.60x0.30x0.30mm;eachdimension\u00b10.03mm",
+        "landPA.25..35,PB.20..30,PC.25..35mm;reusedfamilylandonly,noassemblyqualification"
+      ]
+    },
+    {
+      "url": "https://docs.kicad.org/8.0/en/kicad/kicad.html",
+      "verified_claims": [
+        "KICAD_STOCK_DATA_HOME configures installed stock-data path;usedforcached9.0CLI schema data"
+      ]
+    }
+  ],
+  "ADC_ratio_accuracy_or_current_profile_physically_qualified": false,
+  "physical_test": false,
+  "goal_complete": false
+}

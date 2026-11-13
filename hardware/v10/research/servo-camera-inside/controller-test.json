@@ -1,0 +1,22 @@
+{
+  "scenarios": 132,
+  "assertions": 14714,
+  "hardware_mocked": true,
+  "status": "PASS",
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "LSan_reason": "sandbox ptrace prevents LeakSanitizer; detect_leaks=0 only, address/undefined sanitizers remain enabled",
+  "ARM_Cortex_M33_object_compiled": true,
+  "ARM_executable_linked": false,
+  "board_pins_bound": false,
+  "physical_test": false,
+  "actual_servo_PWM_calibrated": false,
+  "default_motion_enabled": false,
+  "source_sha256": {
+    "firmware/mechanics/CameraLidController.h": "f3d847f19a543efc3f6cd720d8c40b2108b25416b3baba1e2c56cdea7754fb6d",
+    "firmware/mechanics/CameraLidCompileCheck.cpp": "8bbb881146c483a3d7b2ed5c114c37a19b69834f6e983444b95f3a414a28c17d",
+    "tests/camera_lid_test.cpp": "5cfd4d098e9dab397de1797291ab535b89ca761ee57f5bd4f843f48486c31bef",
+    "scripts/test_v12_camera_lid.py": "cd8fd052c957d503730dda7e1018f258ab74e9b40e4e357d80dfbf93703580e8"
+  }
+}

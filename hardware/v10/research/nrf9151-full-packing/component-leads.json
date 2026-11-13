@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-07",
+  "status": "RESEARCH_ONLY_NOT_SELECTED_NOT_MANUFACTURING_RELEASE",
+  "scope": "Smaller eUICC lead and exact C903 package-width bound; existing hardware and frozen sources are unchanged.",
+  "esim": {
+    "baseline": {
+      "local_source": "hardware/v10/research/nrf9151-radio/design.json",
+      "ref": "U910",
+      "part": "ST4SIM-200M / operator-provisioned SKU TBD",
+      "package": "MFF2",
+      "body_xy_mm": [
+        5.0,
+        6.0
+      ],
+      "current_guarded_courtyard_xy_mm": [
+        6.854,
+        5.854
+      ],
+      "courtyard_basis": "Existing RehberRadio:ST_MFF2 footprint plus packing guard; not a manufacturer body dimension.",
+      "nrf9151_SIM_pins": {
+        "16": "SIM_RST_1V8",
+        "17": "SIM_IO_1V8",
+        "18": "SIM_CLK_1V8",
+        "19": "SIM_1V8"
+      },
+      "existing_interface": {
+        "R920_R921_R922_ohm": 0,
+        "C930_C931_C932_pF": 10,
+        "R923_IO_pullup_ohm": 20000,
+        "C908_uF": 0.1,
+        "C933_uF": 1.0
+      },
+      "nrf_interface_evidence": "Class C 1.8 V per Nordic source recorded in nrf9151-radio/sources/provenance.json.",
+      "profile_path": "Existing design records SGP.02 M2M; bootstrap/profile service remains unresolved."
+    },
+    "preferred_research_lead": {
+      "manufacturer": "Infineon",
+      "family": "OPTIGA Connect Consumer OC1230",
+      "status": "CONDITIONAL_RESEARCH_LEAD_NOT_A_VERIFIED_REPLACEMENT",
+      "product_page_OPN": "OC12301010X2QFNXTMA2",
+      "product_page_status": "active and preferred",
+      "product_page_package": "PG-X2QFN-20-1",
+      "advertised_nominal_xyz_mm": [
+        3.0,
+        3.0,
+        0.3
+      ],
+      "public_listing_is_not_stock_or_delivery_confirmation": true,
+      "datasheet_sales_code": "OC1230-1015X2QFN",
+      "OPN_conflict": "Public product page uses 1010; datasheet Table 26 uses 1015. Exact production configuration and OPN-to-datasheet applicability are unresolved.",
+      "datasheet": {
+        "source": "infineon_datasheet",
+        "revision": "1.2",
+        "date": "2025-06-24",
+        "package": "PG-X2QFN-20-1",
+        "pinout_page_1based": 20,
+        "pin_groups": {
+          "NC": [
+            1,
+            4,
+            12,
+            20
+          ],
+          "RFU_do_not_connect": [
+            2
+          ],
+          "ISO_IO": [
+            3
+          ],
+          "VDD": [
+            5,
+            7,
+            11,
+            18
+          ],
+          "VSS": [
+            6,
+            8,
+            19
+          ],
+          "GPIO0.7": [
+            9
+          ],
+          "SPI_MISO": [
+            10
+          ],
+          "ISO_CLK": [
+            13
+          ],
+          "ISO_RST": [
+            14
+          ],
+          "SPI_CLK": [
+            15
+          ],
+          "SPI_MOSI": [
+            16
+          ],
+          "SPI_SS": [
+            17
+          ]
+        },
+        "unused_pin_rules": "9/10 unconnected; 15/16/17 tied to VDD when unused; exposed pad to GND recommended.",
+        "reference_ISO_only_bypass_nF": 100,
+        "VDD_functional_range_V": [
+          1.08,
+          1.98
+        ],
+        "ISO_operating_current_typical_at_1p8V_mA": 12.9,
+        "maximum_operating_current_qualified_for_this_design_mA": null,
+        "geometry_visually_qualified_for_KiCad": false
+      },
+      "area_estimate": {
+        "basis": "Nominal body-only arithmetic; excludes pads, courtyard, bypass, routes, assembly and profile-management circuitry.",
+        "baseline_body_mm2": 30.0,
+        "candidate_body_mm2": 9.0,
+        "nominal_body_saving_mm2": 21.0,
+        "validated_PCB_area_saving_mm2": null
+      },
+      "provisioning_boundary": {
+        "public_product_claim": "Consumer RSP/MEP under SGP.22; ISO7816 and SPI interfaces; 1.8 V class C.",
+        "project_inference": "A potentially operator-independent provisioning architecture, contingent on host LPA, APDU access, production credentials and an accepted operator profile.",
+        "limitations": [
+          "Does not establish that an arbitrary operator profile can be installed or used.",
+          "nRF9151 APDU transport, LPA integration, initial connectivity and profile lifecycle have not been demonstrated.",
+          "ISO-only wiring exists in the manufacturer reference; the chosen SKU and host software still need confirmation.",
+          "SGP.26 test-profile loading is not evidence of a usable production mobile subscription.",
+          "Existing ST bypass, pull-up and filtering must be re-evaluated; do not transplant unchanged without electrical review.",
+          "The 12.90 mA figure is typical, not a guaranteed load ceiling or proof of SIM supply startup compatibility."
+        ]
+      },
+      "required_before_candidate_adoption": [
+        "Resolve the exact 1010/1015 OPN/configuration mapping with a current manufacturer-controlled specification.",
+        "Visually verify package outline, pin-1 orientation, copper, solder mask, stencil and assembly tolerances for that OPN.",
+        "Review the complete 1.8 V load, startup, reset/clock timing, leakage, pulls and decoupling against nRF9151 limits.",
+        "Implement and exercise LPA/APDU download, enable, disable and recovery using a suitable test setup, then verify production profile acceptance.",
+        "Re-run complete placement and routing; do not report body-area savings as completed PCB savings."
+      ],
+      "hardware_changed": false,
+      "supplier_contacted": false,
+      "sources": [
+        "infineon_product",
+        "infineon_datasheet",
+        "infineon_lpa_note",
+        "infineon_integration_reply",
+        "nordic_uicc"
+      ]
+    },
+    "other_smaller_package_leads": [
+      {
+        "family": "OC1230 WLCSP",
+        "public_OPN": "OC12301010WLB16XTMA2",
+        "advertised_nominal_xyz_mm": [
+          1.8,
+          1.6,
+          0.4
+        ],
+        "product_page_package": "SG-XFWLB-16-1",
+        "datasheet_package": "SG-XFWLB-16-5",
+        "datasheet_sales_code": "OC1230-1015WLB16",
+        "status": "CONDITIONAL_RESEARCH_LEAD_WITH_OPN_AND_PACKAGE_CONFLICT",
+        "boundary": "No confirmed OPN/package/ball-map correspondence; no replacement footprint or area saving adopted.",
+        "sources": [
+          "infineon_product",
+          "infineon_datasheet"
+        ]
+      },
+      {
+        "family": "ST4SIM-200M WLCSP",
+        "exact_public_WLCSP_OPN_verified": false,
+        "public_complete_pinout_verified": false,
+        "status": "NO_VERIFIED_REPLACEMENT",
+        "boundary": "WLCSP is advertised, but the public brief directs pin-configuration questions to ST sales. No exact purchasable WLCSP SKU and complete public pinout were established in this review.",
+        "sources": [
+          "st_brief",
+          "st_product"
+        ]
+      },
+      {
+        "family": "G+D MFF4",
+        "advertised_nominal_xy_mm": [
+          2.0,
+          2.0
+        ],
+        "status": "MARKETING_SIZE_ONLY_NO_VERIFIED_REPLACEMENT",
+        "boundary": "No exact public order code, package drawing and pin map established.",
+        "sources": [
+          "gd_sim"
+        ]
+      }
+    ]
+  },
+  "C903": {
+    "status": "EXACT_BODY_BOUND_RULES_OUT_REQUESTED_WIDTH_REDUCTION",
+    "part": "GRM21BR61A476ME15",
+    "value_uF": 47,
+    "rated_voltage_V": 10,
+    "local_design": "hardware/v10/research/nrf9151-radio/design.json",
+    "local_footprint": "hardware/v10/research/nrf9151-radio/RehberRadio.pretty/C_0805_2012Metric.kicad_mod",
+    "existing_footprint": {
+      "pad_size_xy_mm": [
+        1.0,
+        1.45
+      ],
+      "pad_centers_x_mm": [
+        -0.95,
+        0.95
+      ],
+      "courtyard_centerline_half_xy_mm": [
+        1.7,
+        0.98
+      ],
+      "courtyard_stroke_mm": 0.05,
+      "guard_per_side_mm": 0.002,
+      "guarded_courtyard_xy_mm": [
+        3.454,
+        2.014
+      ]
+    },
+    "exact_Murata_reference": {
+      "source": "murata_exact",
+      "document": "GRM21BR61A476ME15-01A",
+      "document_date": "2025-01-09",
+      "body_nominal_LWT_mm": [
+        2.0,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_plus_minus_LWT_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "termination_e_range_mm": [
+        0.2,
+        0.7
+      ],
+      "g_min_mm": 0.7,
+      "capacitance_tolerance_percent": 20,
+      "dielectric": "X5R",
+      "evidence_access": "Manufacturer PDF text indexed by web search; direct PDF fetch returned HTTP 403 and screenshots failed. Exact land drawing not visually verified."
+    },
+    "general_Murata_reflow_land_evidence": {
+      "source": "murata_general_land",
+      "applicability": "GRM21 2.0 x 1.25 mm, +/-0.20 mm body tolerance; general manufacturer table, not exact-SKU land qualification.",
+      "a_gap_range_mm": [
+        1.0,
+        1.4
+      ],
+      "b_pad_length_range_mm": [
+        0.6,
+        0.8
+      ],
+      "c_pad_width_range_mm": [
+        1.2,
+        1.4
+      ],
+      "actual_PCB_soldering_evaluation_required": true,
+      "prohibited_inference": "Smaller copper does not reduce the maximum body width. Test-substrate and S-parameter jig lands are not assembly-land approval."
+    },
+    "project_width_bound": {
+      "body_max_width_mm": 1.45,
+      "assembly_margin_per_side_mm": 0.25,
+      "stroke_mm": 0.05,
+      "guard_per_side_mm": 0.002,
+      "formula": "1.45 + 2*0.25 + 0.05 + 2*0.002",
+      "minimum_guarded_width_mm": 2.004,
+      "required_width_less_than_mm": 1.892,
+      "largest_theoretical_reduction_from_existing_mm": 0.01,
+      "packing_strip_terms_mm": [
+        12.704,
+        7.404,
+        2.004
+      ],
+      "packing_strip_sum_mm": 22.112,
+      "available_strip_mm": 22.0,
+      "remaining_excess_mm": 0.112,
+      "qualification": "Geometric lower bound under the stated project margins, not a new qualified footprint.",
+      "arrangement_scope": "Only the previous 11-entry option0 seed and side-by-side strip. Not a global feasibility bound; an independently audited original12-entry option1 placement is now available."
+    },
+    "conclusion": "Do not shrink this courtyard below the required width to force placement. Rework placement or separately qualify a different component.",
+    "value_or_voltage_substitution_performed": false,
+    "DC_bias_analysis_performed": false,
+    "hardware_changed": false,
+    "placement_followup": "reports/investigate-radio-module1-camera1.json retains original C903 and original motor region;12 entries SAT, full238part fit remains unproven."
+  },
+  "sources": {
+    "infineon_product": {
+      "url": "https://www.infineon.com/part/OC1230",
+      "type": "manufacturer product listing",
+      "checked": "2026-10-07"
+    },
+    "infineon_datasheet": {
+      "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-oc1230-datasheet-en.pdf",
+      "type": "manufacturer datasheet",
+      "revision": "1.2 / 2025-06-24",
+      "relevant_pages_1based": [
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        24,
+        25,
+        30,
+        43
+      ]
+    },
+    "infineon_lpa_note": {
+      "url": "https://www.infineon.com/assets/row/public/documents/30/156/infineon-optigaconnect-consumer-oc1230-npi.pdf",
+      "type": "manufacturer introduction; embedded LPA support lead, not project integration evidence"
+    },
+    "infineon_integration_reply": {
+      "url": "https://community.infineon.com/t5/OPTIGA-Connect/OPTIGA-Connect-Consumer-OC1230-Profile-management/td-p/1153711",
+      "type": "manufacturer support discussion; different modem example, not nRF9151 qualification"
+    },
+    "st_brief": {
+      "url": "https://www.st.com/resource/en/data_brief/st4sim-200m.pdf",
+      "type": "manufacturer data brief",
+      "revision": "DB4082 Rev 5"
+    },
+    "st_product": {
+      "url": "https://www.st.com/en/secure-mcus/st4sim-200m.html",
+      "type": "manufacturer product page"
+    },
+    "gd_sim": {
+      "url": "https://www.gi-de.com/en/digital-security/connectivity-iot/sim-card",
+      "type": "manufacturer family page; insufficient for exact part selection"
+    },
+    "nordic_uicc": {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/uicc_if.html",
+      "type": "manufacturer integration guidance; local provenance retained"
+    },
+    "murata_exact": {
+      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A476ME15-01A.pdf",
+      "type": "manufacturer exact-part reference sheet",
+      "date": "2025-01-09",
+      "access_boundary": "Indexed text only; direct fetch/screenshot unavailable during review."
+    },
+    "murata_general_land": {
+      "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR71H154KA01-01A.pdf",
+      "type": "manufacturer general GRM land table carried in a different part reference sheet",
+      "page_1based": 27,
+      "access_boundary": "General table text; not exact C903 land or visual qualification."
+    }
+  },
+  "release_boundaries": {
+    "existing_hardware_modified": false,
+    "frozen_sources_modified": false,
+    "supplier_messages_sent": false,
+    "parts_ordered": false,
+    "physical_fit_validated": false,
+    "assembly_validated": false,
+    "network_or_profile_acceptance_validated": false,
+    "regulatory_or_IMEI_status_established_by_this_document": false
+  }
+}

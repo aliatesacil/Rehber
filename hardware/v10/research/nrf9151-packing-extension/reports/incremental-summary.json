@@ -1,0 +1,73 @@
+{
+  "results": [
+    {
+      "stage": "c906",
+      "entries": 13,
+      "status": "OPTIMAL",
+      "wall_seconds": 0.40191287800000003,
+      "report": "hardware/v10/research/nrf9151-packing-extension/reports/incremental-13-c906.json"
+    },
+    {
+      "stage": "power-input",
+      "entries": 16,
+      "status": "OPTIMAL",
+      "wall_seconds": 11.907525942000001,
+      "report": "hardware/v10/research/nrf9151-packing-extension/reports/incremental-16-power-input.json"
+    },
+    {
+      "stage": "gnss-input",
+      "entries": 24,
+      "status": "UNKNOWN",
+      "wall_seconds": 40.016860518,
+      "report": "hardware/v10/research/nrf9151-packing-extension/reports/incremental-24-gnss-input.json"
+    }
+  ],
+  "source_sha256": {
+    "scripts/extend_v11_radio_incremental.py": "b54dff10a23e1ac94015582c86b2ac83085eea32ca6440f4c85868b945973b1f",
+    "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
+    "hardware/v10/research/molex-camera-candidate/initial-hint.json": "9efc998bfcbc6067110242c3e1aa2944b9989824371cb2e1c45e4b7734945917",
+    "hardware/v10/research/nrf9151-full-packing/validation.json": "50bba8c8ce66f38b389561359a54ca12cf2fd81307a1ede5296305374c5a2681",
+    "hardware/v10/research/nrf9151-full-packing/reports/investigate-radio-module1-camera1.json": "ff1151263d0635b37fb20c185ce776f2fa2f499357e29af68432a41f7f7c24c3",
+    "scripts/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
+    "scripts/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c",
+    "scripts/refine_v11_nrf9151_placement.py": "051ba2a7b59207023c455868690956d5bce3446465d9a493692a078385e1b8c2",
+    "scripts/nrf_placement_audit.py": "8cd3d3cedd8446be8e54c3e8065bd8d5933209d974eebddf6c27ad6ea04492b7",
+    "scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+    "scripts/placement_intervals.py": "3b20529b10c32fa5e342116a77c0f453617e8e844efbbc914ae691ed6acf0cad",
+    "scripts/placement_fixed_union.py": "f18f6c4f5e2cf12d654ce4b0e50ebc7c1e55e2167e2676d16d00d24fed90f835",
+    "scripts/placement_symmetry.py": "79b76516e82fd8d2961b4169f972b7069fc4bc5a37af7b56e319e293c99bcf60",
+    "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+    "scripts/functional_placement.py": "ff7230895c82ff215de98d778ab0aa0000af589f14ac1db51faadeeaf94dc4fe"
+  },
+  "target_entries": [
+    "C901",
+    "C902",
+    "C903",
+    "C904",
+    "C905",
+    "C906",
+    "C907",
+    "C923",
+    "C924",
+    "C925",
+    "C926",
+    "C927",
+    "C928",
+    "C929",
+    "D901",
+    "FB901",
+    "J701",
+    "J901",
+    "J902",
+    "L901",
+    "M502",
+    "R918",
+    "R919",
+    "SW201",
+    "SW202",
+    "U901",
+    "U907"
+  ],
+  "full_fit_proven": false,
+  "applied": false
+}

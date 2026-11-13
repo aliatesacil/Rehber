@@ -1,0 +1,477 @@
+{
+  "status": "39_NATIVE_PINS_AND_13_MODEM_PERIPHERAL_BINDINGS_PASS",
+  "pins": [
+    {
+      "net": "CAM_D0",
+      "ball": "G7",
+      "GPIO": "PC6",
+      "peripheral": "DCMI_D0",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D1",
+      "ball": "F4",
+      "GPIO": "PC7",
+      "peripheral": "DCMI_D1",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D2",
+      "ball": "F2",
+      "GPIO": "PC8",
+      "peripheral": "DCMI_D2",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D3",
+      "ball": "F6",
+      "GPIO": "PC9",
+      "peripheral": "DCMI_D3",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D4",
+      "ball": "D14",
+      "GPIO": "PE4",
+      "peripheral": "DCMI_D4",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D5",
+      "ball": "A13",
+      "GPIO": "PB6",
+      "peripheral": "DCMI_D5",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D6",
+      "ball": "E13",
+      "GPIO": "PE5",
+      "peripheral": "DCMI_D6",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_D7",
+      "ball": "D16",
+      "GPIO": "PE6",
+      "peripheral": "DCMI_D7",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_PCLK",
+      "ball": "F10",
+      "GPIO": "PA6",
+      "peripheral": "DCMI_PIXCLK",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_HREF",
+      "ball": "H14",
+      "GPIO": "PA4",
+      "peripheral": "DCMI_HSYNC",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_VSYNC",
+      "ball": "B12",
+      "GPIO": "PB7",
+      "peripheral": "DCMI_VSYNC",
+      "AF": "10",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "CAM_XCLK",
+      "ball": "F8",
+      "GPIO": "PA8",
+      "peripheral": "TIM1_CH1",
+      "AF": "1",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "HOST_TX",
+      "ball": "J15",
+      "GPIO": "PA2",
+      "peripheral": "USART2_TX",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "HOST_RX",
+      "ball": "H10",
+      "GPIO": "PA3",
+      "peripheral": "USART2_RX",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "HOST_CTS",
+      "ball": "G11",
+      "GPIO": "PA0",
+      "peripheral": "USART2_CTS",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "HOST_RTS",
+      "ball": "J13",
+      "GPIO": "PA1",
+      "peripheral": "USART2_RTS",
+      "AF": "7",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_BCLK",
+      "ball": "C7",
+      "GPIO": "PG9",
+      "peripheral": "SAI2_SCK_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_LRCLK",
+      "ball": "A7",
+      "GPIO": "PG10",
+      "peripheral": "SAI2_FS_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "I2S_DOUT",
+      "ball": "B8",
+      "GPIO": "PG12",
+      "peripheral": "SAI2_SD_A",
+      "AF": "13",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "PWR_SCL",
+      "ball": "A9",
+      "GPIO": "PG14",
+      "peripheral": "I2C1_SCL",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "PWR_SDA",
+      "ball": "C9",
+      "GPIO": "PG13",
+      "peripheral": "I2C1_SDA",
+      "AF": "4",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "IOX_RESET_N",
+      "ball": "E9",
+      "GPIO": "PG11",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "MOTOR_L_PWM",
+      "ball": "B14",
+      "GPIO": "PB8",
+      "peripheral": "TIM4_CH3",
+      "AF": "2",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "MOTOR_R_PWM",
+      "ball": "A15",
+      "GPIO": "PB9",
+      "peripheral": "TIM4_CH4",
+      "AF": "2",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "BB_EN",
+      "ball": "C5",
+      "GPIO": "PD0",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "CHARGE_ALLOW",
+      "ball": "D6",
+      "GPIO": "PD1",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "NRF_MAIN_REQ",
+      "ball": "D8",
+      "GPIO": "PD4",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "output"
+    },
+    {
+      "net": "NRF_MAIN_PG",
+      "ball": "B6",
+      "GPIO": "PD5",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "BUTTON_READ",
+      "ball": "G1",
+      "GPIO": "PD14",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "BUTTON_STOP",
+      "ball": "G3",
+      "GPIO": "PD15",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_PRE",
+      "ball": "K12",
+      "GPIO": "PB0",
+      "peripheral": "ADC1_IN15",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_NRF_VDD",
+      "ball": "J11",
+      "GPIO": "PB1",
+      "peripheral": "ADC1_IN16",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "ADC_SYS",
+      "ball": "K10",
+      "GPIO": "PB2",
+      "peripheral": "ADC1_IN17",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "USB_DM",
+      "ball": "E3",
+      "GPIO": "PA11",
+      "peripheral": "OTG_FS_DM",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "USB_DP",
+      "ball": "D2",
+      "GPIO": "PA12",
+      "peripheral": "OTG_FS_DP",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "HOST_SWDIO",
+      "ball": "D4",
+      "GPIO": "PA13",
+      "peripheral": "JTMS/SWDIO",
+      "AF": "0",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    },
+    {
+      "net": "HOST_SWCLK",
+      "ball": "C3",
+      "GPIO": "PA14",
+      "peripheral": "JTCK/SWCLK",
+      "AF": "0",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "MCU_BOOT0",
+      "ball": "C13",
+      "GPIO": "PH3",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "input"
+    },
+    {
+      "net": "MCU_EN",
+      "ball": "G17",
+      "GPIO": "NRST",
+      "peripheral": "GPIO",
+      "AF": "",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional"
+    }
+  ],
+  "normal_GPIO_bindings": 38,
+  "hardware_NRST_not_GPIO": true,
+  "active_peripheral_bindings": {
+    "BB_EN": [
+      "C5",
+      "PD0",
+      "GPIO",
+      ""
+    ],
+    "NRF_MAIN_REQ": [
+      "D8",
+      "PD4",
+      "GPIO",
+      ""
+    ],
+    "IOX_RESET_N": [
+      "E9",
+      "PG11",
+      "GPIO",
+      ""
+    ],
+    "NRF_MAIN_PG": [
+      "B6",
+      "PD5",
+      "GPIO",
+      ""
+    ],
+    "HOST_TX": [
+      "J15",
+      "PA2",
+      "USART2_TX",
+      "7"
+    ],
+    "HOST_RX": [
+      "H10",
+      "PA3",
+      "USART2_RX",
+      "7"
+    ],
+    "HOST_CTS": [
+      "G11",
+      "PA0",
+      "USART2_CTS",
+      "7"
+    ],
+    "HOST_RTS": [
+      "J13",
+      "PA1",
+      "USART2_RTS",
+      "7"
+    ],
+    "PWR_SCL": [
+      "A9",
+      "PG14",
+      "I2C1_SCL",
+      "4"
+    ],
+    "PWR_SDA": [
+      "C9",
+      "PG13",
+      "I2C1_SDA",
+      "4"
+    ],
+    "ADC_PRE": [
+      "K12",
+      "PB0",
+      "ADC1_IN15",
+      ""
+    ],
+    "ADC_NRF_VDD": [
+      "J11",
+      "PB1",
+      "ADC1_IN16",
+      ""
+    ],
+    "ADC_SYS": [
+      "K10",
+      "PB2",
+      "ADC1_IN17",
+      ""
+    ]
+  },
+  "logical_ids_are_not_STM32_ball_numbers": true,
+  "buck_enable_terminates_at_U2_EN": true,
+  "main_request_terminates_at_U3_ON": true,
+  "nominal_divider_47k_47k": true,
+  "ADC1_resolution_bits": 14,
+  "factory_calibration_bits": 14,
+  "register_timing_electrically_qualified": false,
+  "HAL_and_register_physical_test": false,
+  "full_firmware": false,
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/check_v11_u575_nrf_pins.py": "6ccedcd8c9b9d32dbdde79d8a11e14818fe4fb1a948b8e90b538c8716a65871a",
+    "hardware/v10/research/stm32u575-3v3-candidate/pin-allocation.csv": "023e3d3e35eddd6463f4efc1214a4eda2a5ede02ec5e132b8f2fb7d848e5878e",
+    "hardware/v10/research/stm32u575-neighbor-release/full-candidate/netlist.xml": "4a68bce76ad102bec1b0f023092477f2ca593c9c38f4c9c839074551ff0be047",
+    "hardware/v10/research/nrf9151-compact-complete/full-candidate/netlist.xml": "22a654a970a44c6e53cd36e32f5c88d5f923f1fb49bb59e83275152b6ee44f2c",
+    "hardware/v10/research/stm32u575-firmware-baseline/sources/hal/Inc/stm32u5xx_ll_adc.h": "176b55524bb236f8d7f464cb65fcdec6c725e0d41138064552477ee5a3712dd4",
+    "hardware/v10/research/stm32u575-firmware-baseline/pin-binding-check.json": "b3eda2b909d391bd7c1a05a3031c64902c9c0fb58efa5dcfb6456895cffd1a02",
+    "firmware/stm32/RehberU575NrfHost/BoardPins.h": "e9ff8c6452a6acfea4083529d437d0088cf0fce2b8a7ab2e7f8c1f384823987d",
+    "firmware/stm32/RehberU575NrfHost/HeapBounds.h": "656c0846313aff72dd8ada83c3612aed73c798e8b7d0af44465459b728eac523",
+    "firmware/stm32/RehberU575NrfHost/NrfBoardController.h": "744233ae909e2f2cca0d18271662e31592b0ee1335fd66331c7b3928d1803601",
+    "firmware/stm32/RehberU575NrfHost/NrfBoardPins.h": "9444aa6e5cc41cd4d064f13df1878586246937f5d9e579af2ca4179d99df99cd",
+    "firmware/stm32/RehberU575NrfHost/NrfHostApplication.h": "15446644f08b538cef8d345660ba1a2ed7d9e172d7b23ad4ab74a4f77a3b9960",
+    "firmware/stm32/RehberU575NrfHost/NrfModelProbe.h": "fbc85f1a8e5e4b5e5a073a85913682236b8b5e9f87de4c056c7a0568d530c05c",
+    "firmware/stm32/RehberU575NrfHost/NrfPositionClient.h": "43a8ec2f6322439fc05f9e92fb0fac9e7c379a6d18c4bf5f35b23cddaedecf6a",
+    "firmware/stm32/RehberU575NrfHost/RailConversion.h": "2c21cb23e631f5aad9f0212c071c77443f7c0e4a6e428964794b63c0f343bc2f",
+    "firmware/stm32/RehberU575NrfHost/STM32U575.ld": "64b6dc61c566ce7b8b9bf167d1776afecf497dd8fe4051cac687ecbe87182c1e",
+    "firmware/stm32/RehberU575NrfHost/Stm32NrfBoard.h": "37f0e747928b8323df74caab10b972622fa08c74319df6f38142c1ca62bf666f",
+    "firmware/stm32/RehberU575NrfHost/TransportHardware.h": "b0ae65ab87bda58291f43560c34aeb85f8727afdd967cfa674bbfccd35a71062",
+    "firmware/stm32/RehberU575NrfHost/board_init.c": "4badbfdcf7ef7217001cbdcd47a8a25e58d8d2264a5e734e428e755f12a3589f",
+    "firmware/stm32/RehberU575NrfHost/clock_setup.c": "9adb08330a73ec25ac19efbd0b8bb39efb5062620b0807d41f5ad1577a77fb87",
+    "firmware/stm32/RehberU575NrfHost/main.cpp": "b788ca446935badea85dd65007c5d602a9f1bc5331b247289f2f95432281d396",
+    "firmware/stm32/RehberU575NrfHost/stm32u5xx_hal_conf.h": "c897a837193370c1b89cf98eb02f30894d19ede4d4c1b723bd8f9e83598b9b97",
+    "firmware/stm32/RehberU575NrfHost/syscalls.cpp": "c5072327fb9c692303f3b661bb5133006ad1e77243be43190ca57dcf4312b6b1",
+    "firmware/stm32/RehberU575NrfHost/transport_hardware.cpp": "256be0fd7a2435dc2c9c3d21af489bed4fb997eeac36112e0e58856a1068e3c0",
+    "firmware/RehberV11CompactTarget/NrfBoardPins.h": "9444aa6e5cc41cd4d064f13df1878586246937f5d9e579af2ca4179d99df99cd",
+    "firmware/RehberV11CompactTarget/NrfBoardController.h": "744233ae909e2f2cca0d18271662e31592b0ee1335fd66331c7b3928d1803601",
+    "firmware/RehberV11CompactTarget/NrfModelProbe.h": "fbc85f1a8e5e4b5e5a073a85913682236b8b5e9f87de4c056c7a0568d530c05c",
+    "firmware/RehberV11CompactTarget/NrfPositionClient.h": "43a8ec2f6322439fc05f9e92fb0fac9e7c379a6d18c4bf5f35b23cddaedecf6a"
+  }
+}

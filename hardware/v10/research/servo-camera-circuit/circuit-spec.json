@@ -1,0 +1,1080 @@
+{
+  "stage": "servo-camera-circuit",
+  "new_parts": [
+    {
+      "ref": "U1401",
+      "lib": "RehberLid:TPS63802_DLA",
+      "value": "TPS63802_DLA / CONDITIONAL",
+      "footprint": "RehberLid:TPS63802_DLA0010A_REVIEW",
+      "pins": {
+        "1": "LID_REG_REQ",
+        "2": "GND",
+        "3": "GND",
+        "4": "LID_FB",
+        "5": "LID_HEALTH_N",
+        "6": "LID_REG_4V2",
+        "7": "LID_LX2",
+        "8": "GND",
+        "9": "LID_LX1",
+        "10": "SYS"
+      },
+      "xy": [
+        50.8,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+      "height_max_mm": 1
+    },
+    {
+      "ref": "L1401",
+      "lib": "Device:L",
+      "value": "0.47uH DFE201612E / LAND NOT QUALIFIED",
+      "footprint": "RehberLid:L_Murata_DFE201610P",
+      "pins": {
+        "1": "LID_LX1",
+        "2": "LID_LX2"
+      },
+      "xy": [
+        139.7,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+      "height_max_mm": 1.2
+    },
+    {
+      "ref": "C1401",
+      "lib": "Device:C",
+      "value": "10uF 10V / DC bias pending",
+      "footprint": "RehberLid:C_0603_1608Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.9
+    },
+    {
+      "ref": "C1402",
+      "lib": "Device:C",
+      "value": "22uF 10V / DC bias pending",
+      "footprint": "RehberLid:C_0603_1608Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.9
+    },
+    {
+      "ref": "C1403",
+      "lib": "Device:C",
+      "value": "22uF 10V / DC bias pending",
+      "footprint": "RehberLid:C_0603_1608Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.9
+    },
+    {
+      "ref": "C1404",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1401",
+      "lib": "Device:R",
+      "value": "665k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "LID_FB_TOP"
+      },
+      "xy": [
+        228.6,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1402",
+      "lib": "Device:R",
+      "value": "8.45k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_FB_TOP",
+        "2": "LID_FB"
+      },
+      "xy": [
+        317.5,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1403",
+      "lib": "Device:R",
+      "value": "91k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_FB",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1404",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_REG_REQ",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "U1402",
+      "lib": "RehberLid:TPS22918_DBV",
+      "value": "TPS22918_DBV / CONDITIONAL",
+      "footprint": "RehberLid:SOT-23-6",
+      "pins": {
+        "1": "LID_SWITCH_IN",
+        "2": "GND",
+        "3": "LID_LATCH_Q",
+        "4": "LID_CT",
+        "5": "LID_QOD",
+        "6": "LID_SERVO_VCC"
+      },
+      "xy": [
+        228.6,
+        114.3
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+      "height_max_mm": 1.45
+    },
+    {
+      "ref": "C1405",
+      "lib": "Device:C",
+      "value": "4.7nF / inrush tune pending",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_CT",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1406",
+      "lib": "Device:C",
+      "value": "1uF 10V",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_SWITCH_IN",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1407",
+      "lib": "Device:C",
+      "value": "1uF 10V / servo internal cap unknown",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_SERVO_VCC",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1405",
+      "lib": "Device:R",
+      "value": "100R QOD",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_SERVO_VCC",
+        "2": "LID_QOD"
+      },
+      "xy": [
+        228.6,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1406",
+      "lib": "Device:R",
+      "value": "50mR 1% >=0.25W / Kelvin",
+      "footprint": "RehberLid:R_0805_2012Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "LID_SWITCH_IN"
+      },
+      "xy": [
+        317.5,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1407",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_LATCH_Q",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        190.5
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "U1403",
+      "lib": "RehberLid:TPS3431_DRB",
+      "value": "TPS3431_DRB / CONDITIONAL",
+      "footprint": "RehberLid:TPS3431_DRB0008A_REVIEW",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "LID_WD_CAP",
+        "3": "LID_RUN_REQ",
+        "4": "GND",
+        "5": "MCU_3V3",
+        "6": "LID_WDI",
+        "7": "LID_HEALTH_N",
+        "8": "LID_HEALTH_N",
+        "9": "GND"
+      },
+      "xy": [
+        50.8,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps3431.pdf",
+      "height_max_mm": 1
+    },
+    {
+      "ref": "U1404",
+      "lib": "RehberLid:SN74LVC1G11_DCK",
+      "value": "SN74LVC1G11_DCK / CONDITIONAL",
+      "footprint": "RehberLid:SOT-363_SC-70-6",
+      "pins": {
+        "1": "LID_RUN_REQ",
+        "2": "GND",
+        "3": "LID_EDGE_OK",
+        "4": "LID_COMMAND_OK",
+        "5": "MCU_3V3",
+        "6": "BUTTON_STOP"
+      },
+      "xy": [
+        139.7,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+      "height_max_mm": 1.1
+    },
+    {
+      "ref": "U1405",
+      "lib": "RehberLid:SN74LVC1G08_DCK",
+      "value": "SN74LVC1G08_DCK / CONDITIONAL",
+      "footprint": "RehberLid:SOT-353_SC-70-5",
+      "pins": {
+        "1": "LID_COMMAND_OK",
+        "2": "LID_HEALTH_N",
+        "3": "GND",
+        "4": "LID_CLEAR_N",
+        "5": "MCU_3V3"
+      },
+      "xy": [
+        228.6,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+      "height_max_mm": 1.1
+    },
+    {
+      "ref": "U1406",
+      "lib": "RehberLid:SN74LVC1G74_DCU",
+      "value": "SN74LVC1G74_DCU / CONDITIONAL",
+      "footprint": "RehberLid:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "LID_ARM_CLK",
+        "2": "MCU_3V3",
+        "3": "LID_LATCH_N",
+        "4": "GND",
+        "5": "LID_LATCH_Q",
+        "6": "LID_CLEAR_N",
+        "7": "MCU_3V3",
+        "8": "MCU_3V3"
+      },
+      "xy": [
+        317.5,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf",
+      "height_max_mm": 0.96
+    },
+    {
+      "ref": "U1407",
+      "lib": "RehberLid:SN74LVC1G125_DCK",
+      "value": "SN74LVC1G125_DCK / CONDITIONAL",
+      "footprint": "RehberLid:SOT-353_SC-70-5",
+      "pins": {
+        "1": "LID_LATCH_N",
+        "2": "LID_PWM_RAW",
+        "3": "GND",
+        "4": "LID_PWM_BUF",
+        "5": "MCU_3V3"
+      },
+      "xy": [
+        50.8,
+        76.2
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf",
+      "height_max_mm": 1.1
+    },
+    {
+      "ref": "C1408",
+      "lib": "Device:C",
+      "value": "100pF C0G 5%",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_WD_CAP",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1409",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1410",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1411",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1412",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1413",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1408",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "LID_HEALTH_N"
+      },
+      "xy": [
+        317.5,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1409",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_RUN_REQ",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1410",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_ARM_CLK",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1411",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_WDI",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1412",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_EDGE_OK",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1413",
+      "lib": "Device:R",
+      "value": "100R",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_PWM_BUF",
+        "2": "LID_PWM"
+      },
+      "xy": [
+        50.8,
+        190.5
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1414",
+      "lib": "Device:R",
+      "value": "10k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_PWM",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        190.5
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1415",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_PWM_RAW",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        190.5
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "U1408",
+      "lib": "RehberLid:INA301A1_DGK",
+      "value": "INA301A1_DGK / CONDITIONAL",
+      "footprint": "RehberLid:VSSOP-8_3x3mm_P0.65mm",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "LID_I_OUT",
+        "3": "LID_ILIMIT",
+        "4": "GND",
+        "5": "GND",
+        "6": "LID_HEALTH_N",
+        "7": "LID_SWITCH_IN",
+        "8": "LID_REG_4V2"
+      },
+      "xy": [
+        50.8,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/ina301.pdf",
+      "height_max_mm": 1.1
+    },
+    {
+      "ref": "U1409",
+      "lib": "RehberLid:TMAG5273A1_DBV",
+      "value": "TMAG5273A1_DBV / CONDITIONAL",
+      "footprint": "RehberLid:SOT-23-6",
+      "pins": {
+        "1": "PWR_SCL",
+        "2": "GND",
+        "3": "GND",
+        "4": "MCU_3V3",
+        "5": null,
+        "6": "PWR_SDA"
+      },
+      "xy": [
+        139.7,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tmag5273.pdf",
+      "height_max_mm": 1.45
+    },
+    {
+      "ref": "C1414",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1415",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1416",
+      "lib": "Device:R",
+      "value": "4.99k 0.1% / provisional 0.3992A",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_ILIMIT",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1417",
+      "lib": "Device:R",
+      "value": "10k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_I_OUT",
+        "2": "LID_CURRENT_DIV"
+      },
+      "xy": [
+        139.7,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1418",
+      "lib": "Device:R",
+      "value": "10k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_CURRENT_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1419",
+      "lib": "Device:R",
+      "value": "100k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_REG_4V2",
+        "2": "LID_REG_DIV"
+      },
+      "xy": [
+        317.5,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1420",
+      "lib": "Device:R",
+      "value": "100k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_REG_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1421",
+      "lib": "Device:R",
+      "value": "100k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_SERVO_VCC",
+        "2": "LID_POST_DIV"
+      },
+      "xy": [
+        139.7,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1422",
+      "lib": "Device:R",
+      "value": "100k 0.1%",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_POST_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "C1416",
+      "lib": "Device:C",
+      "value": "10nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_CURRENT_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        114.3
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1417",
+      "lib": "Device:C",
+      "value": "10nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_REG_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "C1418",
+      "lib": "Device:C",
+      "value": "10nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "LID_POST_DIV",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        152.4
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "U1410",
+      "lib": "RehberLid:TMUX1511_RSV",
+      "value": "TMUX1511_RSV / CONDITIONAL",
+      "footprint": "RehberLid:UQFN-16_1.8x2.6mm_P0.4mm",
+      "pins": {
+        "1": "LID_ADC_EN",
+        "2": "LID_CURRENT_DIV",
+        "3": "ADC_LID_CURRENT",
+        "4": "LID_ADC_EN",
+        "5": "LID_REG_DIV",
+        "6": "ADC_LID_REG",
+        "7": null,
+        "8": "GND",
+        "9": "ADC_LID_POST",
+        "10": "LID_POST_DIV",
+        "11": "LID_ADC_EN",
+        "12": null,
+        "13": "GND",
+        "14": "GND",
+        "15": "GND",
+        "16": "MCU_3V3"
+      },
+      "xy": [
+        50.8,
+        38.1
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+      "height_max_mm": 0.55
+    },
+    {
+      "ref": "C1419",
+      "lib": "Device:C",
+      "value": "100nF",
+      "footprint": "RehberLid:C_0402_1005Metric",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.6
+    },
+    {
+      "ref": "R1423",
+      "lib": "Device:R",
+      "value": "100k",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "LID_ADC_EN",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "J1401",
+      "lib": "RehberLid:Lead3",
+      "value": "Lead3 / lead height and strain relief pending",
+      "footprint": "RehberLid:SolderWire_1x3_P1.5_REVIEW",
+      "pins": {
+        "1": "LID_SERVO_VCC",
+        "2": "GND",
+        "3": "LID_PWM"
+      },
+      "xy": [
+        317.5,
+        38.1
+      ],
+      "source": "",
+      "height_max_mm": null
+    },
+    {
+      "ref": "J1402",
+      "lib": "RehberLid:EdgeLoop2",
+      "value": "EdgeLoop2 / lead height and strain relief pending",
+      "footprint": "RehberLid:SolderWire_1x2_P1.5_REVIEW",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "LID_EDGE_OK"
+      },
+      "xy": [
+        50.8,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": null
+    },
+    {
+      "ref": "R1424",
+      "lib": "Device:R",
+      "value": "1M / no valid sample when isolation off",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "ADC_LID_CURRENT",
+        "2": "GND"
+      },
+      "xy": [
+        139.7,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1425",
+      "lib": "Device:R",
+      "value": "1M / no valid sample when isolation off",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "ADC_LID_REG",
+        "2": "GND"
+      },
+      "xy": [
+        228.6,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    },
+    {
+      "ref": "R1426",
+      "lib": "Device:R",
+      "value": "1M / no valid sample when isolation off",
+      "footprint": "RehberLid:R_0201_0603Metric",
+      "pins": {
+        "1": "ADC_LID_POST",
+        "2": "GND"
+      },
+      "xy": [
+        317.5,
+        76.2
+      ],
+      "source": "",
+      "height_max_mm": 0.26
+    }
+  ],
+  "added_parts": 58,
+  "total_native_parts": 310,
+  "MCU_allocation": {
+    "C11": {
+      "GPIO": "PB4",
+      "net": "LID_PWM_RAW",
+      "function": "TIM3_CH1 AF2"
+    },
+    "D10": {
+      "GPIO": "PB3",
+      "net": "LID_REG_REQ",
+      "function": "GPIO"
+    },
+    "D12": {
+      "GPIO": "PB5",
+      "net": "LID_RUN_REQ",
+      "function": "GPIO"
+    },
+    "E7": {
+      "GPIO": "PC10",
+      "net": "LID_ARM_CLK",
+      "function": "GPIO"
+    },
+    "A3": {
+      "GPIO": "PC11",
+      "net": "LID_WDI",
+      "function": "GPIO"
+    },
+    "B4": {
+      "GPIO": "PC12",
+      "net": "LID_HEALTH_N",
+      "function": "GPIO input"
+    },
+    "A5": {
+      "GPIO": "PD2",
+      "net": "LID_LATCH_Q",
+      "function": "GPIO input"
+    },
+    "G13": {
+      "GPIO": "PC3",
+      "net": "LID_EDGE_OK",
+      "function": "GPIO input"
+    },
+    "F14": {
+      "GPIO": "PC0",
+      "net": "ADC_LID_CURRENT",
+      "function": "ADC1_IN1"
+    },
+    "G15": {
+      "GPIO": "PC1",
+      "net": "ADC_LID_REG",
+      "function": "ADC1_IN2"
+    },
+    "F12": {
+      "GPIO": "PC2",
+      "net": "ADC_LID_POST",
+      "function": "ADC1_IN3"
+    },
+    "G9": {
+      "GPIO": "PC5",
+      "net": "LID_ADC_EN",
+      "function": "GPIO"
+    }
+  },
+  "previous_252_physical_parts_preserved": true,
+  "previous_assigned_pin_nets_preserved": true,
+  "new_front_footprint_rule_area_mm": [
+    2.3,
+    1.9,
+    24.5,
+    17.9
+  ],
+  "regulator_output_nominal_V": 4.200274725274726,
+  "provisional_current_trip_A": 0.39920000000000005,
+  "watchdog_nominal_ms": 62.74,
+  "watchdog_max_ms_with_cap_5pct": 69.124065,
+  "watchdog_enable_ready_delay_ms": [
+    170,
+    230
+  ],
+  "ADC_power_off_isolation": true,
+  "ADC_divider_load_calibration_required": true,
+  "physical_test": false,
+  "firmware_bound": false,
+  "full_fit_proven": false,
+  "manufacturing_qualified": false,
+  "goal_complete": false
+}

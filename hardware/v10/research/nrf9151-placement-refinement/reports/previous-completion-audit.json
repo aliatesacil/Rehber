@@ -1,0 +1,656 @@
+{
+  "objective": "47 × 41 × 9,85 mm, kordon/toka dahil <=60 g; kameralı, bağımsız GNSS ve eSIM destekli yardımcı bileklik donanımı/KiCad/yazılımı (10,7 mm karşılaştırma sürümü korunur)",
+  "date": "2026-10-06",
+  "previous_turn_classification": "progress: Integrated full 238-part native nRF9151 mainboard from preserved 231-part candidate: removed 69 obsolete parts, incorporated 70 radio parts with two existing array pulldowns, added six SWD/power probe contacts. No nonphysical #EXT driver contracts. Actual host, IOX and post-ferrite power/ADC connected; 772 unique pin-net and 787 copper-pad matches,17 critical paths,11 GPIO allocations,162 retained geometries and69 unchanged camera/audio/haptic parts checked; ERC0. Staged PCB has185DRC findings,499unconnected items,0tracks; no full packing run performed. Courtyard box sum reduced397.357037mm2, not fitted area. New pin header syntax checked with portable power header; no application port. Four previous evidence sets preserved (260 hashes). Meaningful placement and software work available.",
+  "current_turn_classification": "progress: Built full185entry/238physical-part nRF9151 placement model with50pin proximity rules,7minimum separations and2cross-face pairs. Corrected inherited undersized J701 camera proxy to actual native20.35x6.75mm courtyard/front-only2mm height. Original STOP model INFEASIBLE; independent exact three-entry rectangle proof confirms no U901/J701/SW202 combination under old reserves. Moved STOP from43/22.9 to25/19mm in native PCB,case and model;237other parts unchanged. Six watertight solids and8limitedCSGchecks pass; necessary three-entry proof now has8feasible cells. Full changed-model185entry search UNKNOWN120.09s, not applied.1142options,7760pad/net,624functional pin checks and48solveroraclecases pass.365previous evidence hashes preserved. No full height/antenna/cable/routing/firmware/physical qualification; meaningful next work available.",
+  "goal_achieved": false,
+  "blocker_streak": 0,
+  "requirements": [
+    {
+      "requirement": "47x41x9.85 body (latest user request;10.7 alternative retained)",
+      "status": "incomplete: STOP moved consistently in case/nativePCB/model to25/19mm; body47x41x9.85 preserved. Six watertight solids and8limitedCSGchecks pass, necessary U901/J701/STOP geometry conflict resolved; full238part placement UNKNOWN120s. Actuator return/retention and complete height/cable/antenna audit remain open.",
+      "evidence": "mechanical/v11/nrf9151-controls/interface.json; hardware/v10/research/nrf9151-placement/relocated-stop/reports/controls-check.json; reports/stop-conflict-proof.json; relocated-stop/all-required.json"
+    },
+    {
+      "requirement": "<=60g including straps",
+      "status": "budget only; total mass unverified",
+      "evidence": "mechanical/v10/reports/feasibility.json"
+    },
+    {
+      "requirement": "onboard camera OCR",
+      "status": "incomplete: Existing OV3660/1.5V camera circuit and audio/haptic connectivity preserved in integrated238part candidate. Experimental earlier firmware and Android are retained; new nRF modem/cloud OCR transport not integrated. Camera ordering/connector/lens/physical qualification remains open.",
+      "evidence": "hardware/v10/research/nrf9151-mainboard/reports/check.json"
+    },
+    {
+      "requirement": "GPS independent of phone",
+      "status": "incomplete on new candidate: nRF9151 GNSS/RF/LNA is connected to actual ESP32 through UART+RTS/CTS. Nordic application/ESP32 driver remain open. Earlier MIA-M10Q NAV-PVT/persistent route software is preserved but cannot run unchanged on this hardware. Physical GPS/routing untested.",
+      "evidence": "hardware/v10/research/nrf9151-mainboard/integration.json"
+    },
+    {
+      "requirement": "cellular eSIM Turkey use",
+      "status": "incomplete: ST4SIM MFF2 and GNSS/LTE RF circuit now part of the mainboard. SIM supply/ramp/current, provisioned SKU/profile/SM-SR/APN, on-request LTE-M access, IMEI and operator acceptance unverified. No working Turkish eSIM line or activation claimed.",
+      "evidence": "hardware/v10/research/nrf9151-mainboard/design-notes.txt"
+    },
+    {
+      "requirement": "long runtime",
+      "status": "unmeasured scenarios; no qualified battery. New direct-BAT/SYS screen rejects substitution at present: existing4.35Vcell incompatible,4.2Vpack/chargerinteraction/droop unqualified; no runtime or netarea gain claimed. Fouradditionalthin-cellcatalogrowsfailcombinedcapacity/current/XY/Zscreens;no selectedreplacement. Bias consolidation addsnominal5.7224uA per asserted command; no battery-lifegain credited.",
+      "evidence": "mechanical/v10/reports/power.json; hardware/v10/research/direct-battery-screen/report.json"
+    },
+    {
+      "requirement": "usable KiCad electrical PCB",
+      "status": "incomplete: whole238part native schematic candidate exists with inherited ERC0 and772pin-net matches. Separate native control-review PCB changes only STOP; no tracks or full solved placement. Model now includes185required entries and corrected real J701 size; all-required search UNKNOWN120.09s. Old185DRC/499unconnected report belongs to parent staged mainboard, not a rerun on changed STOP PCB.",
+      "evidence": "hardware/v10/research/nrf9151-mainboard/validation.json; hardware/v10/research/nrf9151-placement/validation.json"
+    },
+    {
+      "requirement": "software for new hardware and Android",
+      "status": "incomplete: New NrfBoardPins allocation checked against actual ESP32 symbol. Portable NrfPowerSequence (prior112hostscenarios) preserved; headers pass C++17 syntax check. Nordic app, ESP32 IOX/power/UART implementation, OCR/GNSS and debug-power mode not integrated. Existing Android/old hardware builds remain separate and are not proof for the new candidate.",
+      "evidence": "hardware/v10/research/nrf9151-mainboard/validation.json"
+    },
+    {
+      "requirement": "single asymmetric comfortable durable band and balanced weight",
+      "status": "CAD 24mm, 55/145mm; motor roots thickened; mounting and wrist validation incomplete"
+    }
+  ],
+  "available_next_work": [
+    "Build actual RF/power local cells and a stronger full-board hint with relocated STOP and corrected J701; retain all185entries, functional clearances, opposite-face reserves and control centering. Run a meaningfully changed full search.",
+    "Complete native footprint/body height audit, actual camera FFC mating/contact/bend geometry, antenna radiators/coax and battery flex path; rectangular fit alone is insufficient.",
+    "Implement Nordic serial application and ESP32 board adapter using NrfBoardPins and portable power sequencer; old modem auto-cut and old firmware are incompatible.",
+    "Qualify LTE ESD, antenna matching, GNSS LNA ramps/loads and ST4SIM operator activation/current. Actuator retention/return, mass/runtime and physical fit remain unverified."
+  ],
+  "dimension_context": "Stored goal is47x41x10.7; latest conversational request is47x41x9.85. Both mechanical studies are preserved. Shared electrical work here advances either envelope; full fit in neither is proven.",
+  "battery_interface_evidence": "hardware/v10/research/battery-flex-path.json; battery-flex-check.json; battery-flex-options.json; battery-interface-fit.json",
+  "previous_firmware_validation": {
+    "route_guidance_upload_scenarios": 62,
+    "haptic_GPIO_scenarios": 4,
+    "route_upload_python_tests": 8,
+    "GNSS_receiver_parser_scenarios": 40,
+    "GNSS_UART_adapter_scenarios": 16,
+    "existing_GPIO_I2C_LEDC_scenarios": 16,
+    "existing_camera_capture_scenarios": 20,
+    "sanitizers": "ASan/UBSan",
+    "ESP32_3p3p2_build_and_link": true,
+    "flash_bytes": 454919,
+    "static_RAM_bytes": 35820,
+    "physical_GNSS_or_haptic_test": false,
+    "physical_USB_upload": false,
+    "persistent_route_storage": "compiled and simulated; no hardware validation",
+    "complete_firmware": false,
+    "route_storage_NVS_scenarios": 60,
+    "generated_partition_and_merged_image": true,
+    "physical_power_cut_test": false,
+    "modem_ADC_adapter_scenarios": 32,
+    "modem_UART_adapter_scenarios": 22,
+    "modem_AT_probe_scenarios": 33,
+    "modem_power_scenarios": 53,
+    "modem_lifecycle_scenarios": 44,
+    "physical_ADC_calibration": false,
+    "physical_modem_AT_or_network": false,
+    "modem_SIM_EPS_scenarios": 67,
+    "physical_SIM_EPS_registration": false,
+    "PDP_TLS_OCR_integrated": false,
+    "modem_PDP_APN_scenarios": 82,
+    "synthetic_APN_target_build": true,
+    "synthetic_APN_flash_bytes": 455179,
+    "physical_APN_or_PDP": false,
+    "IPv4_no_auth_PDP_integrated": true
+  },
+  "turn_validation": {
+    "model_checks": {
+      "physical_parts": 238,
+      "placement_entries": 185,
+      "retained_entries_checked": 110,
+      "retained_fixed_reservations": 6,
+      "retained_exclusions": 4,
+      "new_or_released_option_checks": 588,
+      "all_entry_options_checked": 1142,
+      "native_pad_net_checks": 7760,
+      "native_functional_pin_checks": 624,
+      "internal_reservation_pair_checks": 8052,
+      "functional_proximity_rules": 50,
+      "separation_rules": 7,
+      "cross_face_proximity_rules": 2,
+      "solver_oracle_cases": 48,
+      "complete_part_coverage": true,
+      "native_camera_connector_corrected": true,
+      "previous_candidates_preserved": true,
+      "physical_test": false,
+      "complete_height_audit": false,
+      "antennas_and_full_cable_paths_reserved": false,
+      "full_fit_proven": false
+    },
+    "controls_checks": {
+      "components": 238,
+      "changed_native_refs": [
+        "SW202"
+      ],
+      "unchanged_native_refs": 237,
+      "stop_old_xy_mm": [
+        43,
+        22.9
+      ],
+      "stop_new_xy_mm": [
+        25,
+        19
+      ],
+      "window_unchanged": true,
+      "body_unchanged_mm": [
+        47,
+        41,
+        9.85
+      ],
+      "straps_unchanged": true,
+      "controls_axes_match": true,
+      "model_geometry_changed_only_stop_region": true,
+      "mesh": {
+        "base": {
+          "volume_mm3": 3213.1937943300745,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              47.0,
+              41.0,
+              8.85
+            ]
+          ],
+          "connected_solids": 1
+        },
+        "lid": {
+          "volume_mm3": 1625.890637994634,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              -4.75
+            ],
+            [
+              47.0,
+              41.0,
+              1.0
+            ]
+          ],
+          "connected_solids": 1
+        },
+        "board": {
+          "volume_mm3": 585.6,
+          "bounds_mm": [
+            [
+              2.0,
+              2.0,
+              2.6
+            ],
+            [
+              45.0,
+              39.0,
+              3.2
+            ]
+          ],
+          "connected_solids": 1
+        },
+        "caps": {
+          "volume_mm3": 23.524275395999982,
+          "bounds_mm": [
+            [
+              17.5,
+              16.5,
+              9.25
+            ],
+            [
+              27.5,
+              38.75,
+              9.85
+            ]
+          ],
+          "connected_solids": 2
+        },
+        "guides": {
+          "volume_mm3": 54.88635056583339,
+          "bounds_mm": [
+            [
+              18.5,
+              17.5,
+              4.1
+            ],
+            [
+              28.2,
+              39.45,
+              9.05
+            ]
+          ],
+          "connected_solids": 2
+        },
+        "supports": {
+          "volume_mm3": 22.583342976000015,
+          "bounds_mm": [
+            [
+              18.5,
+              17.5,
+              1.0
+            ],
+            [
+              26.5,
+              37.75,
+              2.6
+            ]
+          ],
+          "connected_solids": 2
+        }
+      },
+      "empty_CSG_queries": [
+        "caps_vs_window",
+        "caps_vs_lid",
+        "guides_vs_board",
+        "supports_vs_board",
+        "guides_vs_battery",
+        "supports_vs_battery",
+        "guides_vs_window",
+        "guide_bores_clear"
+      ],
+      "full_fit_proven": false,
+      "physical_test": false,
+      "actuator_return_and_retention_qualified": false,
+      "mesh_runtime": "trimesh 5.1.1"
+    },
+    "prior_source_hashes_verified": {
+      "resistor-array-candidate": 90,
+      "nrf9151-core": 41,
+      "nrf9151-sequenced": 57,
+      "nrf9151-radio": 72,
+      "nrf9151-mainboard": 105
+    },
+    "old_stop_full_search": "INFEASIBLE",
+    "new_stop_full_search": "UNKNOWN",
+    "new_stop_search_wall_seconds": 120.087786304,
+    "independent_three_entry_proof": true,
+    "full_fit_proven": false,
+    "physical_test": false,
+    "firmware_application_integrated": false,
+    "production_ready": false
+  },
+  "evidence_this_turn": [
+    "hardware/v10/research/nrf9151-placement/validation.json",
+    "hardware/v10/research/nrf9151-placement/design-notes.txt",
+    "hardware/v10/research/nrf9151-placement/preview/controls-comparison.png",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pcb",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/all-required.json",
+    "mechanical/v11/nrf9151-controls/rehber_controls.scad"
+  ],
+  "blocked_streak": 0,
+  "previous_turn_validation": {
+    "components": 238,
+    "schematic_sheets": 25,
+    "matched_pin_nets": 772,
+    "matched_copper_pad_nets": 787,
+    "removed_old_parts": 69,
+    "nrf_parts_included": 70,
+    "debug_contacts": 6,
+    "actual_cross_block_paths_checked": 17,
+    "retained_native_parts_geometry_checked": 162,
+    "camera_audio_haptic_parts_unchanged": 69,
+    "erc_violations": 0,
+    "external_driver_contracts": 0,
+    "power_flag_scope": "Actual supply inputs and passive-fed rails only; no dummy host/SWD drivers.",
+    "tracks": 0,
+    "staged_pcb_drc_violations": 185,
+    "staged_pcb_drc_types": {
+      "clearance": 80,
+      "shorting_items": 12,
+      "courtyards_overlap": 14,
+      "copper_edge_clearance": 60,
+      "silk_over_copper": 3,
+      "solder_mask_bridge": 16
+    },
+    "unconnected_items": 499,
+    "whole_board_fit": false,
+    "physical_test": false,
+    "pin_header_gpio_checks": 11,
+    "firmware_application_integrated": false,
+    "old_firmware_compatible": false,
+    "prior_source_hashes_verified": {
+      "resistor-array-candidate": 90,
+      "nrf9151-core": 41,
+      "nrf9151-sequenced": 57,
+      "nrf9151-radio": 72
+    },
+    "host_headers_syntax_check": "g++ C++17 -Wall -Wextra -Werror -pedantic: PASS; not an ESP32/Nordic application build",
+    "source_sha256": {
+      "firmware/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807",
+      "hardware/v10/research/nrf9151-mainboard/Connector.kicad_sym": "16095fcf2e03e5afbf72615811e814703c85062f2755afa28d20c86766303ea7",
+      "hardware/v10/research/nrf9151-mainboard/Connector_Generic.kicad_sym": "7cf039d9022e2e7c3e8ac0585f3a683c07ac62106683231e50554ba5f60056fe",
+      "hardware/v10/research/nrf9151-mainboard/Device.kicad_sym": "658b3fdb0c7d41b4cd2216041c389aa97d6ec61f91c55dcf2cf669d812577cd8",
+      "hardware/v10/research/nrf9151-mainboard/Motor.kicad_sym": "9f79d75199f46984c3c094537365d62f0932fadcf3b073cebd6bfdb525ac8945",
+      "hardware/v10/research/nrf9151-mainboard/RehberArray.kicad_sym": "e38d7bbbcf0e50f12c19973782834f5b2c18b586fe6b1c6b56d102397afa3b8a",
+      "hardware/v10/research/nrf9151-mainboard/RehberAudioSmall.kicad_sym": "f70b5843541ccab4a8cd6ff41db84f4b7c90b7ebccf456f9f694bab380df432b",
+      "hardware/v10/research/nrf9151-mainboard/RehberCamera.kicad_sym": "6738e886c40417e7cec5205929a801cf53c67bc6dcb6d33655eb98a41262bfba",
+      "hardware/v10/research/nrf9151-mainboard/RehberCompactRF.pretty/IPEX_20449_MHF4_Mated_REVIEW.kicad_mod": "fa032cbcfe5577d508034cefab61e65161cb6b41cc15df7328ad09c9c5775a05",
+      "hardware/v10/research/nrf9151-mainboard/RehberControl.kicad_sym": "01655eb841ef2903dadf6c6c2b14f9c3c3be2689389089bf067713791e7c067c",
+      "hardware/v10/research/nrf9151-mainboard/RehberHaptic.kicad_sym": "71218d66d3012bfd512e72ce6be44cebb50a80ade51542eb8a8d7ee2fec4c27f",
+      "hardware/v10/research/nrf9151-mainboard/RehberLTE.kicad_sym": "f5aa001140cfbbcde060f01029452bdb9b708a093c1ae097f53751b8d3c88824",
+      "hardware/v10/research/nrf9151-mainboard/RehberMotorSmall.kicad_sym": "d14f788ab25914d1f58db122b02bb8c524198e2ae19539a5fd4bb89c15a58a43",
+      "hardware/v10/research/nrf9151-mainboard/RehberNordic.kicad_sym": "811eb476ec71e7da5d7773128556791cfbd7e862c709aef6c759d9ae96dc6c1e",
+      "hardware/v10/research/nrf9151-mainboard/RehberPico.kicad_sym": "8bb5a1000ccc69958eeac6e764e02c8f8817ed5233c708c963c626e9dc64ead3",
+      "hardware/v10/research/nrf9151-mainboard/RehberPower.kicad_sym": "85c09b470cf2c2eb3337e1fe00eccb64e26f8ff9455947ef7e007f41f727fd77",
+      "hardware/v10/research/nrf9151-mainboard/RehberRadio.kicad_sym": "5e0e5da10a59500973e9fbf9f96bb61008adc1681566c5f41a61eabc7e534553",
+      "hardware/v10/research/nrf9151-mainboard/RehberSccb.kicad_sym": "6e3a60ee87a953b637d001a27d339b5141c50f178acdcaaf7b204fe05106fef0",
+      "hardware/v10/research/nrf9151-mainboard/RehberSequence.kicad_sym": "74756413e2b64f0750320fc3aacbb926e6f9e77450eb52370af1a3ffd9c51052",
+      "hardware/v10/research/nrf9151-mainboard/RehberSupervisor.kicad_sym": "a3ac5dc267816d89595348a7e093db91a7fb5d649fd795c506d718efc1017a64",
+      "hardware/v10/research/nrf9151-mainboard/Switch.kicad_sym": "0492398434692149377b67693cf11745167c1cc2add11fa217bbfd38246f6d40",
+      "hardware/v10/research/nrf9151-mainboard/Transistor_FET.kicad_sym": "1927ed8866fa554a07f60e59eb19d6aa2341ed798bf410f470f96a96c0a1bbb8",
+      "hardware/v10/research/nrf9151-mainboard/audio_speech.kicad_sch": "b35407ed18bc211422b89f404e921f2b8e1e887719adb40de0e082256bef68c3",
+      "hardware/v10/research/nrf9151-mainboard/bom.csv": "d058f07be59b5a3d65a501ed498ffe22f6c67f8b6bb40f436ece10aecb4ced30",
+      "hardware/v10/research/nrf9151-mainboard/camera_connector.kicad_sch": "668c3dfd880813150ef885b564bb52858de3f1e6419d2c27cb395cb38986d66e",
+      "hardware/v10/research/nrf9151-mainboard/camera_control_bus.kicad_sch": "12ccdf12438879b85c2bb2301478012db08eb9f0a688c0930c3c00904e8f9acc",
+      "hardware/v10/research/nrf9151-mainboard/camera_data.kicad_sch": "e0d02cd93c241d54b40fa4706b7a5326f9878c2d72faddecf8e0342f8d342696",
+      "hardware/v10/research/nrf9151-mainboard/camera_power_core.kicad_sch": "47765cbd71250baa52c847ab4a1e5090efbea769e2f85dddfbd431cc06f3280b",
+      "hardware/v10/research/nrf9151-mainboard/camera_power_io_analog.kicad_sch": "6d75398c5c6488f383b1108c8449e546319af24cf5da723061ed5d5edba3a1f9",
+      "hardware/v10/research/nrf9151-mainboard/camera_sync.kicad_sch": "b4bc524e50ade906b7928b98840a569ca0b77e0e5ad02aa0256bdb47b97e63f4",
+      "hardware/v10/research/nrf9151-mainboard/control_rehber-v10-control.kicad_sch": "1b0009a72d3a893a5845a5f8e330ca777f42d182dc59788ae391068675fce676",
+      "hardware/v10/research/nrf9151-mainboard/design-notes.txt": "b3c9ea28b74a82e6f114f9ca51d0c1132c00a6c1901179d6be529bdf8abce0f8",
+      "hardware/v10/research/nrf9151-mainboard/design.json": "e158ddc850d4cdd687558f41113b62df53637a35daefd811139f5004a5af3c96",
+      "hardware/v10/research/nrf9151-mainboard/fp-lib-table": "66455c1720f15f50d242ec8dc07ecf35fab2b0b8522b074fc701fe79385751c5",
+      "hardware/v10/research/nrf9151-mainboard/haptic_motors.kicad_sch": "edd8127e0d5408f042ed9d4e9dcd71f4c58fe41183d657a72e08c8cdf12292a7",
+      "hardware/v10/research/nrf9151-mainboard/integration.json": "61c3e96ffbe56eab9b962f0385a990f2c9afe24e829c96d8f686e033df21565a",
+      "hardware/v10/research/nrf9151-mainboard/isolated-bias-arrays.kicad_sch": "0df63fe730c10432bd995f064275050c258d49b0b699539b7ba1f2a415c3725b",
+      "hardware/v10/research/nrf9151-mainboard/mcu_core.kicad_sch": "24c9b9472bcfadaa8392605846387df5c8ace7cf91382d18ab51f4dfe8f8c6f5",
+      "hardware/v10/research/nrf9151-mainboard/nrf_debug.kicad_sch": "443ff8b00dcf4bcb01d390148b7b322cf421e5d745d5ef9645c75ee425c9e75c",
+      "hardware/v10/research/nrf9151-mainboard/nrf_esim.kicad_sch": "012f0e2f9f9b0c9fcba1e15d7c12b0e7561efbe1ff39e5a0f0dd5169199b4a76",
+      "hardware/v10/research/nrf9151-mainboard/nrf_gnss_power.kicad_sch": "2ebcd523b030d42efe8cc922dcd77b19662aabfed5c46dc9810f44bdf0feee62",
+      "hardware/v10/research/nrf9151-mainboard/nrf_gnss_rf.kicad_sch": "8ecde8d43f0d4b323c34af0d052758f92688990fb81037b6ce41038f52c6e64c",
+      "hardware/v10/research/nrf9151-mainboard/nrf_lte_rf.kicad_sch": "ed97f0b63027d8008bfb5fddb2971c435f659b2120adea8b8987acbddc349317",
+      "hardware/v10/research/nrf9151-mainboard/nrf_module.kicad_sch": "8b3c4f7dc30d4d84967a412be08697547f70db9889b5afb8dff69e809b005778",
+      "hardware/v10/research/nrf9151-mainboard/nrf_reset.kicad_sch": "27e753193102cdb51e204d5a7765b007a0c982887e40c126fbb7f8eee2adccc4",
+      "hardware/v10/research/nrf9151-mainboard/nrf_sequencer.kicad_sch": "ea7d2e4cdbc03b49535eef2dc01c80546f90aeb7bebda6aed67e7601421bb21c",
+      "hardware/v10/research/nrf9151-mainboard/nrf_uart.kicad_sch": "6b63d26d24a5df614300121fe9516c6b93af2658dce8c5e913dd2c7cab66cfbe",
+      "hardware/v10/research/nrf9151-mainboard/power.kicad_sym": "aadcdcf0307de3b5901c9f137b99ef86216b5bfed003654e1f4a63163e4db95e",
+      "hardware/v10/research/nrf9151-mainboard/power_charger.kicad_sch": "822d02c2b25a2c075f6beed7d4557102ae40d2c9b1bf38ed7a7796b837e53d7f",
+      "hardware/v10/research/nrf9151-mainboard/power_logic_and_sense.kicad_sch": "c697e195f5d6e21cad2e4f709ccd3fa4448c66b36c70c16c2e645a8d8922478e",
+      "hardware/v10/research/nrf9151-mainboard/power_modem_rail.kicad_sch": "0f84e49acdeb6fa61ae6c2112c196171d8b28e6214ec9d49d0124ea328380f1f",
+      "hardware/v10/research/nrf9151-mainboard/preview/overview.png": "eb2868e01b72d3406ced9535c4eca951cee2fc9685ee5a94c9a34df3257b8be3",
+      "hardware/v10/research/nrf9151-mainboard/preview/overview.svg": "e60df915a96049e3795342957eb4a824a4b6873676ac6b118d826fe5965c5c29",
+      "hardware/v10/research/nrf9151-mainboard/preview/pcb-B-native.svg": "8bd8030c78cb2952545369444288dd02921bff306c7d62ff498006cb3fefa909",
+      "hardware/v10/research/nrf9151-mainboard/preview/pcb-F-native.svg": "c8b7556ad08b94420c5caaaa4ec1bb85694766a84da94017fd76bf741496f7b3",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-audio_speech.svg": "40f6e5364172e27b3d3095ea0acadb5ee09623c9c91ea16c92e10eb87b8ecfa1",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_connector.svg": "cde924f978496c5f6ebfb35af596cb90f6672735d5608df89318fbe46d6cf5a4",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_control_bus.svg": "775601a5ff97485035526bf51847d14fb1bed3d036b1a4f678ea5247809ab370",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_data.svg": "044a4ba52ed8b01df28c65026097994fa03744d697ecf307744a909d9ec178ef",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_power_core.svg": "a3a8b358a8b0f7446de410a86a075e61157aa6a3d361647ba95c8b19527d9686",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_power_io_analog.svg": "e996cc25f07eb1c640c5b8d1675503dcd8ba9455cfbde2163a08c3020e63ebea",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-camera_sync.svg": "398e3d450a77a176c6088562180d533db696bf05e8e6651547f65880ea382adb",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-control_rehber-v10-control.png": "3b7b0380655096da15b16e45b93684ecce9b17259fb2a67fc17334116aa3af16",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-control_rehber-v10-control.svg": "cbc3557bc466b7f2215f6a5d231f505741f81744b9bed4e434a4f2ee95b3f6f6",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-haptic_motors.svg": "5c9a04017375cda3d4a5a4771b5b7e0aeea160ac4e1b2eb61d79fa9a1497ac72",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-isolated-bias-arrays.png": "4d6bd48572f1403137ffc35fc5421ee560e9b628a36a27a2d46cd316dee9003a",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-isolated-bias-arrays.svg": "6014b55d68d04791d49c937da2b31959abee471299e873d4dd56d0204c6a175c",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-mcu_core.svg": "f29e68bb27f1a429b939586832bc04f49a20381126d0aa392016de7576595035",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_debug.png": "316d51f6187082a23aca2ea917567814a4e6dceedfd999aabd687a15a363bb07",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_debug.svg": "fb124516cc63084e5292e1f873f6ca6049fe4a60bb8f1abf8c4b82d36ea373e9",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_esim.svg": "7e6c2f3f788f8c59d5b9b61081d6f2740215ae934f550727dcf304e34f0cdcbd",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_gnss_power.svg": "ddf0ac12acccf1303fdf0379952f9bd69b9ac3cff2b44fc184a83b77b8158650",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_gnss_rf.svg": "ee8e3bf5a37728e14b04e5f64256c8319d1adcbf9ecd2e60a13fb6afdb491445",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_lte_rf.svg": "b0d80d12110d3e2ced13b29be27b5588cb17b6366e9a17e18609f8315e75fbf1",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_module.svg": "ae793dba774fc1c25e8616c12b2266d2de5223ccf935a28fa587b1626945d4c8",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_reset.svg": "f5066f7db864ce69cb0917280f616e5a494cb2384fb774bac8532e91092df5b5",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_sequencer.svg": "c0a01994d50b033099f608a3cff3b1953a636aded414e73b792f609c8298c399",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_uart.png": "37a34caa1114b2b619eff4d8cb47ffddad8ebee8dd89627c34d7bd427bd1f487",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-nrf_uart.svg": "6135c53c1efd473521e7ab950656e7ec165034ad1b66fa0ebaec7bbeff5f1098",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-power_charger.png": "5fce02cc93e026fd48dff6470e87ce53abaccf47bca634046488eec4fe25617e",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-power_charger.svg": "7535b4e9c8918cb6bee43dd20599bbe50c87f0f1fc93c8528663fef9be1d7847",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-power_logic_and_sense.png": "949b07e87c4395a650eff83e0a70219429015efa297c958ab807e90ea206a11d",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-power_logic_and_sense.svg": "85b810150cde234d782676b5cb8d1f117a8da34663d738d21678de0a149ef03e",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-power_modem_rail.svg": "b5615ed5a13ad721f7cb85c0ef062fd56f0e82c817e47a0f0713c1516e3f3983",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-reset_and_clock.svg": "fdcc6a9247a91731a3218703dd5867a018a3ce4cc8c05d9127d990402a61f32c",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard-service_and_rf.svg": "4288ec18fe4a9eff304766d7df3663d75706358949ad20a4179e9de373e40d2c",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard.png": "c60f077487ab6b4ebbf5ca41fabb005e103f9c0ecf35a9e972ae26e1ade6c1d6",
+      "hardware/v10/research/nrf9151-mainboard/preview/rehber-nrf9151-mainboard.svg": "03f86d53c590f320c52c0f6dc829d4665cae21bd6250500d04c5daae86bfac57",
+      "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pcb": "ba7adfa5ac3f0a8afa8c69c3b12dc718c6afc88dd21c7d73e29c0d9330e2af7f",
+      "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+      "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_sch": "a43e627398381818510e8f2b0b9fbdd6d7f0f51dbac3debcedaa19fafb418b0b",
+      "hardware/v10/research/nrf9151-mainboard/reports/check.json": "33ef0ed3ea4da05082d6a230116b3b6f1b8477b2981441814aa638dffce0f76a",
+      "hardware/v10/research/nrf9151-mainboard/reports/courtyard-area.json": "202f94fdfc2727e7ff354c1f1aa3c28615b588f61268bf3e47dc42e62dadff45",
+      "hardware/v10/research/nrf9151-mainboard/reports/drc.json": "cd8dd8c73960f0a0bda016ff6fd8133d8b41a1bc1ea9484004c5668b97bdc513",
+      "hardware/v10/research/nrf9151-mainboard/reports/erc.json": "745145750c735ce80b664c49825d3af5ce7af9afe7e0924a3fc4039fbca9056e",
+      "hardware/v10/research/nrf9151-mainboard/reports/netlist.xml": "d35b278efd078ca50c0b16ab58a2d6937885d0420928f8bb9f79e7da5ea0278a",
+      "hardware/v10/research/nrf9151-mainboard/reports/visual-review.json": "69161e47fb1667ace0ad06ec2cd13e90c2df5c1e727e30f81c818bf7ec9ebdb5",
+      "hardware/v10/research/nrf9151-mainboard/reset_and_clock.kicad_sch": "977466a9929b4dc0bf3e703ede5e2e79e99372a9d8baaddeeefced62c7cbb852",
+      "hardware/v10/research/nrf9151-mainboard/service_and_rf.kicad_sch": "712ec57d69caf653c8e7dc845c790a701928cfca76ce857e1c7de98d775ceca6",
+      "hardware/v10/research/nrf9151-mainboard/sources/provenance.json": "746f5c69f42781ea0907e8456495c06f8085291de7df321389d18529fba8fcfe",
+      "hardware/v10/research/nrf9151-mainboard/sym-lib-table": "f15c2d48af4d11eaa026fe3a0b74d5f0ce695efff29cf2e619282e7dec119cce",
+      "scripts/build_v11_nrf9151_mainboard.py": "12050e0a1a71104dc96a1b1c1e075a3e79508fe4190fd12176822f564664f55b",
+      "scripts/check_v11_nrf9151_mainboard.py": "b8353de24ed1957cc7e5c02cfec33d3b0d76a7b5d51b342a99747515b6dcbbfb",
+      "scripts/preview_v11_nrf9151_mainboard.py": "bb609510635712da928a8ba35bd99e6a1dbc913fa28eb5f3cfe3787b287d3f03",
+      "scripts/validate_v11_nrf9151_mainboard.py": "45f0eebfaadfc65f89f2534a2d3eb10ec7ae7dd209e3c36d433d2c00deb3777a"
+    }
+  },
+  "previous_camera_profile_validation": {
+    "scope": "Camera board-profile firmware and isolated 1.5V core schematic;not complete camera hardware",
+    "host": {
+      "scope": "Host simulations with ASan/UBSan, not physical camera or voltage measurement",
+      "results": [
+        {
+          "model": 2640,
+          "test": "camera_power_v10",
+          "cases": 122,
+          "passed": true
+        },
+        {
+          "model": 2640,
+          "test": "camera_capture_v10",
+          "cases": 22,
+          "passed": true
+        },
+        {
+          "model": 2640,
+          "test": "esp32_bringup_hal",
+          "cases": 16,
+          "passed": true
+        },
+        {
+          "model": 2640,
+          "test": "camera_profile_v10",
+          "cases": 5,
+          "passed": true
+        },
+        {
+          "model": 3660,
+          "test": "camera_power_v10",
+          "cases": 124,
+          "passed": true
+        },
+        {
+          "model": 3660,
+          "test": "camera_capture_v10",
+          "cases": 22,
+          "passed": true
+        },
+        {
+          "model": 3660,
+          "test": "esp32_bringup_hal",
+          "cases": 16,
+          "passed": true
+        },
+        {
+          "model": 3660,
+          "test": "camera_profile_v10",
+          "cases": 17,
+          "passed": true
+        }
+      ],
+      "compile_rejection_cases": 3,
+      "default_model": 2640,
+      "default_core_mV": 1300,
+      "experimental_model": 3660,
+      "experimental_core_mV": 1500,
+      "default_startup_stop_instants": 534,
+      "experimental_startup_stop_instants": 552,
+      "module_selected": false,
+      "physical_test": false,
+      "complete_camera": false,
+      "source_sha256": {
+        "firmware/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
+        "firmware/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
+        "firmware/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
+        "firmware/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
+        "firmware/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
+        "firmware/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
+        "tests/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
+        "tests/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
+        "tests/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
+        "tests/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3"
+      }
+    },
+    "core": {
+      "scope": "Five-part 1.5V supply schematic only; not complete camera or full-board replacement",
+      "components": 5,
+      "pin_net_matches": 13,
+      "core_LDO": "TPS7A2015PDQNR",
+      "nominal_core_mV": 1500,
+      "active_electrical_board_unchanged": true,
+      "library_paths_resolve": true,
+      "physical_test": false,
+      "effective_capacitance_qualified": false,
+      "ramps_or_discharge_measured": false,
+      "complete_camera": false,
+      "sha256": {
+        "hardware/v10/research/ov3660-profile/ov3660-core.kicad_sch": "7a0c558223752b757929ce85744835e9869a196479100826f09ea22652a84092",
+        "hardware/v10/research/ov3660-profile/core.net.xml": "864595d9df1946258ecf799ed110199a33a84f8971c0a5753689c84c74728ef0",
+        "hardware/v10/electrical/rehber-v10-electrical.kicad_pcb": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe"
+      }
+    },
+    "experimental_target": {
+      "passed": true,
+      "scope": "Experimental OV3660 compile/link only; no flash or physical run",
+      "core": "esp32:esp32@3.3.2",
+      "model": 3660,
+      "core_mV": 1500,
+      "cpp_flags": [
+        "-DREHBER_CAMERA_MODEL=3660",
+        "-DREHBER_CAMERA_CORE_MV=1500"
+      ],
+      "vendor_SCCB_excluded": true,
+      "OV3660_driver_linked": true,
+      "physical_test": false,
+      "public_firmware_replaced": false,
+      "binary_sha256": {
+        "RehberV10.ino.partitions.bin": "95ef2761c29297c9f5e7bb3df9530ec0d3bde8dcc2faaa26ae3741d9a3ba5a0e",
+        "RehberV10.ino.merged.bin": "cb57b62fa0b3626491e0eae814336f253f49506db8acebf859c4a5f9e814425b",
+        "RehberV10.ino.bootloader.bin": "939725836a1e5e60f024f94762423729f843568236799ca0095db6fd5299e490",
+        "RehberV10.ino.bin": "eaba16cbcced1cc2456e8660abcc618d8cb10d3465355e8b56c243a91b8adbd5"
+      }
+    },
+    "default_flash_bytes": 531095,
+    "default_static_RAM_bytes": 43260,
+    "default_model": 2640,
+    "default_core_mV": 1300,
+    "experimental_flash_bytes": 531035,
+    "experimental_static_RAM_bytes": 43260,
+    "schematic_visual_checked": true,
+    "source_power_figure_visual_checked": true,
+    "LDO_pin_and_capacitance_pages_visual_checked": true,
+    "full_board_inside": 210,
+    "full_board_outside": 44,
+    "firmware_changed": true,
+    "active_electrical_PCB_changed": false,
+    "mechanical_CAD_changed": false,
+    "complete_hardware": false,
+    "complete_firmware": false,
+    "physical_test": false,
+    "full_fit_proven": false
+  },
+  "evidence_sha256": {
+    "hardware/v10/research/nrf9151-placement/validation.json": "a2a50c26693521e9d63e31a025b1406769ea2ea3ff4759cbdf4913cdbd43c619",
+    "hardware/v10/research/nrf9151-placement/design-notes.txt": "477de1a051b5f67d4e81a4220627aeb529166c3b4e053f8b8d70fbc0c0f6becd",
+    "hardware/v10/research/nrf9151-placement/preview/controls-comparison.png": "767225f219fde948edea3f3ea576fde5d0d34decce5bba8d3143962707638ae5",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pcb": "d96bfce3050978dea971ed08fb4ea37da9a813cae345f43c12ab91e106702539",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/all-required.json": "2bd49ccc4aa0c515fad90c0311373110f7fed2c2a3384b2606b3cc01bd6c360b",
+    "mechanical/v11/nrf9151-controls/rehber_controls.scad": "155cb44fe4f458d886d5888b3244284e8fd96f1277c455ad0dff89596ff8b0c5"
+  },
+  "previous_evidence_this_turn": [
+    "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pro",
+    "hardware/v10/research/nrf9151-mainboard/reports/check.json",
+    "hardware/v10/research/nrf9151-mainboard/reports/courtyard-area.json",
+    "hardware/v10/research/nrf9151-mainboard/validation.json",
+    "hardware/v10/research/nrf9151-mainboard/design-notes.txt",
+    "hardware/v10/research/nrf9151-mainboard/preview/overview.png",
+    "firmware/RehberV11/NrfBoardPins.h"
+  ],
+  "direct_battery_screen_evidence": {
+    "hardware/v10/research/direct-battery-screen/inputs.json": "497f950777dd35d50d2e762ff74f4c592fd4af40db22315b827b0d85396a2bcd",
+    "hardware/v10/research/direct-battery-screen/report.json": "2e5c3e759858b8c23084f630bdcd3433d6faa74e0c5af4e05740f5ca6fdd4d62",
+    "hardware/v10/research/direct-battery-screen/README.md": "e481bf8fbb354dc63531c8a0afc40839f54e6973a2329c721421a73f1de26a3b",
+    "scripts/check_v11_direct_battery.py": "ed730b016614efd24d9e30407f191a209a4e7aabb4ee92630d3faa9ed3b3b737"
+  },
+  "previous_neighborhood_validation": {
+    "runs": [
+      {
+        "name": "components",
+        "status_counts": {
+          "INFEASIBLE": 22
+        },
+        "retained_entries": 183,
+        "functional_rules_pass": 8,
+        "hard_pairs_pass": 3,
+        "overlaps": 65,
+        "overlap_area_mm2": 25.820026,
+        "positions_unchanged": true
+      },
+      {
+        "name": "neighbors300",
+        "status_counts": {
+          "INFEASIBLE": 11,
+          "INFEASIBLE_EMPTY_DOMAIN": 11
+        },
+        "retained_entries": 183,
+        "functional_rules_pass": 8,
+        "hard_pairs_pass": 3,
+        "overlaps": 65,
+        "overlap_area_mm2": 25.820026,
+        "positions_unchanged": true
+      }
+    ],
+    "full_CP_status": "UNKNOWN",
+    "full_CP_seconds": 50.841076751,
+    "oracle": {
+      "cases": 43,
+      "joint_grid_candidates": 38856,
+      "random_case_statuses": {
+        "OPTIMAL": 40
+      },
+      "exact_oracle_match": true,
+      "frozen_overlap_regression_pass": true,
+      "different_face_positive": true,
+      "coupled_face_negative": true,
+      "empty_domain_negative": true
+    },
+    "area_witness_pass": true,
+    "retained_required_independent_RC": 128,
+    "all_board_positions_unchanged": true,
+    "full_fit_proven": false,
+    "applied": false,
+    "physical_test": false,
+    "source_sha256": {
+      "hardware/v10/research/charger-flexible-bootstrap/whole-board-cp/problem.json": "ba42f26a14802882d023771d8f46176f6a564a7c01c8311af8d00c8a01ac6e44",
+      "scripts/verify_v11_neighborhoods.py": "92dcfa9850c616127b8a449e1aed6eb5913a953a8c6c32f4b539534195c18884",
+      "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+      "tests/placement/neighborhood_oracle.py": "93a8d812639ed74569b2f3ed8980a137b2877efac6fa9a7e288e5a96752f186a",
+      "hardware/v10/research/neighborhood-repair/seed.json": "77c09b641d31001c2ccd84568218d7a4e8a0e26f61182c1419b0284dea311df7",
+      "hardware/v10/research/neighborhood-repair/components.json": "633ac33fd1152d8a1eed1afee40772f906978f3b9e98dcf859c8c50315184737",
+      "hardware/v10/research/neighborhood-repair/neighbors300.json": "e5d4ae4e1a9f6184a2e8ff6ad9737f6521ceb23857e7dd91cf7a6fe489ad6478",
+      "hardware/v10/research/neighborhood-repair/all-required-cp.json": "365a5ca7c0f18227dfc1efcfde0f04000fe935426945ced5f3707940bde67d8e",
+      "hardware/v10/research/neighborhood-repair/area-screen.json": "54af8729c359eab434ee6fcc98d8f9e54490d8d00db57811754ccee8191f1891",
+      "hardware/v10/research/neighborhood-repair/oracle-check.json": "edf1b19ec2f57aa9c8134431a87dbf35719671824726462335a766b07b79f9ed",
+      "hardware/v10/research/neighborhood-repair/architecture-leads.json": "debfc5e7ef00b549631a6862e82e858d61b58bce4c48c20bb0cb402f2a0cc3f1"
+    }
+  },
+  "previous_evidence_sha256_historical": {
+    "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-mainboard/reports/check.json": "33ef0ed3ea4da05082d6a230116b3b6f1b8477b2981441814aa638dffce0f76a",
+    "hardware/v10/research/nrf9151-mainboard/reports/courtyard-area.json": "202f94fdfc2727e7ff354c1f1aa3c28615b588f61268bf3e47dc42e62dadff45",
+    "hardware/v10/research/nrf9151-mainboard/validation.json": "f30a50916a163c45393ab60ae64d2aab8dc54edd1b36b0532070badccb539a58",
+    "hardware/v10/research/nrf9151-mainboard/design-notes.txt": "b3c9ea28b74a82e6f114f9ca51d0c1132c00a6c1901179d6be529bdf8abce0f8",
+    "hardware/v10/research/nrf9151-mainboard/preview/overview.png": "eb2868e01b72d3406ced9535c4eca951cee2fc9685ee5a94c9a34df3257b8be3",
+    "firmware/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807"
+  }
+}

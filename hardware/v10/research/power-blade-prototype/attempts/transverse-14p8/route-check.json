@@ -1,0 +1,198 @@
+{
+  "status": "STANDALONE_POWER_BLADE_ROUTES_PENDING_INDEPENDENT_ACCEPTANCE",
+  "routes": [
+    {
+      "net": "PRE_3V8",
+      "target": "port_2",
+      "search_visited": 33,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 34
+    },
+    {
+      "net": "PRE_3V8",
+      "target": "C13.1",
+      "search_visited": 32742,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 163
+    },
+    {
+      "net": "PRE_3V8",
+      "target": "U3.1",
+      "search_visited": 10578,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 266
+    },
+    {
+      "net": "PRE_3V8",
+      "target": "U3.2",
+      "search_visited": 13174,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 266
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "port_6",
+      "search_visited": 33,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 34
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "C902.1",
+      "search_visited": 8082,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 132
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "C18.1",
+      "search_visited": 5138,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 124
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "C17.1",
+      "search_visited": 2000,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 138
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "U3.6",
+      "search_visited": 37792,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 229
+    },
+    {
+      "net": "NRF_MAIN_3V8",
+      "target": "R11.2",
+      "search_visited": 65395,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 300
+    },
+    {
+      "net": "NRF_MAIN_CT",
+      "target": "U3.7",
+      "search_visited": 0,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 1
+    },
+    {
+      "net": "NRF_MAIN_CT",
+      "target": "C14.1",
+      "search_visited": 1719,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 51
+    },
+    {
+      "net": "NRF_MAIN_REQ",
+      "target": "R12.1",
+      "search_visited": 33663,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 163
+    },
+    {
+      "net": "NRF_MAIN_REQ",
+      "target": "U3.8",
+      "search_visited": 245,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 58
+    },
+    {
+      "net": "NRF_MAIN_PG",
+      "target": "U3.3",
+      "search_visited": 22270,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 153
+    },
+    {
+      "net": "NRF_MAIN_QOD",
+      "target": "U3.5",
+      "search_visited": 0,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 1
+    },
+    {
+      "net": "NRF_MAIN_QOD",
+      "target": "R11.1",
+      "search_visited": 16464,
+      "own_pad_via_fallback_used": false,
+      "grid_steps": 115
+    }
+  ],
+  "route_order": [
+    "PRE_3V8",
+    "NRF_MAIN_3V8",
+    "NRF_MAIN_CT",
+    "NRF_MAIN_REQ",
+    "NRF_MAIN_PG",
+    "NRF_MAIN_QOD"
+  ],
+  "track_via_count": 225,
+  "via_in_pad_or_pad_close_cases": [],
+  "filled_capped_via_process_qualified": false,
+  "grid_mm": 0.025,
+  "through_via_diameter_drill_mm": [
+    0.5,
+    0.3
+  ],
+  "signal_GND_power_width_mm": [
+    0.15,
+    0.2,
+    0.25
+  ],
+  "microvia_OD_drill_mm": [
+    0.3,
+    0.1
+  ],
+  "manual_U3_escape_microvias": {
+    "1": [
+      8.6,
+      3.95
+    ],
+    "2": [
+      8.6,
+      4.5
+    ],
+    "3": [
+      8.6,
+      5.0
+    ],
+    "4": [
+      9.7,
+      5.5
+    ],
+    "5": [
+      10.8,
+      5.0
+    ],
+    "6": [
+      10.85,
+      4.5
+    ],
+    "7": [
+      10.8,
+      4.0
+    ],
+    "8": [
+      9.7,
+      3.5
+    ]
+  },
+  "host_NOT_migrated": true,
+  "native_clearance_mm": 0.2,
+  "native_GND_planes": 4,
+  "C17_GND_return_stitch_body_mm": [
+    4.5,
+    5.2
+  ],
+  "thermal_or_full_connection_process_qualification_required": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/route_power_blade_prototype.py": "2f18c940802069893379e51c547ef4aecae91c73a9d7c8439a76e908c311cb74",
+    "scripts/kicad_sheet_writer.py": "41b1e2e6a824ac3a6177ac2ab323c746441234cc5ef53d0513411aff7f12ad9f",
+    "hardware/v10/research/power-blade-prototype/card/unrouted.kicad_pcb": "28d6a1565b8645e882f80ff68c92859912354470cae83590d9e0c74f657f23f5"
+  }
+}

@@ -1,0 +1,7 @@
+(version 1)
+# Only package-internal copper pairs. Manufacturer0.4mm pitch -0.225mm land=0.175mm nominal.
+# A1nm native grid may round diagonal center distance;1um guard used for this isolated reference.
+# This does not qualify the fabricator or relax external tracks, holes or other components.
+(rule "WLCSP90 internal copper land pairs"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1101') && B.memberOfFootprint('U1101')")
+ (constraint clearance (min 0.174mm)))

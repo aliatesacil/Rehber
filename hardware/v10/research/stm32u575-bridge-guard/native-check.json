@@ -1,0 +1,70 @@
+{
+  "status": "PASS_NATIVE_BRIDGE_GPIO_SHARED_ADC_POWER_GUARD_AND_V26_PIN_AUDIT",
+  "native_ARM_binary_bytes": 133884,
+  "UART1_IRQ_vector_index": 77,
+  "UART1_vector_matches": true,
+  "legacy_DCMI_GPDMA0_Default_Handler": true,
+  "DCMI_nodes_bytes": 0,
+  "camera_SRAM_single_buffer_bytes": 524288,
+  "RAM_static_end": "0x20008634",
+  "RAM_unallocated_above_static_after_minimum_heap_stack_bytes": 158156,
+  "RAM_reserve_not_worst_case_stack_proof": true,
+  "BIN_HEX_equal_ELF_segments": true,
+  "parent_target_files_unchanged": 84,
+  "parent_target_files_changed": [
+    "STM32U575.ld",
+    "SerialCameraUart.h",
+    "board_init.c",
+    "main.cpp",
+    "serial_uart_hardware.cpp",
+    "transport_hardware.cpp"
+  ],
+  "new_target_files": 94,
+  "v26_eight_pin_bindings": {
+    "A13": [
+      "HOST_UART_TX",
+      "PB6"
+    ],
+    "B12": [
+      "HOST_UART_RX",
+      "PB7"
+    ],
+    "G7": [
+      "BRIDGE_POWER_EN",
+      "PC6"
+    ],
+    "F4": [
+      "BRIDGE_IO_REQUEST",
+      "PC7"
+    ],
+    "F2": [
+      "BRIDGE_FAULT_N",
+      "PC8"
+    ],
+    "F6": [
+      "BRIDGE_IO_READY",
+      "PC9"
+    ],
+    "H14": [
+      "BRIDGE_VOLTAGE_SENSE",
+      "PA4"
+    ],
+    "F10": [
+      "HOST_VOLTAGE_SENSE",
+      "PA6"
+    ]
+  },
+  "sole_ADC1_handle_in_transport": true,
+  "bridge_scan_shares_transaction_and_poison": true,
+  "GPIO_begin_main_poll_guard_and_UART_allow_calls_linked": true,
+  "main_cpp_host_executed": false,
+  "default_no_calibration_and_no_power_profile": true,
+  "accepted_profile_fields_are_assertions_not_physical_measurement_proof": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_u575_bridge_guard_native.py": "9c277836e0d970d732db537eb3e4e71cb8ca67ad86a2a9721ef4150444054a29",
+    "hardware/v10/research/serial-bridge-host-circuit/pin-plan.json": "f18a88b28a1f44af0d5fc13a89d12a19df3211df6bd7550340db6bc4e7b80e71",
+    "hardware/v10/research/serial-bridge-host-circuit/netlist.xml": "4827dc0c18d512d8b98bb51c44740ecdd173b5418dd1d89f055f70871fbb40ef"
+  }
+}

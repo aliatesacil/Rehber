@@ -1,0 +1,90 @@
+{
+  "body_target_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_target_g_including_strap_buckle": 60,
+  "added_parts": [
+    {
+      "ref": "Q1201",
+      "lib": "RehberUSB:SSM3K15AMFV_GSD",
+      "value": "SSM3K15AMFV / CONDITIONAL",
+      "footprint": "RehberUSB:VESM_SSM3K15AMFV_REVIEW",
+      "source": "https://toshiba.semicon-storage.com/info/SSM3K15AMFV_datasheet_en_20140301.pdf?did=2565&prodName=SSM3K15AMFV",
+      "pins": {
+        "1": "USB_VBUS_GATE",
+        "2": "GND",
+        "3": "USB_VBUS_N"
+      },
+      "xy": [
+        127,
+        101.6
+      ]
+    },
+    {
+      "ref": "R1201",
+      "lib": "Device:R",
+      "value": "33k 1% / VBUS gate series",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "source": "",
+      "pins": {
+        "1": "USB_DOCK_VBUS",
+        "2": "USB_VBUS_GATE"
+      },
+      "xy": [
+        50.8,
+        63.5
+      ]
+    },
+    {
+      "ref": "R1202",
+      "lib": "Device:R",
+      "value": "100k 1% / gate pulldown",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "source": "",
+      "pins": {
+        "1": "USB_VBUS_GATE",
+        "2": "GND"
+      },
+      "xy": [
+        50.8,
+        101.6
+      ]
+    },
+    {
+      "ref": "R1203",
+      "lib": "Device:R",
+      "value": "47k 1% / sense pullup",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "source": "",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "USB_VBUS_N"
+      },
+      "xy": [
+        215.9,
+        101.6
+      ]
+    }
+  ],
+  "J201_pin2": "USB_DOCK_VBUS",
+  "MCU_pin": "E11/PA9",
+  "MCU_net": "USB_VBUS_N",
+  "active_low": true,
+  "embedded_OTG_VBUS_detector": false,
+  "existing_parts_removed": 0,
+  "new_part_height_max_mm": 0.55,
+  "physical_test": false,
+  "ESD_qualified": false,
+  "fixture_qualified": false,
+  "USB_firmware_integrated": false,
+  "full_fit_proven": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/build_v11_u575_usb_vbus.py": "77ed4cd648790a37519b0345ebb86f89f91197a6f23ceb467533f89a80c6faed",
+    "hardware/v10/research/stm32u575-neighbor-release/full-candidate/netlist.xml": "4a68bce76ad102bec1b0f023092477f2ca593c9c38f4c9c839074551ff0be047",
+    "hardware/v10/research/stm32u575-neighbor-release/full-candidate/rehber-v11-u575-3v3.kicad_pcb": "3d31b3c3f5e557a05b2c2be86bb7cf2b87c972aa49eb95c5d7ca2127fbab930c",
+    "hardware/v10/research/stm32u575-usb-vbus/sources/ssm3k15.pdf": "b26cc41276d997db81f5bf86a203d521a130878c3d41796499ac0616ddaefbd9"
+  }
+}

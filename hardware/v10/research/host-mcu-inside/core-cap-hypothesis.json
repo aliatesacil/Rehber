@@ -1,0 +1,53 @@
+{
+  "status": "GEOMETRY_HYPOTHESIS_ONLY_NOT_ADOPTED_FOOTPRINT_FAB_AND_ID_NOT_UPDATED",
+  "parts": [
+    {
+      "ref": "C1111",
+      "net_contracts_preserved": [
+        [
+          "1",
+          "MCU_VDD11"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ],
+      "hypothesis": "TDK C1005X5R1A225K050BC nominal2.2uF10V0402; use nativegeneric0402 land/courtyard for XY study only",
+      "MPN_NOT_written_to_schematic_or_BOM": true
+    },
+    {
+      "ref": "C1112",
+      "net_contracts_preserved": [
+        [
+          "1",
+          "MCU_VDD11"
+        ],
+        [
+          "2",
+          "GND"
+        ]
+      ],
+      "hypothesis": "TDK C1005X5R1A225K050BC nominal2.2uF10V0402; use nativegeneric0402 land/courtyard for XY study only",
+      "MPN_NOT_written_to_schematic_or_BOM": true
+    }
+  ],
+  "primary_source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X5R1A225K050BC",
+  "vendor_size_mm": [
+    1.0,
+    0.5,
+    0.5
+  ],
+  "vendor_size_tolerance_mm": 0.05,
+  "vendor_capacitance_uF": 2.2,
+  "vendor_voltage_V": 10,
+  "ESR_effective_capacitance_with_voltage_temperature_and_ST_VCAP_limits_NOT_qualified": true,
+  "manufacturer_recommended_lands_vs_generic_IPC_lands_NOT_qualified": true,
+  "not_manufacturable_review_deliverable": true,
+  "source_sha256": {
+    "scripts/probe_host_core_caps_0402.py": "7b94d7904a3f082247cc8b1280bc782b509e08f5e051d8c24590f5fe21b2cc98",
+    "hardware/v10/research/host-mcu-inside/cap-probes/mcu37p5y21p2.kicad_pcb": "52a55c157936fb66680b2f1fdbeff0015afad42ff6165d360404972f9281629f",
+    "hardware/v10/research/host-mcu-inside/cap-probes/mcu37p5-core0402-HYPOTHESIS.kicad_pcb": "d8280d38272b310176862241f800798cf106796f9413c901a300e81dfa024ceb"
+  },
+  "goal_complete": false
+}

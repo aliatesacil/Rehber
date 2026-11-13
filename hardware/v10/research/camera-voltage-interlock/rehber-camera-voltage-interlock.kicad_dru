@@ -1,0 +1,5 @@
+(version 1)
+# Source DPW lands only. Global/default netclass clearance remains0.2mm.
+(rule "U1704 DPW internal pads conditional0.10mm"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1704') && B.memberOfFootprint('U1704')")
+ (constraint clearance (min 0.10mm)))

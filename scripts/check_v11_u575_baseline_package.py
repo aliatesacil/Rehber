@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Check both snapshots contain byte-identical historical and new evidence."""
+from pathlib import Path
+import hashlib,json,zipfile
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-firmware-baseline'
+read=lambda f:json.loads(f.read_text());sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+v=read(O/'validation.json');files=set()
+for name in v['prior_manifest_names']+['stm32u575-firmware-baseline']:
+    manifest=B/name/'validation.json';files.add(manifest)
+    for rel,h in read(manifest)['source_sha256'].items():
+        f=R/rel;assert sha(f)==h,rel;files.add(f)
+files.update(R/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json']);archives=[]
+for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
+    path=R/'release'/name
+    with zipfile.ZipFile(path) as z:
+        assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+        for f in files:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
+        assert not any(n.endswith('/ConfigPrivate.h') or n.endswith('/.env') for n in z.namelist())
+        for rel in ['release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.merged.bin',
+                    'hardware/v10/research/stm32u575-neighbor-release/full-candidate/rehber-v11-u575-3v3.kicad_pro',
+                    'hardware/v10/research/stm32u575-radio-flex/preview/full248-hint.png',
+                    'firmware/stm32/RehberU575Baseline/main.c',
+                    'release/firmware/stm32u575-baseline/rehber-u575-baseline.elf']:
+            assert rel in z.namelist(),rel
+    archives.append(dict(archive=name,bytes=path.stat().st_size,sha256=sha(path),byte_identical_evidence_files=len(files)))
+(R/'release/v11-u575-baseline-package-check.json').write_text(json.dumps(dict(status='PASS',archives=archives,
+    body_target_mm=[47,41,9.85],full_parts=248,full_ERC=0,full_DRC=262,full_unconnected=499,
+    hint_collisions=25,hint_applied=False,full_fit_proven=False,ARM_startup_baseline=True,complete_STM32_application=False,
+    physical_test=False,goal_complete=False),indent=2)+'\n')
+print('Both packages PASS:',len(files),'byte-identical evidence files;invalid hint retained as research, not applied.')

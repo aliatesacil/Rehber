@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "ADC_LTE copper continuity and provisional envelope/ideal RC only",
+  "placed_parts": [
+    "R19",
+    "R20",
+    "C23"
+  ],
+  "MCU_package_pin": 7,
+  "MCU_GPIO": 2,
+  "analog_track_length_mm": 38.281,
+  "analog_track_width_mm": 0.15,
+  "analog_vias": 3,
+  "rail_pickup": "LTE_OUT_A / switched LTE_3V8; sense branch only, not modem load current",
+  "nominal_divider_ratio": 0.5,
+  "resistor_only_ratio_range": [
+    0.495,
+    0.505
+  ],
+  "nominal_RC_time_constant_ms": 2.35,
+  "nominal_1percent_settling_ms": 10.822,
+  "nominal_DC_current_at3p8V_uA": 40.426,
+  "nominal_ADC_input_at3p8V_V": 1.9,
+  "remaining_unplaced_ADC_parts": [
+    "R17",
+    "R18",
+    "C22",
+    "R21",
+    "R22",
+    "C24"
+  ],
+  "physical_ADC_calibration": false,
+  "switching_noise_qualified": false,
+  "power_off_backfeed_qualified": false,
+  "capacitor_SKU_qualified": false,
+  "complete_three_channel_monitor": false,
+  "complete_product": false,
+  "limitations": [
+    "RC and divider calculations exclude capacitor tolerance/DC bias, ADC loading, leakage and temperature",
+    "Filter is separated from the MCU by routed copper; noise pickup and acquisition accuracy require review and measurement",
+    "Analog route shares the compact power region; continuity/DRC do not prove measurement quality",
+    "Both remaining ADC channels, exact resistor/capacitor ordering codes and physical startup behavior are unfinished"
+  ]
+}

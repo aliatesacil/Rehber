@@ -1,0 +1,47 @@
+net,ball,GPIO,peripheral,AF,voltage_domain,direction,required_follow_up
+CAM_D0_1V8,G7,PC6,DCMI_D0,10,HOST_1V8,input,
+CAM_D1_1V8,F4,PC7,DCMI_D1,10,HOST_1V8,input,
+CAM_D2_1V8,F2,PC8,DCMI_D2,10,HOST_1V8,input,
+CAM_D3_1V8,F6,PC9,DCMI_D3,4,HOST_1V8,input,
+CAM_D4_1V8,D14,PE4,DCMI_D4,10,HOST_1V8,input,
+CAM_D5_1V8,A13,PB6,DCMI_D5,10,HOST_1V8,input,
+CAM_D6_1V8,E13,PE5,DCMI_D6,10,HOST_1V8,input,
+CAM_D7_1V8,D16,PE6,DCMI_D7,10,HOST_1V8,input,
+CAM_PCLK_1V8,F10,PA6,DCMI_PIXCLK,4,HOST_1V8,input,
+CAM_HREF_1V8,H14,PA4,DCMI_HSYNC,10,HOST_1V8,input,
+CAM_VSYNC_1V8,B12,PB7,DCMI_VSYNC,10,HOST_1V8,input,
+CAM_XCLK_1V8,F8,PA8,TIM1_CH1,1,HOST_1V8,output,"Proposed20MHz PWM:160MHz timer /8,50%; clock tree not implemented."
+CAM_RESET_N_1V8,F12,PC2,GPIO,,HOST_1V8,output,
+CAM_PWDN_1V8,G13,PC3,GPIO,,HOST_1V8,output,
+CAM_SCL_1V8,F14,PC0,I2C3_SCL,4,HOST_1V8,bidirectional,Pullups only to switched CAM_DOVDD; dedicated bus.
+CAM_SDA_1V8,G15,PC1,I2C3_SDA,4,HOST_1V8,bidirectional,Pullups only to switched CAM_DOVDD; dedicated bus.
+HOST_TX,J15,PA2,USART2_TX,7,HOST_1V8,output,"Retain both existing UART translators and independent OEs; change their VCCA to HOST_1V8, qualify OE input."
+HOST_RX,H10,PA3,USART2_RX,7,HOST_1V8,input,"Retain both existing UART translators and independent OEs; change their VCCA to HOST_1V8, qualify OE input."
+HOST_CTS,G11,PA0,USART2_CTS,7,HOST_1V8,input,"Retain both existing UART translators and independent OEs; change their VCCA to HOST_1V8, qualify OE input."
+HOST_RTS,J13,PA1,USART2_RTS,7,HOST_1V8,output,"Retain both existing UART translators and independent OEs; change their VCCA to HOST_1V8, qualify OE input."
+I2S_BCLK,C7,PG9,SAI2_SCK_A,13,HOST_IO2_3V3,output,
+I2S_LRCLK,A7,PG10,SAI2_FS_A,13,HOST_IO2_3V3,output,
+I2S_DOUT,B8,PG12,SAI2_SD_A,13,HOST_IO2_3V3,output,
+PWR_SCL,A9,PG14,I2C1_SCL,4,HOST_IO2_3V3,bidirectional,
+PWR_SDA,C9,PG13,I2C1_SDA,4,HOST_IO2_3V3,bidirectional,
+IOX_RESET_N,E9,PG11,GPIO,,HOST_IO2_3V3,output,
+HOST18_MOTOR_L_PWM,B14,PB8,TIM4_CH3,2,HOST_1V8,output,Existing motor gate drive is3.3V; buffer/drive qualification required. No buffer area removed/claimed.
+HOST18_MOTOR_R_PWM,A15,PB9,TIM4_CH4,2,HOST_1V8,output,Existing motor gate drive is3.3V; buffer/drive qualification required. No buffer area removed/claimed.
+HOST18_BB_EN,C5,PD0,GPIO,,HOST_1V8,output,1.8V external control threshold/drive and off-state gate unresolved; preserve old functions.
+HOST18_CHARGE_ALLOW,D6,PD1,GPIO,,HOST_1V8,output,1.8V external control threshold/drive and off-state gate unresolved; preserve old functions.
+HOST18_NRF_MAIN_REQ,D8,PD4,GPIO,,HOST_1V8,output,1.8V external control threshold/drive and off-state gate unresolved; preserve old functions.
+HOST18_NRF_MAIN_PG,B6,PD5,GPIO,,HOST_1V8,input,Existing PG pullup/interface requires domain and off-state audit.
+BUTTON_READ,G1,PD14,GPIO,,HOST_1V8,input,Pullup must move to HOST_1V8; separate EXTI14 wake.
+BUTTON_STOP,G3,PD15,GPIO,,HOST_1V8,input,Pullup must move to HOST_1V8; separate EXTI15 wake.
+ADC_PRE,K12,PB0,ADC1_IN15,,HOST_VDDA_3V3,input,Independent VDDA3.3/reference; existing divider/filter values must be audited.
+ADC_NRF_VDD,J11,PB1,ADC1_IN16,,HOST_VDDA_3V3,input,Independent VDDA3.3/reference; existing divider/filter values must be audited.
+ADC_SYS,K10,PB2,ADC1_IN17,,HOST_VDDA_3V3,input,Independent VDDA3.3/reference; existing divider/filter values must be audited.
+USB_DM,E3,PA11,OTG_FS_DM,,HOST_USB_3V3,bidirectional,
+USB_DP,D2,PA12,OTG_FS_DP,,HOST_USB_3V3,bidirectional,
+HOST_USB_VBUS_SENSE,E11,PA9,OTG_FS_VBUS,,HOST_USB_3V3,input,Reserve dedicated USB VBUS sense; external VBUS circuit unimplemented.
+HOST_SWDIO,D4,PA13,JTMS/SWDIO,0,HOST_1V8,bidirectional,
+HOST_SWCLK,C3,PA14,JTCK/SWCLK,0,HOST_1V8,input,
+HOST_OSC_IN,F18,PH0,OSC_IN,,HOST_1V8,input,
+HOST_OSC_OUT,F16,PH1,OSC_OUT,,HOST_1V8,output,
+HOST_BOOT0,C13,PH3,GPIO,,HOST_1V8,input,External pulldown and option-byte settings required.
+HOST_NRST,G17,NRST,GPIO,,HOST_1V8,bidirectional,Reset/supervisor/SWD required.

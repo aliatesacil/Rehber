@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-06",
+  "bug": "int(side==B) converted both real integer0 and integer1 faces to0; affected moving, frozen and fixed electrical points",
+  "prior_solver_sha256": "9438415a4c68727c548369e38d5f33c66e3bd9143640f4c65584c85875730e0e",
+  "before_fix_observed": "face_encoding_regression.py failed on numeric/moving: A(F) and B(B) accepted for same-face rule in1x1domain",
+  "before_fix_exit_code": 1,
+  "after_fix": "27 scenarios pass; numeric,text,mixed, moving/frozen/fixed; opposite-face geometry positive, same-face electrical contradiction negative and fixed-point positive",
+  "physical_test": false,
+  "historic_62_seed_overlap_count_invalidated": false,
+  "historic_UNKNOWN_is_feasibility_proof": false
+}

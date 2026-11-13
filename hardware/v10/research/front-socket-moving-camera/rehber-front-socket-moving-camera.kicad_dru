@@ -1,0 +1,5 @@
+(version 1)
+# Only the source-derived SiP internal pad pairs; conditional process, not fab acceptance.
+(rule "U1801 internal SiP pads conditional0.15mm"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1801') && B.memberOfFootprint('U1801')")
+ (constraint clearance (min 0.15mm)))

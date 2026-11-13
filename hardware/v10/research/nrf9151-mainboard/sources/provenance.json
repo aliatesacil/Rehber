@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-06",
+  "scope": "Actual host/power integration and SWD contacts; other component selection/land primary evidence inherited unchanged from source candidates.",
+  "primary_new_sources": [
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/swd_if.html",
+      "used_for": "SWDCLK pin3,SWDIO pin4,GPIO-domain logic and internal pulls; no debugger back-power claim."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/flash_debug_trace.html",
+      "used_for": "Programming/debug context; six proposed contacts are not a modem-trace interface."
+    }
+  ],
+  "inherited_source_sha256": {
+    "hardware/v10/research/resistor-array-candidate/validation.json": "598abadbf5b95d68ec4097ae5dfb33fc9b0d2a072efdb55f789b84c287742c26",
+    "hardware/v10/research/nrf9151-core/validation.json": "1b63bab83250e3e436e7f37cdc3f3ac7d9b0e4198979afa31211ac0efb7d9b7b",
+    "hardware/v10/research/nrf9151-sequenced/validation.json": "4cad2eae9c193a9cba8ad9e041ce944c0cf54099daae8b54ce604eb0b8b27f98",
+    "hardware/v10/research/nrf9151-radio/validation.json": "20ed0aeaed8c49a44bf75da539daa59a4fb3706e30008c045953d5b8d46285e2",
+    "hardware/v10/research/nrf9151-radio/sources/provenance.json": "0693c04aa1b52dad50f044911617cb5f4e294739c300a4330eadb5699f58e8a2",
+    "hardware/v10/research/compact-interfaces/manifest.json": "4f0a1a4c200c2a75e00e3891c6753c046fb8d06a5d70c9a0a4691b954875eddf",
+    "hardware/v10/research/compact-interfaces/RehberCompactRF.pretty/IPEX_20449_MHF4_Mated_REVIEW.kicad_mod": "f6259c5c7cd506e75bac3025029e2b3227813754bdc14241b7d3fc6be42d57d8"
+  },
+  "local_mask_attribute_change": "J202 footprint copied with shared-mask allowance; exact text difference independently checked. Copper, keepout, pad and courtyard geometry unchanged.",
+  "full_fit_proven": false,
+  "physical_test": false
+}

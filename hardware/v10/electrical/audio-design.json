@@ -1,0 +1,179 @@
+[
+  {
+    "ref": "U401",
+    "value": "MAX98357AETE+T",
+    "lib": "RehberAudio:MAX98357A_TQFN",
+    "footprint": "RehberAudio:MAX98357_T1633_4_EP1p23",
+    "pins": {
+      "1": "AUDIO_DIN",
+      "2": "AUDIO_GAIN",
+      "3": "GND",
+      "4": "AUDIO_SD",
+      "5": null,
+      "6": null,
+      "7": "SYS",
+      "8": "SYS",
+      "9": "SPK_P",
+      "10": "SPK_N",
+      "11": "GND",
+      "12": null,
+      "13": null,
+      "14": "AUDIO_LRCLK",
+      "15": "GND",
+      "16": "AUDIO_BCLK",
+      "17": "GND"
+    },
+    "group": "audio_speech",
+    "note": "SYS supply2.5..5.5V required. I2S A variant, left channel,3dB gain. SD low for shutdown; no switched MCU3V3 audio load.",
+    "dnp": false,
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf?isDownload=true",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C401",
+    "value": "10uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "audio_speech",
+    "note": "At VDD7/8; effective capacitance under bias must be checked",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C402",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "audio_speech",
+    "note": "At VDD7/8, short ground return",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "R401",
+    "value": "2k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "AMP_EN",
+      "2": "AUDIO_SD"
+    },
+    "group": "audio_speech",
+    "note": "SD series resistance per datasheet when VDD may be below3.3V logic; existing R107100k pulls AMP_EN low on reset",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R402",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "AUDIO_GAIN"
+    },
+    "group": "audio_speech",
+    "note": "3dB gain per table8; not TDM",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R403",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_BCLK",
+      "2": "AUDIO_BCLK"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU; validate edge rate",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "R404",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_LRCLK",
+      "2": "AUDIO_LRCLK"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "R405",
+    "value": "33R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "I2S_DOUT",
+      "2": "AUDIO_DIN"
+    },
+    "group": "audio_speech",
+    "note": "Place near MCU",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "LS401",
+    "value": "CMS-150803-088S-X8",
+    "lib": "Device:Speaker",
+    "footprint": "RehberAudio:SameSky_CMS150803_088S_X8_CONTACTS",
+    "pins": {
+      "1": "SPK_P",
+      "2": "SPK_N"
+    },
+    "group": "audio_speech",
+    "note": "8ohm/.8W speaker,1.5g. BOTH terminals driven; neither is ground. No paste. Acoustic enclosure, spring preload and polarity orientation unqualified.",
+    "dnp": false,
+    "source": "https://www.sameskydevices.com/product/resource/cms-150803-088s-x8.pdf",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  }
+]

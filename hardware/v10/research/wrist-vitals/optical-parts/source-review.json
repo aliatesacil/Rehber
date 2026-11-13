@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-23",
+  "source_PDFs": [
+    {
+      "url": "https://look.ams-osram.com/m/1a73f8d425cfcc40/original/SFH-7016.pdf",
+      "file": "SFH-7016.pdf",
+      "sha256": "c679001e6d73f795d8de78853cec25b7dd1191b6f8e3852c530b7df1afa470a4",
+      "bytes": 1807430
+    },
+    {
+      "url": "https://www.vishay.com/docs/84565/vemd8080.pdf",
+      "file": "vemd8080.pdf",
+      "sha256": "9fc7401a0d6d420c21e5d1f69b2930894378d65486fd27d8fbb320af1ad998c6",
+      "bytes": 160201
+    }
+  ],
+  "SFH7016": {
+    "sku": "Q65112A7849",
+    "current_product_url": "https://ams-osram.com/products/leds/multi-color-leds/osram-multi-chip-led-sfh-7016",
+    "status_text": "Full production",
+    "pin_table_and_land_pages_visually_reviewed": [
+      13,
+      14
+    ],
+    "pin1": "IRcathode",
+    "pin2": "commonanode",
+    "pin3": "greencathode",
+    "pin4": "redcathode",
+    "pin5": "commonanode",
+    "pin6": "NC",
+    "channel_mapping": {
+      "LED1": "green530centroid",
+      "LED2": "IR940centroid",
+      "LED3": "red655centroid"
+    },
+    "body_max_mm": [
+      1.95,
+      1.75,
+      0.7
+    ],
+    "package_general_tolerance_mm": 0.1,
+    "mass_typ_mg": 3,
+    "continuous_absolute_max_mA_at25C": {
+      "green": 30,
+      "red": 40,
+      "IR": 60
+    },
+    "Vf_max_V_at20mA_25C": {
+      "green": 2.8,
+      "red": 2.2,
+      "IR": 1.5
+    },
+    "Cu_envelope_interpretation": "rectangle covers component0.4pad and sourceCuarea0.1outwardlobe;requiresassemblyreview",
+    "mask_project_variation": "6individual0.4apertures instead of common1.7x1.55window;nativeexposedCugeometryequalchecked",
+    "paste_squares_mm": 0.3,
+    "current_AEC_thermal_optical_exposure_and_algorithm_calibration_unqualified": true
+  },
+  "VEMD8080": {
+    "pin5": "anode",
+    "other7pins": "cathode",
+    "nominal_body_mm": [
+      4.8,
+      2.5,
+      0.48
+    ],
+    "body_max_mm": [
+      4.9,
+      2.6,
+      0.53
+    ],
+    "land_mm": [
+      0.54,
+      0.55
+    ],
+    "column_pitches_mm": [
+      1.31,
+      1.38,
+      1.31
+    ],
+    "row_pitch_mm": 2.38,
+    "mask_radial_project_mm": 0.025,
+    "active_area_nominal_mm2": 4.6,
+    "C_typ_pF_at0V": 47,
+    "C_max_pF_at3V": 40,
+    "source_capacitance_not_guaranteed_at_actual_AFEbias": true
+  },
+  "algorithm_guide": "https://www.analog.com/media/en/technical-documentation/user-guides/measuring-spo2-and-heart-rate-using-max32664c.pdf",
+  "motion": {
+    "KX122-1037": "notselected;ROHM LastTimeBuy/EOL",
+    "KX122_source": "https://www.rohm.com/products/sensors-mems/accelerometer-ics/kx122-1037-product",
+    "candidate": "LIS2DW12 host-fed over hostI2C;notyetbound",
+    "datasheet": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+    "direct_hub_protocol_compatibility_not_claimed": true,
+    "host_feed_implementation_required": true
+  },
+  "integrated_alternative": {
+    "part": "MAXM86146",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAXM86146.pdf",
+    "combines": "MAX86141+MAX32664C+two3.8mm2PDs",
+    "published_body_mm": [
+      4.5,
+      4.1,
+      0.88
+    ],
+    "still_requires": "externalLEDs,accelerometer,6pF32kcrystal",
+    "not_rejected_but_not_migrated": true,
+    "needs_joint_board_optical_window_height_capacitor_and_firmware_assessment": true
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,17 @@
+# Sıkışma koruması: örtü bağlantısı araştırması
+
+Bu çalışma **geçerli ve güvenli bir koruma tasarımı değildir**. Ana gövde/batarya/servo/kamera seçimi ve 47 × 41 × 9,85 mm kapalı hedef [v16 modelinde](../v16-servo-spec/README.md) kalır. 57,2 g bütçe ölçülmemiştir. Tam elektronik kart ve servo aktarımı bu çalışmayla tamamlanmadı.
+
+[OpenSCAD araştırması](rehber_guard_interface.scad), [inceleme çizimi](preview/guard-interface.png), [bağımsız kontrol](../../hardware/v10/research/servo-guard-interface/independent-check.json). `part="assembly"`, `angle=0..45`; görüntü elektronik, batarya, servo ve kordonu içermez. `guard` ince örtü adayıdır; `guard_fixed`, `guard_pin`, `guard_keepers`, `guard_sector` çakışma hacimleri, üretilecek parçalar değildir.
+
+Bütün kenarları kapağın alt çevresine bağlayan ilk adayda 80 pozitif çakışma sonucu vardı. Öndeki örtü menteşe çıkıntısını kesiyordu. Yeni bağlantı ön kenarda üst seviyeye, yan ve arka kenarlarda alt çevreye gider; iki köşe geçişi de modellenir. 0,1 mm nominal ince yüzeyler, kenarları yuvarlatılmış üçgenler olarak kurulur. Kürelerde `$fn=16` örnekleme yaklaşımı, gerçek film kalınlığı veya üretim yöntemi değildir. Sabit dikiş konturu açıklık içinde durur; gerçek tutucu/yapışma flanşı henüz yoktur.
+
+0°, 5°, …, 45° için 120 ihracın tümü tamamlandı; son adayda CGAL hata kaydı yoktur. Örtü–hareketli kamera, ön örtü–kamera ve arka örtü–kamera kontrollerinde pozitif hacim çakışması çıkmadı. Servo rezervi ve batarya da çakışmadı. **Pim, sabit kasa/yatak, üst tutucular ve kavrama sektör rezerviyle her 10 açıda temas sürüyor**: 40 çakışma sonucu. Bunlar silinmedi veya güvenlik onayı sayılmadı. Kesişme sayısının azalması, koruma başarım puanı değildir; bir sonraki tasarım bu geçişleri sabit, kapalı uç muhafazası ve sızdırmaz tutma bağlantısıyla çözmelidir.
+
+Kapalı örtü zarfı gövde sınırının içinde. Kapalı geometrik hacim 41,2504 mm³; yalnız adayın tipik yoğunluğuyla yaklaşık 0,0429 g hesaplanır. Film/collarlara ait gerçek üretim kalınlığı ve kütle bilinmiyor; 57,2 g bütün cihaz bütçesi yeniden tartılmış veya tamamlanmış sayılmaz. Açıklık aralığına dayanan en büyük köşe mesafesi artışı yaklaşık %2,30; bu değer malzeme gerinimi, kırışma, katlanma, kendi üzerine temas veya gerilme değildir. Modelin açıya bağlı hacmi değişir; fiziksel olarak kütle koruyan elastomer deformasyonu çözülmedi.
+
+[Ecoflex 00-10 üretici sayfası](https://www.smooth-on.com/products/ecoflex-00-10/) tipik yoğunluk 1,04 g/cm³ ve %100 modül 8 psi verir. Bu modülü düşük gerinimde Young modülü veya kuvvet üst sınırı gibi kullanmadık. İnce filme ait yırtılma, kıvrım, bağlama, cilt teması ve çevrim yeterliliği ölçülmedi. Yerçekimi ve proje kavrama hesabı arasındaki 0,3293 mNm pay, örtü ve FPC direnci ölçülmeden kullanılabilir hareket payı sayılmaz.
+
+`attempt01`, `attempt02`, `attempt03` hata/başarısız denemeleri; `attempt04-all-bottom` önceki alt çevre adayının kontrol ve kaynak görüntüsünü korur. İçlerindeki kaynak görüntüleri kayıt amaçlıdır, tekrar çalıştırılacak güncel üreticiler değildir. Basit radyal dış hacim modeli yaklaşık 35°'de işaretli hacmini kaybetti; normali boyunca ince üçgenlerin çizgisel birleşimi de manifold olmadı. Son modelde yuvarlatılmış birleşimler kullanıldı; yeşil kontrol için bu hatalar gizlenmedi.
+
+Tam koruma, gerçek servo bağlantısı/kavrama, enerjisiz tutma, dinamik kamera FPC, kuvvet, darbe, aşınma, gerçek pil ömrü ve bütün PCB yerleşimi hâlâ açık. Fiziksel numune veya güvenlik/dayanıklılık ölçümü yapılmadı.

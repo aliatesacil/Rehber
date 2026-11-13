@@ -1,0 +1,55 @@
+{
+  "status": "PASS_XTENSA_ELF_ESP_IMAGE_CHECKSUM_PARTITION_AND_SDK_CALL_AUDIT",
+  "native_application_BIN_bytes": 344336,
+  "ELF_machine": 94,
+  "ESP_image_chip_ID": 9,
+  "image_checksum_and_validation_hash_valid": true,
+  "merged_app_identical": true,
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 2031616
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 2097152,
+      "size": 2031616
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "size": 65536
+    }
+  ],
+  "native_calls_to_actual_SDK_camera": true,
+  "global_DRAM_data_and_bss_bytes": 33024,
+  "SDK_dynamic_DMA_frame_task_heap_not_budgeted": true,
+  "native_bridge_session_or_UART_bound": false,
+  "default_no_pins_or_qualifications": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_esp32s3_camera_source.py": "3395a1acaa109b51a3434049be32dd4fe16dc47bc467fc534b196b5205db6a97"
+  }
+}

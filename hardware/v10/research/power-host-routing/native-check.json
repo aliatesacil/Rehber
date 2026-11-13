@@ -1,0 +1,161 @@
+{
+  "status": "PASS_LOCAL_UPPER_BRANCHES_AND_FAULT_WITNESSES_HOST_LAYOUT_STILL_INCOMPLETE",
+  "host_refs": 284,
+  "host_pad_count": 1444,
+  "all_original_footprint_pad_contracts_fields_and_poses_unchanged": true,
+  "source_copper": 704,
+  "dangling_copper_removed": 163,
+  "introduced_nonGND_unanchored_copper_removed": 73,
+  "remaining_original_copper_unchanged": 468,
+  "new_copper": 44,
+  "final_copper": 512,
+  "native_ERC_errors_warnings": [
+    0,
+    4
+  ],
+  "native_whole_DRC": 334,
+  "native_whole_ratsnest": 715,
+  "native_new_copper_DRC_all_track_errors": 0,
+  "new_copper_min_foreign_clearance_mm": 0.2849999999999966,
+  "new_via_min_hole_gap_mm": 0.3220153254455251,
+  "new_copper_min_track_via_keepout_gap_mm": 0.22299999999998477,
+  "all_applicable_board_and_footprint_rule_areas_geometrically_screened": true,
+  "old_pad_groups_NO_splits": true,
+  "local_power_and_return_branches": {
+    "PRE_health_branch": true,
+    "OUT_ferrite_input": true,
+    "PG_local_pullup": true,
+    "port_health_and_RF_ground": true
+  },
+  "fault_witnesses": [
+    {
+      "removed": "PRE_health_feed",
+      "uid": "3d1a9fab-ab1e-5154-809c-9b63b65909ac",
+      "required_branch_split_detected": true,
+      "fault_board_sha256": "a677d2f9fe0778aed37c4118f97a3e6840ef08f09c6bd4d1cc465cf6c793f46e",
+      "native_ratsnest": 716
+    },
+    {
+      "removed": "power_ground_return",
+      "uid": "46f775c3-512a-59e4-ba49-52d58ca2343e",
+      "required_branch_split_detected": true,
+      "fault_board_sha256": "8fcd2424769cee761a9f68989e0335f90d538b1ff0ade0ff9a21d48922ffd348",
+      "native_ratsnest": 717
+    }
+  ],
+  "unrouted_offbody_MCU_REQ_PG_and_lower_buck_feed_confirmed": true,
+  "branch_pad_groups": {
+    "PRE_3V8": [
+      [
+        "C10.1"
+      ],
+      [
+        "C11.1"
+      ],
+      [
+        "C12.1"
+      ],
+      [
+        "C9.1"
+      ],
+      [
+        "J1901.3",
+        "J2101.1",
+        "J2101.2"
+      ],
+      [
+        "R17.1"
+      ],
+      [
+        "U2.E2"
+      ],
+      [
+        "U2.E3"
+      ]
+    ],
+    "NRF_MAIN_3V8": [
+      [
+        "C15.1"
+      ],
+      [
+        "C16.1"
+      ],
+      [
+        "C901.1"
+      ],
+      [
+        "FB901.1",
+        "J2101.5",
+        "J2101.6"
+      ]
+    ],
+    "NRF_MAIN_REQ": [
+      [
+        "J2101.9"
+      ],
+      [
+        "U201.D8"
+      ]
+    ],
+    "NRF_MAIN_PG": [
+      [
+        "J2101.11",
+        "R13.1"
+      ],
+      [
+        "U201.B6"
+      ]
+    ]
+  },
+  "schematic_XML_pin_contracts_and_fields_unchanged": true,
+  "all_source_keepouts_zone_outlines_and_board_edges_unchanged": true,
+  "new_copper_body_XY_bounds_mm": [
+    [
+      23.849999999999994,
+      2.75
+    ],
+    [
+      42.39999770556574,
+      21.651997710175536
+    ]
+  ],
+  "unrouted_endpoint_body_XY_mm": {
+    "U201.D8": [
+      77.69999999999999,
+      3.4803849999999983
+    ],
+    "U201.B6": [
+      77.30000000000001,
+      2.7875650000000007
+    ],
+    "U2.E2": [
+      9.581000000000003,
+      35.042
+    ]
+  },
+  "main_hardware_and_full_enclosure_NOT_qualified": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "native_target_sha256": "f3f9771d488afb25c2d3714716fb0482289d1795b37989a944ab00dff2202224",
+  "canonical_footprints_conductors_zone_outlines_sha256": "6cbdfe3121f66bb304b998c069ccef23db7fccd5a85a9eba167345c21f0f2ad9",
+  "source_sha256": {
+    "scripts/check_power_host_upper_branches.py": "cc4d75a96cdaab3f3d2bddae845099194f92e88605b3503c60970b86abac958b",
+    "scripts/check_merged_power_host.py": "97de116782dbfc9a00d5ef3d763921ee7a48b77d37c00af7b9145f0ddfd164ae",
+    "hardware/v10/research/merged-power-host/host/netlist.xml": "ad0a334835d5bf4f84fe24be8644244997fc9213e0022ff4389ac5cfee1f9b01",
+    "scripts/power_host_native_utils.py": "6cc9962809c7906fd6d6fe6f0f10fd353519505f34284e3c71f0fc2c56fe4f72",
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_pcb": "1c3a935c64e4a0a7c7793c63ce1a7b9bfaea24b23471a05b522b9be93f5688ae",
+    "hardware/v10/research/power-host-routing/host/rehber-v46-power-host.kicad_pcb": "f3f9771d488afb25c2d3714716fb0482289d1795b37989a944ab00dff2202224",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/power-host-routing/host/rehber-v46-power-host.kicad_pro": "2ed25dd2dfbcf59ff1edfb46705652d3c256086b5bf75bdd57a2e0b605600a1d",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/power-host-routing/host/rehber-v46-power-host.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/power-host-routing/host/netlist.xml": "6d7a45f7bc8ecdacdb3cae89452d22fd1c0edab21ebcfa974245efa036c13e58",
+    "hardware/v10/research/power-host-routing/host/erc.json": "6cee0239c6ad610fd3ad9981f76164f3787c1a08d99e96e29165c72570e6f887",
+    "hardware/v10/research/power-host-routing/cleanup-check.json": "fe16516f935c1d75f978ef49f5890d60de0541921643b40ce9350d616d2b2e89",
+    "hardware/v10/research/power-host-routing/orphan-check.json": "c665990e4a534b834eb1154b4788f1f95623661194b4fba65d3c20587a1191f9",
+    "hardware/v10/research/power-host-routing/routing-check.json": "60c4ba383252462fa34d27efd2511ce83f71b320bdb69fce88f7e048e101f19f",
+    "hardware/v10/research/power-host-routing/upper-final-drc.json": "352702c7178d1999b753d42bf86db6f16c9dcdb84d8b7f084ee7b18ac8258fe4",
+    "hardware/v10/research/power-host-routing/upper-attempt-all-tracks.json": "744aaf87d3eb38b0ac1d050a61f6c02536956d63604f53a5c2ea1f5e479dcfcf"
+  }
+}

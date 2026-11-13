@@ -1,0 +1,179 @@
+{
+  "status": "THREE_NATIVE_PARTS_PLACED_ON_F_FOR_FLEX_CLEARANCE_NOT_COMPLETE_HOST",
+  "poses": {
+    "U101": {
+      "before_XY_mm": [
+        25.382000000000005,
+        21.983999999999995
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        25.482,
+        21.984
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 180.0
+    },
+    "R403": {
+      "before_XY_mm": [
+        30.745000000000005,
+        20.325000000000003
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        27.4,
+        22.5
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 90.0
+    },
+    "C23": {
+      "before_XY_mm": [
+        24.735,
+        20.814999999999998
+      ],
+      "before_side": "F.Cu",
+      "after_XY_mm": [
+        33.4,
+        23.0
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 90.0
+    }
+  },
+  "all281_other_footprint_blocks_exact": true,
+  "all545_source_copper_exact": true,
+  "assigned_physical_pad_group_splits": {},
+  "selected_DRC": [
+    {
+      "description": "Items shorting two nets (nets ADC_NRF_VDD and BAT_PACK)",
+      "items": [
+        {
+          "description": "Pad 1 [ADC_NRF_VDD] of C23 on F.Cu",
+          "pos": {
+            "x": 133.4,
+            "y": 123.48
+          },
+          "uuid": "9f7d85d5-4d30-4776-9c48-b30e9d2c5809"
+        },
+        {
+          "description": "Pad 1 [BAT_PACK] of J2 on F.Cu",
+          "pos": {
+            "x": 132.807765,
+            "y": 123.375
+          },
+          "uuid": "4a132289-f1e5-4831-8a32-9f6c8092763d"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Items shorting two nets (nets GND and BAT_PACK)",
+      "items": [
+        {
+          "description": "Pad 2 [GND] of C23 on F.Cu",
+          "pos": {
+            "x": 133.4,
+            "y": 122.52
+          },
+          "uuid": "2a7269f4-c6cf-4076-8692-42e911a4af18"
+        },
+        {
+          "description": "Pad 1 [BAT_PACK] of J2 on F.Cu",
+          "pos": {
+            "x": 132.807765,
+            "y": 123.375
+          },
+          "uuid": "4a132289-f1e5-4831-8a32-9f6c8092763d"
+        }
+      ],
+      "severity": "error",
+      "type": "shorting_items"
+    },
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint C23",
+          "pos": {
+            "x": 133.4,
+            "y": 123.0
+          },
+          "uuid": "8a5b9248-54c0-4751-a8ef-da492ddb3a84"
+        },
+        {
+          "description": "Footprint J2",
+          "pos": {
+            "x": 128.807765,
+            "y": 123.675
+          },
+          "uuid": "8bc16cbf-753f-41a5-bc5b-e8c92775e9b4"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    },
+    {
+      "description": "Front solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad 1 [ADC_NRF_VDD] of C23 on F.Cu",
+          "pos": {
+            "x": 133.4,
+            "y": 123.48
+          },
+          "uuid": "9f7d85d5-4d30-4776-9c48-b30e9d2c5809"
+        },
+        {
+          "description": "Pad 1 [BAT_PACK] of J2 on F.Cu",
+          "pos": {
+            "x": 132.807765,
+            "y": 123.375
+          },
+          "uuid": "4a132289-f1e5-4831-8a32-9f6c8092763d"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    },
+    {
+      "description": "Front solder mask aperture bridges items with different nets",
+      "items": [
+        {
+          "description": "Pad 2 [GND] of C23 on F.Cu",
+          "pos": {
+            "x": 133.4,
+            "y": 122.52
+          },
+          "uuid": "2a7269f4-c6cf-4076-8692-42e911a4af18"
+        },
+        {
+          "description": "Pad 1 [BAT_PACK] of J2 on F.Cu",
+          "pos": {
+            "x": 132.807765,
+            "y": 123.375
+          },
+          "uuid": "4a132289-f1e5-4831-8a32-9f6c8092763d"
+        }
+      ],
+      "severity": "error",
+      "type": "solder_mask_bridge"
+    }
+  ],
+  "native_whole_DRC_ratsnest": [
+    341,
+    705
+  ],
+  "schematic_parity": 0,
+  "source_sha256": {
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "be7f55ff477f6cfd0d0d15d11dea3dbb1e04da7a8e81678dc20450faf298cb8a",
+    "hardware/v10/research/upper-flex-clearance/native-all-tracks.json": "1fc69571397ed13058027fb20ca20500ed6ea00651dc2c719327dab5492d2cee",
+    "hardware/v10/research/upper-flex-clearance/host/netlist.xml": "f30fd04452635c6cfb73a5768b29d0729b016b732311f11b9aee2fa7d7f4d5d2",
+    "hardware/v10/research/upper-flex-clearance/host/erc.json": "3152b9d593cf68b6b6e70b2c38c2ce7368751cb170873e700bbc95d87a7edfd3",
+    "scripts/place_upper_flex_clearance_v53.py": "c4cf239474c9d988305d995a1ca17e890154ba887be2aca219d86ca520aaaf6b"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

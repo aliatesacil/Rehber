@@ -1,0 +1,46 @@
+{
+  "scope": "Candidate package and circuit review; not a qualified charge circuit",
+  "sources": [
+    {
+      "part": "Q1 Nexperia2N7002",
+      "url": "https://assets.nexperia.com/documents/data-sheet/2N7002.pdf",
+      "revision": "Rev7,2011-09-08,Nexperia2017 copyright",
+      "pin_map": {
+        "1": "gate",
+        "2": "source",
+        "3": "drain"
+      },
+      "max_lead_body_envelope_mm": [
+        2.5,
+        3.0,
+        1.1
+      ],
+      "pages": "1 pinning;5 characteristics;8 package;9 reflow land",
+      "qualification_gap": "RDSon characterized at4.5/10V,not guaranteed at3.3V; temperature/leakage/CE-low and reset behavior unresolved;generic KiCad footprint unqualified"
+    },
+    {
+      "part": "R6 ERJ2RKF1000X",
+      "url": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1000X",
+      "resistance_ohm": 100,
+      "tolerance_pct": 1
+    },
+    {
+      "part": "R7/R206 ERJ2RKF1003X",
+      "url": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1003X",
+      "resistance_ohm": 100000,
+      "tolerance_pct": 1
+    },
+    {
+      "part": "ERJ2R mechanical envelope",
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf",
+      "max_body_mm": [
+        1.05,
+        0.55,
+        0.4
+      ]
+    }
+  ],
+  "solder_height_assumption_mm": 0.2,
+  "R5": "DNP;hypothetical0402 envelope only; no bridge population authorized by electrical qualification",
+  "physical_test": false
+}

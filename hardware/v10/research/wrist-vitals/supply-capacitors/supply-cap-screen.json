@@ -1,0 +1,65 @@
+{
+  "status": "CONDITIONAL_PLANNING_ONLY",
+  "all_18_health_caps_nominal_rail_grouping_uF": {
+    "PPG_VREF": {
+      "C1505": 1
+    },
+    "PPG_1V8": {
+      "C1511": 1,
+      "C1512": 1,
+      "C1521": 2.2,
+      "C1502": 10,
+      "C1501": 0.09999999999999999,
+      "C1503": 0.09999999999999999,
+      "C1515": 0.09999999999999999,
+      "C1517": 0.09999999999999999
+    },
+    "HUB_VCORE_BYPASS": {
+      "C1513": 1
+    },
+    "PRE_3V8": {
+      "C1522": 1
+    },
+    "MCU_3V3": {
+      "C1520": 4.7,
+      "C1516": 0.09999999999999999,
+      "C1518": 0.09999999999999999,
+      "C1519": 0.09999999999999999
+    },
+    "PPG_VLED": {
+      "C1504": 10,
+      "C1523": 0.09999999999999999
+    },
+    "HUB_RSTN_FILTERED": {
+      "C1514": 0.09999999999999999
+    }
+  },
+  "PPG_1V8_total_nominal_uF": 14.6,
+  "LDO_datasheet_effective_output_max_uF": 200,
+  "nominal_total_below_max_does_not_prove_dynamic_or_startup_behavior": true,
+  "prior_2u2_16V_output_curve_source": "hardware/v10/research/camera-ldo-caps/sources.json",
+  "prior_output_reference_at2V_uF": [
+    1.2,
+    1.5
+  ],
+  "assumed_factors": {
+    "tolerance": 0.9,
+    "temperature": 0.85,
+    "extra_aging_project_assumption": 0.9
+  },
+  "conditional_output_after_factors_uF": [
+    0.8261999999999999,
+    1.03275
+  ],
+  "output_effective_min_requirement_uF": 0.47,
+  "project_screen_target_uF": 0.5,
+  "input_new_nominal_uF": 4.7,
+  "input_old_nominal_uF": 2.2,
+  "required_input_bias_retention_fraction_for_0_47uF_under_assumptions": 0.14524328249818444,
+  "required_input_bias_retention_fraction_for_0_50uF_under_assumptions": 0.1545141303172175,
+  "new_input_actual_bias_retention_unmeasured": true,
+  "manufacturer_joint_guarantee_available": false,
+  "effective_C_ESR_loop_stability_input_inrush_loadsteps_startup_and_runtime_qualified": false,
+  "physical_test": false,
+  "goal_complete": false
+}

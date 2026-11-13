@@ -1,0 +1,67 @@
+{
+  "footprints": 7,
+  "omitted_physical_parts": 231,
+  "tracks": 0,
+  "native_courtyard_checks": 7,
+  "native_pad_items_checked": 301,
+  "numbered_copper_pad_net_checks": 158,
+  "native_functional_pairs": [
+    {
+      "from": "U901:14",
+      "to": "C904:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1621
+    },
+    {
+      "from": "U907:10",
+      "to": "C925:1",
+      "net": "GNSS_LNA_OUT",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1427
+    },
+    {
+      "from": "C925:2",
+      "to": "U901:42",
+      "net": "GPS_RF_50R",
+      "max_L1_um": 4000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3100
+    },
+    {
+      "from": "U901:35",
+      "to": "R919:1",
+      "net": "LTE_RF_50R",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3269
+    },
+    {
+      "from": "R919:2",
+      "to": "J902:1",
+      "net": "LTE_ANT",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2498
+    }
+  ],
+  "full_fit_proven": false,
+  "camera_mating_verified": false,
+  "full_cable_path_verified": false,
+  "production_ready": false,
+  "scope": "Seven actual parts only; 231 other parts omitted from this diagnostic. Full238part candidate remains unchanged and unrouted. No physical cable path is implied by this witness.",
+  "source_sha256": {
+    "hardware/v10/research/molex-camera-candidate/rehber-molex-camera.kicad_pcb": "b7d1d3b80280971e162e39edc85eb9d59ec79678e7b9fa47c8bd4074136d06c8",
+    "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
+    "hardware/v10/research/molex-camera-candidate/reports/search-core.json": "f53111a3b5194045f420c8c7a781eec11faec4054aa8e81b99ea333efd433234",
+    "hardware/v10/research/molex-camera-candidate/camera-core-diagnostic.kicad_pcb": "a3ae991f92e54d16d2e4248845e2c425c3889452d10a72d3b27735e36be1183d",
+    "scripts/build_v11_molex_core.py": "ac8f2b5d1f1315b8109797c0fab511ae33fcba0a27a4d906f0d0ac6d2001c70c"
+  }
+}

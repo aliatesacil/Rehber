@@ -1,0 +1,17 @@
+{
+  "protocol": "UBX NAV-PVT; class0x01/id0x07,92-byte payload; zero-payload poll",
+  "protocol_source": "https://content.u-blox.com/sites/default/files/u-blox-M10-SPG-5.10_InterfaceDescription_UBX-21035062.pdf",
+  "protocol_revision": "UBX-21035062 R03, section3.15.11, pages98-100",
+  "default_UART_source": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_IntegrationManual_UBX-21028173.pdf",
+  "UART_assumption": "factory-default38400/8N1 with UBX input enabled; saved settings not overwritten",
+  "project_policy_not_manufacturer_guarantees": {
+    "max_age_ms": 2500,
+    "max_horizontal_accuracy_estimate_mm": 10000,
+    "min_satellites": 4,
+    "accepted_fix_type": 3,
+    "required_advancing_epochs": 2,
+    "max_loop_gap_before_discard_ms": 200,
+    "max_backlog_bytes": 256
+  },
+  "scope": "Protocol checks and target compilation; no physical fix, navigation, spoofing resistance or RF validation"
+}

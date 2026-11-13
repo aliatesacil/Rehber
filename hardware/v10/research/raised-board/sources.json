@@ -1,0 +1,84 @@
+{
+  "review_date": "2026-10-03",
+  "scope": "Manufacturer catalog rows; cell specifications, not qualified protected packs",
+  "cells": [
+    {
+      "mpn": "PD402035H20",
+      "manufacturer": "Padre",
+      "capacity_mAh": 180,
+      "nominal_V": 3.7,
+      "continuous_C": 20,
+      "nominal_TWL_mm": [
+        4.0,
+        20,
+        35
+      ],
+      "published_plus_tolerance_TWL_mm": [
+        0.2,
+        0.5,
+        0.5
+      ],
+      "source": "https://www.pdbattery.com/high-rate-rc-lipo-battery-cell-list.html",
+      "locator": "row48; table header gives thickness \u00b10.20,width/length \u00b10.50"
+    },
+    {
+      "mpn": "Liter-4125035",
+      "manufacturer": "Shenzhen BIHUADE",
+      "capacity_mAh": 250,
+      "nominal_V": 3.7,
+      "continuous_C": 20,
+      "nominal_TWL_mm": [
+        4.1,
+        25,
+        35
+      ],
+      "published_plus_tolerance_TWL_mm": null,
+      "source": "https://www.akkus-battery.com/index.php?c=category&id=10",
+      "locator": "2.1\u20134.9mm table; exact250mAh20C row"
+    },
+    {
+      "mpn": "Liter-4124042",
+      "manufacturer": "Shenzhen BIHUADE",
+      "capacity_mAh": 320,
+      "nominal_V": 3.7,
+      "continuous_C": 20,
+      "nominal_TWL_mm": [
+        4.1,
+        24,
+        42
+      ],
+      "published_plus_tolerance_TWL_mm": null,
+      "source": "https://www.akkus-battery.com/index.php?c=category&id=10",
+      "locator": "2.1\u20134.9mm table; exact320mAh20C row"
+    }
+  ],
+  "limits": [
+    "Dimensions are read from table columns, never decoded from part numbers.",
+    "Charge termination,current,PCM/NTC,tab and insulation geometry,mass,swelling and loaded voltage curves are not qualified.",
+    "Generic catalog certifications do not prove certification for these exact variants.",
+    "No purchase,contact or active substitution has occurred."
+  ],
+  "modem": {
+    "mpn": "EG800Q-EU",
+    "source": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "pdf_sha256": "9a1aafa19d84d9c311b4ff465cd781024f017aa2a783d1f0222489683da31afc",
+    "revision": "1.1",
+    "drawing_printed_page": 56,
+    "drawing_PDF_page_1based": 57,
+    "nominal_LWH_mm": [
+      17.7,
+      15.8,
+      2.4
+    ],
+    "plus_tolerance_LWH_mm": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "drawing_visually_checked": true,
+    "assembly_clearance_mm": 3,
+    "assembly_guidance_printed_page": 58,
+    "assembly_guidance_scope": "Other motherboard components; soldering quality and maintenance. Extension to removable battery is a conservative study assumption, not an explicit battery rule.",
+    "assumed_solder_height_mm": 0.15
+  }
+}

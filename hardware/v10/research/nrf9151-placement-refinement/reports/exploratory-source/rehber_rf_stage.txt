@@ -1,0 +1,28 @@
+from pathlib import Path
+import json,sys,copy,hashlib,time
+R=Path('/home/garipadam/Desktop/tübitak');sys.path.insert(0,str(R/'scripts'))
+from nrf_placement_solver import solve_subset
+from nrf_placement_audit import audit
+BASE=R/'hardware/v10/research/nrf9151-placement/relocated-stop';OUT=R/'hardware/v10/research/nrf9151-placement-refinement'
+p=json.loads((BASE/'problem.json').read_text());hint=json.loads((BASE/'initial-hint.json').read_text());s={'U901'}
+while True:
+ n=set(s)
+ for a in p['functional_pairs']:
+  f=p['functional_points'][a['from']].get('entry');t=p['functional_points'][a['to']].get('entry')
+  if a.get('same_face',True) and (f in s or t in s):n|={f,t}
+ if n==s:break
+ s=n
+s|={'J701','SW201','SW202'}
+q=copy.deepcopy(p);q['entries']=[e for e in p['entries'] if e['ref'] in s]
+q['functional_points']={k:v for k,v in p['functional_points'].items() if v.get('entry') in s or 'fixed_um' in v}
+q['functional_pairs']=[a for a in p['functional_pairs'] if a['from'] in q['functional_points'] and a['to'] in q['functional_points']]
+q['functional_gaps']=[a for a in p['functional_gaps'] if set(a['entries'])<=s]
+q['hard_nonoverlap_pairs']=[a for a in p['hard_nonoverlap_pairs'] if set(a)<=s];q['functional_clusters']=[]
+poses={a['ref']:a for a in hint['placements'] if a['ref'] in s}
+result,rec=solve_subset(q,poses,s,seconds=60,symmetry=True,compact=True,fixed_intervals=True)
+rec['scope']='Necessary RF23-entry closure plus camera connector and2fixed controls,26entries; other159entries omitted, not full-board search.'
+rec['problem']=q;rec['source_problem_sha256']=hashlib.sha256((BASE/'problem.json').read_bytes()).hexdigest()
+if result:rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+rec['full_fit_proven']=False
+(OUT/'reports/rf-stage.json').write_text(json.dumps(rec,indent=2)+'\n')
+print(rec['status'],'26critical entries',rec.get('wall_seconds'))

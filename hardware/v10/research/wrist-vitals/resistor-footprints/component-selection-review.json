@@ -1,0 +1,62 @@
+{
+  "status": "CAPACITOR_AND_CRYSTAL_SELECTION_UNQUALIFIED",
+  "candidate_review_date": "2026-10-23",
+  "capacitors": [
+    {
+      "part": "GRM155R60J105KE19",
+      "decision": "do_not_select_for_new_design",
+      "reason": "Official SimSurfing search lists to be discontinued; max thickness0.55 also exceeds0.49 upperallocation",
+      "url": "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM155R60J105KE19J%22%5D&partnumbers=%5B%22GRM155R60J105KE19%22%5D&rgear=jomoqke&rgearinfo=at"
+    },
+    {
+      "part": "GRM153R60J105ME15",
+      "decision": "candidate_only",
+      "nominal_uF": 1,
+      "rated_V": 6.3,
+      "dielectric": "X5R",
+      "tolerance": 0.2,
+      "height_max_mm": 0.33,
+      "reason": "Promising low profile; effective C/DC-bias/aging/approval sheet and latest ordering status still require checking",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2506.ashx?cvid=20250805040419000000&la=en-us"
+    },
+    {
+      "part": "GRM155R60J106ME47",
+      "decision": "candidate_only",
+      "nominal_uF": 10,
+      "rated_V": 6.3,
+      "height_max_mm": 0.5,
+      "reason": "Above0.49 upperallocation. LED rail DC bias/inrush and effective bypass values not qualified",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ko-kr"
+    },
+    {
+      "part": "GRM155R71C104KA88",
+      "decision": "candidate_only",
+      "nominal_uF": 0.1,
+      "rated_V": 16,
+      "height_max_mm": 0.55,
+      "reason": "Above0.49 upperallocation; lower profile alternative needed for upperbank. RC tolerance still provisional",
+      "url": "https://www.murata.com/en-global/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM155R71C104KA88%23"
+    }
+  ],
+  "crystal": {
+    "candidate_family": "FC2012AN",
+    "decision": "no_exact_SKU_selected",
+    "reason": "Brief lists standardCL7/9/12.5pF;hubrequires6pF,ESR<90k,C0<2pF. TypicalC0=1.6pF is not a max guarantee. Custom6pF and source approval would be needed;do not substitute7pF silently",
+    "height_max_mm": 0.6,
+    "url": "https://download.epsondevice.com/td/pdf/brief/FC2012AN_en.pdf",
+    "hub_requirement_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX32664.pdf"
+  },
+  "LDO_capacitors": {
+    "refs": [
+      "C1520",
+      "C1521"
+    ],
+    "nominal_uF": 2.2,
+    "required_effective_min_uF": 0.47,
+    "effective_capacity_guaranteed": false,
+    "reason": "Nominal capacitance alone does not prove required effective capacitance under bias,temperature,tolerance,aging."
+  },
+  "no_capacitor_or_crystal_footprint_added_this_stage": true,
+  "physical_measurements": false,
+  "goal_complete": false
+}

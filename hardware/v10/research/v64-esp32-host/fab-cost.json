@@ -1,0 +1,176 @@
+{
+ "status": "V64_FAB_COST",
+ "board_ready_to_order": false,
+ "blocking": [
+  "no copper routing: 0 tracks, 247 unconnected",
+  "TMC2300 (U6) pads unassigned (pin table not verified)",
+  "ESP32-S3 QFN56 pin table and TPS7A02 pinout marked REVIEW",
+  "0.6 mm 4-layer not in JLC stackups: use 0.8 mm (CAD height check needed) or ask JLC"
+ ],
+ "parts_per_board": [
+  {
+   "ref": "U1",
+   "part": "ESP32-S3FH4R2",
+   "qty": 1,
+   "usd": 3.99,
+   "basis": "quote: LCSC C3013940"
+  },
+  {
+   "ref": "Y1",
+   "part": "40 MHz crystal 2016",
+   "qty": 1,
+   "usd": 0.25,
+   "basis": "est"
+  },
+  {
+   "ref": "AE1",
+   "part": "Johanson 2450AT18A100",
+   "qty": 1,
+   "usd": 0.6,
+   "basis": "est"
+  },
+  {
+   "ref": "U2",
+   "part": "nRF9151-LACA-R7",
+   "qty": 1,
+   "usd": 20.65,
+   "basis": "quote: findchips qty 1; DigiKey EU 17.43 EUR"
+  },
+  {
+   "ref": "U3",
+   "part": "ST4SIM-200M eSIM (MFF2)",
+   "qty": 1,
+   "usd": 3.0,
+   "basis": "est; stock risk (v65)"
+  },
+  {
+   "ref": "U6",
+   "part": "TMC2300-LA",
+   "qty": 1,
+   "usd": 3.42,
+   "basis": "quote: DigiKey"
+  },
+  {
+   "ref": "U7",
+   "part": "TMAG5273A1",
+   "qty": 1,
+   "usd": 0.64,
+   "basis": "quote: LCSC C3716049"
+  },
+  {
+   "ref": "U8",
+   "part": "LIS2DW12",
+   "qty": 1,
+   "usd": 1.5,
+   "basis": "est: DigiKey (LCSC C189624 0.36 but no stock)"
+  },
+  {
+   "ref": "U9",
+   "part": "MAX98357AEWL+T",
+   "qty": 1,
+   "usd": 0.5,
+   "basis": "quote: LCSC C2682619 (WLP)"
+  },
+  {
+   "ref": "U4,U5",
+   "part": "TPS7A02 X2SON (2.8 V, 1.5 V)",
+   "qty": 2,
+   "usd": 0.5,
+   "basis": "est"
+  },
+  {
+   "ref": "J2,J3",
+   "part": "MHF4 u.FL receptacle",
+   "qty": 2,
+   "usd": 0.4,
+   "basis": "est"
+  },
+  {
+   "ref": "J4",
+   "part": "Molex 503480-2400 24p FPC",
+   "qty": 1,
+   "usd": 1.2,
+   "basis": "est"
+  },
+  {
+   "ref": "LS1",
+   "part": "PUI AS01208MS-SC12-WP-R speaker",
+   "qty": 1,
+   "usd": 5.9,
+   "basis": "quote range 5.41-6.34 (v65)"
+  },
+  {
+   "ref": "Q1",
+   "part": "N-MOSFET SOT-883",
+   "qty": 1,
+   "usd": 0.1,
+   "basis": "est"
+  },
+  {
+   "ref": "D1",
+   "part": "Schottky 0402",
+   "qty": 1,
+   "usd": 0.05,
+   "basis": "est"
+  }
+ ],
+ "parts_per_board_usd": 43.6,
+ "passives": {
+  "item": "~45 R/C (15 values), minimum cut-tape lots, shared by the order",
+  "usd": 6.0,
+  "basis": "est (v66)"
+ },
+ "fab": [
+  {
+   "item": "6-layer 0.8 mm, ENIG, free via-in-pad (WLP/LGA escape), 5 pcs, JLC",
+   "usd": 30.0,
+   "basis": "est: JLC lists 4-layer stackups 0.8-2.0 mm; 0.6 mm not offered; 4-layer via-in-pad is a paid option"
+  },
+  {
+   "item": "stencil",
+   "usd": 7.0,
+   "basis": "est"
+  }
+ ],
+ "pcba": [
+  {
+   "item": "JLC standard PCBA setup/engineering",
+   "usd": 25.0,
+   "basis": "est"
+  },
+  {
+   "item": "extended-part fees (~12 types x 3 USD)",
+   "usd": 36.0,
+   "basis": "est"
+  },
+  {
+   "item": "joint fee (~1100 joints/board)",
+   "usd": 3.74,
+   "basis": "est: 0.0017 USD/joint"
+  },
+  {
+   "item": "X-ray / BGA-LGA handling allowance",
+   "usd": 10.0,
+   "basis": "est"
+  }
+ ],
+ "order": {
+  "bare_boards": 5,
+  "assembled": 2,
+  "parts_usd": 93.2,
+  "fab_usd": 37.0,
+  "pcba_usd": 74.74,
+  "shipping_usd": 25.0,
+  "customs_usd": 17.0,
+  "total_usd_ex_vat": 246.94,
+  "total_try_ex_vat": 12332,
+  "total_try_with_vat": 14799
+ },
+ "per_assembled_board": {
+  "usd_ex_vat": 123.47,
+  "try_ex_vat": 6166,
+  "try_with_vat": 7399
+ },
+ "fx_USD_TRY": 49.94,
+ "physical_test": false
+}

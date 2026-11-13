@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Independent native ARM ELF/HEX/BIN and real-source host test checks."""
+from pathlib import Path
+import hashlib,json,struct,subprocess,os,re
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-nrf-host';F=R/'firmware/stm32/RehberU575NrfHost';D=R/'release/firmware/stm32u575-nrf-host';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+b=read(O/'target-build-check.json');pins=read(O/'pin-binding-check.json')
+for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
+assert pins['normal_GPIO_bindings']==38 and len(pins['pins'])==39 and pins['hardware_NRST_not_GPIO']
+el=(D/'rehber-u575-nrf-host.elf').read_bytes();raw=(D/'rehber-u575-nrf-host.bin').read_bytes();assert el[:7]==b'\x7fELF\x01\x01\x01'
+v=struct.unpack_from('<HHIIIIIHHHHHH',el,16);typ,machine,version,entry,phoff,shoff,flags,ehsize,phsize,phnum,*_=v
+assert typ==2 and machine==40 and flags&0x400 and entry&1 and phsize==32
+flash={};RAM_sizes=[]
+for i in range(phnum):
+ pt,off,va,pa,fs,ms,pflags,align=struct.unpack_from('<IIIIIIII',el,phoff+i*phsize)
+ if pt!=1:continue
+ if 0x20000000<=va<0x20030000:assert va+ms<=0x20030000;RAM_sizes.append(ms)
+ for j,byte in enumerate(el[off:off+fs]):
+  assert 0x08000000<=pa+j<0x08200000;assert pa+j not in flash;flash[pa+j]=byte
+assert flash and len(raw)==b['binary_bytes']
+assert all(raw[k-0x08000000]==v for k,v in flash.items()) and max(flash)+1==0x08000000+len(raw)
+sp,reset=struct.unpack_from('<II',raw);assert sp==0x20030000 and reset==entry
+syms={q.split()[2]:int(q.split()[0],16) for q in (O/'symbols.txt').read_text().splitlines() if len(q.split())==3}
+for name in ['Reset_Handler','SystemInit','Rehber_BoardStartupOff','Rehber_Clock160MHz','SysTick_Handler','HAL_PWREx_ConfigSupply','HAL_PWREx_ControlVoltageScaling','HAL_RCC_OscConfig','HAL_RCC_ClockConfig','Rehber_TransportBegin','Rehber_RailMillivolts','Rehber_UartBegin','Rehber_UartTransmit','Rehber_UartReceive','HAL_I2C_Mem_Read','HAL_I2C_Mem_Write','HAL_ADC_ConfigChannel','HAL_ADCEx_Calibration_Start','HAL_UARTEx_EnableFifoMode','__libc_init_array']:assert name in syms,name
+assert syms['rehber_nrf_host_status']>=0x20000000 and syms['__init_array_end']-syms['__init_array_start']==4
+hexbytes={};upper=0
+for row in (D/'rehber-u575-nrf-host.hex').read_text().splitlines():
+ z=bytes.fromhex(row[1:]);assert row.startswith(':') and sum(z)%256==0 and len(z)==z[0]+5
+ addr=int.from_bytes(z[1:3],'big');kind=z[3]
+ if kind==4:upper=int.from_bytes(z[4:-1],'big')<<16
+ elif kind==0:
+  for i,byte in enumerate(z[4:-1]):assert upper+addr+i not in hexbytes;hexbytes[upper+addr+i]=byte
+ elif kind==1:assert z[0]==0
+ elif kind==5:assert int.from_bytes(z[4:-1],'big')==entry
+ else:raise AssertionError(kind)
+assert hexbytes==flash
+
+assert b'AT+CGMM' in raw and b'AT#RPOS2=' in raw
+assert 0x20000000<=syms['_sdata']<=syms['_edata']<=syms['_sbss']<=syms['_ebss']<0x20030000-4096
+assert syms['_heap_limit']-syms['_heap_start']==1024 and syms['_heap_limit']<=syms['_estack']-3072
+assert syms['_sbrk']!=0 and '_sbrk' in (F/'syscalls.cpp').read_text()
+dis=(O/'disassembly.txt').read_text();startup=dis[dis.index('<Reset_Handler>:'):dis.index('<LoopForever>:')];assert startup.index('<__libc_init_array>')<startup.index('<main>')
+ctor=struct.unpack_from('<I',raw,syms['__init_array_start']-0x08000000)[0];assert ctor==(syms['_GLOBAL__sub_I_SysTick_Handler']|1)
+results={};env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0')
+for label,test,includes in [('integration','u575_nrf_host_test.cpp',[R/'firmware/protocol']),('transport','u575_transport_test.cpp',[R/'tests/u575_transport_stubs']),('heap','u575_heap_test.cpp',[])]:
+ executable='/tmp/rehber-u575-'+label+'-checked'
+ cmd=['g++','-std=c++17','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined',*['-I'+str(p) for p in includes],str(R/'tests'/test),'-o',executable]
+ subprocess.run(cmd,check=True);r=subprocess.run([executable],env=env,capture_output=True,text=True);assert r.returncode==0,(r.stdout,r.stderr)
+ assert r.stdout.startswith('PASS:') and not r.stderr,(r.stdout,r.stderr)
+ (O/(label+'-host-tests.log')).write_text(r.stdout);results[label]=r.stdout.strip()
+assert '4174 host integration/boundary/fault scenarios, 4162 operation-failure positions, 22975 ADC oracle cases' in results['integration']
+assert '56 real transport source scenarios' in results['transport']
+assert '38 heap bounds/overflow/shrink checks' in results['heap']
+files=[Path(__file__),O/'target-build-check.json',O/'pin-binding-check.json',O/'integration-host-tests.log',O/'transport-host-tests.log',O/'symbols.txt',O/'elf.txt',R/'tests/u575_nrf_host_test.cpp',R/'tests/u575_nrf_host_fixture.h',R/'tests/u575_transport_test.cpp',R/'tests/u575_heap_test.cpp',O/'heap-host-tests.log',O/'disassembly.txt',*sorted((R/'tests/u575_transport_stubs').iterdir()),*sorted(F.iterdir()),*sorted(D.iterdir())]
+d=dict(status='NATIVE_ARM_MODEM_GNSS_HOST_AND_REAL_SOURCE_FAULT_TESTS_PASS',machine='EM_ARM',hard_float=True,entry=hex(entry),initial_stack_pointer=hex(sp),flash_binary_bytes=len(raw),ELF_HEX_BIN_flash_bytes_equal=True,
+ initialized_data_bytes=syms['_edata']-syms['_sdata'],zeroed_BSS_bytes=syms['_ebss']-syms['_sbss'],linker_heap_stack_reserve_bytes=4096,SRAM1_budget_bytes=192*1024,CXX_static_constructor_entry_bytes=4,bounded_heap_bytes=1024,minimum_stack_reserve_bytes=3072,heap_boundary_checks=38,
+ functional_pin_nets_matched=39,ordinary_GPIO_bindings=38,transport_source_scenarios=56,integration_scenarios=4174,operation_failure_positions=4162,ADC_oracle_cases=22975,host_test_results=results,
+ host_sanitizers='ASan/UBSan;LeakSanitizer disabled because ptrace sandbox. Integration fixture uses host STL heap; MCU allocation/stack behavior not proven.',
+ regulator='LDO only',requested_Hz=160000000,clock_physically_measured=False,HAL_and_MMIO_mocked=True,flashed=False,complete_firmware=False,physical_test=False,full_fit_proven=False,goal_complete=False,source_sha256={str(p.relative_to(R)):sha(p) for p in files})
+(O/'host-native-check.json').write_text(json.dumps(d,indent=2)+'\n');print('ARM ELF/HEX/BIN PASS,',len(raw),'flash,',d['initialized_data_bytes'],'data,',d['zeroed_BSS_bytes'],'BSS;4174 host+56 BSP cases,22975 ADC oracle;full app/physical fit incomplete.')

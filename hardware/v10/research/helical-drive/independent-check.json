@@ -1,0 +1,48 @@
+{
+  "status": "NATIVE_FACET_REPAIR_ENVELOPE_AND_FROZEN_INPUT_AUDIT",
+  "pilot_checks": 55,
+  "positive_collisions": 0,
+  "unqualified_servo_datum_surface_contacts": 5,
+  "native_tool_sphere_inradii": {
+    "12": {
+      "radius_mm": 0.075,
+      "min_native_facet_distance_mm": 0.06997592139166343,
+      "assumed_lower_bound_mm": 0.0675,
+      "STL_halfspace_rounding_error_mm": 6.281501070681816e-08,
+      "origin_winding_number": 1.0
+    },
+    "16": {
+      "radius_mm": 0.17,
+      "min_native_facet_distance_mm": 0.16352961775957542,
+      "assumed_lower_bound_mm": 0.15300000000000002,
+      "STL_halfspace_rounding_error_mm": 9.132604438799596e-07,
+      "origin_winding_number": 1.0
+    }
+  },
+  "carrier_STL_repair_vertices_moved": 0,
+  "carrier_STL_repair_volume_changed_mm3": 0.0,
+  "carrier_STL_zero_area_faces_remaining": 0,
+  "closed_aggregate_outer_bounds_mm": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      47.0,
+      41.0,
+      9.85
+    ]
+  ],
+  "servo_slider_attachment_force_limiter_retention_and_unpowered_hold_qualified": false,
+  "manufacturing_and_full354_body_fit_qualified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/audit_helical_drive.py": "967e4cb45adfc9c5abbc88f350e4c9e7ee594bdf078894694e54ef2cf53662af",
+    "hardware/v10/research/helical-drive/pilot-check.json": "7c2282b158493a7ac0be961e12a10d2bc04586e068824df624053c7a64077725",
+    "hardware/v10/research/helical-drive/STL-cleanup.json": "276930c725f77cd44f6d434fcf390c859aa5b026e527e62a8a3b668687f85f1a",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v19-collar-flanges/stl/closed_body.stl": "0f8f3a8f9704751312f7f96b4b26947fa73762fee7fb5b3bacbec5515faf85db"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "V57_BELLOWS_PRESSURE_AND_VENT_REQUIREMENT",
+  "envelope_mm3": 18770,
+  "counted_solids_mm3": 13573,
+  "free_air_mm3_estimate": 5197,
+  "free_air_note": "components/FPC/adhesive lumped as 1200 mm3; +/-30 % changes dP by about +/-25 %",
+  "carrier_projected_area_mm2": 317.5,
+  "sealed_no_vent": {
+    "0": {
+      "dV_mm3": 0.0,
+      "dP_kPa": 0.0,
+      "lid_force_N": 0.0
+    },
+    "15": {
+      "dV_mm3": 653.0,
+      "dP_kPa": 11.31,
+      "lid_force_N": 3.59
+    },
+    "30": {
+      "dV_mm3": 1295.9,
+      "dP_kPa": 20.22,
+      "lid_force_N": 6.42
+    },
+    "45": {
+      "dV_mm3": 1911.3,
+      "dP_kPa": 27.24,
+      "lid_force_N": 8.65
+    }
+  },
+  "clutch_target_N": 0.25,
+  "allowed_dP_Pa": 315,
+  "required_vent_airflow_L_per_min_at_7kPa_vs_open_time_s": {
+    "1.0": 2.548,
+    "1.5": 1.699,
+    "2.0": 1.274,
+    "3.0": 0.849
+  },
+  "decision": {
+    "vent": "2 x Gore VE80510 (ePTFE oleophobic, ID 5.5/OD 10.2 mm, 784 ml/min each at 70 mbar), inside the roof over the battery",
+    "combined_ml_min_at_7kPa": 1568,
+    "lid_open_time_s": 1.7,
+    "required_ml_min_at_1p7s": 1499,
+    "note": "Without a vent the lid cannot open against the bellows vacuum; acoustic membrane of LS401 is not counted as a vent"
+  },
+  "dV_is_upper_bound_hull": true,
+  "vendor_part_selected": "Gore VE80510 (IP67 confirmation pending, datasheet footnote 2)",
+  "physical_test": false,
+  "source_sha256": {
+    "scripts/bellows_vent_v57.py": "ddf6f6f678a865ba2301e97c6a3393a8858c49a360e34c62d8bccd1d52b7ac52",
+    "mechanical/v51-host-button-relocation/bellows_volume57.scad": "cd99a48ef11efc18f8070a2ca9e84085aa54b5fa5d9370d032c135e19e82cfce",
+    "hardware/v10/research/v57-decisions/mass-budget.json": "af0d6860c37ef87a61a5c18ff05d12b05c755bae72eb102b352baf33aa940d3e"
+  }
+}

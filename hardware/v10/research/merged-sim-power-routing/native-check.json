@@ -1,0 +1,210 @@
+{
+  "status": "PASS_17_REF_62_PAD_11_FUNCTIONAL_NET_MERGED_CARD_NOT_HOST_INTEGRATION",
+  "native_refs": 17,
+  "original_component_refs": [
+    "C13",
+    "C14",
+    "C17",
+    "C18",
+    "C902",
+    "C908",
+    "C930",
+    "C931",
+    "C932",
+    "C933",
+    "R11",
+    "R12",
+    "R923",
+    "U3",
+    "U910"
+  ],
+  "original_component_pad_UUIDs_and_contracts": 42,
+  "matched_port_pad_UUIDs_and_contracts": 20,
+  "source_values_fields_and_FPIDs_preserved": true,
+  "original3_NC_nets_preserved_and_not_routed": {
+    "unconnected-(U910-SWIO_UNUSED-Pad2)": [
+      [
+        "U910.2"
+      ]
+    ],
+    "unconnected-(U910-NC-Pad4)": [
+      [
+        "U910.4"
+      ]
+    ],
+    "unconnected-(U910-NC-Pad5)": [
+      [
+        "U910.5"
+      ]
+    ]
+  },
+  "native_ERC": 0,
+  "native_DRC": 0,
+  "schematic_parity": 0,
+  "native_unrouted": 0,
+  "native_copper_items": 467,
+  "via_types_native_enum_counts": {
+    "3": 8,
+    "1": 84,
+    "2": 11
+  },
+  "copper_layers": 6,
+  "target_thickness_mm": 0.4,
+  "source_rules_and_netclasses_NOT_relaxed": true,
+  "six_layer_canonical_geometry_sha256": "d2ce7d561b2e445ce197fa2d5deaf513438c4c68b0ff2ed7cf7791a18cacda6c",
+  "functional_pad_groups": {
+    "NRF_MAIN_3V8": [
+      [
+        "C17.1",
+        "C18.1",
+        "C902.1",
+        "J2102.5",
+        "J2102.6",
+        "R11.2",
+        "U3.6"
+      ]
+    ],
+    "GND": [
+      [
+        "C13.2",
+        "C14.2",
+        "C17.2",
+        "C18.2",
+        "C902.2",
+        "C908.2",
+        "C930.2",
+        "C931.2",
+        "C932.2",
+        "C933.2",
+        "J2002.2",
+        "J2002.4",
+        "J2002.6",
+        "J2002.8",
+        "J2102.10",
+        "J2102.12",
+        "J2102.3",
+        "J2102.4",
+        "J2102.7",
+        "J2102.8",
+        "R12.2",
+        "U3.4",
+        "U910.1"
+      ]
+    ],
+    "ESIM_IO": [
+      [
+        "C931.1",
+        "J2002.5",
+        "R923.2",
+        "U910.3"
+      ]
+    ],
+    "ESIM_CLK": [
+      [
+        "C932.1",
+        "J2002.3",
+        "U910.6"
+      ]
+    ],
+    "ESIM_RST": [
+      [
+        "C930.1",
+        "J2002.7",
+        "U910.7"
+      ]
+    ],
+    "SIM_1V8": [
+      [
+        "C908.1",
+        "C933.1",
+        "J2002.1",
+        "R923.1",
+        "U910.8"
+      ]
+    ],
+    "PRE_3V8": [
+      [
+        "C13.1",
+        "J2102.1",
+        "J2102.2",
+        "U3.1",
+        "U3.2"
+      ]
+    ],
+    "NRF_MAIN_PG": [
+      [
+        "J2102.11",
+        "U3.3"
+      ]
+    ],
+    "NRF_MAIN_QOD": [
+      [
+        "R11.1",
+        "U3.5"
+      ]
+    ],
+    "NRF_MAIN_CT": [
+      [
+        "C14.1",
+        "U3.7"
+      ]
+    ],
+    "NRF_MAIN_REQ": [
+      [
+        "J2102.9",
+        "R12.1",
+        "U3.8"
+      ]
+    ]
+  },
+  "fault_witness_remove_C930_inner_stack": {
+    "groups": [
+      [
+        "J2002.7",
+        "U910.7"
+      ],
+      [
+        "C930.1"
+      ]
+    ],
+    "ratsnest": 1,
+    "missing_connection_detected": true
+  },
+  "physical_component_placements_equal_4layer_unrouted_MCAD_input": true,
+  "parent_mechanical_source_hashes_verified": true,
+  "native_via_span_counts": {
+    "F.Cu/In1.Cu/In2.Cu/In3.Cu/In4.Cu/B.Cu": 8,
+    "F.Cu/In1.Cu": 31,
+    "In1.Cu/In2.Cu": 22,
+    "In2.Cu/In3.Cu": 11,
+    "In3.Cu/In4.Cu": 12,
+    "In4.Cu/B.Cu": 19
+  },
+  "microvia_paste_overlap_filled_capped_lamination_current_RF_NOT_qualified": true,
+  "new_B_side_port_flex_and_main_host_migration_NOT_done": true,
+  "prototype_NOT_added_to_system_reference_count": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_merged_sim_power_v44_native.py": "621c25098e71667dd0a9e8a8e6d8059f472b99f0d2d75beba7b2f78e19054408",
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "scripts/solve_merged_sim_power_placement.py": "2a43cd5a56dcc075e7365ac6b0084372e49151ff2ea9c27d4fa6d8b7e354b0bc",
+    "scripts/build_merged_sim_power_schematic.py": "af55b1bd8bad2e914b8fe15a4f021632c5503d5b8e60d5f75b8d4cd5fbd54db8",
+    "scripts/route_merged_sim_power_v44.py": "7ca13d3bf77e39ae4b7d7a29b1cc6bfc748e31712407189c33f761d1c4087425",
+    "scripts/finish_merged_sim_power_v44.py": "c6dd05703645f00baf0ee45bffc10c8fff1a9dd19e1f294c055dfa80583dc974",
+    "hardware/v10/research/merged-sim-power-routing/cleanup-check.json": "0e66cdbfca39e348b1dbb84e07fde85ed54044cd5b647c37ca12cc3d3789e4a7",
+    "hardware/v10/research/vertical-esim/card/rehber-vertical-esim.kicad_pcb": "bd78c14b9acac55defba9340a81435dc5b1b03e5f75c547908344eeba2ac17a3",
+    "hardware/v10/research/power-blade-prototype/card/rehber-power-blade.kicad_pcb": "c9bc5ab80f3e4dfa588fd7d9f06a47c46c5d2c4b1a952dfb207b32f04d44f99a",
+    "hardware/v10/research/vertical-esim/card/netlist.xml": "768ccfdcb1b4c5c5b910b8a40a2e66b417a08e5aee6f15b6280d3e312e07fa6a",
+    "hardware/v10/research/power-blade-prototype/card/netlist.xml": "ced54e04be7d25280712867120432bba4b3f050ccd5d48199ea410cbc9823ea5",
+    "hardware/v10/research/merged-sim-power-routing/card/unrouted.kicad_pcb": "93d17c55d0ce3e43cfa05f99ac4601fdbd3ab45619c712b291dfeaa99259410b",
+    "hardware/v10/research/merged-sim-power-routing/card/rehber-merged-sim-power-routing.kicad_pcb": "fb7e55985438f8acabf433aa1393a0eb7a4f448c4cec44a661979f39bc43506e",
+    "hardware/v10/research/merged-sim-power-routing/card/netlist.xml": "3a84d7963b77f56a13428eaccde48988529370e71c3d9d81119c631c2557c6ea",
+    "hardware/v10/research/merged-sim-power-routing/card/erc.json": "6a1bc38001c7b23a3c0809cb99aab15cdac95f30e4c928c2dc88448f63cb3aee",
+    "hardware/v10/research/merged-sim-power-routing/card/drc.json": "0479041e79fb24c228767fa80977a6ca6b3270981c46be78e6299422996ab475",
+    "hardware/v10/research/merged-sim-power-placement/placement-solution.json": "4b4b00c53db36fbb9b17395e57d02f16685314ca5f1b9c9fbb37f429193ba703",
+    "hardware/v10/research/merged-sim-power-placement/schematic-build.json": "a83f641dd284514f7b8bd91b8c0e26bf7eb268120e8a486749f884ec8a8ee1b1",
+    "hardware/v10/research/merged-sim-power-routing/build-check.json": "a1f202c0ba3ef52b4c8e696091e35ac8c6af605f11eb5518f0b08857d4d2a589",
+    "hardware/v10/research/merged-sim-power-routing/route-check.json": "e0adb2716f3da09f82408f38a6c974a005a06b97ab32355c36bdecde3c49b47e"
+  }
+}

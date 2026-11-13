@@ -1,0 +1,68 @@
+{
+  "status": "THIN_FERRITE_SEVEN_SCOPED_PROBES_PASS_UNCUT_FLOOR_RETAINED",
+  "reference_upper_body_mm": [
+    1.75,
+    0.95,
+    0.65
+  ],
+  "project_solder_height_mm": 0.15,
+  "project_XY_allowance_mm": 0.04,
+  "ferrite_bottom_Z_mm": 1.16,
+  "nominal_case_floor_Z_mm": 1.0,
+  "project_floor_Z_allowance_mm": 0.04,
+  "project_pocket_XY_allowance_mm": 0.04,
+  "conditional_ferrite_floor_gap_mm": 0.12,
+  "original_floor_and_steel_bond_geometries_retained": true,
+  "v36_local_relief_NOT_used": true,
+  "nominal_polymer_over_bond_recess_mm": 0.568,
+  "conditional_min_polymer_with_floor_and_recess_allowances_mm": 0.488,
+  "manufacturer_mount_tolerances_strength_insulation_fullfit_NOT_verified": true,
+  "new_26ohm_ferrite_NOT_electrically_qualified_as22ohm_replacement": true,
+  "results": [
+    {
+      "probe": "uncut_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "uncut_floor_upper_allowance",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "RF",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "servo",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "battery",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "health",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    },
+    {
+      "probe": "existing_bank_RF_uncut_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION"
+    }
+  ],
+  "source_sha256": {
+    "hardware/v10/research/thin-ferrite-candidate/native-check.json": "fac7e19a47d5c5a848436097042dcfb839bf60eb0f04f53c408ed004d6f36384",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v30-bank-clearance/bank_clearance.scad": "ecdd96caf230b5e2955615380f43814d7221a39403f488f34ab4e672cc68c437",
+    "mechanical/v32-thin-ferrite/thin_ferrite.scad": "fff7dab89b02f65fcef2e4f037d15228ef38e29d3445fab8adfc8156ba1e77a3",
+    "scripts/screen_thin_ferrite.py": "fc557d3585f8ee91d132a092b240b97d0003213856e11655c4cccce1a88626fe"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

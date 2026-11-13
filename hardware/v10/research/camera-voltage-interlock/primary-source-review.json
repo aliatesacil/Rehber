@@ -1,0 +1,80 @@
+{
+  "TPS22950": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+    "document": "SLVSFJ2B RevB",
+    "visually_reviewed_printed_pages": [
+      4,
+      21,
+      22,
+      23
+    ],
+    "max_body_mm": [
+      0.726,
+      1.126,
+      0.4
+    ],
+    "drawing": "YBH0006-C02/4226594A03/2021",
+    "Cu_diameter_mm": 0.2,
+    "pitch_mm": 0.4,
+    "paste_roundsquare_mm": 0.21,
+    "paste_corner_radius_mm": 0.05,
+    "mask_radial_expansion_mm_project_choice": 0.025,
+    "current_limit_row_test_R_kohm": 2.21,
+    "current_limit_row_min_typ_max_mA": [
+      380,
+      500,
+      620
+    ],
+    "current_limit_row_condition": "VIN-VOUT=0.5V,-40..125C; resistor tolerance not separately characterized",
+    "auto_retry_not_latch_off": true,
+    "FLT_is_not_PG_or_direct_current_limit_alarm": true,
+    "physical_test": false
+  },
+  "TPS3808G33": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "document": "SBVS050N/August2026",
+    "WSON_pins": {
+      "1": "VDD",
+      "2": "SENSE",
+      "3": "CT",
+      "4": "MR_N",
+      "5": "GND",
+      "6": "RESET_N",
+      "7": "EP_GND"
+    },
+    "local_pin_page4_visually_reviewed": true,
+    "source_land_reused_previous_supervisor_DRV_review": true,
+    "max_height_mm": 0.8,
+    "threshold_nominal_V": 3.07,
+    "threshold_max_error_percent_full_temp": 1.5,
+    "fixed_hysteresis_percent_typ_max": [
+      1,
+      2.5
+    ],
+    "CT_open_release_ms_min_typ_max": [
+      12,
+      20,
+      28
+    ],
+    "sense_assertion_us_typ_not_max": 20
+  },
+  "SN74LVC1G08DPW": {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "document": "SCES217AA/August2026",
+    "local_pdf_pages_visually_reviewed": [
+      3,
+      42
+    ],
+    "DPW_pin_numbers_differ_from_DBV_A_B": true,
+    "DPW_pins": {
+      "1": "B",
+      "2": "A",
+      "3": "GND",
+      "4": "Y",
+      "5": "VCC"
+    },
+    "land_reuses_source_common_DPW0005A4223102D03_2022": true,
+    "max_height_mm": 0.4,
+    "gate_partial_brownout_response_unqualified": true
+  }
+}

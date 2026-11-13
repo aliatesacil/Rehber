@@ -1,0 +1,33 @@
+{
+  "independent_OpenSCAD_volume_check": [
+    {
+      "clearance_mm": 0.25,
+      "mesh_file": "free-space-025.stl",
+      "watertight": true,
+      "volume_cm3": 2.7702331250000007,
+      "model_cm3": 2.770233125,
+      "volume_matches": true,
+      "mesh_components": 1,
+      "component_volumes_cm3": [
+        2.7702331250000007
+      ],
+      "connectivity_matches_cell_model": true
+    },
+    {
+      "clearance_mm": 0.5,
+      "mesh_file": "free-space-050.stl",
+      "watertight": true,
+      "volume_cm3": 1.8606066250000015,
+      "model_cm3": 1.860606625,
+      "volume_matches": true,
+      "mesh_components": 2,
+      "component_volumes_cm3": [
+        0.5580262500000001,
+        1.3025803750000013
+      ],
+      "connectivity_matches_cell_model": true
+    }
+  ],
+  "physical_test": false,
+  "scope": "Declared rectangular air model only; not an acoustic or complete-fit test"
+}

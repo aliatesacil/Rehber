@@ -1,0 +1,14 @@
+{
+  "scope": "Termination location constraints only, not full wire routing or mounting",
+  "datum": "Local board XY in mm, same axes as mechanical/v11/interface.json",
+  "terminations": [
+    {"ref": "M501", "motor": "left strap", "side": "B", "region_mm": [2, 31, 7.5, 37], "vertical_pad_column": true, "case_inner_exit_xy_mm": [1, 20.5]},
+    {"ref": "M502", "motor": "right strap", "side": "B", "region_mm": [40, 16, 45, 24], "vertical_pad_column": true, "case_inner_exit_xy_mm": [46, 20.5]}
+  ],
+  "pad_geometry_changed": false,
+  "region_basis": "Left board arm below the battery and right board edge beside the strap passage; chosen design domains, not supplier mounting guidance",
+  "wire_OD_qualified": false,
+  "wire_path_qualified": false,
+  "bend_and_strain_relief_qualified": false,
+  "active_board_changed": false
+}

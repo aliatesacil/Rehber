@@ -1,0 +1,119 @@
+REHBER / birleşik nRF9151 ana kart adayı / 2026-10-06
+
+Güncel hedef: 47 × 41 × 9,85 mm gövde; tek geniş, asimetrik kordon ve toka
+dahil en fazla60g. Pil kasada kalır.10,7mm karşılaştırma sürümü korunur.
+Bu ölçüler, tartılmış ağırlık veya çalışır ürün iddiası değildir.
+
+Açılış
+KiCad9'da rehber-nrf9151-mainboard.kicad_pro dosyasını açın. PCB Editor
+238 fiziksel yuvayı; Schematic Editor kök sayfa ve25 alt sayfayı gösterir.
+Kütüphaneler proje göreli yollarla diğer korunmuş araştırma dizinlerine
+başvurur; ZIP'teki hardware ağacını bütünüyle saklayın. Yalnız bu dizini
+taşımak bütün ayak izi kütüphanelerini beraberinde getirmez.
+
+Birleştirilen devre
+Önceki231 parçalı resistor-array-candidate ana kartından eski LTE/GNSS,
+çeviriciler, eski eSIM ve servis grubundaki67parça çıkarıldı. Ayrıca eski
+GNSS istek pulldown'u R106 ve PG-istek köprüsü R113 çıkarıldı. R113'ün
+kalması yeni sıralama devresinin isteğini değiştirecekti.
+
+nrf9151-radio devresinin72 yuvasından70'i eklendi. R910/R911 ayrık100k
+dirençlerin işini mevcut RN102'nin yalıtılmış2-7 ve3-6 çiftleri üstlenir.
+Nominal değer aynı, yeni dizi toleransı%5'tir; tüm sıcaklık/açılış/kaçak
+koşulları henüz onaylı değildir. RN102'nin kamera çiftinde değişiklik yok;
+kullanılmayan4-5 çiftinin iki ucu GND'dir.
+
+SWDCLK, SWDIO, açık drenaj reset, GPIO gerilim referansı, GND ve NRF_VDD
+için TP901..TP906 olmak üzere6adet1mm prob teması eklendi.
+231 -69 +70 +6 =238yuva. RF ayarının dört DNP kondansatör yuvası dahil.
+162 eski parçanın ped konumu, boyutu, dönüşü ve yüzü korunur. Kamera,
+ses ve titreşim gruplarındaki69parçanın değer/ayak izi/bağlantısı değişmedi.
+
+Güç ve kontrol
+U2 TPS63811 ve U3 TPS22992 ana besleme devreleri korunur. C15/C16/C17
+büyük besleme kondansatörleri çıkarılmadı. U3VOUT -> NRF_MAIN_3V8 ->
+FB901 -> NRF_VDD, U901pin14'e gider. R19'un üst ucu FB901 sonrasındaki
+NRF_VDD'ye taşındı; GPIO2 ADC böylece modülün gerçek girişini izler.
+Anahtarlama, inrush, etkin kapasite ve RF akım darbeleri fiziksel olarak
+denenmedi. Ana buck'ın mevcut gerilim toleransları ayrıca denetlenmeli.
+
+TCA9539 0x74 bit5 GPIO isteği; bit7 veri UART OE; bit9 reset komutu;
+bit11 RTS/CTS OE; bit15 GPIO anahtarı PG girişidir. Eski durum/RI/PWRKEY
+pinleri10/12/16 artık NC; yazılım bit8/10/14'ü OUTPUT LOW ayarlamalıdır.
+PG, yük anahtarının kapı durumudur; kesin çıkış gerilimi kanıtı değildir.
+
+ESP32 GPIO43 TX -> U905 -> nRF pin57 RX
+nRF pin56 TX -> U905 -> ESP32 GPIO44 RX
+ESP32 GPIO37 RTS -> U906 -> nRF pin59 CTS
+nRF pin58 RTS -> U906 -> ESP32 GPIO36 CTS
+GPIO41 buck EN,GPIO42 ana güç isteği,GPIO47 ana güç PG,GPIO2 ADC,
+GPIO48 IOX reset,GPIO5/6 güç kontrol I2C'dir.
+NRF RX/CTS dahili pullup'ları kapatılmalı. Başlatma ve kapatma sırası
+önceki nrf9151-sequenced notlarında ve NrfPowerSequence.h içinde bulunur.
+GPIO sıfırlama, ana güç kesilmeden önce tamamlanmalıdır.
+
+Programlama
+TP904, debugger için yalnız VDD_GPIO gerilim algılama referansıdır;
+buradan karta güç verilmez. SWD pinleri nRF GPIO besleme alanındadır.
+TP903 reset yalnız açık drenajla çekilir; modülün dahili2,2V pullup'ına
+harici3,3V pullup eklenmez. Normal ana-güç-sonra-GPIO sırasını uygulayan
+özel programlama güç modu henüz yazılmadı. Prob erişimi, aparat hizası,
+reset davranışı ve karşı besleme kontrolü fiziksel olarak doğrulanmadı.
+Bu altı temas modem trace UART arayüzü sağlamaz.
+
+KiCad denetimi
+772 benzersiz bağlı parça-pin/ağ çifti şema ve PCB arasında eşleşti.
+787 numaralı bakır ped/ağ eşleşmesi var; aynı numaralı toprak pedlerinin
+birden fazla olması iki sayının farklılığını açıklar.17 kritik devreler
+arası bağlantı,11 ESP32 GPIO tahsisi ve162 korunmuş geometri denetlendi.
+ERC0; önceki ayrı radyo projesinin #EXT sahte güç/host/debug sürücüsü yok.
+Güç bayrakları gerçek besleme girişlerinde ve pasiflerin beslediği raylardadır. Bu denetim
+elektriksel zamanlama, RF davranışı veya fiziksel ürün yeterliliği değildir.
+
+PCB hâlâ inceleme/staging aşamasında:0yol,499bağlantısız öğe,185DRC bulgusu.
+Eski43×37mm dış çizgi korunur; yeni radyo grubu çizginin dışında yer alır.
+Bakır kısa devre, mesafe, avlu ve kenar bulguları raporda açıkça kalır;
+dışlama listesi boştur. J202 MHF4 üretici no-resist açıklığı için ortak
+maske izni yeni yerel ayak izi kopyasına işlendi; bakır geometrisi değişmedi.
+Bu kart üretime gönderilmez. Önceki231parçalı yerleşim çözümü/UNKNOWN
+sonucu yeni238parçalı devrenin yerleşim sonucu olarak kullanılamaz.
+
+Alan karşılaştırması
+Önce1712,413454mm², yeni1315,056417mm²; fark -397,357037mm².
+Yalnız tekil ayak izi avlu sınırlayıcı kutularının toplamıdır; çizgi
+kalınlığı ve DNP dahil. Kartta kaplanan birleşik alan değildir. Kablo,
+anten, pil, mekanik, karşı yüz ve yol/via rezervleri dahil değildir.
+Motor yuvaları motor gövdesini değil kablo temaslarını temsil eder.
+Parça sayısının7artması, büyük modem/GPS paketlerinin alan kazancını
+ortadan kaldırmaz; ancak bu sayı kasaya sığma kanıtı da sağlamaz.
+
+Yazılım durumu
+firmware/RehberV11/NrfBoardPins.h yeni pin sözleşmesidir; çalışan uygulama
+değildir. Önceki112 senaryolu taşınabilir NrfPowerSequence.h korunur.
+RehberV10 EG800Q/MIA-M10Q sürücüleri yeni donanımla uyumsuzdur. Eski
+ModemPower kapatma yolu hata hâlinde ana gücü doğrudan kesebildiği için
+adaptörle olduğu gibi kullanılamaz. Nordic uygulaması, AT/GNSS arayüzü,
+COEX0 ayarı, ESP32 güç/UART sürücüsü ve OCR entegrasyonu tamamlanmadı.
+
+Kalan somut işler
+238parçanın tamamı ve pil/kamera/kontrol/anten rezervleriyle yeni yerleşim
+modeli; RF yolları, toprak, termal vialar, LTE ESD, anten ve kablo ayarı;
+LNA ve SIM besleme yük/ramp uyumu; yeni Nordic/ESP32 yazılımı. ST4SIM
+profili/SM-SR/bootstrap/APN, LTE-M erişimi, Türkiye IMEI ve operatör kabulü
+henüz doğrulanmadı. eSIM parçası tek başına Türkiye'de çalışır hat sağlamaz.
+Numune olmadığı için kapalı kasa, ağırlık, kordon, pil ömrü ve sahada
+yönlendirme doğrulanmadı. Bu kart bastonun yerine geçmez; engel/çukur veya
+güvenli karşıya geçiş kararı için doğrulanmış bir algılama sistemi içermez.
+
+Kaynaklar: sources/provenance.json; önceki radio/sequenced/core kaynakları.
+Denetim: reports/check.json ve reports/courtyard-area.json.
+Önceki dört adayın260 kanıt dosyası hash kontrolüyle korunur.
+
+Yeniden üretme (proje kökü, KiCad9 Python ortamı):
+source scripts/env.sh
+python3 scripts/build_v11_nrf9151_mainboard.py
+python3 scripts/check_v11_nrf9151_mainboard.py
+python3 scripts/preview_v11_nrf9151_mainboard.py
+python3 scripts/validate_v11_nrf9151_mainboard.py
+PNG için preview komutuna --raster-python /CairoSVG-yüklü/python ekleyin.
+Şema rasterları2800px genişliktedir; PNG yenilendiyse validate komutunu sonra çalıştırın.

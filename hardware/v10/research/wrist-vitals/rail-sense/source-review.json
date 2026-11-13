@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-23",
+  "source_datasheet": "https://www.st.com/resource/en/datasheet/stm32u575ag.pdf",
+  "revision": "DS13737Rev10July2024",
+  "primary_text_and_local_visual_pages_checked": [
+    109,
+    110
+  ],
+  "pin_fixture": {
+    "H12": {
+      "GPIO": "PA5",
+      "ADC": "ADC1_IN10",
+      "IO_type": "TT_a",
+      "net": "VITALS_LOGIC_SENSE"
+    },
+    "K14": {
+      "GPIO": "PA7",
+      "ADC": "ADC1_IN12",
+      "IO_type": "FT_fha",
+      "net": "VITALS_LED_SENSE"
+    }
+  },
+  "previous_pin_state": "BothNC in oldnetlist,not among56oldfirmwareGPIOs. No oldGPIO reassigned. Newfirmwareallocation not yetapplied.",
+  "firmware_latest_unchanged": "firmware/stm32/RehberU575MotionBus",
+  "R_MPN": "CRCW020110K0FKED",
+  "R_source": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+  "R_land_review_inherited": "hardware/v10/research/wrist-vitals/resistor-footprints/source-review.json",
+  "R_basis": "existing10k candidate fromR1501;1%,100ppm/K,bodymax0.63x0.33x0.26mm;stock/supplierassemblyacceptanceunverified",
+  "C_MPN": "C0603X5R1A104K030BC",
+  "C_source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1A104K030BC",
+  "C_basis": "existing100n10V10%X5R candidate/0201land;maxbody0.63x0.33x0.33mm;effectiveCandassemblyunqualified",
+  "local_PDF_sha256": {
+    "hardware/v10/research/servo-camera-circuit/sources/stm32u575.pdf": "f3de0b5e62ad45ed46bdaf8dbebec358edae1fd3305c558c5835589085454345"
+  },
+  "reviewed_local_images_sha256": {
+    "hardware/v10/research/wrist-vitals/rail-sense/sources/ST-DS13737-Rev10-page110.png": "c1b07f95ff4a339697d39522e983ed94900c50213b5ad94950d9f40d35daa4c4",
+    "hardware/v10/research/wrist-vitals/rail-sense/sources/ST-DS13737-Rev10-page109.png": "b97a7eb51d7c1dc8f4203c3dc496f536223aab64aff3a5a539f169e051391876"
+  },
+  "new_schematic_and_partial_board_native_render_visually_reviewed": true,
+  "physical_test": false,
+  "ADC_leakage_reference_total_error_budget_not_qualified": true,
+  "unpowered_backfeed_and_single_faults_not_qualified": true,
+  "DC_filter_not_fast_brownout_or_optical_interlock": true,
+  "health_power_sequence_implemented": false,
+  "goal_complete": false
+}

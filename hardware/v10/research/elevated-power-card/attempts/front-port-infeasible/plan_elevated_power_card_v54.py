@@ -1,0 +1,56 @@
+"""Functional partition plus finite-grid packing of original31 power parts."""
+from pathlib import Path
+from collections import defaultdict
+import json,math,hashlib,xml.etree.ElementTree as E
+import pcbnew as p
+from ortools.sat.python import cp_model
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/elevated-power-card';O.mkdir(exist_ok=True)
+S=R/'hardware/v10/research/upper-flex-clearance';cp=json.loads((S/'checkpoint-check.json').read_text());sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+for f,h in cp['deliverables_sha256'].items():assert sha(R/f)==h,f
+source=S/'host/rehber-v53-upper-flex.kicad_pcb';xml=S/'host/netlist.xml';doc=E.parse(xml).getroot();pages=defaultdict(set)
+for c in doc.findall('./components/comp'):pages[c.find('sheetpath').get('names')].add(c.get('ref'))
+refs=(pages['/power_charger/']-{'R8','R9','J1','SW1'})|(pages['/power_modem_rail/']-{'C15','C16','R13'})|{'U501','C501','C502','C503'}
+assert len(refs)==31
+allrefs={c.get('ref')for c in doc.findall('./components/comp')};nets={n.get('name'):[{'ref':q.get('ref'),'pin':q.get('pin')}for q in n.findall('node')]for n in doc.findall('./nets/net')}
+cross={n:{'energy': [q for q in v if q['ref']in refs],'host':[q for q in v if q['ref']not in refs]}for n,v in nets.items()if any(q['ref']in refs for q in v)and any(q['ref']not in refs for q in v)}
+assert len(cross)==12
+partition={'status':'FUNCTIONAL_PROPOSAL_NOT_HOST_MIGRATION','source':str(xml.relative_to(R)),'energy_refs':sorted(refs),'host_refs':sorted(allrefs-refs),'source_refs':len(allrefs),'disjoint_complete_partition':not(refs&(allrefs-refs))and refs|(allrefs-refs)==allrefs,'crossing_nets':cross,'interfaces':{'upper_logic_power':['BB_EN','CHARGE_ALLOW','CHG_INT','CHG_STAT','GND','MOTOR_3V0','PRE_3V8','PWR_SCL','PWR_SDA','SYS'],'local_charge_wake':['CHARGE_5V','CHG_QON','GND']},'local_contacts_NOT_moved_to_high_card':['J1','SW1'],'upper_load_decoupling_and_pullups_NOT_on_energy_card':['C15','C16','R13','R8','R9'],'source_sha256':{str(xml.relative_to(R)):sha(xml)}}
+(O/'partition-plan.json').write_text(json.dumps(partition,indent=2)+'\n')
+b=p.LoadBoard(str(source));fps={f.GetReference():f for f in b.GetFootprints()};STEP=50000;scale=1e6/STEP;X0=2;Y0=31.35;W=20.8;H=7.65;GAP=.05
+measure={}
+for ref in sorted(refs):
+ f=fps[ref];measure[ref]=[]
+ for side in ['F','B']:
+  want=p.F_Cu if side=='F'else p.B_Cu
+  if f.GetLayer()!=want:f.Flip(f.GetPosition(),False)
+  for angle in[0,90]:
+   f.SetOrientationDegrees(angle);f.SetPosition(p.VECTOR2I(100000000,100000000));gs=[q.GetBoundingBox()for q in f.GraphicalItems()if q.GetLayer()==(p.F_CrtYd if side=='F'else p.B_CrtYd)];assert gs,ref
+   cr=[(min(q.GetLeft()for q in gs)-100000000)/1e6,(min(q.GetTop()for q in gs)-100000000)/1e6,(max(q.GetRight()for q in gs)-100000000)/1e6,(max(q.GetBottom()for q in gs)-100000000)/1e6]
+   ps=[q.GetBoundingBox()for q in f.Pads()if q.GetNumber()];pb=[(min(q.GetLeft()for q in ps)-100000000)/1e6,(min(q.GetTop()for q in ps)-100000000)/1e6,(max(q.GetRight()for q in ps)-100000000)/1e6,(max(q.GetBottom()for q in ps)-100000000)/1e6]
+   measure[ref].append({'side':side,'angle':angle,'court':cr,'pad':pb})
+model=cp_model.CpModel();variables={};intervals={s:([],[])for s in['F','B']}
+# World obstacles: untouched v52 vertical FPC notch, conservative whole speaker
+# courtyard under the B face, and port space with no selected connector/padmap.
+obstacles={'F':[('notch',[20.25,31.0,23.1,35.30]),('upper_port',[11.6,31.70,20.1,35.2]),('local_port',[2.5,31.7,5.5,33.7])], 'B':[('notch',[20.25,31.0,23.1,35.30]),('speaker',[4.9,30.0,18.3,38.2])]}
+for side,obs in obstacles.items():
+ for label,(a,c,z,t)in obs:
+  x=round((a-X0)*scale);y=round((c-Y0)*scale);w=math.ceil((z-a)*scale);h=math.ceil((t-c)*scale);intervals[side][0].append(model.NewFixedSizeIntervalVar(x,w,'obsx'+side+label));intervals[side][1].append(model.NewFixedSizeIntervalVar(y,h,'obsy'+side+label))
+for ref,opts in measure.items():
+ x=model.NewIntVar(0,round(W*scale),'x'+ref);y=model.NewIntVar(0,round(H*scale),'y'+ref);sel=[]
+ for k,m in enumerate(opts):
+  cr,pb=m['court'],m['pad'];w=math.ceil((cr[2]-cr[0])*scale);h=math.ceil((cr[3]-cr[1])*scale);active=model.NewBoolVar(ref+str(k));sel.append(active)
+  model.Add(x>=math.ceil(max(.3,.5+cr[0]-pb[0])*scale)).OnlyEnforceIf(active);model.Add(y>=math.ceil(max(.3,.5+cr[1]-pb[1])*scale)).OnlyEnforceIf(active)
+  model.Add(x<=math.floor(min(W-.3-w/scale,W-.5+cr[0]-pb[2])*scale)).OnlyEnforceIf(active);model.Add(y<=math.floor(min(H-.3-h/scale,H-.5+cr[1]-pb[3])*scale)).OnlyEnforceIf(active)
+  # Original lower-left chamfer: world y-x<=35. The rectangle's worst corner
+  # and actual pad rectangle both remain inside required edge margins.
+  model.Add(y+h-x<=math.floor((35+X0-Y0-.3*math.sqrt(2))*scale)).OnlyEnforceIf(active)
+  model.Add(y-x<=math.floor((35+X0-Y0-.5*math.sqrt(2)+cr[1]-cr[0]-pb[3]+pb[0])*scale)).OnlyEnforceIf(active)
+  for axis,size,iv in[(x,w,intervals[m['side']][0]),(y,h,intervals[m['side']][1])]:iv.append(model.NewOptionalFixedSizeIntervalVar(axis,size+math.ceil(GAP*scale),active,ref+m['side']+str(k)+str(size)))
+ model.AddExactlyOne(sel);variables[ref]=(x,y,sel)
+for side,(xs,ys)in intervals.items():model.AddNoOverlap2D(xs,ys)
+solver=cp_model.CpSolver();solver.parameters.max_time_in_seconds=45;solver.parameters.num_search_workers=4;solver.parameters.random_seed=54
+status=solver.Solve(model);label=solver.StatusName(status);placements={}
+if status in[cp_model.FEASIBLE,cp_model.OPTIMAL]:
+ for ref,(x,y,sel)in variables.items():
+  m=next(q for q,a in zip(measure[ref],sel)if solver.Value(a));cx=X0+solver.Value(x)/scale-m['court'][0];cy=Y0+solver.Value(y)/scale-m['court'][1];placements[ref]={'XY_mm':[cx,cy],'side':m['side'],'angle':m['angle'],'court_mm':[X0+solver.Value(x)/scale,Y0+solver.Value(y)/scale,X0+solver.Value(x)/scale+m['court'][2]-m['court'][0],Y0+solver.Value(y)/scale+m['court'][3]-m['court'][1]]}
+report={'status':label,'finite_grid_mm':.05,'solve_limit_seconds':45,'wall_time_seconds':solver.WallTime(),'refs':sorted(refs),'placements':placements,'nominal_B_F_Z_mm':[6.4,7.0],'board_outline_world_mm':[[2,31.35],[20.55,31.35],[20.55,35.0],[22.8,35.0],[22.8,39],[4,39],[2,37]],'board_mm_thickness':.6,'obstacles_world_mm':obstacles,'same_face_court_gap_mm':.05,'pad_edge_mm':.5,'court_edge_mm':.3,'source_court_total_area_mm2':sum((v[0]['court'][2]-v[0]['court'][0])*(v[0]['court'][3]-v[0]['court'][1])for v in measure.values()),'native_or_mechanical_adopted':False,'not_a_proof_all_partitions_impossible_if_infeasible':True,'source_sha256':{str(q.relative_to(R)):sha(q)for q in[source,xml,Path(__file__).resolve(),O/'partition-plan.json']},'goal_complete':False};(O/'packing-plan.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items()if k not in['placements','source_sha256','refs','obstacles_world_mm']},indent=2))

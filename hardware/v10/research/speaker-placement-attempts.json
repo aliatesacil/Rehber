@@ -1,0 +1,68 @@
+{
+  "scope": "Rejected nominal electrical placement experiments; no speaker contacts integrated",
+  "reference": "LS401",
+  "coordinate_origin_board_mm": [
+    100,
+    100
+  ],
+  "accepted": false,
+  "final_position": "outside board staging",
+  "attempts": [
+    {
+      "center_mm": [
+        111.6,
+        135.6
+      ],
+      "orientation_deg": 180,
+      "result": "zone fill changed foreign via net; build assertion rejected",
+      "conflict_via_mm": [
+        119.7,
+        131.85
+      ]
+    },
+    {
+      "center_mm": [
+        111.6,
+        134.4
+      ],
+      "orientation_deg": 0,
+      "CE_U1_via_mm": [
+        120,
+        137.2
+      ],
+      "result": "DRC rejected",
+      "violations": [
+        "CHG_CE_N dangling branch",
+        "CHG_CE_N/CHG_SW clearance0.1041mm below0.15mm",
+        "speaker pad1/board-edge clearance0.1338mm below0.5mm"
+      ]
+    },
+    {
+      "center_mm": [
+        112.15,
+        134.4
+      ],
+      "orientation_deg": 0,
+      "CE_U1_via_mm": [
+        120.85,
+        137.3
+      ],
+      "result": "DRC rejected",
+      "violations": [
+        "CHG_CE_N via/R4 SYS pad clearance0.0300mm below0.15mm",
+        "R4 SYS pad/hole clearance0.1300mm below0.25mm",
+        "LS401 and C1 courtyards overlap"
+      ]
+    }
+  ],
+  "restored_baseline": {
+    "placed": 80,
+    "staged": 172,
+    "segments": 488,
+    "vias": 137,
+    "unconnected": 429,
+    "missing_footprints": 2,
+    "other_DRC_violations": 0
+  },
+  "next_action": "Rework speaker body/contact, C1 and charger routing together; do not infer success from mechanical SPK reservation"
+}

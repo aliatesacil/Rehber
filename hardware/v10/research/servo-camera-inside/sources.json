@@ -1,0 +1,54 @@
+{
+  "review_date": "2026-10-12",
+  "source_kind": "Manufacturer product pages inspected via web; numerical facts transcribed, no claim of full datasheet download",
+  "servo": {
+    "manufacturer": "AFRC",
+    "model": "D1015PRO",
+    "url": "https://cn.hk-afrc.com/products/afrc-d1015pro-large-stroke-15g-super-micro-digital-linear-servo",
+    "body_mm": [
+      21.2,
+      15,
+      6
+    ],
+    "weight_g_excluding_wire": 1.5,
+    "stroke_mm": 9,
+    "supply_V": [
+      3.7,
+      6
+    ],
+    "force_kgf_at_4p2V": 0.17,
+    "missing": [
+      "stall/inrush current",
+      "verified PWM pulse profile",
+      "output attachment and mounting drawing",
+      "duty/lifecycle rating"
+    ]
+  },
+  "power_candidate": {
+    "model": "TPS63802",
+    "url": "https://www.ti.com/product/TPS63802",
+    "output_range_V": [
+      1.8,
+      5.2
+    ],
+    "package_mm": [
+      3,
+      2
+    ],
+    "proposed_output_V": 4.2,
+    "rated_2A_condition": "Vin >=2.3V, Vout=3.3V; not a guarantee at proposed 4.2V",
+    "stall_current_dimensioning_done": false
+  },
+  "angle_candidate": {
+    "model": "TMAG5273",
+    "url": "https://www.ti.com/product/TMAG5273",
+    "supply_V": [
+      1.7,
+      3.6
+    ],
+    "interface": "I2C, angle from two magnetic axes",
+    "proposed_supply_V": 3.3,
+    "magnet_geometry_and_calibration_done": false
+  },
+  "integrated_new_servo_electrical_parts": 0
+}

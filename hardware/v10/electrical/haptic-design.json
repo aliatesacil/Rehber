@@ -1,0 +1,277 @@
+[
+  {
+    "ref": "U501",
+    "value": "TPS7A0230PDBVR",
+    "lib": "RehberHaptic:TPS7A02_DBV",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "pins": {
+      "1": "SYS",
+      "2": "GND",
+      "3": "SYS",
+      "4": null,
+      "5": "MOTOR_3V0"
+    },
+    "group": "haptic_motors",
+    "note": "Always-enabled3.0V/200mA LDO; independent of MCU3V3. DBV max1.45mm requires TOP placement; not lower1.4mm reserve.",
+    "dnp": false,
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+    "xy": [
+      68.58,
+      88.9
+    ]
+  },
+  {
+    "ref": "C501",
+    "value": "2.2uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "SYS",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      35.56
+    ]
+  },
+  {
+    "ref": "C502",
+    "value": "4.7uF 10V X5R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "At regulator. Output effective capacitance must stay0.5..22uF over voltage and temperature.",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      66.04
+    ]
+  },
+  {
+    "ref": "Q501",
+    "value": "PMV20XNER",
+    "lib": "RehberHaptic:PMV20XNE",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "MOTOR_L_GATE",
+      "2": "GND",
+      "3": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      172.72,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R501",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_L_PWM",
+      "2": "MOTOR_L_GATE"
+    },
+    "group": "haptic_motors",
+    "note": "GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      127.0
+    ]
+  },
+  {
+    "ref": "R502",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_L_GATE",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Local gate pulldown; MCU-side100k remains",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      172.72,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "D501",
+    "value": "BAT54H,115",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SOD-123F",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+    "xy": [
+      172.72,
+      187.96
+    ]
+  },
+  {
+    "ref": "M501",
+    "value": "307-105 / L",
+    "lib": "Motor:Motor_DC",
+    "footprint": "RehberHaptic:Motor_Lead_Termination_2Pads",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_L_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.",
+    "dnp": false,
+    "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+    "xy": [
+      172.72,
+      218.44
+    ]
+  },
+  {
+    "ref": "C503",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Near motor cable termination; not a verified EMI filter",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      35.56
+    ]
+  },
+  {
+    "ref": "Q502",
+    "value": "PMV20XNER",
+    "lib": "RehberHaptic:PMV20XNE",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "pins": {
+      "1": "MOTOR_R_GATE",
+      "2": "GND",
+      "3": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Gate1/source2/drain3;30mohm max at2.5V gate25C; not threshold-only selection.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "xy": [
+      256.53999999999996,
+      66.04
+    ]
+  },
+  {
+    "ref": "R503",
+    "value": "330R",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_R_PWM",
+      "2": "MOTOR_R_GATE"
+    },
+    "group": "haptic_motors",
+    "note": "GPIO7/8 used as full-on pulse outputs; no high-frequency PWM needed",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      96.52000000000001
+    ]
+  },
+  {
+    "ref": "R504",
+    "value": "47k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_R_GATE",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Local gate pulldown; MCU-side100k remains",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      127.0
+    ]
+  },
+  {
+    "ref": "D502",
+    "value": "BAT54H,115",
+    "lib": "Device:D_Schottky",
+    "footprint": "Diode_SMD:D_SOD-123F",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "Cathode1 to3V; anode2 to switched return. Clamp inductive flyback; validate cable ringing.",
+    "dnp": false,
+    "source": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+    "xy": [
+      256.53999999999996,
+      157.48000000000002
+    ]
+  },
+  {
+    "ref": "M502",
+    "value": "307-105 / R",
+    "lib": "Motor:Motor_DC",
+    "footprint": "RehberHaptic:Motor_Lead_Termination_2Pads",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "MOTOR_R_RETURN"
+    },
+    "group": "haptic_motors",
+    "note": "OFF-BOARD motor in strap; footprint represents mainboard lead termination ONLY. Prototype sampling specification; final availability/qualification pending.",
+    "dnp": false,
+    "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+    "xy": [
+      256.53999999999996,
+      187.96
+    ]
+  },
+  {
+    "ref": "C504",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MOTOR_3V0",
+      "2": "GND"
+    },
+    "group": "haptic_motors",
+    "note": "Near motor cable termination; not a verified EMI filter",
+    "dnp": false,
+    "source": "",
+    "xy": [
+      256.53999999999996,
+      218.44
+    ]
+  }
+]

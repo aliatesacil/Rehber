@@ -1,0 +1,149 @@
+{
+  "sources": [
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX32664.pdf",
+    "https://www.ti.com/lit/ds/symlink/tca9406.pdf"
+  ],
+  "hub_package": "24TQFN_SPI_C",
+  "hub_pins": {
+    "1": {
+      "name": "MFIO",
+      "net": "HUB_MFIO_1V8"
+    },
+    "2": {
+      "name": "ACCEL_CS",
+      "net": "HUB_ACCEL_CS_1V8"
+    },
+    "3": {
+      "name": "NC",
+      "net": null
+    },
+    "4": {
+      "name": "DNC",
+      "net": null
+    },
+    "5": {
+      "name": "DNC",
+      "net": null
+    },
+    "6": {
+      "name": "RSTN",
+      "net": "HUB_RSTN_FILTERED"
+    },
+    "7": {
+      "name": "VSS",
+      "net": "GND_VITALS"
+    },
+    "8": {
+      "name": "32KOUT",
+      "net": "HUB_XOUT"
+    },
+    "9": {
+      "name": "32KIN",
+      "net": "HUB_XIN"
+    },
+    "10": {
+      "name": "VSS",
+      "net": "GND_VITALS"
+    },
+    "11": {
+      "name": "VDD",
+      "net": "PPG_1V8"
+    },
+    "12": {
+      "name": "VCORE",
+      "net": "HUB_VCORE_BYPASS"
+    },
+    "13": {
+      "name": "ACCEL_INT",
+      "net": "HUB_ACCEL_INT_1V8"
+    },
+    "14": {
+      "name": "PPG_INT",
+      "net": "AFE_INT_N"
+    },
+    "15": {
+      "name": "NC",
+      "net": null
+    },
+    "16": {
+      "name": "DNC",
+      "net": null
+    },
+    "17": {
+      "name": "DNC",
+      "net": null
+    },
+    "18": {
+      "name": "PPG_CS",
+      "net": "AFE_SPI_CS_N"
+    },
+    "19": {
+      "name": "SENSOR_SCK",
+      "net": "AFE_SPI_SCLK"
+    },
+    "20": {
+      "name": "SENSOR_MOSI",
+      "net": "AFE_SPI_MOSI"
+    },
+    "21": {
+      "name": "SENSOR_MISO",
+      "net": "AFE_SPI_MISO"
+    },
+    "22": {
+      "name": "VDD",
+      "net": "PPG_1V8"
+    },
+    "23": {
+      "name": "SLAVE_SDA",
+      "net": "HUB_SDA_1V8"
+    },
+    "24": {
+      "name": "SLAVE_SCL",
+      "net": "HUB_SCL_1V8"
+    },
+    "EP": {
+      "name": "EP_VSS",
+      "net": "GND_VITALS"
+    }
+  },
+  "translator_pins": {
+    "1": {
+      "name": "SDA_B",
+      "net": "PWR_SDA"
+    },
+    "2": {
+      "name": "GND",
+      "net": "GND_VITALS"
+    },
+    "3": {
+      "name": "VCCA",
+      "net": "PPG_1V8"
+    },
+    "4": {
+      "name": "SDA_A",
+      "net": "HUB_SDA_1V8"
+    },
+    "5": {
+      "name": "SCL_A",
+      "net": "HUB_SCL_1V8"
+    },
+    "6": {
+      "name": "OE",
+      "net": "HUB_I2C_OE_1V8"
+    },
+    "7": {
+      "name": "VCCB",
+      "net": "MCU_3V3"
+    },
+    "8": {
+      "name": "SCL_B",
+      "net": "PWR_SCL"
+    }
+  },
+  "visual_source_PDF_review_pending": true,
+  "existing_host_pullups": "R15/R16->MCU_3V3;fromcurrentnativeXML",
+  "reset_MFIO_level_shift_and_host_pin_binding_pending": true,
+  "footprints_unqualified": true,
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "Necessary proximity constraints only; no trace paths, crystal ground, magnetic isolation, GNSS via loops, full decoupling, height or RF qualification",
+  "gallery_only": false,
+  "native_footprints": 254,
+  "gallery_native_values_and_pad_geometry_preserved": null,
+  "native_pairs": [
+    {
+      "from": "U201:54",
+      "to": "L202:1",
+      "net": "XTAL_P",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498001,
+      "actual_Euclidean_mm": 1.1691889488021172
+    },
+    {
+      "from": "L202:2",
+      "to": "Y201:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 3.396001,
+      "actual_Euclidean_mm": 2.4014290258096325
+    },
+    {
+      "from": "U201:53",
+      "to": "Y201:3",
+      "net": "XTAL_N",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 5.998,
+      "actual_Euclidean_mm": 5.506231015858307
+    },
+    {
+      "from": "Y201:1",
+      "to": "C212:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498001,
+      "actual_Euclidean_mm": 1.4164929113839575
+    },
+    {
+      "from": "Y201:3",
+      "to": "C213:1",
+      "net": "XTAL_N",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.498,
+      "actual_Euclidean_mm": 1.4174321853266914
+    },
+    {
+      "from": "U301:J4",
+      "to": "C302:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.2189999999999999,
+      "actual_Euclidean_mm": 1.1353382755813353
+    },
+    {
+      "from": "U301:B1",
+      "to": "C303:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_mm": 1.9979999999999998,
+      "actual_Euclidean_mm": 1.431481749796343
+    }
+  ],
+  "native_gaps": [
+    {
+      "entries": [
+        "U201",
+        "Y201"
+      ],
+      "min_um": 2000,
+      "scope": "Conservative courtyard separation, based on manufacturer clock-pin/crystal minimum2mm",
+      "actual_courtyard_separation_mm": 2.232
+    }
+  ],
+  "all_four_new_mandatory_caps_inside": true,
+  "clock_and_GNSS_pairs_same_face": true,
+  "source_sha256": "1237f7f675c9012f6287c30e2f57cd0773bdb30410476418569f14a1a9def73d",
+  "route_lengths_or_via_free_clock_verified": false,
+  "physical_test": false,
+  "full_fit_proven": false
+}

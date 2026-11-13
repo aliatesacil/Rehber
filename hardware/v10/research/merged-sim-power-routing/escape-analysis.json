@@ -1,0 +1,60 @@
+{
+  "status": "LOCAL_CUTSET_SCREEN_NOT_GLOBAL_ROUTABILITY_PROOF",
+  "target": "C930.1",
+  "net": "ESIM_RST",
+  "point_mm": [
+    4.3,
+    0.65
+  ],
+  "comparisons": [
+    {
+      "model": "legacy_uniform_hole_mask",
+      "source_layer_reachable_grid_cells": 132,
+      "legal_new_core_landing_cells_in_source_island": 0,
+      "source_island_xy_bounds_mm": [
+        [
+          4.1000000000000005,
+          0.6000000000000001
+        ],
+        [
+          4.525,
+          1.0
+        ]
+      ],
+      "route_found": false,
+      "search_state": "NO_PATH",
+      "first10_legal_core_points": []
+    },
+    {
+      "model": "drill_specific_hole_mask",
+      "source_layer_reachable_grid_cells": 132,
+      "legal_new_core_landing_cells_in_source_island": 0,
+      "source_island_xy_bounds_mm": [
+        [
+          4.1000000000000005,
+          0.6000000000000001
+        ],
+        [
+          4.525,
+          1.0
+        ]
+      ],
+      "route_found": false,
+      "search_state": "NO_PATH",
+      "first10_legal_core_points": []
+    }
+  ],
+  "legacy_uniform_new_core_to_existing_hole_center_keepout_mm": 0.556,
+  "corrected_core_to_micro_hole_center_keepout_mm": 0.456,
+  "corrected_core_to_0p3_drill_center_keepout_mm": 0.556,
+  "native_min_hole_to_hole_rule_mm": 0.25,
+  "native_clearance_rules_NOT_relaxed": true,
+  "source_sha256": {
+    "scripts/analyze_merged_sim_power_escape.py": "8071bfbf1a52134e23b55f0575ab742b2ead8e575f246f1d55da97c06977102b",
+    "hardware/v10/research/merged-sim-power-placement/attempt-last-partial.kicad_pcb": "6ebd04a5ecedf49951ce8f156d59967d365891d97c05556d9f61580c5cae47dd",
+    "hardware/v10/research/merged-sim-power-placement/attempt-last-failure.json": "985b7ccef8d25be70cba2814d8f14c20db8995e6604168780a5a04d6345236b0",
+    "scripts/merged_sim_power_cutset_basis.py": "843838bffbb4de5a6284dc6cc695d188fd7f5a5cfbfa722d300ce1e398e2ba85"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,35 @@
+# STM32: hareketli kapağın pasif konumuyla kamera çekimi
+
+Yeni hedef **RehberU575LidCapture**, önceki dondurulmuş LidControl hedefinden ayrı bir kopyadır. Servo hâlâ tamamen ana gövdede hedeflenir. **114.588 bayt ARM flash**, 2.064 bayt veri + 8 bayt yapıcı tablosu, 10.760 bayt sıfırlanan BSS; ayrı 512 KiB görüntü SRAM3 ve 576 bayt sonlu DMA tanımı korunur. Firmware üretilmiş cihaza yüklenmedi.
+
+## Bağlanan gerçek kaynak akışı
+
+Manuel çekim yalnızca doğrulanmış motor/Hall/ADC/koruma/kavrama profiliyle ulaşılmış **Ready** konumunda kabul edilir. Hareketli kapağın elektriksel olarak güçsüz ve PWM'nin kapalı olması; güncel Hall, ADC, Q ve STOP/temas durumu gerekir. **Varsayılan kapak hareketi ve çekim kapalıdır.** Çekim için ayrıca kullanıcı tarafından fiziksel olarak doğrulanmış sensör/kurulum/warmup profili gerekir; profile verilen `physicallyVerified` değeri tek başına fiziksel kanıt değildir.
+
+Akış: tek mevcut IOX sahibinin kilidi → ters kamera kapatma/başlatma → OV3660 kimliği → mevcut 246 adımlı UXGA JPEG yapılandırması / 20 kritik kayıt okuması → ilk kareleri atma → sonlu DMA ile son kare → JPEG yapı kontrolü → DMA sakinliği → ters kamera kapatma → elektriksel kilidi bırakma → salt okunur görüntü bileti. Warmup profili 2–4 atılan kare ve 200–2.000 ms alt bekleme sınırları kabul eder; bunlar sensör için onaylanmış üretim ayarı değildir. Süreyi doldurmak için en fazla 12 warmup kare denemesi; bütün işlem için 28 saniye sınırı vardır. Kapağın Ready süresi 30 saniyedir; geç başlayan çekim konum izni biterse iptal olur.
+
+Gerçek `camera_dma_hardware.cpp` request ve foreground poll sarmalayıcıları da `Rehber_LidImageAllowed()` kontrolü yapar. ARM disassembly'de iki çağrı doğrulandı. Konum kaybı, STOP, USB kablosu, program/aktarımı/gecikme hatası görüntü yayımlanmasını engeller. Kamera iptali yalnızca bayrak bırakmaz: DMA poll ile iptal işlenir, sakinlik kanıtlanır, sonra XCLK ve besleme kapatılır. Zehirlenmiş DMA'da bağımsız IOX reseti beslemeyi keser; kilit ve görüntü serbest bırakılmaz, otomatik tekrar denenmez.
+
+Kamera kapatmayı başlatan eski birkaç I²C işlemi tek çağrıdan çıkarıldı. Yeni `CameraPower.h` reset → PWDN → ilk rail kapatma işlemlerini ayrı poll adımlarına yayar; normal OV3660 power poll'da en fazla bir reset/rail eylemi veya sağlık denetimi yapılır. Hata durumundaki bağımsız reset bu normal zamanlama sınırının dışındadır. İşlemin iki poll arasında gecikmesi 50 ms'yi aşarsa çekim iptal edilir; toplam süre başlatma öncesinden ölçülür. Kapağın kendi 50 ms servis aralığı sınırı korunur. Manuel kimlik probe sınırı, ek aşamalı adımlar için 2 → 3 saniye oldu; JPEG config probe sınırı 8 saniye olarak kaldı.
+
+Pasif elektriksel ölçümün yaşı **20 ms** olarak korunur. Yaşı geçen onay, `Rehber_LidCapturePoseCheck()` ile aynı Hall/I²C1/ADC1 sahibi üzerinden yenilenir. Bu yenileme hareket başlatmaz. Ready dışındaki durum, gerçek >50 ms kapak servis boşluğu, açı kayması, temas veya başarısız ADC yenilemesi izin vermez. Bu yolun native kaynak/ARM bağı doğrulandı; gerçek Hall/ADC/GPIO zamanlaması ölçülmedi.
+
+## Görüntü sahipliği ve hizmetler
+
+`LidCaptureApi.h` içindeki manuel foreground hizmetleri: `Rehber_LidCaptureConfigure`, `Rehber_LidCaptureBegin`, `Rehber_LidCaptureCancel`, `Rehber_LidCaptureImage`, `Rehber_LidCaptureRelease(ticket)`. Görüntü görünümü ancak son kareden ve kamera kapatmadan sonra açılır. Geçerli bilet bırakılana veya STOP/kablo/iptal ile görünüm geçersiz olana kadar yeni çekim, kapak hareketi, probe ve rota kaydetme hizmetleri engellenir. Yanlış/eski/sıfır bilet kabul edilmez; yeni görüntü biletleri tekrar kullanılmaz. Saklanan kare sonradan konum izninin yaşlanmasıyla değişmez; fakat iptal edildikten/bilet bırakıldıktan sonra pointer kullanılmamalıdır.
+
+Bu yalnızca **aynı foreground çağırıcı için pointer yaşam süresi sözleşmesidir**; Android/READ/OCR işçisi veya eşzamanlı tüketici henüz bağlanmadı. Düşük seviye DMA/data/release hizmetleri session sahibini atlayarak kullanılmamalıdır. Otomatik servo açılışı/kapanışı, ön tanımlı doğrulanmış profil veya açılışta çekim yoktur. Önceki GNSS/rota/USB/titreşim kaynakları korunur; fiziksel READ kısa hareketi hâlâ önceki GNSS tanılama davranışındadır, OCR çekimi değildir.
+
+## Kanıt ve sınırlar
+
+- **1.423 çekim senaryosu / 679.424 denetim**: gerçek ortak NrfBoardController, CameraPower, OV3660 program executor, CameraDmaCore, JPEG parser ve yeni session/adapter başlıkları çalıştırıldı. Başarılı akışın 442 foreground noktasında iptal/konum kaybı; 264 config SCCB noktasında hata ve işlem sırasında onay kaybı; DMA hata/bozuk JPEG/taşma/zaman aşımı/kapanış zehirlenmesi, görüntü sahipliği ve zaman sayacı taşması denetlendi. Normal power adımında en fazla bir output eylemi ayrıca kontrol edildi.
+- **811 kapak senaryosu / 501.170 denetim**: 810 önceki hareket senaryosu yeni başlıkla tekrarlandı; pasif ADC onayının 20/21 ms sınırı ve yenileme/hata senaryosu eklendi. 766 hareket IO hata noktası korunur.
+- **2.062 güç/probe senaryosu / 99.692 denetim**: yeni aşamalı kapanış altında 1.511 IO hata noktası ve 264 config hata/onay kaybı noktası. Önceki 2.016 senaryolu test ailesinden türetilir; sayı artışı değişen gerçek işlem izinden gelir. Anlık kapanış varsayımı ve 3 saniyelik yeni probe sınırı için beklentiler güncellendi.
+
+ASan/UBSan açık, ptrace ortamı nedeniyle LSan kapalıdır. **GPIO/Hall/ADC/sensör/DMA/transport etkileri ve C donanım kancaları taklit edilir.** JPEG fixture Pillow ile üretilmiş sentetik 1600 × 1200 görüntüdür; sensör görüntüsü veya OCR kalitesi değildir. Gerçek native `camera_dma_hardware.cpp` / `main.cpp` test bilgisayarında çalıştırılmadı; SDK ile ARM derlendi ve kaynak/ELF bağları denetlendi. JPEG denetimi yalnızca yapısaldır, entropy decoding/okunabilirlik kanıtı değildir.
+
+ELF/HEX/BIN eşitliği, reset/IRQ vektörleri, ayrılmış flash/SRAM bölgeleri, 51 GPIO + donanım NRST ve 310 parçalı netlist eşleşmesi, tek I²C1/ADC1 sahibi, interrupt dışında heartbeat, varsayılan kapalı profil ve native pose-gate çağrıları geçti. Önceki hedefin 6 dosyası değişti: `CameraDmaHardware.h`, `Stm32CameraPowerProbe.h`, `main.cpp`, `camera_dma_hardware.cpp`, `LidMotion.h`, `CameraPower.h`; 3 başlık eklendi. Diğer eski hedef dosyaları byte olarak korundu.
+
+**Tam hedef tamamlanmadı.** [310 parçalı mekanik/alan incelemesi](../servo-full310/README.md) mevcut sabit BAT/servo/PCB düzeninin sığmadığını gösterir; bataryanın kordonda olması henüz seçilmemiştir. Gerçek kamera/clock/rail/Hall/ADC/servo/PWM ölçümleri, kalibrasyon, körük/kavrama/FPC/menteşe toleransı, sıkışma kuvveti, dayanıklılık ve toplam ≤60 g ölçümü yoktur. READ/Android lid kontrolü, gerçek OCR/ağ/ses portu ve pil ömrü tamamlanmalıdır.
+
+Kaynak: `firmware/stm32/RehberU575LidCapture`; ARM: `release/firmware/stm32u575-lid-capture`. `capture-test-check.json`, `native-check.json`, `target-build-check.json` ve `validation.json` kapsamı kaydeder. Bu aşama dondurulduktan sonra çıktıları değiştiren build/test/check scriptlerini yeniden çalıştırmayın; yeni hedef/aşama dizinine ilerleyin.

@@ -1,0 +1,53 @@
+{
+  "primary_source": "https://www.ti.com/lit/ds/symlink/tmag3001.pdf",
+  "document": "SLYS053C, May2025",
+  "local_PDF_SHA256": "c7fd54098bb2b096a273f891314829731ddcef75538bdde3bb32d06d40f818a1",
+  "local_primary_PDF_contents_read": true,
+  "full_vendor_PDF_redistributed": false,
+  "register_contract": {
+    "identity_0D_0F_hex": [
+      "00",
+      "49",
+      "54"
+    ],
+    "config_00_hex": "14 AVG32, no temperature compensation, standard CRC-off",
+    "config_01_hex": "10 LP_LN=1 standby",
+    "config_02_hex": "50 X and Z channels",
+    "config_03_hex": "00 angle off, range0",
+    "config_07_hex": "00 WOC/threshold selector/angle hysteresis and offset off",
+    "config_08_hex": "01 INT mask",
+    "config_09_0B_hex": [
+      "00",
+      "00",
+      "00"
+    ],
+    "address_0C_hex": {
+      "0x34": "69",
+      "0x37": "6F"
+    },
+    "clear_POR_18_hex": "10 W1C",
+    "trigger_control_and_data_hex": [
+      "81",
+      "10"
+    ],
+    "burst_start_count_hex": [
+      "12",
+      "07"
+    ],
+    "status_18": "counter7:5, POR4, reserved3:2, diagnostic1, ready0",
+    "device_status_1C_error_mask_hex": "EE rejects reserved and INT/OTP errors; permits INT_RB and THR_Cross",
+    "sleep_01_hex": "11 LP_LN preserved and sleep mode"
+  },
+  "project_not_vendor_limits_ms": {
+    "startup": 250,
+    "pair_trigger_skew": 5,
+    "conversion_wait": 10,
+    "raw_pair_age": 20,
+    "cleanup": 50
+  },
+  "raw_field_to_position_calibration_provided": false,
+  "CRC_protected_data": false,
+  "actual_I2C_rate_and_scheduler_measured": false,
+  "physical_test": false,
+  "goal_complete": false
+}

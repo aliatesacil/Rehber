@@ -1,0 +1,450 @@
+{
+  "status": "IDEAL_MAGNET_MODEL_CHECKED_CALIBRATION_AND_INTERFERENCE_REMAIN_UNQUALIFIED",
+  "independent_volume_integral_comparisons": [
+    {
+      "point_mm": [
+        0,
+        0,
+        -3.5
+      ],
+      "max_surface_vs_volume_error_T": 5.204170427930421e-17
+    },
+    {
+      "point_mm": [
+        1.2,
+        0,
+        -3.5
+      ],
+      "max_surface_vs_volume_error_T": 1.708702623837155e-16
+    },
+    {
+      "point_mm": [
+        4.5,
+        0.2,
+        -3.5
+      ],
+      "max_surface_vs_volume_error_T": 2.1982199047143602e-17
+    },
+    {
+      "point_mm": [
+        -6.75,
+        -0.1,
+        -3.3
+      ],
+      "max_surface_vs_volume_error_T": 1.146543797403421e-17
+    }
+  ],
+  "axis_analytic_comparisons": [
+    {
+      "axis_distance_from_center_mm": 1.5,
+      "analytic_Bz_T": 0.08413041672498858,
+      "numeric_Bz_T": 0.08413041672498771
+    },
+    {
+      "axis_distance_from_center_mm": 3.5,
+      "analytic_Bz_T": 0.009925720559478584,
+      "numeric_Bz_T": 0.009925720559478548
+    },
+    {
+      "axis_distance_from_center_mm": 10,
+      "analytic_Bz_T": 0.0004648890546381029,
+      "numeric_Bz_T": 0.0004648890546381447
+    },
+    {
+      "axis_distance_from_center_mm": 100,
+      "analytic_Bz_T": 4.706909255888791e-07,
+      "numeric_Bz_T": 4.7069092558929624e-07
+    }
+  ],
+  "geometry_quadrature_max_error_mT": 3.517186542012496e-13,
+  "active_X_element_offset_from_Z_mm_project_orientation": 0.1,
+  "nonlinear_inverse_grid_step_mm": 0.01,
+  "nonlinear_inverse_validation_points": 91,
+  "inverse_requires_angle_inside_calibration_range_no_output_clamp_accepted": true,
+  "absolute_fixed_angle_branch_inversion_independent_of_sample_order": true,
+  "uniform_field_cancellation_scenarios": [
+    {
+      "common_Bx_Bz_mT": [
+        -0.2,
+        -0.2
+      ],
+      "max_inverse_position_error_mm": 2.6645352591003757e-15
+    },
+    {
+      "common_Bx_Bz_mT": [
+        -0.2,
+        0.2
+      ],
+      "max_inverse_position_error_mm": 2.6645352591003757e-15
+    },
+    {
+      "common_Bx_Bz_mT": [
+        0.2,
+        -0.2
+      ],
+      "max_inverse_position_error_mm": 2.6645352591003757e-15
+    },
+    {
+      "common_Bx_Bz_mT": [
+        0.2,
+        0.2
+      ],
+      "max_inverse_position_error_mm": 2.6645352591003757e-15
+    }
+  ],
+  "nonuniform_field_gradient_project_scenarios": [
+    {
+      "project_Bx_Bz_gradient_mT_per_mm": [
+        -0.05,
+        -0.05
+      ],
+      "max_in_calibration_range_error_mm": 0.09515954705163576,
+      "outside_angle_calibration_samples": 1
+    },
+    {
+      "project_Bx_Bz_gradient_mT_per_mm": [
+        -0.05,
+        0.05
+      ],
+      "max_in_calibration_range_error_mm": 0.10065151245389359,
+      "outside_angle_calibration_samples": 2
+    },
+    {
+      "project_Bx_Bz_gradient_mT_per_mm": [
+        0.05,
+        -0.05
+      ],
+      "max_in_calibration_range_error_mm": 0.11567670758524873,
+      "outside_angle_calibration_samples": 1
+    },
+    {
+      "project_Bx_Bz_gradient_mT_per_mm": [
+        0.05,
+        0.05
+      ],
+      "max_in_calibration_range_error_mm": 0.10118151357136007,
+      "outside_angle_calibration_samples": 1
+    }
+  ],
+  "uncalibrated_offset_scenarios_from_A1_max_spec": [
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        -0.75,
+        -0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 2.6645352591003757e-15,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        -0.75,
+        -0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.33031489864145236,
+      "outside_angle_calibration_samples": 4
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        -0.75,
+        0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.3923990220261624,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        -0.75,
+        0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.6286858040467265,
+      "outside_angle_calibration_samples": 1
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        0.75,
+        -0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.3712152064941421,
+      "outside_angle_calibration_samples": 4
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        0.75,
+        -0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 2.6645352591003757e-15,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        0.75,
+        0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.7390786637088977,
+      "outside_angle_calibration_samples": 1
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        -0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.3923990220261624,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        -0.75,
+        -0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.28154335440143896,
+      "outside_angle_calibration_samples": 6
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        -0.75,
+        -0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.5203580201059572,
+      "outside_angle_calibration_samples": 6
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        -0.75,
+        0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 2.6645352591003757e-15,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        -0.75,
+        0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.33031489864145236,
+      "outside_angle_calibration_samples": 4
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        0.75,
+        -0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.4852356364117538,
+      "outside_angle_calibration_samples": 5
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        0.75,
+        -0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.28154335440143896,
+      "outside_angle_calibration_samples": 6
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        0.75,
+        0.75,
+        -0.75
+      ],
+      "max_in_calibration_range_error_mm": 0.3712152064941421,
+      "outside_angle_calibration_samples": 4
+    },
+    {
+      "device_Bx_Bz_offsets_mT": [
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "max_in_calibration_range_error_mm": 2.6645352591003757e-15,
+      "outside_angle_calibration_samples": 0
+    }
+  ],
+  "geometry_tolerance_scenarios": [
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 17.842606898762345,
+      "max_in_calibration_range_error_mm": 0.25827959081056306,
+      "outside_angle_calibration_samples": 5
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 17.842606898762362,
+      "max_in_calibration_range_error_mm": 0.2540760174656347,
+      "outside_angle_calibration_samples": 5
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 12.097231934008981,
+      "max_in_calibration_range_error_mm": 0.1553324235376543,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 12.097231934008981,
+      "max_in_calibration_range_error_mm": 0.1561213712712224,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 21.817522884788367,
+      "max_in_calibration_range_error_mm": 0.19815178444077208,
+      "outside_angle_calibration_samples": 3
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 21.817522884788367,
+      "max_in_calibration_range_error_mm": 0.19421851801176704,
+      "outside_angle_calibration_samples": 3
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 14.91168537090372,
+      "max_in_calibration_range_error_mm": 0.214649298580726,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 0.95,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 14.91168537090372,
+      "max_in_calibration_range_error_mm": 0.21515364234606782,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 20.94582457385531,
+      "max_in_calibration_range_error_mm": 0.21721918067305168,
+      "outside_angle_calibration_samples": 5
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 20.94582457385531,
+      "max_in_calibration_range_error_mm": 0.21596745707917808,
+      "outside_angle_calibration_samples": 5
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 14.330959303297034,
+      "max_in_calibration_range_error_mm": 0.18514592182694045,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.6,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 14.330959303297034,
+      "max_in_calibration_range_error_mm": 0.18743475398888965,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 25.65775165887399,
+      "max_in_calibration_range_error_mm": 0.15920143256247155,
+      "outside_angle_calibration_samples": 3
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.3,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 25.65775165887399,
+      "max_in_calibration_range_error_mm": 0.1578675536291021,
+      "outside_angle_calibration_samples": 3
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": -0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 17.687805370701316,
+      "max_in_calibration_range_error_mm": 0.243055010381811,
+      "outside_angle_calibration_samples": 0
+    },
+    {
+      "radius_mm": 1.05,
+      "thickness_mm": 0.8,
+      "project_gap_mm": 2.7,
+      "project_array_X_alignment_mm": 0.05,
+      "max_axis_field_at_vendor_Br_max_mT": 17.687805370701316,
+      "max_in_calibration_range_error_mm": 0.2448371957166735,
+      "outside_angle_calibration_samples": 0
+    }
+  ],
+  "max_uncalibrated_geometry_inverse_error_mm": 0.25827959081056306,
+  "max_uncalibrated_offset_inverse_error_mm": 0.7390786637088977,
+  "uncalibrated_candidate_meets_0p05mm_start_drift_threshold": false,
+  "noisy_or_distorted_global_inversion_qualified": false,
+  "motor_steel_actual_field_hinge_magnet_and_package_pose_not_modeled": true,
+  "physical_sensor_or_magnet_selected_for_production": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/audit_small_slider_magnet.py": "e82a978c17de8812564055eecc689fe6c8542c76eb64a8e7a1e3dd1f6b27e0f4",
+    "scripts/study_slider_magnet.py": "4d823a43cb72042cfce7421cde1c287437a27051c2578dc73cdab71ffd6ed3d3",
+    "hardware/v10/research/slider-magnetic-study/screen.json": "218afdffc22797b9ec471a28a90b021ee8108835e12778306127df40bb8923e1"
+  }
+}

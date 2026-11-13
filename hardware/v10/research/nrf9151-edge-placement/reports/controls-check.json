@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "native_parts": 238,
+  "unchanged_native_poses": 237,
+  "moved_ref": "SW202",
+  "new_axis_mm": [
+    25.2,
+    19
+  ],
+  "copper_edge_rule_mm": 0.5,
+  "case_body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mesh": {
+    "base": {
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          8.85
+        ]
+      ],
+      "volume_mm3": 3213.193794330074,
+      "connected_solids": 1,
+      "watertight": true
+    },
+    "lid": {
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -4.75
+        ],
+        [
+          47.0,
+          41.0,
+          1.0
+        ]
+      ],
+      "volume_mm3": 1625.8907712486068,
+      "connected_solids": 1,
+      "watertight": true
+    },
+    "board": {
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          2.6
+        ],
+        [
+          45.0,
+          39.0,
+          3.2
+        ]
+      ],
+      "volume_mm3": 585.6,
+      "connected_solids": 1,
+      "watertight": true
+    },
+    "caps": {
+      "bounds_mm": [
+        [
+          17.5,
+          16.5,
+          9.25
+        ],
+        [
+          27.7,
+          38.75,
+          9.85
+        ]
+      ],
+      "volume_mm3": 23.52430353599998,
+      "connected_solids": 2,
+      "watertight": true
+    },
+    "guides": {
+      "bounds_mm": [
+        [
+          18.5,
+          17.5,
+          4.1
+        ],
+        [
+          28.4,
+          39.45,
+          9.05
+        ]
+      ],
+      "volume_mm3": 54.88648381983334,
+      "connected_solids": 2,
+      "watertight": true
+    },
+    "supports": {
+      "bounds_mm": [
+        [
+          18.5,
+          17.5,
+          1.0
+        ],
+        [
+          26.7,
+          37.75,
+          2.6
+        ]
+      ],
+      "volume_mm3": 22.583342976000008,
+      "connected_solids": 2,
+      "watertight": true
+    }
+  },
+  "empty_CSG_queries": [
+    "caps_vs_window",
+    "caps_vs_lid",
+    "guides_vs_board",
+    "supports_vs_board",
+    "guides_vs_battery",
+    "supports_vs_battery",
+    "guides_vs_window",
+    "guide_bores_clear"
+  ],
+  "scope": "Controls-only case and staged full circuit. Six solids and eight listed intersections only. Full electronic assembly/camera/antenna fit, actuator retention/return/overtravel and physical use not qualified.",
+  "full_fit_proven": false,
+  "physical_test": false,
+  "measured_mass": false,
+  "source_sha256": {
+    "scripts/check_v11_edge_controls.py": "730f33284d54fdbb8e9430404ce096d6f93ed4119a4ffc022fb450fe022f209f",
+    "hardware/v10/research/nrf9151-edge-placement/stop-control-review.kicad_pcb": "cca0070bb9feed279e66db275cf8e7db8f54b287666d849eca19de54dbd8ebf2",
+    "hardware/v10/research/nrf9151-packing-extension/spacing-candidate/rehber-v11-spacing.kicad_pcb": "f33794fcbb64c11f3e3701766601036fdf40207b0205ad027e2c82f9c300eefb",
+    "hardware/v10/research/nrf9151-edge-placement/fixture2mm/problem.json": "cfd06579794a28c093717fd07dca5c774077f9996367942c2299f4f67520bca6",
+    "mechanical/v11/edge-controls/rehber_controls.scad": "da50cc85df591e51acae1ba2889420cd743a6ba7dbd6a15c818010f093210a09",
+    "mechanical/v11/edge-controls/interface.json": "7855cd15af2488a0ff39d521f688114bc9edb6f58a2dc65b8e48933ebf5cc006",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/edge-controls/base.stl": "1590435609060fdc51a6c196933e515ba645c0457b30a80c7ba6e63f75909757",
+    "mechanical/v11/edge-controls/lid.stl": "3ab5003c8178c0a270375baace97671183cfc9cb7cf9cedd8fd8e679076d52f8",
+    "mechanical/v11/edge-controls/board.stl": "2195fa15d1d8c3feaf8dd985719f9ab7b10f87de27151a006ccf688a4b59843a",
+    "mechanical/v11/edge-controls/caps.stl": "8c914a46fb69a5a44d795dee95572b7fd167e0945e80455cf687685722097b44",
+    "mechanical/v11/edge-controls/guides.stl": "375da600a025df2fc5615b3116517bda342d19f288c4f5c3455213bd103580d3",
+    "mechanical/v11/edge-controls/supports.stl": "2d10fcc186c37d7698102178cc2a75598305fa747767bdb4457a2b78a37f4bc0"
+  }
+}

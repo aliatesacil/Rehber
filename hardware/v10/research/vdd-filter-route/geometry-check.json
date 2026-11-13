@@ -1,0 +1,82 @@
+{
+  "status": "C904_BACK_COURTYARD_CATALOG_HEIGHT_SCREEN_AND_NEW_COPPER_CLEARANCE",
+  "C904_courtyard_body_XY_mm": [
+    23.665000000000006,
+    9.265,
+    25.534999999999997,
+    10.235
+  ],
+  "C904_nearest_same_B_face_courtyard_gap_mm": 0.1150000000000091,
+  "C904_future_cut_courtyard_inset_mm": 0.6,
+  "all_new_copper_future_cut_clearance_min_mm": 0.975,
+  "native_Edge_Cuts_not_changed": true,
+  "C904_Murata_reference_dimension_max_mm": [
+    1.2,
+    0.7,
+    0.7
+  ],
+  "C904_reference_sheet_not_approval_or_procured_lot": true,
+  "project_solder_height_mm": 0.15,
+  "project_XY_placement_allowance_mm": 0.04,
+  "main_bottom_Z_screen_mm": [
+    1.96,
+    2.04
+  ],
+  "C904_swept_Z_screen_mm": [
+    1.1099999999999999,
+    2.04
+  ],
+  "nominal_local_floor_top_mm": 1.0,
+  "calculated_floor_gap_mm": 0.10999999999999988,
+  "floor_solder_mount_tolerances_unqualified_NOT_robust_min_gap": true,
+  "results": [
+    {
+      "probe": "C904_case",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "C904_RF",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "C904_servo",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "C904_battery",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    },
+    {
+      "probe": "C904_health",
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0
+    }
+  ],
+  "C903_F_courtyard_under_servo_area_mm2": 4.140000000000006,
+  "FB901_F_courtyard_under_servo_area_mm2": 3.217499999999985,
+  "C903_existing_height_placement_conflict_NOT_solved": true,
+  "C903_and_FB901_far_from_VDD_NOT_RF_qualified": true,
+  "whole_body_mass_runtime_safe_actuation_and_health_NOT_verified": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/vdd-filter-route/build-check.json": "fc3644ca46ea1c5f9866a7dc39d662fa3e71b2ec2e0bb0a8890d6d558c1c2759",
+    "hardware/v10/research/vdd-filter-route/rehber-v33-vdd-filter.kicad_pcb": "9a1747394519c32691c615b95d126a16a359a089dac5bbabdcca282efc84dccd",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v26-lowered-main/lowered_main.scad": "43d0b019bfd42fcd1442540dccc5ab42de7708097a48633b4e4b2a91ea9030e6",
+    "mechanical/v28-vdd-cap/near_vdd_cap.scad": "ceb2f0452308b90bfdab618a676d72a918872fd7e9d35a5825ea5c4951f4f549",
+    "scripts/screen_vdd_cap_geometry.py": "8f2a45ed160041820ae3251aa03d87fb72090710e114a9865e1244a0ddae4025"
+  }
+}

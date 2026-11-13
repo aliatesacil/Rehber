@@ -1,0 +1,176 @@
+{
+  "free_refs": [
+    "J701",
+    "U901"
+  ],
+  "frozen_refs": [],
+  "domain_cells": {
+    "J701": 4,
+    "U901": 8
+  },
+  "domain_empty_refs": [],
+  "max_seconds": 5,
+  "all_other_entries_retained": true,
+  "scope": "Necessary two-entry relaxation of corrected full model: ONLY J701/U901; all original fixed reserves/exclusions and their own shadow/access areas retained. No proximity/separation constraints or other moving parts. Infeasibility can reject this model, feasibility cannot prove full fit.",
+  "symmetry_classes": [],
+  "interval_encoding": "option-selected variable rectangles",
+  "fixed_interval_rectangles": 23,
+  "interval_rectangles": 27,
+  "status": "OPTIMAL",
+  "solver_run": true,
+  "wall_seconds": 0.00654896,
+  "conflicts": 0,
+  "branches": 18,
+  "booleans": 13,
+  "model_stats": "satisfaction model '': (model_fingerprint: 0x440cc017fac77d96)\n#Variables: 54 (38 primary variables)\n  - 4 Booleans in [0,1]\n  - 2 in [0,3]\n  - 2 in [0,2000]\n  - 2 in [0,6754]\n  - 2 in [2000,20354]\n  - 8 in [2000,39000]\n  - 1 in [2000,41000]\n  - 8 in [2000,45000]\n  - 1 in [2000,45754]\n  - 1 in [2000,47000]\n  - 1 in [2000,51754]\n  - 1 in [4000,59354]\n  - 1 in [4000,65354]\n  - 2 in [6754,20354]\n  - 1 in [8754,59354]\n  - 1 in [8754,65354]\n  - 4 in [11704,12704]\n  - 2 in [13704,51704]\n  - 2 in [13704,57704]\n  - 8 constants in {0,1} \n#kInterval: 54 (#enforced: 8) (#fixed: 46)\n#kLinear1: 8 (#enforced: 8)\n#kLinear2: 8\n#kLinear3: 16\n#kNoOverlap2D: 2 (#rectangles: 27, #optional: 4, #quadratic_areas: 4, #fixed_rectangles: 23)\n#kTable: 6",
+  "source_problem_sha256": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+  "full_fit_proven": false,
+  "placements": [
+    {
+      "ref": "U901",
+      "option": 2,
+      "x": 23000,
+      "y": 2000
+    },
+    {
+      "ref": "J701",
+      "option": 1,
+      "x": 35704,
+      "y": 4000
+    }
+  ],
+  "entry_dimensions_and_domains": {
+    "U901": [
+      {
+        "w": 12704,
+        "h": 11704,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            2000,
+            30296,
+            9471
+          ],
+          [
+            30297,
+            4000,
+            32296,
+            9471
+          ]
+        ]
+      },
+      {
+        "w": 11704,
+        "h": 12704,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            2000,
+            31296,
+            8471
+          ],
+          [
+            31297,
+            4000,
+            33296,
+            8471
+          ]
+        ]
+      },
+      {
+        "w": 12704,
+        "h": 11704,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            2000,
+            30296,
+            9471
+          ],
+          [
+            30297,
+            4000,
+            32296,
+            9471
+          ]
+        ]
+      },
+      {
+        "w": 11704,
+        "h": 12704,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            2000,
+            31296,
+            8471
+          ],
+          [
+            31297,
+            4000,
+            33296,
+            8471
+          ]
+        ]
+      }
+    ],
+    "J701": [
+      {
+        "w": 20354,
+        "h": 8754,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            4000,
+            24646,
+            12421
+          ]
+        ]
+      },
+      {
+        "w": 8754,
+        "h": 20354,
+        "side": "F",
+        "origins": [
+          [
+            34508,
+            4000,
+            36246,
+            8146
+          ]
+        ]
+      },
+      {
+        "w": 20354,
+        "h": 8754,
+        "side": "F",
+        "origins": [
+          [
+            23000,
+            4000,
+            24646,
+            12421
+          ]
+        ]
+      },
+      {
+        "w": 8754,
+        "h": 20354,
+        "side": "F",
+        "origins": [
+          [
+            34508,
+            4000,
+            36246,
+            8146
+          ]
+        ]
+      }
+    ]
+  }
+}

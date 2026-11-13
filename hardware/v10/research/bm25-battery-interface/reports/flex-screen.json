@@ -1,0 +1,150 @@
+{
+  "scope": "35um flex sizing and relocated U202 clearance screen; no connector land/pin assignment or full-board qualification",
+  "manufacturer_guideline": "https://www.hirose.com/en/product/document?clcode=CL0677-1201-2-53&documentid=0001443197&documenttype=Guideline&lang=en&productname=BM25-4P%2F2-V%2853%29&series=BM25",
+  "manufacturer_rule": {
+    "page": 7,
+    "copper_um": 35,
+    "width_mm_per_A": 1,
+    "scope": "PWB pattern recommendation, not certification of this flex assembly"
+  },
+  "current_scenario_A": 3.244,
+  "minimum_35um_width_with_project_clearances_mm": 7.888,
+  "candidate": {
+    "width_mm": 7.999999999999999,
+    "power_width_each_mm": 3.3,
+    "signal_width_mm": 0.3,
+    "intertrace_gap_mm": 0.25,
+    "edge_margin_mm": 0.3,
+    "copper_um": 35,
+    "substrate_total_thickness_assumed_mm": 0.15,
+    "y_range_mm": [
+      19.75,
+      27.75
+    ]
+  },
+  "dc_only": {
+    "temperature_C": 20,
+    "length_mm": 18.67244826784858,
+    "pair_resistance_ohm": 0.005574251223163801,
+    "pair_drop_V": 0.018082870967943372,
+    "pair_heat_W": 0.05866083342000831,
+    "excludes": [
+      "connector",
+      "pad necks",
+      "PCM",
+      "tabs",
+      "temperature rise",
+      "fabrication tolerances"
+    ]
+  },
+  "prior_5mm_70um_design_not_qualified": true,
+  "prior_70um_rule_not_inferred_from_35um_rule": true,
+  "relocated_U202": {
+    "source": "hardware/v10/research/pico1-candidate/joint-placement/rehber-pico1-placement.kicad_pcb",
+    "sha256": "e34ca11ab19b288d177555921d4fbea9db4b8443bf37ccecafa23ce3cbfb98cd",
+    "ref": "U202",
+    "value": "TPS3808G33DBVR",
+    "footprint": "SOT-23-6",
+    "center_mm": [
+      33.64099999999999,
+      25.36
+    ],
+    "angle_deg": 0.0,
+    "side": "F"
+  },
+  "supervisor_envelope_source": {
+    "ref": "SUP",
+    "name": "TPS3808G33DBVR",
+    "origin": [
+      25.25,
+      21.6,
+      3.2
+    ],
+    "size": [
+      3.1,
+      3.6,
+      1.6
+    ],
+    "status": "TI DBV max body/lead span + mold allowance; 1.45mm height +0.15mm solder allocation",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf"
+  },
+  "clearance_cases": [
+    {
+      "case": "historical_supervisor",
+      "width_mm": 5,
+      "supervisor_box_mm": [
+        25.25,
+        21.6,
+        3.2,
+        28.35,
+        25.200000000000003,
+        4.800000000000001
+      ],
+      "y_overlap_mm": 3.6000000000000014,
+      "xz_overlap_area_mm2": 0.0,
+      "envelope_overlap_mm3": 0.0,
+      "clearance_model_pass": true
+    },
+    {
+      "case": "current_supervisor",
+      "width_mm": 5,
+      "supervisor_box_mm": [
+        32.090999999999994,
+        23.56,
+        3.2,
+        35.19099999999999,
+        27.16,
+        4.800000000000001
+      ],
+      "y_overlap_mm": 2.6900000000000013,
+      "xz_overlap_area_mm2": 0.4667135992064786,
+      "envelope_overlap_mm3": 1.255459581865428,
+      "clearance_model_pass": false
+    },
+    {
+      "case": "current_supervisor_wide_flex",
+      "width_mm": 8,
+      "supervisor_box_mm": [
+        32.090999999999994,
+        23.56,
+        3.2,
+        35.19099999999999,
+        27.16,
+        4.800000000000001
+      ],
+      "y_overlap_mm": 3.6000000000000014,
+      "xz_overlap_area_mm2": 0.4667135992064786,
+      "envelope_overlap_mm3": 1.6801689571433236,
+      "clearance_model_pass": false
+    }
+  ],
+  "flat_section_without_support_height_above_PCB_mm": 0.6999999999999997,
+  "flat_section_with_025mm_support_height_above_PCB_mm": 0.44999999999999973,
+  "other_front_courtyards_under_old_flat_section": [
+    "R208",
+    "R616",
+    "R210",
+    "U704",
+    "C711",
+    "R402",
+    "R714",
+    "R709",
+    "U202",
+    "C306"
+  ],
+  "decision": "Both 5mm and 8mm old XZ routes fail the current supervisor maximum-envelope clearance. Keep old study as historical only. Move or lower U202 and redesign the flex/connector approach before accepting a new whole-board fit.",
+  "geometry_only": true,
+  "connector_pinmap_verified": false,
+  "FPC_designed": false,
+  "thermal_qualified": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "source_sha256": {
+    "hardware/v10/research/pico1-candidate/joint-placement/rehber-pico1-placement.kicad_pcb": "e34ca11ab19b288d177555921d4fbea9db4b8443bf37ccecafa23ce3cbfb98cd",
+    "hardware/v10/research/pico1-candidate/joint-placement/placement.json": "b16b46c77f567991279d90c023f721b6f4e3cc5d31f00a0b9b2f30a0e31314d0",
+    "mechanical/v11/interface.json": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+    "hardware/v10/power/reports/power-limits.json": "2289c57c24e8b6288e2a9da7ac3f5a076650b89704bd74e72297251fca1c8d48",
+    "scripts/battery_flex_geometry.py": "bf3963973fa9409dc748e242272d6480c40392ccc2b11e00575fdaebe7e2b63a",
+    "scripts/screen_v11_battery_flex_current.py": "7f01b1283f784fd526224d9158fde91bae928a963907ae7f162c15e3a294e7e0"
+  }
+}

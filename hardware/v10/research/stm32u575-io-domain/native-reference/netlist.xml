@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/stm32u575-io-domain/native-reference/rehber-v11-u575-pin-reference.kicad_sch</source>
+    <date>2026-10-10T05:02:39+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/46 pin simultaneous allocation / isolated90ball package/" tstamps="/9780470c-8954-5d89-a746-1fcfdbfa8abf/">
+      <title_block>
+        <title>REHBER / io-plan / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>io-plan.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/" tstamps="/">
+      <title_block>
+        <title>REHBER / CONDITIONAL STM32U575 PIN AND DOMAIN REFERENCE</title>
+        <company/>
+        <rev>v11-study</rev>
+        <date/>
+        <source>rehber-v11-u575-pin-reference.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="U1101">
+      <value>STM32U575OIY6Q / CONDITIONAL</value>
+      <footprint>RehberU575:ST_WLCSP90_B01C_DS13737_R10_REVIEW</footprint>
+      <datasheet>https://www.st.com/resource/en/datasheet/stm32u575oi.pdf</datasheet>
+      <fields>
+        <field name="Footprint">RehberU575:ST_WLCSP90_B01C_DS13737_R10_REVIEW</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32u575oi.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberU575" part="STM32U575_WLCSP90_REVIEW" description=""/>
+      <property name="Sheetname" value="46 pin simultaneous allocation / isolated90ball package"/>
+      <property name="Sheetfile" value="io-plan.kicad_sch"/>
+      <sheetpath names="/46 pin simultaneous allocation / isolated90ball package/" tstamps="/9780470c-8954-5d89-a746-1fcfdbfa8abf/"/>
+      <tstamps>cdcec611-6a86-5ede-a8d0-d887adb937ec</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="RehberU575" part="STM32U575_WLCSP90_REVIEW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32U575_WLCSP90_REVIEW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="VDD" type="power_in"/>
+        <pin num="A3" name="PC11" type="passive"/>
+        <pin num="A5" name="PD2" type="passive"/>
+        <pin num="A7" name="PG10" type="output"/>
+        <pin num="A9" name="PG14" type="bidirectional"/>
+        <pin num="A11" name="VDDIO2" type="power_in"/>
+        <pin num="A13" name="PB6" type="input"/>
+        <pin num="A15" name="PB9" type="output"/>
+        <pin num="A17" name="VDD11" type="power_out"/>
+        <pin num="B2" name="VSS" type="power_in"/>
+        <pin num="B4" name="PC12" type="passive"/>
+        <pin num="B6" name="PD5" type="input"/>
+        <pin num="B8" name="PG12" type="output"/>
+        <pin num="B10" name="VSS" type="power_in"/>
+        <pin num="B12" name="PB7" type="input"/>
+        <pin num="B14" name="PB8" type="output"/>
+        <pin num="B16" name="VSS" type="power_in"/>
+        <pin num="B18" name="VDD" type="power_in"/>
+        <pin num="C1" name="VDDUSB" type="power_in"/>
+        <pin num="C3" name="PA14" type="input"/>
+        <pin num="C5" name="PD0" type="output"/>
+        <pin num="C7" name="PG9" type="output"/>
+        <pin num="C9" name="PG13" type="bidirectional"/>
+        <pin num="C11" name="PB4" type="passive"/>
+        <pin num="C13" name="PH3" type="input"/>
+        <pin num="C15" name="PE3" type="passive"/>
+        <pin num="C17" name="VBAT" type="power_in"/>
+        <pin num="D2" name="PA12" type="bidirectional"/>
+        <pin num="D4" name="PA13" type="bidirectional"/>
+        <pin num="D6" name="PD1" type="output"/>
+        <pin num="D8" name="PD4" type="output"/>
+        <pin num="D10" name="PB3" type="passive"/>
+        <pin num="D12" name="PB5" type="passive"/>
+        <pin num="D14" name="PE4" type="input"/>
+        <pin num="D16" name="PE6" type="input"/>
+        <pin num="D18" name="PC14" type="passive"/>
+        <pin num="E1" name="PA10" type="passive"/>
+        <pin num="E3" name="PA11" type="bidirectional"/>
+        <pin num="E5" name="PA15" type="passive"/>
+        <pin num="E7" name="PC10" type="passive"/>
+        <pin num="E9" name="PG11" type="output"/>
+        <pin num="E11" name="PA9" type="input"/>
+        <pin num="E13" name="PE5" type="input"/>
+        <pin num="E15" name="PC13" type="passive"/>
+        <pin num="E17" name="PC15" type="passive"/>
+        <pin num="F2" name="PC8" type="input"/>
+        <pin num="F4" name="PC7" type="input"/>
+        <pin num="F6" name="PC9" type="input"/>
+        <pin num="F8" name="PA8" type="output"/>
+        <pin num="F10" name="PA6" type="input"/>
+        <pin num="F12" name="PC2" type="output"/>
+        <pin num="F14" name="PC0" type="bidirectional"/>
+        <pin num="F16" name="PH1" type="output"/>
+        <pin num="F18" name="PH0" type="input"/>
+        <pin num="G1" name="PD14" type="input"/>
+        <pin num="G3" name="PD15" type="input"/>
+        <pin num="G5" name="PB15" type="passive"/>
+        <pin num="G7" name="PC6" type="input"/>
+        <pin num="G9" name="PC5" type="passive"/>
+        <pin num="G11" name="PA0" type="input"/>
+        <pin num="G13" name="PC3" type="output"/>
+        <pin num="G15" name="PC1" type="bidirectional"/>
+        <pin num="G17" name="NRST" type="bidirectional"/>
+        <pin num="H2" name="PB13" type="passive"/>
+        <pin num="H4" name="PB14" type="passive"/>
+        <pin num="H6" name="PB10" type="passive"/>
+        <pin num="H8" name="PE7" type="passive"/>
+        <pin num="H10" name="PA3" type="input"/>
+        <pin num="H12" name="PA5" type="passive"/>
+        <pin num="H14" name="PA4" type="input"/>
+        <pin num="H16" name="VREF+" type="power_in"/>
+        <pin num="H18" name="VSSA" type="power_in"/>
+        <pin num="J1" name="VDD" type="power_in"/>
+        <pin num="J3" name="VSS" type="power_in"/>
+        <pin num="J5" name="VSSSMPS" type="power_in"/>
+        <pin num="J7" name="PE10" type="passive"/>
+        <pin num="J9" name="PE8" type="passive"/>
+        <pin num="J11" name="PB1" type="input"/>
+        <pin num="J13" name="PA1" type="output"/>
+        <pin num="J15" name="PA2" type="output"/>
+        <pin num="J17" name="VDDA" type="power_in"/>
+        <pin num="K2" name="VDD11" type="power_in"/>
+        <pin num="K4" name="VDDSMPS" type="power_in"/>
+        <pin num="K6" name="VLXSMPS" type="power_in"/>
+        <pin num="K8" name="PE9" type="passive"/>
+        <pin num="K10" name="PB2" type="input"/>
+        <pin num="K12" name="PB0" type="input"/>
+        <pin num="K14" name="PA7" type="passive"/>
+        <pin num="K16" name="VDD" type="power_in"/>
+        <pin num="K18" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="RehberU575">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/stm32u575-io-domain/native-reference/RehberU575.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="ADC_NRF_VDD" class="Default">
+      <node ref="U1101" pin="J11" pinfunction="PB1" pintype="input"/>
+    </net>
+    <net code="2" name="ADC_PRE" class="Default">
+      <node ref="U1101" pin="K12" pinfunction="PB0" pintype="input"/>
+    </net>
+    <net code="3" name="ADC_SYS" class="Default">
+      <node ref="U1101" pin="K10" pinfunction="PB2" pintype="input"/>
+    </net>
+    <net code="4" name="BUTTON_READ" class="Default">
+      <node ref="U1101" pin="G1" pinfunction="PD14" pintype="input"/>
+    </net>
+    <net code="5" name="BUTTON_STOP" class="Default">
+      <node ref="U1101" pin="G3" pinfunction="PD15" pintype="input"/>
+    </net>
+    <net code="6" name="CAM_D0_1V8" class="Default">
+      <node ref="U1101" pin="G7" pinfunction="PC6" pintype="input"/>
+    </net>
+    <net code="7" name="CAM_D1_1V8" class="Default">
+      <node ref="U1101" pin="F4" pinfunction="PC7" pintype="input"/>
+    </net>
+    <net code="8" name="CAM_D2_1V8" class="Default">
+      <node ref="U1101" pin="F2" pinfunction="PC8" pintype="input"/>
+    </net>
+    <net code="9" name="CAM_D3_1V8" class="Default">
+      <node ref="U1101" pin="F6" pinfunction="PC9" pintype="input"/>
+    </net>
+    <net code="10" name="CAM_D4_1V8" class="Default">
+      <node ref="U1101" pin="D14" pinfunction="PE4" pintype="input"/>
+    </net>
+    <net code="11" name="CAM_D5_1V8" class="Default">
+      <node ref="U1101" pin="A13" pinfunction="PB6" pintype="input"/>
+    </net>
+    <net code="12" name="CAM_D6_1V8" class="Default">
+      <node ref="U1101" pin="E13" pinfunction="PE5" pintype="input"/>
+    </net>
+    <net code="13" name="CAM_D7_1V8" class="Default">
+      <node ref="U1101" pin="D16" pinfunction="PE6" pintype="input"/>
+    </net>
+    <net code="14" name="CAM_HREF_1V8" class="Default">
+      <node ref="U1101" pin="H14" pinfunction="PA4" pintype="input"/>
+    </net>
+    <net code="15" name="CAM_PCLK_1V8" class="Default">
+      <node ref="U1101" pin="F10" pinfunction="PA6" pintype="input"/>
+    </net>
+    <net code="16" name="CAM_PWDN_1V8" class="Default">
+      <node ref="U1101" pin="G13" pinfunction="PC3" pintype="output"/>
+    </net>
+    <net code="17" name="CAM_RESET_N_1V8" class="Default">
+      <node ref="U1101" pin="F12" pinfunction="PC2" pintype="output"/>
+    </net>
+    <net code="18" name="CAM_SCL_1V8" class="Default">
+      <node ref="U1101" pin="F14" pinfunction="PC0" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="CAM_SDA_1V8" class="Default">
+      <node ref="U1101" pin="G15" pinfunction="PC1" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="CAM_VSYNC_1V8" class="Default">
+      <node ref="U1101" pin="B12" pinfunction="PB7" pintype="input"/>
+    </net>
+    <net code="21" name="CAM_XCLK_1V8" class="Default">
+      <node ref="U1101" pin="F8" pinfunction="PA8" pintype="output"/>
+    </net>
+    <net code="22" name="GND" class="Default">
+      <node ref="U1101" pin="B10" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1101" pin="B16" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1101" pin="B2" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1101" pin="H18" pinfunction="VSSA" pintype="power_in"/>
+      <node ref="U1101" pin="J3" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1101" pin="J5" pinfunction="VSSSMPS" pintype="power_in"/>
+      <node ref="U1101" pin="K18" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U1101" pin="K4" pinfunction="VDDSMPS" pintype="power_in"/>
+      <node ref="U1101" pin="K6" pinfunction="VLXSMPS" pintype="power_in"/>
+    </net>
+    <net code="23" name="HOST18_BB_EN" class="Default">
+      <node ref="U1101" pin="C5" pinfunction="PD0" pintype="output"/>
+    </net>
+    <net code="24" name="HOST18_CHARGE_ALLOW" class="Default">
+      <node ref="U1101" pin="D6" pinfunction="PD1" pintype="output"/>
+    </net>
+    <net code="25" name="HOST18_MOTOR_L_PWM" class="Default">
+      <node ref="U1101" pin="B14" pinfunction="PB8" pintype="output"/>
+    </net>
+    <net code="26" name="HOST18_MOTOR_R_PWM" class="Default">
+      <node ref="U1101" pin="A15" pinfunction="PB9" pintype="output"/>
+    </net>
+    <net code="27" name="HOST18_NRF_MAIN_PG" class="Default">
+      <node ref="U1101" pin="B6" pinfunction="PD5" pintype="input"/>
+    </net>
+    <net code="28" name="HOST18_NRF_MAIN_REQ" class="Default">
+      <node ref="U1101" pin="D8" pinfunction="PD4" pintype="output"/>
+    </net>
+    <net code="29" name="HOST_1V8" class="Default">
+      <node ref="U1101" pin="A1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1101" pin="B18" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1101" pin="C17" pinfunction="VBAT" pintype="power_in"/>
+      <node ref="U1101" pin="J1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1101" pin="K16" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="30" name="HOST_BOOT0" class="Default">
+      <node ref="U1101" pin="C13" pinfunction="PH3" pintype="input"/>
+    </net>
+    <net code="31" name="HOST_CORE_1V1" class="Default">
+      <node ref="U1101" pin="A17" pinfunction="VDD11" pintype="power_out"/>
+      <node ref="U1101" pin="K2" pinfunction="VDD11" pintype="power_in"/>
+    </net>
+    <net code="32" name="HOST_CTS" class="Default">
+      <node ref="U1101" pin="G11" pinfunction="PA0" pintype="input"/>
+    </net>
+    <net code="33" name="HOST_IO2_3V3" class="Default">
+      <node ref="U1101" pin="A11" pinfunction="VDDIO2" pintype="power_in"/>
+    </net>
+    <net code="34" name="HOST_NRST" class="Default">
+      <node ref="U1101" pin="G17" pinfunction="NRST" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="HOST_OSC_IN" class="Default">
+      <node ref="U1101" pin="F18" pinfunction="PH0" pintype="input"/>
+    </net>
+    <net code="36" name="HOST_OSC_OUT" class="Default">
+      <node ref="U1101" pin="F16" pinfunction="PH1" pintype="output"/>
+    </net>
+    <net code="37" name="HOST_RTS" class="Default">
+      <node ref="U1101" pin="J13" pinfunction="PA1" pintype="output"/>
+    </net>
+    <net code="38" name="HOST_RX" class="Default">
+      <node ref="U1101" pin="H10" pinfunction="PA3" pintype="input"/>
+    </net>
+    <net code="39" name="HOST_SWCLK" class="Default">
+      <node ref="U1101" pin="C3" pinfunction="PA14" pintype="input"/>
+    </net>
+    <net code="40" name="HOST_SWDIO" class="Default">
+      <node ref="U1101" pin="D4" pinfunction="PA13" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="HOST_TX" class="Default">
+      <node ref="U1101" pin="J15" pinfunction="PA2" pintype="output"/>
+    </net>
+    <net code="42" name="HOST_USB_3V3" class="Default">
+      <node ref="U1101" pin="C1" pinfunction="VDDUSB" pintype="power_in"/>
+    </net>
+    <net code="43" name="HOST_USB_VBUS_SENSE" class="Default">
+      <node ref="U1101" pin="E11" pinfunction="PA9" pintype="input"/>
+    </net>
+    <net code="44" name="HOST_VDDA_3V3" class="Default">
+      <node ref="U1101" pin="H16" pinfunction="VREF+" pintype="power_in"/>
+      <node ref="U1101" pin="J17" pinfunction="VDDA" pintype="power_in"/>
+    </net>
+    <net code="45" name="I2S_BCLK" class="Default">
+      <node ref="U1101" pin="C7" pinfunction="PG9" pintype="output"/>
+    </net>
+    <net code="46" name="I2S_DOUT" class="Default">
+      <node ref="U1101" pin="B8" pinfunction="PG12" pintype="output"/>
+    </net>
+    <net code="47" name="I2S_LRCLK" class="Default">
+      <node ref="U1101" pin="A7" pinfunction="PG10" pintype="output"/>
+    </net>
+    <net code="48" name="IOX_RESET_N" class="Default">
+      <node ref="U1101" pin="E9" pinfunction="PG11" pintype="output"/>
+    </net>
+    <net code="49" name="PWR_SCL" class="Default">
+      <node ref="U1101" pin="A9" pinfunction="PG14" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="PWR_SDA" class="Default">
+      <node ref="U1101" pin="C9" pinfunction="PG13" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="USB_DM" class="Default">
+      <node ref="U1101" pin="E3" pinfunction="PA11" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="USB_DP" class="Default">
+      <node ref="U1101" pin="D2" pinfunction="PA12" pintype="bidirectional"/>
+    </net>
+    <net code="53" name="unconnected-(U1101-PA5-PadH12)" class="Default">
+      <node ref="U1101" pin="H12" pinfunction="PA5" pintype="passive+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U1101-PA7-PadK14)" class="Default">
+      <node ref="U1101" pin="K14" pinfunction="PA7" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U1101-PA10-PadE1)" class="Default">
+      <node ref="U1101" pin="E1" pinfunction="PA10" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U1101-PA15-PadE5)" class="Default">
+      <node ref="U1101" pin="E5" pinfunction="PA15" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1101-PB3-PadD10)" class="Default">
+      <node ref="U1101" pin="D10" pinfunction="PB3" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1101-PB4-PadC11)" class="Default">
+      <node ref="U1101" pin="C11" pinfunction="PB4" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1101-PB5-PadD12)" class="Default">
+      <node ref="U1101" pin="D12" pinfunction="PB5" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U1101-PB10-PadH6)" class="Default">
+      <node ref="U1101" pin="H6" pinfunction="PB10" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1101-PB13-PadH2)" class="Default">
+      <node ref="U1101" pin="H2" pinfunction="PB13" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1101-PB14-PadH4)" class="Default">
+      <node ref="U1101" pin="H4" pinfunction="PB14" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1101-PB15-PadG5)" class="Default">
+      <node ref="U1101" pin="G5" pinfunction="PB15" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U1101-PC5-PadG9)" class="Default">
+      <node ref="U1101" pin="G9" pinfunction="PC5" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U1101-PC10-PadE7)" class="Default">
+      <node ref="U1101" pin="E7" pinfunction="PC10" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U1101-PC11-PadA3)" class="Default">
+      <node ref="U1101" pin="A3" pinfunction="PC11" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1101-PC12-PadB4)" class="Default">
+      <node ref="U1101" pin="B4" pinfunction="PC12" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1101-PC13-PadE15)" class="Default">
+      <node ref="U1101" pin="E15" pinfunction="PC13" pintype="passive+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1101-PC14-PadD18)" class="Default">
+      <node ref="U1101" pin="D18" pinfunction="PC14" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1101-PC15-PadE17)" class="Default">
+      <node ref="U1101" pin="E17" pinfunction="PC15" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U1101-PD2-PadA5)" class="Default">
+      <node ref="U1101" pin="A5" pinfunction="PD2" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U1101-PE3-PadC15)" class="Default">
+      <node ref="U1101" pin="C15" pinfunction="PE3" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U1101-PE7-PadH8)" class="Default">
+      <node ref="U1101" pin="H8" pinfunction="PE7" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U1101-PE8-PadJ9)" class="Default">
+      <node ref="U1101" pin="J9" pinfunction="PE8" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U1101-PE9-PadK8)" class="Default">
+      <node ref="U1101" pin="K8" pinfunction="PE9" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U1101-PE10-PadJ7)" class="Default">
+      <node ref="U1101" pin="J7" pinfunction="PE10" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

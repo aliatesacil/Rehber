@@ -1,0 +1,110 @@
+{
+  "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf",
+  "source_revision": 5,
+  "printed_pages": [
+    11,
+    12,
+    88,
+    89
+  ],
+  "pin_map": {
+    "A1": {
+      "name": "VLED",
+      "net": "PPG_VLED"
+    },
+    "A2": {
+      "name": "SCLK",
+      "net": "AFE_SPI_SCLK"
+    },
+    "A3": {
+      "name": "SDO",
+      "net": "AFE_SPI_MISO"
+    },
+    "A4": {
+      "name": "SDI",
+      "net": "AFE_SPI_MOSI"
+    },
+    "A5": {
+      "name": "CSB",
+      "net": "AFE_SPI_CS_N"
+    },
+    "B1": {
+      "name": "LED3_DRV",
+      "net": "LED3_K"
+    },
+    "B2": {
+      "name": "INT",
+      "net": "AFE_INT_N"
+    },
+    "B3": {
+      "name": "GPIO1",
+      "net": null
+    },
+    "B4": {
+      "name": "GPIO2",
+      "net": null
+    },
+    "B5": {
+      "name": "VREF",
+      "net": "PPG_VREF"
+    },
+    "C1": {
+      "name": "LED2_DRV",
+      "net": "LED2_K"
+    },
+    "C2": {
+      "name": "VDD_DIG",
+      "net": "PPG_1V8"
+    },
+    "C3": {
+      "name": "GND_DIG",
+      "net": "GND_VITALS"
+    },
+    "C4": {
+      "name": "GND_ANA",
+      "net": "GND_VITALS"
+    },
+    "C5": {
+      "name": "PD_GND",
+      "net": "GND_VITALS"
+    },
+    "D1": {
+      "name": "LED1_DRV",
+      "net": "LED1_K"
+    },
+    "D2": {
+      "name": "VDD_ANA",
+      "net": "PPG_1V8"
+    },
+    "D3": {
+      "name": "PGND",
+      "net": "GND_VITALS"
+    },
+    "D4": {
+      "name": "PD2_IN",
+      "net": "PD2_K"
+    },
+    "D5": {
+      "name": "PD1_IN",
+      "net": "PD1_K"
+    }
+  },
+  "pin_map_table_reviewed_text": true,
+  "visual_PDF_review_pending": true,
+  "native_20pin_symbol_and_label_connectivity_checked": true,
+  "physical_parts": [
+    "U1501",
+    "C1501",
+    "C1502",
+    "C1503",
+    "C1504",
+    "C1505",
+    "R1501"
+  ],
+  "generic_passives_not_orderable_BOM": true,
+  "external_LED_PD_part_selection_pending": true,
+  "main_PCB_modified": false,
+  "physical_test": false,
+  "manufacturing_ready": false,
+  "goal_complete": false
+}

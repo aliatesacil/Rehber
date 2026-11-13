@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/rehber-merged-sim-power-placement.kicad_sch</source>
+    <date>2026-10-29T22:26:57+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/">
+      <title_block>
+        <title>REHBER / nrf_esim / DRAFT</title>
+        <company/>
+        <rev>0.11-nRF</rev>
+        <date/>
+        <source>nrf_esim.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/static-sim-port/" tstamps="/2d5b3f70-ca7c-5f43-a16a-888c62267e20/">
+      <title_block>
+        <title>REHBER / static-sim-port / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>static-sim-port.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/">
+      <title_block>
+        <title>REHBER / switch-card / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>switch-card.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>rehber-merged-sim-power-placement.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C908">
+      <value>100nF 6.3V</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <datasheet>https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</datasheet>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet">https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>15eb3305-5a22-55f3-b91a-c9fa6ed86cd3</tstamps>
+    </comp>
+    <comp ref="C930">
+      <value>10pF C0G</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>2f86fef9-25d6-5345-9b41-24c5988b4946</tstamps>
+    </comp>
+    <comp ref="C931">
+      <value>10pF C0G</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>e26abae0-8dac-5852-961b-ca83295aed3a</tstamps>
+    </comp>
+    <comp ref="C932">
+      <value>10pF C0G</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>3cfb8fcc-dd86-576e-8e9b-6f6c9ac8e6d5</tstamps>
+    </comp>
+    <comp ref="C933">
+      <value>1uF 10V / ST bypass</value>
+      <footprint>RehberRadio:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">RehberRadio:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>2e906e8f-7e87-5182-a97a-56e4781cb8fc</tstamps>
+    </comp>
+    <comp ref="R923">
+      <value>20k 1%</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>cd9e63b3-e9d0-5439-b0e9-37bdb95662e2</tstamps>
+    </comp>
+    <comp ref="U910">
+      <value>ST4SIM-200M / provisioned SKU TBD</value>
+      <footprint>RehberRadio:ST_MFF2</footprint>
+      <datasheet>https://www.st.com/resource/en/data_brief/st4sim-200m.pdf</datasheet>
+      <fields>
+        <field name="Footprint">RehberRadio:ST_MFF2</field>
+        <field name="Datasheet">https://www.st.com/resource/en/data_brief/st4sim-200m.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberLTE" part="ST4SIM_MFF2" description=""/>
+      <property name="Sheetname" value="nrf_esim"/>
+      <property name="Sheetfile" value="nrf_esim.kicad_sch"/>
+      <sheetpath names="/nrf_esim/" tstamps="/b423a4bc-cafd-50f8-bbc1-fea2c35318f4/"/>
+      <tstamps>78d7b764-e42f-5266-87e2-9ad650bea057</tstamps>
+    </comp>
+    <comp ref="J2002">
+      <value>STATIC eSIM lap / UNQUALIFIED</value>
+      <footprint>VerticalSIM:CARD_LAP8</footprint>
+      <fields>
+        <field name="Footprint">VerticalSIM:CARD_LAP8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="VerticalSIM" part="STATIC_LAP8" description=""/>
+      <property name="Sheetname" value="static-sim-port"/>
+      <property name="Sheetfile" value="static-sim-port.kicad_sch"/>
+      <sheetpath names="/static-sim-port/" tstamps="/2d5b3f70-ca7c-5f43-a16a-888c62267e20/"/>
+      <tstamps>6d7c17cc-20ca-5ca9-83ca-48636634b9af</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>1uF 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>4aed746e-22dd-589e-b64a-bef68227bb5c</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>4.7nF 50V C0G</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>5646ba29-e4ee-52c8-ae67-c75aa1384133</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>47uF 6.3V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>4c75e580-e3ba-5c40-b093-0665d6d112b2</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>100nF 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>57be6fad-1e4a-555d-b996-97920a91f1ec</tstamps>
+    </comp>
+    <comp ref="C902">
+      <value>1uF 10V</value>
+      <footprint>RehberRadio:DK_0201</footprint>
+      <datasheet>https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</datasheet>
+      <fields>
+        <field name="Footprint">RehberRadio:DK_0201</field>
+        <field name="Datasheet">https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>7bde20dd-50bf-5163-aae1-af7a06436335</tstamps>
+    </comp>
+    <comp ref="J2102">
+      <value>STATIC power lap / UNQUALIFIED</value>
+      <footprint>PowerBlade:LAP12</footprint>
+      <fields>
+        <field name="Footprint">PowerBlade:LAP12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerBlade" part="LAP12" description=""/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>76d1c6a0-2ee0-5fda-b0ba-77370d584e24</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>9d63da2c-ea77-5408-b639-37d92d2d84e4</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>100k</value>
+      <footprint>RehberCompact:Panasonic_ERJ1RH_0201</footprint>
+      <fields>
+        <field name="Footprint">RehberCompact:Panasonic_ERJ1RH_0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>9452673d-c239-58e5-8c6d-3e0d52b03802</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>TPS22992RXPR</value>
+      <footprint>RehberPower:TI_RXP0008A_TPS22992</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps22992.pdf</datasheet>
+      <fields>
+        <field name="Footprint">RehberPower:TI_RXP0008A_TPS22992</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps22992.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberPower" part="TPS22992RXP" description=""/>
+      <property name="Sheetname" value="switch-card"/>
+      <property name="Sheetfile" value="switch-card.kicad_sch"/>
+      <sheetpath names="/switch-card/" tstamps="/16e2c2c4-bd43-5256-bfb0-ddde2f7f86b2/"/>
+      <tstamps>e752893f-23b1-578c-a831-96f6ab17f8cf</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerBlade" part="LAP12">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LAP12</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="IN" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="OUT" type="passive"/>
+        <pin num="6" name="OUT" type="passive"/>
+        <pin num="7" name="GND" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="REQ" type="passive"/>
+        <pin num="10" name="GND" type="passive"/>
+        <pin num="11" name="PG" type="passive"/>
+        <pin num="12" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberLTE" part="ST4SIM_MFF2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ST4SIM_MFF2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="SWIO_UNUSED" type="input"/>
+        <pin num="3" name="IO" type="bidirectional"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="CLK" type="input"/>
+        <pin num="7" name="RESET" type="input"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberPower" part="TPS22992RXP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS22992RXP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBIAS" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="PG" type="open_collector"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="QOD" type="passive"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+        <pin num="7" name="CT" type="passive"/>
+        <pin num="8" name="ON" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="VerticalSIM" part="STATIC_LAP8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STATIC_LAP8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="CLK" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="IO" type="passive"/>
+        <pin num="6" name="GND" type="passive"/>
+        <pin num="7" name="RST" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/project-libraries/Device.kicad_sym</uri>
+    </library>
+    <library logical="PowerBlade">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/PowerBlade.kicad_sym</uri>
+    </library>
+    <library logical="RehberLTE">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/project-libraries/RehberLTE.kicad_sym</uri>
+    </library>
+    <library logical="RehberPower">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/project-libraries/RehberPower.kicad_sym</uri>
+    </library>
+    <library logical="VerticalSIM">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/merged-sim-power-placement/card/VerticalSIM.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="ESIM_CLK" class="Default">
+      <node ref="C932" pin="1" pintype="passive"/>
+      <node ref="J2002" pin="3" pinfunction="CLK" pintype="passive"/>
+      <node ref="U910" pin="6" pinfunction="CLK" pintype="input"/>
+    </net>
+    <net code="2" name="ESIM_IO" class="Default">
+      <node ref="C931" pin="1" pintype="passive"/>
+      <node ref="J2002" pin="5" pinfunction="IO" pintype="passive"/>
+      <node ref="R923" pin="2" pintype="passive"/>
+      <node ref="U910" pin="3" pinfunction="IO" pintype="bidirectional"/>
+    </net>
+    <net code="3" name="ESIM_RST" class="Default">
+      <node ref="C930" pin="1" pintype="passive"/>
+      <node ref="J2002" pin="7" pinfunction="RST" pintype="passive"/>
+      <node ref="U910" pin="7" pinfunction="RESET" pintype="input"/>
+    </net>
+    <net code="4" name="GND" class="Default">
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C902" pin="2" pintype="passive"/>
+      <node ref="C908" pin="2" pintype="passive"/>
+      <node ref="C930" pin="2" pintype="passive"/>
+      <node ref="C931" pin="2" pintype="passive"/>
+      <node ref="C932" pin="2" pintype="passive"/>
+      <node ref="C933" pin="2" pintype="passive"/>
+      <node ref="J2002" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J2002" pin="4" pinfunction="GND" pintype="passive"/>
+      <node ref="J2002" pin="6" pinfunction="GND" pintype="passive"/>
+      <node ref="J2002" pin="8" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="10" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="12" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="4" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="7" pinfunction="GND" pintype="passive"/>
+      <node ref="J2102" pin="8" pinfunction="GND" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U910" pin="1" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="5" name="NRF_MAIN_3V8" class="Default">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C902" pin="1" pintype="passive"/>
+      <node ref="J2102" pin="5" pinfunction="OUT" pintype="passive"/>
+      <node ref="J2102" pin="6" pinfunction="OUT" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="6" name="NRF_MAIN_CT" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="7" name="NRF_MAIN_PG" class="Default">
+      <node ref="J2102" pin="11" pinfunction="PG" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="PG" pintype="open_collector"/>
+    </net>
+    <net code="8" name="NRF_MAIN_QOD" class="Default">
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="QOD" pintype="passive"/>
+    </net>
+    <net code="9" name="NRF_MAIN_REQ" class="Default">
+      <node ref="J2102" pin="9" pinfunction="REQ" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="10" name="PRE_3V8" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="J2102" pin="1" pinfunction="IN" pintype="passive"/>
+      <node ref="J2102" pin="2" pinfunction="IN" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VBIAS" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="11" name="SIM_1V8" class="Default">
+      <node ref="C908" pin="1" pintype="passive"/>
+      <node ref="C933" pin="1" pintype="passive"/>
+      <node ref="J2002" pin="1" pinfunction="VCC" pintype="passive"/>
+      <node ref="R923" pin="1" pintype="passive"/>
+      <node ref="U910" pin="8" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="12" name="unconnected-(U910-NC-Pad4)" class="Default">
+      <node ref="U910" pin="4" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="13" name="unconnected-(U910-NC-Pad5)" class="Default">
+      <node ref="U910" pin="5" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(U910-SWIO_UNUSED-Pad2)" class="Default">
+      <node ref="U910" pin="2" pinfunction="SWIO_UNUSED" pintype="input+no_connect"/>
+    </net>
+  </nets>
+</export>

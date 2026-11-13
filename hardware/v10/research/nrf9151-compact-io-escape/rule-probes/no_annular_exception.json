@@ -1,0 +1,238 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T22:59:01+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "no_annular_exception.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A2 [MCU_3V3] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 9.2
+                    },
+                    "uuid": "804f19a4-1b13-4578-92b3-506567963c0b"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.2
+                    },
+                    "uuid": "e501d20c-01df-4452-bfcd-2c0b0096ec61"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad E3 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.8
+                    },
+                    "uuid": "323a48ee-d677-483d-bb02-afcb53f73374"
+                },
+                {
+                    "description": "Pad A5 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 9.2
+                    },
+                    "uuid": "f05ba9a4-af66-4de4-af92-5d555a55ad99"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        }
+    ]
+}

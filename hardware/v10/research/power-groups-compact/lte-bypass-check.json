@@ -1,0 +1,105 @@
+{
+  "scope": "Six native backside capacitor pads to front-side VBAT42/43; XY only",
+  "modem_pads_unchanged": 109,
+  "required_caps_inside": 6,
+  "checks": [
+    {
+      "ref": "C15",
+      "value": "47uF 6.3V",
+      "positive_pad_XY_mm": [
+        26.599999999999994,
+        11.575000000000003
+      ],
+      "nearest_VBAT_pin": "42",
+      "pad_XY_distance_mm": 1.0796411440844533,
+      "design_limit_mm": 2.5,
+      "previous_pad_XY_distance_mm": 32.27179395385387,
+      "previous_position_inside": true
+    },
+    {
+      "ref": "C16",
+      "value": "47uF 6.3V",
+      "positive_pad_XY_mm": [
+        26.599999999999994,
+        14.875
+      ],
+      "nearest_VBAT_pin": "43",
+      "pad_XY_distance_mm": 1.677982419454977,
+      "design_limit_mm": 2.5,
+      "previous_pad_XY_distance_mm": 27.583521258171512,
+      "previous_position_inside": true
+    },
+    {
+      "ref": "C17",
+      "value": "47uF 6.3V",
+      "positive_pad_XY_mm": [
+        28.25,
+        13.224999999999994
+      ],
+      "nearest_VBAT_pin": "43",
+      "pad_XY_distance_mm": 2.4562420483331886,
+      "design_limit_mm": 2.5,
+      "previous_pad_XY_distance_mm": 46.00783221365683,
+      "previous_position_inside": false
+    },
+    {
+      "ref": "C601",
+      "value": "100nF 10V",
+      "positive_pad_XY_mm": [
+        24.680000000000007,
+        11.25
+      ],
+      "nearest_VBAT_pin": "42",
+      "pad_XY_distance_mm": 1.5352198539622826,
+      "design_limit_mm": 1.6,
+      "previous_pad_XY_distance_mm": 82.04540450262893,
+      "previous_position_inside": false
+    },
+    {
+      "ref": "C602",
+      "value": "33pF C0G",
+      "positive_pad_XY_mm": [
+        24.680000000000007,
+        12.5
+      ],
+      "nearest_VBAT_pin": "42",
+      "pad_XY_distance_mm": 1.1377170122662223,
+      "design_limit_mm": 1.6,
+      "previous_pad_XY_distance_mm": 94.00387438823999,
+      "previous_position_inside": false
+    },
+    {
+      "ref": "C603",
+      "value": "10pF C0G",
+      "positive_pad_XY_mm": [
+        24.680000000000007,
+        13.75
+      ],
+      "nearest_VBAT_pin": "43",
+      "pad_XY_distance_mm": 1.1734138229968039,
+      "design_limit_mm": 1.6,
+      "previous_pad_XY_distance_mm": 105.9717339671292,
+      "previous_position_inside": false
+    }
+  ],
+  "MCU_old_XY_mm": [
+    29.5,
+    13.0
+  ],
+  "MCU_new_XY_mm": [
+    36.827,
+    16.626999999999995
+  ],
+  "MCU_old_mechanical_envelope_stale": true,
+  "effective_capacitance_qualified": false,
+  "numeric_limit_from_manufacturer": false,
+  "trace_length_or_loop_impedance_qualified": false,
+  "via_paths_reserved": false,
+  "full_height_qualified": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "source_sha256": {
+    "hardware/v10/research/camera-ldo-packing/joint-placement/joint-xy-review.kicad_pcb": "919d0319a4988691b8b500758c65a2f198d394559088a6fca2360da25c42b06a",
+    "hardware/v10/research/power-groups-compact/joint-placement/joint-xy-review.kicad_pcb": "e55911b9d8a67dd616ca790d08c7a02dd9b38b2b9b2e2382cafc8fe87a8f3efc"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "status": "PASS_CAMERA_TRANSFER_COMPONENT_HOST_INTEROP_AND_ARM_OBJECT",
+  "tests": {
+    "synthetic_cases": 7076,
+    "max_image_bytes": 524288,
+    "Receiver_bytes": 1184,
+    "Stream_bytes": 584,
+    "physical_test": false
+  },
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "LSan_reason": "disabled because ptrace environment is unsupported",
+  "stop_and_wait_max_image_wire_bytes": 606368,
+  "ideal_wire_seconds_at_proposed_2Mbaud_8N1": 3.03184,
+  "independent_python_zlib_vectors": 81,
+  "valid_codec_vectors": 37,
+  "invalid_codec_vectors": 44,
+  "ARM_size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2160\t      0\t   1736\t   3896\t    f38\t/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/camera-serial-transfer/camera-transfer.o\n",
+  "ARM_object_SHA256": "18b23c1afd4ad7ccacf11d9bdf822585ee059b2d28ca583ca973a7c3efdfa3ee",
+  "ARM_RAM_object_sizes": {
+    "receiver_object_bytes": 1168,
+    "stream_object_bytes": 568
+  },
+  "ARM_per_function_stack_not_call_chain": [
+    {
+      "function": "void rehber::camera::clearPacket(Packet&)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "uint32_t rehber::camera::u32(const uint8_t*)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::p32(uint8_t*, uint32_t)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "uint32_t rehber::camera::crcStep(uint32_t, const uint8_t*, size_t)",
+      "bytes": 12,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::decode(const uint8_t*, size_t, Packet&)",
+      "bytes": 48,
+      "type": "static"
+    },
+    {
+      "function": "void camera_reset(rehber::camera::Stream<Storage>&)",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "bool camera_ack(rehber::camera::Receiver<Storage>&, rehber::camera::Packet&)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "size_t camera_encode(const rehber::camera::Packet&, uint8_t*, size_t)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Receiver<Sink>::invalidate() [with Sink = Storage]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool camera_arm(rehber::camera::Receiver<Storage>&, uint64_t, uint32_t, uint32_t)",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void camera_cancel(rehber::camera::Receiver<Storage>&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::Receiver<Sink>::tick(uint32_t) [with Sink = Storage]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool camera_ready(rehber::camera::Receiver<Storage>&, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Receiver<Sink>::acknowledge(const rehber::camera::Packet&, const uint8_t*, size_t) [with Sink = Storage]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "rehber::camera::Result rehber::camera::Receiver<Sink>::accept(const uint8_t*, size_t, uint32_t) [with Sink = Storage]",
+      "bytes": 608,
+      "type": "static"
+    },
+    {
+      "function": "rehber::camera::Result camera_accept(rehber::camera::Receiver<Storage>&, const uint8_t*, size_t, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Stream<Sink>::fault() [with Sink = Storage]",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::Stream<Sink>::tick(uint32_t) [with Sink = Storage]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void camera_poll(rehber::camera::Stream<Storage>&, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "rehber::camera::Result camera_feed(rehber::camera::Stream<Storage>&, uint8_t, uint32_t)",
+      "bytes": 32,
+      "type": "static"
+    }
+  ],
+  "no_heap_allocator_dependencies": true,
+  "component_only_not_linked_firmware": true,
+  "sender_capture_UART_storage_provider_not_bound": true,
+  "full_JPEG_decoder_validation": false,
+  "epoch_uniqueness_provider_not_implemented": true,
+  "power_isolation_or_safe_hinge_link_proven": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_camera_serial_transfer.py": "762854cd69b3380ec9d34b9be9a0784ccd62058333172a0649500af46e2643f1",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "tests/camera_transfer_test.cpp": "83acb27d285fbacaa69d3b9a34aa6a3da7faa5ce3afeedeb4814c00d5292c178",
+    "tests/camera_transfer_codec.cpp": "0ddea22b2d8a99d3690f9ce26fcd746e238877765fe6d06c568ca7017ff052d3"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_PREFLIGHT_AND_EXACT_ZIP_XTENSA_BUILD_SOURCE_TEST_AND_IMAGE_AUDIT",
+  "archive": "release/rehber-esp32s3-kamera-yakalama-kaynagi-inceleme.zip",
+  "ZIP_files": 41,
+  "ZIP_SHA256": "e10c318bc02af5ae8c5978ff08d16626192d0696753f67d1f30e45ea14393a1f",
+  "native_BIN_bytes": 344336,
+  "original_BIN_SHA256": "46c959a17cb12a60b91881e644c3f32692c5aaa4bede50f0b9dd55a5d7dc7846",
+  "replayed_BIN_SHA256": [
+    "49df2d21b99fd43c52e703e6025a431e6fa03f5972a4d3f7f29f339601d59aba",
+    "3e285b71d00b618e61523497009e56edde228d67a544050f4a477f46a78b8683"
+  ],
+  "BIN_identical": false,
+  "test_and_native_audit_reports_identical": true,
+  "source_and_checked_external_dependency_hashes_identical": true,
+  "SDK_toolchain_external_not_archived": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "replay": "release/rehber-esp32s3-kamera-yakalama-kaynagi-paket-denetimi.json",
+  "replay_SHA256": "a97558847366f9c4217ef16d361d39fd9c07e282c406fa005fc52d5f4943141e",
+  "frozen_parents_verified": [
+    {
+      "manifest": "hardware/v10/research/stm32u575-capture-identity/review-manifest.json",
+      "SHA256": "e6e8b738728f5591b74e888f2c707388fb01e8cd7442d228bf6566ce017b4a0b",
+      "verified_files": 845
+    },
+    {
+      "manifest": "hardware/v10/research/camera-capture-session/review-manifest.json",
+      "SHA256": "174c791547d4282b596658e8dc0f4ef54b27261c2eae6baa56c5d059fc7916a6",
+      "verified_files": 32
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Primary reference pages consulted for new placement model; numeric proximity limits and ground shadows are project assumptions, not vendor-specified clearances.",
+  "sources": [
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/component_placement.html",
+      "supports": "RF placement priority, separation from switchers and high-frequency signals; LTE/GNSS radiators should not be adjacent."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/thermal_design.html",
+      "supports": "Pin108 main RF-PA thermal path; vendor reference board is much larger than wrist PCB; no thermal qualification inferred."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/gnd.html",
+      "supports": "Intact planes and ground vias; shield-connected pins15/40 are not a sufficient sole signal return."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/dec0.html",
+      "supports": "DEC0 capacitor close to module with common ground plane."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/vdd.html",
+      "supports": "VDD decoupling reference; final load/transient performance unqualified."
+    },
+    {
+      "url": "https://www.amphenol-cs.com/product/f32r1a7h111024.html",
+      "supports": "F32R-1A7H1-11024:24positions,0.5mm pitch,2mm height,bottom-contact ZIF slider. Native courtyard dimensions independently extracted from local KiCad footprint; full mating drawing not qualified."
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "kicad": "9.0.2",
+    "ortools": "9.14.6206",
+    "openscad": "2021.01",
+    "trimesh": "5.1.1"
+  },
+  "geometric_source": "Actual native mainboard footprints, including pads, courtyard strokes and I-PEX copper-layer keepout. See problem.json source_sha256 and final validation manifest.",
+  "physical_test": false
+}

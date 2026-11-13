@@ -1,0 +1,28 @@
+{
+  "status": "ALL_SUCCESSFUL_BUILD_TEST_CHECK_HANDLES_TERMINAL",
+  "operations": [
+    {
+      "session_id": 62159,
+      "operation": "final ARM build plus initially passing power/app tests",
+      "exit_code": 0
+    },
+    {
+      "session_id": 8077,
+      "operation": "deadline-inclusive tests plus native check",
+      "exit_code": 0
+    },
+    {
+      "operation": "native check with5IOXpin-net binding",
+      "exit_code": 0
+    }
+  ],
+  "early_discarded_results": [
+    "initial99804byte target lacked camera operation lease;not accepted",
+    "initial power test found radio-start hole during initial shutdown;fixed with lease acquired before sequence and released after Off",
+    "immediate tamper test incorrectly expected detection before20ms audit;changed to poll through audit window",
+    "first application compile missed protocol include path;fixed in runner"
+  ],
+  "camera_power_on_at_boot": false,
+  "physical_test": false,
+  "goal_complete": false
+}

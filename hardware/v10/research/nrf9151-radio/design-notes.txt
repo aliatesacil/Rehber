@@ -1,0 +1,88 @@
+REHBER / nRF9151 RF ve eSIM incelemesi / 2026-10-06
+
+Hedef: 47 × 41 × 9,85 mm gövde; tek geniş, asimetrik kordon ve toka dahil <=60 g.
+10,7 mm karşılaştırması korunur. Bu dosya hedef boyutların gerçekleştiği iddiası değildir.
+
+KiCad'de nrf9151-radio-review.kicad_pro dosyasını açın. Şema, PCB ve yerel
+kütüphaneler birlikte bulunur. 68 × 38 mm dış çizgi, 72 parçayı rahat incelemek
+için ayrılmıştır; bilekliğin nihai kartı değildir. Önceki 40 parçalı sıralama
+devresinin bağlantıları korunur. 32 yeni yuva eklenir; dördü başlangıçta DNP
+olan anten ayar kondansatörleridir. DNP yuvaları alan hesabından çıkarılmadı.
+
+Yeni elektronik
+- U907 SKY65943-11: GPS giriş filtresi, yükselteç ve çıkış filtresi tek pakette.
+  Pin7-8 arasında üreticinin 9,1 nH bobini (L901); pin10 çıkışında C92539pF
+  seri DC kesme kondansatörü bulunur. nRF GPS pin42 DC olarak toprağa bağlıdır.
+  J901 pasif anten içindir; aktif anten beslemesi eklenmedi.
+- U908 TPS7A0218PDQNR: ana GPIO beslemesinden ayrı1,8V LNA beslemesi üretir.
+  SKY önerilen üst sınırı3,3V olduğu için toleranslı3,3V doğrudan kullanılmadı.
+  Nominal1,8V, doğruluk±1,5%, hat±5mV ve yük±38mV ile muhafazakâr hesap
+  1,730..1,870V verir; bu hesap85°C'ye kadar ilgili TI koşulları içindir.
+  C920'nin etkin kapasitesi en az0,5uF olmalı; katalog DC-bias/ısıl doğrulaması açık.
+- U909 TXU0102DTTR: VDD_GPIO alanındaki COEX0'u LNA ile aynı1,8V beslemeye
+  çevirir. Kullanılmayan A2 toprakta, B2Y açık. DTT paketi önceki projede
+  incelenmiş olduğundan yeniden kullanıldı; daha küçük DTQ tek kanal alternatifi
+  seçilmiş/alanı kazanılmış sayılmaz. R915100k, R916100R; COEX üzerinde100nF yok.
+  Nordic toplam COEX yükü için yollar dahil50pF sınırı verir. Bu toplam ölçülmedi.
+  TXU VOH/VOL hesabı <=100uA yükte VEN için0,2V marj verir. R917'nin yükü en
+  fazla18,89uA; SKY VEN giriş akımı sınırı açık kaynakta verilmediğinden toplam
+  yük koşulu ve açılış/kapanış davranışı henüz doğrulanmış değildir.
+- D901 TPD1E01B04DPYR yalnız GPS alıcı girişinde koruma adayıdır. DPY'nin
+  tercih edilen maske tanımlı0,3×0,5mm açıklıkları ve0,7mm adımı kullanılır.
+  Sistem ESD dayanımı, koruma gerilimi ve GPS kaybı ölçülmedi. ±3,6V çalışma
+  aralığı nedeniyle23dBm LTE anten hattına kopyalanamaz.
+- J902 LTE ve J901 GPS için I-PEX MHF4 arayüzleri kullanılır. Antenler değildir.
+  Pi eşleme başlangıcı0ohm seri/DNP şöntlerdir; değerler kapalı kasa ve gerçek
+  anten/kablo üzerinde ayarlanacak. LTE harici ESD seçimi açık kalır.
+- U910 ST4SIM-200M MFF2:1,8V ClassC,20k IO pullup, üç0ohm seri ve üç10pF
+  C0G sinyal filtresi. Üreticinin100nF+1uF besleme önerisi C908/C933 ile temsil
+  edilir. Nordic'in isteğe bağlı100..220nF önerisi bir azami kapasite garantisi
+  değildir; nRF SIM sürücüsüyle toplam kapasite/akım/açılış uyumu açık kalır.
+  Önceki Quectel680nF değişikliği buraya taşınmadı. Nordic22pF değeri ayrık
+  sinyal bypass önerisidir; toplam pin/yol kapasitesinin kanıtı değildir.
+
+Ayak izleri ve denetim kapsamı
+SKY ayak izi on çevre terminali ve proje numarası11 olan merkez toprak içerir.
+Çevre koordinatları Nordic DK U2 top-view geometrisinden; maske ve üç merkez
+pasta açıklığı Skyworks204404H şekil7 üzerinden yeniden oluşturuldu. Merkez
+bakır1,45×2,802mm DK geometrisini korur; maskenin sol üst köşesi pahlıdır.
+Pasta boyutları örnek açıklıkların her ekseninde%90'dır (~%81 alan). Bu ayak
+izi, üreticinin toprağa bağlantı metalizasyonu ve reçine dolgulu/kapaklı termal
+via dizisinin tamamlandığı anlamına gelmez; bunlar RF yerleşiminde eklenecek.
+
+Genel bakır aralığı0,15mm. Yalnız U908'in kendi DQN pedleri arasında0,10mm
+kuralı var (ölçülen en yakın farklı-ağ aralığı yaklaşık0,1196mm). Yalnız iki
+MHF4 soketinde üreticinin no-resist alanının gerektirdiği ortak maske açıklığı
+izinlidir; bakır pedler ayrı kalır. Genel DRC bulguları gizlenmez, dışlamalar boş.
+
+72 fiziksel footprint,238 bağlı pin-ağ eşleşmesi, ERC0 ve geometrik DRC0.
+0 yol,190 bağlantısız öğe var. ERC, dış ana güç kaynağı/host/debug devrelerini
+fiziksel olmayan #EXT901 sözleşmesiyle temsil eder; bunların tamamlandığını
+kanıtlamaz. RF/eSIM artık bu sözleşmede saklı değildir, gerçek parçalar içerir.
+Her parçanın avlu sınırlayıcı kutusunun toplamı381,525757mm². Çizgi kalınlığı ve
+DNP yuvaları dahildir. Bu sayı tam kart alanı, yerleşmiş yüzey, pil boşluğu veya
+anten rezervi değildir; karşı yüz/via/yol/keepout ve mesafe bütçeleri ayrıca gerekir.
+
+Önceki tam231 parçalı aday,11 parçalı çekirdek,40 parçalı sıralama devresi ve
+112 senaryolu güç sıralama yazılımı hash denetimiyle korunur. Bu tur Nordic
+uygulaması, ESP32 sürücüsü veya Android entegrasyonu eklenmedi. COEX0 GNSS
+fonksiyonuna ayarlanmalı (%XCOEX0); başlatma kodu henüz yapılmadı.
+
+Ürün seviyesinde açık işler
+Ana kartta eski LTE/GNSS gruplarının eşdeğer yeni devreyle değiştirilmesi,
+SWD/programlama erişimi ve güç/IOX/UART eşlemesi; RF-toprak düzeni ve LTE
+koruması; anten/koaks montajı; LNA ve SIM besleme geçişleri; Nordic modem/GPS
+yazılımı; kapalı kasa, pil, asimetrik kordon, ağırlık ve kullanım doğrulaması.
+ST4SIM SGP.02/M2M profili, bootstrap/SM-SR, hat/APN, Türkiye IMEI kaydı ve
+operatör kabulü henüz doğrulanmadı. Consumer QR veya takınca çalışan hat
+iddiası yok. Bu değişiklik NTN donanımı/uydu servisi sağlamaz.
+
+Kaynak bağlantıları ve indirme parmak izleri: sources/provenance.json.
+Denetim: reports/check.json. Bu dosyalar üretim/saha onayı değildir.
+
+Yeniden üretme (proje kökünden, KiCad9 Python ortamıyla)
+source scripts/env.sh
+python3 scripts/build_v11_nrf9151_radio.py
+python3 scripts/check_v11_nrf9151_radio.py
+python3 scripts/preview_v11_nrf9151_radio.py
+python3 scripts/validate_v11_nrf9151_radio.py

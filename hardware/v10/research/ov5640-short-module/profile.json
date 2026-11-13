@@ -1,0 +1,270 @@
+{
+  "status": "DRAWING_BACKED_CONDITIONAL_FLAT_CAMERA_PROFILE_NOT_MATED_OR_ADOPTED",
+  "reference_url": "https://files.seeedstudio.com/wiki/xiaos3-sscma/OV5640-8225N-120.pdf",
+  "reference_drawing_title": "OV5640-8225N-modelHQB",
+  "all3_pages_visually_reviewed": true,
+  "exact_orderable_lens_module_SKU_NOT_verified": true,
+  "conflicts": [
+    "p1 head depth4.29 vs p2 height4.5+-0.1: use4.6 upper screen",
+    "p1 EFL2.1 / diagonal120,horizontal90 vs p2 focal3.02,FOV68; OCR optics not selected",
+    "p1 sensor data D9..D2 vs p2/3 byte names D7..D0: conditional MSB byte interpretation only",
+    "p2 RESET called OUTPUT; electrical direction requires sensor-level confirmation",
+    "p2 90mW and broad1.7..3V not used as rail/current budget"
+  ],
+  "conditional_byte_lane_map": [
+    {
+      "camera_pin": 1,
+      "drawing_page1_name": "NC",
+      "table_page2_3_name": "NC",
+      "existing_reverse_contract_socket_pad": "24",
+      "existing_native_net": "unconnected-(J701-CAM1_NC-Pad24)",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 2,
+      "drawing_page1_name": "AGND",
+      "table_page2_3_name": "AGND",
+      "existing_reverse_contract_socket_pad": "23",
+      "existing_native_net": "GND",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 3,
+      "drawing_page1_name": "SIO_D",
+      "table_page2_3_name": "SIO_D",
+      "existing_reverse_contract_socket_pad": "22",
+      "existing_native_net": "CAM_SDA_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 4,
+      "drawing_page1_name": "AVDD",
+      "table_page2_3_name": "AVDD",
+      "existing_reverse_contract_socket_pad": "21",
+      "existing_native_net": "CAM_AVDD",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 5,
+      "drawing_page1_name": "SIO_C",
+      "table_page2_3_name": "SIO_C",
+      "existing_reverse_contract_socket_pad": "20",
+      "existing_native_net": "CAM_SCL_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 6,
+      "drawing_page1_name": "RESET",
+      "table_page2_3_name": "RESET",
+      "existing_reverse_contract_socket_pad": "19",
+      "existing_native_net": "CAM_RESET_N_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 7,
+      "drawing_page1_name": "VSYNC",
+      "table_page2_3_name": "VSYNC",
+      "existing_reverse_contract_socket_pad": "18",
+      "existing_native_net": "CAM_VSYNC_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 8,
+      "drawing_page1_name": "PWDN",
+      "table_page2_3_name": "PWDN",
+      "existing_reverse_contract_socket_pad": "17",
+      "existing_native_net": "CAM_PWDN_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 9,
+      "drawing_page1_name": "HREF",
+      "table_page2_3_name": "HREF",
+      "existing_reverse_contract_socket_pad": "16",
+      "existing_native_net": "CAM_HREF_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 10,
+      "drawing_page1_name": "DVDD",
+      "table_page2_3_name": "DVDD",
+      "existing_reverse_contract_socket_pad": "15",
+      "existing_native_net": "CAM_DVDD",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 11,
+      "drawing_page1_name": "DOVDD",
+      "table_page2_3_name": "DOVDD",
+      "existing_reverse_contract_socket_pad": "14",
+      "existing_native_net": "CAM_DOVDD",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 12,
+      "drawing_page1_name": "D9",
+      "table_page2_3_name": "D7",
+      "existing_reverse_contract_socket_pad": "13",
+      "existing_native_net": "CAM_D7_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 13,
+      "drawing_page1_name": "MCLK",
+      "table_page2_3_name": "MCLK",
+      "existing_reverse_contract_socket_pad": "12",
+      "existing_native_net": "CAM_XCLK_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 14,
+      "drawing_page1_name": "D8",
+      "table_page2_3_name": "D6",
+      "existing_reverse_contract_socket_pad": "11",
+      "existing_native_net": "CAM_D6_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 15,
+      "drawing_page1_name": "GND",
+      "table_page2_3_name": "GND",
+      "existing_reverse_contract_socket_pad": "10",
+      "existing_native_net": "GND",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 16,
+      "drawing_page1_name": "D7",
+      "table_page2_3_name": "D5",
+      "existing_reverse_contract_socket_pad": "9",
+      "existing_native_net": "CAM_D5_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 17,
+      "drawing_page1_name": "PCLK",
+      "table_page2_3_name": "PCLK",
+      "existing_reverse_contract_socket_pad": "8",
+      "existing_native_net": "CAM_PCLK_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 18,
+      "drawing_page1_name": "D6",
+      "table_page2_3_name": "D4",
+      "existing_reverse_contract_socket_pad": "7",
+      "existing_native_net": "CAM_D4_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 19,
+      "drawing_page1_name": "D2",
+      "table_page2_3_name": "D0",
+      "existing_reverse_contract_socket_pad": "6",
+      "existing_native_net": "CAM_D0_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 20,
+      "drawing_page1_name": "D5",
+      "table_page2_3_name": "D3",
+      "existing_reverse_contract_socket_pad": "5",
+      "existing_native_net": "CAM_D3_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 21,
+      "drawing_page1_name": "D3",
+      "table_page2_3_name": "D1",
+      "existing_reverse_contract_socket_pad": "4",
+      "existing_native_net": "CAM_D1_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 22,
+      "drawing_page1_name": "D4",
+      "table_page2_3_name": "D2",
+      "existing_reverse_contract_socket_pad": "3",
+      "existing_native_net": "CAM_D2_1V8",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 23,
+      "drawing_page1_name": "NC",
+      "table_page2_3_name": "NC",
+      "existing_reverse_contract_socket_pad": "2",
+      "existing_native_net": "unconnected-(J701-CAM23_NC-Pad2)",
+      "conditional_byte_lane_names_agree": true
+    },
+    {
+      "camera_pin": 24,
+      "drawing_page1_name": "NC",
+      "table_page2_3_name": "NC",
+      "existing_reverse_contract_socket_pad": "1",
+      "existing_native_net": "unconnected-(J701-CAM24_NC-Pad1)",
+      "conditional_byte_lane_names_agree": true
+    }
+  ],
+  "mating_contract_is_inherited_reverse_numbering_NOT_physical_qualification": true,
+  "rail_intent_V": {
+    "AVDD": 2.8,
+    "DOVDD": 1.8,
+    "DVDD": 1.5
+  },
+  "rail_sequence_current_internal_regulator_mode_and_firmware_model_NOT_qualified": true,
+  "conditional_profile_closed_bounds_mm": [
+    [
+      23.5,
+      25.9125,
+      4.15
+    ],
+    [
+      44.825,
+      38.4875,
+      8.75
+    ]
+  ],
+  "head_upper_size_mm": [
+    8.6,
+    8.6,
+    4.6
+  ],
+  "FPC_height_project_proxy_NOT_supplier_max_mm": 0.3,
+  "camera_center_Y_mm": 32.2,
+  "coax_translation_X_mm": 2.91,
+  "coax_X_range_mm": [
+    28.0,
+    34.72
+  ],
+  "existing_J701_face": "B",
+  "existing_J701_board_XY_mm": [
+    7.575,
+    4.425
+  ],
+  "existing_board_origin_mm": [
+    23.25,
+    25.8,
+    2.85
+  ],
+  "native_socket_courtyard_size_mm": [
+    14.55,
+    4.9
+  ],
+  "required_moving_board_Y_for_rotated_socket_with_project_0p3_each_end_mm": 15.15,
+  "existing_board_Y_mm": 13.6,
+  "flat_pose_cannot_mate_existing_B_socket": true,
+  "future_F_socket_relayout_and_larger_moving_PCB_NOT_implemented": true,
+  "contact_side_pin1_stiffener_insertion_depth_actuator_access_strain_relief_and_host_leads_NOT_verified": true,
+  "old_full_camera_reservation_preserved_in_comparison": true,
+  "current_PCB_firmware_and_47x41x9p85_body_requirement_NOT_changed": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/build_short_camera_profile.py": "014236cb57638d2d22b234c9376913b61a5646ffa92ba0b18126457fc7dd910a",
+    "hardware/v10/research/ov5640-short-module/sources/OV5640-8225N-120.pdf": "e02cad0b8ba79f5920930a5c6247f4df2bc49ab49bb0215dc72fcabde5858a51",
+    "hardware/v10/research/ov3660-camera/source.json": "446050e93c7aaf4a79c4eb2225acf76a13f42f4c8913017628525b369fb6ae7b",
+    "hardware/v10/research/compact-moving-camera/netlist.xml": "4811097e71ca9a80374ae3368ac068aa5acdf1aeb87403484d9c7d07989d9f8e",
+    "hardware/v10/research/compact-moving-camera/rehber-compact-moving-camera.kicad_pcb": "960754537a12fe54fe22416a856006581c896661de40274ec16a1b011ffd98d8",
+    "mechanical/v34-short-camera-profile/short_camera_profile.scad": "839ed0bc90bbeb9557aab8e7a71c8a25f3f9d7d5ba8d51c47bd92578723f2e4f"
+  }
+}

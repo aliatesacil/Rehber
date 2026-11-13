@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "components": 5,
+  "tracks": 12,
+  "through_vias": 9,
+  "connector_and_component_pad_geometry_preserved": true,
+  "measurements": [
+    {
+      "pair": [
+        "D901:1",
+        "J901:1"
+      ],
+      "pin_centre_L1_mm": 2.404
+    },
+    {
+      "pair": [
+        "C926:1",
+        "J901:1"
+      ],
+      "pin_centre_L1_mm": 2.364
+    },
+    {
+      "pair": [
+        "C929:1",
+        "J902:1"
+      ],
+      "pin_centre_L1_mm": 2.364
+    }
+  ],
+  "signal_track_lengths_mm": [
+    2.104,
+    2.064,
+    2.064
+  ],
+  "DRC_violations": 0,
+  "DRC_unconnected": 0,
+  "DRC_exclusions": 0,
+  "thickness_mm": 0.6,
+  "copper_layers": 6,
+  "physical_stackup_defined": false,
+  "controlled_impedance_verified": false,
+  "RF_ESD_validated": false,
+  "full_board_routed": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "scope": "Five-component local signal/ground geometric coupon with manufacturer connector keepouts. No LNA/complete antenna/feed integration or RF/ESD performance proof.",
+  "source_sha256": {
+    "hardware/v10/research/molex-camera-candidate/rehber-molex-camera.kicad_pcb": "b7d1d3b80280971e162e39edc85eb9d59ec79678e7b9fa47c8bd4074136d06c8",
+    "hardware/v10/research/molex-camera-candidate/rehber-molex-camera.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/molex-camera-candidate/fp-lib-table": "3a6b9574b731777e51ff97463548764a6ef57abf18818a8f45da3dad9cac430c",
+    "scripts/extend_v11_rf_coupon.py": "af271138f00c30d0e20b45c85e49643736dad6617337fa0562f2d99e1cca7758",
+    "hardware/v10/research/nrf9151-packing-extension/rf-coupon/rf-spacing-coupon.kicad_pcb": "4589fe0b44980a3bd07092b2b431e8ca01c0d8e6f56712474c0e681a00b9adcb",
+    "hardware/v10/research/nrf9151-packing-extension/rf-coupon/rf-spacing-coupon.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-packing-extension/rf-coupon/fp-lib-table": "ce95c39e70f5bfda8d5be0fe3107056619f82843797f078f4b09009274d90fcd",
+    "hardware/v10/research/nrf9151-packing-extension/rf-coupon/drc.json": "49012a9c6c89eb3b7c3acc24e518300fbafa7bb821e2bcc2872b9c8088cbe5ff"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Footprint core F.Cu track and through-via exclusion only; not full board DRC or routing qualification",
+  "cases": [
+    {
+      "mode": "clear",
+      "all_violation_types": [
+        "text_height"
+      ],
+      "keepout_violations": 0,
+      "unconnected_count": 0
+    },
+    {
+      "mode": "forbidden-track",
+      "all_violation_types": [
+        "items_not_allowed",
+        "track_dangling",
+        "text_height"
+      ],
+      "keepout_violations": 1,
+      "unconnected_count": 0
+    },
+    {
+      "mode": "forbidden-via",
+      "all_violation_types": [
+        "items_not_allowed",
+        "text_height"
+      ],
+      "keepout_violations": 1,
+      "unconnected_count": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/check_v11_inductor_2520_keepout.py": "e53f481b538663ab0507b15230ce9b451438fe1145688b7820cb0edd54b9fdee",
+    "hardware/v10/research/lte-inductor-2520/footprints/RehberLteInductor.pretty/Murata_DFE252012F.kicad_mod": "12c9eac2dc6880ea759c823018bc1e5107cfc2c3621eb2ac8a73cd279f3af06d",
+    "hardware/v10/research/lte-inductor-2520/footprint-qa/clear.json": "3c8309b368cb4c66dca1dae4e94d6ef683bd88e0a9c58fee2ac8bb0031de5da2",
+    "hardware/v10/research/lte-inductor-2520/footprint-qa/forbidden-track.json": "f0daca70f2b94bd41eb36ce5f542978e1b397778a0650f36de595dd30370a309",
+    "hardware/v10/research/lte-inductor-2520/footprint-qa/forbidden-via.json": "cec892c4b8dd0e9a7ec9c92549bee1b6df44fc5204eaf17b6697d8db4b15e83b"
+  }
+}

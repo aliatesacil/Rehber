@@ -1,0 +1,170 @@
+{
+  "status": "PASS_SOFTWARE_BRIDGE_POWER_GUARD_COMPONENT_ONLY",
+  "tests": {
+    "synthetic_cases": 93,
+    "host_guard_bytes": 72,
+    "physical_test": false
+  },
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "LSan_reason": "unsupported ptrace environment",
+  "fault_shutdown_order": [
+    "MR_LOW",
+    "QUIET_AND_DISCARD_UART_TX_RX",
+    "POWER_OFF",
+    "INVALIDATE_SOURCE_ACQUISITION"
+  ],
+  "every_action_attempted_when_other_callbacks_fail": true,
+  "published_real_Receiver_invalidated_in_joint_test": true,
+  "sealed_independent_host_OCR_job_owner_not_implemented": true,
+  "all_qualification_flags_default_false": true,
+  "qualification_flags_are_assertions_not_physical_proof": true,
+  "project_budgets": {
+    "max_sample_age_ms": 5,
+    "max_foreground_gap_ms": 5,
+    "stable_off_ms": 20,
+    "stable_off_bridge_mV_max": 50,
+    "ADC_error_mV_max_required_not_verified": 10,
+    "host_good_mV": [
+      3200,
+      3400
+    ],
+    "bridge_good_mV": [
+      3210,
+      3400
+    ],
+    "rising_overvoltage_cut_request_mV_above": 3500,
+    "rise_timeout_ms": 100,
+    "ready_timeout_ms": 40,
+    "ready_min_after_request_ms": 7,
+    "max_power_on_ms": 10000
+  },
+  "delayed_coherent_sample_cases_ms": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "clock_and_id_wrap_tested": true,
+  "CPU_stall_and_frozen_clock_limit_explicitly_tested": true,
+  "independent_hardware_cutoff_or_max_energy_bound": false,
+  "source_fault_profile_thermal_supply_and_ADC_qualified": false,
+  "actual_GPIO_UART_ADC_or_OCR_bound": false,
+  "complete_native_firmware_link": false,
+  "ARM_size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1302\t      0\t     64\t   1366\t    556\t/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/camera-power-guard/bridge-power-guard.o\n",
+  "ARM_guard_object_bytes": 64,
+  "ARM_object_SHA256": "8247267d380e927862ff9276e6a6867a324286ffb0d6de1703d7314405a95305",
+  "ARM_per_function_stack_not_call_chain": [
+    {
+      "function": "bool rehber::camera::PowerQualification::accepted() const",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "static bool rehber::camera::BridgePowerGuard<IO>::fresh(const rehber::camera::BridgePowerSample&, uint32_t) [with IO = Backend]",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "static bool rehber::camera::BridgePowerGuard<IO>::offGood(const rehber::camera::BridgePowerSample&) [with IO = Backend]",
+      "bytes": 0,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::offObserve(const rehber::camera::BridgePowerSample&, bool) [with IO = Backend]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool power_guard_clear(rehber::camera::BridgePowerGuard<Backend>&, uint32_t)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::down() [with IO = Backend]",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::latch(rehber::camera::PowerFault) [with IO = Backend]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_begin(rehber::camera::BridgePowerGuard<Backend>&, uint32_t)",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_qualification(rehber::camera::BridgePowerGuard<Backend>&, const rehber::camera::PowerQualification&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::checkTime(uint32_t, bool) [with IO = Backend]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool power_guard_can_acquire(rehber::camera::BridgePowerGuard<Backend>&, uint32_t, bool, bool)",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_tick(rehber::camera::BridgePowerGuard<Backend>&, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void rehber::camera::BridgePowerGuard<IO>::poll(uint32_t, const rehber::camera::BridgePowerSample&) [with IO = Backend]",
+      "bytes": 24,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_poll(rehber::camera::BridgePowerGuard<Backend>&, uint32_t, const rehber::camera::BridgePowerSample&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "bool rehber::camera::BridgePowerGuard<IO>::requestOn(uint32_t) [with IO = Backend]",
+      "bytes": 16,
+      "type": "static"
+    },
+    {
+      "function": "bool power_guard_on(rehber::camera::BridgePowerGuard<Backend>&, uint32_t)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_cancel(rehber::camera::BridgePowerGuard<Backend>&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_finish(rehber::camera::BridgePowerGuard<Backend>&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_retry_shutdown(rehber::camera::BridgePowerGuard<Backend>&)",
+      "bytes": 8,
+      "type": "static"
+    },
+    {
+      "function": "void power_guard_destroy(rehber::camera::BridgePowerGuard<Backend>&)",
+      "bytes": 8,
+      "type": "static"
+    }
+  ],
+  "heap_allocator_dependencies": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_bridge_power_guard.py": "64ada32bbbc43bf7237ce02c550c866ed1d757deef9a96d20422567ed8d0d210",
+    "firmware/protocol/BridgePowerGuard.h": "0d31e9f925fb451484e362fcdf83e441af41c95f85c2f101167822d86e03ccdf",
+    "firmware/protocol/CameraTransfer.h": "a88c4a949bc4d139b1e27677b633d044f6bd2752528eaa8b575b23e2c3990284",
+    "tests/bridge_power_guard_test.cpp": "e87e3cf6c70e4bfa09f1ec27984c2a37e23417c45d3fd1743486df887f7ede13"
+  }
+}

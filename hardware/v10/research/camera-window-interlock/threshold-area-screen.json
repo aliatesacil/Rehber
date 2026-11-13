@@ -1,0 +1,118 @@
+{
+  "status": "WINDOW_MR_INTERLOCK_STATIC_SCREEN_ONLY_NOT_RELEASE_ACCEPTED",
+  "exact_SKU": "TPS3703A5330DSER",
+  "source_document": "TI SBVS249B,pp4,6,7,16,28,29,37-39",
+  "nominal_UV_OV_V": [
+    3.135,
+    3.465
+  ],
+  "absolute_accuracy_envelope_V": 0.024255,
+  "accuracy_envelope_basis": "0.7percent of larger3.465V edge,conservative envelope for both edges;not a new vendor limit",
+  "conservative_UV_range_V": [
+    3.110745,
+    3.159255
+  ],
+  "conservative_OV_range_V": [
+    3.440745,
+    3.489255
+  ],
+  "hysteresis_percent_min_typ_max": [
+    0.3,
+    0.55,
+    0.8
+  ],
+  "conditional_recovery_window_V": [
+    3.18452904,
+    3.41321904
+  ],
+  "regulated_floor_ceiling_V_example_not_loaded_source_guarantee": [
+    3.25,
+    3.35
+  ],
+  "local_static_drop_budget_V": 0.110745,
+  "local_static_OV_headroom_to3p6V_V": 0.110745,
+  "power_and_return_Rmax_ohm_static_only": {
+    "100": 1.10745,
+    "200": 0.553725,
+    "380": 0.2914342105263158,
+    "500": 0.22149,
+    "620": 0.17862096774193548
+  },
+  "CT_open_delay_min_typ_max_ms": [
+    7,
+    10,
+    13
+  ],
+  "detect_delay_us_typ_max": [
+    15,
+    30
+  ],
+  "detect_delay_conditions": "5percent overdrive,RESETpullup10k,load10pF;actual100k+GPIO+OEload notqualified",
+  "source_5percent_UV_overdrive_at_low_edge_V": 2.95520775,
+  "source_5percent_OV_overdrive_at_high_edge_V": 3.66371775,
+  "cannot_guarantee_bridge_stays3to3p6V_through_detection": true,
+  "truth_table_eligible_not_instantaneous_output": [
+    {
+      "request": false,
+      "sense": "under",
+      "eligible_to_release_after_delay": false
+    },
+    {
+      "request": false,
+      "sense": "in_window",
+      "eligible_to_release_after_delay": false
+    },
+    {
+      "request": false,
+      "sense": "over",
+      "eligible_to_release_after_delay": false
+    },
+    {
+      "request": true,
+      "sense": "under",
+      "eligible_to_release_after_delay": false
+    },
+    {
+      "request": true,
+      "sense": "in_window",
+      "eligible_to_release_after_delay": true
+    },
+    {
+      "request": true,
+      "sense": "over",
+      "eligible_to_release_after_delay": false
+    }
+  ],
+  "MR_threshold_low_high_V": [
+    0.3,
+    1.4
+  ],
+  "MR_internal_pullup_typ_ohm": 100000,
+  "MR_internal_pullup_min_not_specified": true,
+  "external_MR_PD_ohm": 1000,
+  "external_MR_PD_tolerance_percent": 1,
+  "additional_highZ_host_leak_budget_uA_project_not_verified": 1,
+  "required_internal_pullup_min_ohm_for_passive_default_under_explicit_budget": 11147.530017726345,
+  "typical_MR_default_voltage_at3p6V_not_guarantee": 0.03564356435643564,
+  "maximum_GPIO_PD_current_at3p6V_1percent_R_A": 0.0036363636363636364,
+  "GPIO_binding_and_loaded_high_at_least1p4V_proven": false,
+  "passive_default_MR_qualified": false,
+  "host_must_drive_MR_LOW_before_power_request": true,
+  "IO_READY_low_not_zero_voltage_or_pure_PG": true,
+  "latched_output_mode_NOT_selected_CT_not_grounded": true,
+  "independent_latched_power_cut_NOT_implemented": true,
+  "supply_regulation_current_thermal_off_backfeed_remote_rail_or_force_qualified": false,
+  "old24ref_fixed_courtyard_mm2": 39.4939,
+  "new21ref_fixed19courtyard_mm2": 32.6217,
+  "fixed_area_saved_mm2": 6.8722,
+  "prior_optimistic_area_margin_after_fixed_parts_mm2": 2.47202,
+  "positive_margin_omits_bridge_moving_board_interfaces_and_routes_not_full_fit": true,
+  "hardware_enable_accepted": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/screen_camera_window_interlock.py": "dba570ca0aaeec9aecdeabf3edb9de580939591c07c401bef84bcc55c37e2754",
+    "hardware/v10/research/camera-window-interlock/native-check.json": "2d74808cc7512c1e64425a919b81fd12fb6bd0ac24bbbe9b9f868b4a257e54b5",
+    "hardware/v10/research/camera-window-interlock/netlist.xml": "91f8fe154b09568006f804a1f4514db557028179bd461d6c418112a988abb53e"
+  }
+}

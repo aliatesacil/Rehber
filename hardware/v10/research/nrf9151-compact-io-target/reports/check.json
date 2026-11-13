@@ -1,0 +1,294 @@
+{
+  "status": "DESKTOP_PASS",
+  "expander": "PCAL6416AEX1Z",
+  "address_7bit": 32,
+  "board_ADDR_grounded": true,
+  "static_Agile_registers_audited": 13,
+  "tests": [
+    {
+      "name": "nrf_compact_target_controller_test",
+      "output": "1228 nRF board/probe scenarios PASS; 827 operation-failure positions; nonzero I/O latency; no physical validation",
+      "physical": false
+    },
+    {
+      "name": "nrf_idle_policy_test",
+      "output": "IdlePower policy: 13 scenario groups passed",
+      "physical": false
+    },
+    {
+      "name": "esp32_compact_target_test",
+      "output": "30 ESP32 nRF HAL scenarios PASS; mocked IDF/Wire, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_happy",
+      "output": "PASS: 25473 idle profile actual READ sketch assertions (happy); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_no_utc",
+      "output": "PASS: 120671 idle profile actual READ sketch assertions (no_utc); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_corrupt_gps",
+      "output": "PASS: 1253 idle profile actual READ sketch assertions (corrupt_gps); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_bad_id",
+      "output": "PASS: 5399 idle profile actual READ sketch assertions (bad_id); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_bad_http",
+      "output": "PASS: 5399 idle profile actual READ sketch assertions (bad_http); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_close_fail",
+      "output": "PASS: 5399 idle profile actual READ sketch assertions (close_fail); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_tls_fail",
+      "output": "PASS: 5388 idle profile actual READ sketch assertions (tls_fail); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_late_poll",
+      "output": "PASS: 3632 idle profile actual READ sketch assertions (late_poll); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_aim_timeout",
+      "output": "PASS: 33632 idle profile actual READ sketch assertions (aim_timeout); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_camera_bus_fault",
+      "output": "PASS: 4586 idle profile actual READ sketch assertions (camera_bus_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_audio_bus_fault",
+      "output": "PASS: 5577 idle profile actual READ sketch assertions (audio_bus_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_camera_agile_fault",
+      "output": "PASS: 4586 idle profile actual READ sketch assertions (camera_agile_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_audio_agile_fault",
+      "output": "PASS: 5577 idle profile actual READ sketch assertions (audio_agile_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_input_fault",
+      "output": "PASS: 1340 idle profile actual READ sketch assertions (input_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_startup_fault",
+      "output": "PASS: 1169 idle profile actual READ sketch assertions (startup_fault); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_upload_busy",
+      "output": "PASS: 4033 idle profile actual READ sketch assertions (upload_busy); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_clock",
+      "output": "PASS: 1356 idle profile actual READ sketch assertions (stop/clock); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_prompt",
+      "output": "PASS: 2362 idle profile actual READ sketch assertions (stop/prompt); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_aim",
+      "output": "PASS: 3734 idle profile actual READ sketch assertions (stop/aim); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_capture",
+      "output": "PASS: 4945 idle profile actual READ sketch assertions (stop/capture); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_modem",
+      "output": "PASS: 4904 idle profile actual READ sketch assertions (stop/modem); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_probe",
+      "output": "PASS: 5482 idle profile actual READ sketch assertions (stop/probe); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_open",
+      "output": "PASS: 5490 idle profile actual READ sketch assertions (stop/open); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_image",
+      "output": "PASS: 5495 idle profile actual READ sketch assertions (stop/image); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_receive",
+      "output": "PASS: 5496 idle profile actual READ sketch assertions (stop/receive); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_close",
+      "output": "PASS: 5501 idle profile actual READ sketch assertions (stop/close); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_stop_speech",
+      "output": "PASS: 5502 idle profile actual READ sketch assertions (stop/speech); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_usb_guard",
+      "output": "PASS: 4261 idle profile actual READ sketch assertions (idle_usb_guard); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_slow_fail",
+      "output": "PASS: 6662 idle profile actual READ sketch assertions (idle_slow_fail); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_readback_fail",
+      "output": "PASS: 6662 idle profile actual READ sketch assertions (idle_readback_fail); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_read",
+      "output": "PASS: 9171 idle profile actual READ sketch assertions (idle_read); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_stop",
+      "output": "PASS: 3970 idle profile actual READ sketch assertions (idle_stop); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_usb",
+      "output": "PASS: 3725 idle profile actual READ sketch assertions (idle_usb); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_input",
+      "output": "PASS: 2768 idle profile actual READ sketch assertions (idle_input); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_iox",
+      "output": "PASS: 2962 idle profile actual READ sketch assertions (idle_iox); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_restore",
+      "output": "PASS: 2737 idle profile actual READ sketch assertions (idle_restore); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_flow",
+      "output": "PASS: 7665 idle profile actual READ sketch assertions (idle_flow); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_nav",
+      "output": "PASS: 14594 idle profile actual READ sketch assertions (idle_nav); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_40",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/40); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_41",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/41); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_42",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/42); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_43",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/43); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_44",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/44); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_45",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/45); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_46",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/46); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_47",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/47); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_48",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/48); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_49",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/49); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_4a",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/4a); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_4b",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/4b); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    },
+    {
+      "name": "compact_sketch_idle_agile_4f",
+      "output": "PASS: 2963 idle profile actual READ sketch assertions (idle_agile/4f); actual Nordic backend; GPIO/network/decoder mocked, no hardware execution",
+      "physical": false
+    }
+  ],
+  "application_scenarios": 51,
+  "shared_logic_unchanged": true,
+  "actual_Nordic_backend_linked": true,
+  "GPIO_GNSS_network_decoder_mocked": true,
+  "sanitizers": "ASan+UBSan; LeakSanitizer disabled in sandbox",
+  "previous_unique_hashes_preserved": 1860,
+  "Android_APK_sha256": "11da9f1641904a396f4c4a77cbf9377c99f358abbeb8e4873f25c361a1a6b71a",
+  "Android_protocol_unchanged": true,
+  "native_ESP32_build": "PASS",
+  "physical_test": false,
+  "live_TLS_OCR_test": false,
+  "light_sleep": false,
+  "measured_mass": null,
+  "measured_runtime": null,
+  "complete_firmware": false
+}

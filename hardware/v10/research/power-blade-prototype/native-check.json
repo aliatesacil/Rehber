@@ -1,0 +1,132 @@
+{
+  "status": "PASS_STANDALONE_9_REF_POWER_BLADE_7_NETS_WITH_REQUIRED_THROUGH_RETURN_NOT_HOST_INTEGRATION",
+  "refs": 9,
+  "copied_original_refs": [
+    "C13",
+    "C14",
+    "C17",
+    "C18",
+    "C902",
+    "R11",
+    "R12",
+    "U3"
+  ],
+  "original_pin_UUIDs_and_contracts_retained": 22,
+  "new_lap_pads": 12,
+  "native_ERC": 0,
+  "native_DRC": 0,
+  "schematic_parity": 0,
+  "native_unrouted": 0,
+  "native_copper_items": 244,
+  "fully_connected_pad_groups_by_net": {
+    "NRF_MAIN_3V8": [
+      [
+        "C17.1",
+        "C18.1",
+        "C902.1",
+        "J2102.5",
+        "J2102.6",
+        "R11.2",
+        "U3.6"
+      ]
+    ],
+    "GND": [
+      [
+        "C13.2",
+        "C14.2",
+        "C17.2",
+        "C18.2",
+        "C902.2",
+        "J2102.10",
+        "J2102.12",
+        "J2102.3",
+        "J2102.4",
+        "J2102.7",
+        "J2102.8",
+        "R12.2",
+        "U3.4"
+      ]
+    ],
+    "PRE_3V8": [
+      [
+        "C13.1",
+        "J2102.1",
+        "J2102.2",
+        "U3.1",
+        "U3.2"
+      ]
+    ],
+    "NRF_MAIN_PG": [
+      [
+        "J2102.11",
+        "U3.3"
+      ]
+    ],
+    "NRF_MAIN_QOD": [
+      [
+        "R11.1",
+        "U3.5"
+      ]
+    ],
+    "NRF_MAIN_CT": [
+      [
+        "C14.1",
+        "U3.7"
+      ]
+    ],
+    "NRF_MAIN_REQ": [
+      [
+        "J2102.9",
+        "R12.1",
+        "U3.8"
+      ]
+    ]
+  },
+  "rules_and_netclasses_unchanged": true,
+  "canonical_native_geometry_sha256": "3cdfe7050a094087be015c6a7d2bd5085c169fa4a8363bb2441811b14b3b72b0",
+  "GND_regression_laser_only_instead_of_through_return": {
+    "GND_groups": [
+      [
+        "C13.2",
+        "C14.2",
+        "C17.2",
+        "C18.2",
+        "C902.2",
+        "J2102.10",
+        "J2102.12",
+        "J2102.3",
+        "J2102.4",
+        "J2102.7",
+        "J2102.8",
+        "R12.2"
+      ],
+      [
+        "U3.4"
+      ]
+    ],
+    "ratsnest": 1,
+    "expected_rejection_detected": true
+  },
+  "U3_GND_via_to_pad4_paste_bbox_overlap_mm2": 0.07228739452743864,
+  "U3_GND_return_requires_filled_capped_and_assembly_process_qualification": true,
+  "MCAD_height_and_12pin_lap_are_project_assumptions_not_manufacturer_acceptance": true,
+  "source_main_8_original_parts_and_old_copper_NOT_migrated": true,
+  "prototype_NOT_added_to_system_ref_count": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "scripts/build_power_blade_prototype.py": "2edece8a4ae8151dfb0ee8033923ef6ec963492fadd7c48bf7931fba0b07e62d",
+    "scripts/route_power_blade_prototype.py": "ffe14320d8f6322905118fa3f126694f4040bffac6af2670ebdfbe3bb582e95b",
+    "scripts/kicad_sheet_writer.py": "41b1e2e6a824ac3a6177ac2ab323c746441234cc5ef53d0513411aff7f12ad9f",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "scripts/vertical_esim_fingerprint.py": "6f89b032ecf0375550959a6bf506e41a9ea9d9adb363c2542f0f0121c7d91f92",
+    "hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_pcb": "d73e928c466009e0012d893abc02d47c010dd5517766008de0d9ca161f9b17b4",
+    "hardware/v10/research/power-blade-prototype/card/rehber-power-blade.kicad_pcb": "c9bc5ab80f3e4dfa588fd7d9f06a47c46c5d2c4b1a952dfb207b32f04d44f99a",
+    "hardware/v10/research/power-blade-prototype/card/netlist.xml": "ced54e04be7d25280712867120432bba4b3f050ccd5d48199ea410cbc9823ea5",
+    "hardware/v10/research/power-blade-prototype/card/erc.json": "82429d082eadb8a12fb8a3614e16a084e792aeb7080cb6a6f7a8091036c7070e",
+    "hardware/v10/research/power-blade-prototype/card/drc.json": "063814a045a3824c696c79bd9c331ac6d966f402286a836903ce1c9b51b308ac",
+    "hardware/v10/research/power-blade-prototype/build-check.json": "56b76452fdab858b950a88c8a60dfcb7fb99f03e09c65f32854e1cb3f3f555e7",
+    "hardware/v10/research/power-blade-prototype/route-check.json": "5c3c942f9f52903221fa338715bb3acce71a2ac569e03578010ce8315f8d7dad"
+  }
+}

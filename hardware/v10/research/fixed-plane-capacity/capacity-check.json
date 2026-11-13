@@ -1,0 +1,53 @@
+{
+  "status": "CONDITIONAL_FIXED_PLANE_CAPACITY_BOUND_NOT_UNIVERSAL_3D_IMPOSSIBILITY",
+  "fixed_refs_all_retained": 338,
+  "moving65_separate_not_charged_to_fixed_area": true,
+  "required_fixed_courtyard_box_area_mm2": 1444.0447089200038,
+  "assumptions": [
+    "One fixed PCB with unchanged native XY outline and unqualified Z2.15..2.75mm.",
+    "Reserve conservative continuous0..45deg moving-window of prior screen.",
+    "338 native courtyard bounding boxes, axis-aligned/90deg placements, disjoint on each face and contained in remaining PCB XY.",
+    "Both whole faces counted with no height/shadow/routing/edge/assembly penalty: optimistic capacity only.",
+    "Clearance values and proxies are sensitivity assumptions, not validated manufacturing/safety limits."
+  ],
+  "scenarios": [
+    {
+      "clearance_Linf_mm": 0,
+      "fixed_courtyard_box_area_mm2": 1444.0447089200038,
+      "optimistic_two_face_remaining_XY_area_mm2": 1543.176833396627,
+      "required_minus_capacity_mm2": -99.13212447662318,
+      "area_condition": "AREA_ONLY_NOT_EXCLUDED_NOT_A_PACKING_SOLUTION"
+    },
+    {
+      "clearance_Linf_mm": 0.05,
+      "fixed_courtyard_box_area_mm2": 1444.0447089200038,
+      "optimistic_two_face_remaining_XY_area_mm2": 1530.4610456798864,
+      "required_minus_capacity_mm2": -86.4163367598826,
+      "area_condition": "AREA_ONLY_NOT_EXCLUDED_NOT_A_PACKING_SOLUTION"
+    },
+    {
+      "clearance_Linf_mm": 0.1,
+      "fixed_courtyard_box_area_mm2": 1444.0447089200038,
+      "optimistic_two_face_remaining_XY_area_mm2": 1374.7655025595386,
+      "required_minus_capacity_mm2": 69.2792063604652,
+      "area_condition": "FAIL_FOR_THIS_COURTYARD_BOX_PLANE_MODEL"
+    },
+    {
+      "clearance_Linf_mm": 0.2,
+      "fixed_courtyard_box_area_mm2": 1444.0447089200038,
+      "optimistic_two_face_remaining_XY_area_mm2": 1367.715390443106,
+      "required_minus_capacity_mm2": 76.32931847689792,
+      "area_condition": "FAIL_FOR_THIS_COURTYARD_BOX_PLANE_MODEL"
+    }
+  ],
+  "next_action": "For0.10/0.20mm reserved-window candidates this same-plane box model cannot retainall338. Change fixed PCB Z/architecture or qualifying part footprints/placements together with battery/servo/camera; do not merely cut a window and delete required parts. Lower-clearance area survival is not a 3D fit.",
+  "full_body_mass_force_safety_health_runtime_proven": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_split_fixed_plane_capacity.py": "e2b51e8c57dfb216b6062010e6d1a9a1aefbacfd561195fef0641ad50d1ecca5",
+    "hardware/v10/research/split-camera-main/native-check.json": "493e77fc21f991e17acd09d7af343c9fdb00b5f4c56cd18f3e74d58cc5078d77",
+    "hardware/v10/research/split-camera-main/sweep-check.json": "6d637270fecdbb083867cf725de1d607840fe0d1db0440c18cbc663ad70651cc",
+    "hardware/v10/research/split-camera-main/review-manifest.json": "4ffa2879976a11e6d18eb5a7b9d71caadc2f5faa24bcd03606211127df3145a4"
+  }
+}

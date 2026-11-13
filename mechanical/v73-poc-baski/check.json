@@ -1,0 +1,158 @@
+{
+ "status": "V73_POC_PRINT_CASE_CHECK",
+ "all_ok": true,
+ "camera_cable": {
+  "path_mm": 49.4,
+  "rolling_slack_mm": 10.2,
+  "cable_mm": 75.0,
+  "spare_mm": 15.4,
+  "ok": true
+ },
+ "geometry": {
+  "outer_mm": [
+   70.0,
+   63.0,
+   28.0
+  ],
+  "wall_mm": 1.8,
+  "floor_mm": 1.6,
+  "lid_mm": 1.6,
+  "drum_top_above_lid_mm": 0.5,
+  "servo_hood_above_lid_mm": 1.7,
+  "min_printable_wall_ok": true
+ },
+ "probes": [
+  {
+   "probe": 1,
+   "label": "modules vs each other",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 2,
+   "label": "modules vs case (dev and closed lids)",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     6.0,
+     4.5,
+     2.0
+    ],
+    [
+     68.2,
+     61.2,
+     16.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 3,
+   "label": "drum -45..+45 vs modules, case and camera cable",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 4,
+   "label": "camera inside the drum",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 5,
+   "label": "camera view (+/-20 deg at -45/0/+45) vs case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 6,
+   "label": "key caps pass through the lid",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 7,
+   "label": "USB-C plug + overmold to the MB (back wall)",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 8,
+   "label": "skin-to-PPG sensor path through the floor",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 9,
+   "label": "servo horn vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 10,
+   "label": "camera FPC route vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 11,
+   "label": "camera at -45/+45 vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 12,
+   "label": "dev lid leaves the board top open",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 13,
+   "label": "battery switch lever reachable through the wall",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 14,
+   "label": "speaker faces its wall grille",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 15,
+   "label": "only the lid above the GPS patch antenna",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 16,
+   "label": "battery cell clear of case, rail and ledge",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 17,
+   "label": "lid finger over the drum journal clear of drum, boss and keys",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "module_sizes": "ESTIMATES (poc73.scad header); measure and rerun",
+ "physical_test": false
+}

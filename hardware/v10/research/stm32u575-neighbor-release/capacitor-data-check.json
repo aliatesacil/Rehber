@@ -1,0 +1,97 @@
+{
+  "status": "PRIMARY_CSV_REFERENCE_CURVES_SCREENED_NO_BLANKET_CAP_REPLACEMENT",
+  "observed_date": "2026-10-10",
+  "retrieval": "TDK public product-page graph Download data as CSV controls via in-app browser; original bytes preserved",
+  "product_URLs": [
+    "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1C104K030BC",
+    "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X5R1C225K050BC"
+  ],
+  "ST_URL": "https://www.st.com/resource/en/datasheet/stm32u575oi.pdf",
+  "ST_revision": "DS13737 Rev10",
+  "ST_printed_voltage_page": 38,
+  "ST_printed_core_cap_page": 153,
+  "nominal_VCORE_for160MHz": 1.2,
+  "VCORE_is_dynamic_not_fixed1p1": true,
+  "small100nF_0201_at3p15V_reference_F": 4.93171e-08,
+  "small100nF_at3p3V_estimate": {
+    "query_x": 3.3,
+    "bracket": [
+      [
+        3.15,
+        4.93171e-08
+      ],
+      [
+        4.0,
+        3.87046e-08
+      ]
+    ],
+    "estimate_y": 4.744430588235294e-08,
+    "method": "piecewise_linear",
+    "guaranteed": false
+  },
+  "core2p2uF_0402_at1p25V_reference_F": 1.78283e-06,
+  "core_at1p2V_estimate": {
+    "query_x": 1.2,
+    "bracket": [
+      [
+        0.0,
+        2.2e-06
+      ],
+      [
+        1.25,
+        1.78283e-06
+      ]
+    ],
+    "estimate_y": 1.7995168e-06,
+    "method": "piecewise_linear",
+    "guaranteed": false
+  },
+  "core_ESR_at3MHz_reference_estimate": {
+    "query_x": 3000000.0,
+    "bracket": [
+      [
+        2877490.0,
+        0.00506717
+      ],
+      [
+        3013020.0,
+        0.00505485
+      ]
+    ],
+    "estimate_y": 0.005056009232448032,
+    "method": "linear_y_vs_log_x",
+    "guaranteed": false
+  },
+  "core_ESR_reference_screen_pass": true,
+  "reference_curve_is_not_guaranteed_max_ESR": true,
+  "conservative_capacitance_screen": {
+    "effective_budget_F": 1.76e-06,
+    "initial_nominal_tolerance_factor": 0.9,
+    "reference_at1p25V_after_factor_F": 1.604547e-06,
+    "passes": false,
+    "scope": "Our conservative effective-capacitance sensitivity budget, not a quoted ST combined bias/tolerance bound. TDK reference sample scaled by nominal tolerance is not a product guarantee. Temperature, aging, lot variation and VCORE tolerance unqualified."
+  },
+  "nominal_part_ratings": {
+    "core_MPN": "C1005X5R1C225K050BC",
+    "nominal_F": 2.2e-06,
+    "tolerance_percent": 10,
+    "rated_V": 16,
+    "max_body_mm": [
+      1.05,
+      0.55,
+      0.55
+    ]
+  },
+  "MPN_substitution_applied": false,
+  "manufacturing_qualified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_v11_u575_capacitor_data.py": "90a268b17d2a98ee6fbe560afed32a96d07a9cd0bd665a5080ae4f4e9d6226cb",
+    "hardware/v10/research/stm32u575-neighbor-release/sources/tdk-c0603x5r1c104k030bc-bias.csv": "36f92fb3b0d0a61c01ccafe1c76ff09ad3ac0307f5990d239aa9a0a311b3486a",
+    "hardware/v10/research/stm32u575-neighbor-release/sources/tdk-c1005x5r1c225k050bc-bias.csv": "daf8adc87858116b72ae3d25b9e6aa044cc5de8aa6427fec4f63e7b13e2a1370",
+    "hardware/v10/research/stm32u575-neighbor-release/sources/tdk-c1005x5r1c225k050bc-esr.csv": "13569cedd2f576eff40b37b74fe11511ba490671f088b9cb09ff3fa655ee45b9",
+    "hardware/v10/research/stm32u575-neighbor-release/vdd11-build-check.json": "2cd08ec7cbccf52aeea14a9851bfb08c141626eb58c8da68a5f9f0edc5cf7dfa",
+    "hardware/v10/research/stm32u575-io-domain/sources/st-ds13737-rev10-mirror.txt": "fc3eb1833ade69e556742b2aa43d44a8d14e24f4e916a181f4a2065e62fcdd91"
+  }
+}

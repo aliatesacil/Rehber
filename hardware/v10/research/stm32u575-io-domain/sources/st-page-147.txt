@@ -1,0 +1,54 @@
+                                                              Table 28. Alternate function AF8 to AF15(1) (continued)
+
+
+
+
+                                                                                                                                                                STM32U575xx
+                                      AF8           AF9                AF10              AF11            AF12              AF13         AF14           AF15
+
+                          Port      LPUART1/                        CRS/DCMI/          LPGPIO1/
+                                                                                                     COMP1/2/FMC/        LPTIM2/4/     LPTIM2/3/
+                                    SDMMC1/       CAN1/TSC        OCTOSPIM_P1/2/       SDMMC2/                                                       EVENTOUT
+                                                                                                      SDMMC1/2            SAI1/2     TIM2/15/16/17
+                                     UART4/5                         OTG_FS           UCPD1/FMC
+
+                           PG0         -         TSC_G8_IO3              -                 -           FMC_A10               -             -         EVENTOUT
+                           PG1         -         TSC_G8_IO4              -                 -           FMC_A11               -             -         EVENTOUT
+                           PG2         -             -                   -                 -           FMC_A12          SAI2_SCK_B         -         EVENTOUT
+                           PG3         -             -                   -                 -           FMC_A13          SAI2_FS_B          -         EVENTOUT
+                           PG4         -             -                   -                 -           FMC_A14      SAI2_MCLK_B            -         EVENTOUT
+                           PG5    LPUART1_CTS        -                   -                 -           FMC_A15          SAI2_SD_B          -         EVENTOUT
+                                  LPUART1_RTS/                                          UCPD1_
+                           PG6                       -                   -                                 -                 -             -         EVENTOUT
+                                   LPUART1_DE                                           FRSTX1
+DS13737 Rev 10
+
+
+
+
+                                                                                        UCPD1_
+                           PG7    LPUART1_TX         -                   -                             FMC_INT      SAI1_MCLK_A            -         EVENTOUT
+                                                                                        FRSTX2
+                 Port G
+
+
+
+
+                           PG8    LPUART1_RX         -                   -                 -               -                 -             -         EVENTOUT
+
+
+
+
+                                                                                                                                                                Pinout, pin description and alternate functions
+                                                                                                      FMC_NCE/
+                           PG9         -             -                   -                 -                            SAI2_SCK_A   TIM15_CH1N      EVENTOUT
+                                                                                                      FMC_NE2
+                           PG10        -             -                   -                 -           FMC_NE3          SAI2_FS_A    TIM15_CH1       EVENTOUT
+                           PG11        -             -                   -                 -               -        SAI2_MCLK_A      TIM15_CH2       EVENTOUT
+                           PG12        -             -                   -                 -           FMC_NE4          SAI2_SD_A          -         EVENTOUT
+                           PG13        -             -                   -                 -           FMC_A24               -             -         EVENTOUT
+                           PG14        -             -                   -                 -           FMC_A25               -             -         EVENTOUT
+                                                                     DCMI_D13/
+                           PG15        -             -                                     -               -                 -             -         EVENTOUT
+                                                                     PSSI_D13
+147/346

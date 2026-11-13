@@ -1,0 +1,199 @@
+{
+  "status": "DEBUG_ONLY_FIVE_FIXED_BLOCKS_NOT_THIRTY_PART_PACKING",
+  "finite_grid_mm": 0.05,
+  "solve_limit_seconds": 45,
+  "wall_time_seconds": 0.005413449000000001,
+  "refs": [
+    "L1",
+    "L2",
+    "Q1",
+    "U1",
+    "U2"
+  ],
+  "placements": {
+    "L1": {
+      "XY_mm": [
+        4.6,
+        33.6
+      ],
+      "side": "F",
+      "angle": 90,
+      "court_mm": [
+        2.5,
+        31.650000000000002,
+        6.699999999999999,
+        35.550000000000004
+      ]
+    },
+    "L2": {
+      "XY_mm": [
+        16.525,
+        33.025000000000006
+      ],
+      "side": "F",
+      "angle": 0,
+      "court_mm": [
+        14.85,
+        31.650000000000002,
+        18.2,
+        34.400000000000006
+      ]
+    },
+    "Q1": {
+      "XY_mm": [
+        12.805,
+        33.375
+      ],
+      "side": "F",
+      "angle": 0,
+      "court_mm": [
+        10.85,
+        31.650000000000002,
+        14.76,
+        35.1
+      ]
+    },
+    "U1": {
+      "XY_mm": [
+        8.775,
+        33.425000000000004
+      ],
+      "side": "F",
+      "angle": 0,
+      "court_mm": [
+        6.8,
+        31.650000000000002,
+        10.75,
+        35.2
+      ]
+    },
+    "U2": {
+      "XY_mm": [
+        19.212,
+        33.0675
+      ],
+      "side": "F",
+      "angle": 0,
+      "court_mm": [
+        18.25,
+        31.650000000000002,
+        20.174,
+        34.485
+      ]
+    }
+  },
+  "nominal_B_F_Z_mm": [
+    6.4,
+    7.0
+  ],
+  "board_outline_world_mm": [
+    [
+      2,
+      31.35
+    ],
+    [
+      20.55,
+      31.35
+    ],
+    [
+      20.55,
+      35.0
+    ],
+    [
+      22.8,
+      35.0
+    ],
+    [
+      22.8,
+      39.4
+    ],
+    [
+      4.4,
+      39.4
+    ],
+    [
+      2,
+      37
+    ]
+  ],
+  "board_mm_thickness": 0.6,
+  "obstacles_world_mm": {
+    "F": [
+      [
+        "upper_port",
+        [
+          11.6,
+          35.2,
+          20.1,
+          38.7
+        ]
+      ]
+    ],
+    "B": [
+      [
+        "local_port",
+        [
+          18.45,
+          35.3,
+          20.45,
+          38.7
+        ]
+      ],
+      [
+        "speaker",
+        [
+          4.9,
+          30.0,
+          18.3,
+          38.2
+        ]
+      ]
+    ]
+  },
+  "fixed_switching_blocks_court_origins_world_mm": {
+    "L1": [
+      "F",
+      90,
+      2.5,
+      31.65
+    ],
+    "U1": [
+      "F",
+      0,
+      6.8,
+      31.65
+    ],
+    "Q1": [
+      "F",
+      0,
+      10.85,
+      31.65
+    ],
+    "L2": [
+      "F",
+      0,
+      14.85,
+      31.65
+    ],
+    "U2": [
+      "F",
+      0,
+      18.25,
+      31.65
+    ]
+  },
+  "same_face_court_gap_mm": 0.05,
+  "pad_edge_mm": 0.5,
+  "court_edge_mm": 0.3,
+  "source_court_total_area_mm2": 58.559039999999996,
+  "native_or_mechanical_adopted": false,
+  "not_a_proof_all_partitions_impossible_if_infeasible": true,
+  "source_sha256": {
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "c1072aa6753c6c38fcfb67ce42ea7494c5a41a49ed9383754c7121d44108e657",
+    "hardware/v10/research/upper-flex-clearance/host/netlist.xml": "e516a0361db9341684e3fc542cc6a2cb7d0e8b22cf4eaf06e13726f0f96cac2c",
+    "scripts/plan_elevated_power_card_v54.py": "338bec2b9fd4bbfc92126d73c6f3768fb94b42cbe268e495ea542db62ea89f50",
+    "hardware/v10/research/elevated-power-card/partition-plan.json": "5d16858b7aee5d4981fe0e2cacf73d2758d30d15a0f825132559820660cfa35e"
+  },
+  "goal_complete": false,
+  "solver_status": "OPTIMAL"
+}

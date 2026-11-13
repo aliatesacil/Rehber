@@ -1,0 +1,22 @@
+{
+  "scope": "Host memory guard tests with ASan/UBSan; not physical flash/PSRAM detection",
+  "results": [
+    {
+      "profile": 0,
+      "cases": 12,
+      "output": "12 memory profile cases PASS; PICO1=0"
+    },
+    {
+      "profile": 1,
+      "cases": 12,
+      "output": "12 memory profile cases PASS; PICO1=1"
+    }
+  ],
+  "invalid_compile_profiles_rejected": 3,
+  "physical_test": false,
+  "source_sha256": {
+    "firmware/RehberV10/BoardMemoryProfile.h": "4cda61e6c5402e855fcab4b37ed0efebb879884962d61d3df3d8dc24eac77d83",
+    "firmware/RehberV10/RehberV10.ino": "26f01845e2f61ee18c899dd7885917c9cbf1edc2d1ff80777d712f9d4671305b",
+    "tests/board_memory_profile_v10_test.cpp": "8d882e38745fee479dae7f4d13648c97dc2fdfbcf86c84a5dd3960ac2da33a3f"
+  }
+}

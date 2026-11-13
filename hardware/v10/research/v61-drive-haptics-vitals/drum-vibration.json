@@ -1,0 +1,229 @@
+{
+  "status": "V61_DRUM_VIBRATION_MODEL",
+  "profile": "sweep.csv",
+  "sweep_s": 0.443,
+  "assumptions": {
+    "moving_mass_g": 0.25,
+    "module_mass_g": 2.6,
+    "case_mass_g": 30.0,
+    "rated_torque_mNm": 0.3,
+    "ripple_fraction": 0.05,
+    "mount_span_mm": 6.0,
+    "drum_friction_mNm": 0.15,
+    "axial_cam_force_N": 0.0589,
+    "stick_slip_fraction": 0.1,
+    "threshold": "conservative glabrous-skin displacement threshold (Verrillo-type), 10 dB margin required"
+  },
+  "rigid_mount": {
+    "fn_Hz": "rigid",
+    "zeta": 0.0,
+    "tonal_force_N": 0.00839,
+    "inertial_force_N": 0.000156,
+    "inertial_case_um": 25.891,
+    "inertial_margin_dB": 10.4,
+    "worst_tonal_margin_dB": -4.6,
+    "worst_at_s_Hz_um": [
+      0.011,
+      31.2,
+      7.254476770395566
+    ],
+    "isolator_static_sag_mm": 0,
+    "pass": false
+  },
+  "candidates": [
+    {
+      "fn_Hz": 120,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -9.8,
+      "worst_at_s_Hz_um": [
+        0.044,
+        125.0,
+        1.4667155969968984
+      ],
+      "isolator_static_sag_mm": 0.017,
+      "pass": false
+    },
+    {
+      "fn_Hz": 120,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -5.6,
+      "worst_at_s_Hz_um": [
+        0.036,
+        93.8,
+        1.4604434678196705
+      ],
+      "isolator_static_sag_mm": 0.017,
+      "pass": false
+    },
+    {
+      "fn_Hz": 90,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -10.6,
+      "worst_at_s_Hz_um": [
+        0.039,
+        93.7,
+        2.6074943946611517
+      ],
+      "isolator_static_sag_mm": 0.031,
+      "pass": false
+    },
+    {
+      "fn_Hz": 90,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -6.0,
+      "worst_at_s_Hz_um": [
+        0.026,
+        62.5,
+        2.956363245367024
+      ],
+      "isolator_static_sag_mm": 0.031,
+      "pass": false
+    },
+    {
+      "fn_Hz": 70,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -11.5,
+      "worst_at_s_Hz_um": [
+        0.026,
+        62.5,
+        5.588408145445386
+      ],
+      "isolator_static_sag_mm": 0.051,
+      "pass": false
+    },
+    {
+      "fn_Hz": 70,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -7.7,
+      "worst_at_s_Hz_um": [
+        0.029,
+        62.5,
+        3.5918419971011284
+      ],
+      "isolator_static_sag_mm": 0.051,
+      "pass": false
+    },
+    {
+      "fn_Hz": 55,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -9.2,
+      "worst_at_s_Hz_um": [
+        0.029,
+        62.5,
+        4.272952424482462
+      ],
+      "isolator_static_sag_mm": 0.082,
+      "pass": false
+    },
+    {
+      "fn_Hz": 55,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -7.5,
+      "worst_at_s_Hz_um": [
+        0.027,
+        31.3,
+        10.109529559306884
+      ],
+      "isolator_static_sag_mm": 0.082,
+      "pass": false
+    },
+    {
+      "fn_Hz": 45,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -9.9,
+      "worst_at_s_Hz_um": [
+        0.027,
+        31.3,
+        13.277848549865748
+      ],
+      "isolator_static_sag_mm": 0.123,
+      "pass": false
+    },
+    {
+      "fn_Hz": 45,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -8.9,
+      "worst_at_s_Hz_um": [
+        0.027,
+        31.3,
+        11.825452981465803
+      ],
+      "isolator_static_sag_mm": 0.123,
+      "pass": false
+    },
+    {
+      "fn_Hz": 35,
+      "zeta": 0.15,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -14.4,
+      "worst_at_s_Hz_um": [
+        0.027,
+        31.3,
+        22.35363258178268
+      ],
+      "isolator_static_sag_mm": 0.203,
+      "pass": false
+    },
+    {
+      "fn_Hz": 35,
+      "zeta": 0.3,
+      "tonal_force_N": 0.00839,
+      "inertial_force_N": 0.000156,
+      "inertial_case_um": 25.891,
+      "inertial_margin_dB": 10.4,
+      "worst_tonal_margin_dB": -10.6,
+      "worst_at_s_Hz_um": [
+        0.011,
+        31.2,
+        14.367367988404514
+      ],
+      "isolator_static_sag_mm": 0.203,
+      "pass": false
+    }
+  ],
+  "selected": null,
+  "physical_test": false
+}

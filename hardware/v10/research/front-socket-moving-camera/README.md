@@ -1,0 +1,7 @@
+# Ön yüz soketli ilk native hareketli kart denemesi
+
+65 referans, 270 pin işlevi ve mevcut parça kimlikleri korundu; J701 yalnız genel5034802400/FLAT CAMERA REVIEW etiketi aldı. Soket F/90°, kart21,7×15,2×0,4mm;0,3mm kenar ve2,5mm giriş şeridi proje varsayımı. Native ERC0, parite0, aynı8 clearance ihlali,182 çizilmemiş kenar.27F/38B; güzergâh yok.
+
+**Hareketli yerleşim kabul edilmedi.** 15 hacim sorgusu; kablo22,5/33,75/45°'de0,320944/0,886743/0,910653mm³ parça rezerv çakışması; kapalı kasa0,023348mm³ PCB köşe çakışması. Çakışma mesh'lerinin ters-pozda kutu tanıkları C715/R1804/R718'i işaret eder. Eski taşıyıcı37,856989mm³, actual native ana kart XY'sinin2,00–2,40mm adayZ slabı kapalı50,422768 ve22,5°5,116242mm³ çakışır.45° boş. Kamera/soket14,04875mm³ örtüşme sadece bilinmeyen mating hacimlerini gösterir; gerçek kontak kanıtı değildir. Soket hariç kart/kamera, iki küçük açıda kablo, iki açık kasa ve servo/batarya sorguları boş. Bunlar tam tarama veya bütün montajın sığma kanıtı değildir.
+
+Bu dosyalar ilk denemenin değişmez tanığıdır. Sonraki türevde ön yüzde kablo hareket rezervi ve daha büyük arka pah gerekir. Gerçek kamera varyantı/pin yorumu/rail modu, takma/mandal/sabitleme, yeni taşıyıcı ve native ana kart kesimi, tüm routing, güç/RF,47×41×9,85mm/60g, güvenli hareket/ömür/pil/sağlık ve operatör/IMEI açık. Batarya, servo ve kapalı kamera ana gövdede şartı korunur. Firmware değişmedi; fiziksel numune yok ve hedef açık.

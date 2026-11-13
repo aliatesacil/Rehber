@@ -1,0 +1,21 @@
+{
+  "scope": "portable host models only; no ESP32 target compilation or hardware",
+  "modem_power": 53,
+  "control_expander": 79,
+  "gnss_power": 23,
+  "audio_speech": 23,
+  "haptic_cues": 17,
+  "modem_lifecycle": 44,
+  "camera_power": 122,
+  "total": 361,
+  "compiler_flags": [
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-fsanitize=address,undefined"
+  ],
+  "leak_detection": "disabled in sandbox",
+  "passed": true
+}

@@ -1,0 +1,3821 @@
+{
+  "candidate_only_refs": [
+    "J2",
+    "J701",
+    "U604"
+  ],
+  "esim_envelope_only": true,
+  "crossface_RF_reservations": [
+    {
+      "ref": "J202",
+      "side": "B",
+      "rect": [
+        21077,
+        31812,
+        22577,
+        33392
+      ],
+      "rect_mm": [
+        21.077,
+        31.812,
+        22.577,
+        33.392
+      ]
+    },
+    {
+      "ref": "J601",
+      "side": "B",
+      "rect": [
+        42552,
+        21837,
+        44052,
+        23417
+      ],
+      "rect_mm": [
+        42.552,
+        21.837,
+        44.052,
+        23.417
+      ]
+    },
+    {
+      "ref": "J301",
+      "side": "B",
+      "rect": [
+        23852,
+        21837,
+        25352,
+        23417
+      ],
+      "rect_mm": [
+        23.852,
+        21.837,
+        25.352,
+        23.417
+      ]
+    }
+  ],
+  "rf_substitutions": [
+    "J301",
+    "J601"
+  ],
+  "added_interfaces": [
+    "J1",
+    "J202"
+  ],
+  "resistor_substitutions": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R101",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R114",
+    "R201",
+    "R202",
+    "R203",
+    "R204",
+    "R205",
+    "R206",
+    "R207",
+    "R208",
+    "R209",
+    "R210",
+    "R306",
+    "R307",
+    "R401",
+    "R402",
+    "R502",
+    "R504",
+    "R602",
+    "R603",
+    "R604",
+    "R605",
+    "R607",
+    "R609",
+    "R613",
+    "R616",
+    "R701",
+    "R714",
+    "R715",
+    "R716",
+    "R717",
+    "R718"
+  ],
+  "variant": "63 compact resistors + 3 MHF4 + 4 DTR translators + charge pads + eSIM envelope",
+  "passive_size_sensitivity": [
+    {
+      "case": "100 resistor footprints",
+      "refs": [
+        "R1",
+        "R10",
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R11",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R2",
+        "R20",
+        "R201",
+        "R202",
+        "R203",
+        "R204",
+        "R205",
+        "R206",
+        "R207",
+        "R208",
+        "R209",
+        "R21",
+        "R210",
+        "R211",
+        "R212",
+        "R22",
+        "R230",
+        "R231",
+        "R3",
+        "R301",
+        "R302",
+        "R303",
+        "R304",
+        "R305",
+        "R306",
+        "R307",
+        "R4",
+        "R401",
+        "R402",
+        "R403",
+        "R404",
+        "R405",
+        "R5",
+        "R501",
+        "R502",
+        "R503",
+        "R504",
+        "R6",
+        "R601",
+        "R602",
+        "R603",
+        "R604",
+        "R605",
+        "R606",
+        "R607",
+        "R608",
+        "R609",
+        "R610",
+        "R611",
+        "R612",
+        "R613",
+        "R614",
+        "R615",
+        "R616",
+        "R7",
+        "R701",
+        "R702",
+        "R703",
+        "R704",
+        "R705",
+        "R706",
+        "R707",
+        "R708",
+        "R709",
+        "R710",
+        "R711",
+        "R712",
+        "R713",
+        "R714",
+        "R715",
+        "R716",
+        "R717",
+        "R718",
+        "R8",
+        "R9"
+      ],
+      "count": 100,
+      "hypothetical_0201_courtyard_area_mm2": 1.0875,
+      "area_saving_mm2": 41.6037,
+      "approved": false
+    },
+    {
+      "case": "100nF 10V capacitors",
+      "refs": [
+        "C101",
+        "C12",
+        "C18",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C302",
+        "C308",
+        "C309",
+        "C402",
+        "C503",
+        "C504",
+        "C601",
+        "C606",
+        "C607",
+        "C608",
+        "C609",
+        "C703",
+        "C706",
+        "C709",
+        "C710",
+        "C711",
+        "C712",
+        "C713",
+        "C714",
+        "C715",
+        "C716",
+        "C717",
+        "C718",
+        "C719"
+      ],
+      "count": 31,
+      "hypothetical_0201_courtyard_area_mm2": 1.0875,
+      "area_saving_mm2": 22.8711,
+      "approved": false
+    }
+  ],
+  "area_screen": {
+    "optimistic_real_outline_deficit_mm2": 20.264,
+    "all_corner_area_credit_mm2": 12.0,
+    "board_subset_area_per_face_mm2": 970.0,
+    "available_after_fixed_mm2": {
+      "F": 140.62,
+      "B": 869.019368
+    },
+    "movable_required_mm2": 1041.9034,
+    "minimum_area_deficit_mm2": 32.264,
+    "scope": "exact area bound for this conservative rectangular model only, not physical impossibility"
+  },
+  "scope": "joint conservative courtyard-box XY heuristic with provisional connectors; not an electrical/height/assembly fit proof",
+  "board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "seed": 1,
+  "trials_requested": 80,
+  "trials_run": 80,
+  "placements": [
+    {
+      "ref": "U601",
+      "rect": [
+        21975,
+        -825,
+        45725,
+        21025
+      ],
+      "kind": "fixed active courtyard",
+      "side": "F",
+      "fixed": true,
+      "rect_mm": [
+        21.975,
+        -0.825,
+        45.725,
+        21.025
+      ]
+    },
+    {
+      "ref": "CAM_BODY",
+      "rect": [
+        23500,
+        26500,
+        44500,
+        39000
+      ],
+      "kind": "camera volume projection",
+      "side": "F",
+      "fixed": true,
+      "rect_mm": [
+        23.5,
+        26.5,
+        44.5,
+        39.0
+      ]
+    },
+    {
+      "ref": "LS401",
+      "rect": [
+        2975,
+        30575,
+        20225,
+        40025
+      ],
+      "kind": "speaker courtyard; body/contacts need revalidation",
+      "position_mm": [
+        111.6,
+        135.3
+      ],
+      "angle": 180,
+      "side": "F",
+      "fixed": true,
+      "rect_mm": [
+        2.975,
+        30.575,
+        20.225,
+        40.025
+      ]
+    },
+    {
+      "ref": "J2",
+      "rect": [
+        36000,
+        22050,
+        41700,
+        25450
+      ],
+      "kind": "BM25 candidate envelope, not active DF65",
+      "side": "F",
+      "fixed": true,
+      "rect_mm": [
+        36.0,
+        22.05,
+        41.7,
+        25.45
+      ]
+    },
+    {
+      "ref": "U201",
+      "rect": [
+        25475,
+        8975,
+        33525,
+        17025
+      ],
+      "kind": "fixed active courtyard",
+      "side": "B",
+      "fixed": true,
+      "rect_mm": [
+        25.475,
+        8.975,
+        33.525,
+        17.025
+      ]
+    },
+    {
+      "ref": "U301",
+      "rect": [
+        37575,
+        26075,
+        42925,
+        31425
+      ],
+      "kind": "fixed active courtyard",
+      "side": "B",
+      "fixed": true,
+      "rect_mm": [
+        37.575,
+        26.075,
+        42.925,
+        31.425
+      ]
+    },
+    {
+      "ref": "U604",
+      "rect": [
+        25918,
+        27806,
+        29082,
+        30194
+      ],
+      "kind": "ST4SIM300M WLCSP envelope only; no pin orientation/escape qualification",
+      "side": "B",
+      "fixed": true,
+      "rect_mm": [
+        25.918,
+        27.806,
+        29.082,
+        30.194
+      ]
+    },
+    {
+      "ref": "J202",
+      "rect": [
+        20225,
+        31000,
+        23429,
+        36004
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        20.225,
+        31.0,
+        23.429,
+        36.004
+      ]
+    },
+    {
+      "ref": "J601",
+      "rect": [
+        41700,
+        21025,
+        44904,
+        26029
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.7,
+        21.025,
+        44.904,
+        26.029
+      ]
+    },
+    {
+      "ref": "J301",
+      "rect": [
+        23000,
+        21025,
+        26204,
+        26029
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        21.025,
+        26.204,
+        26.029
+      ]
+    },
+    {
+      "ref": "J701",
+      "rect": [
+        23000,
+        2000,
+        37800,
+        8800
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "FH34SRJ candidate + provisional cable access",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        2.0,
+        37.8,
+        8.8
+      ]
+    },
+    {
+      "ref": "J201",
+      "rect": [
+        37800,
+        4000,
+        44854,
+        8054
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.8,
+        4.0,
+        44.854,
+        8.054
+      ]
+    },
+    {
+      "ref": "L2",
+      "rect": [
+        26204,
+        21025,
+        31058,
+        25879
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        26.204,
+        21.025,
+        31.058,
+        25.879
+      ]
+    },
+    {
+      "ref": "M501",
+      "rect": [
+        31058,
+        21025,
+        35912,
+        24879
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.058,
+        21.025,
+        35.912,
+        24.879
+      ]
+    },
+    {
+      "ref": "M502",
+      "rect": [
+        33525,
+        8800,
+        37379,
+        13654
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.525,
+        8.8,
+        37.379,
+        13.654
+      ]
+    },
+    {
+      "ref": "J1",
+      "rect": [
+        33525,
+        13654,
+        37529,
+        20658
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "two charge pads; full restraint/sealing NOT reserved",
+      "fixed": false,
+      "rect_mm": [
+        33.525,
+        13.654,
+        37.529,
+        20.658
+      ]
+    },
+    {
+      "ref": "L1",
+      "rect": [
+        23000,
+        23417,
+        26904,
+        27621
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        23.417,
+        26.904,
+        27.621
+      ]
+    },
+    {
+      "ref": "Y201",
+      "rect": [
+        2000,
+        33392,
+        6254,
+        36946
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        2.0,
+        33.392,
+        6.254,
+        36.946
+      ]
+    },
+    {
+      "ref": "U101",
+      "rect": [
+        26904,
+        20658,
+        31958,
+        25713
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        26.904,
+        20.658,
+        31.958,
+        25.713
+      ]
+    },
+    {
+      "ref": "SW201",
+      "rect": [
+        23000,
+        17025,
+        26254,
+        21779
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        17.025,
+        26.254,
+        21.779
+      ]
+    },
+    {
+      "ref": "Q602",
+      "rect": [
+        6254,
+        33392,
+        10168,
+        36846
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        6.254,
+        33.392,
+        10.168,
+        36.846
+      ]
+    },
+    {
+      "ref": "U501",
+      "rect": [
+        10168,
+        33392,
+        14322,
+        36846
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        10.168,
+        33.392,
+        14.322,
+        36.846
+      ]
+    },
+    {
+      "ref": "Q601",
+      "rect": [
+        14322,
+        33392,
+        18236,
+        36846
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        14.322,
+        33.392,
+        18.236,
+        36.846
+      ]
+    },
+    {
+      "ref": "U1",
+      "rect": [
+        18236,
+        33392,
+        22190,
+        36946
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        18.236,
+        33.392,
+        22.19,
+        36.946
+      ]
+    },
+    {
+      "ref": "Q501",
+      "rect": [
+        22190,
+        33392,
+        26104,
+        36846
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        22.19,
+        33.392,
+        26.104,
+        36.846
+      ]
+    },
+    {
+      "ref": "Q502",
+      "rect": [
+        26254,
+        17025,
+        30168,
+        20479
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        26.254,
+        17.025,
+        30.168,
+        20.479
+      ]
+    },
+    {
+      "ref": "U202",
+      "rect": [
+        37800,
+        8054,
+        41954,
+        11508
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.8,
+        8.054,
+        41.954,
+        11.508
+      ]
+    },
+    {
+      "ref": "U401",
+      "rect": [
+        37529,
+        11508,
+        41383,
+        15362
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.529,
+        11.508,
+        41.383,
+        15.362
+      ]
+    },
+    {
+      "ref": "Y301",
+      "rect": [
+        23000,
+        8800,
+        25454,
+        12954
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        8.8,
+        25.454,
+        12.954
+      ]
+    },
+    {
+      "ref": "Q1",
+      "rect": [
+        41383,
+        11508,
+        44837,
+        15422
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.383,
+        11.508,
+        44.837,
+        15.422
+      ]
+    },
+    {
+      "ref": "SW1",
+      "rect": [
+        37529,
+        15422,
+        42283,
+        18676
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.529,
+        15.422,
+        42.283,
+        18.676
+      ]
+    },
+    {
+      "ref": "D502",
+      "rect": [
+        22577,
+        31000,
+        27031,
+        33354
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        22.577,
+        31.0,
+        27.031,
+        33.354
+      ]
+    },
+    {
+      "ref": "SW202",
+      "rect": [
+        37529,
+        18676,
+        42283,
+        21930
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.529,
+        18.676,
+        42.283,
+        21.93
+      ]
+    },
+    {
+      "ref": "U708",
+      "rect": [
+        31958,
+        23417,
+        36572,
+        25971
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.958,
+        23.417,
+        36.572,
+        25.971
+      ]
+    },
+    {
+      "ref": "D501",
+      "rect": [
+        2000,
+        31000,
+        6454,
+        33354
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        2.0,
+        31.0,
+        6.454,
+        33.354
+      ]
+    },
+    {
+      "ref": "U4",
+      "rect": [
+        23000,
+        12954,
+        25454,
+        15508
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        12.954,
+        25.454,
+        15.508
+      ]
+    },
+    {
+      "ref": "U3",
+      "rect": [
+        6454,
+        31000,
+        8908,
+        33204
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        6.454,
+        31.0,
+        8.908,
+        33.204
+      ]
+    },
+    {
+      "ref": "U602",
+      "rect": [
+        29082,
+        25713,
+        31886,
+        27567
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        29.082,
+        25.713,
+        31.886,
+        27.567
+      ]
+    },
+    {
+      "ref": "U302",
+      "rect": [
+        8908,
+        31000,
+        11362,
+        33204
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        8.908,
+        31.0,
+        11.362,
+        33.204
+      ]
+    },
+    {
+      "ref": "C17",
+      "rect": [
+        41954,
+        8054,
+        44969,
+        9568
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.954,
+        8.054,
+        44.969,
+        9.568
+      ]
+    },
+    {
+      "ref": "C401",
+      "rect": [
+        41954,
+        9568,
+        44968,
+        11082
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.954,
+        9.568,
+        44.968,
+        11.082
+      ]
+    },
+    {
+      "ref": "C707",
+      "rect": [
+        31958,
+        17025,
+        33472,
+        20039
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.958,
+        17.025,
+        33.472,
+        20.039
+      ]
+    },
+    {
+      "ref": "TP605",
+      "rect": [
+        4000,
+        36946,
+        6054,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        4.0,
+        36.946,
+        6.054,
+        39.0
+      ]
+    },
+    {
+      "ref": "C4",
+      "rect": [
+        31958,
+        20039,
+        33472,
+        23053
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.958,
+        20.039,
+        33.472,
+        23.053
+      ]
+    },
+    {
+      "ref": "U706",
+      "rect": [
+        42283,
+        15422,
+        44987,
+        17426
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "TXU0104DTRR reference courtyard; assembly unqualified",
+      "fixed": false,
+      "rect_mm": [
+        42.283,
+        15.422,
+        44.987,
+        17.426
+      ]
+    },
+    {
+      "ref": "C15",
+      "rect": [
+        31058,
+        24879,
+        34072,
+        26393
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.058,
+        24.879,
+        34.072,
+        26.393
+      ]
+    },
+    {
+      "ref": "C7",
+      "rect": [
+        20225,
+        36004,
+        23239,
+        37518
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        20.225,
+        36.004,
+        23.239,
+        37.518
+      ]
+    },
+    {
+      "ref": "TP604",
+      "rect": [
+        6054,
+        36946,
+        8108,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        6.054,
+        36.946,
+        8.108,
+        39.0
+      ]
+    },
+    {
+      "ref": "C16",
+      "rect": [
+        30168,
+        17025,
+        31682,
+        20039
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.168,
+        17.025,
+        31.682,
+        20.039
+      ]
+    },
+    {
+      "ref": "TP608",
+      "rect": [
+        8108,
+        36946,
+        10162,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        8.108,
+        36.946,
+        10.162,
+        39.0
+      ]
+    },
+    {
+      "ref": "U603",
+      "rect": [
+        23000,
+        27621,
+        25804,
+        29475
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        27.621,
+        25.804,
+        29.475
+      ]
+    },
+    {
+      "ref": "TP609",
+      "rect": [
+        10162,
+        36946,
+        12216,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        10.162,
+        36.946,
+        12.216,
+        39.0
+      ]
+    },
+    {
+      "ref": "TP601",
+      "rect": [
+        12216,
+        36946,
+        14270,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        12.216,
+        36.946,
+        14.27,
+        39.0
+      ]
+    },
+    {
+      "ref": "TP607",
+      "rect": [
+        14270,
+        36946,
+        16324,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        14.27,
+        36.946,
+        16.324,
+        39.0
+      ]
+    },
+    {
+      "ref": "U303",
+      "rect": [
+        37800,
+        2000,
+        40604,
+        3854
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.8,
+        2.0,
+        40.604,
+        3.854
+      ]
+    },
+    {
+      "ref": "U707",
+      "rect": [
+        42283,
+        17426,
+        44987,
+        19430
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "TXU0104DTRR reference courtyard; assembly unqualified",
+      "fixed": false,
+      "rect_mm": [
+        42.283,
+        17.426,
+        44.987,
+        19.43
+      ]
+    },
+    {
+      "ref": "L3",
+      "rect": [
+        11362,
+        31000,
+        14316,
+        33354
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        11.362,
+        31.0,
+        14.316,
+        33.354
+      ]
+    },
+    {
+      "ref": "U704",
+      "rect": [
+        42283,
+        19430,
+        44987,
+        21434
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "TXU0104DTRR reference courtyard; assembly unqualified",
+      "fixed": false,
+      "rect_mm": [
+        42.283,
+        19.43,
+        44.987,
+        21.434
+      ]
+    },
+    {
+      "ref": "U705",
+      "rect": [
+        16324,
+        36946,
+        19028,
+        38950
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "TXU0104DTRR reference courtyard; assembly unqualified",
+      "fixed": false,
+      "rect_mm": [
+        16.324,
+        36.946,
+        19.028,
+        38.95
+      ]
+    },
+    {
+      "ref": "C702",
+      "rect": [
+        19028,
+        36946,
+        22042,
+        38460
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        19.028,
+        36.946,
+        22.042,
+        38.46
+      ]
+    },
+    {
+      "ref": "U2",
+      "rect": [
+        22042,
+        36946,
+        24882,
+        38874
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        22.042,
+        36.946,
+        24.882,
+        38.874
+      ]
+    },
+    {
+      "ref": "TP606",
+      "rect": [
+        42925,
+        23417,
+        44979,
+        25471
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.925,
+        23.417,
+        44.979,
+        25.471
+      ]
+    },
+    {
+      "ref": "C704",
+      "rect": [
+        42925,
+        25471,
+        44439,
+        28485
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.925,
+        25.471,
+        44.439,
+        28.485
+      ]
+    },
+    {
+      "ref": "C701",
+      "rect": [
+        42925,
+        28485,
+        44439,
+        31499
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.925,
+        28.485,
+        44.439,
+        31.499
+      ]
+    },
+    {
+      "ref": "C8",
+      "rect": [
+        26104,
+        33354,
+        27618,
+        36368
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        26.104,
+        33.354,
+        27.618,
+        36.368
+      ]
+    },
+    {
+      "ref": "C5",
+      "rect": [
+        27031,
+        30194,
+        28545,
+        33208
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        27.031,
+        30.194,
+        28.545,
+        33.208
+      ]
+    },
+    {
+      "ref": "C20",
+      "rect": [
+        24882,
+        36846,
+        27896,
+        38360
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        24.882,
+        36.846,
+        27.896,
+        38.36
+      ]
+    },
+    {
+      "ref": "C6",
+      "rect": [
+        27618,
+        33208,
+        29132,
+        36222
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        27.618,
+        33.208,
+        29.132,
+        36.222
+      ]
+    },
+    {
+      "ref": "TP602",
+      "rect": [
+        26904,
+        25713,
+        28958,
+        27767
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        26.904,
+        25.713,
+        28.958,
+        27.767
+      ]
+    },
+    {
+      "ref": "C502",
+      "rect": [
+        28545,
+        30194,
+        30059,
+        33208
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        28.545,
+        30.194,
+        30.059,
+        33.208
+      ]
+    },
+    {
+      "ref": "TP603",
+      "rect": [
+        14316,
+        31000,
+        16370,
+        33054
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        14.316,
+        31.0,
+        16.37,
+        33.054
+      ]
+    },
+    {
+      "ref": "C11",
+      "rect": [
+        29132,
+        33208,
+        30646,
+        36222
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        29.132,
+        33.208,
+        30.646,
+        36.222
+      ]
+    },
+    {
+      "ref": "U703",
+      "rect": [
+        34072,
+        24879,
+        35946,
+        26433
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.072,
+        24.879,
+        35.946,
+        26.433
+      ]
+    },
+    {
+      "ref": "C10",
+      "rect": [
+        30059,
+        31499,
+        33073,
+        33013
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.059,
+        31.499,
+        33.073,
+        33.013
+      ]
+    },
+    {
+      "ref": "C501",
+      "rect": [
+        16370,
+        31000,
+        19384,
+        32514
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        16.37,
+        31.0,
+        19.384,
+        32.514
+      ]
+    },
+    {
+      "ref": "C9",
+      "rect": [
+        30059,
+        27567,
+        31573,
+        30581
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.059,
+        27.567,
+        31.573,
+        30.581
+      ]
+    },
+    {
+      "ref": "C708",
+      "rect": [
+        31573,
+        27567,
+        33087,
+        30581
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.573,
+        27.567,
+        33.087,
+        30.581
+      ]
+    },
+    {
+      "ref": "C705",
+      "rect": [
+        31886,
+        25971,
+        34900,
+        27485
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.886,
+        25.971,
+        34.9,
+        27.485
+      ]
+    },
+    {
+      "ref": "R608",
+      "rect": [
+        36572,
+        21930,
+        37566,
+        23844
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.572,
+        21.93,
+        37.566,
+        23.844
+      ]
+    },
+    {
+      "ref": "R712",
+      "rect": [
+        36572,
+        23844,
+        37566,
+        25758
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.572,
+        23.844,
+        37.566,
+        25.758
+      ]
+    },
+    {
+      "ref": "R702",
+      "rect": [
+        36572,
+        25758,
+        37566,
+        27672
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.572,
+        25.758,
+        37.566,
+        27.672
+      ]
+    },
+    {
+      "ref": "R615",
+      "rect": [
+        35912,
+        21025,
+        37826,
+        22019
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.912,
+        21.025,
+        37.826,
+        22.019
+      ]
+    },
+    {
+      "ref": "R601",
+      "rect": [
+        37826,
+        21025,
+        39740,
+        22019
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.826,
+        21.025,
+        39.74,
+        22.019
+      ]
+    },
+    {
+      "ref": "C608",
+      "rect": [
+        2000,
+        31000,
+        2974,
+        32874
+      ],
+      "side": "F",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        2.0,
+        31.0,
+        2.974,
+        32.874
+      ]
+    },
+    {
+      "ref": "C307",
+      "rect": [
+        2000,
+        32874,
+        2974,
+        34748
+      ],
+      "side": "F",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        2.0,
+        32.874,
+        2.974,
+        34.748
+      ]
+    },
+    {
+      "ref": "R212",
+      "rect": [
+        39740,
+        21025,
+        41654,
+        22019
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.74,
+        21.025,
+        41.654,
+        22.019
+      ]
+    },
+    {
+      "ref": "C21",
+      "rect": [
+        2000,
+        34748,
+        2974,
+        36622
+      ],
+      "side": "F",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        2.0,
+        34.748,
+        2.974,
+        36.622
+      ]
+    },
+    {
+      "ref": "R711",
+      "rect": [
+        35946,
+        25450,
+        37860,
+        26444
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.946,
+        25.45,
+        37.86,
+        26.444
+      ]
+    },
+    {
+      "ref": "C212",
+      "rect": [
+        29082,
+        27567,
+        30056,
+        29442
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        29.082,
+        27.567,
+        30.056,
+        29.442
+      ]
+    },
+    {
+      "ref": "C205",
+      "rect": [
+        37860,
+        25450,
+        39734,
+        26424
+      ],
+      "side": "F",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.86,
+        25.45,
+        39.734,
+        26.424
+      ]
+    },
+    {
+      "ref": "R501",
+      "rect": [
+        39734,
+        25450,
+        41648,
+        26444
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.734,
+        25.45,
+        41.648,
+        26.444
+      ]
+    },
+    {
+      "ref": "C14",
+      "rect": [
+        40604,
+        2000,
+        41578,
+        3874
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.604,
+        2.0,
+        41.578,
+        3.874
+      ]
+    },
+    {
+      "ref": "C717",
+      "rect": [
+        41578,
+        2000,
+        42552,
+        3874
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.578,
+        2.0,
+        42.552,
+        3.874
+      ]
+    },
+    {
+      "ref": "R403",
+      "rect": [
+        33472,
+        20658,
+        35386,
+        21652
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.472,
+        20.658,
+        35.386,
+        21.652
+      ]
+    },
+    {
+      "ref": "C602",
+      "rect": [
+        35386,
+        20658,
+        36360,
+        22532
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.386,
+        20.658,
+        36.36,
+        22.532
+      ]
+    },
+    {
+      "ref": "C18",
+      "rect": [
+        33472,
+        21652,
+        35346,
+        22626
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.472,
+        21.652,
+        35.346,
+        22.626
+      ]
+    },
+    {
+      "ref": "C209",
+      "rect": [
+        20225,
+        37518,
+        22099,
+        38492
+      ],
+      "side": "F",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        20.225,
+        37.518,
+        22.099,
+        38.492
+      ]
+    },
+    {
+      "ref": "C504",
+      "rect": [
+        19384,
+        31000,
+        20358,
+        32874
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        19.384,
+        31.0,
+        20.358,
+        32.874
+      ]
+    },
+    {
+      "ref": "C210",
+      "rect": [
+        23000,
+        15508,
+        24874,
+        16482
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        15.508,
+        24.874,
+        16.482
+      ]
+    },
+    {
+      "ref": "C208",
+      "rect": [
+        23000,
+        29475,
+        24874,
+        30449
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        23.0,
+        29.475,
+        24.874,
+        30.449
+      ]
+    },
+    {
+      "ref": "U701",
+      "rect": [
+        34900,
+        25971,
+        36454,
+        27845
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.9,
+        25.971,
+        36.454,
+        27.845
+      ]
+    },
+    {
+      "ref": "R710",
+      "rect": [
+        36454,
+        27672,
+        37448,
+        29586
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.454,
+        27.672,
+        37.448,
+        29.586
+      ]
+    },
+    {
+      "ref": "C302",
+      "rect": [
+        37566,
+        23417,
+        38540,
+        25291
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.566,
+        23.417,
+        38.54,
+        25.291
+      ]
+    },
+    {
+      "ref": "C306",
+      "rect": [
+        37566,
+        21930,
+        39440,
+        22904
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.566,
+        21.93,
+        39.44,
+        22.904
+      ]
+    },
+    {
+      "ref": "C213",
+      "rect": [
+        38540,
+        23417,
+        39514,
+        25291
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.54,
+        23.417,
+        39.514,
+        25.291
+      ]
+    },
+    {
+      "ref": "C13",
+      "rect": [
+        39440,
+        21930,
+        41314,
+        22904
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.44,
+        21.93,
+        41.314,
+        22.904
+      ]
+    },
+    {
+      "ref": "R614",
+      "rect": [
+        41314,
+        21930,
+        42308,
+        23844
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.314,
+        21.93,
+        42.308,
+        23.844
+      ]
+    },
+    {
+      "ref": "R305",
+      "rect": [
+        39514,
+        23844,
+        40508,
+        25758
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.514,
+        23.844,
+        40.508,
+        25.758
+      ]
+    },
+    {
+      "ref": "R5",
+      "rect": [
+        40508,
+        23844,
+        41502,
+        25758
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.508,
+        23.844,
+        41.502,
+        25.758
+      ]
+    },
+    {
+      "ref": "C612",
+      "rect": [
+        41502,
+        23844,
+        42476,
+        25718
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.502,
+        23.844,
+        42.476,
+        25.718
+      ]
+    },
+    {
+      "ref": "R707",
+      "rect": [
+        33087,
+        27485,
+        34081,
+        29399
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.087,
+        27.485,
+        34.081,
+        29.399
+      ]
+    },
+    {
+      "ref": "C23",
+      "rect": [
+        34081,
+        27845,
+        35955,
+        28819
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.081,
+        27.845,
+        35.955,
+        28.819
+      ]
+    },
+    {
+      "ref": "R606",
+      "rect": [
+        34081,
+        28819,
+        35995,
+        29813
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.081,
+        28.819,
+        35.995,
+        29.813
+      ]
+    },
+    {
+      "ref": "R713",
+      "rect": [
+        33087,
+        29399,
+        34081,
+        31313
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.087,
+        29.399,
+        34.081,
+        31.313
+      ]
+    },
+    {
+      "ref": "R709",
+      "rect": [
+        35995,
+        29586,
+        36989,
+        31500
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.995,
+        29.586,
+        36.989,
+        31.5
+      ]
+    },
+    {
+      "ref": "C2",
+      "rect": [
+        34081,
+        29813,
+        35955,
+        30787
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.081,
+        29.813,
+        35.955,
+        30.787
+      ]
+    },
+    {
+      "ref": "U702",
+      "rect": [
+        34081,
+        30787,
+        35955,
+        32341
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.081,
+        30.787,
+        35.955,
+        32.341
+      ]
+    },
+    {
+      "ref": "R211",
+      "rect": [
+        33073,
+        31313,
+        34067,
+        33227
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.073,
+        31.313,
+        34.067,
+        33.227
+      ]
+    },
+    {
+      "ref": "C609",
+      "rect": [
+        30646,
+        33013,
+        32520,
+        33987
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.646,
+        33.013,
+        32.52,
+        33.987
+      ]
+    },
+    {
+      "ref": "C19",
+      "rect": [
+        27896,
+        36222,
+        28870,
+        38096
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        27.896,
+        36.222,
+        28.87,
+        38.096
+      ]
+    },
+    {
+      "ref": "C703",
+      "rect": [
+        28870,
+        36222,
+        29844,
+        38096
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        28.87,
+        36.222,
+        29.844,
+        38.096
+      ]
+    },
+    {
+      "ref": "C203",
+      "rect": [
+        29844,
+        36222,
+        30818,
+        38096
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        29.844,
+        36.222,
+        30.818,
+        38.096
+      ]
+    },
+    {
+      "ref": "C308",
+      "rect": [
+        30646,
+        33987,
+        31620,
+        35861
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.646,
+        33.987,
+        31.62,
+        35.861
+      ]
+    },
+    {
+      "ref": "R301",
+      "rect": [
+        30818,
+        35861,
+        32732,
+        36855
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.818,
+        35.861,
+        32.732,
+        36.855
+      ]
+    },
+    {
+      "ref": "C711",
+      "rect": [
+        31620,
+        33987,
+        32594,
+        35861
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.62,
+        33.987,
+        32.594,
+        35.861
+      ]
+    },
+    {
+      "ref": "C204",
+      "rect": [
+        30818,
+        36855,
+        31792,
+        38729
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.818,
+        36.855,
+        31.792,
+        38.729
+      ]
+    },
+    {
+      "ref": "C309",
+      "rect": [
+        31792,
+        36855,
+        32766,
+        38729
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.792,
+        36.855,
+        32.766,
+        38.729
+      ]
+    },
+    {
+      "ref": "C402",
+      "rect": [
+        32594,
+        33227,
+        33568,
+        35101
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        32.594,
+        33.227,
+        33.568,
+        35.101
+      ]
+    },
+    {
+      "ref": "R612",
+      "rect": [
+        32732,
+        35101,
+        34646,
+        36095
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        32.732,
+        35.101,
+        34.646,
+        36.095
+      ]
+    },
+    {
+      "ref": "R231",
+      "rect": [
+        34067,
+        32341,
+        35061,
+        34255
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.067,
+        32.341,
+        35.061,
+        34.255
+      ]
+    },
+    {
+      "ref": "C604",
+      "rect": [
+        34646,
+        34255,
+        35620,
+        36129
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.646,
+        34.255,
+        35.62,
+        36.129
+      ]
+    },
+    {
+      "ref": "C102",
+      "rect": [
+        32766,
+        36095,
+        34640,
+        37069
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        32.766,
+        36.095,
+        34.64,
+        37.069
+      ]
+    },
+    {
+      "ref": "C1",
+      "rect": [
+        35061,
+        32341,
+        36035,
+        34215
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.061,
+        32.341,
+        36.035,
+        34.215
+      ]
+    },
+    {
+      "ref": "C503",
+      "rect": [
+        32766,
+        37069,
+        33740,
+        38943
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        32.766,
+        37.069,
+        33.74,
+        38.943
+      ]
+    },
+    {
+      "ref": "C716",
+      "rect": [
+        33740,
+        37069,
+        34714,
+        38943
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        33.74,
+        37.069,
+        34.714,
+        38.943
+      ]
+    },
+    {
+      "ref": "C304",
+      "rect": [
+        35620,
+        34215,
+        36594,
+        36089
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.62,
+        34.215,
+        36.594,
+        36.089
+      ]
+    },
+    {
+      "ref": "R503",
+      "rect": [
+        36035,
+        31500,
+        37029,
+        33414
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.035,
+        31.5,
+        37.029,
+        33.414
+      ]
+    },
+    {
+      "ref": "C605",
+      "rect": [
+        34714,
+        36129,
+        35688,
+        38003
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.714,
+        36.129,
+        35.688,
+        38.003
+      ]
+    },
+    {
+      "ref": "C12",
+      "rect": [
+        34714,
+        38003,
+        36588,
+        38977
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        34.714,
+        38.003,
+        36.588,
+        38.977
+      ]
+    },
+    {
+      "ref": "C715",
+      "rect": [
+        35688,
+        36089,
+        36662,
+        37963
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        35.688,
+        36.089,
+        36.662,
+        37.963
+      ]
+    },
+    {
+      "ref": "C207",
+      "rect": [
+        36588,
+        37963,
+        38462,
+        38937
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.588,
+        37.963,
+        38.462,
+        38.937
+      ]
+    },
+    {
+      "ref": "C613",
+      "rect": [
+        36594,
+        33414,
+        37568,
+        35288
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.594,
+        33.414,
+        37.568,
+        35.288
+      ]
+    },
+    {
+      "ref": "C301",
+      "rect": [
+        37029,
+        31499,
+        38003,
+        33373
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.029,
+        31.499,
+        38.003,
+        33.373
+      ]
+    },
+    {
+      "ref": "C718",
+      "rect": [
+        36662,
+        35288,
+        38536,
+        36262
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.662,
+        35.288,
+        38.536,
+        36.262
+      ]
+    },
+    {
+      "ref": "R610",
+      "rect": [
+        37568,
+        33373,
+        38562,
+        35287
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        37.568,
+        33.373,
+        38.562,
+        35.287
+      ]
+    },
+    {
+      "ref": "R504",
+      "rect": [
+        27896,
+        38096,
+        29300,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        27.896,
+        38.096,
+        29.3,
+        39.0
+      ]
+    },
+    {
+      "ref": "R230",
+      "rect": [
+        38003,
+        31425,
+        38997,
+        33339
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.003,
+        31.425,
+        38.997,
+        33.339
+      ]
+    },
+    {
+      "ref": "R6",
+      "rect": [
+        36662,
+        36262,
+        38576,
+        37256
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        36.662,
+        36.262,
+        38.576,
+        37.256
+      ]
+    },
+    {
+      "ref": "C206",
+      "rect": [
+        38536,
+        35287,
+        40410,
+        36261
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.536,
+        35.287,
+        40.41,
+        36.261
+      ]
+    },
+    {
+      "ref": "C719",
+      "rect": [
+        38562,
+        33339,
+        39536,
+        35213
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.562,
+        33.339,
+        39.536,
+        35.213
+      ]
+    },
+    {
+      "ref": "L203",
+      "rect": [
+        38997,
+        31425,
+        39991,
+        33339
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.997,
+        31.425,
+        39.991,
+        33.339
+      ]
+    },
+    {
+      "ref": "R112",
+      "rect": [
+        29300,
+        38096,
+        30704,
+        39000
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        29.3,
+        38.096,
+        30.704,
+        39.0
+      ]
+    },
+    {
+      "ref": "R708",
+      "rect": [
+        39536,
+        33339,
+        40530,
+        35253
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.536,
+        33.339,
+        40.53,
+        35.253
+      ]
+    },
+    {
+      "ref": "R616",
+      "rect": [
+        30059,
+        30581,
+        31463,
+        31485
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        30.059,
+        30.581,
+        31.463,
+        31.485
+      ]
+    },
+    {
+      "ref": "R402",
+      "rect": [
+        31463,
+        30581,
+        32867,
+        31485
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        31.463,
+        30.581,
+        32.867,
+        31.485
+      ]
+    },
+    {
+      "ref": "C709",
+      "rect": [
+        39991,
+        31425,
+        40965,
+        33299
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.991,
+        31.425,
+        40.965,
+        33.299
+      ]
+    },
+    {
+      "ref": "R208",
+      "rect": [
+        39514,
+        22904,
+        40918,
+        23808
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.514,
+        22.904,
+        40.918,
+        23.808
+      ]
+    },
+    {
+      "ref": "R205",
+      "rect": [
+        44052,
+        21434,
+        44956,
+        22838
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        44.052,
+        21.434,
+        44.956,
+        22.838
+      ]
+    },
+    {
+      "ref": "C202",
+      "rect": [
+        40965,
+        31425,
+        42839,
+        32399
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.965,
+        31.425,
+        42.839,
+        32.399
+      ]
+    },
+    {
+      "ref": "C3",
+      "rect": [
+        40965,
+        32399,
+        42839,
+        33374
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.965,
+        32.399,
+        42.839,
+        33.374
+      ]
+    },
+    {
+      "ref": "R716",
+      "rect": [
+        22099,
+        37518,
+        23003,
+        38922
+      ],
+      "side": "F",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        22.099,
+        37.518,
+        23.003,
+        38.922
+      ]
+    },
+    {
+      "ref": "C303",
+      "rect": [
+        42839,
+        31499,
+        44713,
+        32473
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.839,
+        31.499,
+        44.713,
+        32.473
+      ]
+    },
+    {
+      "ref": "C611",
+      "rect": [
+        42839,
+        32473,
+        44713,
+        33447
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.839,
+        32.473,
+        44.713,
+        33.447
+      ]
+    },
+    {
+      "ref": "R701",
+      "rect": [
+        24874,
+        29475,
+        25778,
+        30879
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        24.874,
+        29.475,
+        25.778,
+        30.879
+      ]
+    },
+    {
+      "ref": "R611",
+      "rect": [
+        40530,
+        33374,
+        42444,
+        34368
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.53,
+        33.374,
+        42.444,
+        34.368
+      ]
+    },
+    {
+      "ref": "R603",
+      "rect": [
+        25352,
+        21779,
+        26756,
+        22683
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        25.352,
+        21.779,
+        26.756,
+        22.683
+      ]
+    },
+    {
+      "ref": "R304",
+      "rect": [
+        40530,
+        34368,
+        42444,
+        35362
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.53,
+        34.368,
+        42.444,
+        35.362
+      ]
+    },
+    {
+      "ref": "R15",
+      "rect": [
+        40410,
+        35362,
+        41314,
+        36766
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.41,
+        35.362,
+        41.314,
+        36.766
+      ]
+    },
+    {
+      "ref": "R718",
+      "rect": [
+        41314,
+        35362,
+        42218,
+        36766
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.314,
+        35.362,
+        42.218,
+        36.766
+      ]
+    },
+    {
+      "ref": "C607",
+      "rect": [
+        38576,
+        36766,
+        39550,
+        38640
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        38.576,
+        36.766,
+        39.55,
+        38.64
+      ]
+    },
+    {
+      "ref": "R108",
+      "rect": [
+        42218,
+        35362,
+        43122,
+        36766
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.218,
+        35.362,
+        43.122,
+        36.766
+      ]
+    },
+    {
+      "ref": "R16",
+      "rect": [
+        43122,
+        33447,
+        44526,
+        34351
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        43.122,
+        33.447,
+        44.526,
+        34.351
+      ]
+    },
+    {
+      "ref": "R11",
+      "rect": [
+        42444,
+        34351,
+        44358,
+        35345
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        42.444,
+        34.351,
+        44.358,
+        35.345
+      ]
+    },
+    {
+      "ref": "R306",
+      "rect": [
+        43122,
+        35345,
+        44026,
+        36749
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        43.122,
+        35.345,
+        44.026,
+        36.749
+      ]
+    },
+    {
+      "ref": "R706",
+      "rect": [
+        39550,
+        36766,
+        40544,
+        38680
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        39.55,
+        36.766,
+        40.544,
+        38.68
+      ]
+    },
+    {
+      "ref": "C712",
+      "rect": [
+        40544,
+        36766,
+        41518,
+        38640
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        40.544,
+        36.766,
+        41.518,
+        38.64
+      ]
+    },
+    {
+      "ref": "R2",
+      "rect": [
+        44026,
+        35345,
+        44930,
+        36749
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        44.026,
+        35.345,
+        44.93,
+        36.749
+      ]
+    },
+    {
+      "ref": "R201",
+      "rect": [
+        41518,
+        36766,
+        42922,
+        37670
+      ],
+      "side": "B",
+      "rotate_relative": false,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.518,
+        36.766,
+        42.922,
+        37.67
+      ]
+    },
+    {
+      "ref": "R12",
+      "rect": [
+        41518,
+        37670,
+        42922,
+        38574
+      ],
+      "side": "B",
+      "rotate_relative": true,
+      "kind": "active courtyard",
+      "fixed": false,
+      "rect_mm": [
+        41.518,
+        37.67,
+        42.922,
+        38.574
+      ]
+    }
+  ],
+  "unplaced_refs": [
+    "R404",
+    "C101",
+    "C606",
+    "C201",
+    "C710",
+    "C216",
+    "R21",
+    "R704",
+    "C603",
+    "R401",
+    "C305",
+    "R107",
+    "C714",
+    "C610",
+    "R19",
+    "R20",
+    "C22",
+    "R203",
+    "C211",
+    "R113",
+    "C615",
+    "C713",
+    "R303",
+    "L202",
+    "C217",
+    "R207",
+    "R703",
+    "R102",
+    "L201",
+    "R717",
+    "R17",
+    "C601",
+    "R106",
+    "R605",
+    "R613",
+    "R302",
+    "R101",
+    "R14",
+    "R109",
+    "R705",
+    "R405",
+    "C214",
+    "C215",
+    "R502",
+    "R111",
+    "R1",
+    "C614",
+    "R209",
+    "R607",
+    "C25",
+    "R13",
+    "C24",
+    "C706",
+    "R114",
+    "R105",
+    "R602",
+    "R110",
+    "R104",
+    "R8",
+    "R714",
+    "R4",
+    "R715",
+    "R7",
+    "R22",
+    "R609",
+    "R103",
+    "R604",
+    "R202",
+    "R10",
+    "R204",
+    "R18",
+    "R210",
+    "R206",
+    "R307",
+    "R9",
+    "R3"
+  ],
+  "pairwise_box_conflicts": [],
+  "BOM_footprints_accounted_for": 254,
+  "missing_interfaces_reserved": [],
+  "candidate_interfaces": [
+    "J2/BM25",
+    "J701/FH34SRJ"
+  ],
+  "substituted_translators": true,
+  "full_XY_allocation": false,
+  "full_fit_proven": false,
+  "active_PCB_modified": false,
+  "manufacturing_ready": false,
+  "limitations": [
+    "Active J2 and J701 remain staged outside in review PCB; candidate boxes have no electrical pads.",
+    "Fixed module/speaker courtyard overhang kept; no assembly clearance approval.",
+    "Movable component heights, FPC path, latch/service access and enclosure mounts not checked.",
+    "No decoupling distance, current-loop, RF, antenna or route feasibility guarantee.",
+    "No circuit component omitted to force fit; J1 contact footprint are not validated footprints.",
+    "Rotated speaker body/contact alignment needs dedicated verification before adoption.",
+    "Heuristic failure is not proof of impossibility; only enumerated placements are evidence.",
+    "U604 WLCSP is a non-electrical envelope. Old MFF2 footprint remains outside. Exact SKU, pin orientation, unused pins, fine-line/microvia escape and profile provisioning unresolved; no guaranteed usable area gain.",
+    "Not mechanically compatible with existing U.FL plugs; new harness/antenna termination required.",
+    "Keepout applied to all six copper layers conservatively; joint XY packing reserves its bounding rectangle on the opposite face. Final copper launch remains unqualified.",
+    "No final50ohm launch, controlled stack-up, ground return or RF measurements.",
+    "Assembly tool approaches from cable direction then vertically; no assembled-case service access claimed.",
+    "Cable restraint, wrist strain, loss, routing, enclosure collision and height tolerance remain unqualified.",
+    "1.2mm mating height excludes our separate solder/board/case tolerance budget.",
+    "RF central no-copper polygon bounded conservatively on opposite face; full RF transitions still unqualified.",
+    "J1 pad footprint includes no upper PCB restraint, dock key, seals or ESD/polarity protection. DTR source is a reference land trace, not an assembly-qualified footprint. This is not a complete mechanical allocation."
+  ],
+  "translator_substitutions": [
+    "U704",
+    "U705",
+    "U706",
+    "U707"
+  ],
+  "charge_contact_footprint": true
+}

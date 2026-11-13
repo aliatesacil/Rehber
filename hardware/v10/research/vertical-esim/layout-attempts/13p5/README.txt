@@ -1,0 +1,1 @@
+Heuristic router failed in the recorded orders at13.5x6mm. No general two/four-layer routing impossibility is claimed. Final candidate uses15x6mm inside the SAME47x41x9.85mm body. Historical build hashes describe that earlier source snapshot.

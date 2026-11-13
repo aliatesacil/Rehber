@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/wrist-vitals/afe-pin-draft/wrist-vitals-afe-pin-draft.kicad_sch</source>
+    <date>2026-10-23T08:01:21+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>REHBER / wrist-vitals-afe-pin-draft / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>wrist-vitals-afe-pin-draft.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1501">
+      <value>100n / ANA bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5cdc8bb6-2443-5ccc-bbac-cd5dce948bc6</tstamps>
+    </comp>
+    <comp ref="C1502">
+      <value>10u / ANA bulk</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c971e2d-ac62-5107-903e-9ad7310e3db9</tstamps>
+    </comp>
+    <comp ref="C1503">
+      <value>100n / DIG local - project</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>518aaaf2-b239-5a15-93a0-df57ec80d3a0</tstamps>
+    </comp>
+    <comp ref="C1504">
+      <value>10u / LED bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90028136-668a-54ee-bd78-91f84dc1fb64</tstamps>
+    </comp>
+    <comp ref="C1505">
+      <value>1u / VREF bypass</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="CAP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e002f64-a34f-52e1-80cd-9e47a9e5e491</tstamps>
+    </comp>
+    <comp ref="R1501">
+      <value>10k / INT pullup - project</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="RES" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72181d7d-2c14-55ac-a123-871dd6c29d87</tstamps>
+    </comp>
+    <comp ref="U1501">
+      <value>MAX86141ENP+ / FOOTPRINT TBD</value>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/MAX86140-MAX86141.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RehberVitalsAFE" part="MAX86141ENP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrist-vitals-afe-pin-draft.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9285ecb2-9c08-57c8-9179-e2d599e37176</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="RehberVitalsAFE" part="CAP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CAP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsAFE" part="MAX86141ENP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX86141ENP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="VLED" type="power_in"/>
+        <pin num="A2" name="SCLK" type="input"/>
+        <pin num="A3" name="SDO" type="output"/>
+        <pin num="A4" name="SDI" type="input"/>
+        <pin num="A5" name="CSB" type="input"/>
+        <pin num="B1" name="LED3_DRV" type="output"/>
+        <pin num="B2" name="INT" type="open_collector"/>
+        <pin num="B3" name="GPIO1" type="bidirectional"/>
+        <pin num="B4" name="GPIO2" type="bidirectional"/>
+        <pin num="B5" name="VREF" type="passive"/>
+        <pin num="C1" name="LED2_DRV" type="output"/>
+        <pin num="C2" name="VDD_DIG" type="power_in"/>
+        <pin num="C3" name="GND_DIG" type="power_in"/>
+        <pin num="C4" name="GND_ANA" type="power_in"/>
+        <pin num="C5" name="PD_GND" type="passive"/>
+        <pin num="D1" name="LED1_DRV" type="output"/>
+        <pin num="D2" name="VDD_ANA" type="power_in"/>
+        <pin num="D3" name="PGND" type="power_in"/>
+        <pin num="D4" name="PD2_IN" type="input"/>
+        <pin num="D5" name="PD1_IN" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="RehberVitalsAFE" part="RES">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RES</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="AFE_INT_N" class="Default">
+      <node ref="R1501" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1501" pin="B2" pinfunction="INT" pintype="open_collector"/>
+    </net>
+    <net code="2" name="AFE_SPI_CS_N" class="Default">
+      <node ref="U1501" pin="A5" pinfunction="CSB" pintype="input"/>
+    </net>
+    <net code="3" name="AFE_SPI_MISO" class="Default">
+      <node ref="U1501" pin="A3" pinfunction="SDO" pintype="output"/>
+    </net>
+    <net code="4" name="AFE_SPI_MOSI" class="Default">
+      <node ref="U1501" pin="A4" pinfunction="SDI" pintype="input"/>
+    </net>
+    <net code="5" name="AFE_SPI_SCLK" class="Default">
+      <node ref="U1501" pin="A2" pinfunction="SCLK" pintype="input"/>
+    </net>
+    <net code="6" name="GND_VITALS" class="Default">
+      <node ref="C1501" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1502" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1503" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1504" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1505" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1501" pin="C3" pinfunction="GND_DIG" pintype="power_in"/>
+      <node ref="U1501" pin="C4" pinfunction="GND_ANA" pintype="power_in"/>
+      <node ref="U1501" pin="C5" pinfunction="PD_GND" pintype="passive"/>
+      <node ref="U1501" pin="D3" pinfunction="PGND" pintype="power_in"/>
+    </net>
+    <net code="7" name="LED1_K" class="Default">
+      <node ref="U1501" pin="D1" pinfunction="LED1_DRV" pintype="output"/>
+    </net>
+    <net code="8" name="LED2_K" class="Default">
+      <node ref="U1501" pin="C1" pinfunction="LED2_DRV" pintype="output"/>
+    </net>
+    <net code="9" name="LED3_K" class="Default">
+      <node ref="U1501" pin="B1" pinfunction="LED3_DRV" pintype="output"/>
+    </net>
+    <net code="10" name="PD1_K" class="Default">
+      <node ref="U1501" pin="D5" pinfunction="PD1_IN" pintype="input"/>
+    </net>
+    <net code="11" name="PD2_K" class="Default">
+      <node ref="U1501" pin="D4" pinfunction="PD2_IN" pintype="input"/>
+    </net>
+    <net code="12" name="PPG_1V8" class="Default">
+      <node ref="C1501" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1502" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1503" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1501" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="C2" pinfunction="VDD_DIG" pintype="power_in"/>
+      <node ref="U1501" pin="D2" pinfunction="VDD_ANA" pintype="power_in"/>
+    </net>
+    <net code="13" name="PPG_VLED" class="Default">
+      <node ref="C1504" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="A1" pinfunction="VLED" pintype="power_in"/>
+    </net>
+    <net code="14" name="PPG_VREF" class="Default">
+      <node ref="C1505" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1501" pin="B5" pinfunction="VREF" pintype="passive"/>
+    </net>
+    <net code="15" name="unconnected-(U1501-GPIO1-PadB3)" class="Default">
+      <node ref="U1501" pin="B3" pinfunction="GPIO1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(U1501-GPIO2-PadB4)" class="Default">
+      <node ref="U1501" pin="B4" pinfunction="GPIO2" pintype="bidirectional+no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,132 @@
+{
+  "checked_on": "2026-10-03",
+  "scope": "Component screening and calculations; no protection device added to the active PCB",
+  "module": {
+    "part": "EG800Q-EU",
+    "source": "https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf",
+    "document": "V1.1 sections3.4.3/6.1/6.2, printed pages27/52",
+    "operating_V": [
+      3.3,
+      3.8,
+      4.3
+    ],
+    "absolute_max_VBAT_V": 5.0,
+    "recommended_TVS_VRWM_V": 4.7,
+    "allowed_pulse_above_absolute_max_curve_available": false
+  },
+  "TVS_candidate": {
+    "part": "D4V7S1US2SLP-7B",
+    "source": "https://www.diodes.com/datasheet/download/D4V7S1US2SLP.pdf",
+    "document": "DS43792 Rev1-2, March2022; electrical table p2",
+    "VRWM_V": 4.7,
+    "VBR_at1mA_V": [
+      4.8,
+      7.0
+    ],
+    "VCL_typical_V_at_8_20us_A": {
+      "30": 6.0,
+      "60": 6.6,
+      "90": 7.3
+    },
+    "guaranteed_max_VCL_V": null,
+    "leakage_at_VRWM_uA_typ_max": [
+      0.01,
+      1.0
+    ],
+    "body_max_mm": [
+      1.1,
+      0.7,
+      0.5
+    ],
+    "package": "X1-DFN1006-2 Type SA-2",
+    "cathode_pin": 1,
+    "anode_pin": 2,
+    "status": "screened only; rejected as a standalone guarantee of VBAT<=5V or<=4.3V",
+    "source_discrepancy": "Datasheet first-page summary says VBR minimum5.0V; page2 electrical table and product page say4.8V. Record both; page2 max7.0V prevents protection guarantee either way."
+  },
+  "active_cutoff_candidate": {
+    "part": "TPS259474LRPWR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+    "document": "SLVSFC9C May2026; tables6.5/6.6 and sections7.3.3/7.3.9",
+    "pdf_sha256": "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4",
+    "nominal_package_mm": [
+      2,
+      2
+    ],
+    "package": "RPW QFN10; mechanical/land not yet checked",
+    "OVLO_rising_min_typ_max_V": [
+      1.183,
+      1.2,
+      1.223
+    ],
+    "OVLO_falling_min_typ_max_V": [
+      1.076,
+      1.09,
+      1.116
+    ],
+    "OVLO_input_leakage_abs_max_A": 1e-07,
+    "OVLO_response_typ_us": 1.2,
+    "OVLO_response_guaranteed_max_us": null,
+    "on_resistance_max_ohm": 0.045,
+    "on_resistance_condition": "2.7<=VIN<=23V, IOUT=3A, -40<=TJ<=125C",
+    "Iq_on_typ_max_uA": [
+      428,
+      610
+    ],
+    "Iq_shutdown_typ_max_uA": [
+      4.4,
+      28.7
+    ],
+    "Iq_condition": "Table6.5 default VIN12V; do not claim measured draw at3.8V",
+    "OVLO_fault_latched": false,
+    "OVLO_recovery": "Automatic once OVLO pin falls below falling threshold; L suffix does not latch an input-overvoltage event",
+    "status": "candidate for subsequent power-path redesign, not selected/populated on active board",
+    "not_drop_in_for_U3": true,
+    "requires": [
+      "New footprint and thermal/placement evaluation",
+      "EN/PGTH/current-limit/dVdt wiring and thresholds",
+      "Explicit recovery policy; L suffix is not OVLO latch",
+      "Fault-current/slew model and guaranteed response or measured conservative bound",
+      "Downstream voltage waveform at load and worst-case effective capacitance",
+      "Exact resistor SKU including TCR and aging; battery duty-cycle impact"
+    ]
+  },
+  "calculation_assumptions": {
+    "Rtop_ohm": 243000,
+    "Rbottom_ohm": 100000,
+    "initial_resistor_tolerance_fraction": 0.001,
+    "unselected_resistor_TCR_sweep_ppm_per_C": [
+      0,
+      25,
+      50,
+      100
+    ],
+    "assumed_max_temperature_offset_C": 100,
+    "nominal_supply_V": 3.8,
+    "example_fault_charging_currents_A": [
+      2,
+      4,
+      6
+    ],
+    "example_effective_output_capacitances_uF": [
+      47,
+      100,
+      141.1
+    ],
+    "current_and_capacitance_are_sensitivity_scenarios_not_measured": true
+  },
+  "decision": {
+    "standalone_TVS_protection_approved": false,
+    "active_cutoff_approved": false,
+    "PCB_modified": false,
+    "next_action": "Develop and compare active cutoff implementation before declaring modem supply protected. Continue remaining ADC_PRE/SYS and control placement; ADC polling is not hardware surge protection."
+  },
+  "software_monitor_evidence": {
+    "path": "firmware/RehberV10/ModemPower.h",
+    "sha256": "a97a0e559c51c6f779c235ae98499f56dfc64d682f6bf3398c7d026afc896a23",
+    "ready_state_poll_interval_ms": 50,
+    "startup_filter_settle_wait_ms": 20,
+    "voltage_high_trip_mV": 3950,
+    "software_polling_not_a_fast_transient_protection": true
+  }
+}

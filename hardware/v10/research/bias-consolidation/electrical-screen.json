@@ -1,0 +1,114 @@
+{
+  "scope": "Linear DC network comparison and conditional25C leakage example; not qualification",
+  "retained_gate_bias_ohm": 30100,
+  "removed_upstream_ohm": 100000,
+  "retained_series_ohm": 330,
+  "resistor_only_temperature_range_C": [
+    -40,
+    85
+  ],
+  "series_tolerance_assumption_percent": 5,
+  "old_min_transfer_impedance_ohm": {
+    "Zuu": 31854.300301547042,
+    "Zug": 31634.34742662923,
+    "Zgg": 31741.512224111742
+  },
+  "new_max_transfer_impedance_ohm": {
+    "Zuu": 30695.314124999997,
+    "Zug": 30348.814124999997,
+    "Zgg": 30348.814124999997
+  },
+  "all_four_positive_injection_coefficients_lower": true,
+  "old_nominal_gate_Thevenin_ohm": 32006.448109685738,
+  "new_nominal_gate_Thevenin_ohm": 30100,
+  "old_nominal_high_current_uA": 102.72321994506655,
+  "new_nominal_high_current_uA": 108.44561288202432,
+  "added_current_per_asserted_command_uA": 5.722392936957776,
+  "all_four_asserted_extra_uA": 22.889571747831106,
+  "conditional_gate_voltage_example_V": 0.33383695537499997,
+  "conditional_MCU_gate_voltage_example_V": 0.30500558195625,
+  "FET_VGSth_min25C_V": 0.4,
+  "FET_threshold_test_ID_uA": 250,
+  "example_is_a_full_temperature_or_off_state_guarantee": false,
+  "worst_divider_factor": 0.9885259825214205,
+  "TCA_VOH2p6_divided_example_V": 2.5701675545556935,
+  "nominal_discharge_tau_ratio": 0.9404354990234355,
+  "gate_drain_transient_qualified": false,
+  "physical_test": false,
+  "limitations": [
+    "Gate-leakage10uA is specified at +/-8V, VDS0,25C, not a source-current bound across all off-state corners.",
+    "VGSth at250uA does not prove an acceptable modem RESET/PWRKEY release voltage or a motor off-current.",
+    "TCA port +/-1uA is specified with VCC1.65..5.5V and input at rails; unpowered/ramping ports need measurement or additional guarantee.",
+    "S3PICO leakage50nA and voltage thresholds are stated at3.3V/25C; loaded VOH and all temperature corners need confirmation.",
+    "No RC time guarantee inferred from typical capacitances. New ideal discharge resistance is lower.",
+    "Firmware must avoid gpio_reset_pin pull-up on haptic outputs; supply ramps, bootloader, brownout, EMC and drain coupling still require bench tests."
+  ],
+  "sources": [
+    {
+      "url": "https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf",
+      "revision": "v1.2",
+      "pages": [
+        11,
+        18
+      ],
+      "facts": "GPIO7/8 pins12/13;50nA input current;VIH0.75VDD;VOH high-impedance load"
+    },
+    {
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+      "revision": "v2.2",
+      "pages": [
+        16,
+        18
+      ],
+      "facts": "GPIO7/8 have no reset weak pull-up; definitions of pin settings"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tca9539.pdf",
+      "revision": "SCPS202C",
+      "pages": [
+        6,
+        18,
+        22
+      ],
+      "facts": "Port leakage +/-1uA at rails; inputs high-Z on reset; VOH2.6V atVCC3V/-8mA"
+    },
+    {
+      "url": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+      "revision": "2014-11-10",
+      "pages": [
+        6
+      ],
+      "facts": "VGSth min0.4V at250uA25C;IGSS +/-10uA at +/-8V25C;RDS30mohm max at2.5V25C"
+    },
+    {
+      "mpn": "ERJ1RHD3012C",
+      "ohm": 30100.0,
+      "power_W": 0.05,
+      "tolerance_percent": 0.5,
+      "TCR_ppm_K": 50,
+      "body_mm": [
+        0.6,
+        0.3
+      ],
+      "typical_mass_mg": 0.15,
+      "url": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ1RHD3012C",
+      "download_sha256": "97e85b892f7d4f71cf2354aca2aa66f7160d29ebcc8bdd67cf8cdaac1ab80b99"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/espressif/esp-idf/07e9bf49/components/esp_driver_gpio/src/gpio.c",
+      "facts": "gpio_reset_pin enables pull-up; gpio_config can configure explicit disabled pulls"
+    }
+  ],
+  "source_erratum": {
+    "previous": "hardware/v10/research/neighborhood-repair/architecture-leads.json",
+    "correction": "The earlier MCU source URL names classicESP32-PICO. ActualU201 isESP32-S3-PICO-1-N8R2. UseS3PICOv1.2p18. VIH0.75VDD and2.475Vnominal remain numerically unchanged; camera level shifters remain required under that screen."
+  },
+  "electrical_qualified": false,
+  "full_fit_proven": false,
+  "source_sha256": {
+    "scripts/screen_v11_gate_bias.py": "a9742eb446ab16fe5ffc1594392a36478cc0bf0b581cb1b4ecee8da02417cdd2",
+    "hardware/v10/research/compact-passives/sources.json": "b552c2d1db86dfbd0b305e214072b69d03da778aa491b294766e67ae28439b5f",
+    "hardware/v10/research/bias-consolidation/design.json": "d5debadc3a91913074a1c257f381e777cc81727984e8fdf153e0648c19a41258",
+    "firmware/RehberV10/Esp32Haptic.h": "16bee6099a6a112a0ac847f035084f2f068c64e69f72653a4efe1382f1c9fd46"
+  }
+}

@@ -1,0 +1,95 @@
+REHBER — nRF9151 uygulaması, 47 × 41 × 9,85 mm adayı
+
+Durum
+Özel kart için gerçek ARM Cortex-M33 uygulaması ve TF-M birlikte derlendi.
+NCS v3.2.4, Zephyr SDK 0.17.0, GCC 12.2.0 kullanıldı. Uygulama 65.312 bayt
+flash görüntüsü ve 17.352 bayt ELF RAM bölümü; TF-M 32.052 / 10.264 bayt.
+Bağlayıcı RAM kullanımında hizalama nedeniyle uygulama için 17.360 bayt yazar.
+Modem ortak RAM rezervi ayrıca 17.768 bayttır; bu sayılar tüm cihaz pil tüketimini
+veya çalışma süresini göstermez. Sonuç reports/target-build.json içindedir.
+
+Bu bir GNSS/UART devreye alma uygulamasıdır. ESP32 güç/kimlik uygulaması önceki
+sürümde korunur; yeni GNSS komutlarını henüz çağırmaz. İnternet, TLS, OCR, kamera,
+ses, rota, Android ve normal kullanımda düşük güç zamanlaması bu Nordic hedefe
+henüz bağlanmadı. Donanımda çalıştırılmadı, GPS konumu alınmadı, USB/SWD ile
+programlanmadı. Kasa, kordon/toka dahil 60 g ve pil ömrü hâlâ tasarım hedefidir.
+
+Gerçek kart bağlantıları
+U901 56=P0.00 TX, 57=P0.01 RX, 58=P0.02 RTS, 59=P0.03 CTS.
+UART0 115200, 8N1, donanımsal RTS/CTS; dahili pull-up/pull-down kapalıdır.
+P0.01 ve P0.03 üzerinde PCB'nin harici dirençleri ve seviye çeviricileri kalır.
+U901 52=COEX0 -> GNSS_LNA_EN. COEX0 modem denetimindedir, GPIO değildir.
+AT%XCOEX0=1,1,1565,1586 komutu SDK'nın Thingy:91 X GNSS yükselteci ayarıyla
+aynı frekans aralığını kullanır; bizim RF devresinin fiziksel doğrulaması değildir.
+32.768 kHz harici kristal varsayılmadı: düşük frekans saat kaynağı dahili RC'dir.
+DK LED/buton/DTR/RI düğümleri yok; UART1 ve TF-M seri konsolu kapalıdır.
+
+Açılış ve hata davranışı
+Zephyr UART sürücüsü TX boşta seviyesini kurar. RX DMA, P0.01 hattı kesintisiz
+5 ms yüksek gözlenene kadar başlamaz. Bu, ESP32'nin açılışta RX'i düşük tutan
+izolasyonuyla uyum için eklenmiştir; 5 ms ve gerçek açılış süresi kartta ölçülmedi.
+ESP32 debug güç modunda UART izolasyonu kapalı kaldığından bu bekleme sürer.
+Host, UART hazır olduktan sonra 500 ms bekleyerek kimlik sorgular. Modem kurulumu
+bu sırada gecikebilir; mevcut 5 saniyelik host sorgu süresi fiziksel örnekte
+ölçülmeli. Sadece nRF yazılım derlemesi uçtan uca güç/seri iletişim kanıtı değildir.
+
+Modem başlangıçta CFUN=0'a alınır; LTE-M+GNSS sistem modu seçilir. CFUN=31 yalnız
+GNSS istendiğinde gönderilir. Bu uygulama LTE ağına kaydolmaz. Genel AT geçidi yok.
+UART RX taşması/durma, TX kesilmesi veya modem arızasında yeni komutlar durur,
+GNSS kapatılmaya çalışılır ve açık host güç çevrimi beklenir. TX sürücüsüne 2 s
+zaman aşımı verilir; tamamlanma için en çok 3 s + iptal için 100 ms beklenir.
+Modem AT API çağrıları senkrondur; tüm modem işlemleri için süre garantisi yoktur.
+Ana beslemeyi kesme yetkisi önceki ESP32 sıralı güç denetleyicisindedir.
+
+Seri protokol — ASCII satırı CR veya LF ile biter; CRLF kabul edilir
+AT                 -> OK
+AT+CGMM            -> gerçek modemin model yanıtı; sabit taklit yanıt üretilmez
+AT+CGMR            -> gerçek modemin firmware sürüm yanıtı
+AT#RGNSS=1         -> GNSS başlat; OK veya ERROR
+AT#RGNSS=0         -> GNSS durdur, CFUN=0; OK veya ERROR
+AT#RGNSS?          -> #RGNSS: OFF / SEARCHING / STALE / INVALID veya FIX satırı
+Bilinmeyen/taşan/ASCII dışı komut -> ERROR; kırpılmış komut çalıştırılmaz.
+
+FIX yanıtı:
+#RGNSS: FIX,<latitude_e7>,<longitude_e7>,<accuracy_mm>,<callback_age_ms>,<UTC>
+OK
+
+Enlem/boylam işaretli tamsayı ve 1e-7 derece birimindedir. Doğruluk, modemin
+2D 1-sigma tahminidir; milimetreye yukarı yuvarlanır, garanti hata sınırı değildir.
+Yaş, PVT callback'inin yazılımda alınmasından beri geçen süredir; RF ölçümünün
+uçtan uca gecikmesini ölçmez. 3000 ms üzerindeki örnekler STALE olur. Geçersiz
+fix, NaN/sonsuz değer, coğrafi aralık dışı değer ve geçersiz doğruluk reddedilir.
+UTC için modem leap-second-valid bayrağı ve 2020–2099 takvim kontrolü gerekir;
+sağlanmazsa UNKNOWN yazılır. Konum tek başına yaya geçidi/engel güvenliği belirtmez.
+GNSS sürekli modda 1 s aralık ister; performans odaklı duty-cycling seçilmiştir.
+Bu ayar tek başına uzun pil ömrü kanıtı değildir. A-GNSS internet desteği yoktur.
+
+Derleme / çıktı
+Kaynak: firmware/nordic/RehberNrf91
+Kart: firmware/nordic/boards/rehber/rehber_nrf9151
+Hedef: rehber_nrf9151/nrf9151/ns
+Resmi NCS v3.2.4 modülleri ve araç zinciri kurulu Python ortamından proje kökünde:
+  python scripts/build_v11_nordic.py --sdk <NCS kökü> --toolchain <Zephyr SDK0.17.0>
+  source scripts/env.sh
+  <NCS Python> scripts/check_v11_nordic.py
+Script ağdan indirme yapmaz, kartı programlamaz. Python ortamında cmake (<4),
+ninja, west1.4.0, pyelftools, pyyaml, pykwalify, packaging, cbor2, intelhex,
+cryptography, jinja2 bulunmalıdır. Tam sürüm ve kaynak parmak izleri sdk-lock.json'da.
+
+release/firmware/nrf9151-application/rehber-nrf9151-combined.hex:
+TF-M (0x00000000) ve uygulama (0x00008000) HEX adreslerinin birebir birleşimidir.
+Uygulama .bin dosyası tek başına adres 0'a yazılacak bir tam görüntü değildir.
+Bu pakette modem firmware'i yoktur. Nordic'in matrisinde SDK3.2.0–modem2.0.4
+listelenir; aynı SDK minor sürümünün sonraki patch sürümleri için üreticinin
+beklenen uyumluluk kuralından hareketle 3.2.4 + modem2.0.4 aday alınmıştır.
+Bizim SiP build-code/revizyonu ve modem sürümü henüz okunmadı; uyumluluk test edilmedi.
+NTN/satellite desteği veya operatör kabulü çıkarımı yapılmamalı.
+
+Doğrulama sınırı
+63 protokol/veri kontrolü ve 74 uygulama/modem/UART kontrolü ASan+UBSan ile geçti.
+Uygulama testleri taklit SDK kullanır; ARM derlemesi ayrıca gerçek SDK başlıkları
+ve kütüphaneleriyle yapılmıştır. GPIO numaraları derlenmiş devicetree ve native
+KiCad sembol/net verisinden doğrulandı. 616 ayrı önceki hash'li dosya korundu.
+Birleşik HEX'in her adresi iki gerçek ARM görüntüsüyle karşılaştırıldı.
+Testler güç geçişi, gerçek UART CTS zamanlaması, GNSS RF, modem firmware'i,
+anten, kamera kablosu, eSIM/IMEI veya mekanik sığma kanıtı değildir.

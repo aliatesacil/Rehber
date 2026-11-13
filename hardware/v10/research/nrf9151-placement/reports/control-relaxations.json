@@ -1,0 +1,132 @@
+[
+  {
+    "free_refs": [
+      "J701",
+      "SW202",
+      "U901"
+    ],
+    "frozen_refs": [],
+    "domain_cells": {
+      "J701": 4,
+      "SW202": 1,
+      "U901": 8
+    },
+    "domain_empty_refs": [],
+    "max_seconds": 3,
+    "all_other_entries_retained": true,
+    "scope": "Necessary geometric relaxation only: named entries plus all original fixed/excluded areas. No other moving parts or functional constraints. Feasibility cannot establish full-board fit.",
+    "symmetry_classes": [],
+    "interval_encoding": "option-selected variable rectangles",
+    "fixed_interval_rectangles": 23,
+    "interval_rectangles": 29,
+    "status": "INFEASIBLE",
+    "solver_run": true,
+    "wall_seconds": 0.0020684090000000002,
+    "conflicts": 0,
+    "branches": 0,
+    "booleans": 0,
+    "model_stats": "satisfaction model '': (model_fingerprint: 0x5ea8f317c25b3023)\n#Variables: 81 (57 primary variables)\n  - 7 Booleans in [0,1]\n  - 1 in [-1,0]\n  - 1 in [-1,1]\n  - 2 in [0,3]\n  - 1 in [0,275]\n  - 2 in [0,2000]\n  - 3 in [0,3204]\n  - 1 in [0,3754]\n  - 2 in [0,6754]\n  - 2 in [2000,20354]\n  - 13 in [2000,39000]\n  - 1 in [2000,41000]\n  - 2 in [2000,42204]\n  - 12 in [2000,45000]\n  - 1 in [2000,45275]\n  - 1 in [2000,45754]\n  - 1 in [2000,47000]\n  - 1 in [2000,48479]\n  - 1 in [2000,48754]\n  - 1 in [2000,51754]\n  - 1 in [4000,59354]\n  - 1 in [4000,65354]\n  - 2 in [6754,20354]\n  - 1 in [8754,59354]\n  - 1 in [8754,65354]\n  - 4 in [11704,12704]\n  - 2 in [13704,51704]\n  - 2 in [13704,57704]\n  - 11 constants in {0,1} \n#kInterval: 58 (#enforced: 12) (#fixed: 46)\n#kLinear1: 12 (#enforced: 12)\n#kLinear2: 12\n#kLinear3: 24\n#kNoOverlap2D: 2 (#rectangles: 29, #optional: 6, #quadratic_areas: 6, #fixed_rectangles: 23)\n#kTable: 9",
+    "name": "camera_radio_stop",
+    "source_problem_sha256": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f"
+  },
+  {
+    "free_refs": [
+      "J701",
+      "SW201",
+      "U901"
+    ],
+    "frozen_refs": [],
+    "domain_cells": {
+      "J701": 4,
+      "SW201": 1,
+      "U901": 8
+    },
+    "domain_empty_refs": [],
+    "max_seconds": 3,
+    "all_other_entries_retained": true,
+    "scope": "Necessary geometric relaxation only: named entries plus all original fixed/excluded areas. No other moving parts or functional constraints. Feasibility cannot establish full-board fit.",
+    "symmetry_classes": [],
+    "interval_encoding": "option-selected variable rectangles",
+    "fixed_interval_rectangles": 23,
+    "interval_rectangles": 29,
+    "status": "OPTIMAL",
+    "solver_run": true,
+    "wall_seconds": 0.005856773,
+    "conflicts": 0,
+    "branches": 18,
+    "booleans": 13,
+    "model_stats": "satisfaction model '': (model_fingerprint: 0x9821cb661c7685d8)\n#Variables: 81 (57 primary variables)\n  - 7 Booleans in [0,1]\n  - 1 in [-1,0]\n  - 1 in [-1,1]\n  - 2 in [0,3]\n  - 1 in [0,275]\n  - 2 in [0,2000]\n  - 3 in [0,3204]\n  - 1 in [0,3754]\n  - 2 in [0,6754]\n  - 2 in [2000,20354]\n  - 12 in [2000,39000]\n  - 1 in [2000,39275]\n  - 1 in [2000,41000]\n  - 1 in [2000,42479]\n  - 1 in [2000,42754]\n  - 13 in [2000,45000]\n  - 1 in [2000,45754]\n  - 1 in [2000,47000]\n  - 2 in [2000,48204]\n  - 1 in [2000,51754]\n  - 1 in [4000,59354]\n  - 1 in [4000,65354]\n  - 2 in [6754,20354]\n  - 1 in [8754,59354]\n  - 1 in [8754,65354]\n  - 4 in [11704,12704]\n  - 2 in [13704,51704]\n  - 2 in [13704,57704]\n  - 11 constants in {0,1} \n#kInterval: 58 (#enforced: 12) (#fixed: 46)\n#kLinear1: 12 (#enforced: 12)\n#kLinear2: 12\n#kLinear3: 24\n#kNoOverlap2D: 2 (#rectangles: 29, #optional: 6, #quadratic_areas: 6, #fixed_rectangles: 23)\n#kTable: 9",
+    "name": "camera_radio_read",
+    "source_problem_sha256": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+    "placements": [
+      {
+        "ref": "SW201",
+        "option": 1,
+        "x": 18398,
+        "y": 34373
+      },
+      {
+        "ref": "U901",
+        "option": 2,
+        "x": 23000,
+        "y": 2000
+      },
+      {
+        "ref": "J701",
+        "option": 1,
+        "x": 35704,
+        "y": 4000
+      }
+    ]
+  },
+  {
+    "free_refs": [
+      "J701",
+      "NRF_DEBUG",
+      "U901"
+    ],
+    "frozen_refs": [],
+    "domain_cells": {
+      "J701": 4,
+      "NRF_DEBUG": 14,
+      "U901": 8
+    },
+    "domain_empty_refs": [],
+    "max_seconds": 3,
+    "all_other_entries_retained": true,
+    "scope": "Necessary geometric relaxation only: named entries plus all original fixed/excluded areas. No other moving parts or functional constraints. Feasibility cannot establish full-board fit.",
+    "symmetry_classes": [],
+    "interval_encoding": "option-selected variable rectangles",
+    "fixed_interval_rectangles": 23,
+    "interval_rectangles": 34,
+    "status": "OPTIMAL",
+    "solver_run": true,
+    "wall_seconds": 0.023348398000000003,
+    "conflicts": 0,
+    "branches": 148,
+    "booleans": 77,
+    "model_stats": "satisfaction model '': (model_fingerprint: 0xda127f50c00266e3)\n#Variables: 131 (87 primary variables)\n  - 11 Booleans in [0,1]\n  - 3 in [0,3]\n  - 2 in [0,2000]\n  - 4 in [0,2500]\n  - 8 in [0,5000]\n  - 2 in [0,6754]\n  - 2 in [2000,20354]\n  - 12 in [2000,39000]\n  - 1 in [2000,41000]\n  - 2 in [2000,41500]\n  - 4 in [2000,44000]\n  - 12 in [2000,45000]\n  - 1 in [2000,45754]\n  - 1 in [2000,47000]\n  - 2 in [2000,47500]\n  - 4 in [2000,50000]\n  - 1 in [2000,51754]\n  - 2 in [3554,43054]\n  - 4 in [3554,45554]\n  - 2 in [3554,49054]\n  - 4 in [3554,51554]\n  - 1 in [4000,59354]\n  - 1 in [4000,65354]\n  - 2 in [4054,6554]\n  - 1 in [6054,45554]\n  - 1 in [6054,51554]\n  - 2 in [6754,20354]\n  - 1 in [8754,59354]\n  - 1 in [8754,65354]\n  - 4 in [11704,12704]\n  - 2 in [13704,51704]\n  - 2 in [13704,57704]\n  - 29 constants in {0,1,1554} \n#kInterval: 68 (#enforced: 22) (#fixed: 46)\n#kLinear1: 22 (#enforced: 22)\n#kLinear2: 12\n#kLinear3: 44\n#kNoOverlap2D: 2 (#rectangles: 34, #optional: 11, #quadratic_areas: 5, #fixed_rectangles: 23)\n#kTable: 14",
+    "name": "camera_radio_debug",
+    "source_problem_sha256": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+    "placements": [
+      {
+        "ref": "U901",
+        "option": 2,
+        "x": 23000,
+        "y": 6054
+      },
+      {
+        "ref": "J701",
+        "option": 1,
+        "x": 35704,
+        "y": 4000
+      },
+      {
+        "ref": "NRF_DEBUG",
+        "option": 0,
+        "x": 23000,
+        "y": 2000
+      }
+    ]
+  }
+]

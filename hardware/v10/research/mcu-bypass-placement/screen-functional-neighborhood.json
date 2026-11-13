@@ -1,0 +1,109 @@
+{
+  "scope": "Screen against project-assumed proximity limits; not a physical/electrical test",
+  "baseline": "functional-neighborhood",
+  "board_sha256": "1e102dedf20119bae83174f7e62fd88c0f0a95d20ec9a9cbd79de0803ab21be6",
+  "rows": [
+    {
+      "from": "U201:20",
+      "to": "C202:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": false,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 7.207,
+      "passes": false
+    },
+    {
+      "from": "U201:46",
+      "to": "C203:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": false,
+      "actual_L1_mm": 50.066,
+      "passes": false
+    },
+    {
+      "from": "U201:55",
+      "to": "C204:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": false,
+      "actual_L1_mm": 58.466,
+      "passes": false
+    },
+    {
+      "from": "U201:56",
+      "to": "C205:1",
+      "net": "MCU_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": false,
+      "actual_L1_mm": 70.066,
+      "passes": false
+    },
+    {
+      "from": "U201:2",
+      "to": "C207:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 15.723,
+      "passes": false
+    },
+    {
+      "from": "U201:3",
+      "to": "C207:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 15.323,
+      "passes": false
+    },
+    {
+      "from": "U201:29",
+      "to": "C208:1",
+      "net": "MCU_VDD_SPI",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 33.88,
+      "passes": false
+    },
+    {
+      "from": "U201:2",
+      "to": "C206:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 6.836,
+      "passes": false
+    },
+    {
+      "from": "U201:3",
+      "to": "C206:1",
+      "net": "MCU_RF_3V3",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "both_inside": true,
+      "actual_L1_mm": 7.236,
+      "passes": false
+    }
+  ],
+  "pass_count": 0,
+  "total_pairs": 9,
+  "full_fit_proven": false
+}

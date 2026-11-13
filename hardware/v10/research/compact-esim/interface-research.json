@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-04",
+  "scope": "Public source interface screen; no new eSIM circuit or operating subscription",
+  "ST4SIM300M": {
+    "source": "https://community.st.com/interface-and-connectivity-ics-52/are-st4sim-300m-with-bootstrap-profiles-available-165991",
+    "source_date": "2026-06-12",
+    "author": "ST employee Benjamin BARATTE",
+    "order_code": "ST4SI3M004600HFW",
+    "package": "MFF2, not WLCSP",
+    "preloaded_profile": false,
+    "requires": "Configured eIM and alternative Internet connection to download profile",
+    "Q4_2026_statement": "Forecast only; current delivery/profile availability not verified"
+  },
+  "OC1230": {
+    "source": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-oc1230-datasheet-en.pdf",
+    "revision": "Rev1.2 2025-06-24",
+    "pages_1based": [
+      29,
+      30,
+      33
+    ],
+    "operating_VDD_V": [
+      1.08,
+      1.98
+    ],
+    "absolute_max_VDD_V": 2.5,
+    "product_page": "https://www.infineon.com/part/OC1230",
+    "product_package_reference": "SG-XFWLB-16-1",
+    "datasheet_package_reference": "SG-XFWLB-16-5",
+    "package_revision_reconciled": false,
+    "direct_drop_in": false,
+    "reason": "Existing modem interface supports 1.8/3V. Need a guaranteed 1.8V activation/recovery/signalling design and consumer SGP.22 lifecycle before substitution; configuring AT commands after power-up is not proof."
+  },
+  "source_read_method": "Web text; rendered diagrams not visually verified; local ST downloads timed out/failed and Infineon download was empty",
+  "physical_pin_orientation_verified": false,
+  "active_circuit_changed": false,
+  "operator_profile_qualified": false,
+  "Turkey_IMEI_qualified": false,
+  "next_placement_study": "../esim-mff2-placement"
+}

@@ -1,0 +1,80 @@
+Pinout, pin description and alternate functions                                                                                                          STM32U575xx
+
+
+                                                         Figure 13. WLCSP90_SMPS ballout
+
+                            1             3                5             7             9             11               13               15                17
+                                   2              4               6              8            10              12              14                16               18
+
+
+                 A         VDD            PC11            PD2            PG10          PG14          VDDIO2             PB6            PB9               VDD11
+
+
+
+
+                 B                  VSS           PC12            PD5           PG12           VSS             PB7               PB8            VSS              VDD
+
+
+
+
+                 C        VDDUSB          PA14            PD0            PG9           PG13           PB4            PH3-BOOT0         PE3               VBAT
+
+
+
+
+                 D                 PA12           PA13            PD1            PD4           PB3             PB5               PE4            PE6
+                                                                                                                                                              PC14-OSC32
+                                                                                                                                                                  _IN
+
+
+
+
+                 E         PA10           PA11            PA15           PC10          PG11           PA9               PE5            PC13
+                                                                                                                                                         PC15-
+                                                                                                                                                       OSC32_OUT
+
+
+
+
+                                                                                                                                              PH1-OSC_
+                 F                  PC8           PC7             PC9            PA8           PA6             PC2               PC0
+                                                                                                                                                OUT
+                                                                                                                                                              PH0-OSC_IN
+
+
+
+
+                 G         PD14           PD15            PB15           PC6           PC5            PA0              PC3             PC1               NRST
+
+
+
+
+                 H                 PB13           PB14            PB10           PE7           PA3             PA5               PA4           VREF+             VSSA
+
+
+
+
+                                                           VSS
+                 J         VDD            VSS
+                                                          SMPS
+                                                                         PE10          PE8            PB1               PA1            PA2               VDDA
+
+
+
+
+                                                  VDD             VLX
+                 K                VDD11
+                                                 SMPS            SMPS
+                                                                                PE9           PB2             PB0             PA7              VDD               VSS
+
+
+
+
+                                                                                                                                                                        MSv62645V2
+
+            1. The above figure shows the package top view.
+
+
+
+
+94/346                                                           DS13737 Rev 10

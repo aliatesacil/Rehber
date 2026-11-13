@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-window-interlock/rehber-camera-window-interlock.kicad_sch</source>
+    <date>2026-10-25T16:07:46+0300</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/">
+      <title_block>
+        <title>REHBER / power-uart / DRAFT</title>
+        <company/>
+        <rev>0.10-electrical</rev>
+        <date/>
+        <source>power-uart.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/" tstamps="/">
+      <title_block>
+        <title>REHBER camera bridge power/UART - STANDALONE DRAFT</title>
+        <company/>
+        <rev>0.1</rev>
+        <date/>
+        <source>rehber-camera-window-interlock.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1701">
+      <value>4.7u</value>
+      <footprint>BridgePower:TDK_C1005_4u7_10V_REVIEW</footprint>
+      <fields>
+        <field name="MPN">C1005X5R1A475K050BC</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TDK_C1005_4u7_10V_REVIEW</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="C" description=""/>
+      <property name="MPN" value="C1005X5R1A475K050BC"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>f936f2fb-03b8-5040-ae17-d88b8565e818</tstamps>
+    </comp>
+    <comp ref="C1702">
+      <value>4.7u</value>
+      <footprint>BridgePower:TDK_C1005_4u7_10V_REVIEW</footprint>
+      <fields>
+        <field name="MPN">C1005X5R1A475K050BC</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TDK_C1005_4u7_10V_REVIEW</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="C" description=""/>
+      <property name="MPN" value="C1005X5R1A475K050BC"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>1be9cdd8-9404-5f90-9ede-a751fe18a8d5</tstamps>
+    </comp>
+    <comp ref="C1703">
+      <value>100n</value>
+      <footprint>BridgePower:TDK_C0603_0201_REVIEW</footprint>
+      <fields>
+        <field name="MPN">C0603X5R1A104K030BC</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TDK_C0603_0201_REVIEW</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="C" description=""/>
+      <property name="MPN" value="C0603X5R1A104K030BC"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>c652a7cb-adee-5735-911e-47065ab306a4</tstamps>
+    </comp>
+    <comp ref="C1704">
+      <value>100n</value>
+      <footprint>BridgePower:TDK_C0603_0201_REVIEW</footprint>
+      <fields>
+        <field name="MPN">C0603X5R1A104K030BC</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TDK_C0603_0201_REVIEW</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="C" description=""/>
+      <property name="MPN" value="C0603X5R1A104K030BC"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>5139fa05-2d29-5459-8fac-33e77bf31c6a</tstamps>
+    </comp>
+    <comp ref="C1705">
+      <value>100n / monitor</value>
+      <footprint>BridgePower:TDK_C0603_0201_REVIEW</footprint>
+      <fields>
+        <field name="MPN">C0603X5R1A104K030BC</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TDK_C0603_0201_REVIEW</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="C" description=""/>
+      <property name="MPN" value="C0603X5R1A104K030BC"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>3a5d3568-d908-524c-b1fe-1b7c458b7076</tstamps>
+    </comp>
+    <comp ref="J1701">
+      <value>HOST interface reservation</value>
+      <footprint>BridgePower:INTERFACE_8PAD_UNQUALIFIED</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:INTERFACE_8PAD_UNQUALIFIED</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="PORT8" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>73a927d4-1f44-5a0a-a895-550544783e63</tstamps>
+    </comp>
+    <comp ref="J1702">
+      <value>MOVING interface reservation</value>
+      <footprint>BridgePower:INTERFACE_4PAD_UNQUALIFIED</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:INTERFACE_4PAD_UNQUALIFIED</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="PORT4" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>aa83eae4-0de0-58a7-87b3-0e41e59b4276</tstamps>
+    </comp>
+    <comp ref="R1701">
+      <value>100k</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>284e5be8-b3de-56c9-b4b8-9eb74538280f</tstamps>
+    </comp>
+    <comp ref="R1703">
+      <value>33R</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW020133R0FKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW020133R0FKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>f4cbd30f-4d27-586d-a965-cbc003b41807</tstamps>
+    </comp>
+    <comp ref="R1704">
+      <value>33R</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW020133R0FKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW020133R0FKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>90cc350d-f622-5fc5-9152-b94384a2afc3</tstamps>
+    </comp>
+    <comp ref="R1705">
+      <value>100k</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>218a43cb-0f06-5458-ba75-1737a5eccdf7</tstamps>
+    </comp>
+    <comp ref="R1706">
+      <value>100k</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>4df6f1d4-4d40-5c29-a997-7d5b2669f8af</tstamps>
+    </comp>
+    <comp ref="R1707">
+      <value>100k</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>0b9dfe68-1aa1-5bd3-868a-81d5e376b398</tstamps>
+    </comp>
+    <comp ref="R1708">
+      <value>100k</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>21a2c4dd-42c4-53a4-91bb-45ff680a5c53</tstamps>
+    </comp>
+    <comp ref="R1709">
+      <value>2.21k 1% / provisional ILIM</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW02012K21FKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW02012K21FKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>ee23c3ef-5b08-5898-9984-5cbad9fa7290</tstamps>
+    </comp>
+    <comp ref="R1710">
+      <value>100k / fault pullup</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>952e856d-e27e-584a-b43a-638df26ed7a6</tstamps>
+    </comp>
+    <comp ref="R1711">
+      <value>100k / READY pullup</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW0201100KFKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW0201100KFKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>3380d207-df4a-5d74-be3a-97a27e6a6875</tstamps>
+    </comp>
+    <comp ref="R1712">
+      <value>1k / provisional MR pulldown</value>
+      <footprint>BridgePower:Vishay_CRCW0201</footprint>
+      <fields>
+        <field name="MPN">CRCW02011K00FKED</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:Vishay_CRCW0201</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="R" description=""/>
+      <property name="MPN" value="CRCW02011K00FKED"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>becdb9c2-adf7-52c5-8207-5af3441c51f7</tstamps>
+    </comp>
+    <comp ref="U1701">
+      <value>TPS22950YBHR</value>
+      <footprint>BridgePower:TI_YBH0006C02_TPS22950_REVIEW</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps22950.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS22950YBHR</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TI_YBH0006C02_TPS22950_REVIEW</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps22950.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="SWITCH" description=""/>
+      <property name="MPN" value="TPS22950YBHR"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>2e4abbf9-636f-5bd9-bad4-b5bdbbccadb4</tstamps>
+    </comp>
+    <comp ref="U1702">
+      <value>TXU0202DTTR</value>
+      <footprint>BridgePower:TI_DTT0008A_TXU0202</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/txu0202.pdf</datasheet>
+      <fields>
+        <field name="MPN">TXU0202DTTR</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TI_DTT0008A_TXU0202</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0202.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="UART_ISO" description=""/>
+      <property name="MPN" value="TXU0202DTTR"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>3f2aa4d9-3764-5a43-b737-7e733475dc17</tstamps>
+    </comp>
+    <comp ref="U1703">
+      <value>TPS3703A5330DSER</value>
+      <footprint>BridgePower:TI_DSE0006A_TPS3703_SOURCE_REVIEW</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3703.pdf</datasheet>
+      <fields>
+        <field name="MPN">TPS3703A5330DSER</field>
+        <field name="Qualification">proposal;unrouted;interface and whole-body fit unqualified</field>
+        <field name="Footprint">BridgePower:TI_DSE0006A_TPS3703_SOURCE_REVIEW</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3703.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="BridgePower" part="MONITOR" description=""/>
+      <property name="MPN" value="TPS3703A5330DSER"/>
+      <property name="Qualification" value="proposal;unrouted;interface and whole-body fit unqualified"/>
+      <property name="Sheetname" value="Fixed power and UART proposal"/>
+      <property name="Sheetfile" value="power-uart.kicad_sch"/>
+      <sheetpath names="/Fixed power and UART proposal/" tstamps="/9353f1a7-5d4b-5ab6-b98c-9b0244754d09/"/>
+      <tstamps>b4ae3828-6f78-5c2f-9018-8ae4915eb3e3</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="BridgePower" part="C">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="MONITOR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MONITOR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SENSE" type="input"/>
+        <pin num="2" name="VDD" type="power_in"/>
+        <pin num="3" name="CT" type="passive"/>
+        <pin num="4" name="RESET_N" type="open_collector"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="MR_N" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="PORT4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PORT4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BRIDGE_3V3" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="BRIDGE_RX" type="passive"/>
+        <pin num="4" name="BRIDGE_TX" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="PORT8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PORT8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="MCU_3V3" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="HOST_TX" type="passive"/>
+        <pin num="4" name="HOST_RX" type="passive"/>
+        <pin num="5" name="POWER_EN" type="passive"/>
+        <pin num="6" name="IO_REQ" type="passive"/>
+        <pin num="7" name="FAULT_N" type="passive"/>
+        <pin num="8" name="IO_READY" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="R">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="SWITCH">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SWITCH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="ON" type="input"/>
+        <pin num="A2" name="FLT_N" type="open_collector"/>
+        <pin num="B1" name="VIN" type="power_in"/>
+        <pin num="B2" name="VOUT" type="power_out"/>
+        <pin num="C1" name="GND" type="power_in"/>
+        <pin num="C2" name="ILIM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="BridgePower" part="UART_ISO">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">UART_ISO</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B2" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCCA" type="power_in"/>
+        <pin num="4" name="A2Y" type="tri_state"/>
+        <pin num="5" name="A1" type="input"/>
+        <pin num="6" name="OE" type="input"/>
+        <pin num="7" name="VCCB" type="power_in"/>
+        <pin num="8" name="B1Y" type="tri_state"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="BridgePower">
+      <uri>/home/garipadam/Desktop/tübitak/hardware/v10/research/camera-window-interlock/BridgePower.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="BRIDGE_3V3" class="Default">
+      <node ref="C1702" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1704" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1702" pin="1" pinfunction="BRIDGE_3V3" pintype="passive"/>
+      <node ref="R1706" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1707" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1708" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1701" pin="B2" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U1702" pin="7" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U1703" pin="1" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="2" name="BRIDGE_FAULT_N" class="Default">
+      <node ref="J1701" pin="7" pinfunction="FAULT_N" pintype="passive"/>
+      <node ref="R1710" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1701" pin="A2" pinfunction="FLT_N" pintype="open_collector"/>
+    </net>
+    <net code="3" name="BRIDGE_ILIM" class="Default">
+      <node ref="R1709" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1701" pin="C2" pinfunction="ILIM" pintype="passive"/>
+    </net>
+    <net code="4" name="BRIDGE_IO_READY" class="Default">
+      <node ref="J1701" pin="8" pinfunction="IO_READY" pintype="passive"/>
+      <node ref="R1711" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1702" pin="6" pinfunction="OE" pintype="input"/>
+      <node ref="U1703" pin="4" pinfunction="RESET_N" pintype="open_collector"/>
+    </net>
+    <net code="5" name="BRIDGE_IO_REQUEST" class="Default">
+      <node ref="J1701" pin="6" pinfunction="IO_REQ" pintype="passive"/>
+      <node ref="R1712" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1703" pin="6" pinfunction="MR_N" pintype="input"/>
+    </net>
+    <net code="6" name="BRIDGE_POWER_EN" class="Default">
+      <node ref="J1701" pin="5" pinfunction="POWER_EN" pintype="passive"/>
+      <node ref="R1701" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1701" pin="A1" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="7" name="BRIDGE_UART_RX" class="Default">
+      <node ref="J1702" pin="3" pinfunction="BRIDGE_RX" pintype="passive"/>
+      <node ref="R1703" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1708" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="8" name="BRIDGE_UART_TX" class="Default">
+      <node ref="J1702" pin="4" pinfunction="BRIDGE_TX" pintype="passive"/>
+      <node ref="R1706" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1702" pin="1" pinfunction="B2" pintype="input"/>
+    </net>
+    <net code="9" name="GND" class="Default">
+      <node ref="C1701" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1702" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1703" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1704" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C1705" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J1701" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J1702" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="R1701" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1707" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1709" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1712" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1701" pin="C1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1702" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1703" pin="5" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="10" name="HOST_UART_RX" class="Default">
+      <node ref="J1701" pin="4" pinfunction="HOST_RX" pintype="passive"/>
+      <node ref="R1704" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1705" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="11" name="HOST_UART_TX" class="Default">
+      <node ref="J1701" pin="3" pinfunction="HOST_TX" pintype="passive"/>
+      <node ref="U1702" pin="5" pinfunction="A1" pintype="input"/>
+    </net>
+    <net code="12" name="MCU_3V3" class="Default">
+      <node ref="C1701" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1703" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C1705" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1701" pin="1" pinfunction="MCU_3V3" pintype="passive"/>
+      <node ref="R1705" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1710" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R1711" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1701" pin="B1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U1702" pin="3" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U1703" pin="2" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="13" name="UART_RX_RAW" class="Default">
+      <node ref="R1704" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1702" pin="4" pinfunction="A2Y" pintype="tri_state"/>
+    </net>
+    <net code="14" name="UART_TX_RAW" class="Default">
+      <node ref="R1703" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1702" pin="8" pinfunction="B1Y" pintype="tri_state"/>
+    </net>
+    <net code="15" name="unconnected-(U1703-CT-Pad3)" class="Default">
+      <node ref="U1703" pin="3" pinfunction="CT" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

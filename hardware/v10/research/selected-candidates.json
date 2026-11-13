@@ -1,0 +1,159 @@
+{
+  "date": "2026-10-02",
+  "body_target_mm": [
+    47,
+    41,
+    10.7
+  ],
+  "mass_limit_g": 60,
+  "selection_status": "engineering candidates, not qualified BOM",
+  "parts": [
+    {
+      "ref": "CAM",
+      "part": "Arducam M0031 OV2640",
+      "nominal_mm": [
+        21,
+        12.5,
+        5.85
+      ],
+      "design_allowance_mm": [
+        21,
+        12.5,
+        6.15
+      ],
+      "status": "Catalog module; height allowance +0.30 is an engineering assumption, not a published M0031 tolerance",
+      "source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html",
+      "open": [
+        "Complete module mechanical drawing and connector mating orientation; DVDD regulator mode",
+        "Connector position, bend radius and optical center",
+        "OCR focus/distance and text quality",
+        "Seeed PCN20250630-010 reports OV2640 production ended for its camera transition; confirm Arducam M0031 lifecycle and exact stock. OV3660 outline alternative in research/ov3660-camera is NOT an approved electrical replacement."
+      ],
+      "pinout_evidence": "hardware/v10/control/pin-map.json; Arducam OV2640 table links M0031 product; 8-bit uses D2..D9",
+      "additional_candidate_review": "hardware/v10/research/m5-a182-camera/README.md"
+    },
+    {
+      "ref": "BAT",
+      "part": "Grepow GRP6418027 270mAh 15C variant",
+      "nominal_mm": [
+        18,
+        27,
+        6.4
+      ],
+      "design_allowance_mm": [
+        19,
+        28,
+        7.1
+      ],
+      "nominal_voltage_V": 3.8,
+      "charge_voltage_V": 4.35,
+      "capacity_mAh": 270,
+      "c_rate": 15,
+      "catalog_current_A": 4.05,
+      "status": "Catalog candidate, NOT approved protected pack; allowance is not supplier-qualified",
+      "source": "https://www.batteryworkshop.com/battery/Grepow-Rectangular-shape-GRP6418027-270mAh-lithium-battery.html",
+      "open": [
+        "Maximum dimensions including tabs, PCM and NTC",
+        "Charge current and cutoff confirmation in signed cell specification",
+        "DC resistance, pulse sag, aging and swelling",
+        "Availability, MOQ and certifications"
+      ]
+    },
+    {
+      "ref": "HAPTIC",
+      "part": "Precision Microdrives 307-105",
+      "qty": 2,
+      "body_max_mm": [
+        7.1,
+        7.1,
+        2.15
+      ],
+      "design_allowance_mm": [
+        9.8,
+        7.1,
+        2.4
+      ],
+      "mass_each_g": 0.5,
+      "voltage_V": 3,
+      "max_running_mA": 80,
+      "max_start_mA": 85,
+      "status": "SAMPLING target specification; wire tab and adhesive added to reservation",
+      "source": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+      "open": [
+        "Production availability",
+        "Wire strain relief and overmoulding",
+        "Directional perception on wrist"
+      ]
+    },
+    {
+      "ref": "SPK",
+      "part": "Same Sky CMS-150803-088S-X8",
+      "nominal_mm": [
+        15,
+        8,
+        3
+      ],
+      "design_allowance_mm": [
+        15.2,
+        8.2,
+        4.05
+      ],
+      "mass_g": 1.5,
+      "impedance_ohm": 8,
+      "rated_W": 0.8,
+      "status": "Published speaker; conservative height includes 3.3 body plus 0.75 spring projection",
+      "source": "https://www.sameskydevices.com/product/resource/cms-150803-088s-x8.pdf",
+      "open": [
+        "Spring compression and contact pads",
+        "Front seal and acoustic cavity",
+        "SPL test uses 3.5 cc enclosure; wrist performance not established"
+      ]
+    },
+    {
+      "ref": "LTE",
+      "part": "Quectel EG800Q-EU",
+      "nominal_mm": [
+        15.8,
+        17.7,
+        2.4
+      ],
+      "supply_V": [
+        3.3,
+        4.3
+      ],
+      "supply_design_A": 2,
+      "status": "Public hardware guide V1.0 available; review against current revision before layout release",
+      "source": "https://quectel.com/content/uploads/2024/02/Quectel_EG800Q-EU_Hardware_Design_V1.0.pdf",
+      "open": [
+        "Current hardware/footprint revision",
+        "Dedicated regulated 3.8V rail for 4.35V battery",
+        "Turkey IMEI/eSIM provisioning and operator acceptance"
+      ]
+    },
+    {
+      "ref": "IOX",
+      "part": "TCA9539RTWR",
+      "nominal_mm": [
+        4,
+        4,
+        0.8
+      ],
+      "maximum_body_mm": [
+        4.15,
+        4.15,
+        0.8
+      ],
+      "courtyard_mm": [
+        5,
+        5
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tca9539.pdf",
+      "status": "17-part subsystem schematic and portable driver verified; not placed in mechanical model or complete PCB",
+      "open": [
+        "MCU integration and reset behavior",
+        "Peripheral domain isolation",
+        "Full placement and mass/power budget update"
+      ]
+    }
+  ]
+}

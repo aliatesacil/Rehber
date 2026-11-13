@@ -1,0 +1,41 @@
+{
+  "scope": "Partial assembly constraints, not full BOM height qualification",
+  "board_lower_z_mm": 2.6,
+  "floor_top_z_mm": 1.0,
+  "minimum_assumed_floor_gap_mm": 0.2,
+  "max_lower_assembled_height_mm": 1.4,
+  "hole_clearance_mm": 0.25,
+  "hole_clearance_source": "Existing joint-xy-review.kicad_pro board.design_settings.rules.min_hole_clearance; extra rectangular component reservation, not complete fixture envelope",
+  "height_constraints": [
+    {
+      "ref": "U202",
+      "part": "TPS3808G33DBVR",
+      "package_height_max_mm": 1.45,
+      "assumed_solder_allowance_mm": 0.15,
+      "assembled_allocation_mm": 1.6,
+      "allowed_sides": [
+        "F"
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "source_page_1based": 36,
+      "source_revision": "N"
+    },
+    {
+      "ref": "U501",
+      "part": "TPS7A0230PDBVR",
+      "package_height_max_mm": 1.45,
+      "assumed_solder_allowance_mm": 0.15,
+      "assembled_allocation_mm": 1.6,
+      "allowed_sides": [
+        "F"
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+      "source_page_1based": 45,
+      "source_revision": "C"
+    }
+  ],
+  "full_height_audit_complete": false,
+  "all_assembly_obstacles_reserved": false,
+  "fixture_pin_protrusion_qualified": false,
+  "active_board_changed": false
+}

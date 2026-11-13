@@ -1,0 +1,203 @@
+{
+  "scope": "Catalog family and conditional engineering screen; parsed PDF drawing not visually verified",
+  "family": "IADIY DCM3M120M7",
+  "order_variant_fully_resolved": false,
+  "logical_pin_matches": [
+    {
+      "pin": "1",
+      "signal": "NC",
+      "project_net": null
+    },
+    {
+      "pin": "2",
+      "signal": "AGND",
+      "project_net": "GND"
+    },
+    {
+      "pin": "3",
+      "signal": "SIO_D",
+      "project_net": "CAM_SDA_1V8"
+    },
+    {
+      "pin": "4",
+      "signal": "AVDD",
+      "project_net": "CAM_AVDD"
+    },
+    {
+      "pin": "5",
+      "signal": "SIO_C",
+      "project_net": "CAM_SCL_1V8"
+    },
+    {
+      "pin": "6",
+      "signal": "RESET",
+      "project_net": "CAM_RESET_N_1V8"
+    },
+    {
+      "pin": "7",
+      "signal": "VSYNC",
+      "project_net": "CAM_VSYNC_1V8"
+    },
+    {
+      "pin": "8",
+      "signal": "PWDN",
+      "project_net": "CAM_PWDN_1V8"
+    },
+    {
+      "pin": "9",
+      "signal": "HREF",
+      "project_net": "CAM_HREF_1V8"
+    },
+    {
+      "pin": "10",
+      "signal": "DVDD",
+      "project_net": "CAM_DVDD"
+    },
+    {
+      "pin": "11",
+      "signal": "DOVDD",
+      "project_net": "CAM_DOVDD"
+    },
+    {
+      "pin": "12",
+      "signal": "D7",
+      "project_net": "CAM_D7_1V8"
+    },
+    {
+      "pin": "13",
+      "signal": "MCLK",
+      "project_net": "CAM_XCLK_1V8"
+    },
+    {
+      "pin": "14",
+      "signal": "D6",
+      "project_net": "CAM_D6_1V8"
+    },
+    {
+      "pin": "15",
+      "signal": "GND",
+      "project_net": "GND"
+    },
+    {
+      "pin": "16",
+      "signal": "D5",
+      "project_net": "CAM_D5_1V8"
+    },
+    {
+      "pin": "17",
+      "signal": "PCLK",
+      "project_net": "CAM_PCLK_1V8"
+    },
+    {
+      "pin": "18",
+      "signal": "D4",
+      "project_net": "CAM_D4_1V8"
+    },
+    {
+      "pin": "19",
+      "signal": "D0",
+      "project_net": "CAM_D0_1V8"
+    },
+    {
+      "pin": "20",
+      "signal": "D3",
+      "project_net": "CAM_D3_1V8"
+    },
+    {
+      "pin": "21",
+      "signal": "D1",
+      "project_net": "CAM_D1_1V8"
+    },
+    {
+      "pin": "22",
+      "signal": "D2",
+      "project_net": "CAM_D2_1V8"
+    },
+    {
+      "pin": "23",
+      "signal": "NC",
+      "project_net": null
+    },
+    {
+      "pin": "24",
+      "signal": "NC",
+      "project_net": null
+    }
+  ],
+  "logical_pin_match_count": 24,
+  "physical_connector_qualified": false,
+  "internal_regulator_mode_qualified": false,
+  "io_voltage_qualified": false,
+  "active_hardware_changed": false,
+  "mechanical": {
+    "board_top_mm": 3.2,
+    "lid_underside_mm": 8.85,
+    "assumed_mount_mm": 0.2,
+    "proposed_clearance_mm": 0.3,
+    "requested_module_max_height_mm": 5.15,
+    "old_body_reservation_mm": 8.7,
+    "conservative_new_body_reservation_mm": 9.1,
+    "assumed_body_tolerance_mm": 0.1,
+    "assumed_xy_mount_each_side_mm": 0.25,
+    "old_body_reservation_reusable": false,
+    "supplier_height_accepted": false,
+    "actual_fit_proven": false
+  },
+  "optical_model": {
+    "diagonal_fov_deg": 80.0,
+    "horizontal_fov_deg": 67.74532070058196,
+    "vertical_fov_deg": 53.44683236884338,
+    "cases": [
+      {
+        "distance_mm": 100,
+        "field_width_mm": 134.25594098836478,
+        "example_3mm_feature_pixels_at_1600": 35.752607777826306
+      },
+      {
+        "distance_mm": 150,
+        "field_width_mm": 201.3839114825472,
+        "example_3mm_feature_pixels_at_1600": 23.835071851884198
+      },
+      {
+        "distance_mm": 200,
+        "field_width_mm": 268.51188197672957,
+        "example_3mm_feature_pixels_at_1600": 17.876303888913153
+      },
+      {
+        "distance_mm": 250,
+        "field_width_mm": 335.639852470912,
+        "example_3mm_feature_pixels_at_1600": 14.30104311113052
+      }
+    ],
+    "focus_or_OCR_test": false,
+    "scope": "Pinhole 4:3 assumption; no crop, distortion, focus, motion or window effects"
+  },
+  "firmware": {
+    "default_model": 2640,
+    "experimental_model": 3660,
+    "experimental_core_mV": 1500,
+    "profile_sources_match_host_report": true,
+    "module_qualified": false
+  },
+  "source_sha256": {
+    "firmware/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
+    "firmware/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
+    "firmware/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
+    "firmware/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
+    "firmware/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
+    "firmware/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
+    "tests/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
+    "tests/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
+    "tests/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
+    "tests/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3",
+    "hardware/v10/research/iadiy-camera/source.json": "69c83483286b5e8351650bd3410c178811d7a87ab575e2175e7b1ea87307d8cb",
+    "hardware/v10/research/ov3660-camera/source.json": "446050e93c7aaf4a79c4eb2225acf76a13f42f4c8913017628525b369fb6ae7b",
+    "hardware/v10/electrical/design.json": "23fe6eb32d8268682f194c6be8684c485aba63a1a6159e0aaf00da70f014c03c",
+    "mechanical/v11/reports/feasibility.json": "a647fa24849072413fda0021da54223dc84f86360c4c95d10ede9ab14ac19296",
+    "hardware/v10/electrical/rehber-v10-electrical.kicad_pcb": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+    "hardware/v10/research/power-groups-refined/joint-placement/joint-xy-review.kicad_pcb": "8a438a750428f07b809e56097610244b29ac2968d7f6274f2db6160da58fbb5c"
+  },
+  "candidate_approved": false,
+  "full_fit_proven": false,
+  "physical_test": false
+}

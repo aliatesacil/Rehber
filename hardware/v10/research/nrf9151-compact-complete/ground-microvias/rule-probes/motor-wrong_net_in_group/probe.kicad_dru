@@ -1,0 +1,6 @@
+(version 1)
+# Only these three local GND microvias; no pad/track/hole spacing relaxation.
+(rule "Local ground microvia rings"
+ (condition "A.isMicroVia() && A.NetName == 'GND' && A.memberOfGroup('LOCAL_GND_HDI')")
+ (constraint annular_width (min 0.075mm))
+ (constraint via_diameter (min 0.25mm)))

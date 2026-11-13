@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import hashlib,json,shutil,zipfile
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/servo-camera-circuit';v=json.loads((O/'validation.json').read_text());files={R/n for n in v['source_sha256']}|{O/'validation.json'}
+mutable={'README.md','docs/V11.md','release/v10/completion-audit.json'}
+for rel,h in v['source_sha256'].items():assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==h,rel
+for ver,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v0.10-47x41x10p7-yerlesim.zip')]:
+ dest=R/'release'/name;temp=Path('/tmp')/(name+'.servo-circuit.tmp');shutil.copyfile(dest,temp)
+ with zipfile.ZipFile(temp,'a',zipfile.ZIP_DEFLATED)as z:
+  assert len(z.namelist())==len(set(z.namelist()))
+  # Replace only mutable central-directory doc entries; retain prior compressed data.
+  z.filelist=[a for a in z.filelist if a.filename not in mutable]
+  for a in mutable:z.NameToInfo.pop(a,None)
+  for f in sorted(files|{R/n for n in mutable}):
+   rel=f.relative_to(R).as_posix();assert not any(q in ['.env','.git','ConfigPrivate.h','local.properties']for q in f.relative_to(R).parts)
+   if rel in z.NameToInfo:assert z.read(rel)==f.read_bytes(),rel
+   else:z.write(f,rel)
+ with zipfile.ZipFile(temp)as z:
+  assert len(z.namelist())==len(set(z.namelist()))
+  for f in files|{R/n for n in mutable}:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
+ shutil.copyfile(temp,dest);temp.unlink();(R/'release'/(ver+'-SHA256SUMS')).write_text(hashlib.sha256(dest.read_bytes()).hexdigest()+'  '+name+'\n')
+ print(name,'native servo support evidence appended; full product incomplete.',flush=True)
+dest=R/'release/rehber-servo-devre-inceleme.zip'
+with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED)as z:
+ for f in sorted(files):
+  if f.is_relative_to(O)or f.is_relative_to(R/'firmware/mechanics/servo-circuit')or f.name in ['fetch_v12_servo_datasheets.py','build_v12_servo_circuit.py','check_v12_servo_circuit.py','localize_v12_servo_libraries.py','test_v12_servo_guard.py','validate_v12_servo_circuit.py','package_v12_servo_circuit.py','check_v12_servo_circuit_package.py']:z.write(f,f.relative_to(R).as_posix())
+print('Focused electrical review package written, with local libraries; no external3D models.',flush=True)

@@ -1,0 +1,990 @@
+{
+  "scope": "241parts; U401 WLP6dB gain, both caps moved, R402 removed; compensated firmware required",
+  "changed_native_refs": [
+    "U401",
+    "C402",
+    "C401"
+  ],
+  "unchanged_native_refs": 238,
+  "removed_native_refs": [
+    "R402"
+  ],
+  "changed_schematic_sheets": [
+    "audio_speech.kicad_sch"
+  ],
+  "old_group_area_mm2": 14.853316,
+  "new_group_area_mm2": 13.997016,
+  "old_independent_reserved_area_mm2": 22.511004,
+  "group_options": [
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1687,
+              1107
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              2087,
+              1107
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              2487,
+              1107
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1687,
+              1507
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              2087,
+              1507
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              2487,
+              1507
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1687,
+              1907
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              2087,
+              1907
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              2487,
+              1907
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          213.4,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              487,
+              1027
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              487,
+              1987
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          216.8,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              3887,
+              732
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              3887,
+              2282
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1107,
+              2957
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              1107,
+              2557
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              1107,
+              2157
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1507,
+              2957
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              1507,
+              2557
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              1507,
+              2157
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1907,
+              2957
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              1907,
+              2557
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              1907,
+              2157
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          215.0,
+          191.6
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              1027,
+              4157
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              1987,
+              4157
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          215.0,
+          188.2
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              732,
+              757
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              2282,
+              757
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              2957,
+              1907
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              2557,
+              1907
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              2157,
+              1907
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              2957,
+              1507
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              2557,
+              1507
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              2157,
+              1507
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              2957,
+              1107
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              2557,
+              1107
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              2157,
+              1107
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          216.6,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              4157,
+              1987
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              4157,
+              1027
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          213.2,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              757,
+              2282
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              757,
+              732
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1907,
+              1687
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              1907,
+              2087
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              1907,
+              2487
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1507,
+              1687
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              1507,
+              2087
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              1507,
+              2487
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1107,
+              1687
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              1107,
+              2087
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              1107,
+              2487
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          215.0,
+          188.4
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              1987,
+              487
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              1027,
+              487
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          215.0,
+          191.8
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              2282,
+              3887
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              732,
+              3887
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              2957,
+              1107
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              2557,
+              1107
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              2157,
+              1107
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              2957,
+              1507
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              2557,
+              1507
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              2157,
+              1507
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              2957,
+              1907
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              2557,
+              1907
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              2157,
+              1907
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          216.6,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              4157,
+              1027
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              4157,
+              1987
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          213.2,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              757,
+              732
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              757,
+              2282
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": -90.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1107,
+              1687
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              1107,
+              2087
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              1107,
+              2487
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1507,
+              1687
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              1507,
+              2087
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              1507,
+              2487
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1907,
+              1687
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              1907,
+              2087
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              1907,
+              2487
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          215.0,
+          188.4
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              1027,
+              487
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              1987,
+              487
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          215.0,
+          191.8
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              732,
+              3887
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              2282,
+              3887
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 0.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1687,
+              1907
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              2087,
+              1907
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              2487,
+              1907
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1687,
+              1507
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              2087,
+              1507
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              2487,
+              1507
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1687,
+              1107
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              2087,
+              1107
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              2487,
+              1107
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          213.4,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              487,
+              1987
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              487,
+              1027
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          216.8,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              3887,
+              2282
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              3887,
+              732
+            ]
+          }
+        }
+      }
+    },
+    {
+      "U401": {
+        "position_mm": [
+          215.0,
+          190.0
+        ],
+        "angle_deg": 90.0,
+        "pads": {
+          "A1": {
+            "net": "AUDIO_SD",
+            "xy_um": [
+              1907,
+              2957
+            ]
+          },
+          "A2": {
+            "net": "SYS",
+            "xy_um": [
+              1907,
+              2557
+            ]
+          },
+          "A3": {
+            "net": "SPK_P",
+            "xy_um": [
+              1907,
+              2157
+            ]
+          },
+          "B1": {
+            "net": "AUDIO_DIN",
+            "xy_um": [
+              1507,
+              2957
+            ]
+          },
+          "B2": {
+            "net": "SYS",
+            "xy_um": [
+              1507,
+              2557
+            ]
+          },
+          "B3": {
+            "net": "SPK_N",
+            "xy_um": [
+              1507,
+              2157
+            ]
+          },
+          "C1": {
+            "net": "AUDIO_BCLK",
+            "xy_um": [
+              1107,
+              2957
+            ]
+          },
+          "C2": {
+            "net": "GND",
+            "xy_um": [
+              1107,
+              2557
+            ]
+          },
+          "C3": {
+            "net": "AUDIO_LRCLK",
+            "xy_um": [
+              1107,
+              2157
+            ]
+          }
+        }
+      },
+      "C402": {
+        "position_mm": [
+          215.0,
+          191.6
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              1987,
+              4157
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              1027,
+              4157
+            ]
+          }
+        }
+      },
+      "C401": {
+        "position_mm": [
+          215.0,
+          188.2
+        ],
+        "angle_deg": 180.0,
+        "pads": {
+          "1": {
+            "net": "SYS",
+            "xy_um": [
+              2282,
+              757
+            ]
+          },
+          "2": {
+            "net": "GND",
+            "xy_um": [
+              732,
+              757
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "hardware/v10/research/motor-dqn-candidate/rehber-pico1.kicad_pcb": "f8799bb64f7710a99575b6c69dfa050681c293bba3b09132f67aa09146940993",
+    "hardware/v10/research/motor-dqn-candidate/design.json": "6f4f2bd6077a78123817b9d4f3881b3637105fd11bbefb65b2a86197ea07c740",
+    "hardware/v10/research/motor-dqn-candidate/whole-board-cp/problem.json": "444efe41f4884b6a9a103fe9192be1b266582ac56bca851417b28ac4da6a11da",
+    "hardware/v10/research/motor-dqn-candidate/haptic_motors.kicad_sch": "cc6d15fc0c1037e0f7a25b2858b426f5354b573a34c92b46ae9b5e03795d5625",
+    "hardware/v10/research/audio-wlp-candidate/sources/max98357-reference.pdf": "abac92d3522a204f093c911257c0e0ffa958d8f8acc1da3103a291d0403e8cd9",
+    "scripts/build_v11_audio_wlp_candidate.py": "962b2e5bfefdf4ff4273f6f52bdc72b58b0d0b31261a99f4f7e6d5a67bccde48"
+  },
+  "full_fit_proven": false,
+  "physical_test": false
+}

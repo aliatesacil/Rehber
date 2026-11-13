@@ -1,0 +1,37 @@
+47 × 41 × 9,85 mm — TAM YERLEŞİM ARAŞTIRMASI
+7 Ekim 2026 çalışma kaydı
+
+Somut ilerleme
+Mevcut nRF9151, Molex kamera soketi, sağ motor lehim bağlantısı, STOP ve radyo/besleme elemanlarından oluşan 12 parçalık alt küme, mevcut bütün kuralları korunarak yerleştirildi. Radyo modülü 90° döndürülür; C903 (47 µF) ve C904 (10 µF) alt kenara gelir. C905 sol kenardadır. Motor bağlantısının mevcut bölgesi değişmedi. Hiçbir kondansatör küçültülmedi, gerilim/kapasitans düşürülmedi veya bileşen boşluğu kaldırılmadı.
+
+radio-bulk-diagnostic.kicad_pcb gerçek 12 footprint'i içerir. Native KiCad geri okumasında 170 numaralı bakır ped/ağ, 12 footprint alanı ve sekiz pin mesafesi kontrol edildi. Bu dosya ayrı bir tanı kartıdır; 226 parça eksiktir ve yolları yoktur. Üstündeki not da bunu açıkça belirtir. Önceki bütün 238 parçalı ana devre molex-camera-candidate/rehber-molex-camera.kicad_pro içinde değişmeden korunur: 771 bağlı pin/ağ, 785 bağlı bakır ped/ağ, ERC 0; henüz 499 bağlantısız öğe ve 185 DRC bulgusu vardır.
+
+Tam sığma hâlâ doğrulanmadı
+Model 185 yerleşim girdisinde 238 fiziksel parça içerir. 88 zorunlu girdi bütün 50 pin yakınlığı ve yedi asgari ayırma kuralını taşır. Diğer 97 bağımsız R/C girdisi 152,231 mm² kaplar. Sabit engeller çıkarıldıktan sonra iki yüzde toplam 1547,846 mm² kalır; hareketli parçalar ve karşı yüz rezervleri toplam 1404,444 mm², yani bunun %90,735'ini kullanır. Bu alan hesabı yerleşim, bakır yol/via, anten, tam kamera kablosu veya yükseklik kanıtı değildir.
+
+Yeni 12 parçalık çözümden başlayan 88 girdilik serbest arama 120 saniyede UNKNOWN; aynı yönleri koruyan, konumları serbest ve ek mantıksal çıkarımlı 88 girdilik arama 90 saniyede UNKNOWN kaldı. Bütün radyo grubunun 26 girdilik serbest araması da 90 saniyede UNKNOWN kaldı. UNKNOWN, sürede sonuç bulunmadığı anlamına gelir; ne sığdığı ne de olanaksız olduğu sonucunu verir. RF26 alt kümesi M502 motor bağlantısını içermez; tam model veya 12 parçalık modelle karıştırılmamalıdır.
+
+Nasıl bulundu ve ne elendi
+Birbirine yakın kalması gereken pinler, parçanın modülün hangi kenarında bulunabileceğini sınırlar. Bu mevcut L1 mesafe ve çakışmama kurallarından türetilmiş, ek fiziksel kısıtlama getirmeyen çıkarımlar çözücüye eklendi. 12 parçalık model için 24, RF26 için 32 çıkarım bağımsız alt sınır tablolarıyla kontrol edildi. Özgün yön indeksleri, pin ofsetleri ve parça kutuları değişmedi. Modül yönü 1 / kamera yönü 1 dalı yaklaşık 0,12 saniyede geçerli çözüm verdi. İlk iki başarısız yön dalı bütün mimarinin olanaksızlığı sayılmadı.
+
+Önceki 11 parçalık düzen, C903'ü içermiyordu. O belirli düzende 1,892 mm kanal C903'ün 2,014 mm rezervine dar gelir. Aynı parçanın azami gövdesi ve mevcut paylarla en iyimser alt sınır 2,004 mm'dir; daraltmak o düzeni kurtarmaz. Bu engel tüm yönler için geçerli değildir: yeni 12 parçalık çözüm C903'ü başka kenara yerleştirir. Bileşen araştırması component-leads.json/txt içindedir.
+
+İki seçilmiş sabit modül/soket yerleşimi ayrıca elendi. Pil sınırına sıfır yaslanan bir yön, GPIO besleme kondansatörlerini yakınlık sınırının dışında bırakır. Sağa yaslanan başka bir yön, motor lehim bölgesini karşı yüz rezerviyle kapatır. Bu sonuçlar yalnız seçilen sabit konumlar içindir. Sağ motor bağlantısını aşağı alan, koşullu kablo alanı eklenmiş ayrı varyant da araştırıldı; sabit aday elendi, serbest radyo araması UNKNOWN kaldı. Bu varyant uygulanmadı ve kablo çapı/bükülme/yükseklik açısından doğrulanmadı. Orijinal motor bölgesini koruyan 12 parçalık çözüm esas alınır.
+
+Kamera ve eSIM
+camera-contract.txt üreticiye sunulabilecek bir taslak taleptir; gönderilmedi. Molex 5034802400 için FPC temas, kalınlık, takviye ve yön koşulları; 24 pinin mevcut net eşlemesi; 1,8 V IO/1,5 V çekirdek/2,8 V analog talepleri ve 5,15 mm yerel yükseklik tavanı açıkça yazıldı. Son değer bir tolerans/montaj varsayımıdır, üretici onayı değildir. Kesin kamera/lens kodu, gerçek FPC yönü, odak, akımlar ve tüm kablo güzergâhı henüz doğrulanmadı. IADIY sayfa/çizim farkları çözülmeden genel OV3660 çizimi gerçek modül kabul edilmez.
+
+Infineon OC1230 3×3 mm eUICC bir küçültme araştırma adayıdır. Kesin 1010/1015 sipariş-konfigürasyon eşlemesi, pin/land geometrisi, azami besleme yükü, LPA/modem profili ve operatör kabulü açık. Aktif MFF2 devresi değiştirilmedi. 21 mm² yalnız nominal gövde alanı farkıdır; uygulanmış PCB kazancı değildir. Çalışan Türkiye hattı, IMEI kabulü veya her operatörle uyum iddiası yoktur.
+
+Dosyalar ve tekrar kontrol
+- reports/investigate-radio-module1-camera1.json: özgün 12 parçalık çözüm ve bağımsız geometrik denetim.
+- reports/investigate-radio-side-proof.json: 24 çıkarımın kanıtı.
+- reports/investigate-radio-full26-side-proof.json: RF26 için 32 çıkarım.
+- reports/native-diagnostic-check.json: gerçek KiCad ped, alan ve mesafeleri.
+- preview/radio-bulk.png: aynı ölçekli iki yüz görünüşü; arka yüz üstten izdüşümdür.
+- validation.json: eski kanıtların korunması ve bu çalışmanın kaynak SHA256 kayıtları.
+
+KiCad kontrolleri: source scripts/env.sh; ardından pcbnew ve OR-Tools içeren Python ile scripts/build_v11_packing_diagnostic.py ve scripts/validate_v11_full_packing.py çalıştırılır. Yerel örnek ortam /tmp/rehber-packing-solver/bin/python kullanır (OR-Tools 9.14.6206). Önizleme aynı Python ile scripts/preview_v11_packing.py üzerinden CairoSVG kullanır. Solver raporları süre sınırına tabidir; UNKNOWN tekrarında aynı çalışma süresi veya davranış garanti edilmez.
+
+Üretim durumu
+47×41×9,85 mm dış zarf, tek geniş asimetrik kordon ve toka dahil ≤60 g hedefi korunur. Tam PCB yerleşimi/yollar, bütün anten ve kablolar, hücre/pil paketi, düşme/sızdırmazlık, giyme dengesi, fiziksel kamera/GPS/eSIM/ses ve ölçülmüş pil ömrü açık. Bu tur firmware'i veya APK'yı değiştirmedi. Önceki derlenmiş iki MCU yazılımı ve 80/240 MHz bekleme politikası korundu; gerçek düşük güç uykusu veya fiziksel çalışma iddiası yoktur.

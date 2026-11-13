@@ -1,0 +1,93 @@
+{
+  "status": "EIGHT_PIN_HOST_REASSIGNMENT_CANDIDATE_NOT_ROUTED_OR_FULL_FIT",
+  "MCU": "U201",
+  "pins": [
+    {
+      "old_net": "CAM_D5",
+      "ball": "A13",
+      "GPIO": "PB6",
+      "net": "HOST_UART_TX",
+      "function": "USART1_TX_AF7"
+    },
+    {
+      "old_net": "CAM_VSYNC",
+      "ball": "B12",
+      "GPIO": "PB7",
+      "net": "HOST_UART_RX",
+      "function": "USART1_RX_AF7"
+    },
+    {
+      "old_net": "CAM_D0",
+      "ball": "G7",
+      "GPIO": "PC6",
+      "net": "BRIDGE_POWER_EN",
+      "function": "GPIO_OUTPUT_DEFAULT_LOW"
+    },
+    {
+      "old_net": "CAM_D1",
+      "ball": "F4",
+      "GPIO": "PC7",
+      "net": "BRIDGE_IO_REQUEST",
+      "function": "GPIO_OUTPUT_DEFAULT_LOW"
+    },
+    {
+      "old_net": "CAM_D2",
+      "ball": "F2",
+      "GPIO": "PC8",
+      "net": "BRIDGE_FAULT_N",
+      "function": "GPIO_INPUT"
+    },
+    {
+      "old_net": "CAM_D3",
+      "ball": "F6",
+      "GPIO": "PC9",
+      "net": "BRIDGE_IO_READY",
+      "function": "GPIO_INPUT"
+    },
+    {
+      "old_net": "CAM_HREF",
+      "ball": "H14",
+      "GPIO": "PA4",
+      "net": "BRIDGE_VOLTAGE_SENSE",
+      "function": "ADC1_IN9"
+    },
+    {
+      "old_net": "CAM_PCLK",
+      "ball": "F10",
+      "GPIO": "PA6",
+      "net": "HOST_VOLTAGE_SENSE",
+      "function": "ADC1_IN11"
+    }
+  ],
+  "new_refs": [
+    "C1701",
+    "C1702",
+    "C1703",
+    "C1704",
+    "C1705",
+    "C1721",
+    "C1722",
+    "J1702",
+    "R1701",
+    "R1703",
+    "R1704",
+    "R1705",
+    "R1706",
+    "R1707",
+    "R1708",
+    "R1709",
+    "R1710",
+    "R1711",
+    "R1712",
+    "R1721",
+    "R1722",
+    "R1723",
+    "R1724",
+    "U1701",
+    "U1702",
+    "U1703"
+  ],
+  "legacy_camera46_retained": true,
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "native_kicad_version": "9.0.2",
+  "cases": [
+    {
+      "name": "U201_limit",
+      "gap_mm": 0.15,
+      "expected_clearance_error": false,
+      "observed": []
+    },
+    {
+      "name": "U201_under",
+      "gap_mm": 0.13,
+      "expected_clearance_error": true,
+      "observed": [
+        {
+          "description": "Clearance violation (rule 'U201 internal SiP pads - conditional0.15mm process' clearance 0.1500 mm; actual 0.1300 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [TEST0] of U201 on F.Cu",
+              "pos": {
+                "x": 8.0,
+                "y": 10.0
+              },
+              "uuid": "8f0b1502-2e54-4de8-bbb4-199a2c45e258"
+            },
+            {
+              "description": "Pad 2 [TEST1] of U201 on F.Cu",
+              "pos": {
+                "x": 9.13,
+                "y": 10.0
+              },
+              "uuid": "766d3fb5-87da-46f1-8807-8ecfddabe97e"
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ]
+    },
+    {
+      "name": "U2_nominal",
+      "gap_mm": 0.17,
+      "expected_clearance_error": false,
+      "observed": []
+    },
+    {
+      "name": "U2_under",
+      "gap_mm": 0.14,
+      "expected_clearance_error": true,
+      "observed": [
+        {
+          "description": "Clearance violation (rule 'U2 internal YFF pads - conditional0.15mm process' clearance 0.1500 mm; actual 0.1400 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [TEST0] of U2 on F.Cu",
+              "pos": {
+                "x": 8.0,
+                "y": 10.0
+              },
+              "uuid": "18e86930-b95e-41c9-98dc-acb79ea71f1c"
+            },
+            {
+              "description": "Pad 2 [TEST1] of U2 on F.Cu",
+              "pos": {
+                "x": 9.14,
+                "y": 10.0
+              },
+              "uuid": "be434ec2-c884-4935-ac92-1613462ad219"
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ]
+    },
+    {
+      "name": "other_footprint",
+      "gap_mm": 0.17,
+      "expected_clearance_error": true,
+      "observed": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1700 mm)",
+          "items": [
+            {
+              "description": "Pad 2 [TEST1] of J999 on F.Cu",
+              "pos": {
+                "x": 9.17,
+                "y": 10.0
+              },
+              "uuid": "f6cfbf14-1933-44aa-9bb9-8e21e8e451da"
+            },
+            {
+              "description": "Pad 1 [TEST0] of U201 on F.Cu",
+              "pos": {
+                "x": 8.0,
+                "y": 10.0
+              },
+              "uuid": "3c7e1298-86d3-4504-803e-a668a1a48200"
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ]
+    },
+    {
+      "name": "track",
+      "gap_mm": 0.17,
+      "expected_clearance_error": true,
+      "observed": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1700 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [TEST0] of U201 on F.Cu",
+              "pos": {
+                "x": 8.0,
+                "y": 10.0
+              },
+              "uuid": "cf548d31-20a9-4ae2-bc0d-862ef0af5ba4"
+            },
+            {
+              "description": "Track [TEST1] on F.Cu, length 1.0000 mm",
+              "pos": {
+                "x": 8.77,
+                "y": 9.5
+              },
+              "uuid": "f30aa5b0-16da-4d8d-8ae9-5ceffb1581b6"
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ]
+    },
+    {
+      "name": "edge",
+      "gap_mm": 0.4,
+      "expected_clearance_error": true,
+      "observed": [
+        {
+          "description": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4000 mm)",
+          "items": [
+            {
+              "description": "Segment on Edge.Cuts",
+              "pos": {
+                "x": 0.0,
+                "y": 20.0
+              },
+              "uuid": "397c2fbe-93e9-4634-b0dc-93dd843662e7"
+            },
+            {
+              "description": "Pad 1 [TEST0] of U201 on F.Cu",
+              "pos": {
+                "x": 0.9,
+                "y": 10.0
+              },
+              "uuid": "0304bed1-015f-4dd4-b422-d96c60a252e3"
+            }
+          ],
+          "severity": "error",
+          "type": "copper_edge_clearance"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "tests/placement/fine_pitch_rules.py": "97c35f876b5e7191da90fb727bcfa72470e8a5d476fe435837919749e30d6aa6",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/rehber-major-fine-pitch.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-edge-placement/fine-pitch-candidate/rehber-major-fine-pitch.kicad_dru": "14769ccfee29703a07c6cce2a50806857ef47a094a9c52c56e7d6a0b702afe6f",
+    "hardware/v10/research/nrf9151-edge-placement/core-fine-pitch-candidate/rehber-core-fine-pitch.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-edge-placement/core-fine-pitch-candidate/rehber-core-fine-pitch.kicad_dru": "14769ccfee29703a07c6cce2a50806857ef47a094a9c52c56e7d6a0b702afe6f"
+  }
+}

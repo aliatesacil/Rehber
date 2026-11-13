@@ -1,0 +1,47 @@
+Loading Zephyr module(s) (Zephyr base (cached)): sysbuild_default
+-- Cache files will be written to: /tmp/rehber-ncs-sdk/zephyr/.cache
+-- Found west (found suitable version "1.4.0", minimum required is "0.14.0")
+-- Board: rehber_nrf9151, qualifiers: nrf9151/ns
+Parsing /tmp/rehber-ncs-sdk/zephyr/share/sysbuild/Kconfig
+Loaded configuration '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/zephyr/.config'
+No change to configuration in '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/zephyr/.config'
+No change to Kconfig header in '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/_sysbuild/autoconf.h'
+-- 
+   ************************************
+   * Running CMake for RehberNrf91Nav *
+   ************************************
+
+Loading Zephyr default modules (Zephyr base (cached)).
+-- Application: /home/garipadam/Desktop/tübitak/firmware/nordic/RehberNrf91Nav
+-- CMake version: 3.31.10
+-- Cache files will be written to: /tmp/rehber-ncs-sdk/zephyr/.cache
+-- Zephyr version: 4.2.99 (/tmp/rehber-ncs-sdk/zephyr)
+-- Found west (found suitable version "1.4.0", minimum required is "0.14.0")
+-- Board: rehber_nrf9151, qualifiers: nrf9151/ns
+-- Found host-tools: zephyr 0.17.0 (/tmp/zephyr-sdk-0.17.0)
+-- Found toolchain: zephyr 0.17.0 (/tmp/zephyr-sdk-0.17.0)
+-- Found BOARD.dts: /home/garipadam/Desktop/tübitak/firmware/nordic/boards/rehber/rehber_nrf9151/rehber_nrf9151_nrf9151_ns.dts
+-- Generated zephyr.dts: /home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/zephyr.dts
+-- Generated pickled edt: /home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/include/generated/zephyr/devicetree_generated.h
+/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/zephyr.dts:62.45-157.6: Warning (unique_unit_address_if_enabled): /soc/peripheral@40000000/flash-controller@39000: duplicate unit-address (also used in node /soc/peripheral@40000000/kmu@39000)
+/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/zephyr.dts:474.22-479.6: Warning (unique_unit_address_if_enabled): /soc/peripheral@40000000/clock@5000: duplicate unit-address (also used in node /soc/peripheral@40000000/power@5000)
+/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/zephyr.dts:637.31-639.5: Warning (unique_unit_address_if_enabled): /reserved-memory/image_ns@20016000: duplicate unit-address (also used in node /reserved-memory/image_ns_modem@20016000)
+Parsing /tmp/rehber-ncs-sdk/zephyr/Kconfig
+Loaded configuration '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/.config'
+Merged configuration '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/.config.sysbuild'
+No change to configuration in '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/.config'
+No change to Kconfig header in '/home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav/zephyr/include/generated/zephyr/autoconf.h'
+-- Found gen_kobject_list: /tmp/rehber-ncs-sdk/zephyr/scripts/build/gen_kobject_list.py
+CMake Warning at /tmp/rehber-ncs-sdk/zephyr/CMakeLists.txt:2321 (message):
+  __ASSERT() statements are globally ENABLED
+
+
+-- Configuring done (3.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation/RehberNrf91Nav
+Dropping partition 'nrf_modem_lib_trace' since its size is 0.
+Dropping partition 'nonsecure_storage' since it is empty.
+-- Configuring done (4.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/garipadam/Desktop/tübitak/.tools/build-nrf9151-navigation

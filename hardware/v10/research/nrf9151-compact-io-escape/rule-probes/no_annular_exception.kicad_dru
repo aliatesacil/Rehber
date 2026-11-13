@@ -1,0 +1,9 @@
+(version 1)
+# Conditional0.1mm laser holes, filled and capped. No track/other-part relaxation.
+(rule "EX1 internal pad pairs"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
+ (constraint clearance (min 0.15mm)))
+(rule "EX1 pad/microvia or local microvia pairs"
+ (condition "(A.Type == 'Pad' && A.memberOfFootprint('U101') && B.isMicroVia() && B.memberOfGroup('PCAL6416AEX1_HDI_BREAKOUT')) || (B.Type == 'Pad' && B.memberOfFootprint('U101') && A.isMicroVia() && A.memberOfGroup('PCAL6416AEX1_HDI_BREAKOUT')) || (A.isMicroVia() && B.isMicroVia() && A.memberOfGroup('PCAL6416AEX1_HDI_BREAKOUT') && B.memberOfGroup('PCAL6416AEX1_HDI_BREAKOUT'))") (constraint clearance (min 0.15mm))
+ (constraint hole_clearance (min 0.2mm)))
+

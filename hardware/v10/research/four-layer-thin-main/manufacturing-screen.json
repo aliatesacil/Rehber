@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-27",
+  "status": "PUBLISHED_CAPABILITY_SCREEN_ONLY_EXACT_STACK_NOT_APPROVED",
+  "sources": [
+    {
+      "url": "https://www.pcbway.com/capabilities.html",
+      "facts": [
+        "Standard table lists 0.4mm among board thicknesses; below1mm tolerance +/-0.1mm.",
+        "Broad thickness/layer ranges do not approve this exact layer combination and buried vias."
+      ]
+    },
+    {
+      "url": "https://jlcpcb.com/capabilities/pcb-capabilities/",
+      "facts": [
+        "FR4 overall range starts0.4mm. Below1mm thickness tolerance +/-0.1mm.",
+        "Boards below0.6mm require manual review; 0.4mm and thinner do not support HASL.",
+        "Inner copper default0.5oz; exact lamination and buried-via process not accepted by this generic table."
+      ]
+    }
+  ],
+  "V29_six_layer_candidate": {
+    "selected": false,
+    "five_dielectrics_nominal_mm": 0.0476,
+    "exact_stack_supplier_acceptance": false,
+    "previous_plus0p04mm_screen_is_project_assumption_not_supplier_tolerance": true
+  },
+  "V30_four_layer_candidate": {
+    "selected_for_production": false,
+    "dielectrics_nominal_mm": [
+      0.06,
+      0.154,
+      0.06
+    ],
+    "finished_nominal_mm": 0.4,
+    "screened_high_mm": 0.5,
+    "mask_and_finished_thickness_definition_must_be_agreed": true,
+    "actual_material_lamination_Dk_copper_plating_buried_vias_impedance_stiffness_and_tolerances_require_DFM": true
+  },
+  "no_supplier_contact_upload_quote_order": true,
+  "physical_test": false,
+  "goal_complete": false
+}

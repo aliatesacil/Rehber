@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-10T04:39:57+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "shift-lead-25um.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (rule 'DTQ two middle-pad lead clearances' clearance 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 19.8,
+                        "y": 19.975
+                    },
+                    "uuid": "29aace31-64d7-42b6-a25a-6b095b898114"
+                },
+                {
+                    "description": "Pad 1 [NRF_GPIO_3V3] of U909 on F.Cu",
+                    "pos": {
+                        "x": 19.7,
+                        "y": 19.6
+                    },
+                    "uuid": "a42b1646-eef1-45d9-87be-fe1de2c20b3f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}

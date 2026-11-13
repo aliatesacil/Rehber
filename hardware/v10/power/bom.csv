@@ -1,0 +1,59 @@
+Reference,Value,Footprint,DNP,Qualification notes,Source
+U1,BQ25628RYKR,RehberPower:TI_RYK0018A_BQ25628_REVIEW,False,Requires qualified protected battery pack and charger profile; R_ARM omitted initially,https://www.ti.com/lit/ds/symlink/bq25628.pdf
+L1,1uH XGL3512-102MEC,RehberPower:Coilcraft_XGL3512,False,Manufacturer land; marked start lead1 to SW. 1.2mm max. Charge/system peak and thermal qualification pending.,https://www.coilcraft.com/getmedia/224873f4-ad46-4ca9-b3ca-8ee48be0a630/xgl3512.pdf
+C1,47nF 10V,Capacitor_SMD:C_0402_1005Metric,False,Bootstrap capacitor; not to ground,
+C2,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,False,,
+C3,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,,
+C4,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,,
+C5,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,,
+C6,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,,
+C7,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,,
+R1,3.01k 1%,Resistor_SMD:R_0402_1005Metric,False,"KILIM 2250..2750 Aohm; nominal 0.831A, maximum 0.923A including resistor -1%; external limit must remain enabled",
+R2,5.23k 1%,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF5231X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. With pack103AT-2 10k NTC and30.1k parallel; never replace NTC with fixed resistor. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF5231X",
+R3,30.1k 1%,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF3012X candidate,0402,1%,100ppm/K,0.1W; generic KiCad land not assembly-qualified. https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF3012X",
+R4,100k,Resistor_SMD:R_0402_1005Metric,False,"Charging disabled when Q1 is off, including MCU reset",
+Q1,2N7002,Package_TO_SOT_SMD:SOT-23,False,Nexperia 2N7002 candidate; SOT23 max2.5x3.0x1.1mm lead/body envelope. RDSon not guaranteed at3.3V; CE sink/leakage across temperature and GPIO drive need qualification.,https://assets.nexperia.com/documents/data-sheet/2N7002.pdf
+R5,0R ARM / DNP,Resistor_SMD:R_0402_1005Metric,True,Do not populate until cell charge voltage/current/temperature profile and firmware watchdog behavior are qualified,
+R6,100R,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF1000X candidate;0402,1%,0.1W. Generic land and assembly unqualified.",
+R7,100k,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF1003X candidate;0402,1%,0.1W. Gate pulldown; leakage/temperature qualification pending.",
+R8,10k,Resistor_SMD:R_0402_1005Metric,False,,
+R9,10k,Resistor_SMD:R_0402_1005Metric,False,,
+J1,5V adapter pads,,False,Dedicated regulated 5V >=1A source; pogo contact geometry/input ESD and polarity protection pending,
+J2,DF65-3P-1.7V(21),RehberPower:Hirose_DF65_3P_1p7V_REVIEW,False,"Candidate mate DF65-3S-1.7C +3x DF65-2428SCF, AWG24 power pair mandatory (4A; AWG26/28 only2.5A). Protected pack and NTC required; custom pinout, crimp, cable restraint, 0.6mm PCB and thermal qualification pending.",https://www.hirose.com/product/p/CL0666-6004-5-21
+SW1,B3U-1000P / Ship wake,RehberPower:Omron_B3U_1000P,False,"QON typical5V/250k gives20uA; minimum contact-load reference10uA/1V is not guaranteed lifetime. Recessed actuator,sealing and hardware wake/reset test pending.",https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf
+U2,TPS63811YFFR,RehberPower:TI_YFF0015_TPS63811,False,"I2C 0x75; both VOUT registers 0x50, CONTROL range=0; EN must be high to program",https://www.ti.com/lit/ds/symlink/tps63810.pdf
+L2,0.47uH XFL4012-471MEC,RehberPower:Coilcraft_XFL4012,False,Manufacturer land;1.2mm max. Both ends switch; marked lead1 to LX1. Effective L/current/thermal qualification pending; not the TI reference XFL4015.,https://www.coilcraft.com/getmedia/2d7c4d90-1677-4c05-9569-33b6dc7153e7/xfl4012.pdf
+C8,10uF 10V,Capacitor_SMD:C_0603_1608Metric,False,TPS63811 requires >=5uF effective including DC bias,
+C9,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,
+C10,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,
+C11,22uF 10V,Capacitor_SMD:C_0603_1608Metric,False,GRM187R61A226ME15 family candidate; >=16uF total EFFECTIVE required; verify exact ordering code/DC-bias curve,
+C12,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,,
+R10,100k,Resistor_SMD:R_0402_1005Metric,False,Converter disabled during GPIO high-impedance/reset,
+U3,TPS22992RXPR,RehberPower:TI_RXP0008A_TPS22992,False,"VBIAS tied to PRE_3V8, NOT SYS: VIN must not exceed VBIAS. Standard TPS22992 has no S-variant short-circuit feature.",https://www.ti.com/lit/ds/symlink/tps22992.pdf
+C13,1uF 10V,Capacitor_SMD:C_0402_1005Metric,False,TI TPS22992 section11 recommends1uF in most cases; exact SKU/DC-bias and transient response must be qualified,
+C14,4.7nF 50V C0G,Capacitor_SMD:C_0402_1005Metric,False,CT can reach15V: rated>=30V required. Slew candidate; VBIAS5V formula cannot qualify3.8V timing,
+R11,100R,Resistor_SMD:R_0402_1005Metric,False,Controlled discharge resistor; verify pulse rating against total output capacitance,
+R12,100k,Resistor_SMD:R_0402_1005Metric,False,Independent hardware load isolation during MCU reset,
+R13,10k,Resistor_SMD:R_0402_1005Metric,False,PG is valid only while VBIAS is powered; firmware also requires valid ADC measurement,
+C15,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured,
+C16,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured,
+C17,47uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,GRM188R60J476ME15 family candidate; effective transient storage must be measured,
+C18,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,,
+U4,TPS62840DLCR,RehberPower:TI_DLC0008B_TPS62840,False,750mA rail for MCU/GNSS/camera only; audio and motors must use separate SYS-fed rails,https://www.ti.com/lit/ds/symlink/tps62840.pdf
+L3,2.2uH DFE201612E-2R2M=P2,RehberPower:Murata_DFE201612E,False,Manufacturer land; max2.2x1.8x1.2mm. Keep copper/vias out from under core except electrodes. Current/thermal/assembly qualification pending.,https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0006_PDF_INDUCTOR?lastModifiedDatetime=20250708072023
+R14,267k 1%,Resistor_SMD:R_0402_1005Metric,False,"TPS62840 DLC table: 3.3V setting, not interchangeable with TPS62842",
+C19,4.7uF 10V,Capacitor_SMD:C_0402_1005Metric,False,GRM155R61A475MEAAD reference candidate,
+C20,22uF 6.3V,Capacitor_SMD:C_0603_1608Metric,False,Verify effective LC filter values per datasheet,
+C21,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,,
+R15,4.7k,Resistor_SMD:R_0402_1005Metric,False,"100kHz initial bus target; verify rise time before enabling faster bus. Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly unqualified.",
+R16,4.7k,Resistor_SMD:R_0402_1005Metric,False,"Panasonic ERJ2RKF4701X candidate;0402,1%,0.1W; land/assembly and bus rise time unqualified.",
+R17,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required,
+R18,47k 1%,Resistor_SMD:R_0402_1005Metric,False,,
+C22,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+R19,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required,
+R20,47k 1%,Resistor_SMD:R_0402_1005Metric,False,,
+C23,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+R21,47k 1%,Resistor_SMD:R_0402_1005Metric,False,Divider 1:2; ADC calibration and pin allocation required,
+R22,47k 1%,Resistor_SMD:R_0402_1005Metric,False,,
+C24,100nF 10V,Capacitor_SMD:C_0402_1005Metric,False,"2.35ms nominal RC; sample only after settling, use fresh calibrated mV values",
+C25,100nF 50V X7R,Capacitor_SMD:C_0402_1005Metric,False,"TDK C1005X7R1H104K050BB candidate;100nF +/-10%,50V,X7R,body1.00x0.50x0.50 +/-0.05mm. IPC0402 land vs TDK recommended land, DC-bias and assembly qualification pending",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1H104K050BB

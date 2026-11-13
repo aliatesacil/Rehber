@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Necessary subgroup placement diagnosis under immutable88checkedposes."""
+from pathlib import Path
+import hashlib,json
+from capacity_placement_solver import solve_subset
+from refine_v11_nrf9151_placement import project
+from nrf_placement_audit import audit
+from edge_placement_constraints import edge_audit
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'nrf9151-ground-capacity';(O/'groups').mkdir(exist_ok=True)
+read=lambda f:json.loads(f.read_text());sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+mf=B/'nrf9151-compact-complete/ground-group-problem.json';sf=B/'nrf9151-compact-complete/reports/micro-six-part-extension.json';hf=B/'nrf9151-edge-placement/fixture2mm/initial-hint.json'
+m=read(mf);held={x['ref']:x for x in read(sf)['solution']};hint={x['ref']:x for x in read(hf)['placements']};hint.update(held)
+left={e['ref'] for e in m['entries'] if e['mandatory'] and e['ref'] not in held}
+groups={'camera':{'U701','U702','U703','U704','U705','U706','U707'},'motor':{'D501','D502','Q501','Q502'},
+ 'power':{'Q1','U202','L203'},'audio':{'U401'},'radio_aux':{r for r in left if r.startswith('U9') or r.startswith('C9') or r=='Q901'}}
+assert set.union(*groups.values())==left
+inputs=[Path(__file__),mf,sf,hf]+[R/'scripts'/n for n in ['capacity_placement_solver.py','placement_area_constraints.py','placement_fixed_union.py','placement_geometry_symmetry.py','placement_symmetry.py','placement_intervals.py','placement_origins.py','edge_placement_constraints.py','refine_v11_nrf9151_placement.py','nrf_placement_audit.py','audit_whole_placement.py','investigate_v11_radio_sides.py','extend_v11_lna_sides.py']]
+hashes={str(f.relative_to(R)):sha(f) for f in inputs};summary=[]
+for label,free in groups.items():
+ refs=set(held)|free;q=project(m,refs);poses={r:hint[r] for r in refs}
+ sol,d=solve_subset(q,poses,free,seconds=10,workers=2,symmetry=True,compact=True,fixed_intervals=True)
+ d.update(problem=q,subset=True,all238product_parts_required=True,full_fit_proven=False,physical_test=False,source_sha256=hashes,
+  scope='Necessary diagnostic subgroup plus all88checkedposes only. Missing other product parts are not a final alternative. ConditionalINFEASIBLE excludes extension ofthese exact88poses; FEASIBLE does not prove full238fit.')
+ if sol:
+  d['solution']=list(sol.values());d['audit']=audit(q,d['solution']);d['edge_audit']=edge_audit(q,d['solution']);assert not d['audit']['violations'] and not d['edge_audit']['violations']
+ (O/'groups'/(label+'.json')).write_text(json.dumps(d,indent=2)+'\n')
+ summary.append(dict(group=label,status=d['status'],entries=len(free),wall_seconds=d.get('wall_seconds')));print(summary[-1],flush=True)
+(O/'group-check.json').write_text(json.dumps(dict(status='NECESSARY_GROUP_DIAGNOSIS',groups=summary,full_fit_proven=False,source_sha256=hashes),indent=2)+'\n')

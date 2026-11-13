@@ -1,0 +1,20 @@
+exec(open('/tmp/rehber_rf_stage.py').read().split('result,rec=')[0])
+def project(s):
+ q=copy.deepcopy(p);q['entries']=[e for e in p['entries'] if e['ref'] in s]
+ q['functional_points']={k:v for k,v in p['functional_points'].items() if v.get('entry') in s or 'fixed_um' in v}
+ q['functional_pairs']=[a for a in p['functional_pairs'] if a['from'] in q['functional_points'] and a['to'] in q['functional_points']]
+ q['functional_gaps']=[a for a in p['functional_gaps'] if set(a['entries'])<=s]
+ q['hard_nonoverlap_pairs']=[a for a in p['hard_nonoverlap_pairs'] if set(a)<=s];q['functional_clusters']=[]
+ return q
+trials=[]
+for ref in sorted(s):
+ q=project(s-{ref});poses={a['ref']:a for a in hint['placements'] if a['ref'] in s-{ref}}
+ result,rec=solve_subset(q,poses,set(poses),seconds=4,symmetry=True,compact=True,fixed_intervals=True)
+ trials.append(dict(removed=ref,status=rec['status'],remaining=sorted(s-{ref}),wall_seconds=rec.get('wall_seconds')))
+ print(ref,rec['status'],flush=True)
+ if rec['status'].startswith('INFEASIBLE'):s.remove(ref)
+q=project(s);poses={a['ref']:a for a in hint['placements'] if a['ref'] in s}
+result,rec=solve_subset(q,poses,s,seconds=30,symmetry=True,compact=True,fixed_intervals=True)
+rec.update(problem=q,trials=trials,scope='Necessary retained core after bounded deletion diagnostics. UNKNOWN deletion trials mean irreducibility not established. Other parts omitted; no full fit claim.',source_problem_sha256=hashlib.sha256((BASE/'problem.json').read_bytes()).hexdigest(),full_fit_proven=False)
+if result:rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+(OUT/'reports/rf-core.json').write_text(json.dumps(rec,indent=2)+'\n');print('CORE',rec['status'],sorted(s))

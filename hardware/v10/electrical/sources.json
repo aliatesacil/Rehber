@@ -1,0 +1,97 @@
+{
+  "ESP32-S3": {
+    "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+    "document": "v2.2, IO MUX pin mapping; Fig7-2 FH4R2 package",
+    "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+  },
+  "TPS3808": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sha256": "74d889c0f68af88032f1633c26381817cc03e10d9fd3b4c177a044ad3ed86eed"
+  },
+  "ABM8": {
+    "url": "https://abracon.com/Resonators/abm8.pdf",
+    "evidence": "Manufacturer PDF indexed through web tool; local download returned403. Exact BOM ordering code and thermal clock qualification remain candidate."
+  },
+  "GNSS": {
+    "mia-m10q": {
+      "url": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf",
+      "sha256": "bd8e04d2520251d70565a5187369db84b4e979fc14cf0a0b47c1adfdc2131a43"
+    },
+    "txu0202": {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+      "sha256": "f8e3f51edcccf12c7e991bec54cf1747a7fd84dccd23b875f326a3e631241ef2"
+    },
+    "fc135": {
+      "url": "https://download.epsondevice.com/td/pdf/app/FC-135_en.pdf",
+      "sha256": "2804107c86105c1d6f299d59c221ad3a6612936f2894479b7831ebb7860f43a9"
+    },
+    "integration_manual": {
+      "url": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_IntegrationManual_UBX-21028173.pdf",
+      "sha256": "679a1d0ce1859922dfbee5f75b5565be82149e7294e862aafb0a63ddff5597f0",
+      "revision": "R05"
+    },
+    "rejected_parts": {
+      "TPS22919": "RON max200mohm at3.6V/-40..85C consumes whole0.2ohm supply-path budget",
+      "FXP611": "38x37mm does not fit24mm strap; requires10mm metal clearance",
+      "FXP612": "76x47mm does not fit strap"
+    },
+    "antenna_selected": false
+  },
+  "audio": {
+    "checked_date": "2026-10-02",
+    "datasheet": {
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf?isDownload=true",
+      "revision": "16 / 2-2026",
+      "checked_via": "web text extraction; direct PDF download unavailable",
+      "pages": [
+        4,
+        5,
+        15,
+        17,
+        18,
+        28,
+        33,
+        34,
+        35
+      ]
+    },
+    "land_pattern": {
+      "url": "https://mds.analog.com/api/public/content/90-0031.pdf",
+      "revision": "C",
+      "sha256": "5661318725986f79e664adb5fd24d80c2b444c1d48d3aa4c1b0d51ebfa53f4c8",
+      "visually_checked": true
+    },
+    "speaker": {
+      "url": "https://www.sameskydevices.com/product/resource/cms-150803-088s-x8.pdf",
+      "revision": "2024-09-11",
+      "sha256": "057eab8e5f091c1face1ef59ef5268a1d4c1f2935f3c3fead5f2c605c8f9d2dc",
+      "drawing_page": 2,
+      "visually_checked": true
+    },
+    "acoustic_RF_thermal_qualified": false
+  },
+  "haptic": {
+    "checked_date": "2026-10-02",
+    "ldo": {
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+      "document": "SBVS277C, DBV pin table and electrical characteristics",
+      "sha256": "ed213c153f1db84762558fcac2ff9752e322151a1d44672cf554988b860cebc8"
+    },
+    "fet": {
+      "url": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+      "document": "2014-11-10,pins1G2S3D,p6 specified2.5V Rds",
+      "retrieval": "web extraction; direct download403"
+    },
+    "diode": {
+      "url": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+      "document": "2024-10-08,p1 cathode1/anode2",
+      "retrieval": "web extraction; direct download403"
+    },
+    "motor": {
+      "url": "https://precisionmicrodrives.com/cdn/catalog_product/396d1ea7-4702-4e8e-9a74-30515124a196/307-105-datasheet.pdf",
+      "sha256": "17b4ce34f2060e64f716274537a78976cc880e5e306c719e39f6f201159cd358",
+      "status": "SAMPLING target specification R000-V009, not qualified production BOM"
+    },
+    "physical_validation": false
+  }
+}

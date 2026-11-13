@@ -1,0 +1,183 @@
+{
+  "part": "ESP32-S3-PICO-1-N8R2",
+  "mapping": [
+    {
+      "signal": "ADC_PRE",
+      "gpio": 1,
+      "package_pin": 6
+    },
+    {
+      "signal": "ADC_LTE",
+      "gpio": 2,
+      "package_pin": 7
+    },
+    {
+      "signal": "ADC_SYS",
+      "gpio": 4,
+      "package_pin": 9
+    },
+    {
+      "signal": "PWR_SDA",
+      "gpio": 5,
+      "package_pin": 10
+    },
+    {
+      "signal": "PWR_SCL",
+      "gpio": 6,
+      "package_pin": 11
+    },
+    {
+      "signal": "MOTOR_L_PWM",
+      "gpio": 7,
+      "package_pin": 12
+    },
+    {
+      "signal": "MOTOR_R_PWM",
+      "gpio": 8,
+      "package_pin": 13
+    },
+    {
+      "signal": "BUTTON_READ",
+      "gpio": 9,
+      "package_pin": 14
+    },
+    {
+      "signal": "BUTTON_STOP",
+      "gpio": 10,
+      "package_pin": 15
+    },
+    {
+      "signal": "CAM_XCLK",
+      "gpio": 11,
+      "package_pin": 16
+    },
+    {
+      "signal": "CAM_PCLK",
+      "gpio": 12,
+      "package_pin": 17
+    },
+    {
+      "signal": "CAM_HREF",
+      "gpio": 13,
+      "package_pin": 18
+    },
+    {
+      "signal": "CAM_VSYNC",
+      "gpio": 14,
+      "package_pin": 19
+    },
+    {
+      "signal": "CAM_D0",
+      "gpio": 15,
+      "package_pin": 21
+    },
+    {
+      "signal": "CAM_D1",
+      "gpio": 16,
+      "package_pin": 22
+    },
+    {
+      "signal": "CAM_D2",
+      "gpio": 17,
+      "package_pin": 23
+    },
+    {
+      "signal": "CAM_D3",
+      "gpio": 18,
+      "package_pin": 24
+    },
+    {
+      "signal": "USB_DM",
+      "gpio": 19,
+      "package_pin": 25
+    },
+    {
+      "signal": "USB_DP",
+      "gpio": 20,
+      "package_pin": 26
+    },
+    {
+      "signal": "CAM_D4",
+      "gpio": 21,
+      "package_pin": 27
+    },
+    {
+      "signal": "CAM_D5",
+      "gpio": 33,
+      "package_pin": 38
+    },
+    {
+      "signal": "CAM_D6",
+      "gpio": 34,
+      "package_pin": 39
+    },
+    {
+      "signal": "CAM_D7",
+      "gpio": 35,
+      "package_pin": 40
+    },
+    {
+      "signal": "GNSS_RX",
+      "gpio": 36,
+      "package_pin": 41
+    },
+    {
+      "signal": "GNSS_TX",
+      "gpio": 37,
+      "package_pin": 42
+    },
+    {
+      "signal": "I2S_BCLK",
+      "gpio": 38,
+      "package_pin": 43
+    },
+    {
+      "signal": "I2S_LRCLK",
+      "gpio": 39,
+      "package_pin": 44
+    },
+    {
+      "signal": "I2S_DOUT",
+      "gpio": 40,
+      "package_pin": 45
+    },
+    {
+      "signal": "BB_EN",
+      "gpio": 41,
+      "package_pin": 47
+    },
+    {
+      "signal": "LTE_CONNECT",
+      "gpio": 42,
+      "package_pin": 48
+    },
+    {
+      "signal": "LTE_TX",
+      "gpio": 43,
+      "package_pin": 49
+    },
+    {
+      "signal": "LTE_RX",
+      "gpio": 44,
+      "package_pin": 50
+    },
+    {
+      "signal": "CHARGE_ALLOW",
+      "gpio": 45,
+      "package_pin": 51
+    },
+    {
+      "signal": "LTE_PG",
+      "gpio": 47,
+      "package_pin": 37
+    },
+    {
+      "signal": "IOX_RESET_N",
+      "gpio": 48,
+      "package_pin": 36
+    }
+  ],
+  "firmware_GPIO_numbers_unchanged": true,
+  "not_compatible_variant": "N8R8 reservesGPIO33..37 usedbycamera/GNSS",
+  "physical_test": false
+}

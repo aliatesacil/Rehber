@@ -1,0 +1,28 @@
+(version 1)
+# Conditional 1oz outer-copper process target; no manufacturer acceptance claimed.
+# Only two pads within the named component may use0.15mm. Tracks, other parts
+# and the existing0.5mm board-edge clearance retain their original rules.
+(rule "U201 internal SiP pads - conditional0.15mm process"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U201') && B.memberOfFootprint('U201')")
+ (constraint clearance (min 0.15mm)))
+(rule "U2 internal YFF pads - conditional0.15mm process"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U2') && B.memberOfFootprint('U2')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "EX1 internal pad pairs"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "Local U501 ground microvia rings"
+ (condition "A.isMicroVia() && A.NetName == 'GND' && A.memberOfGroup('LOCAL_GND_HDI_U501')")
+ (constraint annular_width (min 0.075mm)) (constraint via_diameter (min 0.25mm)))
+
+(rule "Local U708 ground microvia rings"
+ (condition "A.isMicroVia() && A.NetName == 'GND' && A.memberOfGroup('LOCAL_GND_HDI_U708')")
+ (constraint annular_width (min 0.075mm)) (constraint via_diameter (min 0.25mm)))
+
+
+# TI solder-mask-defined package copper only. Other objects retain product rules.
+(rule "DTQ internal copper pads"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U909') && B.memberOfFootprint('U909')")
+ (constraint clearance (min 0.1mm)))

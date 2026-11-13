@@ -1,0 +1,30 @@
+{
+  "status": "ARCHITECTURE_PROPOSAL_NOT_NATIVE_CIRCUIT_OR_IMPLEMENTED_FIRMWARE",
+  "checked_on": "2026-10-25",
+  "bridge_candidate": "ESP32-S3-PICO-1-N8R2",
+  "bridge_selected_or_ordered": false,
+  "bridge_primary_source": "https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf",
+  "bridge_primary_document": "v1.2, Table1-1 and package chapter",
+  "flash_MB": 8,
+  "PSRAM_MB": 2,
+  "bridge_supply_V": [3.0, 3.6],
+  "bridge_RF_not_required_by_proposal": true,
+  "bridge_performs": ["local OV3660 DVP capture", "local SCCB and camera rail sequencing", "bounded JPEG transfer over framed UART"],
+  "fixed_STM32_retains": ["servo hardware cut and monitoring", "buttons and haptics", "GNSS/modem/eSIM service", "health sensor service", "image ownership and OCR transport orchestration"],
+  "proposed_link_functional_conductors": ["switched3V3", "GND", "hostTX_to_bridgeRX", "bridgeTX_to_hostRX"],
+  "actual_physical_wire_count_and_returns_not_qualified": true,
+  "STM32_primary_source": "https://www.st.com/resource/en/datasheet/stm32u575vg.pdf",
+  "STM32_primary_document": "DS13737 Rev10 Table27",
+  "proposed_pins": [
+    {"MCU_ball": "A13", "GPIO": "PB6", "AF": 7, "function": "USART1_TX", "current_function": "DCMI_D5"},
+    {"MCU_ball": "B12", "GPIO": "PB7", "AF": 7, "function": "USART1_RX", "current_function": "DCMI_VSYNC"}
+  ],
+  "current_DCMI_firmware_cannot_coexist_with_pin_reassignment": true,
+  "UART1_not_bound_in_current_target": true,
+  "UART_proposal": {"baud": 2000000, "bits": "8N1", "max_JPEG_bytes": 524288, "ideal_payload_transfer_min_s": 2.62144, "hardware_throughput_measured": false},
+  "protocol_required_not_implemented": ["length bound", "frame ticket", "sequence and offset checks", "chunk CRC", "credit or stop-and-wait flow control", "bounded cancellation", "no image publication before full validation", "clear stale image after power or epoch loss"],
+  "power_safety_required_not_implemented": ["dedicated bridge supply switch", "UART isolation or verified no-backpower sequence", "TX quiescence before power cut", "preserve existing main servo stop path"],
+  "all_lower_board_new_fixed_parts_costs_and_moving_board_packing_unresolved": true,
+  "physical_test": false,
+  "goal_complete": false
+}

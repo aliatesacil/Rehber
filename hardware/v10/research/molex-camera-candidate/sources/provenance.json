@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-06",
+  "local_sources": [
+    {
+      "path": "hardware/v10/research/molex-camera-candidate/sources/molex-series-mirror.pdf",
+      "sha256": "a007b550ef790eede9fa0de19db951fe53a34e60d33d37e2223e0bf5af0fb157",
+      "url": "https://www.ic-components.sk/files/4e/5034803200.pdf",
+      "author": "Molex",
+      "document": "SD-503480-001 PSD001 revJ",
+      "release_date": "2023-02-27",
+      "visually_reviewed_pages": [
+        1,
+        2
+      ],
+      "used_for": "land geometry, numbering, nominal heights, FPC/FFC recommendations",
+      "host_is_manufacturer": false
+    },
+    {
+      "path": "hardware/v10/research/molex-camera-candidate/sources/molex-series-old-mirror.pdf",
+      "sha256": "609e70994a0eb383583ab82b5a9439e9eff58fa45587082527dfaee9fa977e33",
+      "url": "https://285624.selcdn.ru/syms1/iblock/522/522bc62132817f6fc66aa3c28ce7cea2/191399ca292f026289bd40a515d8fac4.pdf",
+      "used_for": null,
+      "visually_reviewed": false,
+      "note": "Unused research download; not a design authority."
+    },
+    {
+      "path": "hardware/v10/research/nrf9151-placement-refinement/sources/ov3660-module.pdf",
+      "sha256": "c38741e9cf0083322f73a09c53a7a3fb9a89c420700eee8849763e27019e87fa",
+      "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf",
+      "document_date": "2016-12-20",
+      "host": "Seeed Studio",
+      "visually_reviewed_pages": [
+        1
+      ],
+      "printed_page": "3 of8",
+      "orderable_module_SKU_qualified": false
+    }
+  ],
+  "official_current_drawing": {
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/503/503480/5034802400_sd.pdf",
+    "revision": "J1",
+    "release_date": "2024-04-10",
+    "web_text_read": true,
+    "locally_visually_reviewed": false,
+    "revision_description": "Removed obsolete part numbers per PCN513389",
+    "part_5034802400_retained": true,
+    "key_land_and_FPC_values_match_reviewed_revJ": true
+  },
+  "product_url": "https://www.molex.com/en-us/products/part-detail/5034802400",
+  "connector_land_mm": {
+    "signal_size": [
+      0.3,
+      0.7
+    ],
+    "pitch": 0.5,
+    "signal_centers_x": [
+      -5.75,
+      5.75
+    ],
+    "nail_size": [
+      0.3,
+      1
+    ],
+    "nail_centers_x": [
+      -6.54,
+      6.54
+    ],
+    "nail_center_y": 2.65,
+    "derivation": "3.5mm is signal top to nail bottom:3.5-0.35-0.5=2.65mm centre separation"
+  },
+  "height_mm": {
+    "closed_reference": 1,
+    "open_reference": 1.87,
+    "guaranteed_soldered_maximum": null,
+    "backside_height_credit": false
+  },
+  "fpc_screen": {
+    "camera_nominal_mm": {
+      "width": 12.5,
+      "reinforced_thickness": 0.3,
+      "contact_length": 3,
+      "stiffener_length": 4,
+      "finger_width": 0.3
+    },
+    "molex_recommended_mm": {
+      "width": [
+        12.45,
+        12.55
+      ],
+      "thickness": [
+        0.25,
+        0.35
+      ],
+      "contact_length_min": 2,
+      "stiffener_length_min": 3,
+      "stiffener_extension_min": 0.5,
+      "finger_width": [
+        0.32,
+        0.38
+      ],
+      "corner_radius": 0.3
+    },
+    "nominal_lengths_meet_minima": true,
+    "camera_nominal_finger_within_FPC_recommendation": false,
+    "FFC_recommendation_not_automatically_applicable": true,
+    "over_width_preinsertion_check_threshold_mm": 12.52,
+    "tolerances_material_plating_and_mating_unqualified": true
+  },
+  "project_assumptions": {
+    "mask_margin_mm": 0.025,
+    "courtyard_centerline_mm": [
+      -7.25,
+      -0.75,
+      7.25,
+      4.1
+    ],
+    "courtyard_line_width_mm": 0.05,
+    "extra_guard_um": 2,
+    "entry_access_strip_mm": 2.5,
+    "body_F_Fab_alignment_inferred": true,
+    "full_FPC_path_reserved": false
+  },
+  "camera_pin_contract_is_conditional": true,
+  "commodity_camera_mating_verified": false,
+  "manufacturing_ready": false,
+  "physical_test": false
+}

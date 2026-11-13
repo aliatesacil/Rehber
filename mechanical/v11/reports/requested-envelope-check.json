@@ -1,0 +1,95 @@
+{
+  "status": "EXTERIOR_CAD_BOUNDS_PASS",
+  "latest_body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_limit_g_including_strap_and_buckle": 60,
+  "strap_width_mm": 24,
+  "strap_arm_lengths_mm": [
+    55,
+    145
+  ],
+  "checked": {
+    "base": {
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          8.85
+        ]
+      ],
+      "volume_mm3": 3213.193794330074,
+      "watertight": true,
+      "assembly_translation_z_mm": 0,
+      "sha256": "1590435609060fdc51a6c196933e515ba645c0457b30a80c7ba6e63f75909757"
+    },
+    "lid": {
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          4.1
+        ],
+        [
+          47.0,
+          41.0,
+          9.85
+        ]
+      ],
+      "volume_mm3": 1625.8907712486068,
+      "watertight": true,
+      "assembly_translation_z_mm": 8.85,
+      "sha256": "3ab5003c8178c0a270375baace97671183cfc9cb7cf9cedd8fd8e679076d52f8"
+    },
+    "caps": {
+      "bounds_mm": [
+        [
+          17.5,
+          16.5,
+          9.25
+        ],
+        [
+          27.7,
+          38.75,
+          9.85
+        ]
+      ],
+      "volume_mm3": 23.52430353599998,
+      "watertight": true,
+      "assembly_translation_z_mm": 0,
+      "sha256": "8c914a46fb69a5a44d795dee95572b7fd167e0945e80455cf687685722097b44"
+    },
+    "board": {
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          2.6
+        ],
+        [
+          45.0,
+          39.0,
+          3.2
+        ]
+      ],
+      "volume_mm3": 585.6,
+      "watertight": true,
+      "assembly_translation_z_mm": 0,
+      "sha256": "2195fa15d1d8c3feaf8dd985719f9ab7b10f87de27151a006ccf688a4b59843a"
+    }
+  },
+  "scope": "Existing controls-only exterior mesh bounds. Lid translated into assembly coordinates; no complete electronics assembly claim.",
+  "full_electronics_fit_proven": false,
+  "manufacturing_tolerances_validated": false,
+  "measured_mass_g": null,
+  "physical_test": false,
+  "measured_battery_life_hours": null,
+  "previous_comparison_depth_mm": 10.7
+}

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "MCU/expander/charger/converter I2C, reset and boot copper only",
+  "charger_expander_pullups_connected": true,
+  "expander_power_connected": true,
+  "expander_address": "0x74; A0/A1 grounded; actual bus identity not measured",
+  "MCU_bus_connected": true,
+  "expander_reset_connected": true,
+  "boot_pullup_connected": true,
+  "camera_bus_connected": false,
+  "modem_converter_bus_connected": true,
+  "SCL_track_to_SW_min_edge_clearance_mm": 0.5149,
+  "SCL_including_vias_to_SW_min_edge_clearance_mm": 0.3399,
+  "all_I2C_to_switch_trace_via_min_edge_clearance_mm": 0.225,
+  "bus_track_length_mm": {
+    "PWR_SCL": 46.164,
+    "PWR_SDA": 48.862
+  },
+  "bus_vias_per_net": {
+    "PWR_SCL": 5,
+    "PWR_SDA": 4
+  },
+  "pullup_ohm": 4700,
+  "target_clock_Hz": 100000,
+  "nominal_I2C_rise_time_measured": false,
+  "capacitance_bias_and_assembly_qualified": false,
+  "EMC_qualified": false,
+  "full_hardware_fit": false,
+  "physical_bus_test": false,
+  "complete_product": false
+}

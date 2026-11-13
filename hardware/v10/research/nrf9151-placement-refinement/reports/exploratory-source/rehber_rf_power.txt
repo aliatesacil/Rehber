@@ -1,0 +1,19 @@
+from pathlib import Path
+import sys,json,copy
+R=Path('/home/garipadam/Desktop/tübitak');sys.path.insert(0,str(R/'scripts'))
+from refine_v11_nrf9151_placement import project,rf_closure,BASE,OUT,read,sha
+from nrf_placement_solver import solve_subset
+from nrf_placement_audit import audit
+p=read(BASE/'problem.json');h=read(BASE/'initial-hint.json');s=rf_closure(p)|{'SW201','SW202'};q=project(p,s)
+poses={a['ref']:a for a in h['placements'] if a['ref'] in s}
+seeds={'U901':(0,27200,4000),'C904':(2,24100,10845),'C903':(2,23660,8700),
+'C925':(2,40800,13954),'U907':(2,41596,10500),'R919':(3,35000,15800),'J902':(1,32975,17300),
+'C905':(2,35200,3020),'C906':(0,36700,3020),'C907':(0,29900,15800)}
+seeds={r:v for r,v in seeds.items() if r in {'U901','C903','C904','C905','C906','C907'}}
+fixed={ref:dict(ref=ref,option=i,x=x,y=y) for ref,(i,x,y) in seeds.items()};check=audit(project(p,set(fixed)),list(fixed.values()));assert not check['violations'],check
+poses.update(fixed)
+# Freeze the constructed10-part local arrangement, retaining all other15radio/control entries.
+result,rec=solve_subset(q,poses,s-set(fixed),seconds=45,symmetry=False,compact=True,fixed_intervals=True)
+rec.update(problem=q,constructed_hint=seeds,constructed_audit=check,scope='25-entry radio/control cell only; camera connector and159other entries omitted.6entries fixed as construction choice, not a proof of global infeasibility if this fails.',source_problem_sha256=sha(BASE/'problem.json'),full_fit_proven=False)
+if result:rec['solution']=list(result.values());rec['audit']=audit(q,rec['solution'])
+(OUT/'reports/radio-power-anchored.json').write_text(json.dumps(rec,indent=2)+'\n');print(rec['status'],rec.get('wall_seconds'))

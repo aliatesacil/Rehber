@@ -1,0 +1,139 @@
+{
+  "scope": "Necessary current and Z-space screening only; original outline and active electrical board unchanged",
+  "source_sha256": {
+    "mechanical/v11/interface.json": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+    "mechanical/v10/reports/power.json": "d0aa7aaf996ccdd67e21bb9c8302f3551a5c35906334f93bb2f7d9e51cd70041",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "hardware/current-requirements.json": "13a315e68120308403747d7bb829bb4924e25fd57ebea422993a296326361b4d"
+  },
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "planning_clearances_mm": {
+    "lid_to_pack": 0.2,
+    "modem_to_pack": 0.2,
+    "floor_to_component": 0.1,
+    "board_to_pack": 0.1,
+    "underside_component_height": 1.4,
+    "main_board_underside_clearance": 0.2
+  },
+  "main_board_min_z_mm": 2.6,
+  "LTE_top_mm": 5.95,
+  "lid_underside_mm": 8.85,
+  "max_complete_pack_above_LTE_mm": 2.5,
+  "present_battery_envelope_height_mm": 7.1,
+  "maximum_battery_bottom_mm": 1.55,
+  "required_cell_current_A": 3.2442067736185387,
+  "candidates": [
+    {
+      "mpn": "GRP3024038",
+      "catalog_current_A": 2.0,
+      "required_current_A": 3.2442067736185387,
+      "current_margin_A": -1.2442067736185387,
+      "nominal_cell_thickness_mm": 3,
+      "max_complete_pack_above_LTE_mm": 2.500000000000001,
+      "thickness_excess_before_pack_allowance_mm": 0.4999999999999991,
+      "passes_catalog_current_screen": false,
+      "passes_nominal_vertical_screen": false,
+      "approved": false,
+      "XY_shape_and_pack_not_qualified": true
+    },
+    {
+      "mpn": "GRP3030027",
+      "catalog_current_A": 2.1,
+      "required_current_A": 3.2442067736185387,
+      "current_margin_A": -1.1442067736185386,
+      "nominal_cell_thickness_mm": 3,
+      "max_complete_pack_above_LTE_mm": 2.500000000000001,
+      "thickness_excess_before_pack_allowance_mm": 0.4999999999999991,
+      "passes_catalog_current_screen": false,
+      "passes_nominal_vertical_screen": false,
+      "approved": false,
+      "XY_shape_and_pack_not_qualified": true
+    },
+    {
+      "mpn": "GRP5030036",
+      "catalog_current_A": 4.2,
+      "required_current_A": 3.2442067736185387,
+      "current_margin_A": 0.9557932263814615,
+      "nominal_cell_thickness_mm": 5,
+      "max_complete_pack_above_LTE_mm": 2.500000000000001,
+      "thickness_excess_before_pack_allowance_mm": 2.499999999999999,
+      "passes_catalog_current_screen": true,
+      "passes_nominal_vertical_screen": false,
+      "approved": false,
+      "XY_shape_and_pack_not_qualified": true
+    }
+  ],
+  "under_battery_options": [
+    {
+      "board_thickness_mm": 0.6,
+      "bottom_assembled_component_height_mm": 0,
+      "battery_bottom_required_mm": 1.8,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": -0.25,
+      "nominal_vertical_screen_pass": false,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    },
+    {
+      "board_thickness_mm": 0.6,
+      "bottom_assembled_component_height_mm": 0.4,
+      "battery_bottom_required_mm": 2.2,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": -0.65,
+      "nominal_vertical_screen_pass": false,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    },
+    {
+      "board_thickness_mm": 0.4,
+      "bottom_assembled_component_height_mm": 0,
+      "battery_bottom_required_mm": 1.6,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": -0.05,
+      "nominal_vertical_screen_pass": false,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    },
+    {
+      "board_thickness_mm": 0.4,
+      "bottom_assembled_component_height_mm": 0.4,
+      "battery_bottom_required_mm": 2.0,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": -0.45,
+      "nominal_vertical_screen_pass": false,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    },
+    {
+      "board_thickness_mm": 0.1,
+      "bottom_assembled_component_height_mm": 0,
+      "battery_bottom_required_mm": 1.3,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": 0.25,
+      "nominal_vertical_screen_pass": true,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    },
+    {
+      "board_thickness_mm": 0.1,
+      "bottom_assembled_component_height_mm": 0.4,
+      "battery_bottom_required_mm": 1.7,
+      "maximum_battery_bottom_mm": 1.55,
+      "vertical_margin_mm": -0.15,
+      "nominal_vertical_screen_pass": false,
+      "note": "0.1mm is a flex-only assumption; no components means routing area only. Different board elevation requires a new connection and support architecture."
+    }
+  ],
+  "conclusion": "No examined catalog variant passes both necessary current and above-LTE height screens. A bare thin flex under the present battery may fit nominally but does not provide component placement area. Do not remove PCB cutout or shrink camera projection from this evidence.",
+  "camera_note": "M0031 primary product page states21x12.5x5.85mm overall; separate lens body/tail dimensioned drawing not obtained. Keep full projection. Current module dimensions remain unchanged.",
+  "camera_source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html",
+  "limitations": [
+    "Power is an unmeasured design scenario, not a measured peak waveform. C-rate multiplication does not qualify voltage sag, heating, PCM or contacts.",
+    "Published cell thickness does not include a qualified protected pack, swelling, insulation and tolerances; passing nominal screening would not approve a cell.",
+    "No XY placement, RF shielding/coexistence, thermal, flex routing, retention or impact verification.",
+    "Only three exact catalog variants evaluated; this is not proof that no suitable battery exists.",
+    "Current7.1mm battery envelope itself is unqualified; this calculation preserves it instead of silently reducing allowance."
+  ],
+  "full_fit_proven": false,
+  "active_PCB_changed": false,
+  "physical_test": false
+}

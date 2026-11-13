@@ -1,0 +1,95 @@
+{
+  "review_date": "2026-10-03",
+  "family": "IADIY DCM3M120M7",
+  "proposed_length_option_mm": 21,
+  "exact_lens_option": null,
+  "candidate_approved": false,
+  "product_page": {
+    "url": "https://www.iadiy.com/dvp-esp32-camera-module-ov3660",
+    "sensor": "OV3660",
+    "body_xy_mm": [
+      8.5,
+      8.5
+    ],
+    "length_options_mm": [
+      21,
+      75
+    ],
+    "connector_pins": 24,
+    "pitch_mm": 0.5,
+    "core_V": 1.5,
+    "analog_V": 2.8,
+    "io_options_V": [
+      1.8,
+      2.8
+    ],
+    "operating_current_mA_without_rail_breakdown": 98
+  },
+  "pdf_text": {
+    "url": "https://www.iadiy.com/image/catalog/IADIY/products/camera-module/fpc-dvp-camera-module/DCM3M120M7/fpc-dvp-camera-sensor-module-DCM3M120M7.pdf?_t=1744598574",
+    "revision": "0.9",
+    "pages": 3,
+    "diagonal_fov_deg": 80,
+    "resolution_table": [
+      1280,
+      800
+    ],
+    "full_resolution_elsewhere": [
+      2048,
+      1536
+    ],
+    "drawing_body_xy_mm": [
+      8,
+      8
+    ],
+    "drawing_body_tolerance_mm": 0.1,
+    "drawing_height_mm": 4.25,
+    "drawing_height_tolerance_mm": 0.1,
+    "drawing_angle_deg_axis_unresolved": 65,
+    "drawing_pin11_label": "DOVDD2.8V",
+    "drawing_visually_verified": false,
+    "extraction_only": true,
+    "warning": "Drawing values are text/search extraction only; do not generate manufacturing geometry from them."
+  },
+  "pin_signals": {
+    "1": "NC",
+    "2": "AGND",
+    "3": "SIO_D",
+    "4": "AVDD",
+    "5": "SIO_C",
+    "6": "RESET",
+    "7": "VSYNC",
+    "8": "PWDN",
+    "9": "HREF",
+    "10": "DVDD",
+    "11": "DOVDD",
+    "12": "D7",
+    "13": "MCLK",
+    "14": "D6",
+    "15": "GND",
+    "16": "D5",
+    "17": "PCLK",
+    "18": "D4",
+    "19": "D0",
+    "20": "D3",
+    "21": "D1",
+    "22": "D2",
+    "23": "NC",
+    "24": "NC"
+  },
+  "open": [
+    "21mm length plus exact lens order code and controlled drawing",
+    "8.5mm product body vs8mm drawing",
+    "80deg diagonal specification vs65deg drawing angle",
+    "1280x800 table vs2048x1536 elsewhere",
+    "1.8V IO compatibility vs2.8V drawing label",
+    "Internal regulator disabled / external DVDD module wiring",
+    "Contact-side pin1, stiffener, exposed copper length and matching socket",
+    "Maximum total height, mount, focus range, per-rail currents and lifecycle"
+  ],
+  "access_notes": [
+    "Manufacturer product and PDF text accessed through web tool.",
+    "PDF screenshot calls returned no inspectable image. Direct page and PDF downloads failed with network unreachable/timeout; no local original or source SHA available.",
+    "No supplier message sent, purchase made, or physical test performed."
+  ]
+}

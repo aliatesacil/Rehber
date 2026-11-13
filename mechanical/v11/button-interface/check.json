@@ -1,0 +1,104 @@
+{
+  "scope": "Native switch/case registration and rigid-link screen; current PCB staged, coarse battery/camera model; not a feasible final placement",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "native_PCB_origin_mm": [
+    100,
+    100
+  ],
+  "switches": [
+    {
+      "ref": "SW201",
+      "native_case_xy_mm": [
+        20.477,
+        35.881
+      ],
+      "angle_deg": 0.0,
+      "case_cap_xy_mm": [
+        12,
+        8
+      ],
+      "cap_diameter_mm": 5,
+      "hole_diameter_mm": 5.2,
+      "axis_offset_mm": 29.141203,
+      "cap_axis_over_PCB": false,
+      "switch_axis_over_PCB": true,
+      "nominal_axes_coincident": false,
+      "straight_cap_axis_swept_d1_z3p8_to9p25_conflicts_coarse_model": [
+        "BAT"
+      ],
+      "same_d5_cap_at_native_switch_intersects_current_window_XY": false
+    },
+    {
+      "ref": "SW202",
+      "native_case_xy_mm": [
+        43.327,
+        25.623
+      ],
+      "angle_deg": 90.0,
+      "case_cap_xy_mm": [
+        12,
+        17
+      ],
+      "cap_diameter_mm": 5,
+      "hole_diameter_mm": 5.2,
+      "axis_offset_mm": 32.492108,
+      "cap_axis_over_PCB": false,
+      "switch_axis_over_PCB": true,
+      "nominal_axes_coincident": false,
+      "straight_cap_axis_swept_d1_z3p8_to9p25_conflicts_coarse_model": [
+        "BAT"
+      ],
+      "same_d5_cap_at_native_switch_intersects_current_window_XY": true
+    }
+  ],
+  "rigid_link_screen": {
+    "switch_height_nominal_mm": 0.5,
+    "switch_height_tolerance_mm": 0.1,
+    "switch_nominal_travel_mm": 0.08,
+    "travel_tolerance_and_allowed_overtravel_known": false,
+    "other_tolerances_included": false,
+    "hypothetical_tip_z_mm": 3.73,
+    "hypothetical_external_travel_mm": 0.11,
+    "samples": [
+      {
+        "height_mm": 0.4,
+        "released_gap_mm": 0.13,
+        "after_0p11_movement_switch_compression_mm": -0.02,
+        "released_preload": false,
+        "nominal_0p08_actuation_reached": false
+      },
+      {
+        "height_mm": 0.5,
+        "released_gap_mm": 0.03,
+        "after_0p11_movement_switch_compression_mm": 0.08,
+        "released_preload": false,
+        "nominal_0p08_actuation_reached": true
+      },
+      {
+        "height_mm": 0.6,
+        "released_gap_mm": -0.07,
+        "after_0p11_movement_switch_compression_mm": 0.18,
+        "released_preload": true,
+        "nominal_0p08_actuation_reached": true
+      }
+    ],
+    "minimum_required_external_travel_with_0p03_minimum_rest_gap_mm": 0.31,
+    "worst_case_switch_compression_at_that_travel_mm": 0.28,
+    "safe_overtravel_proven": false
+  },
+  "current_cap_switch_alignment_pass": false,
+  "actuator_qualified": false,
+  "full_fit_proven": false,
+  "PCB_geometry_changed": false,
+  "source_sha256": {
+    "hardware/v10/research/camera3660-coherent-candidate/rehber-pico1.kicad_pcb": "70767ea4604914e2ffe3999b5308c776c07eaa1dfe3f7d812e57be482124d288",
+    "mechanical/v11/interface.json": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "scripts/check_v11_button_reach.py": "b984fd10a56aefc7a96ba89e12d622be4d903788355239737143db3b82fbf687",
+    "hardware/v10/research/tactile-evpbb-candidate/sources/panasonic-evpbb.pdf": "0c3dbd158343391edbdaf8f8dc201ab714cde00ce1c3f7601ca39647e7caed5a"
+  }
+}

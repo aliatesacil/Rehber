@@ -1,0 +1,166 @@
+{
+  "status": "NATIVE_NEGATIVE_PROBES_PASS",
+  "probes": [
+    {
+      "cell": "motor",
+      "probe": "no_exception",
+      "violations": 6,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "motor",
+      "probe": "through_in_group",
+      "violations": 3,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "drill_out_of_range",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "motor",
+      "probe": "wrong_net_in_group",
+      "violations": 6,
+      "unconnected": 2,
+      "DRC_types": [
+        "annular_width",
+        "clearance",
+        "hole_clearance",
+        "track_dangling",
+        "via_dangling",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "motor",
+      "probe": "foreign_group",
+      "violations": 6,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "motor",
+      "probe": "thin_track",
+      "violations": 1,
+      "unconnected": 0,
+      "DRC_types": [
+        "track_width"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "motor",
+      "probe": "product_rules",
+      "violations": 0,
+      "unconnected": 0,
+      "DRC_types": [],
+      "expected_rejection": false,
+      "product_rule_compatibility": true
+    },
+    {
+      "cell": "sccb",
+      "probe": "no_exception",
+      "violations": 6,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "sccb",
+      "probe": "through_in_group",
+      "violations": 3,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "drill_out_of_range",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "sccb",
+      "probe": "wrong_net_in_group",
+      "violations": 8,
+      "unconnected": 2,
+      "DRC_types": [
+        "annular_width",
+        "clearance",
+        "hole_clearance",
+        "track_dangling",
+        "via_dangling",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "sccb",
+      "probe": "foreign_group",
+      "violations": 6,
+      "unconnected": 0,
+      "DRC_types": [
+        "annular_width",
+        "via_diameter"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "sccb",
+      "probe": "thin_track",
+      "violations": 1,
+      "unconnected": 0,
+      "DRC_types": [
+        "track_width"
+      ],
+      "expected_rejection": true,
+      "product_rule_compatibility": null
+    },
+    {
+      "cell": "sccb",
+      "probe": "product_rules",
+      "violations": 0,
+      "unconnected": 0,
+      "DRC_types": [],
+      "expected_rejection": false,
+      "product_rule_compatibility": true
+    }
+  ],
+  "ten_invalid_probes_rejected": true,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "scope": "Ten intentionally invalid boards prove ring/diameter exception limited to microvia+GND+named group and no track relaxation. Product-rule boards use unchanged full238candidate project/netclasses/custom rules plus scoped GND microvia rings; any remaining violation reported explicitly. Probes never manufacturing outputs.",
+  "source_sha256": {
+    "scripts/probe_v11_compact_ground_rules.py": "8b98735e671b842411e1667b6aecec027aed3231597e75c27f2f777a3aca3eba",
+    "hardware/v10/research/nrf9151-compact-io-escape/full-candidate/rehber-v11-compact-io.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-compact-io-escape/full-candidate/rehber-v11-compact-io.kicad_dru": "c47cf805fc0a414e563fd50c2cc6feaf8f4475267d725c1477a519357a9ddcd2",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/motor-front/motor-ground-front.kicad_pcb": "ba48c267cb6fde017bca6985908c4a149fb5810d9b5533072f23e305ce6ac9ed",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/motor-front/motor-ground-front.kicad_dru": "be5eb5b9db2b330c049b627208ec7432552042252558504e06a1380598e0f21e",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/motor-front/motor-ground-front.kicad_pro": "b81be24e975c60c8a6114569155651a5446c5e0730e2be779bf16320cc24be37",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/sccb-front/sccb-ground-front.kicad_pcb": "080621a506cffdd467dce98f915491319395abb03e4ad9bfa07a79aa365cf4b7",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/sccb-front/sccb-ground-front.kicad_dru": "be5eb5b9db2b330c049b627208ec7432552042252558504e06a1380598e0f21e",
+    "hardware/v10/research/nrf9151-compact-complete/ground-microvias/sccb-front/sccb-ground-front.kicad_pro": "40e52d62817a6d47fe98901fbb0015a84f36fe68589a5616355f083008a1b078"
+  }
+}

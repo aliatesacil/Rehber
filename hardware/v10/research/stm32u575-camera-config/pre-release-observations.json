@@ -1,0 +1,39 @@
+{
+  "status": "ALL_SOURCE_GENERATION_BUILD_TEST_CHECK_HANDLES_TERMINAL",
+  "operations": [
+    {
+      "session_id": 71411,
+      "operation": "pinned official public source download",
+      "exit_code": 0
+    },
+    {
+      "operation": "selected original C routines compiled to246-op trace",
+      "exit_code": 0
+    },
+    {
+      "session_id": 52889,
+      "operation": "executor tests and native ARM build",
+      "exit_code": 0
+    },
+    {
+      "session_id": 43999,
+      "operation": "shared-power configuration integration tests",
+      "exit_code": 0
+    },
+    {
+      "session_id": 20497,
+      "operation": "finaltests/nativecheckerfirstattempt",
+      "exit_code": 1,
+      "result": "testspassed;checker used wrong pre-power controller baseline,unaccepted"
+    },
+    {
+      "operation": "corrected source-comparison baseline/nativecheck",
+      "exit_code": 0
+    }
+  ],
+  "checker_baseline_correction": "NrfBoardController/NrfHostApplication/CameraPower now compare with frozen CameraPower stage;clock/transport/DMA/USB/flash comparisons still preserved. No firmware changed to satisfy checker.",
+  "no_live_download_build_test_or_solver": true,
+  "actual_capture_test": false,
+  "camera_config_enabled_at_boot": false,
+  "goal_complete": false
+}

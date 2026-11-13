@@ -1,0 +1,35 @@
+[
+  {
+    "part": "DTP303040",
+    "source": "https://www.dtpbattery.com/upload/pdf/DTP303040.pdf",
+    "capacity_mAh": 300,
+    "max_continuous_A": 0.3,
+    "reason": "Reject for EG800Q rail: 0.3 A maximum continuous discharge; bulk capacitor cannot establish multi-second LTE capability"
+  },
+  {
+    "part": "Grepow GRP5030027 300mAh 3C",
+    "source": "https://www.grepow.com/include/upload/kind/file/20200612/20200612112339_7262.pdf",
+    "max_catalog_A": 0.9,
+    "reason": "Insufficient current capability for conservative 2 A modem supply plus processor"
+  },
+  {
+    "part": "Grepow GRP5424034 385mAh 8C",
+    "source": "https://www.batteryworkshop.com/battery/Grepow-Rectangular-shape-GRP5424034-385mAh-lithium-battery.html",
+    "size_mm": [
+      23.9,
+      33.5,
+      5.45
+    ],
+    "reason": "Electrically promising; larger cell conflicts with current side-by-side full camera reservation. Retain as alternative, not electrically rejected"
+  },
+  {
+    "part": "Grepow GRP5030036 420mAh 10C",
+    "source": "https://www.batteryworkshop.com/battery/Grepow-Rectangular-shape-GRP5030036-420mAh-lithium-battery.html",
+    "size_mm": [
+      30,
+      36,
+      5
+    ],
+    "reason": "Electrically promising; larger XY footprint leaves no full camera bay with current arrangement. Revisit after actual camera drawing"
+  }
+]

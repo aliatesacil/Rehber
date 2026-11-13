@@ -1,0 +1,16 @@
+Complete252 variable-native model 267 member/shadow boxes; 35187 pair disjunctions
+All-native checkpoint checkpoint-001.json {'wall_seconds': 21.392202796000003, 'objective': 63.0, 'bound': 0.0, 'independent_collisions': 45, 'independent_score': 97.015471}
+Traceback (most recent call last):
+  File "/home/garipadam/Desktop/tübitak/scripts/solve_v11_u575_native_all252.py", line 90, in <module>
+    t=time.monotonic();status=solver.solve(model,progress)
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/garipadam/Desktop/tübitak/.tools/placement-python/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2500, in solve
+    self.__solve_wrapper.solve_and_return_response_wrapper(model.proto)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/garipadam/Desktop/tübitak/.tools/placement-python/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2815, in OnSolutionCallback
+    self.on_solution_callback()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/garipadam/Desktop/tübitak/scripts/solve_v11_u575_native_all252.py", line 81, in on_solution_callback
+    sol=[dict(ref=r,option=self.value(opts[r]),x=self.value(xs[r]),y=self.value(ys[r])) for r in es];a=audit(m,sol);e=edge_audit(m,sol);assert not e['violations'] and len(a['violations'])<=round(self.objective_value)
+                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

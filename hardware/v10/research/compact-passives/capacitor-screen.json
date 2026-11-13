@@ -1,0 +1,1076 @@
+{
+  "scope": "Screening of ALL nominal 100nF capacitors; no blanket 0201 substitution approved",
+  "source_design_sha256": "23fe6eb32d8268682f194c6be8684c485aba63a1a6159e0aaf00da70f014c03c",
+  "source_board_sha256": "fdd5f4afc81329ca4d9bbb750a959f8e02075012c02f7e700ddc1b595535e3fe",
+  "candidates": [
+    {
+      "mpn": "C0603X5R1A104K030BC",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1A104K030BC",
+      "nominal_nF": 100,
+      "tolerance_percent": 10,
+      "voltage_rating_V": 10,
+      "dielectric": "X5R",
+      "operating_C": [
+        -55,
+        85
+      ],
+      "size_max_mm": [
+        0.63,
+        0.33,
+        0.33
+      ],
+      "graph_readings": [
+        {
+          "DC_V": 2,
+          "approximate_nF_interval": [
+            60,
+            75
+          ]
+        },
+        {
+          "DC_V": 4,
+          "approximate_nF_interval": [
+            35,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "mpn": "C0603X5R1E104K030BB",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X5R1E104K030BB",
+      "nominal_nF": 100,
+      "tolerance_percent": 10,
+      "voltage_rating_V": 25,
+      "dielectric": "X5R",
+      "operating_C": [
+        -55,
+        85
+      ],
+      "size_max_mm": [
+        0.63,
+        0.33,
+        0.33
+      ],
+      "graph_readings": [
+        {
+          "DC_V": 5,
+          "approximate_nF_interval": [
+            40,
+            50
+          ]
+        },
+        {
+          "DC_V": 10,
+          "approximate_nF_interval": [
+            15,
+            25
+          ]
+        }
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "ref": "C12",
+      "value": "100nF 10V",
+      "net": "PRE_3V8",
+      "pins": {
+        "1": "PRE_3V8",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C18",
+      "value": "100nF 10V",
+      "net": "LTE_3V8",
+      "pins": {
+        "1": "LTE_3V8",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C21",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C22",
+      "value": "100nF 10V",
+      "net": "ADC_PRE",
+      "pins": {
+        "1": "ADC_PRE",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "ADC divider filter",
+      "decision": "withhold_substitution",
+      "reason": "Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C23",
+      "value": "100nF 10V",
+      "net": "ADC_LTE",
+      "pins": {
+        "1": "ADC_LTE",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "ADC divider filter",
+      "decision": "withhold_substitution",
+      "reason": "Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C24",
+      "value": "100nF 10V",
+      "net": "ADC_SYS",
+      "pins": {
+        "1": "ADC_SYS",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "ADC divider filter",
+      "decision": "withhold_substitution",
+      "reason": "Bias-dependent pole and source impedance/noise rejection need validation; preserve current RC design",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C25",
+      "value": "100nF 50V X7R",
+      "net": "CHG_PMID",
+      "pins": {
+        "1": "CHG_PMID",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "charger high-voltage bypass",
+      "decision": "withhold_substitution",
+      "reason": "Original 50V X7R requirement is not met by either 10V/25V X5R candidate",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C101",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C202",
+      "value": "100nF",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C203",
+      "value": "100nF",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C204",
+      "value": "100nF",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C205",
+      "value": "100nF",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C208",
+      "value": "100nF",
+      "net": "MCU_VDD_SPI",
+      "pins": {
+        "1": "MCU_VDD_SPI",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C210",
+      "value": "100nF",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C214",
+      "value": "100nF",
+      "net": "BUTTON_READ",
+      "pins": {
+        "1": "BUTTON_READ",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "button input RC filter",
+      "decision": "withhold_substitution",
+      "reason": "Capacitance depends on instantaneous button voltage; nominal RC/software-debounce assumptions need review",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C215",
+      "value": "100nF",
+      "net": "BUTTON_STOP",
+      "pins": {
+        "1": "BUTTON_STOP",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "button input RC filter",
+      "decision": "withhold_substitution",
+      "reason": "Capacitance depends on instantaneous button voltage; nominal RC/software-debounce assumptions need review",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C302",
+      "value": "100nF 10V",
+      "net": "GNSS_3V3",
+      "pins": {
+        "1": "GNSS_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C308",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C309",
+      "value": "100nF 10V",
+      "net": "GNSS_3V3",
+      "pins": {
+        "1": "GNSS_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C402",
+      "value": "100nF 10V",
+      "net": "SYS",
+      "pins": {
+        "1": "SYS",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C503",
+      "value": "100nF 10V",
+      "net": "MOTOR_3V0",
+      "pins": {
+        "1": "MOTOR_3V0",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "motor cable bypass",
+      "decision": "withhold_substitution",
+      "reason": "EMI spectrum and cable transient/voltage stress need qualification",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C504",
+      "value": "100nF 10V",
+      "net": "MOTOR_3V0",
+      "pins": {
+        "1": "MOTOR_3V0",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "motor cable bypass",
+      "decision": "withhold_substitution",
+      "reason": "EMI spectrum and cable transient/voltage stress need qualification",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C601",
+      "value": "100nF 10V",
+      "net": "LTE_3V8",
+      "pins": {
+        "1": "LTE_3V8",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C606",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C607",
+      "value": "100nF 10V",
+      "net": "LTE_VDD_EXT_1V8",
+      "pins": {
+        "1": "LTE_VDD_EXT_1V8",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C608",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C609",
+      "value": "100nF 10V",
+      "net": "LTE_VDD_EXT_1V8",
+      "pins": {
+        "1": "LTE_VDD_EXT_1V8",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C614",
+      "value": "100nF 10V 10%",
+      "net": "LTE_SIM_VDD",
+      "pins": {
+        "1": "LTE_SIM_VDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "eUICC local bypass",
+      "decision": "withhold_substitution",
+      "reason": "Resolve modem/eUICC recommended bypass conflict and voltage modes before replacement",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C703",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C706",
+      "value": "100nF 10V",
+      "net": "CAM_AVDD",
+      "pins": {
+        "1": "CAM_AVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C709",
+      "value": "100nF 10V",
+      "net": "CAM_DVDD",
+      "pins": {
+        "1": "CAM_DVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C710",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C711",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C712",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C713",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C714",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C715",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C716",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C717",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C718",
+      "value": "100nF 10V",
+      "net": "CAM_DOVDD",
+      "pins": {
+        "1": "CAM_DOVDD",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    },
+    {
+      "ref": "C719",
+      "value": "100nF 10V",
+      "net": "MCU_3V3",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "original_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "role": "supply bypass",
+      "decision": "withhold_substitution",
+      "reason": "No guaranteed effective-C minimum or PDN impedance/placement validation for this application",
+      "minimum_effective_nF_required": null,
+      "selected_mpn": null,
+      "electrical_qualified": false
+    }
+  ],
+  "other_capacitors": [
+    {
+      "ref": "C1",
+      "value": "47nF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C2",
+      "value": "4.7uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C3",
+      "value": "1uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C4",
+      "value": "10uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C5",
+      "value": "22uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C6",
+      "value": "22uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C7",
+      "value": "10uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C8",
+      "value": "10uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C9",
+      "value": "22uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C10",
+      "value": "22uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C11",
+      "value": "22uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C13",
+      "value": "1uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C14",
+      "value": "4.7nF 50V C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C15",
+      "value": "47uF 6.3V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C16",
+      "value": "47uF 6.3V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C17",
+      "value": "47uF 6.3V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C19",
+      "value": "4.7uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C20",
+      "value": "22uF 6.3V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C102",
+      "value": "1uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C201",
+      "value": "10uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C206",
+      "value": "10uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C207",
+      "value": "1uF",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C209",
+      "value": "1uF",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C211",
+      "value": "1uF",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C212",
+      "value": "15pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C213",
+      "value": "15pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C216",
+      "value": "DNP RF tune",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C217",
+      "value": "DNP RF tune",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C301",
+      "value": "1uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C303",
+      "value": "4.7uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C304",
+      "value": "DNP RF shunt",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C305",
+      "value": "DNP RF shunt",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C306",
+      "value": "1uF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C307",
+      "value": "2.2nF 50V C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C401",
+      "value": "10uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C501",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C502",
+      "value": "4.7uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C602",
+      "value": "33pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C603",
+      "value": "10pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C604",
+      "value": "DNP RF shunt",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C605",
+      "value": "DNP RF shunt",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C610",
+      "value": "10nF 10V",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C611",
+      "value": "33pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C612",
+      "value": "33pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C613",
+      "value": "33pF C0G",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C615",
+      "value": "680nF 10V 10%",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C701",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C702",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C704",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C705",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C707",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    },
+    {
+      "ref": "C708",
+      "value": "2.2uF 10V X5R",
+      "reason": "Outside 100nF study; retain original package/value"
+    }
+  ],
+  "ADC_illustrations": [
+    {
+      "ref": "C22",
+      "net": "ADC_PRE",
+      "resistor_refs": [
+        "R17",
+        "R18"
+      ],
+      "thevenin_ohm": 23500.0,
+      "nominal_tau_ms": 2.35,
+      "nominal_pole_Hz": 67.72550769867887,
+      "illustrative_cap_bias_V": 2,
+      "illustrative_typical_C_interval_nF": [
+        60,
+        75
+      ],
+      "illustrative_tau_ms": [
+        1.4100000000000001,
+        1.7625
+      ],
+      "illustrative_pole_Hz": [
+        90.30067693157183,
+        112.87584616446479
+      ],
+      "actual_rail_or_temperature_bound": false
+    },
+    {
+      "ref": "C23",
+      "net": "ADC_LTE",
+      "resistor_refs": [
+        "R19",
+        "R20"
+      ],
+      "thevenin_ohm": 23500.0,
+      "nominal_tau_ms": 2.35,
+      "nominal_pole_Hz": 67.72550769867887,
+      "illustrative_cap_bias_V": 2,
+      "illustrative_typical_C_interval_nF": [
+        60,
+        75
+      ],
+      "illustrative_tau_ms": [
+        1.4100000000000001,
+        1.7625
+      ],
+      "illustrative_pole_Hz": [
+        90.30067693157183,
+        112.87584616446479
+      ],
+      "actual_rail_or_temperature_bound": false
+    },
+    {
+      "ref": "C24",
+      "net": "ADC_SYS",
+      "resistor_refs": [
+        "R21",
+        "R22"
+      ],
+      "thevenin_ohm": 23500.0,
+      "nominal_tau_ms": 2.35,
+      "nominal_pole_Hz": 67.72550769867887,
+      "illustrative_cap_bias_V": 2,
+      "illustrative_typical_C_interval_nF": [
+        60,
+        75
+      ],
+      "illustrative_tau_ms": [
+        1.4100000000000001,
+        1.7625
+      ],
+      "illustrative_pole_Hz": [
+        90.30067693157183,
+        112.87584616446479
+      ],
+      "actual_rail_or_temperature_bound": false
+    }
+  ],
+  "capacitor_substitutions": 0,
+  "credited_area_saving_mm2": 0,
+  "active_board_changed": false,
+  "electrical_qualified": false,
+  "full_fit_proven": false,
+  "next_action": "Qualify higher nominal-C candidates by application, or reduce connector/test-interface area. Do not shrink supply caps by nominal value alone."
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS_EXACT_ORIGINAL_CIRCUIT_AND_NATIVE_UUID_PARTITION_HOST_LAYOUT_STILL_INCOMPLETE",
+  "host_refs": 284,
+  "card_refs": 17,
+  "old_combined_refs": 299,
+  "new_combined_refs": 301,
+  "new_ports_only": [
+    "J2101",
+    "J2102"
+  ],
+  "original_unique_pad_contracts_retained_once": 1482,
+  "new_unique_port_pads": 24,
+  "total_host_card_unique_pads": 1506,
+  "migrated_power_refs": [
+    "C13",
+    "C14",
+    "C17",
+    "C18",
+    "C902",
+    "R11",
+    "R12",
+    "U3"
+  ],
+  "migrated_power_pad_UUIDs": 22,
+  "all_original_XML_pin_function_type_net_and_fields_preserved": true,
+  "remaining704_copper_UUID_geometry_and_nets_unchanged": true,
+  "only_original_CT33_QOD57_copper_removed": true,
+  "all_native_keepouts_zone_outlines_layers_nets_unchanged": true,
+  "retained_pad_copper_group_changes": {},
+  "source_rules_and_netclasses_NOT_relaxed": true,
+  "host_canonical_native_geometry_sha256": "9c075b41703619d41d27bd4295c226fc235ae6faa3c99a10ea1cc856f09fdca0",
+  "host_ERC_errors": 0,
+  "host_ERC_existing_warnings": 4,
+  "host_schematic_parity": 0,
+  "new_host_port_selected_DRC": 0,
+  "source_refilled_native_DRC": 356,
+  "host_native_DRC": 366,
+  "DRC_delta_by_type": {
+    "removed": {
+      "items_not_allowed": 24
+    },
+    "added": {
+      "items_not_allowed": 24,
+      "track_dangling": 7,
+      "via_dangling": 3
+    }
+  },
+  "source_refilled_unconnected_groups": 499,
+  "host_unconnected_groups": 499,
+  "source_refilled_native_ratsnest": 724,
+  "host_native_ratsnest": 735,
+  "source_cached_fill_NOT_used_for_comparison": true,
+  "baseline_DRC_uses_matching_local_libraries_and_dru": true,
+  "circuit_intent_preserved_does_NOT_mean_old_copper_connections_preserved": true,
+  "host_port_to_net_routes_flex_and_current_NOT_qualified": true,
+  "main_camera_cut_and_remaining_layout_NOT_done": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_merged_power_host.py": "97de116782dbfc9a00d5ef3d763921ee7a48b77d37c00af7b9145f0ddfd164ae",
+    "scripts/check_power_blade_native.py": "1db53e7be5187efb8a0f72b83e8ec47d22fa9f5ffeb368b228abd2b034365e55",
+    "hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_dru": "56d08709ebdd7fd010cbf7e0038da82ffc8e8c16a7a13ad8e4c9474581b5b0e0",
+    "hardware/v10/research/vertical-esim/host/erc.json": "d01b826d6c5a43f78847559e6d6b449f606421b23edca6db8dff77bc937cca87",
+    "hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_pcb": "d73e928c466009e0012d893abc02d47c010dd5517766008de0d9ca161f9b17b4",
+    "hardware/v10/research/merged-sim-power-routing/card/rehber-merged-sim-power-routing.kicad_pcb": "fb7e55985438f8acabf433aa1393a0eb7a4f448c4cec44a661979f39bc43506e",
+    "hardware/v10/research/vertical-esim/card/rehber-vertical-esim.kicad_pcb": "bd78c14b9acac55defba9340a81435dc5b1b03e5f75c547908344eeba2ac17a3",
+    "hardware/v10/research/merged-power-host/host/rehber-v45-power-host.kicad_pcb": "1c3a935c64e4a0a7c7793c63ce1a7b9bfaea24b23471a05b522b9be93f5688ae",
+    "hardware/v10/research/merged-power-host/host/netlist.xml": "ad0a334835d5bf4f84fe24be8644244997fc9213e0022ff4389ac5cfee1f9b01",
+    "hardware/v10/research/merged-power-host/host/erc.json": "cecd901c343f650e73453286c35dfc3adf00665a64a2f6b492b3cffdc63c1fec",
+    "hardware/v10/research/merged-power-host/host/drc.json": "a3e235efac2d6c15e763a492903792994e21f73e75b0072ff0a9c64f21d7b3b5",
+    "hardware/v10/research/vertical-esim/host/netlist.xml": "24b09f61f53eba42757a9c310e42e836a054c7849d7fda47b1b9c38a665cd4c0",
+    "hardware/v10/research/vertical-esim/card/netlist.xml": "768ccfdcb1b4c5c5b910b8a40a2e66b417a08e5aee6f15b6280d3e312e07fa6a",
+    "hardware/v10/research/merged-sim-power-routing/card/netlist.xml": "3a84d7963b77f56a13428eaccde48988529370e71c3d9d81119c631c2557c6ea",
+    "hardware/v10/research/merged-power-host/source-refilled-drc.json": "0900831c70843648d1b34ae2753a5a63689b7531a48e3a971df62830a8e326d9",
+    "hardware/v10/research/merged-power-host/build-check.json": "9964ece2ed716e4cc21679c3796942e217226221e462eed5afb0a979db8d574b",
+    "hardware/v10/research/merged-power-host/port-placement-check.json": "0dd3172b631e868094996618ec8e3567659c82b81f932429f7d4fed4bbd34740"
+  }
+}

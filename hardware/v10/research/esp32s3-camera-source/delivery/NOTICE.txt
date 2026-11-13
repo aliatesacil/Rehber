@@ -1,0 +1,25 @@
+Current camera-source candidate provenance: 2026-10-27
+
+This candidate uses Arduino-ESP32 3.3.11, ESP-IDF v5.5.5 bundled libraries,
+Xtensa tool bundle2601 and the external SDK camera archive whose exact hash is
+recorded in target-build-check.json. It uses the SDK SCCB implementation.
+It does not link the prior application's custom SCCB or MP3 wrapper.
+
+The preserved release/licenses/esp32-NOTICE.txt belongs to an older v10 core3.3.2
+build. It is retained ONLY to preserve the original review archive and manifest;
+its versions, custom SCCB and audio claims do NOT describe this new candidate.
+Use this notice and the esp32s3-camera-source reports for current provenance.
+
+Arduino-ESP32 source and upstream notices (including LGPL component notices):
+https://github.com/espressif/arduino-esp32/tree/3.3.11
+ESP-IDF source and component licenses:
+https://github.com/espressif/esp-idf/tree/v5.5.5
+Arduino library builder:
+https://github.com/espressif/esp32-arduino-lib-builder
+esp32-camera source and component notices (Apache-2.0, SCCB MIT and others):
+https://github.com/espressif/esp32-camera
+The reviewed API URL is not an exact-source-revision claim for the bundled
+precompiled camera archive. Its hash, SDK version and native linkage are recorded.
+The external SDK/compiler and their full source/license trees are not archived.
+Install the recorded upstream versions and retain their original license notices.
+No device was flashed or physically qualified.

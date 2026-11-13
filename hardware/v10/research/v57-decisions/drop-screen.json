@@ -1,0 +1,26 @@
+{
+  "status": "V57_ANALYTIC_DROP_SCREEN",
+  "drop_m": 1.5,
+  "body_mass_kg": 0.0282,
+  "impact_velocity_m_s": 5.42,
+  "energy_J": 0.415,
+  "corner_radius_mm": 5,
+  "PC_yield_MPa": 62,
+  "corner_dent_depth_mm": 0.377,
+  "peak_force_N": 2201,
+  "peak_deceleration_g": 7964,
+  "pulse_ms": 0.139,
+  "delta_v_m_s": 5.42,
+  "JEDEC_B111_delta_v_m_s": 4.68,
+  "support_loads_N": {
+    "battery (6 g est)": 468.7,
+    "servo (1.5 g)": 117.2,
+    "camera module (2 g est)": 156.2
+  },
+  "conclusions": [
+    "corner takes a ~0.4 mm permanent dent (cosmetic), shell stress is contact-local",
+    "velocity change exceeds the JEDEC 1500 g board drop by ~15 %: BGA/SiP corner bond and battery foam frame are required, not optional",
+    "flat-face drops and strap-attached drops are not modelled"
+  ],
+  "physical_test": false
+}

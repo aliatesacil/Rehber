@@ -1,0 +1,804 @@
+{
+ "status": "V76_POC_FINAL_CASE_CHECK",
+ "all_ok": true,
+ "camera_cable": {
+  "path_mm": 45.5,
+  "rolling_slack_mm": 10.2,
+  "cable_mm": 75.0,
+  "spare_mm": 19.3,
+  "ok": true
+ },
+ "geometry": {
+  "outer_mm": [
+   70.0,
+   63.0,
+   33.0
+  ],
+  "wall_mm": 1.8,
+  "floor_mm": 1.6,
+  "lid_mm": 1.6,
+  "shelf_mm": 1.2,
+  "min_printable_wall_ok": true
+ },
+ "probes": [
+  {
+   "probe": 1,
+   "label": "modules vs each other",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     7.0,
+     20.9,
+     10.4
+    ],
+    [
+     67.2,
+     58.4,
+     22.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 2,
+   "label": "modules vs case, shelf and both lids",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     3.2,
+     2.0
+    ],
+    [
+     68.2,
+     61.2,
+     23.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 3,
+   "label": "drum -45..+45 vs modules, case and camera cable",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     32.7,
+     3.0,
+     21.0
+    ],
+    [
+     32.7,
+     15.0,
+     33.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 4,
+   "label": "camera inside the drum",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 5,
+   "label": "camera view (+/-20 deg at -45/0/+45) vs case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 6,
+   "label": "key caps pass through the lid",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     52.0,
+     6.5,
+     30.1
+    ],
+    [
+     67.0,
+     12.5,
+     30.1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 7,
+   "label": "USB-C plug + overmold to the MB (back wall)",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 8,
+   "label": "skin-to-PPG sensor path through the floor",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 9,
+   "label": "servo horn vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 10,
+   "label": "camera cable route vs modules, case and wire channels",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 11,
+   "label": "camera at -45/+45 vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 12,
+   "label": "dev lid open over the board and the whole bay",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 13,
+   "label": "battery switch lever reachable through the wall",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 14,
+   "label": "speaker faces its wall grille",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 15,
+   "label": "only the lid above the GPS patch antenna",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 16,
+   "label": "battery cell clear of case, rail and ledge",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 17,
+   "label": "lid finger over the drum journal clear of drum, boss and keys",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 18,
+   "label": "wire channels free of modules, case, drum sweep and camera cable",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     6.0,
+     20.9,
+     8.9
+    ],
+    [
+     41.4,
+     57.0,
+     10.2
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "assembly_order": [
+  {
+   "step": 1,
+   "part": "vibration motor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 2,
+   "part": "PPG sensor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 3,
+   "part": "battery switch",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     68.2,
+     4.5,
+     3.0
+    ],
+    [
+     68.2,
+     13.1,
+     31.4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 4,
+   "part": "battery cell",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 5,
+   "part": "TP4056",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 6,
+   "part": "MPU6050",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 7,
+   "part": "perfboard",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 8,
+   "part": "shelf",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     2.3,
+     30.0,
+     9.0
+    ],
+    [
+     3.0,
+     48.0,
+     9.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 9,
+   "part": "ADS1115",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     22.8,
+     10.2
+    ],
+    [
+     20.4,
+     50.8,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 10,
+   "part": "PAM8403",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     21.0,
+     19.3,
+     10.2
+    ],
+    [
+     39.5,
+     40.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 11,
+   "part": "2x6 connector",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     23.5,
+     41.2,
+     10.2
+    ],
+    [
+     34.5,
+     56.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 12,
+   "part": "speaker",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     6.0,
+     61.2,
+     2.0
+    ],
+    [
+     26.0,
+     61.2,
+     31.4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 13,
+   "part": "GPS deck",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     2.3,
+     19.9,
+     10.2
+    ],
+    [
+     37.8,
+     56.4,
+     16.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 14,
+   "part": "GPS module + antenna",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     7.0,
+     20.5,
+     17.2
+    ],
+    [
+     32.0,
+     55.5,
+     17.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 15,
+   "part": "servo + horn + drum",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 16,
+   "part": "key board",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     52.2,
+     3.2,
+     23.5
+    ],
+    [
+     66.9,
+     13.2,
+     23.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 17,
+   "part": "ESP32-CAM + MB",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "service_removal": [
+  {
+   "part": "shelf",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "ADS1115",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     22.8,
+     10.2
+    ],
+    [
+     20.4,
+     50.8,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "PAM8403",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     21.0,
+     19.3,
+     10.2
+    ],
+    [
+     39.5,
+     40.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "2x6 connector",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     23.5,
+     41.2,
+     10.2
+    ],
+    [
+     34.5,
+     56.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "GPS deck",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     11.0,
+     19.9,
+     10.2
+    ],
+    [
+     37.8,
+     56.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "GPS module + antenna",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     7.0,
+     20.5,
+     17.2
+    ],
+    [
+     32.0,
+     55.5,
+     17.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "key board",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "ESP32-CAM + MB",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "supports": [
+  {
+   "probe": 21,
+   "label": "shelf on the left-wall ledge",
+   "contact_mm3": 3.78,
+   "ok": true
+  },
+  {
+   "probe": 22,
+   "label": "shelf on pillar 1",
+   "contact_mm3": 0.339,
+   "ok": true
+  },
+  {
+   "probe": 23,
+   "label": "shelf on pillar 2",
+   "contact_mm3": 0.339,
+   "ok": true
+  },
+  {
+   "probe": 24,
+   "label": "shelf on pillar 3",
+   "contact_mm3": 0.339,
+   "ok": true
+  },
+  {
+   "probe": 25,
+   "label": "shelf on pillar 4",
+   "contact_mm3": 0.339,
+   "ok": true
+  },
+  {
+   "probe": 26,
+   "label": "key board on the front-wall ledge",
+   "contact_mm3": 3.36,
+   "ok": true
+  },
+  {
+   "probe": 27,
+   "label": "key board on the back-right post",
+   "contact_mm3": 0.141,
+   "ok": true
+  },
+  {
+   "probe": 28,
+   "label": "key board on the post",
+   "contact_mm3": 0.115,
+   "ok": true
+  },
+  {
+   "probe": 29,
+   "label": "GPS deck on the left-wall ledge",
+   "contact_mm3": 2.727,
+   "ok": true
+  },
+  {
+   "probe": 30,
+   "label": "GPS deck leg 1 on the shelf",
+   "contact_mm3": 0.941,
+   "ok": true
+  },
+  {
+   "probe": 31,
+   "label": "GPS deck leg 2 on the shelf",
+   "contact_mm3": 0.941,
+   "ok": true
+  },
+  {
+   "probe": 32,
+   "label": "GPS deck leg 3 on the shelf",
+   "contact_mm3": 0.778,
+   "ok": true
+  },
+  {
+   "probe": 33,
+   "label": "GPS module on the deck",
+   "contact_mm3": 262.5,
+   "ok": true
+  }
+ ],
+ "print_tolerance": [
+  {
+   "part": "ESP32-CAM + MB",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "battery cell",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "TP4056",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "ADS1115",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     3.1,
+     22.5,
+     10.2
+    ],
+    [
+     20.7,
+     51.1,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "MPU6050",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "PAM8403",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     20.7,
+     19.2,
+     10.2
+    ],
+    [
+     39.6,
+     40.7,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "perfboard",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "2x6 connector",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     23.2,
+     40.9,
+     10.2
+    ],
+    [
+     34.8,
+     56.6,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "GPS module",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     6.7,
+     20.2,
+     17.2
+    ],
+    [
+     32.3,
+     55.8,
+     17.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "GPS antenna",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "speaker (on its wall)",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     5.7,
+     61.2,
+     2.0
+    ],
+    [
+     26.3,
+     61.2,
+     16.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "PPG sensor",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "vibration motor",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "servo body",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "key board",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     51.9,
+     2.9,
+     23.5
+    ],
+    [
+     66.9,
+     13.5,
+     23.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "battery switch (lever side on its wall)",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": [
+    [
+     68.2,
+     4.2,
+     3.0
+    ],
+    [
+     68.2,
+     13.4,
+     6.5
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "module_sizes": "ESTIMATES (poc76.scad header); measure and rerun",
+ "physical_test": false
+}

@@ -1,0 +1,30 @@
+{
+  "primary_source": "https://www.ti.com/lit/ds/symlink/tmag3001.pdf",
+  "document": "SLYS053C May2025 sections6.4.2 and7",
+  "register_contract_inherited_from": "hardware/v10/research/tmag3001-pair-acquisition/source-review.json",
+  "register_contract_SHA256": "cc6385bcc8081ff46d0521777cfbb3cd5256c354bf0b8ddf9a4d0660ba23e711",
+  "sleep_wakes_on_I2C_per_primary_source": true,
+  "wake_NACK_used_as_conservative_mock_model_not_measured_device_behavior": true,
+  "new_target_files": 87,
+  "raw_grant_motor_quiet_only": true,
+  "raw_grant_denies_old_lid_health_camera_general_register_paths": true,
+  "same_I2C1_and_existing_lidTransaction": true,
+  "new_ADC_owner": false,
+  "new_GPIO_writes": false,
+  "core_failed_sleep_repair_wake_wait_sleep_budget_ms": 50,
+  "repair_is_not_measurement_retry": true,
+  "repair_ACK_is_not_current_or_retention_proof": true,
+  "main_request_predicate_manually_reviewed_not_host_executed": true,
+  "all_main_runtime_interactions_proven": false,
+  "calibrated_slider_provider_bound": false,
+  "health_physical_measurement_added": false,
+  "KiCad_or_mechanics_changed": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/tmag3001-pair-acquisition/source-review.json": "cc6385bcc8081ff46d0521777cfbb3cd5256c354bf0b8ddf9a4d0660ba23e711",
+    "firmware/stm32/RehberU575InputRaw/main.cpp": "87152ac0c2606d022d947c9db0b71695fbf3c8c5db02824671fac4ff0ae44578",
+    "firmware/stm32/RehberU575InputRaw/transport_hardware.cpp": "d6b173e6523d483b1fe38ef4d9617d418ab60e861cdd2e44ad998b9e4e76c50b",
+    "firmware/stm32/RehberU575InputRaw/Stm32InputRaw.h": "b6992c603400bf671a7161921c602642325998e1bf9da74e30029e3b9682ea2c"
+  }
+}

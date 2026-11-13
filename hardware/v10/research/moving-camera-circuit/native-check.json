@@ -1,0 +1,39 @@
+{
+  "status": "PASS_65REF_CAMERA_PRESERVATION_NATIVE_PINS_UART_AND_NEGATIVE_CONTRACT_AUDIT",
+  "refs": 65,
+  "retained_camera_refs": 46,
+  "new_bridge_refs": 19,
+  "pin_net_nodes": 270,
+  "ERC_errors": 0,
+  "ERC_warnings": 0,
+  "schematic_parity_violations": 0,
+  "geometry_DRC_violations": 8,
+  "geometry_DRC_scope": "Eight inherited TXU0104 U704..707 internal pad gaps0.1741mm vs0.2mm;not waived",
+  "whole_graph_unrouted_edges": 182,
+  "JSON_unconnected_items": 182,
+  "tracks_and_vias": 0,
+  "source_footprint_geometry_preserved_except_name": true,
+  "source_camera_pin_function_type_values_preserved_except_three_boundary_nets": true,
+  "UART_native_GPIO38_TX_GPIO39_RX_and_fixed_J1702_port_match": true,
+  "camera_and_power_pin_defaults_not_yet_bound_to_native_firmware": true,
+  "negative_mutations_rejected": 50,
+  "camera46_courtyard_stroke_bbox_sum_mm2": "178.784800",
+  "bridge19_courtyard_stroke_bbox_sum_mm2": "120.801300",
+  "all65_courtyard_stroke_bbox_sum_mm2": "299.586100",
+  "old_camera_macro_projection_mm": [
+    21.2,
+    12.5
+  ],
+  "old_macro_rect_area_mm2": "265.00",
+  "conditional_single_face_shortfall_mm2": "34.586100",
+  "area_comparison_is_not_full_3D_fit_or_universal_impossibility_proof": true,
+  "main_v26_and_firmware_unchanged": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_moving_camera_circuit.py": "94ccf247125cf1bd5042ccd3d037402ad330bcc06a76c84c4ce54e311387f9a4",
+    "hardware/v10/research/serial-bridge-host-circuit/netlist.xml": "4827dc0c18d512d8b98bb51c44740ecdd173b5418dd1d89f055f70871fbb40ef",
+    "hardware/v10/research/serial-bridge-host-circuit/rehber-v26-serial-bridge-host.kicad_pcb": "aaa579e0518e6cbc915a415e2e187d4e6eb7e4e4fb79fb0088191a5af5410431",
+    "firmware/esp32/RehberSerialBridge/EspUart.h": "f1b8df0596d9c7d9b7a7b539de432c74bd8013061d43d52600b8eaa96e18ce84"
+  }
+}

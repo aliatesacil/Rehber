@@ -1,0 +1,93 @@
+{
+  "scope": "Previously checked solver coordinates, not a fresh native PCB audit",
+  "baseline": "power-groups-refined",
+  "baseline_inside": 210,
+  "baseline_outside": 44,
+  "pairs": [
+    {
+      "from": "U201:54",
+      "to": "L202:1",
+      "net": "XTAL_P",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": 14.049,
+      "parts_present": true,
+      "passes_new_rule": false
+    },
+    {
+      "from": "L202:2",
+      "to": "Y201:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": 12.321,
+      "parts_present": true,
+      "passes_new_rule": false
+    },
+    {
+      "from": "U201:53",
+      "to": "Y201:3",
+      "net": "XTAL_N",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": 5.878,
+      "parts_present": true,
+      "passes_new_rule": true
+    },
+    {
+      "from": "Y201:1",
+      "to": "C212:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": null,
+      "parts_present": false,
+      "passes_new_rule": false
+    },
+    {
+      "from": "Y201:3",
+      "to": "C213:1",
+      "net": "XTAL_N",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": null,
+      "parts_present": false,
+      "passes_new_rule": false
+    },
+    {
+      "from": "U301:J4",
+      "to": "C302:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": null,
+      "parts_present": false,
+      "passes_new_rule": false
+    },
+    {
+      "from": "U301:B1",
+      "to": "C303:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "baseline_L1_mm": null,
+      "parts_present": false,
+      "passes_new_rule": false
+    }
+  ],
+  "passing_pairs": 1,
+  "new_mandatory_missing": [
+    "C212",
+    "C213",
+    "C302",
+    "C303"
+  ],
+  "full_fit_proven": false
+}

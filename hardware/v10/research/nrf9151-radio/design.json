@@ -1,0 +1,1450 @@
+[
+  {
+    "ref": "U901",
+    "value": "nRF9151-LACA / revision TBD",
+    "lib": "RehberNordic:nRF9151",
+    "footprint": "RehberRadio:nRF9151_LGA113_12p1x11p1",
+    "xy": [
+      81.28,
+      127
+    ],
+    "pins": {
+      "1": "GND",
+      "2": null,
+      "3": "NRF_SWDCLK",
+      "4": "NRF_SWDIO",
+      "5": null,
+      "6": null,
+      "7": "GND",
+      "8": null,
+      "9": "NRF_RESET_OD",
+      "10": "NRF_ENABLE",
+      "11": null,
+      "12": null,
+      "13": "GND",
+      "14": "NRF_VDD",
+      "15": "GND",
+      "16": "SIM_RST_1V8",
+      "17": "SIM_IO_1V8",
+      "18": "SIM_CLK_1V8",
+      "19": "SIM_1V8",
+      "20": "GND",
+      "21": null,
+      "22": null,
+      "23": null,
+      "24": "NRF_DEC0",
+      "25": "GND",
+      "26": null,
+      "27": null,
+      "28": null,
+      "29": null,
+      "30": "GND",
+      "31": null,
+      "32": null,
+      "33": null,
+      "34": "GND",
+      "35": "LTE_RF_50R",
+      "36": "GND",
+      "37": null,
+      "38": "GND",
+      "39": "GND",
+      "40": "GND",
+      "41": "GND",
+      "42": "GPS_RF_50R",
+      "43": "GND",
+      "44": null,
+      "45": null,
+      "46": "GND",
+      "47": null,
+      "48": null,
+      "49": null,
+      "50": null,
+      "51": "GND",
+      "52": "GNSS_LNA_EN",
+      "53": null,
+      "54": null,
+      "55": "GND",
+      "56": "NRF_TX_TO_HOST",
+      "57": "NRF_RX_FROM_HOST",
+      "58": "NRF_RTS_TO_HOST_CTS",
+      "59": "NRF_CTS_FROM_HOST_RTS",
+      "60": "GND",
+      "61": null,
+      "62": null,
+      "63": null,
+      "64": null,
+      "65": "NRF_GPIO_3V3",
+      "66": "GND",
+      "67": null,
+      "68": null,
+      "69": null,
+      "70": null,
+      "71": "GND",
+      "72": null,
+      "73": null,
+      "74": null,
+      "75": null,
+      "76": "GND",
+      "77": null,
+      "78": null,
+      "79": null,
+      "80": null,
+      "81": null,
+      "82": null,
+      "83": null,
+      "84": null,
+      "85": null,
+      "86": null,
+      "87": null,
+      "88": null,
+      "89": null,
+      "90": null,
+      "91": null,
+      "92": null,
+      "93": null,
+      "94": null,
+      "95": null,
+      "96": null,
+      "97": null,
+      "98": null,
+      "99": null,
+      "100": null,
+      "101": null,
+      "102": null,
+      "103": null,
+      "104": null,
+      "105": "GND",
+      "106": "GND",
+      "107": "GND",
+      "108": "GND",
+      "109": "GND",
+      "110": "GND",
+      "111": "GND",
+      "112": "GND",
+      "113": "GND"
+    },
+    "mpn": "nRF9151-LACA-R7",
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/pin.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C901",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      40.64
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C902",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "GND"
+    },
+    "xy": [
+      254.0,
+      40.64
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C903",
+    "value": "47uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0805_2012Metric",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "GND"
+    },
+    "xy": [
+      317.5,
+      40.64
+    ],
+    "mpn": "GRM21BR61A476ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C904",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0603_1608Metric",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      91.44
+    ],
+    "mpn": "GRM188R61A106MAAL",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C905",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      254.0,
+      91.44
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C906",
+    "value": "4.7uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      317.5,
+      91.44
+    ],
+    "mpn": "GRM155R60J475ME47",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C907",
+    "value": "4.7uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_DEC0",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      142.24
+    ],
+    "mpn": "GRM155R60J475ME47",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "FB901",
+    "value": "22R@100MHz 6A 8mR",
+    "lib": "Device:L",
+    "footprint": "RehberRadio:DK_BLM18",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "NRF_VDD"
+    },
+    "xy": [
+      317.5,
+      142.24
+    ],
+    "mpn": "BLM18SD220SN1",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "R901",
+    "value": "10k 5%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "NRF_ENABLE"
+    },
+    "xy": [
+      190.5,
+      193.04
+    ],
+    "mpn": "RC0201JR-0710KL",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "U902",
+    "value": "TPS3808G01DRVR",
+    "lib": "RehberSequence:TPS3808G01_DRV",
+    "footprint": "RehberRadio:Supervisor_DRV",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_VDD_SENSE",
+      "3": null,
+      "4": "NRF_GPIO_REQ",
+      "5": "GND",
+      "6": "NRF_DELAY_OK_N",
+      "7": "GND"
+    },
+    "xy": [
+      76.2,
+      66.04
+    ],
+    "mpn": "TPS3808G01DRVR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U903",
+    "value": "SN74AUP1G17DRLR",
+    "lib": "RehberSequence:SN74AUP1G17_DRL",
+    "footprint": "RehberRadio:TI_DRL0005A_AUP1G17",
+    "pins": {
+      "1": null,
+      "2": "NRF_DELAY_OK_N",
+      "3": "GND",
+      "4": "NRF_GPIO_SWITCH_ON",
+      "5": "MCU_3V3"
+    },
+    "xy": [
+      190.5,
+      66.04
+    ],
+    "mpn": "SN74AUP1G17DRLR",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U904",
+    "value": "TPS22992RXPR",
+    "lib": "RehberSequence:TPS22992_RXP",
+    "footprint": "RehberRadio:Switch_RXP",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_3V3",
+      "3": "NRF_GPIO_PG",
+      "4": "GND",
+      "5": null,
+      "6": "NRF_GPIO_3V3",
+      "7": "NRF_GPIO_CT",
+      "8": "NRF_GPIO_SWITCH_ON"
+    },
+    "xy": [
+      309.88,
+      66.04
+    ],
+    "mpn": "TPS22992RXPR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R902",
+    "value": "71.5k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "NRF_VDD_SENSE"
+    },
+    "xy": [
+      63.5,
+      119.38
+    ],
+    "mpn": "RC0201DR-0771K5L",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R903",
+    "value": "10k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_VDD_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      114.3,
+      119.38
+    ],
+    "mpn": "RC0201DR-0710KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R904",
+    "value": "10k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_REQ",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      119.38
+    ],
+    "mpn": "RC0201FR-0710KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R905",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_DELAY_OK_N"
+    },
+    "xy": [
+      215.9,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R906",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_SWITCH_ON",
+      "2": "GND"
+    },
+    "xy": [
+      266.7,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R914",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_GPIO_PG"
+    },
+    "xy": [
+      317.5,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C909",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      170.18
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C910",
+    "value": "1nF C0G 50V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_VDD_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      114.3,
+      170.18
+    ],
+    "mpn": "C0201C102J5GACTU",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C911",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      170.18
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C912",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      170.18
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C913",
+    "value": "2.2nF C0G 50V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_GPIO_CT",
+      "2": "GND"
+    },
+    "xy": [
+      266.7,
+      170.18
+    ],
+    "mpn": "GRM1555C1H222JA01",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U905",
+    "value": "TXU0202DTTR",
+    "lib": "RehberSequence:TXU0202_DTT",
+    "footprint": "RehberRadio:Translator_DTT",
+    "pins": {
+      "1": "NRF_TX_TO_HOST",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "HOST_RX",
+      "5": "HOST_TX",
+      "6": "NRF_UART_OE",
+      "7": "NRF_GPIO_3V3",
+      "8": "NRF_RX_FROM_HOST"
+    },
+    "xy": [
+      88.9,
+      63.5
+    ],
+    "mpn": "TXU0202DTTR",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "sheet": "uart"
+  },
+  {
+    "ref": "U906",
+    "value": "TXU0202DTTR",
+    "lib": "RehberSequence:TXU0202_DTT",
+    "footprint": "RehberRadio:Translator_DTT",
+    "pins": {
+      "1": "NRF_RTS_TO_HOST_CTS",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "HOST_CTS",
+      "5": "HOST_RTS",
+      "6": "NRF_FLOW_OE",
+      "7": "NRF_GPIO_3V3",
+      "8": "NRF_CTS_FROM_HOST_RTS"
+    },
+    "xy": [
+      281.94,
+      63.5
+    ],
+    "mpn": "TXU0202DTTR",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R910",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_UART_OE",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R911",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_FLOW_OE",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R912",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_RX_FROM_HOST",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R913",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_CTS_FROM_HOST_RTS",
+      "2": "GND"
+    },
+    "xy": [
+      292.1,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C914",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C915",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C916",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C917",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      292.1,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "Q901",
+    "value": "PMV20XNER",
+    "lib": "RehberSequence:PMV20XNER",
+    "footprint": "RehberRadio:SOT23",
+    "pins": {
+      "1": "NRF_RESET_GATE",
+      "2": "GND",
+      "3": "NRF_RESET_DRAIN"
+    },
+    "xy": [
+      101.6,
+      71.12
+    ],
+    "mpn": "PMV20XNER",
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R907",
+    "value": "1k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_DRAIN",
+      "2": "NRF_RESET_OD"
+    },
+    "xy": [
+      190.5,
+      71.12
+    ],
+    "mpn": "RC0201FR-071KL",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R908",
+    "value": "330R 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_CMD",
+      "2": "NRF_RESET_GATE"
+    },
+    "xy": [
+      63.5,
+      137.16
+    ],
+    "mpn": "RC0201FR-07330RL",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R909",
+    "value": "30.1k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_GATE",
+      "2": "GND"
+    },
+    "xy": [
+      127,
+      137.16
+    ],
+    "mpn": "RC0201DR-0730K1L",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "C918",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_OD",
+      "2": "GND"
+    },
+    "xy": [
+      254,
+      71.12
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "U908",
+    "value": "TPS7A0218PDQNR",
+    "lib": "RehberRadio:TPS7A02_DQN",
+    "footprint": "RehberRadio:LDO_DQN",
+    "pins": {
+      "1": "LNA_1V8",
+      "2": "GND",
+      "3": "NRF_GPIO_3V3",
+      "4": "NRF_GPIO_3V3",
+      "5": "GND"
+    },
+    "xy": [
+      76.2,
+      66.04
+    ],
+    "mpn": "TPS7A0218PDQNR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "U909",
+    "value": "TXU0102DTTR",
+    "lib": "RehberRadio:TXU0102_DTT",
+    "footprint": "RehberRadio:Translator_DTT",
+    "pins": {
+      "1": null,
+      "2": "GND",
+      "3": "NRF_GPIO_3V3",
+      "4": "GND",
+      "5": "LNA_EN_IN",
+      "6": "NRF_GPIO_3V3",
+      "7": "LNA_1V8",
+      "8": "LNA_EN_1V8"
+    },
+    "xy": [
+      281.94,
+      66.04
+    ],
+    "mpn": "TXU0102DTTR",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0102.pdf",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "C919",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      121.92
+    ],
+    "mpn": "GRM155R61A105KE15",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "C920",
+    "value": "1uF 10V / Ceff>=0.5uF",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "LNA_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      121.92
+    ],
+    "mpn": "GRM155R61A105KE15",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "C921",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "C922",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LNA_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      292.1,
+      121.92
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "R915",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_LNA_EN",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      182.88
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "R916",
+    "value": "100R 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_LNA_EN",
+      "2": "LNA_EN_IN"
+    },
+    "xy": [
+      165.1,
+      182.88
+    ],
+    "mpn": "RC0201FR-07100RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "R917",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LNA_EN_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      281.94,
+      182.88
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_power"
+  },
+  {
+    "ref": "U907",
+    "value": "SKY65943-11",
+    "lib": "RehberRadio:SKY65943_11",
+    "footprint": "RehberRadio:SKY65943_11_REVIEW",
+    "pins": {
+      "1": "GND",
+      "2": "LNA_EN_1V8",
+      "3": "LNA_1V8",
+      "4": "GND",
+      "5": "GNSS_LNA_IN",
+      "6": "GND",
+      "7": "GNSS_FILTER_OUT",
+      "8": "GNSS_AMP_IN",
+      "9": "GND",
+      "10": "GNSS_LNA_OUT",
+      "11": "GND"
+    },
+    "xy": [
+      88.9,
+      66.04
+    ],
+    "mpn": "SKY65943-11",
+    "source": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2801-2900/SKY65943-11_204404H.pdf",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "L901",
+    "value": "9.1nH 5%",
+    "lib": "Device:L",
+    "footprint": "RehberRadio:L_0402",
+    "pins": {
+      "1": "GNSS_FILTER_OUT",
+      "2": "GNSS_AMP_IN"
+    },
+    "xy": [
+      190.5,
+      66.04
+    ],
+    "mpn": "LQW15AN9N1J00D",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "C923",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LNA_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      121.92
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "C924",
+    "value": "100pF C0G",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LNA_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      121.92
+    ],
+    "mpn": "GRM0335C1H101JA01",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "C925",
+    "value": "39pF C0G / DC block",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_LNA_OUT",
+      "2": "GPS_RF_50R"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "GRM0335C1H390JA01",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "R918",
+    "value": "0R / tune with antenna",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GNSS_LNA_IN"
+    },
+    "xy": [
+      292.1,
+      121.92
+    ],
+    "mpn": "RC0201JR-070RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "C926",
+    "value": "DNP / RF match",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      185.42
+    ],
+    "mpn": "",
+    "dnp": true,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "C927",
+    "value": "DNP / RF match",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "GNSS_LNA_IN",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      185.42
+    ],
+    "mpn": "",
+    "dnp": true,
+    "source": "",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "D901",
+    "value": "TPD1E01B04DPYR",
+    "lib": "RehberRadio:ESD_BIDIR",
+    "footprint": "RehberRadio:TI_DPY0002A_TPD1E01B04",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "xy": [
+      281.94,
+      66.04
+    ],
+    "mpn": "TPD1E01B04DPYR",
+    "source": "https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "J901",
+    "value": "20449-001E-03",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "RehberRadio:MHF4",
+    "pins": {
+      "1": "GNSS_ANT",
+      "2": "GND"
+    },
+    "group": "gnss_receiver",
+    "note": "Passive antenna interface; mated connector/cable reserve included. Antenna and RF tuning unqualified.",
+    "dnp": false,
+    "source": "https://www.i-pex.com/product/mhf-4",
+    "xy": [
+      281.94,
+      190.5
+    ],
+    "mpn": "20449-001E-03",
+    "sheet": "gnss_rf"
+  },
+  {
+    "ref": "J902",
+    "value": "20449-001E-03",
+    "lib": "Connector:Conn_Coaxial",
+    "footprint": "RehberRadio:MHF4",
+    "pins": {
+      "1": "LTE_ANT",
+      "2": "GND"
+    },
+    "group": "lte_modem",
+    "note": "Passive antenna interface; mated connector/cable reserve included. Antenna and RF tuning unqualified.",
+    "dnp": false,
+    "source": "https://www.i-pex.com/product/mhf-4",
+    "xy": [
+      88.9,
+      63.5
+    ],
+    "mpn": "20449-001E-03",
+    "sheet": "lte_rf"
+  },
+  {
+    "ref": "R919",
+    "value": "0R / tune with antenna",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LTE_RF_50R",
+      "2": "LTE_ANT"
+    },
+    "xy": [
+      215.9,
+      63.5
+    ],
+    "mpn": "RC0201JR-070RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "lte_rf"
+  },
+  {
+    "ref": "C928",
+    "value": "DNP / RF match",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LTE_RF_50R",
+      "2": "GND"
+    },
+    "xy": [
+      88.9,
+      121.92
+    ],
+    "mpn": "",
+    "dnp": true,
+    "source": "",
+    "sheet": "lte_rf"
+  },
+  {
+    "ref": "C929",
+    "value": "DNP / RF match",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "LTE_ANT",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "",
+    "dnp": true,
+    "source": "",
+    "sheet": "lte_rf"
+  },
+  {
+    "ref": "C908",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "SIM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      170.18
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "esim"
+  },
+  {
+    "ref": "U910",
+    "value": "ST4SIM-200M / provisioned SKU TBD",
+    "lib": "RehberLTE:ST4SIM_MFF2",
+    "footprint": "RehberRadio:ST_MFF2",
+    "pins": {
+      "1": "GND",
+      "2": null,
+      "3": "ESIM_IO",
+      "4": null,
+      "5": null,
+      "6": "ESIM_CLK",
+      "7": "ESIM_RST",
+      "8": "SIM_1V8"
+    },
+    "group": "lte_esim",
+    "note": "MFF2 pin map (NOT ISO card-contact numbering). SGP.02 M2M: bootstrap/SM-SR/profile and Turkey acceptance NOT confirmed. No consumer QR assumption.",
+    "dnp": false,
+    "source": "https://www.st.com/resource/en/data_brief/st4sim-200m.pdf",
+    "xy": [
+      88.9,
+      66.04
+    ],
+    "mpn": "ST4SIM-200M / operator-provisioned SKU TBD",
+    "sheet": "esim"
+  },
+  {
+    "ref": "R920",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "SIM_RST_1V8",
+      "2": "ESIM_RST"
+    },
+    "xy": [
+      190.5,
+      66.04
+    ],
+    "mpn": "RC0201JR-070RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "R921",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "SIM_IO_1V8",
+      "2": "ESIM_IO"
+    },
+    "xy": [
+      254.0,
+      66.04
+    ],
+    "mpn": "RC0201JR-070RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "R922",
+    "value": "0R",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "SIM_CLK_1V8",
+      "2": "ESIM_CLK"
+    },
+    "xy": [
+      317.5,
+      66.04
+    ],
+    "mpn": "RC0201JR-070RL",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "C930",
+    "value": "10pF C0G",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "ESIM_RST",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      121.92
+    ],
+    "mpn": "GRM0335C1H100JA01",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "C931",
+    "value": "10pF C0G",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "ESIM_IO",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      121.92
+    ],
+    "mpn": "GRM0335C1H100JA01",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "C932",
+    "value": "10pF C0G",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "ESIM_CLK",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "GRM0335C1H100JA01",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "R923",
+    "value": "20k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberRadio:DK_0201",
+    "pins": {
+      "1": "SIM_1V8",
+      "2": "ESIM_IO"
+    },
+    "xy": [
+      292.1,
+      121.92
+    ],
+    "mpn": "RC0201FR-0720KL",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "C933",
+    "value": "1uF 10V / ST bypass",
+    "lib": "Device:C",
+    "footprint": "RehberRadio:C_0402_1005Metric",
+    "pins": {
+      "1": "SIM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      88.9,
+      170.18
+    ],
+    "mpn": "GRM155R61A105KE15",
+    "dnp": false,
+    "source": "",
+    "sheet": "esim"
+  },
+  {
+    "ref": "#EXT901",
+    "value": "HOST / UPSTREAM POWER / DEBUG CONTRACT ONLY",
+    "lib": "RehberRadio:External_contract",
+    "footprint": "",
+    "pins": {
+      "1": "GND",
+      "2": "VDD_SOURCE",
+      "3": "NRF_VDD",
+      "4": "MCU_3V3",
+      "5": "NRF_GPIO_REQ",
+      "6": "NRF_GPIO_PG",
+      "7": "NRF_UART_OE",
+      "8": "NRF_FLOW_OE",
+      "9": "NRF_RESET_CMD",
+      "10": "HOST_TX",
+      "11": "HOST_RX",
+      "12": "HOST_RTS",
+      "13": "HOST_CTS",
+      "14": "NRF_SWDCLK",
+      "15": "NRF_SWDIO"
+    },
+    "xy": [
+      170.18,
+      101.6
+    ],
+    "sheet": "boundary"
+  }
+]

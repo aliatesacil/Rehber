@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-13",
+  "scope": "Primary-source reconnaissance only;no part substitution or new qualified battery pack. Preserve current270mAh intent.",
+  "sources": [
+    {
+      "url": "https://www.grepow.com/include/upload/kind/file/20200612/20200612112339_7262.pdf",
+      "observations": "GRP5424034:385mAh8C,5.5x23.9x33.5mm;GRP6316040:290mAh15C,6.3x16x40mm. Catalog dimensions/rates not protected pack maximum or sag guarantee."
+    },
+    {
+      "url": "https://www.grepow.com/metal-casing-shaped-battery/quadrilateral-rechargeable-li-ion-battery.html",
+      "observations": "GRP451927G1:320mAh,4.4x19x27mm,full-charge4.4V,publishedfastdischarge320mA. Higher pulse ability and protected pack envelope not evidenced;not selected."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/power_supply/maximum_output_power.html",
+      "observations": "nRF9151 guide calls for approximately500mA peaks at3.7V;not an all-system maximum over temperature/VSWR."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/vdd_current.html",
+      "observations": "Supply must cover potentialworstcase;depends on voltage,temperature,antenna mismatch including hand/metal. Current averages are not a guaranteed instantaneous system waveform."
+    }
+  ],
+  "historical_2A_modem_scenario_scope": "mechanical/v10/reports/power.json is oldEG800Q scenario,not measurednRF9151 full310 load. Retained historicalscreen not overwritten. No new conservativewhole-BOM peak budget or runtime measured.",
+  "new_cell_selected": false,
+  "current270mAh_not_reduced": true,
+  "physical_measurements": false
+}

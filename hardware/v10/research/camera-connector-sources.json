@@ -1,0 +1,111 @@
+{
+  "review_date": "2026-10-03",
+  "scope": "Manufacturer-source comparison; no approved replacement",
+  "camera": {
+    "part": "Arducam M0031",
+    "source": "https://www.arducam.com/arducam-ov2640-camera-module-2mp-mini-ccm-compact-camera-modules-compatible-with-arduino_m0031esp32-esp8266-development-board-with-dvp-24-pin-interface_.html",
+    "declared_mating_connector": "F32R-1A7H1-11024",
+    "goldfinger_positions": 24,
+    "tail_mechanical_drawing_obtained": false
+  },
+  "current": {
+    "part": "F32R-1A7H1-11024",
+    "product": "https://www.amphenol-cs.com/product/f32r1a7h111024.html",
+    "catalog": "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/flex/ffc_fpc_050mm_f32r_f32q.pdf",
+    "height_mm": 2,
+    "pitch_mm": 0.5,
+    "cable_nominal_thickness_mm": 0.3,
+    "contact": "bottom",
+    "drawing": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/f32r-f32j.pdf",
+    "drawing_visual_review": false,
+    "drawing_download_result": "HTTP403; web recognized PDF but no usable image returned; browser blank"
+  },
+  "rejected_for_direct_substitution": [
+    {
+      "part": "FH19C-24S-0.5SH(10)",
+      "source": "https://www.hirose.com/en/product/p/CL0580-0407-7-10",
+      "catalog": "https://www.hirose.com/en/product/series/FH19C__FH19SC/documents?path=%2Fapi%2Fv1%2Fseries%2FFH19C__FH19SC%2Fdocuments%2Fproduct_series_catalog%2Fcontent%3Flang%3DEN",
+      "height_mm": 0.9,
+      "cable_thickness_mm": [
+        0.17,
+        0.23
+      ],
+      "reason": "Does not accept nominal0.30mm cable class of camera-declared F32R connector; no evidence of compatible0.20mm M0031 tail"
+    },
+    {
+      "part": "FH19SC-24S-0.5SH(09)",
+      "source": "https://www.hirose.com/en/product/c/FH19C__FH19SC",
+      "height_mm": 0.93,
+      "cable_thickness_mm": [
+        0.27,
+        0.33
+      ],
+      "reason": "Official listing marks not recommended for new design; not selected"
+    }
+  ],
+  "candidate": {
+    "part": "FH34SRJ-24S-0.5SH(50)",
+    "source": "https://www.hirose.com/en/product/p/CL0580-1255-6-50",
+    "catalog": "https://www.hirose.com/en/product/series/FH34SRJ/documents?path=%2Fapi%2Fv1%2Fseries%2FFH34SRJ%2Fdocuments%2Fproduct_series_catalog%2Fcontent%3Flang%3DEN",
+    "catalog_revision": "Mar2025, online footerOct1 2026",
+    "body_nominal_mm": [
+      14,
+      3.8,
+      1
+    ],
+    "height_tolerance_mm": 0.1,
+    "pitch_mm": 0.5,
+    "contacts": 24,
+    "contact": "top and bottom",
+    "cable_thickness_mm": [
+      0.27,
+      0.33
+    ],
+    "recommended_cable_width_mm": 12.5,
+    "cable_width_tolerance_mm": 0.05,
+    "recommended_exposed_length_mm": 1.5,
+    "exposed_length_tolerance_mm": 0.3,
+    "recommended_reinforcing_length_mm": 2.5,
+    "reinforcing_length_tolerance_mm": 0.3,
+    "pattern_B_E_F_G_mm": [
+      11.5,
+      13.1,
+      13.9,
+      12.5
+    ],
+    "signal_land_mm": [
+      0.3,
+      0.8
+    ],
+    "metal_mask_signal_mm": [
+      0.25,
+      0.65
+    ],
+    "metal_mask_thickness_mm": 0.1,
+    "current_rating_A": 0.5,
+    "all_contacts_simultaneous_derating": 0.7,
+    "ordering_suffix_50": "5000pcs standard reel",
+    "ordering_suffix_99": "500pcs trial reel",
+    "approved": false,
+    "active_BOM_changed": false,
+    "pin1_and_tail_mating_verified": false
+  },
+  "visual_evidence": {
+    "manufacturer_authored_mirror": "https://media.digikey.com/pdf/Data%20Sheets/Hirose%20PDFs/Hirose%20JPN/FH34S_jp.pdf",
+    "sha256": "bdc8551097794d53be21e1d49da2115f32fcbf1da36a401ba2383ebff2907907",
+    "PDF_creation_year": 2013,
+    "pages_visually_reviewed": [
+      3,
+      4
+    ],
+    "note": "Older drawing confirms body/land geometry. Latest official2026 web catalog separately checked for exact24pin B/E/F/G values. Exact current customer drawing and pin1 orientation still unverified.",
+    "additional_current_drawing_attempt": "Official Hirose download HTTP403; English Farnell mirror timed out after30s. Current customer drawing not visually inspected."
+  },
+  "unresolved": [
+    "M0031 exposed copper length, stiffener dimensions and tail exit geometry",
+    "Pin1 reversal and bottom-contact orientation versus Amphenol",
+    "Current customer drawing visual inspection; do not release a numbered electrical footprint from this evidence",
+    "FFC bend and assembly access, case and battery FPC clearance",
+    "Complete placement and routes; measured focus, OCR, runtime and total mass"
+  ]
+}

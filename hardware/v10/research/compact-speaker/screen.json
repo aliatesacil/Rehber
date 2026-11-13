@@ -1,0 +1,109 @@
+{
+  "part": "AS01208MS-SC12-WP-R",
+  "status": "conditional candidate; no active substitution",
+  "source": {
+    "url": "https://api.puiaudio.com/file/3227349b-f609-45d7-8701-506dd10fd557.pdf",
+    "sha256": "fc67015ed854dd2f9531b9404644244627944cec8dbb0edcf8b06b241bcfe431",
+    "PDF_creation_date": "2022-10-17",
+    "visually_checked_pages": [
+      2,
+      3,
+      4
+    ],
+    "visual_check_date": "2026-10-03"
+  },
+  "nominal_body_mm": [
+    12,
+    5.5,
+    3
+  ],
+  "body_XY_max_mm": [
+    12.1,
+    5.6
+  ],
+  "unit_free_height_mm": [
+    3.4,
+    3.8
+  ],
+  "unit_working_height_mm": [
+    3,
+    3.2
+  ],
+  "provisional_height_allocation_mm": 4.0,
+  "provisional_gasket_tab_extension_mm": 2,
+  "provisional_courtyard_mm": [
+    13,
+    8
+  ],
+  "contact_land_size_mm": [
+    1.5,
+    1.5
+  ],
+  "contact_pitch_mm": 10.55,
+  "body_relative_contact_datum_verified": false,
+  "polarity_verified": false,
+  "spring_preload_qualified": false,
+  "mass_nominal_g": 0.8,
+  "old_speaker_nominal_g": 1.5,
+  "nominal_part_mass_difference_g": 0.7,
+  "measured_device_mass_g": null,
+  "impedance_ohm": 8,
+  "impedance_tolerance_percent": 15,
+  "rated_power_W": 0.3,
+  "max_power_W": 0.5,
+  "acoustic_test": {
+    "cavity_cm3": 2,
+    "input_Vrms": 1.55,
+    "distance_cm": 10,
+    "SPL_2kHz_dB": 87.5,
+    "tolerance_dB": 3,
+    "frequency_range_Hz": [
+      800,
+      20000
+    ],
+    "response_limit_dB": -10
+  },
+  "cavity_screen": {
+    "scope": "gross upper bound for x2..23,y31..39,z3.2..8.85 left PCB arm, ignoring every wall/component",
+    "gross_left_arm_cm3": 0.9491999999999999,
+    "required_to_repeat_catalog_test_cm3": 2,
+    "local_arm_can_contain_test_volume": false,
+    "connected_acoustic_cavity_designed": false,
+    "other_cavity_performance_unknown": true
+  },
+  "power_screen": {
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf",
+    "reference_dBV": 2.1,
+    "max_gain_for_3dB_setting_dB": 3.6,
+    "response_allowance_dB": 0.2,
+    "DAC_gain_allowance_fraction": 0.01,
+    "minimum_resistive_load_assumption_ohm": 6.8,
+    "levels": [
+      {
+        "digital_peak_fraction": 0.5,
+        "sine_rms_V": 0.9960734817380013,
+        "sine_resistive_W": 0.14590623250318593,
+        "arbitrary_bounded_PCM_resistive_W": 0.29181246500637187
+      },
+      {
+        "digital_peak_fraction": 0.4,
+        "sine_rms_V": 0.796858785390401,
+        "sine_resistive_W": 0.093379988802039,
+        "arbitrary_bounded_PCM_resistive_W": 0.186759977604078
+      }
+    ],
+    "scope": "resistive estimate; no impedance-vs-frequency,coil DC resistance,excursion,thermal or hardware guarantee",
+    "existing_firmware_peak_fraction": 0.5,
+    "proposed_candidate_peak_fraction": 0.4,
+    "firmware_changed": false
+  },
+  "area_screen": {
+    "fixed_clipped_area_reduction_mm2": 31.95,
+    "remaining_model_deficit_mm2": 0.314,
+    "complete_acoustic_or_mounting_area_reserved": false
+  },
+  "geometry_readback_pass": true,
+  "active_board_changed": false,
+  "physical_audio_test": false,
+  "full_fit_proven": false
+}

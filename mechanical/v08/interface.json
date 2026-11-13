@@ -1,0 +1,308 @@
+{
+  "revision": "0.8 dimensional feasibility, NOT engineered product",
+  "body_mm": [
+    41,
+    35,
+    10.7
+  ],
+  "axis_note": "41mm long axis is parallel to strap to retain landscape orientation; user Height=41 Width=35 is rotated on wrist",
+  "mass_limit_including_strap_g": 60,
+  "board": {
+    "origin": [
+      2,
+      2,
+      5.3
+    ],
+    "size": [
+      37,
+      31,
+      0.6
+    ],
+    "corner_radius": 2.5,
+    "layers_target": 6,
+    "electrical_design_complete": false
+  },
+  "strap": {
+    "width": 24,
+    "thickness": 1.5,
+    "halves": [
+      55,
+      145
+    ],
+    "one_closure": true,
+    "previous_50mm_width_superseded": true,
+    "attachment": "Integral side slot envelope; actual retention and seal detailing incomplete"
+  },
+  "battery": {
+    "capacity_planning_mAh": 300,
+    "capacity_range_for_study_mAh": [
+      250,
+      350
+    ],
+    "capacity_is_not_sourced": true,
+    "clearance_above_mm": 0.4,
+    "cell_not_old_1500mAh": true,
+    "peak_current_qualification": false
+  },
+  "items": [
+    {
+      "ref": "LTE",
+      "name": "EG800Q-EU",
+      "origin": [
+        3.5,
+        3.5,
+        5.9
+      ],
+      "size": [
+        15.8,
+        17.7,
+        2.4
+      ],
+      "status": "published_package",
+      "source": "https://www.quectel.com/product/lte-eg800q-series/"
+    },
+    {
+      "ref": "MCU",
+      "name": "ESP32-S3FH4R2",
+      "origin": [
+        25,
+        13,
+        5.9
+      ],
+      "size": [
+        7,
+        7,
+        1.0
+      ],
+      "status": "XY published; height allowance; special EPAD required",
+      "source": "https://documentation.espressif.com/esp32_s3_datasheet_en.pdf"
+    },
+    {
+      "ref": "GNSS",
+      "name": "MIA-M10Q",
+      "origin": [
+        3.5,
+        25,
+        5.9
+      ],
+      "size": [
+        4.5,
+        4.5,
+        1.0
+      ],
+      "status": "published_package",
+      "source": "https://www.u-blox.com/en/product/mia-m10-series"
+    },
+    {
+      "ref": "ESIM",
+      "name": "ST4SIM-200M MFF2",
+      "origin": [
+        9,
+        24,
+        5.9
+      ],
+      "size": [
+        5,
+        6,
+        1.0
+      ],
+      "status": "XY published; height allowance; provisioned SKU pending",
+      "source": "https://www.st.com/en/secure-mcus/st4sim-200m.html"
+    },
+    {
+      "ref": "CAM",
+      "name": "Custom DVP JPEG CCM REQUIRED",
+      "origin": [
+        26,
+        3.5,
+        5.9
+      ],
+      "size": [
+        8,
+        8,
+        3.2
+      ],
+      "status": "UNSOURCED maximum envelope, NOT existing OV3660 or M0031",
+      "source": ""
+    },
+    {
+      "ref": "SPK",
+      "name": "AS01508MS-SP15-WP-R candidate",
+      "origin": [
+        22,
+        20.7,
+        5.9
+      ],
+      "size": [
+        15.3,
+        11.3,
+        2.7
+      ],
+      "status": "datasheet max envelope; power limiting and sealing pending",
+      "source": "https://api.puiaudio.com/filename/AS01508MS-SP15-WP-R.pdf"
+    },
+    {
+      "ref": "PWR1",
+      "name": "Charger DC/DC bulk-cap allocation",
+      "origin": [
+        20,
+        3.5,
+        5.9
+      ],
+      "size": [
+        4.5,
+        8,
+        2.0
+      ],
+      "status": "AREA RESERVATION not complete components",
+      "source": "https://www.ti.com/product/BQ25186"
+    },
+    {
+      "ref": "PWR2",
+      "name": "Regulators isolation audio driver allocation",
+      "origin": [
+        15,
+        23,
+        5.9
+      ],
+      "size": [
+        5,
+        9,
+        1.8
+      ],
+      "status": "AREA RESERVATION not complete components",
+      "source": "https://www.analog.com/en/products/max98357a.html"
+    },
+    {
+      "ref": "XTAL",
+      "name": "40MHz crystal plus RF allocation",
+      "origin": [
+        33,
+        13,
+        5.9
+      ],
+      "size": [
+        4,
+        6,
+        1.5
+      ],
+      "status": "AREA RESERVATION RF matching incomplete",
+      "source": ""
+    },
+    {
+      "ref": "FFC",
+      "name": "Camera flex connector allocation",
+      "origin": [
+        26,
+        11.8,
+        5.9
+      ],
+      "size": [
+        8,
+        1,
+        1.0
+      ],
+      "status": "UNSOURCED connector and bend path",
+      "source": ""
+    },
+    {
+      "ref": "BAT",
+      "name": "Custom protected cell allocation",
+      "origin": [
+        5,
+        5.5,
+        1.1
+      ],
+      "size": [
+        31,
+        24,
+        3.8
+      ],
+      "status": "UNSOURCED; capacity high-rate and NTC unverified",
+      "source": ""
+    },
+    {
+      "ref": "HAPTIC_L",
+      "name": "Small actuator allocation",
+      "origin": [
+        2.9,
+        8,
+        1.1
+      ],
+      "size": [
+        1.8,
+        8,
+        2.5
+      ],
+      "status": "UNSOURCED thin actuator; not old 10mm motor",
+      "source": ""
+    },
+    {
+      "ref": "HAPTIC_R",
+      "name": "Small actuator allocation",
+      "origin": [
+        36.3,
+        8,
+        1.1
+      ],
+      "size": [
+        1.8,
+        8,
+        2.5
+      ],
+      "status": "UNSOURCED thin actuator; not old 10mm motor",
+      "source": ""
+    }
+  ],
+  "antenna_reservations": [
+    {
+      "function": "LTE FPC",
+      "origin": [
+        -45,
+        12,
+        2.2
+      ],
+      "size": [
+        40,
+        10,
+        0.15
+      ]
+    },
+    {
+      "function": "GNSS FPC",
+      "origin": [
+        44,
+        12,
+        2.2
+      ],
+      "size": [
+        25,
+        10,
+        0.15
+      ]
+    },
+    {
+      "function": "BLE FPC",
+      "origin": [
+        73,
+        12,
+        2.2
+      ],
+      "size": [
+        12,
+        10,
+        0.15
+      ]
+    }
+  ],
+  "critical_unresolved": [
+    "Custom camera <=8x8x3.2mm including optics is not sourced; stock M0031 21x12.5x5.85 does not fit this allocation",
+    "Battery dimensions capacity pulse current protection and NTC are not supplier verified",
+    "FPC antenna geometry grounding and wrist detuning not designed; dimensions are reservations",
+    "No complete schematic footprints pin mapping copper routing RF/thermal or production validation",
+    "Integrated strap slot retention and water/dust seals are not detailed",
+    "Single ESP32 firmware port and lower speaker power limit not implemented",
+    "Old dual-MCU firmware must not be flashed as v08 firmware"
+  ],
+  "manufacturing_ready": false
+}

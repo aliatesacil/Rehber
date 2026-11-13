@@ -1,0 +1,26 @@
+{
+  "scope": "Full problem preservation plus isolated MCU geometry fault injection; not full placement or physical test",
+  "entries_preserved": 202,
+  "newly_mandatory_caps": [
+    "C202",
+    "C203",
+    "C204",
+    "C205",
+    "C206",
+    "C207",
+    "C208"
+  ],
+  "mandatory_entries": 64,
+  "functional_pairs": 16,
+  "old_seven_pairs_and_gap_unchanged": true,
+  "all_native_options_fixed_obstacles_and_exclusions_unchanged": true,
+  "source_hashes_match": true,
+  "isolated_negative_cases": [
+    "C202 moved5mm away",
+    "C203 wrong face",
+    "C208 missing"
+  ],
+  "rejected_cases": 3,
+  "problem_sha256": "c3c67d6693b3dca951bc99e04c2a3bd6e1f9319a6af17942b3beef97fe035935",
+  "full_fit_proven": false
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-04",
+  "fixture_probe_candidate": "INGUN GKS-050 291 050 A 1000 / GKS-050-0012",
+  "manufacturer_url": "https://ingun.com/en/products/GKS-050-series/GKS-050-0012",
+  "read_method": "Manufacturer indexed product technical data; not a visually qualified controlled drawing",
+  "manufacturer_values": {
+    "grid_mm": 1.27,
+    "tip_diameter_mm": 0.5,
+    "barrel_diameter_mm": 0.78,
+    "working_stroke_mm": 4.3,
+    "maximum_stroke_mm": 6.35,
+    "force_per_probe_at_working_stroke_N": 1,
+    "total_probe_length_mm": 43.2,
+    "compatible_receptacle_family": "KS-050"
+  },
+  "project_assumptions": {
+    "pad_diameter_mm": 0.9,
+    "pad_mask_expansion_mm": 0.025,
+    "nominal_pitch_mm": 1.27,
+    "total_radial_alignment_error_limit_mm": 0.15,
+    "pad_to_tip_radial_margin_mm": 0.05,
+    "courtyard_mm": [
+      4.09,
+      2.82
+    ],
+    "opposite_face_support_courtyard_required": true,
+    "insulating_backer": true,
+    "keyed_fixture_required": true,
+    "firmware_or_pinout_changed": false
+  },
+  "nominal_six_probe_force_N": 6,
+  "probe_installed_in_wearable": false,
+  "pins": {
+    "1": "GND",
+    "2": "MCU_3V3",
+    "3": "USB_SERVICE_DM",
+    "4": "USB_SERVICE_DP",
+    "5": "MCU_BOOT_N",
+    "6": "MCU_MR_N"
+  },
+  "pad_positions_mm": {
+    "1": [
+      -1.27,
+      -0.635
+    ],
+    "2": [
+      -1.27,
+      0.635
+    ],
+    "3": [
+      0,
+      -0.635
+    ],
+    "4": [
+      0,
+      0.635
+    ],
+    "5": [
+      1.27,
+      -0.635
+    ],
+    "6": [
+      1.27,
+      0.635
+    ]
+  },
+  "qualified": false,
+  "physical_test": false,
+  "full_fit_proven": false
+}

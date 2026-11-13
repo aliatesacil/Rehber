@@ -1,0 +1,748 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T22:59:02+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "no_pair_exception.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A2 [MCU_3V3] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 9.2
+                    },
+                    "uuid": "804f19a4-1b13-4578-92b3-506567963c0b"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.2
+                    },
+                    "uuid": "e501d20c-01df-4452-bfcd-2c0b0096ec61"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad E3 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.8
+                    },
+                    "uuid": "323a48ee-d677-483d-bb02-afcb53f73374"
+                },
+                {
+                    "description": "Pad A5 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 9.2
+                    },
+                    "uuid": "f05ba9a4-af66-4de4-af92-5d555a55ad99"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                },
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad C4 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.0
+                    },
+                    "uuid": "513e3351-7b7e-48f2-a2c0-ab1a838cf50c"
+                },
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad C4 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.0
+                    },
+                    "uuid": "513e3351-7b7e-48f2-a2c0-ab1a838cf50c"
+                },
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                },
+                {
+                    "description": "Pad D3 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.4
+                    },
+                    "uuid": "5d06731d-5a32-485e-824f-4937ac42a358"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                },
+                {
+                    "description": "Pad D2 [NRF_UART_OE] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "ae5377e7-5d94-442f-b4ab-d94313394dac"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                },
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad A3 [MCU_3V3] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.2
+                    },
+                    "uuid": "27276548-3b72-4703-8280-6d1059dfcd4d"
+                },
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad A4 [PWR_SCL] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.2
+                    },
+                    "uuid": "30478b69-bb55-43e2-9586-5b56fd672fd7"
+                },
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad B3 [IOX_INT_N] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "e873143b-71df-417e-a07b-2e1eb88c64c5"
+                },
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad B3 [IOX_INT_N] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "e873143b-71df-417e-a07b-2e1eb88c64c5"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad B4 [PWR_SDA] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "d372323e-a9d7-4a7c-b8b9-2b4bb8bc76e0"
+                },
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad B5 [NRF_GPIO_PG] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 9.6
+                    },
+                    "uuid": "c435df23-c930-4f33-b104-ac3e4f821b07"
+                },
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C1 [CAM_CORE_EN] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.2,
+                        "y": 10.0
+                    },
+                    "uuid": "a2f61806-c89e-4b62-bc8f-5699427b83ad"
+                },
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C2 [CAM_PWDN_CMD] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "e79ece57-7a0d-4aae-a0ce-9c5dd796ec95"
+                },
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C2 [CAM_PWDN_CMD] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "e79ece57-7a0d-4aae-a0ce-9c5dd796ec95"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C3 [CAM_ANALOG_EN] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "0d788c93-4379-49e7-8828-f9516b5e9e4a"
+                },
+                {
+                    "description": "Micro Via [IOX_INT_N] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.6
+                    },
+                    "uuid": "be6769b6-5c07-402a-a40b-187630ae8606"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C3 [CAM_ANALOG_EN] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "0d788c93-4379-49e7-8828-f9516b5e9e4a"
+                },
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C4 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.0
+                    },
+                    "uuid": "513e3351-7b7e-48f2-a2c0-ab1a838cf50c"
+                },
+                {
+                    "description": "Micro Via [PWR_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.6
+                    },
+                    "uuid": "58abc65a-b723-473e-a672-a439d2a6887d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C4 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.0
+                    },
+                    "uuid": "513e3351-7b7e-48f2-a2c0-ab1a838cf50c"
+                },
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad C4 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.0
+                    },
+                    "uuid": "513e3351-7b7e-48f2-a2c0-ab1a838cf50c"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D1 [CAM_RESET_N_CMD] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.2,
+                        "y": 10.4
+                    },
+                    "uuid": "1d6e1399-4523-4947-b4d6-066c4926f48e"
+                },
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D2 [NRF_UART_OE] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "ae5377e7-5d94-442f-b4ab-d94313394dac"
+                },
+                {
+                    "description": "Micro Via [CAM_PWDN_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.0
+                    },
+                    "uuid": "65c09737-4086-4f83-8b8d-1ddefbba12d9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D3 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.4
+                    },
+                    "uuid": "5d06731d-5a32-485e-824f-4937ac42a358"
+                },
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D3 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.4
+                    },
+                    "uuid": "5d06731d-5a32-485e-824f-4937ac42a358"
+                },
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D3 [<no net>] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.4
+                    },
+                    "uuid": "5d06731d-5a32-485e-824f-4937ac42a358"
+                },
+                {
+                    "description": "Micro Via [CAM_ANALOG_EN] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.0
+                    },
+                    "uuid": "c32c8649-b398-4c04-82ff-4e9d44f43c99"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad D5 [NRF_FLOW_OE] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 10.4
+                    },
+                    "uuid": "7d40c17a-f9af-43b8-bcba-dff7aa77ff72"
+                },
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad E2 [AMP_EN] of U101 on F.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.8
+                    },
+                    "uuid": "83dab5e1-311f-4286-9d58-0dd42bc4d922"
+                },
+                {
+                    "description": "Micro Via [NRF_UART_OE] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.4
+                    },
+                    "uuid": "4606909a-bd15-4eb6-8612-795aaa2f060b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Pad E4 [NRF_RESET_CMD] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.8
+                    },
+                    "uuid": "8aa64aed-1631-4efc-a879-1c1d125ffa4c"
+                },
+                {
+                    "description": "Micro Via [CHG_INT] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 10.4
+                    },
+                    "uuid": "f319b627-3933-45a3-b61d-3233f9b54ac0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

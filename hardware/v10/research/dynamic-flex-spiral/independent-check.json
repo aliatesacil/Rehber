@@ -1,0 +1,65 @@
+{
+  "status": "PASS_NEUTRAL_LENGTH_TANGENCY_AND_SHAPE_EXISTENCE_ONLY",
+  "Simpson_max_length_error_mm": 5.329070518200751e-15,
+  "max_endpoint_anchor_error_mm": 1.7367724616507675e-15,
+  "max_unit_tangent_vector_error": 6.561266680704164e-16,
+  "radial_derivative_lower_coefficient_mm": 0.004400417979121052,
+  "positive_length_wrt_shape_derivative_margin": 23.255542794827882,
+  "bracket_length_margins_mm": [
+    0.08020178517621979,
+    0.001499995989172831
+  ],
+  "unique_continuous_shape_root_all_0_to45_with_bracket": true,
+  "continuous_dynamic_section_global_bound_mm": [
+    [
+      25.2,
+      22.35,
+      3.5999999999999996
+    ],
+    [
+      31.7,
+      27.85,
+      9.1
+    ]
+  ],
+  "dynamic_section_within_closed47x41x9p85_only_not_complete_body_fit": true,
+  "no_claim_copper_strain_fatigue_or_full_collision_free_motion": true,
+  "mesh_volumes": [
+    {
+      "angle_deg": 0.0,
+      "native_volume_mm3": 8.6198088037238,
+      "ideal_extruded_offset_strip_volume_mm3": 8.61987311688683
+    },
+    {
+      "angle_deg": 11.25,
+      "native_volume_mm3": 8.619815899820537,
+      "ideal_extruded_offset_strip_volume_mm3": 8.61987311688683
+    },
+    {
+      "angle_deg": 22.5,
+      "native_volume_mm3": 8.61981743514184,
+      "ideal_extruded_offset_strip_volume_mm3": 8.61987311688683
+    },
+    {
+      "angle_deg": 33.75,
+      "native_volume_mm3": 8.619822048399328,
+      "ideal_extruded_offset_strip_volume_mm3": 8.61987311688683
+    },
+    {
+      "angle_deg": 45.0,
+      "native_volume_mm3": 8.619825196724832,
+      "ideal_extruded_offset_strip_volume_mm3": 8.61987311688683
+    }
+  ],
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/audit_dynamic_flex_spiral.py": "3afbdcbc12a8f9dd5a42e344e0875bbb21d37306831a492285176c3e3a2a8490",
+    "hardware/v10/research/dynamic-flex-spiral/screen.json": "32a2f23b270da5c3b81a51093fb598b94870f9933db1178580930a66432ff90e",
+    "mechanical/v23-dynamic-flex/stl/flex_0p0.stl": "edef240161aab87b8a278bc07141ff034d998aa77686d2a1770c567dda423c46",
+    "mechanical/v23-dynamic-flex/stl/flex_11p25.stl": "d7c52de1a479cdbed13ba0fdc7db62dd2d15182ac5aa07fc04a1302582391a20",
+    "mechanical/v23-dynamic-flex/stl/flex_22p5.stl": "1847d7e35ba933fa18a636a87574c2dbcb0836493ce53d3ae2d5f46ef4520845",
+    "mechanical/v23-dynamic-flex/stl/flex_33p75.stl": "919a21b551269fe47d2d6532aed62cda4d40c7a0d6d2bbb4189718a4531213f1",
+    "mechanical/v23-dynamic-flex/stl/flex_45p0.stl": "dd426f0734b7ced475542748eeaf07b4e541eab9d8e60307b586f218aae1691f"
+  }
+}

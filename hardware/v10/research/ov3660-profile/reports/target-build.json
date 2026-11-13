@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "Experimental OV3660 compile/link only; no flash or physical run",
+  "core": "esp32:esp32@3.3.2",
+  "model": 3660,
+  "core_mV": 1500,
+  "cpp_flags": [
+    "-DREHBER_CAMERA_MODEL=3660",
+    "-DREHBER_CAMERA_CORE_MV=1500"
+  ],
+  "vendor_SCCB_excluded": true,
+  "OV3660_driver_linked": true,
+  "physical_test": false,
+  "public_firmware_replaced": false,
+  "binary_sha256": {
+    "RehberV10.ino.partitions.bin": "95ef2761c29297c9f5e7bb3df9530ec0d3bde8dcc2faaa26ae3741d9a3ba5a0e",
+    "RehberV10.ino.merged.bin": "cb57b62fa0b3626491e0eae814336f253f49506db8acebf859c4a5f9e814425b",
+    "RehberV10.ino.bootloader.bin": "939725836a1e5e60f024f94762423729f843568236799ca0095db6fd5299e490",
+    "RehberV10.ino.bin": "eaba16cbcced1cc2456e8660abcc618d8cb10d3465355e8b56c243a91b8adbd5"
+  }
+}

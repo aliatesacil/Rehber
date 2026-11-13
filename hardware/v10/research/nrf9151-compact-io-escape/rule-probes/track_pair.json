@@ -1,0 +1,226 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T22:59:03+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "track_pair.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad E3 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 10.8
+                    },
+                    "uuid": "323a48ee-d677-483d-bb02-afcb53f73374"
+                },
+                {
+                    "description": "Pad A5 [GND] of U101 on F.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 9.2
+                    },
+                    "uuid": "f05ba9a4-af66-4de4-af92-5d555a55ad99"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.5
+                    },
+                    "uuid": "f470fb5e-9cc5-4141-8677-7d3c7e000c6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.75
+                    },
+                    "uuid": "1fa5fcda-9a7e-4ff0-9ccb-391ee8ed0fe1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.75
+                    },
+                    "uuid": "1fa5fcda-9a7e-4ff0-9ccb-391ee8ed0fe1"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.2
+                    },
+                    "uuid": "e501d20c-01df-4452-bfcd-2c0b0096ec61"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [PWR_SCL] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 9.2
+                    },
+                    "uuid": "de60cbf8-c47b-4446-a891-f44821db951c"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.5
+                    },
+                    "uuid": "f470fb5e-9cc5-4141-8677-7d3c7e000c6d"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [IOX_RESET_N] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 9.2,
+                        "y": 9.2
+                    },
+                    "uuid": "b3b7df55-780a-49fb-b346-bc7b6b13a8f5"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.5
+                    },
+                    "uuid": "f470fb5e-9cc5-4141-8677-7d3c7e000c6d"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.75
+                    },
+                    "uuid": "1fa5fcda-9a7e-4ff0-9ccb-391ee8ed0fe1"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.5
+                    },
+                    "uuid": "f470fb5e-9cc5-4141-8677-7d3c7e000c6d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 9.2
+                    },
+                    "uuid": "d5bdd77f-596f-413f-bd58-09222bb77107"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.5
+                    },
+                    "uuid": "f470fb5e-9cc5-4141-8677-7d3c7e000c6d"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.75
+                    },
+                    "uuid": "1fa5fcda-9a7e-4ff0-9ccb-391ee8ed0fe1"
+                },
+                {
+                    "description": "Track [IOX_RESET_N] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 9.2,
+                        "y": 9.2
+                    },
+                    "uuid": "b3b7df55-780a-49fb-b346-bc7b6b13a8f5"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 8.8,
+                        "y": 8.75
+                    },
+                    "uuid": "1fa5fcda-9a7e-4ff0-9ccb-391ee8ed0fe1"
+                },
+                {
+                    "description": "Track [MCU_3V3] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 9.2
+                    },
+                    "uuid": "8bfef0a7-c3c3-494f-a8a6-032c0a92a5c5"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        }
+    ]
+}

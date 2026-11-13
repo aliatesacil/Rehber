@@ -1,0 +1,49 @@
+{
+  "status": "REFERENCE_COMPONENT_AND_NORDIC_LAYOUT_EVIDENCE_NOT_APPROVAL",
+  "date": "2026-10-27",
+  "C904": {
+    "manufacturer": "Murata",
+    "candidate_part": "GRM155R61A106ME11D",
+    "primary_reference": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R61A106ME11-01A.pdf",
+    "reference_specification_date": "2024-12-25",
+    "nominal_value_F": 1e-05,
+    "rated_V": 10,
+    "tolerance_percent": 20,
+    "dielectric": "X5R",
+    "case_EIA": "0402",
+    "dimension_nominal_mm": [
+      1.0,
+      0.5,
+      0.5
+    ],
+    "dimension_plus_tolerance_mm": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "dimension_upper_reference_mm": [
+      1.2,
+      0.7,
+      0.7
+    ],
+    "application_scope": "mobile devices",
+    "manufacturer_approval_sheet_lot_and_availability_not_verified": true,
+    "DC_bias_effective_capacitance_ESR_and_assembled_height_not_qualified": true,
+    "manufacturer_simulation_page": "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM155R61A106ME11D%22%5D&partnumbers=%5B%22GRM155R61A106ME11%22%5D"
+  },
+  "Nordic_VDD": {
+    "primary_reference": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/vdd.html",
+    "routing_DCR_target_ohm": 0.1,
+    "supply_impedance_target_ohm": 0.2,
+    "impedance_frequency_range_Hz": [
+      10000,
+      50000
+    ],
+    "recommends_caps_and_low_DCR_bead_near_VDD": true,
+    "recommends_short_low_impedance_common_GND_returns": true,
+    "current_C903_FB901_locations_NOT_qualified_against_layout_or_impedance_targets": true
+  },
+  "numeric_catalog_values_are_not_physical_test_results": true,
+  "physical_test": false,
+  "goal_complete": false
+}

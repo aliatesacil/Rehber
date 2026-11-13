@@ -1,0 +1,855 @@
+[
+  {
+    "ref": "U901",
+    "value": "nRF9151-LACA / revision TBD",
+    "lib": "RehberNordic:nRF9151",
+    "footprint": "RehberSequence:nRF9151_LGA113_12p1x11p1",
+    "xy": [
+      81.28,
+      127
+    ],
+    "pins": {
+      "1": "GND",
+      "2": null,
+      "3": "NRF_SWDCLK",
+      "4": "NRF_SWDIO",
+      "5": null,
+      "6": null,
+      "7": "GND",
+      "8": null,
+      "9": "NRF_RESET_OD",
+      "10": "NRF_ENABLE",
+      "11": null,
+      "12": null,
+      "13": "GND",
+      "14": "NRF_VDD",
+      "15": "GND",
+      "16": "SIM_RST_1V8",
+      "17": "SIM_IO_1V8",
+      "18": "SIM_CLK_1V8",
+      "19": "SIM_1V8",
+      "20": "GND",
+      "21": null,
+      "22": null,
+      "23": null,
+      "24": "NRF_DEC0",
+      "25": "GND",
+      "26": null,
+      "27": null,
+      "28": null,
+      "29": null,
+      "30": "GND",
+      "31": null,
+      "32": null,
+      "33": null,
+      "34": "GND",
+      "35": "LTE_RF_50R",
+      "36": "GND",
+      "37": null,
+      "38": "GND",
+      "39": "GND",
+      "40": "GND",
+      "41": "GND",
+      "42": "GPS_RF_50R",
+      "43": "GND",
+      "44": null,
+      "45": null,
+      "46": "GND",
+      "47": null,
+      "48": null,
+      "49": null,
+      "50": null,
+      "51": "GND",
+      "52": "GNSS_LNA_EN",
+      "53": null,
+      "54": null,
+      "55": "GND",
+      "56": "NRF_TX_TO_HOST",
+      "57": "NRF_RX_FROM_HOST",
+      "58": "NRF_RTS_TO_HOST_CTS",
+      "59": "NRF_CTS_FROM_HOST_RTS",
+      "60": "GND",
+      "61": null,
+      "62": null,
+      "63": null,
+      "64": null,
+      "65": "NRF_GPIO_3V3",
+      "66": "GND",
+      "67": null,
+      "68": null,
+      "69": null,
+      "70": null,
+      "71": "GND",
+      "72": null,
+      "73": null,
+      "74": null,
+      "75": null,
+      "76": "GND",
+      "77": null,
+      "78": null,
+      "79": null,
+      "80": null,
+      "81": null,
+      "82": null,
+      "83": null,
+      "84": null,
+      "85": null,
+      "86": null,
+      "87": null,
+      "88": null,
+      "89": null,
+      "90": null,
+      "91": null,
+      "92": null,
+      "93": null,
+      "94": null,
+      "95": null,
+      "96": null,
+      "97": null,
+      "98": null,
+      "99": null,
+      "100": null,
+      "101": null,
+      "102": null,
+      "103": null,
+      "104": null,
+      "105": "GND",
+      "106": "GND",
+      "107": "GND",
+      "108": "GND",
+      "109": "GND",
+      "110": "GND",
+      "111": "GND",
+      "112": "GND",
+      "113": "GND"
+    },
+    "mpn": "nRF9151-LACA-R7",
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/pin.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C901",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      40.64
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C902",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "GND"
+    },
+    "xy": [
+      254.0,
+      40.64
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C903",
+    "value": "47uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:C_0805_2012Metric",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "GND"
+    },
+    "xy": [
+      317.5,
+      40.64
+    ],
+    "mpn": "GRM21BR61A476ME15",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C904",
+    "value": "10uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:C_0603_1608Metric",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      91.44
+    ],
+    "mpn": "GRM188R61A106MAAL",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C905",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      254.0,
+      91.44
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C906",
+    "value": "4.7uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      317.5,
+      91.44
+    ],
+    "mpn": "GRM155R60J475ME47",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C907",
+    "value": "4.7uF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_DEC0",
+      "2": "GND"
+    },
+    "xy": [
+      190.5,
+      142.24
+    ],
+    "mpn": "GRM155R60J475ME47",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "C908",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "SIM_1V8",
+      "2": "GND"
+    },
+    "xy": [
+      254.0,
+      142.24
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "FB901",
+    "value": "22R@100MHz 6A 8mR",
+    "lib": "Device:L",
+    "footprint": "RehberSequence:DK_BLM18",
+    "pins": {
+      "1": "VDD_SOURCE",
+      "2": "NRF_VDD"
+    },
+    "xy": [
+      317.5,
+      142.24
+    ],
+    "mpn": "BLM18SD220SN1",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "R901",
+    "value": "10k 5%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "NRF_ENABLE"
+    },
+    "xy": [
+      190.5,
+      193.04
+    ],
+    "mpn": "RC0201JR-0710KL",
+    "source": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/schematic_design.html",
+    "sheet": "module"
+  },
+  {
+    "ref": "U902",
+    "value": "TPS3808G01DRVR",
+    "lib": "RehberSequence:TPS3808G01_DRV",
+    "footprint": "RehberSequence:Supervisor_DRV",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_VDD_SENSE",
+      "3": null,
+      "4": "NRF_GPIO_REQ",
+      "5": "GND",
+      "6": "NRF_DELAY_OK_N",
+      "7": "GND"
+    },
+    "xy": [
+      76.2,
+      66.04
+    ],
+    "mpn": "TPS3808G01DRVR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U903",
+    "value": "SN74AUP1G17DRLR",
+    "lib": "RehberSequence:SN74AUP1G17_DRL",
+    "footprint": "RehberSequence:TI_DRL0005A_AUP1G17",
+    "pins": {
+      "1": null,
+      "2": "NRF_DELAY_OK_N",
+      "3": "GND",
+      "4": "NRF_GPIO_SWITCH_ON",
+      "5": "MCU_3V3"
+    },
+    "xy": [
+      190.5,
+      66.04
+    ],
+    "mpn": "SN74AUP1G17DRLR",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U904",
+    "value": "TPS22992RXPR",
+    "lib": "RehberSequence:TPS22992_RXP",
+    "footprint": "RehberSequence:Switch_RXP",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "MCU_3V3",
+      "3": "NRF_GPIO_PG",
+      "4": "GND",
+      "5": null,
+      "6": "NRF_GPIO_3V3",
+      "7": "NRF_GPIO_CT",
+      "8": "NRF_GPIO_SWITCH_ON"
+    },
+    "xy": [
+      309.88,
+      66.04
+    ],
+    "mpn": "TPS22992RXPR",
+    "source": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R902",
+    "value": "71.5k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_VDD",
+      "2": "NRF_VDD_SENSE"
+    },
+    "xy": [
+      63.5,
+      119.38
+    ],
+    "mpn": "RC0201DR-0771K5L",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R903",
+    "value": "10k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_VDD_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      114.3,
+      119.38
+    ],
+    "mpn": "RC0201DR-0710KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R904",
+    "value": "10k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_REQ",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      119.38
+    ],
+    "mpn": "RC0201FR-0710KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R905",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_DELAY_OK_N"
+    },
+    "xy": [
+      215.9,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R906",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_SWITCH_ON",
+      "2": "GND"
+    },
+    "xy": [
+      266.7,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "R914",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "NRF_GPIO_PG"
+    },
+    "xy": [
+      317.5,
+      119.38
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C909",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      170.18
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C910",
+    "value": "1nF C0G 50V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_VDD_SENSE",
+      "2": "GND"
+    },
+    "xy": [
+      114.3,
+      170.18
+    ],
+    "mpn": "C0201C102J5GACTU",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C911",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      170.18
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C912",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      170.18
+    ],
+    "mpn": "GRM033R61A105ME15",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "C913",
+    "value": "2.2nF C0G 50V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:C_0402_1005Metric",
+    "pins": {
+      "1": "NRF_GPIO_CT",
+      "2": "GND"
+    },
+    "xy": [
+      266.7,
+      170.18
+    ],
+    "mpn": "GRM1555C1H222JA01",
+    "source": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "sheet": "sequencer"
+  },
+  {
+    "ref": "U905",
+    "value": "TXU0202DTTR",
+    "lib": "RehberSequence:TXU0202_DTT",
+    "footprint": "RehberSequence:Translator_DTT",
+    "pins": {
+      "1": "NRF_TX_TO_HOST",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "HOST_RX",
+      "5": "HOST_TX",
+      "6": "NRF_UART_OE",
+      "7": "NRF_GPIO_3V3",
+      "8": "NRF_RX_FROM_HOST"
+    },
+    "xy": [
+      88.9,
+      63.5
+    ],
+    "mpn": "TXU0202DTTR",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "sheet": "uart"
+  },
+  {
+    "ref": "U906",
+    "value": "TXU0202DTTR",
+    "lib": "RehberSequence:TXU0202_DTT",
+    "footprint": "RehberSequence:Translator_DTT",
+    "pins": {
+      "1": "NRF_RTS_TO_HOST_CTS",
+      "2": "GND",
+      "3": "MCU_3V3",
+      "4": "HOST_CTS",
+      "5": "HOST_RTS",
+      "6": "NRF_FLOW_OE",
+      "7": "NRF_GPIO_3V3",
+      "8": "NRF_CTS_FROM_HOST_RTS"
+    },
+    "xy": [
+      281.94,
+      63.5
+    ],
+    "mpn": "TXU0202DTTR",
+    "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R910",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_UART_OE",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R911",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_FLOW_OE",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R912",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_RX_FROM_HOST",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "R913",
+    "value": "100k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_CTS_FROM_HOST_RTS",
+      "2": "GND"
+    },
+    "xy": [
+      292.1,
+      121.92
+    ],
+    "mpn": "RC0201FR-07100KL",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C914",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      63.5,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C915",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      139.7,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C916",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      215.9,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "C917",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_GPIO_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      292.1,
+      177.8
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "uart"
+  },
+  {
+    "ref": "Q901",
+    "value": "PMV20XNER",
+    "lib": "RehberSequence:PMV20XNER",
+    "footprint": "RehberSequence:SOT23",
+    "pins": {
+      "1": "NRF_RESET_GATE",
+      "2": "GND",
+      "3": "NRF_RESET_DRAIN"
+    },
+    "xy": [
+      101.6,
+      71.12
+    ],
+    "mpn": "PMV20XNER",
+    "source": "https://assets.nexperia.com/documents/data-sheet/PMV20XNE.pdf",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R907",
+    "value": "1k 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_DRAIN",
+      "2": "NRF_RESET_OD"
+    },
+    "xy": [
+      190.5,
+      71.12
+    ],
+    "mpn": "RC0201FR-071KL",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R908",
+    "value": "330R 1%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_CMD",
+      "2": "NRF_RESET_GATE"
+    },
+    "xy": [
+      63.5,
+      137.16
+    ],
+    "mpn": "RC0201FR-07330RL",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "R909",
+    "value": "30.1k 0.5%",
+    "lib": "Device:R",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_GATE",
+      "2": "GND"
+    },
+    "xy": [
+      127,
+      137.16
+    ],
+    "mpn": "RC0201DR-0730K1L",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "C918",
+    "value": "100nF 6.3V",
+    "lib": "Device:C",
+    "footprint": "RehberSequence:DK_0201",
+    "pins": {
+      "1": "NRF_RESET_OD",
+      "2": "GND"
+    },
+    "xy": [
+      254,
+      71.12
+    ],
+    "mpn": "GRM033R60J104ME19",
+    "source": "",
+    "sheet": "reset"
+  },
+  {
+    "ref": "#EXT901",
+    "value": "EXTERNAL CONTRACT ONLY / NOT PHYSICAL CIRCUIT",
+    "lib": "RehberSequence:External_contract",
+    "footprint": "",
+    "pins": {
+      "1": "GND",
+      "2": "VDD_SOURCE",
+      "3": "NRF_VDD",
+      "4": "MCU_3V3",
+      "5": "NRF_GPIO_REQ",
+      "6": "NRF_GPIO_PG",
+      "7": "NRF_UART_OE",
+      "8": "NRF_FLOW_OE",
+      "9": "NRF_RESET_CMD",
+      "10": "HOST_TX",
+      "11": "HOST_RX",
+      "12": "HOST_RTS",
+      "13": "HOST_CTS",
+      "14": "NRF_SWDCLK",
+      "15": "NRF_SWDIO",
+      "16": "SIM_RST_1V8",
+      "17": "SIM_IO_1V8",
+      "18": "SIM_CLK_1V8",
+      "19": "SIM_1V8",
+      "20": "LTE_RF_50R",
+      "21": "GPS_RF_50R",
+      "22": "GNSS_LNA_EN"
+    },
+    "xy": [
+      170.18,
+      101.6
+    ],
+    "sheet": "boundary"
+  }
+]

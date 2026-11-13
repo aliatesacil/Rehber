@@ -1,0 +1,78 @@
+REHBER — 47 × 41 × 9,85 mm tam devre yerleşimi ve STOP düzeltmesi
+
+Güncel sonuç
+238 fiziksel footprint, 185 yerleşim girdisi olarak modele alındı. Bütün
+girdileri isteyen yeni STOP konumlu arama 120,09 saniyede UNKNOWN verdi.
+Bu, çözüm bulunamadığı anlamına gelir; ne tam sığma ne de olanaksızlık kanıtıdır.
+Tam yerleşim KiCad'e uygulanmadı. İnceleme PCB'sinde yalnız STOP taşındı;
+diğer 237 footprint hâlâ önceki birleşik devrenin hazırlık konumlarındadır.
+Yol sayısı sıfırdır. Bu dosyalar üretim kartı veya çalışan cihaz değildir.
+
+Somut düzeltme
+Önceki geometrik modelde J701 için 14,8 × 6,8 mm küçük bir soket varsayımı
+kalırken gerçek KiCad parçası Amphenol F32R-1A7H1-11024 idi. Yerel avlu
+20,35 × 6,75 mm'dir; model dışa doğru 2 µm sayısal pay ekler. Üretici
+sayfasındaki 2 mm yükseklik nedeniyle soket yalnız ön yüze konur. Ek 2 mm
+şerit sürgü/FPC için geçici rezervdir; tam kablo, büküm, kamera modülü ve
+temas yönü doğrulanmış değildir. Soket parçası değiştirilmedi, model düzeltildi.
+
+Eski STOP merkezi 43 / 22,9 mm iken düzeltilmiş tam model INFEASIBLE verdi.
+CP-SAT'tan bağımsız dikdörtgen bölge hesabı, yalnız U901 + J701 + SW202 ve
+korunan sabit alanların bile birlikte yerleşemediğini doğruladı (16 yön çifti,
+16 konum bölgesi çifti, sıfır uygun çift). Bu sonuç bu rezervlere özgüdür.
+STOP merkezi 25 / 19 mm'ye taşındı; aynı sınırlı hesapta 48 bölge çiftinin
+8'i uygun oldu. Bu üç parçalık örnek diğer 235 parçayı yerleştirmez.
+
+Kontrol değişikliği kasa, PCB ve arama modeline aynı eksenlerle işlendi.
+READ 20 / 36,25 mm'de kaldı. Kamera penceresi, 47 × 41 × 9,85 mm dış gövde,
+24 mm genişlikte 55 / 145 mm asimetrik kordon geometrisi değişmedi.
+Pil kasadadır. Kordon ve toka dahil ≤60 g yalnız hedeftir.
+Altı STL kapalı ve pozitif hacimli; sekiz belirtilmiş CSG kesişim sorgusu
+boş çıktı. İtici geri dönüşü, tutunması, kuvveti ve güvenli hareket sınırı
+tamamlanmadı. Bu kontroller bütün elektroniklerin kasa uyumu değildir.
+
+Modelin kapsamı
+110 eski girdi aynen korunur. Eski LTE/GPS parçaları çıkarılır; C15/16/17
+sabit konumdan serbest konuma alınır. 6 sabit rezerv ve 4 hariç alan korunur.
+Altı yeni SWD teması 2 × 3 arka yüz grubu ve karşı yüz destek alanıdır.
+nRF9151 ve GNSS LNA için tam karşı yüz avlu gölgesi muhafazakâr yerel
+toprak/via rezervidir. I-PEX konnektörlerinde native bakır keepout gölgesi
+korunur. Bunlar yönlendirme, RF veya ısıl yeterlilik hesabı değildir.
+50 pin yakınlık kuralı (ikisi karşı yüzlere izin verir) ve 7 asgari grup
+mesafesi vardır. Sayısal mesafeler proje varsayımlarıdır; üretici onayı değildir.
+1.142 seçenek, 7.760 native ped/ağ, 624 işlevsel pin ve 8.052 grup içi
+rezerv çifti denetlendi. Ek çözücü kuralları 48 küçük örnekte olası konumların tamamı taranarak
+karşılaştırıldı. İlk küçük-soket modelinin sonucu reports/superseded-camera-proxy
+altında geçersiz model geçmişi olarak saklanır; güncel sonuç sayılamaz.
+Diğer altküme ve alan raporları yalnız tanıdır. Alan alt sınırı da tam
+yerleşimin olanaksız olduğunu göstermedi; anten/kablo alanları tamamlanmadı.
+
+Dosyaları açma
+PCB: relocated-stop/rehber-nrf-controls-review.kicad_pcb
+Tam şema: ../nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pro
+Kasa kaynağı: mechanical/v11/nrf9151-controls/rehber_controls.scad
+Görsel: preview/controls-comparison.png
+Tüm hardware klasör ağacını koruyun; PCB footprint kitaplıklarına göreli
+yollar kullanır. Kontrol PCB'sinin aynı isimli ayrı şeması yoktur.
+Görseldeki üç parçalık örnek native PCB'ye taşınmış tam yerleşim değildir.
+SW201/SW202 için bir sonraki native uygulamada footprint orijini, genişletilmiş
+model üye kutusunun merkezine konmalıdır; avlu alt-sol köşesini hizalamayın.
+
+Yeniden üretim
+KiCad 9 pcbnew, Python 3.13, OR-Tools 9.14.6206, OpenSCAD 2021.01 ve
+trimesh 5.1.1 kullanıldı. scripts/env.sh yerel KiCad ortamını yükler.
+Sıra: prepare_v11_nrf9151_placement.py; tests/placement/nrf_constraints_oracle.py;
+check_v11_nrf9151_placement.py; solve_v11_nrf9151_placement.py;
+build_v11_nrf9151_stop.py; check_v11_nrf9151_stop.py;
+prove_v11_nrf_stop_conflict.py; solve_v11_nrf9151_stop.py;
+preview_v11_nrf9151_stop.py; validate_v11_nrf9151_placement.py.
+Arama çıktıları çalışma süresi/iş parçacığına göre değişebilir. İlk ipuçları
+tek tek izin verilen konumlardır; birbirleriyle çakışmasız tam yerleşim değildir.
+
+Sonraki iş
+Yeni STOP konumuyla gerçek RF/güç hücreleri ve daha güçlü başlangıç yerleşimi
+hazırlayıp bütün devreyi yeniden çözmek. Ardından bütün yükseklikler, kamera
+FFC, antenler, yollar/geri dönüşler ve ısı kontrol edilmeli. Nordic uygulaması
+ve ESP32 taşıma katmanı entegre edilmedi; eski firmware yeni kartla uyumlu
+değildir. Türkiye eSIM profili/IMEI/operatör erişimi, pil ömrü, gerçek ağırlık
+ve fiziksel prototip hâlâ doğrulanmalıdır.

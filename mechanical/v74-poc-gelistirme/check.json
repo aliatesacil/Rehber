@@ -1,0 +1,506 @@
+{
+ "status": "V74_POC_DEV_CASE_CHECK",
+ "all_ok": true,
+ "camera_cable": {
+  "path_mm": 49.4,
+  "rolling_slack_mm": 10.2,
+  "cable_mm": 75.0,
+  "spare_mm": 15.4,
+  "ok": true
+ },
+ "geometry": {
+  "outer_mm": [
+   70.0,
+   63.0,
+   28.0
+  ],
+  "wall_mm": 1.8,
+  "floor_mm": 1.6,
+  "lid_mm": 1.6,
+  "shelf_mm": 1.2,
+  "min_printable_wall_ok": true
+ },
+ "probes": [
+  {
+   "probe": 1,
+   "label": "modules vs each other",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     41.3,
+     20.9,
+     10.4
+    ],
+    [
+     67.7,
+     58.4,
+     10.4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 2,
+   "label": "modules vs case, shelf and both lids",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     3.5,
+     2.0
+    ],
+    [
+     68.2,
+     61.2,
+     18.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 3,
+   "label": "drum -45..+45 vs modules, case and camera cable",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     32.7,
+     3.0,
+     16.0
+    ],
+    [
+     32.7,
+     15.0,
+     28.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 4,
+   "label": "camera inside the drum",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 5,
+   "label": "camera view (+/-20 deg at -45/0/+45) vs case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 6,
+   "label": "key caps pass through the lid",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     52.0,
+     6.5,
+     25.1
+    ],
+    [
+     67.0,
+     12.5,
+     25.1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "probe": 7,
+   "label": "USB-C plug + overmold to the MB (back wall)",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 8,
+   "label": "skin-to-PPG sensor path through the floor",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 9,
+   "label": "servo horn vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 10,
+   "label": "camera cable route vs modules, case and wire channels",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 11,
+   "label": "camera at -45/+45 vs modules and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 12,
+   "label": "dev lid open over the board and the whole bay",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 13,
+   "label": "battery switch lever reachable through the wall",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 14,
+   "label": "speaker faces its wall grille",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 16,
+   "label": "battery cell clear of case, rail and ledge",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 17,
+   "label": "lid finger over the drum journal clear of drum, boss and keys",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 18,
+   "label": "wire channels free of modules, case, drum sweep and camera cable",
+   "volume_mm3": 0.0,
+   "bounds": [
+    [
+     6.0,
+     20.9,
+     8.9
+    ],
+    [
+     41.9,
+     57.0,
+     10.2
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "assembly_order": [
+  {
+   "step": 1,
+   "part": "vibration motor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 2,
+   "part": "PPG sensor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 3,
+   "part": "battery switch",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     68.2,
+     4.5,
+     3.0
+    ],
+    [
+     68.2,
+     13.1,
+     26.4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 4,
+   "part": "battery cell",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 5,
+   "part": "TP4056",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 6,
+   "part": "MPU6050",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 7,
+   "part": "perfboard",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 8,
+   "part": "shelf",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     2.3,
+     23.0,
+     9.0
+    ],
+    [
+     3.3,
+     56.0,
+     9.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 9,
+   "part": "ADS1115",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     22.6,
+     10.2
+    ],
+    [
+     20.4,
+     50.6,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 10,
+   "part": "PAM8403",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     21.0,
+     19.3,
+     10.2
+    ],
+    [
+     39.5,
+     40.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 11,
+   "part": "2x6 connector",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     20.5,
+     42.0,
+     10.2
+    ],
+    [
+     35.6,
+     47.1,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 12,
+   "part": "speaker",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     6.0,
+     61.2,
+     2.0
+    ],
+    [
+     26.0,
+     61.2,
+     26.4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 13,
+   "part": "servo + horn + drum",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 14,
+   "part": "key board",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     51.8,
+     3.5,
+     18.5
+    ],
+    [
+     67.3,
+     13.5,
+     18.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 15,
+   "part": "ESP32-CAM + MB",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "service_removal": [
+  {
+   "part": "shelf",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "ADS1115",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     3.4,
+     22.6,
+     10.2
+    ],
+    [
+     20.4,
+     50.6,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "PAM8403",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     21.0,
+     19.3,
+     10.2
+    ],
+    [
+     39.5,
+     40.4,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "2x6 connector",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     20.5,
+     42.0,
+     10.2
+    ],
+    [
+     35.6,
+     47.1,
+     10.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "part": "key board",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "ESP32-CAM + MB",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  }
+ ],
+ "supports": [
+  {
+   "probe": 21,
+   "label": "shelf on the left-wall ledge",
+   "contact_mm3": 9.897,
+   "ok": true
+  },
+  {
+   "probe": 22,
+   "label": "shelf on pillar 1",
+   "contact_mm3": 0.753,
+   "ok": true
+  },
+  {
+   "probe": 23,
+   "label": "shelf on pillar 2",
+   "contact_mm3": 0.753,
+   "ok": true
+  },
+  {
+   "probe": 24,
+   "label": "shelf on pillar 3",
+   "contact_mm3": 0.753,
+   "ok": true
+  },
+  {
+   "probe": 25,
+   "label": "shelf on pillar 4",
+   "contact_mm3": 0.734,
+   "ok": true
+  },
+  {
+   "probe": 26,
+   "label": "key board on the front-wall ledge",
+   "contact_mm3": 3.432,
+   "ok": true
+  },
+  {
+   "probe": 27,
+   "label": "key board on the tab at the back-right screw post",
+   "contact_mm3": 0.388,
+   "ok": true
+  },
+  {
+   "probe": 28,
+   "label": "key board on the post",
+   "contact_mm3": 0.298,
+   "ok": true
+  }
+ ],
+ "module_sizes": "ESTIMATES (poc74.scad header); measure and rerun",
+ "physical_test": false
+}

@@ -1,0 +1,92 @@
+REHBER — 47 × 41 × 9,85 mm, 60 g hedefi — 2026-10-09
+
+Güncel açılacak tam devre:
+  full-core-board/rehber-v11-edge-core.kicad_pro
+  Aynı dizinde PCB, ana şema, 25 alt şema ve yerel kütüphane tabloları bulunur.
+  ZIP bütün olarak açılmalı; kütüphaneler komşu araştırma klasörlerindedir.
+  238 parça / 771 bağlı pin-ağ / 6 katman / 0,6 mm kart hedefi korunur.
+  ERC: 0. Tam kart DRC: 256 bulgu, 499 açık bağlantı, çizilmiş yol: 0.
+  Doğrulanan 79 parça entegre edildi; diğer 159 eski taslak konumundadır.
+  Bu kart üretime gönderilecek tamamlanmış bir PCB değildir.
+
+Görsel: preview/edge-core.png (iki yüzün ölçekli yerleşim rezervleri).
+Ayrı 79 parçalık tanı kartı:
+  core-fine-pitch-candidate/rehber-core-fine-pitch.kicad_pcb
+  49 yerleşim girdisi / 79 fiziksel parça; 159 parça bu tanı kartında yok.
+  414 numaralı bakır ped-ağ ve 36 gerçek pin mesafesi doğrulandı.
+  0 DRC ihlali / 207 açık bağlantı; henüz çizilmiş yol yok.
+  Bu sonuç yalnız aşağıdaki iki koşullu ped kuralıyla geçerlidir.
+
+Kenar ve üretim kuralları:
+  Önceki 33 parçalık tanı kartındaki 13 bakır-kenar ihlali giderildi.
+  0,50 mm kenar kuralı korunur; model ilave 2 µm sayısal pay kullanır.
+  STOP ekseni (25,0;19,0) yerine (25,2;19,0) mm oldu; kasa deliği,
+  kapak, kılavuz ve destek de aynı 0,20 mm kaymayı izler.
+  Altı mevcut 1 mm test pedi 2 mm aralıkla yerleştirildi; karşı yüz
+  desteği korundu. Özel test fikstürü gerekir; tedarikçi onayı yok.
+  Genel farklı-ağ açıklığı hâlâ 0,20 mm. Yalnız U201 içindeki iki ped
+  ve U2 içindeki iki ped arasında 0,15 mm koşullu açıklık tanımlandı.
+  Başka parça, iz veya kart kenarı bu istisnaya girmez; yedi gerçek
+  KiCad sınır/olumsuz örnek testi bunu denetler. DRC dışlaması yok.
+  Bu kurallar olmadan 79 parçalık kartta 65 iç-ped açıklığı bulgusu var.
+  Dış bakır 1 oz / nominal 35 µm bir süreç hedefidir; üretici kabulü,
+  ince altı katmanlı yığın, empedans ve ayak izi onayı henüz yok.
+  Önceki ayrı adayda düzeltilen üç soket pin mesafesi 3 mm kalır;
+  fiziksel RF/ESD performansının doğrulandığı anlamına gelmez.
+
+Geometri ve çözüm araması:
+  185 girdinin seçenekleri gerçek KiCad bakır ped kutularından türetildi.
+  Bağımsız çokgen/mesafe testi 2.743 örnekte 1.178 kabulü kontrol etti;
+  eski 13 kenar ihlalinin tamamı reddedildi. Model tutucudur ve tam DRC
+  yerine geçmez. Dairesel pedler de sınır kutularıyla korunur.
+  79 parçaya ulaşmak için şarj devresi yönelimi serbest bırakıldı;
+  SW1 düğmesinin J201 ile yarıştığı ön yüz alanı birlikte çözüldü.
+  Tüm 79 konumu sabitlemek, U101/U501/U708 için boş alan bırakmıyor:
+  mandatory-fixed79.json bu sınırlı dalı eler, bütün mimariyi değil.
+  79 parçalık çözümden başlatılan, şarj yönelimi serbest 88 zorunlu
+  grup araması 60 saniyede UNKNOWN kaldı. Tam 88 zorunlu grup ve
+  97 ek pasif için yerleşim/routing hâlâ açık.
+  UNKNOWN raporları sığmazlık kanıtı değildir. Tekil alt küme OPTIMAL
+  sonucu da tam cihazın veya en iyi pil/alan tasarımının kanıtı değildir.
+
+Mekanik:
+  mechanical/v11/edge-controls/rehber_controls.scad ve altı STL kümesi.
+  47 × 41 × 9,85 mm dış zarf, tek geniş asimetrik kordon korunur.
+  24 mm genişlikte 55 / 145 mm kordon kolları önceki parametrelerdir;
+  kullanıcı bilek ölçüsü ve fiziksel konfor/denge deneyi henüz yok.
+  Altı katı kümesi su geçirmez mesh topolojisinde; bu IP/su dayanımı
+  iddiası değildir. Sekiz sınırlı CSG çakışma testi boş çıktı.
+  Kontroller kapağın 9,85 mm üst sınırında kalır. Tam elektronik,
+  kamera/FPC, anten, düğme geri dönüşü ve kablo yolu onaylanmadı.
+  Kordon/toka dâhil ≤60 g ve uzun pil ömrü ölçülmemiş hedeflerdir.
+
+Yazılım bu yerleşim adımında değiştirilmedi:
+  firmware/RehberV11Idle ve eşleşen Nordic hücresel uygulaması;
+  release/rehber-debug.apk korunur. Önceki gerçek hedef derlemeleri ve
+  donanım çağrıları taklit edilmiş testler fiziksel çalışmayı kanıtlamaz.
+  Gerçek GNSS, eSIM/Türkiye operatör-IMEI kabulü, OCR hizmeti, anten,
+  termal davranış ve pil süresi için saha/tezgâh ölçümleri gereklidir.
+
+Tekrar üretme:
+  scripts/env.sh ile KiCad ortamını yükle. KiCad 9.0.2, OpenSCAD 2021.01,
+  Python 3.13.5 ve OR-Tools 9.14.6206 kullanıldı. Yerel araç önbelleği
+  varsa scripts/restore_v11_cad_tools.py /tmp CAD çalışma ortamını
+  yeniden kurar. Önbellek/SDK paketlere dahil edilmez; --download ağ
+  erişimi gerektirir ve o günkü Debian paket sürümlerini alır.
+  test: tests/placement/copper_edge_oracle.py,
+        tests/placement/fine_pitch_rules.py
+  yerleşim: solve_v11_edge_core_charger.py
+  gerçek PCB: build_v11_edge_core_diagnostic.py
+  koşullu kurallar: prepare_v11_core_fine_pitch.py
+  tam şema/PCB kopyası: integrate_v11_edge_core.py
+  kasa kontrolü: check_v11_edge_controls.py
+  görünüş: preview_v11_edge_core.py
+  kanıt denetimi: validate_v11_edge_placement.py
+  Çözücü paralel aramaları birebir aynı yerleşimi üretmeyebilir. Yeni
+  çıktı eski donmuş kanıtları değiştirmeden ayrı bir adayda tutulmalı.
+
+Birincil kaynaklar (koşullu süreç araştırması, kabul belgesi değil):
+  https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#custom_design_rules
+  https://www.ti.com/lit/ds/symlink/tps63811.pdf
+  https://www.espressif.com/sites/default/files/documentation/esp32-s3-pico-1_datasheet_en.pdf
+  https://www.pcbway.com/pcb_prototype/PCB_Manufacturing_tolerances.html

@@ -1,0 +1,96 @@
+REHBER — 47 × 41 × 9,85 mm yerleşim araştırmasının devamı
+7 Ekim 2026 • Üretime hazır değildir
+
+Güncel hedef
+Gövde47 ×41 ×9,85mm; tek24mm geniş kordon,55/145mm asimetrik yarılar;
+kordon/toka dahil en fazla60g. Kamera, bağımsız GPS ve hücresel OCR mimarisi
+korunur.10,7mm çalışma yalnız karşılaştırma sürümüdür. Boyut, ağırlık, tam
+montaj, pil ömrü ve Türkiye eSIM/IMEI/operatör kabulü fiziksel olarak doğrulanmadı.
+
+Açılacak dosyalar
+- spacing-candidate/rehber-v11-spacing.kicad_pro: bütün238 parçalı devre,
+ 26 şema sayfası ve proje içindeki kütüphaneler. PCB henüz yerleşmedi/yolları
+ çizilmedi. Eski1,6mm varsayılan kart kalınlığı bu kopyada0,6mm yapıldı.
+ Altı bakır katmanı korunur. Malzeme/dielektrik kalınlıkları ve50ohm yapısı
+ üreticiyle kesinleştirilmedi;0,6mm bir tasarım hedefidir.
+- inline-radio-diagnostic.kicad_pcb: radyo ve programlama temaslarının ayrı
+ 33 parçalı örneği;205 parça yoktur. Tam devre değildir, yolları çizilmedi.
+- revised-radio-diagnostic.kicad_pcb: önceki27 parçalı radyo alt kümesi.
+- rf-coupon/rf-spacing-coupon.kicad_pcb: yalnız5 parçalık, yerel bağlantıları
+ çizilmiş soket/ESD/uyum kondansatörü denemesi; tam RF ön ucu değildir.
+- preview/inline-radio.png: ölçülü yerleşim görünüşü; mekanik ürün görseli değil.
+
+Önceki arama modelindeki üç çelişki
+MHF4 soketinin mevcut avlusu ve pin konumları korununca D901–J901 pin-merkezi
+L1 mesafesinin mutlak alt sınırı2104um'dir. Eski1500um bütçe,2um denetim payıyla
+1498um kabul ediyordu. C926–J901 ve C929–J902 alt sınırları2064um; eski1800um
+bütçeler1798um kabul ediyordu. Bütün aynı-yüz yön seçeneklerinde parçalar
+çakışmadan bu üç eski koşul sağlanamaz. Bu, özgün dikdörtgen modelin olanaksız
+olduğunu gösterir; bütün donanım mimarilerinin olanaksızlığı değildir.
+
+reports/connector-pair-proof-summary.json analitik kanıttır. Önceki süre
+sınırlı aramaların UNKNOWN kayıtları korunur; onlar solver UNSAT sonucu diye
+sunulmaz. Genel çift denetimi47 uygun kuralı tarar; bağımsız405 küçük tamsayı
+örneği alt sınır formülünü doğrular.
+
+spacing-candidate/problem.json yalnız bu üç proje varsayımını3000um yapar.
+Diğer47 yakınlık,7 grup açıklığı, bütün fiziksel parçalar ve sabit rezervler
+korunur.3000um üreticinin onayladığı iz boyu veya RF/ESD performans sınırı
+değildir. TI yakın yerleşim/düz yollar ister; Nordic kısa50ohm yollar ve
+kesintisiz referans düzlemi ister. Gerçek devrede bunlar ayrıca tasarlanmalıdır.
+Kaynaklar:
+https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf — bölüm10.1
+https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/ant_if.html
+https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF_4_E.pdf
+
+Yerel yönlendirme denemesi
+5 parçalı kuponda mevcut soket pedleri ve üretici bakır yasakları korundu.
+12 iz ve9 adet0,5/0,3mm geçiş via'sı var. Pin merkezi L1 mesafeleri
+2,404 /2,364 /2,364mm; sinyal izleri2,104 /2,064 /2,064mm. KiCad DRC:
+0 ihlal,0 açık bağlantı,0 dışlama. Bu yalnız bu kuponun geometrik sonucudur.
+Tam RF devresi, empedans, ESD davranışı, anten verimi veya ana kartın yolları
+hakkında onay değildir.
+
+Yerleşimde elde edilen sonuç
+Önce27 radyo parçası bağımsız geometri/yakınlık denetiminden geçti. Programlama
+fikstürünün eski3×2 düzeni bu sabit yerleşimde yer bulamadı. Ayrı inline-candidate
+modeli altı mevcut1mm test pedini2,5mm aralıkla tek sıraya dizen dört seçenek
+ekler; eski dört3×2 seçenek de durur. Karşı yüzün tamamında yalıtkan fikstür
+desteği rezervi korunur. Dört yönün24 yerel ped/avlu/ağ eşleşmesi doğrulandı.
+Gerçek fikstür mekanik olarak yapılmış veya onaylanmış değildir.
+
+Böylece28 model girdisi /33 gerçek footprint içeren örnek oluştu. KiCad geri
+okuması210 numaralı bakır ped/ağ ve23 gerçek pin yakınlığını doğruladı.
+27 parçalı önceki örnekte204 bakır ped/ağ kontrolü vardır. Yedi DVP grubuna
+eklenen28 rijit yarım dönüş seçeneği de84 avlu ve652 ped koordinatı/ağ kontrolü
+aldı; bu dönüşler parçaları küçültmez.
+
+Bu sonuçların önemli sınırı
+33 parçalı örneğin gerçek DRC'sinde13 bakır–kart kenarı açıklığı ihlali ve91
+çizilmemiş bağlantı var. Yerleşim modeli avlu/karşı-yüz alanını denetler;
+bakırın Edge.Cuts çizgisine0,5mm uzaklığını henüz temsil etmez. Özellikle
+sabit STOP düğmesinin mevcut bakır açıklığı0,4mm'dir. Sadece diğer parçaları
+sığdırmak bu sabit arayüz ihlalini çözmez. Ayrı adayda kart/düğme geometrisi
+veya belgeye dayanan üretici kuralı ele alınmalı; mevcut kural sessizce
+gevşetilmemelidir. reports/inline-drc-summary.json ve inline-native-drc.json.
+
+33 parçanın yerleşimi sabit tutularak diğer zorunlu gruplarla yapılan88 girdili
+arama60 saniyede UNKNOWN kaldı. Boş tekil geometrik alan yoktu; bu birlikte
+sığma kanıtı değildir. Önceki3×2 temaslarla28 girdili arama da UNKNOWN,
+sınırlı11 hareketli girdili yerel onarım INFEASIBLE çıktı; ikisi de tüm serbest
+mimarinin olanaksızlığı diye yorumlanamaz.
+
+Tam238 parçalı kopyada771 bağlı pin/ağ ve785 bağlı bakır ped/ağ korundu;
+ERC0 ihlal.185 DRC bulgusu,499 çizilmemiş bağlantı ve0 iz var. Tek metinsel
+PCB değişikliği1,6 →0,6mm genel kalınlıktır.33 parçalı örnek tam karta
+uygulanmış bitmiş yerleşim diye sunulmaz.
+
+Devam işi
+Önce bakır/kenar koşulunu ve sabit STOP arayüzünü modele eklemek; sonra bütün
+185 girdiyi/238 parçayı yerleştirmek, yolları ve gerçek altı katman yapısını
+tasarlamak gerekiyor. Kamera sipariş kodu/FPC eşleşmesi, anten/kablo yolları,
+yükseklik toleransları ve fikstür de açıktır. Kasa/kordon ağırlığı, pil ömrü,
+şebeke/GPS ve görme engelli kullanıcılarla kullanım fiziksel numune gerektirir.
+
+Firmware/Android bu çalışmada değiştirilmedi. Önceki hedef derlemeleri ve
+simülasyon kanıtları korunur; bunlar fiziksel kamera/GPS/şebeke çalışması değildir.

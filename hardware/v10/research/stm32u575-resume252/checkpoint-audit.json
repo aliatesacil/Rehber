@@ -1,0 +1,275 @@
+{
+  "status": "COMPLETE252_RESUMED_NATIVE_SEARCH_AND_HEURISTIC_AUDITED",
+  "reports": [
+    {
+      "file": "hardware/v10/research/stm32u575-progressive252/selected-full-hint.json",
+      "collisions": 13,
+      "score": 64.217027,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/seed13-probe/checkpoint-001.json",
+      "collisions": 13,
+      "score": 64.217027,
+      "eligible": false
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/seed13-probe/solver-check.json",
+      "collisions": 13,
+      "score": 64.217027,
+      "eligible": false
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/lns13/checkpoint-001.json",
+      "collisions": 13,
+      "score": 64.217027,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/lns13/checkpoint-002.json",
+      "collisions": 12,
+      "score": 63.384803,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/lns13/solver-check.json",
+      "collisions": 12,
+      "score": 62.47088299999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/seed12-probe/checkpoint-001.json",
+      "collisions": 12,
+      "score": 63.384803,
+      "eligible": false
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/seed12-probe/solver-check.json",
+      "collisions": 12,
+      "score": 63.384803,
+      "eligible": false
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/lns12/checkpoint-001.json",
+      "collisions": 12,
+      "score": 63.384803,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/lns12/solver-check.json",
+      "collisions": 12,
+      "score": 64.43761599999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-1.json",
+      "collisions": 12,
+      "score": 62.42789499999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-10.json",
+      "collisions": 12,
+      "score": 60.812507,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-2.json",
+      "collisions": 12,
+      "score": 62.42789499999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-3.json",
+      "collisions": 12,
+      "score": 60.92462499999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-4.json",
+      "collisions": 12,
+      "score": 60.92142799999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-5.json",
+      "collisions": 12,
+      "score": 60.90907999999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-6.json",
+      "collisions": 12,
+      "score": 60.88868299999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-7.json",
+      "collisions": 12,
+      "score": 60.878902999999994,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-8.json",
+      "collisions": 12,
+      "score": 60.86129899999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-9.json",
+      "collisions": 12,
+      "score": 60.84008299999999,
+      "eligible": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/anneal/final.json",
+      "collisions": 12,
+      "score": 60.812507,
+      "eligible": true
+    }
+  ],
+  "branches": [
+    {
+      "folder": "seed13-probe",
+      "status": "OPTIMAL",
+      "wall_seconds": 0.817017349,
+      "callbacks": 1,
+      "fixed_hint_only": true,
+      "all_origins_and_native_options_free": false,
+      "upper_bound": 13,
+      "objective_bound": 13.0,
+      "independent_collisions": 13,
+      "independent_score": 64.217027
+    },
+    {
+      "folder": "lns13",
+      "status": "FEASIBLE",
+      "wall_seconds": 240.656033444,
+      "callbacks": 2,
+      "fixed_hint_only": false,
+      "all_origins_and_native_options_free": true,
+      "upper_bound": 13,
+      "objective_bound": 0.0,
+      "independent_collisions": 12,
+      "independent_score": 62.47088299999999
+    },
+    {
+      "folder": "seed12-probe",
+      "status": "OPTIMAL",
+      "wall_seconds": 1.3916149420000001,
+      "callbacks": 1,
+      "fixed_hint_only": true,
+      "all_origins_and_native_options_free": false,
+      "upper_bound": 12,
+      "objective_bound": 12.0,
+      "independent_collisions": 12,
+      "independent_score": 63.384803
+    },
+    {
+      "folder": "lns12",
+      "status": "FEASIBLE",
+      "wall_seconds": 300.36721711,
+      "callbacks": 1,
+      "fixed_hint_only": false,
+      "all_origins_and_native_options_free": true,
+      "upper_bound": 12,
+      "objective_bound": 0.0,
+      "independent_collisions": 12,
+      "independent_score": 64.43761599999999
+    }
+  ],
+  "anneal_instrumentation": {
+    "checkpoints": 10,
+    "all_required_entries": 197,
+    "cache_audits": 160,
+    "flexible_max_members": 96,
+    "flex_attempts": 412151,
+    "flex_successes": 35386,
+    "flex_accepted": 8
+  },
+  "export_all304_native_shapes_checked": true,
+  "full_parts": 252,
+  "entries": 197,
+  "movable_members": 250,
+  "member_shadow_shapes": 304,
+  "functional_pairs": 71,
+  "electrical_gaps": 7,
+  "hard_nonoverlap_pairs": 3,
+  "all_reservations_retained": true,
+  "strict_subsets": [
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/strict12-neighbor-500-check.json",
+      "status": "INFEASIBLE",
+      "free_entries": 88,
+      "frozen_entries": 109,
+      "wall_seconds": 111.78933562,
+      "local_branch_only": true
+    },
+    {
+      "file": "hardware/v10/research/stm32u575-resume252/strict12-neighbor-2000-check.json",
+      "status": "UNKNOWN",
+      "free_entries": 105,
+      "frozen_entries": 92,
+      "wall_seconds": 150.02734234300002,
+      "local_branch_only": true
+    }
+  ],
+  "selected_source": "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-10.json",
+  "selected_collisions": 12,
+  "selected_score": 60.812507,
+  "parent_collisions": 13,
+  "parent_score": 64.217027,
+  "changed_native_options": 91,
+  "changed_origins": 189,
+  "probe_optimum_is_fixed_seed_only": true,
+  "hint_applied": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_v11_u575_resume252.py": "39df3f3b0b0108d8fc68af1770576ceb707b53e24b553613e63502d85a7c2f32",
+    "hardware/v10/research/stm32u575-usb-vbus/full252-problem.json": "4ea16bbe7f77a1ecc241e11482d7c29f6f6925fd9b5e85f45bc91b3f02084d30",
+    "hardware/v10/research/stm32u575-progressive252/selected-full-hint.json": "d26cd065de42f292d53deebd6e044f52e1a60a59cee30c93ecb494a429fb66f4",
+    "hardware/v10/research/stm32u575-resume252/seed13-probe/checkpoint-001.json": "f5c43f90be238df573ff7fea7f91d056f474e4b715fc6501e1914d2bec93fcaa",
+    "hardware/v10/research/stm32u575-resume252/seed13-probe/solver-check.json": "852279f31b8c8d4bec14c2319b659fddde7a1304d02c4701b74789d9a251fb01",
+    "hardware/v10/research/stm32u575-resume252/seed13-probe/complete-named-hint.json": "8e9961e5aa6031ba1926e0f95a3923fe001dcd76d3455fbb547d193f7d9843a5",
+    "hardware/v10/research/stm32u575-resume252/lns13/checkpoint-001.json": "8d5d744029c86ed9e837c815174b521db4d6b7be1aa4931dbfaed0de3df01456",
+    "hardware/v10/research/stm32u575-resume252/lns13/checkpoint-002.json": "df8e326b8389ebdf78da4e02fde8be2fe1ea1867e2ff075ccc545ee45b270dd7",
+    "hardware/v10/research/stm32u575-resume252/lns13/solver-check.json": "6b0e153aeb3f9afd83e3a09cda39ac5fb772dfd57a38e9c710af0768d78d1649",
+    "hardware/v10/research/stm32u575-resume252/lns13/complete-named-hint.json": "cef365b57fc42a1e07e40ff373d01f87e3e3affa52656c45c9db164ebf6a7c0d",
+    "hardware/v10/research/stm32u575-resume252/seed12-probe/checkpoint-001.json": "0807ba6e97e17bc7f65c689705f6d618ca713e9b9b010704b7f39afd8f709649",
+    "hardware/v10/research/stm32u575-resume252/seed12-probe/solver-check.json": "90ba1d73da629e69493a1c012cee9172b350692bf22578fd750af8f5a0fd1f6b",
+    "hardware/v10/research/stm32u575-resume252/seed12-probe/complete-named-hint.json": "debc321e7218000d9705afd4944aaa3c30c8a146be17a283145917e7b0915cdf",
+    "hardware/v10/research/stm32u575-resume252/lns12/checkpoint-001.json": "841d916736f6d56a0a56e4fe4c2cb7f1e94fa353cfee8ebaec4ae8e80f17ef62",
+    "hardware/v10/research/stm32u575-resume252/lns12/solver-check.json": "35ecff62d6d8bb04a61327eddc0dd148f78acb017d77d43cd5986f3c27dc9cdd",
+    "hardware/v10/research/stm32u575-resume252/lns12/complete-named-hint.json": "2b1268056d472c41731944b2a287b47ee745b19389059ff2bf969b8245c607b3",
+    "hardware/v10/research/stm32u575-resume252/input-check.json": "431ca926f316876e1e75db3dcc574e841323d8ea2672e786fb76e32b7bf08d05",
+    "hardware/v10/research/stm32u575-resume252/all252-input.txt": "a4bf497d7e25e95e243a2560b4fe6cf97b0cd6ae198ae322e2dddd90abdb3822",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-1.json": "8c9d3c695108163174a37a73cf4c3b07b175bfc3f3c3d8fcec46af5a37db7e83",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-1.txt": "0258eb3c636f3df323eb140ab654b34e8ecf4f7a195293915efb6b088a564d31",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-10.json": "8de79b2aca42686cc163415fff56c50e93964963c282454c6dd8f9d017b35855",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-10.txt": "2934736db5f1fbd1b092bc925f1b74dea04bbf8bf6715122dbeac6e52ab03fe2",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-2.json": "f82e7ab8b6e4a549fe3961239265f19709e240ca90db44406d95978844f2f898",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-2.txt": "7fdd8288f4ed20013d0e671288c035d7c24e152189caec1a89d850b13d116735",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-3.json": "25fc9654b3acf1c5e1f04c3a089197ad7a0c58c6f527d82a63c1e9b3a405d889",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-3.txt": "a813851d23aa652b88a6d093fb80c6aa58735a369925c1bd6fff0b65d6604a00",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-4.json": "d79f4cec64b802d824426ddac5b7842da1e222d3feef90fdcd18acde168835a4",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-4.txt": "75b3ae90c2412cfc80aaeb9e25e7253be3a050e673c7642a24fff60bdc4aef74",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-5.json": "2266a72ea780cd4040c6de9b37c82098652c6a0b91ce899ad63e40eab5259686",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-5.txt": "3d68632542afde4dfd8b61d4d0945b3c485f29523ddb09ae743b1c2f43a7ad8c",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-6.json": "492c66da422ce7b74d1d2d9470adc142f3daf298801a8b4a6533bd0e60adfe8f",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-6.txt": "0a2e5e60d3eed4e582fbabe2ec92cb8158890cfd1f84729a4d7b18d0b128ee1e",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-7.json": "e21986de86a0405f929e2b63cd69483dac1dcd04a3f7524428a013d8bfea2c54",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-7.txt": "0312517f6a83a4d0209d482cb16b0bb3c551aee29237e6bc05e98b6960dd27d2",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-8.json": "fde6cf3fe39e8eededaa88c463568e15a249965d9cbb8bb1465343230a2c294c",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-8.txt": "e91df022393391f3618e2c3b042375e72e9ba49904355052c99db59e2117bf53",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-9.json": "33f7e359a19c9224c91bb0b0d919bdc401c1948159e156e643920f75c7172d77",
+    "hardware/v10/research/stm32u575-resume252/anneal/checkpoint-9.txt": "60b3e0cfd34f6eb04881cead7d2e590cb10549361d7f62cf26f18501eb4a22e7",
+    "hardware/v10/research/stm32u575-resume252/anneal/final.json": "8ae2331620b7ea4089ee57f56bec843a78337be674edaa22e278a7b866701fc8",
+    "hardware/v10/research/stm32u575-resume252/anneal/final.txt": "ed636f986f754b667b68871b287c0fd4a0edaa0a2b6e18b51ccc5778aec997d3",
+    "hardware/v10/research/stm32u575-resume252/anneal/run.log": "8328ae4209945638ebe12db986eeb918dcad048dcd49a5d125737859393473d7",
+    "hardware/v10/research/stm32u575-resume252/strict12-neighbor-500-check.json": "49cb2724e4600c60dab74b0d0832e4f76b4c1ce2a1f8e965e2aaa0e854b7eacc",
+    "hardware/v10/research/stm32u575-resume252/strict12-neighbor-2000-check.json": "851e95742ed6321dabf8fca3d3f46b8444e2a19261f13190a67d4c32baef2600",
+    "hardware/v10/research/stm32u575-resume252/selected-full-hint.json": "639c2759c73a704fc19cfef45c7770b64d9af543869a20cc012370efc7ebb001"
+  }
+}

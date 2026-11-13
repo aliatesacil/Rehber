@@ -1,0 +1,86 @@
+REHBER nRF9151 / ESP32-S3 idle CPU profile — 2026-10-07
+
+Current mechanical objective remains47 x41 x9.85mm and <=60g including the
+single24mm asymmetric55/145mm strap and buckle. No mechanical/PCB fit or
+mass result changed in this work. The10.7mm comparison remains available.
+
+Actual application
+firmware/RehberV11Idle/RehberV11Idle.ino is a derivative of the frozen READ
+application. It reuses the same camera, audio, shared IOX/reset, GNSS, Nordic
+cellular stream, Android settings/route, entropy and ReadSession code.
+Use it with release/firmware/nrf9151-cellular/nordic, not the GNSS-only image.
+Existing READ and older binaries/sources are preserved.
+
+Idle behavior
+- After at least1000ms continuously eligible, request CPU80MHz and verify
+  CPU80/APB80MHz. Only this bounded idle wait runs at the lower frequency.
+- Wait up to1000ms, yielding to FreeRTOS in10ms intervals. READ/STOP input
+  errors or pressed levels and USB SOF/CDC/RX activity end this wait.
+- Restore and verify CPU240/APB80MHz before ordinary application work.
+  Retain the dwell across timed idle waits, so normal idle uses approximately
+  one80/240transition pair per second, not on every10ms observation.
+- Audit IOX latch/direction/polarity, main rail ADC and PG before entry and
+  after restoration. The existing controller handles audit failure/guarded
+  reset. No physical voltage accuracy or fault-response bound is claimed.
+- Active READ (including aiming), capture/worker cleanup, route/GNSS, radio
+  transitions/programming, transfer, audio, haptic, upload, draining, reset
+  pending and held/faulted power states prevent entry. Completed/cleaned-up
+  read errors can become idle after their notice finishes and outputs are off.
+- USB activity is conservatively held at240MHz. Absence of SOF is not treated
+  as proof of no cable; correctness relies on leaving USB clocked/powered.
+- Failure to enter80 disables further optimization. A verified240 recovery
+  permits ordinary operation. Failure to restore240 latches application work
+  off until physical reboot, including USB 'r'; domains were already off.
+
+This is CPU scaling, NOT light/deep sleep
+No GPIO/pad configuration, USB detach, flash/PSRAM power or sleep wake source
+is changed by the new policy. Current Arduino3.3.2/IDF5.5 precompiled config
+has neither PM_ENABLE nor tickless idle. SYSTIMER supplies millis/RTOS time;
+APB, flash and Quad PSRAM stay80MHz. Pinned code/config hashes and primary
+Espressif sources are in sources.json.
+J201 has no separate USB VBUS sense. HWCDC.isPlugged is based on USB frames,
+not a cable voltage; USB host suspend can stop those frames. Espressif states
+manual light sleep can disrupt the USB connection and require unplug/replug.
+Automatic light sleep is therefore not enabled in this profile. A complete
+low-power design still needs a qualified USB detection/service policy and
+compatible power-management build, followed by hardware wake/USB testing.
+
+Timing and energy limits
+10ms is the requested observation interval, NOT a proven button response
+bound: RTOS scheduling, clock restoration, hardware audit and the next loop
+add latency. Near-minimum short presses and real USB connection/suspend/
+resume timing require physical tests. Existing two fresh presses and3s
+navigation hold remain the interface. No always-on obstacle detector added.
+No measured current, runtime, percentage saving or days-per-charge claim.
+Reducing CPU frequency does not power down PLL, RAM, USB or the whole board;
+the old mechanical/v10/reports/power.json scenarios cannot be relabelled as
+measurements or as the power budget of this new nRF/S3 implementation.
+
+Validation
+Native ESP32-S3 Arduino3.3.2 / IDF5.5, 8MBQIO / 2MBQuadPSRAM build:
+732667bytes flash,61780bytes staticRAM. No board flashed.
+13 portable policy scenario groups plus36 actual-sketch scenarios pass with
+ASan/UBSan (LeakSanitizer disabled in sandbox). The actual Nordic cell.c
+backend is linked; hardware/GNSS/network/decoder interfaces are mocked.
+Tests include READ and full transfer after idle,3s route gesture/arrival,
+USB insertion/settings/routes, STOP, invalid input, IOX corruption, failed
+clock changes/readback, permanent restore failure and millis rollover.
+The unchanged APK/settings serialization is hash-checked against its prior
+Android evidence. This does not prove an Android device or real USB works.
+
+Reproduction
+python3 scripts/build_v11_idle.py
+python3 scripts/check_v11_idle.py
+python3 scripts/validate_v11_idle.py
+source scripts/env.sh
+python3 scripts/package_v11.py
+python3 scripts/package_v10.py
+python3 scripts/check_v11_idle_package.py
+
+Still open for the requested complete device
+Full238-part native PCB placement/routing, antenna/FPC and component-height
+fit; actual cameraSKU/socket mate; qualified battery and measured mass;
+Turkish LTE-M/eSIM provisioning/APN/IMEI acceptance; live TLS/OCR and physical
+GNSS/camera/audio/USB testing; long-runtime sleep and production recovery,
+watchdog, encrypted credentials and entropy reseeding beyond prototype4096
+reads/boot. The current KiCad circuit is inspectable but not manufacture-ready.

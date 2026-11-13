@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-23",
+  "primary_sources": [
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/txs0102.pdf",
+      "revision": "SCES640LJanuary2026",
+      "section": "8.3PowerSupplyRecommendations",
+      "checked_text": "OELOW requests highimpedance;keepdisableduntilbothsuppliesramped/stable."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+      "revision": "SCPS221GNovember2018",
+      "section": "10PowerSupplyRecommendations",
+      "checked_text": "OELOW requests highimpedance;powerdownOEpulldownandbothrailsstablebeforeenable."
+    }
+  ],
+  "native_netlist_map": {
+    "PE3/C15": [
+      "U1507B2ON"
+    ],
+    "PE9/K8": [
+      "U1503C2OE",
+      "U1504C2OE"
+    ],
+    "PE7/H8": [
+      "U1505pin2A"
+    ],
+    "PE10/J7": [
+      "U1506pin3EN"
+    ],
+    "PE8/J9": [
+      "U1504A1B2"
+    ]
+  },
+  "GPIO_readback_is_not_external_rail_or_device_pin_measurement": true,
+  "reset_RC_and_buffer_actual_RSTN_not_measured": true,
+  "analog_discharge_ADC_and_enable_power_sequencer_not_implemented": true,
+  "source_sha256": {
+    "hardware/v10/research/wrist-vitals/rail-sense/netlist.xml": "dec482b31d87502834804ca0c433cab60e5376f5234a4495f750a6ab96b62144"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

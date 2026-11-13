@@ -1,0 +1,2504 @@
+{
+  "free_refs": [
+    "C904",
+    "J701",
+    "J902",
+    "R919",
+    "U901",
+    "U907"
+  ],
+  "frozen_refs": [],
+  "domain_cells": {
+    "C904": 60,
+    "J701": 4,
+    "J902": 43,
+    "R919": 66,
+    "U901": 8,
+    "U907": 32
+  },
+  "domain_empty_refs": [],
+  "max_seconds": 15,
+  "all_other_entries_retained": true,
+  "scope": "Necessary subset only; omitted other entries. A valid UNSAT subset excludes the full parent model, not every possible hardware design.",
+  "symmetry_classes": [],
+  "interval_encoding": "option-selected variable rectangles",
+  "fixed_interval_rectangles": 23,
+  "interval_rectangles": 39,
+  "status": "OPTIMAL",
+  "solver_run": true,
+  "wall_seconds": 0.185542582,
+  "conflicts": 1825,
+  "branches": 6360,
+  "booleans": 1839,
+  "model_stats": "satisfaction model '': (model_fingerprint: 0x35bffea11acb410d)\n#Variables: 193 (150 primary variables)\n  - 31 Booleans in [0,1]\n  - 2 in [0,3]\n  - 4 in [0,7]\n  - 2 in [0,2000]\n  - 2 in [0,6754]\n  - 4 in [462,1032]\n  - 10 in [514,2890]\n  - 6 in [727,10977]\n  - 6 in [727,11977]\n  - 2 in [732,2282]\n  - 2 in [812,2612]\n  - 2 in [954,1494]\n  - 2 in [1500,1580]\n  - 2 in [1514,3014]\n  - 2 in [1602,2502]\n  - 2 in [2000,20354]\n  - 25 in [2000,39000]\n  - 1 in [2000,41000]\n  - 25 in [2000,45000]\n  - 1 in [2000,45754]\n  - 1 in [2000,47000]\n  - 1 in [2000,51754]\n  - 1 in [2812,41612]\n  - 1 in [2812,47612]\n  - 1 in [2954,40494]\n  - 1 in [2954,46494]\n  - 2 in [3204,5004]\n  - 1 in [3514,42014]\n  - 1 in [3514,48014]\n  - 1 in [4000,59354]\n  - 1 in [4000,65354]\n  - 1 in [4352,43192]\n  - 1 in [4352,49192]\n  - 1 in [5204,44004]\n  - 1 in [5204,50004]\n  - 2 in [5404,42404]\n  - 2 in [5404,48404]\n  - 2 in [6754,20354]\n  - 1 in [8754,59354]\n  - 1 in [8754,65354]\n  - 4 in [11704,12704]\n  - 2 in [13704,51704]\n  - 2 in [13704,57704]\n  - 28 constants in {0,1,3404} \n#kElement: 45\n#kInterval: 78 (#enforced: 32) (#fixed: 46)\n#kLinear1: 32 (#enforced: 32)\n#kLinear2: 27\n#kLinear3: 40\n#kLinearN: 12 (#terms: 96)\n#kNoOverlap2D: 2 (#rectangles: 39, #optional: 16, #quadratic_areas: 12, #fixed_rectangles: 23)\n#kTable: 16",
+  "problem": {
+    "scope": "All238physical footprints, corrected camera connector, STOP at25/19mm, unchanged window/body/straps; all other model constraints retained.",
+    "units": "integer micrometres",
+    "entries": [
+      {
+        "ref": "C904",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 3014,
+            "h": 1514,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3014,
+                  1514
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 1514,
+            "h": 3014,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  1514,
+                  3014
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 3014,
+            "h": 1514,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3014,
+                  1514
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 1514,
+            "h": 3014,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  1514,
+                  3014
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 0,
+            "w": 3014,
+            "h": 1514,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3014,
+                  1514
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 1,
+            "w": 1514,
+            "h": 3014,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  1514,
+                  3014
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 2,
+            "w": 3014,
+            "h": 1514,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3014,
+                  1514
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 3,
+            "w": 1514,
+            "h": 3014,
+            "members": [
+              {
+                "ref": "C904",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  1514,
+                  3014
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          }
+        ]
+      },
+      {
+        "ref": "J902",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 3204,
+            "h": 5004,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3204,
+                  5004
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "B",
+                "rect": [
+                  852,
+                  812,
+                  2352,
+                  2392
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 5004,
+            "h": 3204,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  5004,
+                  3204
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "B",
+                "rect": [
+                  812,
+                  852,
+                  2392,
+                  2352
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 3204,
+            "h": 5004,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3204,
+                  5004
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "B",
+                "rect": [
+                  852,
+                  2612,
+                  2352,
+                  4192
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 5004,
+            "h": 3204,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  5004,
+                  3204
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "B",
+                "rect": [
+                  2612,
+                  852,
+                  4192,
+                  2352
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 0,
+            "w": 3204,
+            "h": 5004,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3204,
+                  5004
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "F",
+                "rect": [
+                  852,
+                  2612,
+                  2352,
+                  4192
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 1,
+            "w": 5004,
+            "h": 3204,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  5004,
+                  3204
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "F",
+                "rect": [
+                  2612,
+                  852,
+                  4192,
+                  2352
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 2,
+            "w": 3204,
+            "h": 5004,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3204,
+                  5004
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "F",
+                "rect": [
+                  852,
+                  812,
+                  2352,
+                  2392
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 3,
+            "w": 5004,
+            "h": 3204,
+            "members": [
+              {
+                "ref": "J902",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  5004,
+                  3204
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J902_RF",
+                "side": "F",
+                "rect": [
+                  812,
+                  852,
+                  2392,
+                  2352
+                ],
+                "kind": "Actual I-PEX all-copper-layer no-copper zone bounding box; plug body reservation is in courtyard"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R919",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 1494,
+            "h": 954,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  1494,
+                  954
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 954,
+            "h": 1494,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  954,
+                  1494
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 1494,
+            "h": 954,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  1494,
+                  954
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 954,
+            "h": 1494,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  954,
+                  1494
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 0,
+            "w": 1494,
+            "h": 954,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  1494,
+                  954
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 1,
+            "w": 954,
+            "h": 1494,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  954,
+                  1494
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 2,
+            "w": 1494,
+            "h": 954,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  1494,
+                  954
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          },
+          {
+            "side": "B",
+            "rotation": 3,
+            "w": 954,
+            "h": 1494,
+            "members": [
+              {
+                "ref": "R919",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  954,
+                  1494
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": []
+          }
+        ]
+      },
+      {
+        "ref": "U901",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 12704,
+            "h": 11704,
+            "members": [
+              {
+                "ref": "U901",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  12704,
+                  11704
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U901_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  12704,
+                  11704
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 11704,
+            "h": 12704,
+            "members": [
+              {
+                "ref": "U901",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  11704,
+                  12704
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U901_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  11704,
+                  12704
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 12704,
+            "h": 11704,
+            "members": [
+              {
+                "ref": "U901",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  12704,
+                  11704
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U901_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  12704,
+                  11704
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 11704,
+            "h": 12704,
+            "members": [
+              {
+                "ref": "U901",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  11704,
+                  12704
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U901_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  11704,
+                  12704
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "U907",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 0,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 1,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 2,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          },
+          {
+            "side": "B",
+            "rotation": 3,
+            "w": 3404,
+            "h": 3404,
+            "members": [
+              {
+                "ref": "U907",
+                "side": "B",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "U907_GROUND",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  3404,
+                  3404
+                ],
+                "kind": "Project conservative full courtyard: opposite-face ground/via access; no physical thermal guarantee"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "J701",
+        "mandatory": true,
+        "region": null,
+        "options": [
+          {
+            "side": "F",
+            "rotation": 0,
+            "w": 20354,
+            "h": 8754,
+            "members": [
+              {
+                "ref": "J701",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  20354,
+                  6754
+                ],
+                "absolute_angle": 0,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J701_FPC_ENTRY",
+                "side": "F",
+                "rect": [
+                  0,
+                  6754,
+                  20354,
+                  8754
+                ],
+                "kind": "Project2mm cable/slider entry access, not full cable bend/path"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 1,
+            "w": 8754,
+            "h": 20354,
+            "members": [
+              {
+                "ref": "J701",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  6754,
+                  20354
+                ],
+                "absolute_angle": 90,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J701_FPC_ENTRY",
+                "side": "F",
+                "rect": [
+                  6754,
+                  0,
+                  8754,
+                  20354
+                ],
+                "kind": "Project2mm cable/slider entry access, not full cable bend/path"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 2,
+            "w": 20354,
+            "h": 8754,
+            "members": [
+              {
+                "ref": "J701",
+                "side": "F",
+                "rect": [
+                  0,
+                  2000,
+                  20354,
+                  8754
+                ],
+                "absolute_angle": 180,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J701_FPC_ENTRY",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  20354,
+                  2000
+                ],
+                "kind": "Project2mm cable/slider entry access, not full cable bend/path"
+              }
+            ]
+          },
+          {
+            "side": "F",
+            "rotation": 3,
+            "w": 8754,
+            "h": 20354,
+            "members": [
+              {
+                "ref": "J701",
+                "side": "F",
+                "rect": [
+                  2000,
+                  0,
+                  8754,
+                  20354
+                ],
+                "absolute_angle": 270,
+                "rotate_relative": false,
+                "kind": "Native courtyard, stroke and2um outward guard"
+              }
+            ],
+            "shadows": [
+              {
+                "ref": "J701_FPC_ENTRY",
+                "side": "F",
+                "rect": [
+                  0,
+                  0,
+                  2000,
+                  20354
+                ],
+                "kind": "Project2mm cable/slider entry access, not full cable bend/path"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "ref": "LS401",
+        "rect": [
+          5100,
+          31000,
+          18100,
+          39000
+        ],
+        "kind": "speaker courtyard; body/contacts need revalidation",
+        "position_mm": [
+          111.6,
+          134
+        ],
+        "angle": 0,
+        "side": "F",
+        "fixed": true
+      },
+      {
+        "ref": "J2",
+        "rect": [
+          16000,
+          21175,
+          34508,
+          26175
+        ],
+        "kind": "J2 + full formed battery FPC projection, 0.1mm edge and0.1mm placement tolerance each direction; no under-path components",
+        "side": "F",
+        "fixed": true
+      },
+      {
+        "ref": "CAM_BODY",
+        "rect": [
+          36050,
+          28500,
+          44750,
+          37200
+        ],
+        "kind": "OV3660 provisional unfolded outline allocation; rigid +0.300mm Y shift, optics/case/window unqualified",
+        "side": "F",
+        "fixed": true
+      },
+      {
+        "ref": "CAM_NECK",
+        "rect": [
+          28150,
+          29275,
+          36050,
+          36425
+        ],
+        "kind": "OV3660 provisional unfolded outline allocation; rigid +0.300mm Y shift, optics/case/window unqualified",
+        "side": "F",
+        "fixed": true
+      },
+      {
+        "ref": "CAM_TAIL",
+        "rect": [
+          22875,
+          26275,
+          28150,
+          39425
+        ],
+        "kind": "OV3660 provisional unfolded outline allocation; rigid +0.300mm Y shift, optics/case/window unqualified",
+        "side": "F",
+        "fixed": true
+      },
+      {
+        "ref": "J2_ASSEMBLY_SUPPORT",
+        "side": "B",
+        "rect": [
+          28057,
+          21175,
+          34508,
+          26175
+        ],
+        "kind": "Opposite-face no-component/no-copper insulating assembly support reserve; assumed process, not qualified",
+        "fixed": true
+      }
+    ],
+    "exclusions": [
+      [
+        2000,
+        2000,
+        23000,
+        31000
+      ],
+      [
+        43000,
+        2000,
+        45000,
+        4000
+      ],
+      [
+        43000,
+        37000,
+        45000,
+        39000
+      ],
+      [
+        2000,
+        37000,
+        4000,
+        39000
+      ]
+    ],
+    "source_sha256": {
+      "hardware/v10/research/resistor-array-candidate/problem.json": "a35a49f14914b196df82c3390e86b75d1db44a7a5d16afb8cf13b559459eed4f",
+      "hardware/v10/research/resistor-array-candidate/seed.json": "c9927ce39689f457a0df105471aff1007b746c6e99755806213a457b25623a34",
+      "hardware/v10/research/nrf9151-mainboard/design.json": "e158ddc850d4cdd687558f41113b62df53637a35daefd811139f5004a5af3c96",
+      "hardware/v10/research/nrf9151-mainboard/integration.json": "61c3e96ffbe56eab9b962f0385a990f2c9afe24e829c96d8f686e033df21565a",
+      "hardware/v10/research/nrf9151-mainboard/rehber-nrf9151-mainboard.kicad_pcb": "ba7adfa5ac3f0a8afa8c69c3b12dc718c6afc88dd21c7d73e29c0d9330e2af7f",
+      "hardware/v10/research/nrf9151-mainboard/validation.json": "f30a50916a163c45393ab60ae64d2aab8dc54edd1b36b0532070badccb539a58",
+      "scripts/prepare_v11_nrf9151_placement.py": "71c09ae3954916d4508a3841fa9444ab0aadd3cdf1d04a05ef1f9351470c5776",
+      "hardware/v10/research/nrf9151-placement/problem.json": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+      "mechanical/v11/nrf9151-controls/interface.json": "09ce32f8c4438c457f838dc4c3788d10eecb452fe7acb07fe61fce1883512add",
+      "mechanical/v11/nrf9151-controls/rehber_controls.scad": "155cb44fe4f458d886d5888b3244284e8fd96f1277c455ad0dff89596ff8b0c5",
+      "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pcb": "d96bfce3050978dea971ed08fb4ea37da9a813cae345f43c12ab91e106702539",
+      "scripts/build_v11_nrf9151_stop.py": "6e40d973ec3a199e2f600d85c375f16c4352c92ae177ff5c2f6cc2b8b301b10e"
+    },
+    "candidate_only_refs": [],
+    "full_fit_proven": false,
+    "functional_points": {
+      "C904:1": {
+        "ref": "C904",
+        "pin": "1",
+        "net": "NRF_VDD",
+        "entry": "C904",
+        "options": [
+          {
+            "offset_um": [
+              732,
+              757
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              757,
+              2282
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2282,
+              757
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              757,
+              732
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              732,
+              757
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              757,
+              2282
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2282,
+              757
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              757,
+              732
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "J902:1": {
+        "ref": "J902",
+        "pin": "1",
+        "net": "LTE_ANT",
+        "entry": "J902",
+        "options": [
+          {
+            "offset_um": [
+              1602,
+              2502
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2502,
+              1602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1602,
+              2502
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2502,
+              1602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1602,
+              2502
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2502,
+              1602
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1602,
+              2502
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2502,
+              1602
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "R919:1": {
+        "ref": "R919",
+        "pin": "1",
+        "net": "LTE_RF_50R",
+        "entry": "R919",
+        "options": [
+          {
+            "offset_um": [
+              462,
+              477
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              477,
+              1032
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1032,
+              477
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              477,
+              462
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              462,
+              477
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              477,
+              1032
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1032,
+              477
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              477,
+              462
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "R919:2": {
+        "ref": "R919",
+        "pin": "2",
+        "net": "LTE_ANT",
+        "entry": "R919",
+        "options": [
+          {
+            "offset_um": [
+              1032,
+              477
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              477,
+              462
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              462,
+              477
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              477,
+              1032
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1032,
+              477
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              477,
+              462
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              462,
+              477
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              477,
+              1032
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "U901:14": {
+        "ref": "U901",
+        "pin": "14",
+        "net": "NRF_VDD",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              727,
+              7602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              7602,
+              11977
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              11977,
+              4102
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              4102,
+              727
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U901:19": {
+        "ref": "U901",
+        "pin": "19",
+        "net": "SIM_1V8",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              727,
+              10102
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              10102,
+              11977
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              11977,
+              1602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1602,
+              727
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U901:24": {
+        "ref": "U901",
+        "pin": "24",
+        "net": "NRF_DEC0",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              3102,
+              10977
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              10977,
+              9602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              9602,
+              727
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              727,
+              3102
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U901:35": {
+        "ref": "U901",
+        "pin": "35",
+        "net": "LTE_RF_50R",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              8602,
+              10977
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              10977,
+              4102
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              4102,
+              727
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              727,
+              8602
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U901:42": {
+        "ref": "U901",
+        "pin": "42",
+        "net": "GPS_RF_50R",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              11977,
+              10102
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              10102,
+              727
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              727,
+              1602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1602,
+              11977
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U901:65": {
+        "ref": "U901",
+        "pin": "65",
+        "net": "NRF_GPIO_3V3",
+        "entry": "U901",
+        "options": [
+          {
+            "offset_um": [
+              9102,
+              727
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              727,
+              3602
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              3602,
+              10977
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              10977,
+              9102
+            ],
+            "side": 0
+          }
+        ]
+      },
+      "U907:10": {
+        "ref": "U907",
+        "pin": "10",
+        "net": "GNSS_LNA_OUT",
+        "entry": "U907",
+        "options": [
+          {
+            "offset_um": [
+              2890,
+              558
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              558,
+              514
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              514,
+              2846
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2846,
+              2890
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2890,
+              2846
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2846,
+              514
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              514,
+              558
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              558,
+              2890
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "U907:3": {
+        "ref": "U907",
+        "pin": "3",
+        "net": "LNA_1V8",
+        "entry": "U907",
+        "options": [
+          {
+            "offset_um": [
+              514,
+              1702
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1702,
+              2890
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2890,
+              1702
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1702,
+              514
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              514,
+              1702
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1702,
+              2890
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2890,
+              1702
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1702,
+              514
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "U907:5": {
+        "ref": "U907",
+        "pin": "5",
+        "net": "GNSS_LNA_IN",
+        "entry": "U907",
+        "options": [
+          {
+            "offset_um": [
+              514,
+              2846
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2846,
+              2890
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2890,
+              558
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              558,
+              514
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              514,
+              558
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              558,
+              2890
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2890,
+              2846
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2846,
+              514
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "U907:7": {
+        "ref": "U907",
+        "pin": "7",
+        "net": "GNSS_FILTER_OUT",
+        "entry": "U907",
+        "options": [
+          {
+            "offset_um": [
+              2890,
+              2202
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2202,
+              514
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              514,
+              1202
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1202,
+              2890
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2890,
+              1202
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1202,
+              514
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              514,
+              2202
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              2202,
+              2890
+            ],
+            "side": 1
+          }
+        ]
+      },
+      "U907:8": {
+        "ref": "U907",
+        "pin": "8",
+        "net": "GNSS_AMP_IN",
+        "entry": "U907",
+        "options": [
+          {
+            "offset_um": [
+              2890,
+              1702
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1702,
+              514
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              514,
+              1702
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              1702,
+              2890
+            ],
+            "side": 0
+          },
+          {
+            "offset_um": [
+              2890,
+              1702
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1702,
+              514
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              514,
+              1702
+            ],
+            "side": 1
+          },
+          {
+            "offset_um": [
+              1702,
+              2890
+            ],
+            "side": 1
+          }
+        ]
+      }
+    },
+    "functional_pairs": [
+      {
+        "from": "U901:14",
+        "to": "C904:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      {
+        "from": "U901:35",
+        "to": "R919:1",
+        "net": "LTE_RF_50R",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      },
+      {
+        "from": "R919:2",
+        "to": "J902:1",
+        "net": "LTE_ANT",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true
+      }
+    ],
+    "functional_gaps": [],
+    "functional_scope": "Preserved MCU supply/reset rules plus new module/RF/SIM/bypass pin proximity and whole-group noise separation. Distances are project assumptions; no routed impedance/PDN/thermal/EM qualification.",
+    "functional_sources": [
+      "https://documentation.espressif.com/esp32-s3-pico-1_datasheet_en.pdf"
+    ],
+    "base_problem_sha256": "77f301c6ef9f7ed5e482eea5926dea98d3e0f144670caf540ed707cc2c198456",
+    "design_variant": "nrf9151-full-mainboard",
+    "complete_height_audit": false,
+    "native_candidate_folder": "hardware/v10/research/nrf9151-mainboard",
+    "service_fixture_qualified": false,
+    "battery_flex_fully_reserved": true,
+    "battery_assembly_qualified": false,
+    "camera_translation_um": [
+      0,
+      300
+    ],
+    "actuator_qualified": false,
+    "camera_model": 3660,
+    "camera_core_mV": 1500,
+    "module_qualified": false,
+    "connector_qualified": false,
+    "controls_mechanically_coupled": true,
+    "L2_electrically_qualified": false,
+    "hard_nonoverlap_pairs": [],
+    "functional_clusters": [],
+    "parent_problem_sha256": "bfbac4b1f0a178d1658e3344f914aa552977a87c542981d4c9179e51fc69b07c",
+    "electrical_qualified": false,
+    "released_old_fixed_refs": [
+      "C15",
+      "C16",
+      "C17"
+    ],
+    "removed_old_refs": [
+      "C301",
+      "C302",
+      "C303",
+      "C304",
+      "C305",
+      "C306",
+      "C307",
+      "C308",
+      "C309",
+      "C601",
+      "C602",
+      "C603",
+      "C604",
+      "C605",
+      "C606",
+      "C607",
+      "C608",
+      "C609",
+      "C610",
+      "C611",
+      "C612",
+      "C613",
+      "C614",
+      "C615",
+      "J301",
+      "J601",
+      "Q601",
+      "Q602",
+      "R106",
+      "R113",
+      "R301",
+      "R302",
+      "R303",
+      "R304",
+      "R305",
+      "R306",
+      "R307",
+      "R601",
+      "R602",
+      "R603",
+      "R605",
+      "R606",
+      "R607",
+      "R608",
+      "R609",
+      "R610",
+      "R611",
+      "R612",
+      "R613",
+      "R614",
+      "R615",
+      "R616",
+      "TP601",
+      "TP602",
+      "TP603",
+      "TP604",
+      "TP605",
+      "TP606",
+      "TP607",
+      "TP608",
+      "TP609",
+      "U301",
+      "U302",
+      "U303",
+      "U601",
+      "U602",
+      "U603",
+      "U604",
+      "Y301"
+    ],
+    "new_refs": [
+      "C901",
+      "C902",
+      "C903",
+      "C904",
+      "C905",
+      "C906",
+      "C907",
+      "C908",
+      "C909",
+      "C910",
+      "C911",
+      "C912",
+      "C913",
+      "C914",
+      "C915",
+      "C916",
+      "C917",
+      "C918",
+      "C919",
+      "C920",
+      "C921",
+      "C922",
+      "C923",
+      "C924",
+      "C925",
+      "C926",
+      "C927",
+      "C928",
+      "C929",
+      "C930",
+      "C931",
+      "C932",
+      "C933",
+      "D901",
+      "FB901",
+      "J901",
+      "J902",
+      "L901",
+      "Q901",
+      "R901",
+      "R902",
+      "R903",
+      "R904",
+      "R905",
+      "R906",
+      "R907",
+      "R908",
+      "R909",
+      "R912",
+      "R913",
+      "R914",
+      "R915",
+      "R916",
+      "R917",
+      "R918",
+      "R919",
+      "R920",
+      "R921",
+      "R922",
+      "R923",
+      "TP901",
+      "TP902",
+      "TP903",
+      "TP904",
+      "TP905",
+      "TP906",
+      "U901",
+      "U902",
+      "U903",
+      "U904",
+      "U905",
+      "U906",
+      "U907",
+      "U908",
+      "U909",
+      "U910"
+    ],
+    "retained_entry_count": 110,
+    "new_physical_ref_count": 76,
+    "native_camera_connector_corrected": true,
+    "camera_connector_height_mm": 2.0,
+    "camera_connector_allowed_faces": [
+      "F"
+    ],
+    "camera_connector_full_cable_path_qualified": false,
+    "camera_connector_new_body": false,
+    "firmware_compatible": false,
+    "nrf_height_screen": {
+      "package_max_mm": 1.3,
+      "solder_assumption_mm": 0.15,
+      "B_allowance_mm": 1.4,
+      "allowed_sides": [
+        "F"
+      ],
+      "physical_test": false
+    },
+    "antennas_and_full_cable_paths_reserved": false,
+    "connector_courtyards_provisional": true,
+    "new_ground_shadow_scope": "Full opposite-face nRF9151 and LNA courtyard; conservative project reservation for return/thermal vias. Actual vias/planes/thermal result not implemented.",
+    "control_interface_file": "mechanical/v11/nrf9151-controls/interface.json",
+    "control_review_board": "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pcb",
+    "native_centered_refs": [
+      "SW201",
+      "SW202"
+    ],
+    "native_centered_scope": "Place these footprint origins at the member rectangle centre; expanded guide rectangle is not the native courtyard origin."
+  },
+  "source_problem_sha256": "e4d976c47e854c44d1b2a03db68bf4d5dac60c47846c9e417bef54dd795df618",
+  "full_fit_proven": false,
+  "applied": false,
+  "source_sha256": {
+    "scripts/refine_v11_nrf9151_placement.py": "051ba2a7b59207023c455868690956d5bce3446465d9a493692a078385e1b8c2",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/problem.json": "e4d976c47e854c44d1b2a03db68bf4d5dac60c47846c9e417bef54dd795df618",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/initial-hint.json": "defa9d8b00be2a56a7aeb2da3f9ae2d881d58955c14957e8b3447813a96b3d1a",
+    "scripts/nrf_placement_solver.py": "c8e7ca1f2244da4c45a3be16d9538f78522810e7f11092801786aa46198ce286",
+    "scripts/nrf_placement_audit.py": "8cd3d3cedd8446be8e54c3e8065bd8d5933209d974eebddf6c27ad6ea04492b7"
+  },
+  "solution": [
+    {
+      "ref": "C904",
+      "option": 2,
+      "x": 28611,
+      "y": 14705
+    },
+    {
+      "ref": "J902",
+      "option": 1,
+      "x": 34707,
+      "y": 2000
+    },
+    {
+      "ref": "R919",
+      "option": 1,
+      "x": 36298,
+      "y": 5204
+    },
+    {
+      "ref": "U901",
+      "option": 1,
+      "x": 23000,
+      "y": 2001
+    },
+    {
+      "ref": "U907",
+      "option": 3,
+      "x": 18100,
+      "y": 35596
+    },
+    {
+      "ref": "J701",
+      "option": 3,
+      "x": 34706,
+      "y": 6698
+    }
+  ],
+  "audit": {
+    "entries": 6,
+    "violations": [],
+    "score": 0.0,
+    "functional_pairs": [
+      {
+        "from": "U901:14",
+        "to": "C904:1",
+        "net": "NRF_VDD",
+        "max_L1_um": 2000,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 1775,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "U901:35",
+        "to": "R919:1",
+        "net": "LTE_RF_50R",
+        "max_L1_um": 3500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2931,
+        "actual_faces": [
+          0,
+          0
+        ]
+      },
+      {
+        "from": "R919:2",
+        "to": "J902:1",
+        "net": "LTE_ANT",
+        "max_L1_um": 2500,
+        "same_face": true,
+        "numeric_limit_is_project_assumption": true,
+        "actual_L1_um": 2498,
+        "actual_faces": [
+          0,
+          0
+        ]
+      }
+    ],
+    "hard_pairs_pass": true,
+    "member_and_shadow_area_mm2": {
+      "F": 360.47503599999993,
+      "B": 162.644832
+    },
+    "status": "FEASIBLE",
+    "full_fit_proven": false,
+    "applied": false,
+    "minimum_separations_checked": 0
+  }
+}

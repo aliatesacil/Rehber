@@ -1,0 +1,110 @@
+{
+  "status": "PASS_ALL_COMMON_PAD_GROUPS_PRESERVED_C902_SPLIT_REPAIRED",
+  "method": "native direct pad-track-via plus unioned filled GND copper components and 4of8 annulus samples",
+  "limitations": "CAD graph only; direct SMD-to-plane contact without a via is not independently modeled; no impedance/physical proof",
+  "previous_regression": {
+    "old": "hardware/v10/research/vdd-filter-route/rehber-v33-vdd-filter.kicad_pcb",
+    "new": "hardware/v10/research/parallel-bulk-candidate/rehber-v34-parallel-bulk.kicad_pcb",
+    "common_pad_UUIDs": 1462,
+    "old_common_pad_component_splits": [
+      [
+        [
+          [
+            "C17",
+            "1",
+            "NRF_MAIN_3V8"
+          ],
+          [
+            "C18",
+            "1",
+            "NRF_MAIN_3V8"
+          ],
+          [
+            "FB901",
+            "1",
+            "NRF_MAIN_3V8"
+          ],
+          [
+            "R11",
+            "2",
+            "NRF_MAIN_3V8"
+          ],
+          [
+            "U3",
+            "6",
+            "NRF_MAIN_3V8"
+          ]
+        ],
+        [
+          [
+            "C902",
+            "1",
+            "NRF_MAIN_3V8"
+          ]
+        ]
+      ]
+    ],
+    "old_common_pad_component_merges": []
+  },
+  "current_comparisons": [
+    {
+      "old": "hardware/v10/research/vdd-filter-route/rehber-v33-vdd-filter.kicad_pcb",
+      "new": "hardware/v10/research/bank-pocket-clearance/rehber-v35-bank-clearance.kicad_pcb",
+      "common_pad_UUIDs": 1462,
+      "old_common_pad_component_splits": [],
+      "old_common_pad_component_merges": []
+    },
+    {
+      "old": "hardware/v10/research/parallel-bulk-candidate/rehber-v34-parallel-bulk.kicad_pcb",
+      "new": "hardware/v10/research/bank-pocket-clearance/rehber-v35-bank-clearance.kicad_pcb",
+      "common_pad_UUIDs": 1466,
+      "old_common_pad_component_splits": [],
+      "old_common_pad_component_merges": [
+        [
+          [
+            [
+              "C17",
+              "1",
+              "NRF_MAIN_3V8"
+            ],
+            [
+              "C18",
+              "1",
+              "NRF_MAIN_3V8"
+            ],
+            [
+              "FB901",
+              "1",
+              "NRF_MAIN_3V8"
+            ],
+            [
+              "R11",
+              "2",
+              "NRF_MAIN_3V8"
+            ],
+            [
+              "U3",
+              "6",
+              "NRF_MAIN_3V8"
+            ]
+          ],
+          [
+            [
+              "C902",
+              "1",
+              "NRF_MAIN_3V8"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_sha256": {
+    "scripts/audit_bank_connectivity.py": "e81f6edf3df5780f3fd3c98d1965e242fdd6e027192dfce3a2edf1e395d27f23",
+    "hardware/v10/research/vdd-filter-route/rehber-v33-vdd-filter.kicad_pcb": "9a1747394519c32691c615b95d126a16a359a089dac5bbabdcca282efc84dccd",
+    "hardware/v10/research/parallel-bulk-candidate/rehber-v34-parallel-bulk.kicad_pcb": "b31ef5d2597fd1bea42fcf59bbebd640fc9513ef27e6674742541d7cabd0828f",
+    "hardware/v10/research/bank-pocket-clearance/rehber-v35-bank-clearance.kicad_pcb": "136e2a445485ebd31d99d45d62373925e08495285cfb4b37b88570c39f9ec258"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-30",
+  "status": "RESEARCH_ONLY_NO_CONNECTOR_SELECTED_OR_PINMAP_ASSIGNED",
+  "required_centroid_inventory_crossing_nets": 26,
+  "source_flex_body_reservation_mm": 0.1,
+  "candidates": [
+    {
+      "MPN": "FH64MA-25S-0.25SHW",
+      "manufacturer": "Hirose",
+      "source": "https://www.hirose.com/en/product/p/CL0580-4642-0-00",
+      "positions": 25,
+      "body_length_width_height_mm": [8.2, 3.15, 0.5],
+      "contact_pitch_mm": 0.25,
+      "PCB_mount_pitch_mm": 0.5,
+      "recommended_FPC_mm": 0.12,
+      "current_per_contact_A": 0.2,
+      "adopted": false,
+      "reasons": ["25 contacts do not carry 26 independent nets", "0.12mm tail requirement differs from 0.10mm body reservation; actual tail/stiffener required", "power and return contacts need current budget and derating"]
+    },
+    {
+      "MPN": "5050703022",
+      "manufacturer": "Molex",
+      "source": "https://www.molex.com/en-us/products/part-detail/5050703022",
+      "family_guide": "https://www.molex.com/content/dam/molex/molex-dot-com/en_us/pdf/product-reference-guides/987652-0257.pdf?inline=",
+      "circuits": 30,
+      "mated_height_mm": [0.6, 0.7],
+      "mated_width_mm": 2.0,
+      "contact_pitch_mm": 0.35,
+      "page_current_values_A": [0.3, 3.0],
+      "do_NOT_assign_3A_to_each_signal_contact": true,
+      "page_reports_limited_information_not_formally_published": true,
+      "part_specific_drawing_and_power_contact_mapping_obtained": false,
+      "adopted": false,
+      "reasons": ["exact mating pair, land pattern, orientation and power terminals not verified", "signal/power/ground pin allocation and load envelope open", "mated assembly/FPC stiffener/support clearance not checked"]
+    }
+  ],
+  "physical_test": false,
+  "goal_complete": false
+}

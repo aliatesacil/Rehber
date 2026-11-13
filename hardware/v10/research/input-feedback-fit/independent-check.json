@@ -1,0 +1,49 @@
+{
+  "status": "PASS_INDEPENDENT_DIMENSIONS_VOLUMES_AND_ENVELOPE_CONTAINMENT_ONLY",
+  "nominal_gap_from_mesh_bottom_to_project_active_Z_mm": 2.5,
+  "maximum_magnet_gap_from_mesh_bottom_to_project_active_Z_mm": 2.45,
+  "max_magnet_axial_clearance_floor_and_neck_mm": [
+    0.04999999999999982,
+    0.04999999999999982
+  ],
+  "required_XY_halfwidth_about_nominal_Z_active_mm": 1.114415185265896,
+  "reserved_XY_halfwidth_mm": 1.15,
+  "native_ASCII_STL_containment_numeric_allowance_mm": 0.0001,
+  "active_position_and_mount_tolerances_included": false,
+  "parent_continuous_rigid_min_Z_mm": 3.65,
+  "conditional_rigid_gap_above_sensor_reserves_mm": 0.3999999999999999,
+  "new_parts_contained_by_conservative_holder_sweep": true,
+  "analytic_48_gon_volume_mm3": {
+    "cup": 2.562490205664052,
+    "cap": 5.323009529116679,
+    "seam": 0.07518308671874968,
+    "topbond": 0.6214352011596654,
+    "magnet": 2.192840029296866,
+    "magnet_max": 2.7629784369140524,
+    "potting": 1.2185925305664025,
+    "sensors": 5.289999999999999,
+    "capacitors": 1.9599999999999997
+  },
+  "all358_fit": false,
+  "guard_FPC_and_tolerance_continuous_proof": false,
+  "mass_and_real_magnetic_field_verified": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/audit_input_feedback_fit.py": "0e990276e536165548ba3048d2c4245ee08d1ca7d9e5065f6472a3d57b38addc",
+    "mechanical/v22-input-feedback/rehber_input_feedback.scad": "27bf7c2cd28ccf1589786be50dbcc4ebaad0a46b56d518d709101376dbe084c1",
+    "mechanical/v22-input-feedback/probe.scad": "3d5d5df3e8a7f50bc31f43678ba227abb833b684ff1ad66f06097606eff58d1d",
+    "hardware/v10/research/body-full354/independent-check.json": "cc00345b90c302b64c26761a72e8a94989ab4acf912606dab4f426f057f653d6",
+    "hardware/v10/research/slider-magnetic-study/part-source-facts.json": "603237cba28c2c69a5a433b75c76f00802ee822be684658361dd3964bf883038",
+    "mechanical/v22-input-feedback/stl/capacitors.stl": "e883cb9a9c14878882edf1f2144acd0a68cf01a4d87d13e15c11423fc8a8c098",
+    "mechanical/v22-input-feedback/stl/potting.stl": "8d202ef0b7f59f6f23150e8301a12040bb9425ce13b5ad87fc6cf9b551e7ed1e",
+    "mechanical/v22-input-feedback/stl/cap.stl": "7751718a85c80195cde7851865b4e5f881acb979c67cbb4ba4795bedb18a560d",
+    "mechanical/v22-input-feedback/stl/magnet.stl": "bd7c793e6c7ca41f56943da8e2720dddff4729170cecafcedae04437bb985ec3",
+    "mechanical/v22-input-feedback/stl/sensors.stl": "763936150d7c17394ebb62d4f60054de54060ac2968b8418cc63da3d841fc9a1",
+    "mechanical/v22-input-feedback/stl/topbond.stl": "eeadb74c221fc0cf54bcd8bec2fe3080e04239e35ee26892e994dc958d993df1",
+    "mechanical/v22-input-feedback/stl/cup.stl": "acd22197f29411c132158c3cec91fa11c012f21dadf8af7dab12f38f50448864",
+    "mechanical/v22-input-feedback/stl/seam.stl": "55ca638103fb93cea0ae3b21535d9c6f4bc90a40817d37172c0764f6e8186f0b",
+    "mechanical/v22-input-feedback/stl/holder_sweep.stl": "6d40f5cab5d9af8966f7763305dee4be67ced5b9dcd9793baf7643ea13e5eb69",
+    "mechanical/v22-input-feedback/stl/magnet_max.stl": "c50429fae3e3ffb30987a147b85b0ac9bd71ee995661546d47f9c94c1ecdaebc"
+  }
+}

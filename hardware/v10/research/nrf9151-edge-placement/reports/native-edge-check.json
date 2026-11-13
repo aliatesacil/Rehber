@@ -1,0 +1,249 @@
+{
+  "edge_envelope_check": {
+    "pad_envelopes_checked": 212,
+    "violations": [],
+    "clearance_um": 500,
+    "guard_um": 2,
+    "conservative_not_complete_DRC": true
+  },
+  "status": "PASS",
+  "footprints": 33,
+  "entries": 28,
+  "omitted_physical_parts": 205,
+  "tracks": 0,
+  "native_courtyard_checks": 33,
+  "native_pad_items_checked": 359,
+  "numbered_copper_pad_net_checks": 210,
+  "native_functional_pairs": [
+    {
+      "from": "U901:14",
+      "to": "C903:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2729
+    },
+    {
+      "from": "U901:14",
+      "to": "C904:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1998
+    },
+    {
+      "from": "U901:65",
+      "to": "C905:1",
+      "net": "NRF_GPIO_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1498
+    },
+    {
+      "from": "U901:65",
+      "to": "C906:1",
+      "net": "NRF_GPIO_3V3",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2429
+    },
+    {
+      "from": "U901:24",
+      "to": "C907:1",
+      "net": "NRF_DEC0",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1214
+    },
+    {
+      "from": "FB901:2",
+      "to": "C904:1",
+      "net": "NRF_VDD",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2984
+    },
+    {
+      "from": "FB901:1",
+      "to": "C901:1",
+      "net": "NRF_MAIN_3V8",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1488
+    },
+    {
+      "from": "FB901:1",
+      "to": "C902:1",
+      "net": "NRF_MAIN_3V8",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1488
+    },
+    {
+      "from": "U907:3",
+      "to": "C923:1",
+      "net": "LNA_1V8",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1483
+    },
+    {
+      "from": "U907:3",
+      "to": "C924:1",
+      "net": "LNA_1V8",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1423
+    },
+    {
+      "from": "U907:7",
+      "to": "L901:1",
+      "net": "GNSS_FILTER_OUT",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1246
+    },
+    {
+      "from": "L901:2",
+      "to": "U907:8",
+      "net": "GNSS_AMP_IN",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1246
+    },
+    {
+      "from": "U907:10",
+      "to": "C925:1",
+      "net": "GNSS_LNA_OUT",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1057
+    },
+    {
+      "from": "C925:2",
+      "to": "U901:42",
+      "net": "GPS_RF_50R",
+      "max_L1_um": 4000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2683
+    },
+    {
+      "from": "U907:5",
+      "to": "R918:2",
+      "net": "GNSS_LNA_IN",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1418
+    },
+    {
+      "from": "R918:1",
+      "to": "J901:1",
+      "net": "GNSS_ANT",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2498
+    },
+    {
+      "from": "D901:1",
+      "to": "J901:1",
+      "net": "GNSS_ANT",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+      "actual_L1_um": 2799
+    },
+    {
+      "from": "C926:1",
+      "to": "J901:1",
+      "net": "GNSS_ANT",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+      "actual_L1_um": 2979
+    },
+    {
+      "from": "C927:1",
+      "to": "U907:5",
+      "net": "GNSS_LNA_IN",
+      "max_L1_um": 1800,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1233
+    },
+    {
+      "from": "U901:35",
+      "to": "R919:1",
+      "net": "LTE_RF_50R",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2958
+    },
+    {
+      "from": "R919:2",
+      "to": "J902:1",
+      "net": "LTE_ANT",
+      "max_L1_um": 2500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 2498
+    },
+    {
+      "from": "C928:1",
+      "to": "U901:35",
+      "net": "LTE_RF_50R",
+      "max_L1_um": 3500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1905
+    },
+    {
+      "from": "C929:1",
+      "to": "J902:1",
+      "net": "LTE_ANT",
+      "max_L1_um": 3000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "revision_reason": "Original pin-centre limit was below the global same-face nonoverlap minimum. New3mm project placement budget; short routed connection and RF/ESD validation still required. Not a manufacturer-approved length.",
+      "actual_L1_um": 2064
+    }
+  ],
+  "full_fit_proven": false,
+  "camera_mating_verified": false,
+  "full_cable_path_verified": false,
+  "production_ready": false,
+  "complete_circuit": false,
+  "board_thickness_mm": 0.6,
+  "copper_layers": 6,
+  "stackup_qualified": false,
+  "RF_ESD_validated": false,
+  "scope": "Separate revised-model subset diagnostic. Three documented connector pin-distance budgets are3mm; an additional inline six-contact fixture arrangement uses2mm pitch and full opposite-face support; STOP axis moves0.2mm right; native copper-edge500um+2um envelope constraints retained. Other rules unchanged. Omitted parts required for complete circuit. Full238part candidate remains unplaced/unrouted.",
+  "selected_search_report": "edge-fixture-33.json",
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-edge-placement/stop-control-review.kicad_pcb": "cca0070bb9feed279e66db275cf8e7db8f54b287666d849eca19de54dbd8ebf2",
+    "hardware/v10/research/nrf9151-edge-placement/fixture2mm/problem.json": "cfd06579794a28c093717fd07dca5c774077f9996367942c2299f4f67520bca6",
+    "hardware/v10/research/nrf9151-edge-placement/reports/edge-fixture-33.json": "a9a51efa02ece70973735282850c56c84dfcfe027f60c8366bdf7574e70b61a7",
+    "hardware/v10/research/nrf9151-edge-placement/edge-radio-diagnostic.kicad_pcb": "3910a39d20def6b2b80dcbe407789d3eb73df26c04955cd9c4c96d51b9d13f37",
+    "hardware/v10/research/nrf9151-edge-placement/edge-radio-diagnostic.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-edge-placement/fp-lib-table": "8a4e9e4a4a81ed5ffd3884a1e02752399e23cee82bec2165373f959ddc575d62",
+    "scripts/build_v11_edge_diagnostic.py": "3ed7982dce6609b8ec695304eb4b32ebfb309364869acff624d2fb70c9c3effa"
+  }
+}

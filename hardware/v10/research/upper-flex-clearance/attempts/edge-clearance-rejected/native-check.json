@@ -1,0 +1,110 @@
+{
+  "status": "THREE_NATIVE_PARTS_PLACED_ON_F_FOR_FLEX_CLEARANCE_NOT_COMPLETE_HOST",
+  "poses": {
+    "U101": {
+      "before_XY_mm": [
+        25.382000000000005,
+        21.983999999999995
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        25.482,
+        21.984
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 180.0
+    },
+    "R403": {
+      "before_XY_mm": [
+        30.745000000000005,
+        20.325000000000003
+      ],
+      "before_side": "B.Cu",
+      "after_XY_mm": [
+        23.5,
+        22.2
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 90.0
+    },
+    "C23": {
+      "before_XY_mm": [
+        24.735,
+        20.814999999999998
+      ],
+      "before_side": "F.Cu",
+      "after_XY_mm": [
+        27.4,
+        22.5
+      ],
+      "after_side": "F.Cu",
+      "orientation_degrees": 90.0
+    }
+  },
+  "all281_other_footprint_blocks_exact": true,
+  "all545_source_copper_exact": true,
+  "assigned_physical_pad_group_splits": {},
+  "selected_DRC": [
+    {
+      "description": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1800 mm)",
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "pos": {
+            "x": 123.0,
+            "y": 131.0
+          },
+          "uuid": "f3000ef5-8e2a-482c-b6ea-d59a672cc4e7"
+        },
+        {
+          "description": "Pad 1 [I2S_BCLK] of R403 on F.Cu",
+          "pos": {
+            "x": 123.5,
+            "y": 122.71
+          },
+          "uuid": "915f02c0-5b98-4953-8db8-5668510fd33b"
+        }
+      ],
+      "severity": "error",
+      "type": "copper_edge_clearance"
+    },
+    {
+      "description": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1800 mm)",
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "pos": {
+            "x": 123.0,
+            "y": 131.0
+          },
+          "uuid": "f3000ef5-8e2a-482c-b6ea-d59a672cc4e7"
+        },
+        {
+          "description": "Pad 2 [AUDIO_BCLK] of R403 on F.Cu",
+          "pos": {
+            "x": 123.5,
+            "y": 121.69
+          },
+          "uuid": "7fac25ae-57c1-4ef7-b302-9c5febe7ed5b"
+        }
+      ],
+      "severity": "error",
+      "type": "copper_edge_clearance"
+    }
+  ],
+  "native_whole_DRC_ratsnest": [
+    336,
+    705
+  ],
+  "schematic_parity": 0,
+  "source_sha256": {
+    "hardware/v10/research/core-power-routing/host/rehber-v49-core-power.kicad_pcb": "c46b79c3014f0a1ae0b9462504529f765747a82b16825e252572b05c7a3c7056",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "3bd39f7bd3c9d721e17debfd662397ba84a197eb77fc3afea2132090b1a63c95",
+    "hardware/v10/research/upper-flex-clearance/native-all-tracks.json": "6073af81733b6311a8872edbb095eb286381e2336c797985560787116e48c8ca",
+    "hardware/v10/research/upper-flex-clearance/host/netlist.xml": "25ff6f62010aa60d4ed494c6eb9eefe79f270fe87650baec7be11efa3ae137eb",
+    "hardware/v10/research/upper-flex-clearance/host/erc.json": "f05bf7c88f276c668ab6292db4625a7656a3ce6cd1b418723bd321ed97aa2e14",
+    "scripts/place_upper_flex_clearance_v53.py": "58bb82ac11e98b9ad14e01d2656404e721a22df0036ed36526820553aacc53a9"
+  },
+  "physical_test": false,
+  "goal_complete": false
+}

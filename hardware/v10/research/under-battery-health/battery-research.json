@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-27",
+  "scope": "Two thinner-pack current screens only,not an exhaustive market search. No replacement battery selected. Original270mAh19x28x7.1mm candidate envelope retained,still unqualified.",
+  "sources": [
+    {
+      "MPN": "LP502035",
+      "manufacturer": "LiPol Battery",
+      "url": "https://www.lipolbattery.com/LiPo-Battery-Datahseet/LiPo_Battery_LP502035_3.7V_300mAh.pdf",
+      "capacity_min_mAh": 300,
+      "max_continuous_discharge_A": 0.3,
+      "PCM_overcurrent_A": [
+        2,
+        4.5
+      ],
+      "not_selected": "Continuous rating inadequate for already documented approximately0.5A Nordic modem supply peak alone;PCM trip threshold is not discharge rating. Complete pulse/load/voltage-sag model still required."
+    },
+    {
+      "MPN": "LP561836JU",
+      "manufacturer": "Jauch",
+      "url": "https://www.jauch.com/downloadfile/5bf529acf2902e0e6585a358571c3a4c8/350mah_-_lp561836ju_1s1p_2_wire_50mm.pdf",
+      "capacity_min_mAh": 350,
+      "capacity_typ_mAh": 370,
+      "max_discharge_A": 0.37,
+      "not_selected": "No assured supply for approximately0.5A modem peak alone;size and protection-current trip do not qualify all-system source."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/power_supply/maximum_output_power.html",
+      "scope": "nRF9151 supply peak guide only,not conservative whole-system current bound."
+    }
+  ],
+  "alternative": "Preserve battery capacity/envelope for conditional local thin-floor and health-under-battery PCB study,not adopt a low-current cell by thickness alone.",
+  "source_PDFs_not_redistributed": true,
+  "physical_test": false,
+  "goal_complete": false
+}

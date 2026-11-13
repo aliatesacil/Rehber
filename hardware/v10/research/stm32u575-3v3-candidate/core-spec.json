@@ -1,0 +1,829 @@
+{
+  "body_target_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "mass_target_g_including_strap_buckle": 60,
+  "pin_nets": {
+    "A1": "MCU_3V3",
+    "A3": null,
+    "A5": null,
+    "A7": "I2S_LRCLK",
+    "A9": "PWR_SCL",
+    "A11": "MCU_3V3",
+    "A13": "CAM_D5",
+    "A15": "MOTOR_R_PWM",
+    "A17": "MCU_CORE_1V1",
+    "B2": "GND",
+    "B4": null,
+    "B6": "NRF_MAIN_PG",
+    "B8": "I2S_DOUT",
+    "B10": "GND",
+    "B12": "CAM_VSYNC",
+    "B14": "MOTOR_L_PWM",
+    "B16": "GND",
+    "B18": "MCU_3V3",
+    "C1": "MCU_3V3",
+    "C3": "HOST_SWCLK",
+    "C5": "BB_EN",
+    "C7": "I2S_BCLK",
+    "C9": "PWR_SDA",
+    "C11": null,
+    "C13": "MCU_BOOT0",
+    "C15": null,
+    "C17": "MCU_3V3",
+    "D2": "USB_DP",
+    "D4": "HOST_SWDIO",
+    "D6": "CHARGE_ALLOW",
+    "D8": "NRF_MAIN_REQ",
+    "D10": null,
+    "D12": null,
+    "D14": "CAM_D4",
+    "D16": "CAM_D7",
+    "D18": null,
+    "E1": null,
+    "E3": "USB_DM",
+    "E5": null,
+    "E7": null,
+    "E9": "IOX_RESET_N",
+    "E11": null,
+    "E13": "CAM_D6",
+    "E15": null,
+    "E17": null,
+    "F2": "CAM_D2",
+    "F4": "CAM_D1",
+    "F6": "CAM_D3",
+    "F8": "CAM_XCLK",
+    "F10": "CAM_PCLK",
+    "F12": null,
+    "F14": null,
+    "F16": null,
+    "F18": null,
+    "G1": "BUTTON_READ",
+    "G3": "BUTTON_STOP",
+    "G5": null,
+    "G7": "CAM_D0",
+    "G9": null,
+    "G11": "HOST_CTS",
+    "G13": null,
+    "G15": null,
+    "G17": "MCU_EN",
+    "H2": null,
+    "H4": null,
+    "H6": null,
+    "H8": null,
+    "H10": "HOST_RX",
+    "H12": null,
+    "H14": "CAM_HREF",
+    "H16": "MCU_3V3",
+    "H18": "GND",
+    "J1": "MCU_3V3",
+    "J3": "GND",
+    "J5": "GND",
+    "J7": null,
+    "J9": null,
+    "J11": "ADC_NRF_VDD",
+    "J13": "HOST_RTS",
+    "J15": "HOST_TX",
+    "J17": "MCU_3V3",
+    "K2": "MCU_CORE_1V1",
+    "K4": "GND",
+    "K6": "GND",
+    "K8": null,
+    "K10": "ADC_SYS",
+    "K12": "ADC_PRE",
+    "K14": null,
+    "K16": "MCU_3V3",
+    "K18": "GND"
+  },
+  "allocations": [
+    {
+      "net": "CAM_D0",
+      "pin": "PC6",
+      "ball": "G7",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D0",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D0/PSSI_D0",
+        "pdf_page": 143
+      }
+    },
+    {
+      "net": "CAM_D1",
+      "pin": "PC7",
+      "ball": "F4",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D1",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D1/PSSI_D1",
+        "pdf_page": 143
+      }
+    },
+    {
+      "net": "CAM_D2",
+      "pin": "PC8",
+      "ball": "F2",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D2",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D2/PSSI_D2",
+        "pdf_page": 143
+      }
+    },
+    {
+      "net": "CAM_D3",
+      "pin": "PC9",
+      "ball": "F6",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D3",
+      "AF": 4,
+      "source_cell": {
+        "text": "DCMI_D3/PSSI_D3",
+        "pdf_page": 134
+      }
+    },
+    {
+      "net": "CAM_D4",
+      "pin": "PE4",
+      "ball": "D14",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D4",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D4/PSSI_D4",
+        "pdf_page": 145
+      }
+    },
+    {
+      "net": "CAM_D5",
+      "pin": "PB6",
+      "ball": "A13",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D5",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D5/PSSI_D5",
+        "pdf_page": 142
+      }
+    },
+    {
+      "net": "CAM_D6",
+      "pin": "PE5",
+      "ball": "E13",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D6",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D6/PSSI_D6",
+        "pdf_page": 145
+      }
+    },
+    {
+      "net": "CAM_D7",
+      "pin": "PE6",
+      "ball": "D16",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_D7",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_D7/PSSI_D7",
+        "pdf_page": 145
+      }
+    },
+    {
+      "net": "CAM_PCLK",
+      "pin": "PA6",
+      "ball": "F10",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_PIXCLK",
+      "AF": 4,
+      "source_cell": {
+        "text": "DCMI_PIXCLK/PSSI_PDCK",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "CAM_HREF",
+      "pin": "PA4",
+      "ball": "H14",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_HSYNC",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_HSYNC/PSSI_DE",
+        "pdf_page": 141
+      }
+    },
+    {
+      "net": "CAM_VSYNC",
+      "pin": "PB7",
+      "ball": "B12",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "DCMI_VSYNC",
+      "AF": 10,
+      "source_cell": {
+        "text": "DCMI_VSYNC/PSSI_RDY",
+        "pdf_page": 142
+      }
+    },
+    {
+      "net": "CAM_XCLK",
+      "pin": "PA8",
+      "ball": "F8",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "TIM1_CH1",
+      "AF": 1,
+      "source_cell": {
+        "text": "TIM1_CH1",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "HOST_TX",
+      "pin": "PA2",
+      "ball": "J15",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "USART2_TX",
+      "AF": 7,
+      "source_cell": {
+        "text": "USART2_TX",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "HOST_RX",
+      "pin": "PA3",
+      "ball": "H10",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "USART2_RX",
+      "AF": 7,
+      "source_cell": {
+        "text": "USART2_RX",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "HOST_CTS",
+      "pin": "PA0",
+      "ball": "G11",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "USART2_CTS",
+      "AF": 7,
+      "source_cell": {
+        "text": "USART2_CTS",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "HOST_RTS",
+      "pin": "PA1",
+      "ball": "J13",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "USART2_RTS",
+      "AF": 7,
+      "source_cell": {
+        "text": "USART2_RTS/USART2_DE",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "I2S_BCLK",
+      "pin": "PG9",
+      "ball": "C7",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "SAI2_SCK_A",
+      "AF": 13,
+      "source_cell": {
+        "text": "SAI2_SCK_A",
+        "pdf_page": 147
+      }
+    },
+    {
+      "net": "I2S_LRCLK",
+      "pin": "PG10",
+      "ball": "A7",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "SAI2_FS_A",
+      "AF": 13,
+      "source_cell": {
+        "text": "SAI2_FS_A",
+        "pdf_page": 147
+      }
+    },
+    {
+      "net": "I2S_DOUT",
+      "pin": "PG12",
+      "ball": "B8",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "SAI2_SD_A",
+      "AF": 13,
+      "source_cell": {
+        "text": "SAI2_SD_A",
+        "pdf_page": 147
+      }
+    },
+    {
+      "net": "PWR_SCL",
+      "pin": "PG14",
+      "ball": "A9",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "I2C1_SCL",
+      "AF": 4,
+      "source_cell": {
+        "text": "I2C1_SCL",
+        "pdf_page": 138
+      }
+    },
+    {
+      "net": "PWR_SDA",
+      "pin": "PG13",
+      "ball": "C9",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "I2C1_SDA",
+      "AF": 4,
+      "source_cell": {
+        "text": "I2C1_SDA",
+        "pdf_page": 138
+      }
+    },
+    {
+      "net": "IOX_RESET_N",
+      "pin": "PG11",
+      "ball": "E9",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "MOTOR_L_PWM",
+      "pin": "PB8",
+      "ball": "B14",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "TIM4_CH3",
+      "AF": 2,
+      "source_cell": {
+        "text": "TIM4_CH3",
+        "pdf_page": 133
+      }
+    },
+    {
+      "net": "MOTOR_R_PWM",
+      "pin": "PB9",
+      "ball": "A15",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "TIM4_CH4",
+      "AF": 2,
+      "source_cell": {
+        "text": "TIM4_CH4",
+        "pdf_page": 133
+      }
+    },
+    {
+      "net": "BB_EN",
+      "pin": "PD0",
+      "ball": "C5",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "CHARGE_ALLOW",
+      "pin": "PD1",
+      "ball": "D6",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "NRF_MAIN_REQ",
+      "pin": "PD4",
+      "ball": "D8",
+      "domain": "MCU_3V3",
+      "direction": "output",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "NRF_MAIN_PG",
+      "pin": "PD5",
+      "ball": "B6",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "BUTTON_READ",
+      "pin": "PD14",
+      "ball": "G1",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "BUTTON_STOP",
+      "pin": "PD15",
+      "ball": "G3",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "ADC_PRE",
+      "pin": "PB0",
+      "ball": "K12",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "ADC1_IN15",
+      "AF": null
+    },
+    {
+      "net": "ADC_NRF_VDD",
+      "pin": "PB1",
+      "ball": "J11",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "ADC1_IN16",
+      "AF": null
+    },
+    {
+      "net": "ADC_SYS",
+      "pin": "PB2",
+      "ball": "K10",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "ADC1_IN17",
+      "AF": null
+    },
+    {
+      "net": "USB_DM",
+      "pin": "PA11",
+      "ball": "E3",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "OTG_FS_DM",
+      "AF": null
+    },
+    {
+      "net": "USB_DP",
+      "pin": "PA12",
+      "ball": "D2",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "OTG_FS_DP",
+      "AF": null
+    },
+    {
+      "net": "HOST_SWDIO",
+      "pin": "PA13",
+      "ball": "D4",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "JTMS/SWDIO",
+      "AF": 0,
+      "source_cell": {
+        "text": "JTMS/SWDIO",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "HOST_SWCLK",
+      "pin": "PA14",
+      "ball": "C3",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending",
+      "function": "JTCK/SWCLK",
+      "AF": 0,
+      "source_cell": {
+        "text": "JTCK/SWCLK",
+        "pdf_page": 132
+      }
+    },
+    {
+      "net": "MCU_BOOT0",
+      "pin": "PH3",
+      "ball": "C13",
+      "domain": "MCU_3V3",
+      "direction": "input",
+      "note": "Retained peripheral circuit, ARM port pending"
+    },
+    {
+      "net": "MCU_EN",
+      "pin": "NRST",
+      "ball": "G17",
+      "domain": "MCU_3V3",
+      "direction": "bidirectional",
+      "note": "Retained peripheral circuit, ARM port pending"
+    }
+  ],
+  "removed_ESP_only_parts": [
+    "C216",
+    "C217",
+    "J202",
+    "L203",
+    "R204",
+    "R205"
+  ],
+  "added_parts": [
+    {
+      "ref": "C1101",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        83.82
+      ]
+    },
+    {
+      "ref": "C1102",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        105.41
+      ]
+    },
+    {
+      "ref": "C1103",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        127.0
+      ]
+    },
+    {
+      "ref": "C1104",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        148.58999999999997
+      ]
+    },
+    {
+      "ref": "C1105",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        170.18
+      ]
+    },
+    {
+      "ref": "C1106",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        191.76999999999998
+      ]
+    },
+    {
+      "ref": "C1107",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        203.2,
+        213.35999999999999
+      ]
+    },
+    {
+      "ref": "C1108",
+      "lib": "Device:C",
+      "value": "1uF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        83.82
+      ]
+    },
+    {
+      "ref": "C1109",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        105.41
+      ]
+    },
+    {
+      "ref": "C1110",
+      "lib": "Device:C",
+      "value": "1uF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_3V3",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        127.0
+      ]
+    },
+    {
+      "ref": "C1111",
+      "lib": "Device:C",
+      "value": "2.2uF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_CORE_1V1",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        148.58999999999997
+      ]
+    },
+    {
+      "ref": "C1112",
+      "lib": "Device:C",
+      "value": "2.2uF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_CORE_1V1",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        170.18
+      ]
+    },
+    {
+      "ref": "C1113",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_CORE_1V1",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        191.76999999999998
+      ]
+    },
+    {
+      "ref": "C1114",
+      "lib": "Device:C",
+      "value": "100nF 10V REVIEW",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "source": "https://www.st.com/content/st_com/en/technical-documents/an5373-getting-started-with-stm32u5-mcu-hardware-development-stmicroelectronics_asset/chunk-002-topic-an5611-power-supply-schemes.html",
+      "pins": {
+        "1": "MCU_CORE_1V1",
+        "2": "GND"
+      },
+      "xy": [
+        238.76,
+        213.35999999999999
+      ]
+    },
+    {
+      "ref": "TP1101",
+      "lib": "RehberU575:SWD_PAD",
+      "value": "HOST_SWDIO / FIXTURE REVIEW",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "HOST_SWDIO"
+      },
+      "xy": [
+        304.8,
+        114.30000000000001
+      ]
+    },
+    {
+      "ref": "TP1102",
+      "lib": "RehberU575:SWD_PAD",
+      "value": "HOST_SWCLK / FIXTURE REVIEW",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pins": {
+        "1": "HOST_SWCLK"
+      },
+      "xy": [
+        304.8,
+        152.4
+      ]
+    }
+  ],
+  "camera_translation_parts_removed": 0,
+  "camera_regulators_preserved": true,
+  "source_sha256": {
+    "scripts/build_v11_u575_3v3_candidate.py": "3dd6823dbf2df842e1acfcc9186d0e5d6e18b8ad901441398d52bcc2d465b2bb",
+    "hardware/v10/research/stm32u575-io-domain/pin-domain-check.json": "f656c56ab783f65cef4cb42501da5935bc74044700e81132c4eb902b5e60b88c",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-full-candidate/netlist.xml": "9ad7d41c4d3e2e40df9611a9e5fddfb50b8bd9c190b8338db5f91d6c87de0a96",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-full-candidate/rehber-v11-dtq-candidate.kicad_pcb": "84935682622a3343083a8c81a492c665bc656759dc428357ca3899e00d8e0301",
+    "hardware/v10/research/nrf9151-joint-layout/dtq-full-candidate/rehber-v11-dtq-candidate.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7"
+  }
+}

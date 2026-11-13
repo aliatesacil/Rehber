@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T22:58:05+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "compact-io-escape-back.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [MCU_3V3] on B.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 9.6,
+                        "y": 10.8
+                    },
+                    "uuid": "8bfef0a7-c3c3-494f-a8a6-032c0a92a5c5"
+                },
+                {
+                    "description": "Pad 1 [MCU_3V3] of P_A3 on B.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 12.0
+                    },
+                    "uuid": "a9317a26-d18b-4758-a51d-2b3067fc8eff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad E3 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 9.2
+                    },
+                    "uuid": "323a48ee-d677-483d-bb02-afcb53f73374"
+                },
+                {
+                    "description": "Pad A5 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 10.8,
+                        "y": 10.8
+                    },
+                    "uuid": "f05ba9a4-af66-4de4-af92-5d555a55ad99"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

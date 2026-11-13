@@ -1,0 +1,30 @@
+{
+  "status": "PASS_LOGIC_POWER_COMPONENT_TESTS_AND_ARM_OBJECT_COMPILE",
+  "scenarios": 1605,
+  "assertions": 9820,
+  "reference_IO_operations": 258,
+  "effects_mocked": true,
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "LSan_reason": "ptrace environment;detect_leaks=0",
+  "default_measured_profile_supplied": false,
+  "three_distinct_packets_and_40ms_stability": true,
+  "ADC_uncertainty_intervals_used": true,
+  "post_GPIO_change_epoch_and_fresh_scan_required": true,
+  "GPIO_LED_enable_or_hub_reset_release_API_present": false,
+  "shared_PRE_owner_interface_only": true,
+  "STM32_application_or_HAL_binding": false,
+  "ARM_output_is_component_object_only": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_health_logic_power.py": "ab2e69182928075cd72e202f066c56c154df0a373622a14bbe3795ac99fd1371",
+    "firmware/health/LogicPowerSequence.h": "a2c4f1649be5a2757399ddeef931a33e9362de9941747bfd1deec72531053356",
+    "firmware/health/HealthRailMonitor.h": "6090691b6de0ae10f1cc6913c988c9cd67638e5e8934c67ade020dd428271347",
+    "firmware/health/SingleHealthAdc.h": "ef623294e7a80e0688d7ce7f63ef121a506257a5e59e18fb2f3f2a88de6db2ae",
+    "tests/health_logic_power_test.cpp": "3f7b5e7cf4c230f825921f268c0bbae682f7581b5bb8165c52876cdb4f55966e",
+    "tests/health_logic_power_arm_probe.cpp": "ed1f1b38242875ea6131e80d626fff1f8f25df59ea0e92586e7ff2a0322c1fcb"
+  },
+  "ARM_object_sha256": "59cb968751a73438c6b0d2239fc0d5229132d6832fd30ea361f798e81848111c"
+}

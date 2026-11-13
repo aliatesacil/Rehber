@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Check both snapshots contain byte-identical historical and camera evidence."""
+from pathlib import Path
+import hashlib,json,zipfile
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-camera-dma'
+read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+v=read(O/'validation.json');files=set()
+for name in v['prior_manifest_names']+['stm32u575-camera-dma']:
+ m=B/name/'validation.json';files.add(m)
+ for rel,h in read(m)['source_sha256'].items():
+  f=R/rel;assert sha(f)==h,rel;files.add(f)
+files.update(R/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json']);archives=[]
+for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
+ p=R/'release'/name
+ with zipfile.ZipFile(p) as z:
+  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+  for f in files:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
+  assert not any(n.endswith('/ConfigPrivate.h') or n.endswith('/.env') for n in z.namelist())
+  for rel in ['release/firmware/stm32u575-camera-dma/rehber-u575-camera-dma.elf','release/firmware/stm32u575-camera-dma/rehber-u575-camera-dma.hex','release/firmware/stm32u575-camera-dma/rehber-u575-camera-dma.bin','release/firmware/android-u575-private/rehber-u575-private-usb-debug.apk','hardware/v10/research/stm32u575-usb-vbus/full-candidate/rehber-v11-u575-usb-vbus.kicad_pro','hardware/v10/research/stm32u575-progressive252/preview/full252-hint.png']:
+   assert rel in z.namelist(),rel
+ archives.append(dict(archive=name,bytes=p.stat().st_size,sha256=sha(p),byte_identical_evidence_files=len(files)))
+d=dict(status='PASS',archives=archives,body_target_mm=[47,41,9.85],mass_target_g_including_strap_buckle=60,flash_binary_bytes=96836,camera_NOLOAD_SRAM3_bytes=524288,core_checks=666,capture_state_fault_cases=12,capture_armed_by_default=False,sensor_configuration_ported=False,camera_power_ported=False,camera_application_integrated=False,full_parts=252,full_ERC=0,full_DRC=262,full_unconnected=499,full252_hint_collisions=13,hint_applied=False,full_fit_proven=False,product_distributable=False,physical_test=False,complete_STM32_application=False,goal_complete=False)
+(R/'release/v11-u575-camera-dma-package-check.json').write_text(json.dumps(d,indent=2)+'\n');print('Both packages PASS:',len(files),'byte-identical evidence files;camera component only;full product incomplete.')

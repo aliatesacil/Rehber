@@ -1,0 +1,357 @@
+{
+  "status": "provisional, MCU/camera/GNSS schematic and complete firmware integration pending",
+  "processor": "ESP32-S3FH4R2; quad in-package flash and PSRAM",
+  "gpio": {
+    "ADC_PRE": {
+      "gpio": 1,
+      "package_pin": 6
+    },
+    "ADC_LTE": {
+      "gpio": 2,
+      "package_pin": 7
+    },
+    "ADC_SYS": {
+      "gpio": 4,
+      "package_pin": 9
+    },
+    "PWR_SDA": {
+      "gpio": 5,
+      "package_pin": 10
+    },
+    "PWR_SCL": {
+      "gpio": 6,
+      "package_pin": 11
+    },
+    "MOTOR_L_PWM": {
+      "gpio": 7,
+      "package_pin": 12
+    },
+    "MOTOR_R_PWM": {
+      "gpio": 8,
+      "package_pin": 13
+    },
+    "BUTTON_READ": {
+      "gpio": 9,
+      "package_pin": 14
+    },
+    "BUTTON_STOP": {
+      "gpio": 10,
+      "package_pin": 15
+    },
+    "CAM_XCLK": {
+      "gpio": 11,
+      "package_pin": 16
+    },
+    "CAM_PCLK": {
+      "gpio": 12,
+      "package_pin": 17
+    },
+    "CAM_HREF": {
+      "gpio": 13,
+      "package_pin": 18
+    },
+    "CAM_VSYNC": {
+      "gpio": 14,
+      "package_pin": 19
+    },
+    "CAM_D0": {
+      "gpio": 15,
+      "package_pin": 21
+    },
+    "CAM_D1": {
+      "gpio": 16,
+      "package_pin": 22
+    },
+    "CAM_D2": {
+      "gpio": 17,
+      "package_pin": 23
+    },
+    "CAM_D3": {
+      "gpio": 18,
+      "package_pin": 24
+    },
+    "USB_DM": {
+      "gpio": 19,
+      "package_pin": 25
+    },
+    "USB_DP": {
+      "gpio": 20,
+      "package_pin": 26
+    },
+    "CAM_D4": {
+      "gpio": 21,
+      "package_pin": 27
+    },
+    "CAM_D5": {
+      "gpio": 33,
+      "package_pin": 38
+    },
+    "CAM_D6": {
+      "gpio": 34,
+      "package_pin": 39
+    },
+    "CAM_D7": {
+      "gpio": 35,
+      "package_pin": 40
+    },
+    "GNSS_RX": {
+      "gpio": 36,
+      "package_pin": 41
+    },
+    "GNSS_TX": {
+      "gpio": 37,
+      "package_pin": 42
+    },
+    "I2S_BCLK": {
+      "gpio": 38,
+      "package_pin": 43
+    },
+    "I2S_LRCLK": {
+      "gpio": 39,
+      "package_pin": 44
+    },
+    "I2S_DOUT": {
+      "gpio": 40,
+      "package_pin": 45
+    },
+    "BB_EN": {
+      "gpio": 41,
+      "package_pin": 47
+    },
+    "LTE_CONNECT": {
+      "gpio": 42,
+      "package_pin": 48
+    },
+    "LTE_TX": {
+      "gpio": 43,
+      "package_pin": 49
+    },
+    "LTE_RX": {
+      "gpio": 44,
+      "package_pin": 50
+    },
+    "CHARGE_ALLOW": {
+      "gpio": 45,
+      "package_pin": 51
+    },
+    "LTE_PG": {
+      "gpio": 47,
+      "package_pin": 37
+    },
+    "IOX_RESET_N": {
+      "gpio": 48,
+      "package_pin": 36
+    }
+  },
+  "expander": {
+    "part": "TCA9539RTWR",
+    "i2c_7bit": 116,
+    "A0": "GND",
+    "A1": "GND",
+    "outputs_mask": 3071,
+    "safe_output_latch": 8,
+    "pins": {
+      "CAM_IO_EN": {
+        "bit": 0,
+        "package_pin": 1,
+        "direction": "output"
+      },
+      "CAM_ANALOG_EN": {
+        "bit": 1,
+        "package_pin": 2,
+        "direction": "output"
+      },
+      "CAM_CORE_EN": {
+        "bit": 2,
+        "package_pin": 3,
+        "direction": "output"
+      },
+      "CAM_PWDN_CMD": {
+        "bit": 3,
+        "package_pin": 4,
+        "direction": "output"
+      },
+      "CAM_RESET_N_CMD": {
+        "bit": 4,
+        "package_pin": 5,
+        "direction": "output"
+      },
+      "GNSS_EN": {
+        "bit": 5,
+        "package_pin": 6,
+        "direction": "output"
+      },
+      "AMP_EN": {
+        "bit": 6,
+        "package_pin": 7,
+        "direction": "output"
+      },
+      "MODEM_IO_EN": {
+        "bit": 7,
+        "package_pin": 8,
+        "direction": "output"
+      },
+      "MODEM_KEY_CMD": {
+        "bit": 8,
+        "package_pin": 10,
+        "direction": "output"
+      },
+      "MODEM_RESET_CMD": {
+        "bit": 9,
+        "package_pin": 11,
+        "direction": "output"
+      },
+      "MODEM_STATUS_3V3": {
+        "bit": 10,
+        "package_pin": 12,
+        "direction": "input"
+      },
+      "GNSS_IO_EN": {
+        "bit": 11,
+        "package_pin": 13,
+        "direction": "output"
+      },
+      "CHG_INT": {
+        "bit": 12,
+        "package_pin": 14,
+        "direction": "input"
+      },
+      "CHG_STAT": {
+        "bit": 13,
+        "package_pin": 15,
+        "direction": "input"
+      },
+      "LTE_RI_3V3": {
+        "bit": 14,
+        "package_pin": 16,
+        "direction": "input"
+      },
+      "GNSS_PG": {
+        "bit": 15,
+        "package_pin": 17,
+        "direction": "input"
+      }
+    }
+  },
+  "camera_ffc": {
+    "1": {
+      "sensor_name": "STROBE",
+      "net": null
+    },
+    "2": {
+      "sensor_name": "AGND",
+      "net": "GND"
+    },
+    "3": {
+      "sensor_name": "SDA",
+      "net": "CAM_SDA"
+    },
+    "4": {
+      "sensor_name": "AVDD",
+      "net": "CAM_AVDD"
+    },
+    "5": {
+      "sensor_name": "SCL",
+      "net": "CAM_SCL"
+    },
+    "6": {
+      "sensor_name": "RESET",
+      "net": "CAM_RESET_N"
+    },
+    "7": {
+      "sensor_name": "VSYNC",
+      "net": "CAM_VSYNC"
+    },
+    "8": {
+      "sensor_name": "PWDN",
+      "net": "CAM_PWDN"
+    },
+    "9": {
+      "sensor_name": "HREF",
+      "net": "CAM_HREF"
+    },
+    "10": {
+      "sensor_name": "DVDD",
+      "net": "CAM_DVDD"
+    },
+    "11": {
+      "sensor_name": "DOVDD",
+      "net": "CAM_DOVDD"
+    },
+    "12": {
+      "sensor_name": "D9",
+      "net": "CAM_D7"
+    },
+    "13": {
+      "sensor_name": "MCLK",
+      "net": "CAM_XCLK"
+    },
+    "14": {
+      "sensor_name": "D8",
+      "net": "CAM_D6"
+    },
+    "15": {
+      "sensor_name": "DGND",
+      "net": "GND"
+    },
+    "16": {
+      "sensor_name": "D7",
+      "net": "CAM_D5"
+    },
+    "17": {
+      "sensor_name": "PCLK",
+      "net": "CAM_PCLK"
+    },
+    "18": {
+      "sensor_name": "D6",
+      "net": "CAM_D4"
+    },
+    "19": {
+      "sensor_name": "D2",
+      "net": "CAM_D0"
+    },
+    "20": {
+      "sensor_name": "D5",
+      "net": "CAM_D3"
+    },
+    "21": {
+      "sensor_name": "D3",
+      "net": "CAM_D1"
+    },
+    "22": {
+      "sensor_name": "D4",
+      "net": "CAM_D2"
+    },
+    "23": {
+      "sensor_name": "D1",
+      "net": null
+    },
+    "24": {
+      "sensor_name": "D0",
+      "net": null
+    }
+  },
+  "i2c_addresses_7bit": {
+    "BQ25628": 106,
+    "TCA9539": 116,
+    "TPS63811": 117,
+    "OV2640": 48
+  },
+  "constraints": [
+    "GPIO26..32 belong to in-package quad memory; do not use them externally.",
+    "GPIO0/3/46 remain reserved boot straps; GPIO45 is held LOW through reset. CHARGE_ALLOW high only after boot and qualified charger setup.",
+    "GPIO43/44 may carry ROM boot messages. MODEM_IO_EN must isolate modem UART until firmware and modem rails are ready.",
+    "GPIO48 has an external reset pulldown. GPIO state must be verified for CPU-only, watchdog and deep-sleep resets; a chip-wide reset is not assumed for every reset cause.",
+    "Critical power enables and CHARGE_ALLOW stay on direct MCU GPIOs, not retained expander outputs.",
+    "CAM_D0..7 capture sensor D2..9 in 8-bit mode; FFC sensor D0/D1 are unused.",
+    "CAM_*_CMD, MODEM_*_CMD and modem status require power-domain isolation/translation before peripheral pins.",
+    "Shared camera SCCB/100kHz power I2C needs software bus ownership and camera-off isolation.",
+    "Camera DVDD/core regulator mode, connector orientation, flex clearance and focus are not qualified.",
+    "GNSS_RX/TX are MCU perspective; actual receiver UART requires power-off isolation."
+  ],
+  "sources": [
+    "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+    "https://www.ti.com/lit/ds/symlink/tca9539.pdf",
+    "https://blog.arducam.com/ov2640-vs-ov7670-detailed-comparisons-and-resources/"
+  ]
+}

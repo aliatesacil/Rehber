@@ -1,0 +1,106 @@
+{
+  "status": "PASS_EIGHT_NATIVE_STATIC_LANES_AND_FOLDED_PIN_CORRESPONDENCE_NOT_BEND_OR_PROCESS_APPROVAL",
+  "checks": [
+    {
+      "pin": "1",
+      "board_net": "SIM_1V8",
+      "lane_net": "FLEX_SIM_1V8_1",
+      "same_number_global_Y_mm": 3.7750000000000057,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "2",
+      "board_net": "GND",
+      "lane_net": "FLEX_GND_2",
+      "same_number_global_Y_mm": 4.174999999999997,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "3",
+      "board_net": "ESIM_CLK",
+      "lane_net": "FLEX_ESIM_CLK_3",
+      "same_number_global_Y_mm": 4.575000000000003,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "4",
+      "board_net": "GND",
+      "lane_net": "FLEX_GND_4",
+      "same_number_global_Y_mm": 4.974999999999994,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "5",
+      "board_net": "ESIM_IO",
+      "lane_net": "FLEX_ESIM_IO_5",
+      "same_number_global_Y_mm": 5.375,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "6",
+      "board_net": "GND",
+      "lane_net": "FLEX_GND_6",
+      "same_number_global_Y_mm": 5.775000000000006,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "7",
+      "board_net": "ESIM_RST",
+      "lane_net": "FLEX_ESIM_RST_7",
+      "same_number_global_Y_mm": 6.174999999999997,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    },
+    {
+      "pin": "8",
+      "board_net": "GND",
+      "lane_net": "FLEX_GND_8",
+      "same_number_global_Y_mm": 6.575000000000003,
+      "vertical_contact_global_Z_mm": 4.599999999999994,
+      "native_lane_connected_and_no_reversal": true
+    }
+  ],
+  "canonical_native_flex_geometry_SHA256": "c736fa2c674366e16ca47b0fda59f433102be68ccd9969fa689acf68029cd556",
+  "flex_DRC": 0,
+  "flex_unrouted": 0,
+  "used_copper_layer": "F.Cu only",
+  "all_signal_and_repeated_ground_lanes_independent_on_flex": true,
+  "board_level_net_names_match_across_host_and_card": true,
+  "host_lap_minimum_project_overlap_mm": 0.920088514248711,
+  "inner_static_bend_minimum_project_radius_mm": 0.36000000000000015,
+  "via_paste_land_overlap_cases": [
+    {
+      "ref": "C932",
+      "pin": "2",
+      "via_net": "GND",
+      "via_position_mm": [
+        0.7750000000000057,
+        5.125
+      ],
+      "via_overlaps_paste_land_bbox": true,
+      "filled_capped_and_solder_process_qualification_required": true
+    }
+  ],
+  "fabricator_filled_capped_via_static_flex_stack_bend_and_retention_qualified": false,
+  "native_functional_board_refs_with_health_and_camera": 409,
+  "native_flex_two_termination_identifiers": 2,
+  "combined_native_reference_count": 411,
+  "host_port_is_NOT_physically_routed_to_modem_yet": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_vertical_esim_link.py": "8dec3a92387691431d54a5963461461655cfe573d2c9f28936b785886e2bf4ab",
+    "scripts/vertical_esim_fingerprint.py": "6f89b032ecf0375550959a6bf506e41a9ea9d9adb363c2542f0f0121c7d91f92",
+    "hardware/v10/research/vertical-esim/link-check.json": "a46032949016b7a0bde1e4de9d954d737ac5386bf3b95c6ab4af9278a64ebcce",
+    "hardware/v10/research/vertical-esim/flex/drc.json": "e55f45e0f62e2c4038c8f3f06a73dc62c5c2086ae3f92eeda274bb1ec85dcc18",
+    "hardware/v10/research/vertical-esim/host/rehber-v41-esim-host.kicad_pcb": "2840029b7a111a9b38cf402c24de856917defb04d357befd4a52483f5baab107",
+    "hardware/v10/research/vertical-esim/card/rehber-vertical-esim.kicad_pcb": "bd78c14b9acac55defba9340a81435dc5b1b03e5f75c547908344eeba2ac17a3",
+    "hardware/v10/research/vertical-esim/flex/rehber-static-esim-flex.kicad_pcb": "826a1e08920f755e9ecc8da4fef14756d9d6a8c3861f050c66ced1012f2e4758"
+  }
+}

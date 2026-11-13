@@ -1,0 +1,145 @@
+{
+  "status": "V56_HOST_READ_BUTTON_MOVE_CANDIDATE",
+  "project": "hardware/v10/research/host-button-relocation/host/rehber-v56-read-button.kicad_pro",
+  "SW201_from_XY_mm": [
+    20.0,
+    36.25
+  ],
+  "SW201_to_XY_mm": [
+    28.5,
+    19.5
+  ],
+  "rotation_deg": 90,
+  "pad_uuid_net_contract_unchanged": true,
+  "only_footprint_moved": "SW201",
+  "GND_pours_refilled": true,
+  "v53_DRC": 334,
+  "v56_DRC": 344,
+  "v53_unconnected": 499,
+  "v56_unconnected": 499,
+  "v56_DRC_touching_SW201": [
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHARGE_ALLOW and BUTTON_READ_CONTACT)"
+    ],
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHG_GATE and BUTTON_READ_CONTACT)"
+    ],
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHG_GATE and BUTTON_READ_CONTACT)"
+    ],
+    [
+      "courtyards_overlap",
+      "Courtyards overlap"
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets"
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets"
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets"
+    ]
+  ],
+  "violations_not_in_v53": [
+    [
+      "items_not_allowed",
+      "Items not allowed (keepout area)",
+      [
+        "Pad 1 [CHARGE_ALLOW] of R6 on F.Cu"
+      ]
+    ],
+    [
+      "items_not_allowed",
+      "Items not allowed (keepout area)",
+      [
+        "Pad 2 [CHG_GATE] of R6 on F.Cu"
+      ]
+    ],
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHARGE_ALLOW and BUTTON_READ_CONTACT)",
+      [
+        "Pad 1 [CHARGE_ALLOW] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ],
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHG_GATE and BUTTON_READ_CONTACT)",
+      [
+        "Pad 2 [CHG_GATE] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ],
+    [
+      "shorting_items",
+      "Items shorting two nets (nets CHG_GATE and BUTTON_READ_CONTACT)",
+      [
+        "Pad 2 [CHG_GATE] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ],
+    [
+      "courtyards_overlap",
+      "Courtyards overlap",
+      [
+        "Footprint R6",
+        "Footprint SW201"
+      ]
+    ],
+    [
+      "silk_over_copper",
+      "Silkscreen clipped by solder mask",
+      [
+        "Segment of R6 on F.Silkscreen"
+      ]
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets",
+      [
+        "Pad 1 [CHARGE_ALLOW] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets",
+      [
+        "Pad 2 [CHG_GATE] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ],
+    [
+      "solder_mask_bridge",
+      "Front solder mask aperture bridges items with different nets",
+      [
+        "Pad 2 [CHG_GATE] of R6 on F.Cu",
+        "Pad 1 [BUTTON_READ_CONTACT] of SW201 on F.Cu"
+      ]
+    ]
+  ],
+  "parity_issues_v53_v56": [
+    0,
+    0
+  ],
+  "pusher_column_halfwidth_mm": 0.6,
+  "camera_gap_mm": 1.782,
+  "case_opening_and_pusher_NOT_designed": true,
+  "SW1_still_under_energy_card": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/place_host_button_v56.py": "1bbf5b2f057434cfb569c80494d82d0f8d17ff24abc6c5e938537cec4d6b2853",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "c1072aa6753c6c38fcfb67ce42ea7494c5a41a49ed9383754c7121d44108e657",
+    "hardware/v10/research/host-button-relocation/host/rehber-v56-read-button.kicad_pcb": "6647607e9c4f9ae893b5d4497496f864928fb102d15a7eb5cee25beb4310c1df",
+    "hardware/v10/research/host-button-relocation/button-screen-0p6.json": "b1770c1fd9c1a479e70c46e182e4c0faf2d15742ba01aaedd28cc3f0b27b092a"
+  }
+}

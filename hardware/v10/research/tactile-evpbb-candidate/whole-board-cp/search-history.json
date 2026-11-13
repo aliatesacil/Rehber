@@ -1,0 +1,48 @@
+{
+  "problem_sha256": "c5e3d8e8f30bd164857a03686a9958b2966f51d8b43f9dc91e673f5f2ec2a890",
+  "searches": [
+    {
+      "file": "search-full-1um-60s.json",
+      "scope": "All 183 entries; all128 independent R/C required; 1um grid; free options; exact fixed domains; symmetry classes",
+      "status": "UNKNOWN",
+      "seconds": 60
+    },
+    {
+      "file": "coupled-essential-hint.json",
+      "scope": "Only55 mandatory groups; all8 functional rules enforced",
+      "status": "INVALID_HINT",
+      "iterations": 1368866,
+      "seconds": 60,
+      "overlaps": 5,
+      "score": 0.556478
+    },
+    {
+      "file": "insertion-essential-hint.json",
+      "scope": "Exact single insertion and bounded pair repair of55group hint; missing128 independent R/C",
+      "status": "INVALID_HINT",
+      "initial_overlaps": 5,
+      "final_overlaps": 5,
+      "accepted_moves": 0,
+      "seconds": 30
+    },
+    {
+      "file": "search-neighbor-essential.json",
+      "scope": "55mandatory only;22groups free33anchored;128independentR/C excluded",
+      "status": "UNKNOWN",
+      "seconds": 60
+    },
+    {
+      "file": "rotating-essential-hint.json",
+      "scope": "Exact geometry and functional-pad rotation mappings; coupled group fixed-domain relocation;55mandatory only",
+      "status": "INVALID_HINT",
+      "score": 0.556478,
+      "overlaps": 5,
+      "iterations": 1483080,
+      "seconds": 60,
+      "improvement": false
+    }
+  ],
+  "full_fit_proven": false,
+  "applied": false,
+  "interpretation": "Full search timeout proves neither feasibility nor impossibility. Partial hints omit required parts and still overlap. No hint applied to native PCB."
+}

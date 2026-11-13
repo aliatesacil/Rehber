@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-10T04:39:57+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "without-lead-rule.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 19.8,
+                        "y": 20.0
+                    },
+                    "uuid": "29aace31-64d7-42b6-a25a-6b095b898114"
+                },
+                {
+                    "description": "Pad 3 [LNA_EN_IN] of U909 on F.Cu",
+                    "pos": {
+                        "x": 19.7,
+                        "y": 20.4
+                    },
+                    "uuid": "5b9a0cf7-0896-4dd0-b764-1772b4cfb23d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [LNA_1V8] of U909 on F.Cu",
+                    "pos": {
+                        "x": 20.3,
+                        "y": 19.6
+                    },
+                    "uuid": "ac66997e-9ade-4992-a349-28a73cf14366"
+                },
+                {
+                    "description": "Track [NRF_GPIO_3V3] on F.Cu, length 0.6200 mm",
+                    "pos": {
+                        "x": 20.2,
+                        "y": 20.0
+                    },
+                    "uuid": "b6e9a861-352a-4df9-8c6c-49e2a95693f3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}

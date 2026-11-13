@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-04",
+  "primary_manufacturer": "Hirose Electric",
+  "success": {
+    "url": "https://static.chipdip.ru/lib/253/DOC060253785.pdf",
+    "file": "sources/hirose-bm25-catalog-2025.pdf",
+    "sha256": "88b9fce0a052e78b8c20e1ed0b37bbaa9e0b8e3203b77ea2ebb813869bbb4041",
+    "visually_inspected_pages": [
+      3
+    ],
+    "scope": "Catalog51 nominal land geometry; no53 terminal mapping"
+  },
+  "failed": [
+    {
+      "url": "https://www.hirose.com/product/download/?distributor=digikey&lang=en&num=BM25-4S%2F2-V%2853%29&type=2DDrawing",
+      "result": "HTTP403"
+    },
+    {
+      "url": "https://www.mouser.com/datasheet/2/185/BM25_catalog-939141.pdf",
+      "result": "Web text readable; curl HTTP2 stream error"
+    },
+    {
+      "url": "https://www.farnell.com/datasheets/3932914.pdf",
+      "result": "curl25s timeout"
+    }
+  ],
+  "current_53_drawing_obtained": false,
+  "pin_mapping_verified": false
+}

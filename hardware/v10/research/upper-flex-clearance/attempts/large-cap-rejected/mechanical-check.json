@@ -1,0 +1,210 @@
+{
+  "status": "THREE_PART_NATIVE_FRONT_PLACEMENT_AND_TRIMMED_FLEX_SCREEN",
+  "parts": [
+    {
+      "ref": "U101",
+      "lo": [
+        24.381999999999998,
+        20.883999999999993,
+        2.26
+      ],
+      "hi": [
+        26.582,
+        23.083999999999996,
+        2.9899999999999998
+      ],
+      "body_basis": "NXP2.1x2.1x0.4max+XY0.05",
+      "height_bound_mm": 0.4,
+      "process_Z_margin_mm": 0.05
+    },
+    {
+      "ref": "R403",
+      "lo": [
+        26.855,
+        21.495,
+        2.26
+      ],
+      "hi": [
+        27.944999999999997,
+        23.505,
+        3.29
+      ],
+      "body_basis": "full native courtyard+XY0.05; height is project screening bound NOT selected vendor maximum",
+      "height_bound_mm": 0.7,
+      "process_Z_margin_mm": 0.05
+    },
+    {
+      "ref": "C23",
+      "lo": [
+        32.864999999999995,
+        22.014999999999997,
+        2.26
+      ],
+      "hi": [
+        33.93499999999999,
+        23.985000000000003,
+        3.3899999999999997
+      ],
+      "body_basis": "full native courtyard+XY0.05; height is project screening bound NOT selected vendor maximum",
+      "height_bound_mm": 0.8,
+      "process_Z_margin_mm": 0.05
+    }
+  ],
+  "fixed_queries": [
+    {
+      "label": "case",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "servo_cell_health",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "clutch_Hall",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "merged_card_holder",
+      "empty": true,
+      "volume_mm3": 0
+    },
+    {
+      "label": "new_parts_flex",
+      "empty": true,
+      "volume_mm3": 0
+    }
+  ],
+  "all5_fixed_queries_empty": true,
+  "continuous_checks": 9180,
+  "camera_separation": [
+    {
+      "ref": "U101",
+      "certified_camera_gap_mm": 0.8654470033962021,
+      "limiting_prism": "moving_PCB_chamfer_overbounded_by_box",
+      "interval_degrees": [
+        0,
+        1
+      ]
+    },
+    {
+      "ref": "R403",
+      "certified_camera_gap_mm": 0.4444470033961991,
+      "limiting_prism": "moving_PCB_chamfer_overbounded_by_box",
+      "interval_degrees": [
+        0,
+        1
+      ]
+    },
+    {
+      "ref": "C23",
+      "certified_camera_gap_mm": 0.0,
+      "limiting_prism": "moving_PCB_chamfer_overbounded_by_box",
+      "interval_degrees": [
+        0,
+        1
+      ]
+    }
+  ],
+  "all_camera_gaps_ge02": false,
+  "trimmed_FPC_maxX_mm": 33.6,
+  "trimmed_FPC_is_subset_of_validated_v52_reservation": true,
+  "B_flap_courtyard_conflicts": [
+    {
+      "ref": "M501",
+      "flap": "lower",
+      "court_overlap_mm2": 9.696800000000009
+    },
+    {
+      "ref": "C501",
+      "flap": "lower",
+      "court_overlap_mm2": 4.351820000000012
+    },
+    {
+      "ref": "C10",
+      "flap": "lower",
+      "court_overlap_mm2": 3.024529999999989
+    },
+    {
+      "ref": "C8",
+      "flap": "lower",
+      "court_overlap_mm2": 4.174869999999987
+    },
+    {
+      "ref": "L2",
+      "flap": "lower",
+      "court_overlap_mm2": 8.874249999999991
+    },
+    {
+      "ref": "R2",
+      "flap": "lower",
+      "court_overlap_mm2": 0.774198599999993
+    },
+    {
+      "ref": "C502",
+      "flap": "lower",
+      "court_overlap_mm2": 0.6801520000000014
+    },
+    {
+      "ref": "C12",
+      "flap": "lower",
+      "court_overlap_mm2": 0.30481000000001884
+    },
+    {
+      "ref": "U2",
+      "flap": "lower",
+      "court_overlap_mm2": 3.704662000000012
+    },
+    {
+      "ref": "U501",
+      "flap": "lower",
+      "court_overlap_mm2": 2.898500000000006
+    },
+    {
+      "ref": "J1",
+      "flap": "lower",
+      "court_overlap_mm2": 13.599999999999994
+    },
+    {
+      "ref": "R3",
+      "flap": "lower",
+      "court_overlap_mm2": 0.774198599999993
+    },
+    {
+      "ref": "R203",
+      "flap": "lower",
+      "court_overlap_mm2": 0.7727999999999748
+    }
+  ],
+  "upper_flap_conflicts": 0,
+  "lower_flap_conflicts": 13,
+  "new_F_body_to_flat_FPC_Z_gap_lower_bound_mm": 0.4099999999999997,
+  "package_primary_source": "https://www.nxp.com/docs/en/package-information/SOT1895-1.pdf",
+  "R403_C23_vendor_height_NOT_qualified": true,
+  "actual_FPC_ports_or_card_split_NOT_done": true,
+  "whole_assembly_fit": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/main-camera-reservation/build-check.json": "02ea91f4f3d1a79850563dd753d0ec8f186d075068a5da87f078567821f17e42",
+    "hardware/v10/research/static-main-flex-reservation/screen-check.json": "0dc68baf4b489d11d94c9aca0bc8a050e540fed37967c5afdbddff1fb0571995",
+    "hardware/v10/research/upper-flex-clearance/host/rehber-v53-upper-flex.kicad_pcb": "be7f55ff477f6cfd0d0d15d11dea3dbb1e04da7a8e81678dc20450faf298cb8a",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v22-input-feedback/rehber_input_feedback.scad": "27bf7c2cd28ccf1589786be50dbcc4ebaad0a46b56d518d709101376dbe084c1",
+    "mechanical/v25-health-under-battery/health_aux.scad": "7303f19f7f47d254aa0f47e81d34ff6c4786066550587e283a5ee98e3cc5721c",
+    "mechanical/v40-vertical-esim/vertical_esim.scad": "121ed1832a1242856437b01aa603f72e390807d2dafddfe3451f45c2137db197",
+    "mechanical/v43-merged-sim-power/merged_sim_power.scad": "b99d509426708cb5c7d22c89ec3187fc883a4db78c3633124c5f251bcc9a53d7",
+    "mechanical/v48-static-main-flex-reservation/static_main_flex.scad": "bd1fc94ab13547a8f21c93efecf005c65a592297b5d89988e2a1a81afaef5d3c",
+    "mechanical/v49-upper-flex-clearance/upper_flex_clearance.scad": "2bf07179ad9c05374ccf403f1e5cc827bffb847d1cdf0416f01136bfa3ce3996",
+    "scripts/check_upper_flex_clearance_v53.py": "24f310cfd8b5ec43c11b0b45f577c0abfbedd19c8abac2489578dbdd4ee35a72"
+  }
+}

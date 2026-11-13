@@ -1,0 +1,302 @@
+{
+  "source_sha256": "69216b9030aa9597e1746800946d8226e5db7260d2efc7c0399f4fa226e884ce",
+  "body_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "scope": "Front-side rectangular air-space model, coarse existing CAD plus proposed small-speaker envelope. NOT the newly packed joint PCB.",
+  "inner_box_mm": [
+    [
+      1.0,
+      1.0,
+      3.2
+    ],
+    [
+      46.0,
+      40.0,
+      8.85
+    ]
+  ],
+  "obstacles": [
+    {
+      "ref": "BAT",
+      "lo": [
+        3200,
+        2000,
+        1200
+      ],
+      "hi": [
+        22200,
+        30000,
+        8300
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "CAM",
+      "lo": [
+        23500,
+        26500,
+        3300
+      ],
+      "hi": [
+        44500,
+        39000,
+        9450
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "LTE",
+      "lo": [
+        24900,
+        2100,
+        3200
+      ],
+      "hi": [
+        42800,
+        18100,
+        5950
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "SUP",
+      "lo": [
+        25250,
+        21600,
+        3200
+      ],
+      "hi": [
+        28350,
+        25200,
+        4800
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "BATCONN",
+      "lo": [
+        36000,
+        22050,
+        3200
+      ],
+      "hi": [
+        41700,
+        25450,
+        4700
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "BOOTCAP",
+      "lo": [
+        20400,
+        32200,
+        3200
+      ],
+      "hi": [
+        21400,
+        33600,
+        4200
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "ADC_R19",
+      "lo": [
+        31275,
+        21575,
+        3200
+      ],
+      "hi": [
+        31825,
+        22625,
+        3800
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "ADC_R20",
+      "lo": [
+        30675,
+        23475,
+        3200
+      ],
+      "hi": [
+        31725,
+        24025,
+        3800
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "ADC_C23",
+      "lo": [
+        29975,
+        24625,
+        3200
+      ],
+      "hi": [
+        31025,
+        25175,
+        4200
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "CONVERTER_C9",
+      "lo": [
+        42350,
+        21500,
+        3200
+      ],
+      "hi": [
+        44150,
+        22500,
+        4600
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "CONVERTER_C10",
+      "lo": [
+        42350,
+        23100,
+        3200
+      ],
+      "hi": [
+        44150,
+        24100,
+        4600
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "CONVERTER_C11",
+      "lo": [
+        42350,
+        24700,
+        3200
+      ],
+      "hi": [
+        44150,
+        25700,
+        4600
+      ],
+      "type": "coarse interface envelope"
+    },
+    {
+      "ref": "SPK_CANDIDATE",
+      "lo": [
+        5100,
+        31000,
+        3200
+      ],
+      "hi": [
+        18100,
+        39000,
+        7200
+      ],
+      "type": "13x8x4 provisional mounting envelope"
+    },
+    {
+      "ref": "BATTERY_FPC_CORRIDOR",
+      "lo": [
+        22200,
+        21250,
+        3650
+      ],
+      "hi": [
+        38850,
+        26250,
+        8450
+      ],
+      "type": "conservative rectangular corridor; contains curved flex/carrier"
+    }
+  ],
+  "cases": [
+    {
+      "clearance_each_side_mm": 0.0,
+      "grid_cells": 8064,
+      "free_components": 1,
+      "total_model_free_cm3": 4.108817875,
+      "largest_component_cm3": 4.108817875,
+      "lateral_probe_point_mm": [
+        19.0,
+        34.0,
+        5.0
+      ],
+      "lateral_probe_is_free": true,
+      "lateral_probe_component_cm3": 4.108817875,
+      "lateral_component_at_least_catalog_2cc": true,
+      "disclaimer": "Clearance inflation is a geometry sensitivity, not a wall design or guaranteed acoustic duct diameter."
+    },
+    {
+      "clearance_each_side_mm": 0.25,
+      "grid_cells": 6300,
+      "free_components": 1,
+      "total_model_free_cm3": 2.770233125,
+      "largest_component_cm3": 2.770233125,
+      "lateral_probe_point_mm": [
+        19.0,
+        34.0,
+        5.0
+      ],
+      "lateral_probe_is_free": true,
+      "lateral_probe_component_cm3": 2.770233125,
+      "lateral_component_at_least_catalog_2cc": true,
+      "disclaimer": "Clearance inflation is a geometry sensitivity, not a wall design or guaranteed acoustic duct diameter."
+    },
+    {
+      "clearance_each_side_mm": 0.5,
+      "grid_cells": 5000,
+      "free_components": 2,
+      "total_model_free_cm3": 1.860606625,
+      "largest_component_cm3": 1.302580375,
+      "lateral_probe_point_mm": [
+        19.0,
+        34.0,
+        5.0
+      ],
+      "lateral_probe_is_free": true,
+      "lateral_probe_component_cm3": 0.55802625,
+      "lateral_component_at_least_catalog_2cc": false,
+      "disclaimer": "Clearance inflation is a geometry sensitivity, not a wall design or guaranteed acoustic duct diameter."
+    },
+    {
+      "clearance_each_side_mm": 0.75,
+      "grid_cells": 4800,
+      "free_components": 2,
+      "total_model_free_cm3": 1.233974875,
+      "largest_component_cm3": 0.909204875,
+      "lateral_probe_point_mm": [
+        19.0,
+        34.0,
+        5.0
+      ],
+      "lateral_probe_is_free": true,
+      "lateral_probe_component_cm3": 0.32477,
+      "lateral_component_at_least_catalog_2cc": false,
+      "disclaimer": "Clearance inflation is a geometry sensitivity, not a wall design or guaranteed acoustic duct diameter."
+    }
+  ],
+  "source_port_definition": "Free lateral point beside proposed speaker. No source proves connection from the actual speaker rear vent to this point.",
+  "rounded_case_corners_included": false,
+  "complete_electrical_BOM_included": false,
+  "speaker_rear_outlet_located": false,
+  "sealed_cavity_designed": false,
+  "mounts_and_walls_designed": false,
+  "acoustic_response_simulated": false,
+  "physical_test": false,
+  "full_fit_proven": false,
+  "limitations": [
+    "Free air between components is not automatically a sealed acoustic chamber.",
+    "Existing coarse component locations differ from the latest joint XY study; do not overlay them as one design.",
+    "Unknown/missing component heights, all final wiring, antenna keepouts, adhesives, seals, fasteners and thermal needs are omitted.",
+    "A conservative bounding box replaces the curved battery flex corridor; this may block a route the true flex leaves open.",
+    "Rectangular interior overestimates rounded-corner space; obstacle/clearance choices also remove real space. Reported volumes are exact only for the declared rectangle model.",
+    "The proposed speaker block touches PCB top at3.2mm. A detailed rear vent and mounting drawing is needed to connect it to a chamber."
+  ]
+}

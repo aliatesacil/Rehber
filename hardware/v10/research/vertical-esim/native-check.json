@@ -1,0 +1,79 @@
+{
+  "status": "PASS_ORIGINAL297_COMPONENTS_AND_PIN_NODES_PARTITIONED_WITH_MATCHED_STATIC_PORTS",
+  "original_main_refs": 297,
+  "host_and_card_refs": [
+    291,
+    8
+  ],
+  "system_refs_with_health45_camera65": 409,
+  "original_pad_UUIDs_preserved_once": 1466,
+  "two_new_ports_add16pad_UUIDs": 16,
+  "main794_copper_items_and_all_unmigrated_raw_objects_preserved": true,
+  "all_original_component_values_fields_FPIDs_pin_nets_functions_unchanged": true,
+  "interface_same_pin_same_net_verified": {
+    "1": "SIM_1V8",
+    "2": "GND",
+    "3": "ESIM_CLK",
+    "4": "GND",
+    "5": "ESIM_IO",
+    "6": "GND",
+    "7": "ESIM_RST",
+    "8": "GND"
+  },
+  "native": {
+    "host": {
+      "refs": 291,
+      "ERC": {
+        "warning": 4
+      },
+      "DRC": 352,
+      "DRC_types": {
+        "items_not_allowed": 199,
+        "track_dangling": 5,
+        "clearance": 65,
+        "shorting_items": 15,
+        "courtyards_overlap": 27,
+        "copper_edge_clearance": 15,
+        "silk_over_copper": 9,
+        "solder_mask_bridge": 16,
+        "silk_overlap": 1
+      },
+      "schematic_parity": 0,
+      "unrouted_edges": 720
+    },
+    "card": {
+      "refs": 8,
+      "ERC": {},
+      "DRC": 0,
+      "DRC_types": {},
+      "schematic_parity": 0,
+      "unrouted_edges": 0
+    }
+  },
+  "card_routing_complete_by_native_DRC_and_ratsnest": true,
+  "canonical_native_host_geometry_SHA256": "03c5b2c2852e058811fb7dbc24eff0304435d7be64ea6407bdce0eb9adbf4704",
+  "canonical_native_card_geometry_SHA256": "ba3dd870ce6f51fe67d64f856a8a978851acf06dd114ebadb2e35fdd86ca1711",
+  "host_new_port_wiring_NOT_routed": true,
+  "old_main_slab_motion_interferences_NOT_resolved": true,
+  "no_live_network_operator_or_functional_device_proof": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_vertical_esim.py": "176a7801157bfd9af4b028bd26721c95067e06c55cfb8e91ee81371fe5dc7a62",
+    "scripts/vertical_esim_fingerprint.py": "6f89b032ecf0375550959a6bf506e41a9ea9d9adb363c2542f0f0121c7d91f92",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "hardware/v10/research/vertical-esim/build-check.json": "a6b43c09a310ab04a4223e3a02c03730eef851ad52980dedb30a1a7b0aae7246",
+    "hardware/v10/research/main-camera-reservation/rehber-v39-camera-motion-reservation.kicad_pcb": "44c22c482243afc09413dba8224f3d7afe58d3e7dd33d99b7c103eaf0491f600",
+    "hardware/v10/research/vertical-esim/host/rehber-v41-esim-host.kicad_pcb": "2840029b7a111a9b38cf402c24de856917defb04d357befd4a52483f5baab107",
+    "hardware/v10/research/vertical-esim/card/rehber-vertical-esim.kicad_pcb": "bd78c14b9acac55defba9340a81435dc5b1b03e5f75c547908344eeba2ac17a3",
+    "hardware/v10/research/main-camera-reservation/netlist.xml": "dbca0b44643f2b70fec0586bc3bedd37c2d0fa40f0e570c0282e00ca611fa02b",
+    "hardware/v10/research/main-camera-reservation/erc.json": "4cff0dfc6702239a719f60600b7a8558e58adc599e954115ad036ccf20c8b988",
+    "hardware/v10/research/main-camera-reservation/drc.json": "00a9cc73b039b67abf530019314ba324fc7f646072c32a4415604ede7bac6761",
+    "hardware/v10/research/vertical-esim/host/netlist.xml": "24b09f61f53eba42757a9c310e42e836a054c7849d7fda47b1b9c38a665cd4c0",
+    "hardware/v10/research/vertical-esim/host/erc.json": "d01b826d6c5a43f78847559e6d6b449f606421b23edca6db8dff77bc937cca87",
+    "hardware/v10/research/vertical-esim/host/drc.json": "511312d728a49d10c17399011b43fa1af5c55eb13996fa72e3d5c64f54b8148b",
+    "hardware/v10/research/vertical-esim/card/netlist.xml": "768ccfdcb1b4c5c5b910b8a40a2e66b417a08e5aee6f15b6280d3e312e07fa6a",
+    "hardware/v10/research/vertical-esim/card/erc.json": "2de9b25bb4c335b3825b189d2cbe9e986c798dacac668a8cc9062f3b9d1a24fb",
+    "hardware/v10/research/vertical-esim/card/drc.json": "5b0d549fa77aaa8c9270f53f42e2827ab0c802ff97418dce04007d89bde39a3f"
+  }
+}

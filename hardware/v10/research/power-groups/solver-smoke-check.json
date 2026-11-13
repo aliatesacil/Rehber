@@ -1,0 +1,18 @@
+{
+  "scope": "Small independent fixture: mandatory region, optional omission and opposite-face conflict;not full-board feasibility",
+  "cases": [
+    {
+      "opposite_face_blocked": false,
+      "expected_status": "OPTIMAL",
+      "actual_status": "OPTIMAL",
+      "mandatory_presence_and_region_checked": true
+    },
+    {
+      "opposite_face_blocked": true,
+      "expected_status": "INFEASIBLE",
+      "actual_status": "INFEASIBLE",
+      "mandatory_presence_and_region_checked": false
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,60 @@
+
+/home/garipadam/Desktop/tübitak/release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42003be0 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh>:
+42003be0:	004136        	entry	a1, 32
+42003be3:	32a8      	l32i.n	a10, a2, 12
+42003be5:	207220        	or	a7, a2, a2
+42003be8:	743030        	extui	a3, a3, 0, 8
+42003beb:	744040        	extui	a4, a4, 0, 8
+42003bee:	ffeaa5        	call8	42003a98 <_ZNK10rehber_v1113Esp32NrfBoard5ownedEv$isra$0>
+42003bf1:	4abc      	beqz.n	a10, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003bf3:	100222        	l8ui	a2, a2, 16
+42003bf6:	f2ac      	beqz.n	a2, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003bf8:	05c326        	beqi	a3, 32, 42003c01 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x21>
+42003bfb:	8bc382        	addi	a8, a3, -117
+42003bfe:	027856        	bnez	a8, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003c01:	27a8      	l32i.n	a10, a7, 8
+42003c03:	03bd      	mov.n	a11, a3
+42003c05:	0a88      	l32i.n	a8, a10, 0
+42003c07:	102882        	l32i	a8, a8, 64
+42003c0a:	0008e0        	callx8	a8
+42003c0d:	27a8      	l32i.n	a10, a7, 8
+42003c0f:	04bd      	mov.n	a11, a4
+42003c11:	0a88      	l32i.n	a8, a10, 0
+42003c13:	2888      	l32i.n	a8, a8, 8
+42003c15:	0008e0        	callx8	a8
+42003c18:	0a9d      	mov.n	a9, a10
+42003c1a:	27a8      	l32i.n	a10, a7, 8
+42003c1c:	0a88      	l32i.n	a8, a10, 0
+42003c1e:	112882        	l32i	a8, a8, 68
+42003c21:	081926        	beqi	a9, 1, 42003c2d <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x4d>
+42003c24:	1b0c      	movi.n	a11, 1
+42003c26:	0008e0        	callx8	a8
+42003c29:	020c      	movi.n	a2, 0
+42003c2b:	f01d      	retw.n
+42003c2d:	0b0c      	movi.n	a11, 0
+42003c2f:	0008e0        	callx8	a8
+42003c32:	ff3a56        	bnez	a10, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003c35:	27a8      	l32i.n	a10, a7, 8
+42003c37:	1d0c      	movi.n	a13, 1
+42003c39:	0a88      	l32i.n	a8, a10, 0
+42003c3b:	1c0c      	movi.n	a12, 1
+42003c3d:	132882        	l32i	a8, a8, 76
+42003c40:	03bd      	mov.n	a11, a3
+42003c42:	0008e0        	callx8	a8
+42003c45:	e01a66        	bnei	a10, 1, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003c48:	27a8      	l32i.n	a10, a7, 8
+42003c4a:	0a88      	l32i.n	a8, a10, 0
+42003c4c:	7888      	l32i.n	a8, a8, 28
+42003c4e:	0008e0        	callx8	a8
+42003c51:	fd4a96        	bltz	a10, 42003c29 <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x49>
+42003c54:	0045a2        	s8i	a10, a5, 0
+42003c57:	fff406        	j	42003c2b <_ZN10rehber_v1113Esp32NrfBoard12readRegisterEhhRh+0x4b>

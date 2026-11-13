@@ -1,0 +1,191 @@
+{
+  "status": "PASS_PLACEMENT_ONLY_WITH_ROUTING_AND_REFILL_FINDINGS_OPEN",
+  "refs": 291,
+  "relocated_0R_refs": [
+    "R920",
+    "R921",
+    "R922"
+  ],
+  "original_copper_items_preserved": 794,
+  "original_1454_pad_UUIDs_and_pin_contracts_retained": true,
+  "all_other_pad_geometry_unchanged": true,
+  "rules_and_netclasses_unchanged": true,
+  "placement_new_DRC_on_selected_parts": 0,
+  "native_ERC_errors_warnings": [
+    0,
+    4
+  ],
+  "native_DRC": 352,
+  "schematic_parity": 0,
+  "cached_source_ratsnest_edges": 720,
+  "proper_refill_ratsnest_edges": 724,
+  "placement_connectivity_comparison": {
+    "old": "/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/vertical-esim/host/rehber-v41-esim-host.kicad_pcb",
+    "new": "/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_pcb",
+    "common_pad_UUIDs": 1454,
+    "old_common_pad_component_splits": [],
+    "old_common_pad_component_merges": []
+  },
+  "refill_discovered_existing_GND_splits": {
+    "old": "/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/vertical-esim/host/rehber-v41-esim-host.kicad_pcb",
+    "new": "/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/sim-host-routing/host/refilled-before-routing.kicad_pcb",
+    "common_pad_UUIDs": 1454,
+    "old_common_pad_component_splits": [
+      [
+        [
+          [
+            "C13",
+            "2",
+            "GND"
+          ],
+          [
+            "C14",
+            "2",
+            "GND"
+          ],
+          [
+            "C18",
+            "2",
+            "GND"
+          ]
+        ],
+        [
+          [
+            "C17",
+            "2",
+            "GND"
+          ],
+          [
+            "C501",
+            "2",
+            "GND"
+          ],
+          [
+            "C502",
+            "2",
+            "GND"
+          ],
+          [
+            "C903",
+            "2",
+            "GND"
+          ],
+          [
+            "C904",
+            "2",
+            "GND"
+          ],
+          [
+            "C934",
+            "2",
+            "GND"
+          ],
+          [
+            "C935",
+            "2",
+            "GND"
+          ],
+          [
+            "R12",
+            "2",
+            "GND"
+          ],
+          [
+            "U501",
+            "2",
+            "GND"
+          ],
+          [
+            "U501",
+            "5",
+            "GND"
+          ],
+          [
+            "U901",
+            "105",
+            "GND"
+          ],
+          [
+            "U901",
+            "106",
+            "GND"
+          ],
+          [
+            "U901",
+            "107",
+            "GND"
+          ],
+          [
+            "U901",
+            "108",
+            "GND"
+          ],
+          [
+            "U901",
+            "109",
+            "GND"
+          ],
+          [
+            "U901",
+            "110",
+            "GND"
+          ],
+          [
+            "U901",
+            "111",
+            "GND"
+          ],
+          [
+            "U901",
+            "112",
+            "GND"
+          ],
+          [
+            "U901",
+            "113",
+            "GND"
+          ]
+        ],
+        [
+          [
+            "U3",
+            "4",
+            "GND"
+          ]
+        ]
+      ]
+    ],
+    "old_common_pad_component_merges": []
+  },
+  "canonical_native_geometry_sha256": "1484f8e0d187a1de0ff4df13dc944c1887f8998fd15d9ced4ad214730274de79",
+  "height_screen": {
+    "candidate_MPN": "ERJ1GN0R00C_NOT_BOM_approved",
+    "source_body_max_L_W_T_mm": [
+      0.63,
+      0.33,
+      0.26
+    ],
+    "assumed_solder_standoff_mm": 0.05,
+    "mounted_height_screen_mm": 0.31,
+    "host_B_lowest_project_Z_mm": 1.96,
+    "candidate_low_Z_mm": 1.65,
+    "retained_case_floor_top_mm": 1.0,
+    "nominal_floor_gap_mm": 0.65,
+    "requires_actual_part_land_pattern_solder_tolerance_qualification": true,
+    "physical_collision_or_full_fit_proof": false
+  },
+  "routing_attempts_NOT_accepted": true,
+  "old_plane_cache_NOT_manufacturing_approved": true,
+  "main_v41_remains_default_review": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_sim_series_placement.py": "9a770af84578b57ee0eb846f06e9e49ea3ff76499e071ffef5eaf63436c4c2c7",
+    "scripts/build_sim_host_routing.py": "c0a5040a834c80301f7bfed930d3849622e11f692a599ff356e58b7d9da70a9e",
+    "scripts/audit_wider_modem_connectivity.py": "5be878fb3324533b194d087520ba65e7d272a804433b7e4ca7bc1eac953a156e",
+    "scripts/vertical_esim_fingerprint.py": "6f89b032ecf0375550959a6bf506e41a9ea9d9adb363c2542f0f0121c7d91f92",
+    "hardware/v10/research/vertical-esim/host/rehber-v41-esim-host.kicad_pcb": "2840029b7a111a9b38cf402c24de856917defb04d357befd4a52483f5baab107",
+    "hardware/v10/research/sim-host-routing/host/rehber-v42-sim-host.kicad_pcb": "d73e928c466009e0012d893abc02d47c010dd5517766008de0d9ca161f9b17b4",
+    "hardware/v10/research/sim-host-routing/host/refilled-before-routing.kicad_pcb": "92cdd063eebc896b0cd3e8e10e5894053525b1b262a773b9ce43d062b1b64b5d"
+  }
+}

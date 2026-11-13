@@ -1,0 +1,234 @@
+{
+  "model_checks": {
+    "physical_parts": 238,
+    "placement_entries": 185,
+    "retained_entries_checked": 110,
+    "retained_fixed_reservations": 6,
+    "retained_exclusions": 4,
+    "new_or_released_option_checks": 588,
+    "all_entry_options_checked": 1142,
+    "native_pad_net_checks": 7760,
+    "native_functional_pin_checks": 624,
+    "internal_reservation_pair_checks": 8052,
+    "functional_proximity_rules": 50,
+    "separation_rules": 7,
+    "cross_face_proximity_rules": 2,
+    "solver_oracle_cases": 48,
+    "complete_part_coverage": true,
+    "native_camera_connector_corrected": true,
+    "previous_candidates_preserved": true,
+    "physical_test": false,
+    "complete_height_audit": false,
+    "antennas_and_full_cable_paths_reserved": false,
+    "full_fit_proven": false
+  },
+  "controls_checks": {
+    "components": 238,
+    "changed_native_refs": [
+      "SW202"
+    ],
+    "unchanged_native_refs": 237,
+    "stop_old_xy_mm": [
+      43,
+      22.9
+    ],
+    "stop_new_xy_mm": [
+      25,
+      19
+    ],
+    "window_unchanged": true,
+    "body_unchanged_mm": [
+      47,
+      41,
+      9.85
+    ],
+    "straps_unchanged": true,
+    "controls_axes_match": true,
+    "model_geometry_changed_only_stop_region": true,
+    "mesh": {
+      "base": {
+        "volume_mm3": 3213.1937943300745,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            47.0,
+            41.0,
+            8.85
+          ]
+        ],
+        "connected_solids": 1
+      },
+      "lid": {
+        "volume_mm3": 1625.890637994634,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            -4.75
+          ],
+          [
+            47.0,
+            41.0,
+            1.0
+          ]
+        ],
+        "connected_solids": 1
+      },
+      "board": {
+        "volume_mm3": 585.6,
+        "bounds_mm": [
+          [
+            2.0,
+            2.0,
+            2.6
+          ],
+          [
+            45.0,
+            39.0,
+            3.2
+          ]
+        ],
+        "connected_solids": 1
+      },
+      "caps": {
+        "volume_mm3": 23.524275395999982,
+        "bounds_mm": [
+          [
+            17.5,
+            16.5,
+            9.25
+          ],
+          [
+            27.5,
+            38.75,
+            9.85
+          ]
+        ],
+        "connected_solids": 2
+      },
+      "guides": {
+        "volume_mm3": 54.88635056583339,
+        "bounds_mm": [
+          [
+            18.5,
+            17.5,
+            4.1
+          ],
+          [
+            28.2,
+            39.45,
+            9.05
+          ]
+        ],
+        "connected_solids": 2
+      },
+      "supports": {
+        "volume_mm3": 22.583342976000015,
+        "bounds_mm": [
+          [
+            18.5,
+            17.5,
+            1.0
+          ],
+          [
+            26.5,
+            37.75,
+            2.6
+          ]
+        ],
+        "connected_solids": 2
+      }
+    },
+    "empty_CSG_queries": [
+      "caps_vs_window",
+      "caps_vs_lid",
+      "guides_vs_board",
+      "supports_vs_board",
+      "guides_vs_battery",
+      "supports_vs_battery",
+      "guides_vs_window",
+      "guide_bores_clear"
+    ],
+    "full_fit_proven": false,
+    "physical_test": false,
+    "actuator_return_and_retention_qualified": false,
+    "mesh_runtime": "trimesh 5.1.1"
+  },
+  "prior_source_hashes_verified": {
+    "resistor-array-candidate": 90,
+    "nrf9151-core": 41,
+    "nrf9151-sequenced": 57,
+    "nrf9151-radio": 72,
+    "nrf9151-mainboard": 105
+  },
+  "old_stop_full_search": "INFEASIBLE",
+  "new_stop_full_search": "UNKNOWN",
+  "new_stop_search_wall_seconds": 120.087786304,
+  "independent_three_entry_proof": true,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "firmware_application_integrated": false,
+  "production_ready": false,
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-placement/all-required.json": "38adc1af22bb5773d346103ee087bb8e39fc67a14de662a9e86913b7bb6233e8",
+    "hardware/v10/research/nrf9151-placement/design-notes.txt": "477de1a051b5f67d4e81a4220627aeb529166c3b4e053f8b8d70fbc0c0f6becd",
+    "hardware/v10/research/nrf9151-placement/initial-hint.json": "56c20bc303ab4fa94121dd52e11d470792aba67ff0d98dbc7cbde5fbbee7be3a",
+    "hardware/v10/research/nrf9151-placement/preview/controls-comparison.png": "767225f219fde948edea3f3ea576fde5d0d34decce5bba8d3143962707638ae5",
+    "hardware/v10/research/nrf9151-placement/preview/controls-comparison.svg": "fd9d6c87bbea622fc1021eeab20c20f67610f6747b57a2b2ddc0742df5d4695b",
+    "hardware/v10/research/nrf9151-placement/problem.json": "1c385af4f9168cf4f7cc83f2fe23d3b9746d26d953008bf961e4f57041cfcc7f",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/all-required.json": "2bd49ccc4aa0c515fad90c0311373110f7fed2c2a3384b2606b3cc01bd6c360b",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/fp-lib-table": "525fbeb98a4fdcd2dfa97f13c8745ce2a40dd160602548eca53fa94aa0f13129",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/initial-hint.json": "defa9d8b00be2a56a7aeb2da3f9ae2d881d58955c14957e8b3447813a96b3d1a",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/problem.json": "e4d976c47e854c44d1b2a03db68bf4d5dac60c47846c9e417bef54dd795df618",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pcb": "d96bfce3050978dea971ed08fb4ea37da9a813cae345f43c12ab91e106702539",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/rehber-nrf-controls-review.kicad_pro": "02209e132d0e531e98bb67fec1fce508d339fe07138c0061df7b3602e40732b7",
+    "hardware/v10/research/nrf9151-placement/relocated-stop/reports/controls-check.json": "26718d9e53ab2d40fa0ee94d9731c514335bd9212351b8957c9098bd60c8b290",
+    "hardware/v10/research/nrf9151-placement/reports/camera-radio-relaxation.json": "c8fc42afc29441563710418c5ca413bc6926592dbf5c1877320f3e513639d8bc",
+    "hardware/v10/research/nrf9151-placement/reports/control-relaxations.json": "29c40d7327ac1f172a368d9666dcd11a1506ce3dacbfbe96d0f57dd151c6e50c",
+    "hardware/v10/research/nrf9151-placement/reports/diagnostic-relaxations.json": "09e3e0d4cfa9650e8f9c76c624eac8ea1283493fd74a40771c719aa9f2a617fe",
+    "hardware/v10/research/nrf9151-placement/reports/face-capacity.json": "abb72977bff9b136164e4e3d9ef11b99c949ac219f18953b5e163373627bd27a",
+    "hardware/v10/research/nrf9151-placement/reports/inherited-native-discrepancies.json": "7d398b59599c7f5e82df0f5176bbcf76c0f3cc33d78ad3533d4e27a167d5d9d3",
+    "hardware/v10/research/nrf9151-placement/reports/model-check.json": "b9b595673bcc5c884e0bd3715181654b9c8345cba087bf50300b38f0482505d4",
+    "hardware/v10/research/nrf9151-placement/reports/necessary-subsets.json": "92df10922815809e98e6a22686f744dc837f0ecdf7de183ee06881456816bec2",
+    "hardware/v10/research/nrf9151-placement/reports/previous-completion-audit.json": "bc71201ab1c0dca2386639b5f38cf5dff54bdfb5b8d05d1adddbdb64d2b548ee",
+    "hardware/v10/research/nrf9151-placement/reports/solver-oracle.json": "040a00e4d31036547e571b09feec675a41f8e351f3d63505ea51b6e3d0b48b38",
+    "hardware/v10/research/nrf9151-placement/reports/stop-conflict-proof.json": "ed06fafb2c861ee2eabd7017be64990c995931ddc27819f670b5e6b50df03930",
+    "hardware/v10/research/nrf9151-placement/reports/superseded-camera-proxy/all-required.json": "d53f26806f6ff4709990e38a16776e8c7149e8d5ee527036105ab4f0ae2e28f5",
+    "hardware/v10/research/nrf9151-placement/reports/superseded-camera-proxy/initial-hint.json": "de3342910ec425522ff616b3ac0bb9aa998cb8cec6c68d98d5d646bb8b4a19c8",
+    "hardware/v10/research/nrf9151-placement/reports/superseded-camera-proxy/model-check.json": "b87b963959e79fd7f1a593ec1e49622909759c8b1890876577f820ce68fe6e32",
+    "hardware/v10/research/nrf9151-placement/reports/superseded-camera-proxy/problem.json": "5da7120aed72d74a00dce83fc9e27680e10812315fb0bc7e9e670e989ff46fbf",
+    "hardware/v10/research/nrf9151-placement/reports/superseded-camera-proxy/reason.json": "bdb0e2deb377e561371de8fed48592477870e381c345ea643c94f52e4b6a1931",
+    "hardware/v10/research/nrf9151-placement/reports/visual-review.json": "73ed9960438006895d2195adf7dac8b5c46ca9e9a4e38c91ac90774c3e99953e",
+    "hardware/v10/research/nrf9151-placement/sources/provenance.json": "64823c166d095b314b79713a5b45a2644465a1e41c2ac512ce5b27c472cf50cd",
+    "mechanical/v11/nrf9151-controls/base.stl": "14292598a1d44cd832d786293c22d8f14400ac6c88c0afb8d38aa9bcd1430cd2",
+    "mechanical/v11/nrf9151-controls/board.stl": "2195fa15d1d8c3feaf8dd985719f9ab7b10f87de27151a006ccf688a4b59843a",
+    "mechanical/v11/nrf9151-controls/caps.stl": "538f5996e9676ffbbd5b935ddf817573b0705582b6b0b54e45a8b3d0eb093bf0",
+    "mechanical/v11/nrf9151-controls/guides.stl": "743711e265f8e41bc76f7fe96aa3238c66f28b8900477f589e3ecdad7eff0b60",
+    "mechanical/v11/nrf9151-controls/interface.json": "09ce32f8c4438c457f838dc4c3788d10eecb452fe7acb07fe61fce1883512add",
+    "mechanical/v11/nrf9151-controls/lid.stl": "c5bdf5d4c3a826842d45e4d8d1c7ca634054a218f9a0e8d393da54f0d88bd0d1",
+    "mechanical/v11/nrf9151-controls/rehber_controls.scad": "155cb44fe4f458d886d5888b3244284e8fd96f1277c455ad0dff89596ff8b0c5",
+    "mechanical/v11/nrf9151-controls/supports.stl": "62d997e03be68fcd29ef768ee929a442c3b716bbb80480da0c93d4800d3fa9e1",
+    "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+    "scripts/build_v11_nrf9151_stop.py": "6e40d973ec3a199e2f600d85c375f16c4352c92ae177ff5c2f6cc2b8b301b10e",
+    "scripts/check_v11_nrf9151_placement.py": "8cb4a7413d6bd16840500388a6fdef761aada52746e8623baf7f07bd1795f49b",
+    "scripts/check_v11_nrf9151_placement_package.py": "ec614814533faae3b919be173777d21b01852c88e8b2c579f36369ef61603c4c",
+    "scripts/check_v11_nrf9151_stop.py": "c7571954359fb6d675be5264d29be7427c721550902be04d40e00935a790f9be",
+    "scripts/nrf_placement_audit.py": "8cd3d3cedd8446be8e54c3e8065bd8d5933209d974eebddf6c27ad6ea04492b7",
+    "scripts/nrf_placement_solver.py": "c8e7ca1f2244da4c45a3be16d9538f78522810e7f11092801786aa46198ce286",
+    "scripts/placement_fixed_union.py": "f18f6c4f5e2cf12d654ce4b0e50ebc7c1e55e2167e2676d16d00d24fed90f835",
+    "scripts/placement_intervals.py": "3b20529b10c32fa5e342116a77c0f453617e8e844efbbc914ae691ed6acf0cad",
+    "scripts/placement_origins.py": "8450898ba231403bfb85fa2814e6e3a7c894ecc0ef0e7fd881e87cd0f7da711b",
+    "scripts/placement_symmetry.py": "79b76516e82fd8d2961b4169f972b7069fc4bc5a37af7b56e319e293c99bcf60",
+    "scripts/prepare_v11_nrf9151_placement.py": "71c09ae3954916d4508a3841fa9444ab0aadd3cdf1d04a05ef1f9351470c5776",
+    "scripts/preview_v11_nrf9151_stop.py": "d649dd1ccbe8b3ea3ec89cbdaae91789cc92a4cfa363258c73e09496b9dbd113",
+    "scripts/prove_v11_nrf_stop_conflict.py": "68234e5aec54597a32e2c97a330bee3f52cafdeae238d8b2f0ded8c11aa1d857",
+    "scripts/solve_v11_nrf9151_placement.py": "983ad12ac5114a75fd290359db327a8c2dede6a6302fdfd90041bf9973fbcf0c",
+    "scripts/solve_v11_nrf9151_stop.py": "e97664936fe3812b52209205434641901f986ab07401926177901469bb2fe83f",
+    "scripts/validate_v11_nrf9151_placement.py": "bbd062835699aadb1bc63fc646dec066b99575463fc43173cb44d032125900f8",
+    "tests/placement/nrf_constraints_oracle.py": "2a3d2068013475a7412484cefe401812127cda76b375e9afd63e20c9fb7f5858"
+  }
+}

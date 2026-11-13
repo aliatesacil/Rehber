@@ -1,0 +1,171 @@
+[
+  {
+    "ref": "U3",
+    "value": "SAM-M10Q-00B",
+    "lib": "RF_GPS:SAM-M10Q",
+    "footprint": "RF_GPS:ublox_SAM-M8Q",
+    "pins": {
+      "1": "GND",
+      "4": "GND",
+      "5": "GND",
+      "6": "GND",
+      "10": "GND",
+      "11": "GND",
+      "15": "GND",
+      "16": "GND",
+      "20": "GND",
+      "2": "GPS_3V3",
+      "17": "GPS_3V3",
+      "13": "GPS_TX",
+      "14": "GPS_RX"
+    },
+    "xy": [
+      25,
+      25
+    ],
+    "sch": [
+      210,
+      65
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "U4",
+    "value": "AP2112K-3.3TRG1",
+    "lib": "Regulator_Linear:AP2112K-3.3",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND",
+      "3": "GPS_EN",
+      "4": null,
+      "5": "GPS_3V3"
+    },
+    "xy": [
+      26.9,
+      6
+    ],
+    "sch": [
+      90,
+      55
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "J6",
+    "value": "To main J5: straight 1:1 cable",
+    "lib": "Connector:Conn_01x05_Pin",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND",
+      "3": "GPS_EN",
+      "4": "GPS_TX",
+      "5": "GPS_RX"
+    },
+    "xy": [
+      18,
+      46
+    ],
+    "sch": [
+      30,
+      50
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "R7",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "pins": {
+      "1": "GPS_EN",
+      "2": "GND"
+    },
+    "xy": [
+      10,
+      6
+    ],
+    "sch": [
+      40,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C7",
+    "value": "1uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "VBAT",
+      "2": "GND"
+    },
+    "xy": [
+      21,
+      6
+    ],
+    "sch": [
+      85,
+      110
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "C8",
+    "value": "1uF 10V X7R",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "GPS_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      34,
+      6
+    ],
+    "sch": [
+      130,
+      110
+    ],
+    "rotation": 90
+  },
+  {
+    "ref": "C9",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "GPS_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      15,
+      21
+    ],
+    "sch": [
+      175,
+      110
+    ],
+    "rotation": 0
+  },
+  {
+    "ref": "C10",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": {
+      "1": "GPS_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      26.9,
+      15
+    ],
+    "sch": [
+      220,
+      110
+    ],
+    "rotation": 0
+  }
+]

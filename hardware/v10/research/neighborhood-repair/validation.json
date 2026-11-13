@@ -1,0 +1,62 @@
+{
+  "runs": [
+    {
+      "name": "components",
+      "status_counts": {
+        "INFEASIBLE": 22
+      },
+      "retained_entries": 183,
+      "functional_rules_pass": 8,
+      "hard_pairs_pass": 3,
+      "overlaps": 65,
+      "overlap_area_mm2": 25.820026,
+      "positions_unchanged": true
+    },
+    {
+      "name": "neighbors300",
+      "status_counts": {
+        "INFEASIBLE": 11,
+        "INFEASIBLE_EMPTY_DOMAIN": 11
+      },
+      "retained_entries": 183,
+      "functional_rules_pass": 8,
+      "hard_pairs_pass": 3,
+      "overlaps": 65,
+      "overlap_area_mm2": 25.820026,
+      "positions_unchanged": true
+    }
+  ],
+  "full_CP_status": "UNKNOWN",
+  "full_CP_seconds": 50.841076751,
+  "oracle": {
+    "cases": 43,
+    "joint_grid_candidates": 38856,
+    "random_case_statuses": {
+      "OPTIMAL": 40
+    },
+    "exact_oracle_match": true,
+    "frozen_overlap_regression_pass": true,
+    "different_face_positive": true,
+    "coupled_face_negative": true,
+    "empty_domain_negative": true
+  },
+  "area_witness_pass": true,
+  "retained_required_independent_RC": 128,
+  "all_board_positions_unchanged": true,
+  "full_fit_proven": false,
+  "applied": false,
+  "physical_test": false,
+  "source_sha256": {
+    "hardware/v10/research/charger-flexible-bootstrap/whole-board-cp/problem.json": "ba42f26a14802882d023771d8f46176f6a564a7c01c8311af8d00c8a01ac6e44",
+    "scripts/verify_v11_neighborhoods.py": "92dcfa9850c616127b8a449e1aed6eb5913a953a8c6c32f4b539534195c18884",
+    "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+    "tests/placement/neighborhood_oracle.py": "93a8d812639ed74569b2f3ed8980a137b2877efac6fa9a7e288e5a96752f186a",
+    "hardware/v10/research/neighborhood-repair/seed.json": "77c09b641d31001c2ccd84568218d7a4e8a0e26f61182c1419b0284dea311df7",
+    "hardware/v10/research/neighborhood-repair/components.json": "633ac33fd1152d8a1eed1afee40772f906978f3b9e98dcf859c8c50315184737",
+    "hardware/v10/research/neighborhood-repair/neighbors300.json": "e5d4ae4e1a9f6184a2e8ff6ad9737f6521ceb23857e7dd91cf7a6fe489ad6478",
+    "hardware/v10/research/neighborhood-repair/all-required-cp.json": "365a5ca7c0f18227dfc1efcfde0f04000fe935426945ced5f3707940bde67d8e",
+    "hardware/v10/research/neighborhood-repair/area-screen.json": "54af8729c359eab434ee6fcc98d8f9e54490d8d00db57811754ccee8191f1891",
+    "hardware/v10/research/neighborhood-repair/oracle-check.json": "edf1b19ec2f57aa9c8134431a87dbf35719671824726462335a766b07b79f9ed",
+    "hardware/v10/research/neighborhood-repair/architecture-leads.json": "debfc5e7ef00b549631a6862e82e858d61b58bce4c48c20bb0cb402f2a0cc3f1"
+  }
+}

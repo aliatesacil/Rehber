@@ -1,0 +1,114 @@
+{
+  "problem_sha256": "d70bce1ebec1de23d9da0329b1fb51c9a838fa29c1113fa56dc5bb7780cad4e4",
+  "placements": [
+    {
+      "ref": "U201",
+      "x": 30000,
+      "y": 10300,
+      "option": 0
+    },
+    {
+      "ref": "Y201",
+      "x": 33300,
+      "y": 4000,
+      "option": 3
+    },
+    {
+      "ref": "L202",
+      "x": 35500,
+      "y": 8300,
+      "option": 2
+    },
+    {
+      "ref": "C212",
+      "x": 36854,
+      "y": 4540,
+      "option": 2
+    },
+    {
+      "ref": "C213",
+      "x": 31426,
+      "y": 6740,
+      "option": 2
+    },
+    {
+      "ref": "C302",
+      "x": 40263,
+      "y": 31425,
+      "option": 3
+    },
+    {
+      "ref": "C303",
+      "x": 42925,
+      "y": 26793,
+      "option": 3
+    }
+  ],
+  "scope": "Seven-part placement anchor; remaining full circuit unsolved",
+  "full_fit_proven": false,
+  "pair_checks": [
+    {
+      "from": "U201:54",
+      "to": "L202:1",
+      "net": "XTAL_P",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1356
+    },
+    {
+      "from": "L202:2",
+      "to": "Y201:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 3816
+    },
+    {
+      "from": "U201:53",
+      "to": "Y201:3",
+      "net": "XTAL_N",
+      "max_L1_um": 6000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 4900
+    },
+    {
+      "from": "Y201:1",
+      "to": "C212:1",
+      "net": "XTAL_DRIVE",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1385
+    },
+    {
+      "from": "Y201:3",
+      "to": "C213:1",
+      "net": "XTAL_N",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1384
+    },
+    {
+      "from": "U301:J4",
+      "to": "C302:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 1500,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1132
+    },
+    {
+      "from": "U301:B1",
+      "to": "C303:1",
+      "net": "GNSS_3V3",
+      "max_L1_um": 2000,
+      "same_face": true,
+      "numeric_limit_is_project_assumption": true,
+      "actual_L1_um": 1162
+    }
+  ]
+}

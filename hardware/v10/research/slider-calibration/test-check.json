@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SYNTHETIC_ABSOLUTE_SLIDER_CALIBRATION_COMPONENT",
+  "tests": {
+    "synthetic_scenarios": 2119,
+    "physical_calibration_data_used": false,
+    "physical_test": false
+  },
+  "ASan": true,
+  "UBSan": true,
+  "LSan": false,
+  "shuffled_interpolation_cases": 2002,
+  "physical_calibration_table_shipped": false,
+  "hardware_error_bound_verified": false,
+  "supplied_physicalVerified_is_caller_assertion_not_proof": true,
+  "actual_firmware_target_changed": false,
+  "calibrated_provider_bound": false,
+  "ARM_component_object_only": true,
+  "ARM_size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1768\t      0\t      0\t   1768\t    6e8\t/home/garipadam/Desktop/t\u00fcbitak/hardware/v10/research/slider-calibration/slider-calibration.o\n",
+  "ARM_object_SHA256": "3b1a6b0f82a5251e6f25941a6ea7a063aeec38194d676745e1610eb1da3415c1",
+  "no_heap_allocator_dependencies": true,
+  "libm_required_at_final_link": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_slider_calibration.py": "944e117070b6109436b326aa7ed13f83787282901015198702250d98fb61621f",
+    "firmware/sensors/SliderCalibration.h": "9c94ebc5aebb3fb23349b2987042176ca13b1f675ce23bd50ad6e70edd14e094",
+    "firmware/sensors/Tmag3001Pair.h": "4e86e6eb07f8d980515f21b04ed9f1f4caf5d17e5f445352b2b5a030e5e8d673",
+    "tests/slider_calibration_test.cpp": "6631c43f59b9f4331ac2c30e4542f3da4cb8e1b31988c97a083507793fa9bf15"
+  }
+}

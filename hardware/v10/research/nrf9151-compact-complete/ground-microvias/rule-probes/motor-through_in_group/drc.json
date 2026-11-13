@@ -1,0 +1,56 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T23:52:12+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "probe.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.85,
+                        "y": 20.95
+                    },
+                    "uuid": "31c16ca9-f486-4fe8-9ea0-099e43b655f9"
+                }
+            ],
+            "severity": "error",
+            "type": "annular_width"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.85,
+                        "y": 20.95
+                    },
+                    "uuid": "31c16ca9-f486-4fe8-9ea0-099e43b655f9"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Via diameter (board setup constraints min diameter 0.4000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.85,
+                        "y": 20.95
+                    },
+                    "uuid": "31c16ca9-f486-4fe8-9ea0-099e43b655f9"
+                }
+            ],
+            "severity": "error",
+            "type": "via_diameter"
+        }
+    ]
+}

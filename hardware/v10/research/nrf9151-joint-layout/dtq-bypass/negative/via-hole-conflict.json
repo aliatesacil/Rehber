@@ -1,0 +1,156 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-10T04:39:58+0300",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "via-hole-conflict.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [NRF_GPIO_3V3] on F.Cu, length 0.4500 mm",
+                    "pos": {
+                        "x": 20.82,
+                        "y": 20.0
+                    },
+                    "uuid": "bf7dfa22-67fe-4a06-aa34-524391d28b0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [NRF_GPIO_3V3] on In1.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 20.82,
+                        "y": 19.15
+                    },
+                    "uuid": "de7ca9c1-f8bd-43fb-b953-bfa51599d56c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1055 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_GPIO_3V3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.65,
+                        "y": 20.0
+                    },
+                    "uuid": "88e08261-63f7-45c8-b7ce-c7c1977d50b3"
+                },
+                {
+                    "description": "Pad 6 [LNA_1V8] of U909 on F.Cu",
+                    "pos": {
+                        "x": 20.3,
+                        "y": 19.6
+                    },
+                    "uuid": "ac66997e-9ade-4992-a349-28a73cf14366"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_GPIO_3V3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.65,
+                        "y": 20.0
+                    },
+                    "uuid": "88e08261-63f7-45c8-b7ce-c7c1977d50b3"
+                },
+                {
+                    "description": "Zone [GND] on In1.Cu",
+                    "pos": {
+                        "x": 17.85,
+                        "y": 18.9
+                    },
+                    "uuid": "8ba12ced-d85e-4514-a162-d12a2a52a1cc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0305 mm)",
+            "items": [
+                {
+                    "description": "Micro Via [NRF_GPIO_3V3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.65,
+                        "y": 20.0
+                    },
+                    "uuid": "88e08261-63f7-45c8-b7ce-c7c1977d50b3"
+                },
+                {
+                    "description": "Zone [GND] on In1.Cu",
+                    "pos": {
+                        "x": 17.85,
+                        "y": 18.9
+                    },
+                    "uuid": "8ba12ced-d85e-4514-a162-d12a2a52a1cc"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1805 mm)",
+            "items": [
+                {
+                    "description": "Pad 4 [LNA_EN_1V8] of U909 on F.Cu",
+                    "pos": {
+                        "x": 20.3,
+                        "y": 20.4
+                    },
+                    "uuid": "53d77dcc-09cf-4b25-bd7c-1c6c0feb2461"
+                },
+                {
+                    "description": "Micro Via [NRF_GPIO_3V3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.65,
+                        "y": 20.0
+                    },
+                    "uuid": "88e08261-63f7-45c8-b7ce-c7c1977d50b3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1805 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [LNA_1V8] of U909 on F.Cu",
+                    "pos": {
+                        "x": 20.3,
+                        "y": 19.6
+                    },
+                    "uuid": "ac66997e-9ade-4992-a349-28a73cf14366"
+                },
+                {
+                    "description": "Micro Via [NRF_GPIO_3V3] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 20.65,
+                        "y": 20.0
+                    },
+                    "uuid": "88e08261-63f7-45c8-b7ce-c7c1977d50b3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

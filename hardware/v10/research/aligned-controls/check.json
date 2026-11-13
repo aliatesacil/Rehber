@@ -1,0 +1,344 @@
+{
+  "scope": "Two controls aligned in separate case/PCB candidate; full electronics and completed actuator not established",
+  "parts": 241,
+  "pin_net_matches": 779,
+  "other_native_refs_preserved": 239,
+  "changed_native_refs": [
+    "SW201",
+    "SW202"
+  ],
+  "source_board_mutated": false,
+  "centres_mm": {
+    "SW201": [
+      20,
+      36.25
+    ],
+    "SW202": [
+      43,
+      22.9
+    ]
+  },
+  "cap_hole_window_ligaments_mm": [
+    0.5,
+    0.6
+  ],
+  "guide_and_support_nominal_diameter_mm": 3,
+  "F_and_B_assembly_reserve_mm": 3.204,
+  "anchor_obstacle_checks_pass": true,
+  "mesh": {
+    "base": {
+      "volume_mm3": 3213.1937943300745,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          47.0,
+          41.0,
+          8.85
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "lid": {
+      "volume_mm3": 1625.8907658646187,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -4.75
+        ],
+        [
+          47.0,
+          41.0,
+          1.0
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "board": {
+      "volume_mm3": 585.6,
+      "bounds_mm": [
+        [
+          2.0,
+          2.0,
+          2.6
+        ],
+        [
+          45.0,
+          39.0,
+          3.2
+        ]
+      ],
+      "connected_solids": 1
+    },
+    "caps": {
+      "volume_mm3": 23.52427539599998,
+      "bounds_mm": [
+        [
+          17.5,
+          20.4,
+          9.25
+        ],
+        [
+          45.5,
+          38.75,
+          9.85
+        ]
+      ],
+      "connected_solids": 2
+    },
+    "guides": {
+      "volume_mm3": 54.88647843583332,
+      "bounds_mm": [
+        [
+          18.5,
+          21.4,
+          4.1
+        ],
+        [
+          46.2,
+          39.45,
+          9.05
+        ]
+      ],
+      "connected_solids": 2
+    },
+    "supports": {
+      "volume_mm3": 22.583342975999994,
+      "bounds_mm": [
+        [
+          18.5,
+          21.4,
+          1.0
+        ],
+        [
+          44.5,
+          37.75,
+          2.6
+        ]
+      ],
+      "connected_solids": 2
+    }
+  },
+  "empty_CSG_queries": [
+    "caps_vs_window",
+    "caps_vs_lid",
+    "guides_vs_board",
+    "supports_vs_board",
+    "guides_vs_battery",
+    "supports_vs_battery",
+    "guides_vs_window",
+    "guide_bores_clear"
+  ],
+  "current_staged_native_interferences": [
+    {
+      "control": "SW201",
+      "other_ref": "L203",
+      "side": "F.Cu",
+      "reservation": [
+        18.398,
+        34.373,
+        21.602,
+        38.127
+      ],
+      "other_courtyard": [
+        18.102000000000004,
+        37.50999999999999,
+        20.012,
+        38.5
+      ]
+    },
+    {
+      "control": "SW201",
+      "other_ref": "R601",
+      "side": "F.Cu",
+      "reservation": [
+        18.398,
+        34.373,
+        21.602,
+        38.127
+      ],
+      "other_courtyard": [
+        20.016000000000005,
+        37.50999999999999,
+        21.926000000000002,
+        38.5
+      ]
+    },
+    {
+      "control": "SW201",
+      "other_ref": "C503",
+      "side": "B.Cu",
+      "reservation": [
+        18.398,
+        34.648,
+        21.602,
+        37.852
+      ],
+      "other_courtyard": [
+        21.215999999999994,
+        32.81,
+        22.186000000000007,
+        34.68000000000001
+      ]
+    },
+    {
+      "control": "SW201",
+      "other_ref": "Q602",
+      "side": "B.Cu",
+      "reservation": [
+        18.398,
+        34.648,
+        21.602,
+        37.852
+      ],
+      "other_courtyard": [
+        18.762,
+        35.156000000000006,
+        22.671999999999997,
+        38.605999999999995
+      ]
+    },
+    {
+      "control": "SW201",
+      "other_ref": "C11",
+      "side": "B.Cu",
+      "reservation": [
+        18.398,
+        34.648,
+        21.602,
+        37.852
+      ],
+      "other_courtyard": [
+        17.248000000000005,
+        33.756,
+        18.757999999999996,
+        36.76599999999999
+      ]
+    },
+    {
+      "control": "SW201",
+      "other_ref": "Y301",
+      "side": "B.Cu",
+      "reservation": [
+        18.398,
+        34.648,
+        21.602,
+        37.852
+      ],
+      "other_courtyard": [
+        18.762,
+        31.00200000000001,
+        21.212000000000003,
+        35.15199999999999
+      ]
+    },
+    {
+      "control": "SW202",
+      "other_ref": "R305",
+      "side": "F.Cu",
+      "reservation": [
+        41.123,
+        21.298,
+        44.877,
+        24.502
+      ],
+      "other_courtyard": [
+        43.202,
+        21.126999999999995,
+        44.19200000000001,
+        23.037000000000006
+      ]
+    },
+    {
+      "control": "SW202",
+      "other_ref": "R106",
+      "side": "B.Cu",
+      "reservation": [
+        41.398,
+        21.298,
+        44.602,
+        24.502
+      ],
+      "other_courtyard": [
+        44.054,
+        23.664,
+        44.95400000000001,
+        25.063999999999993
+      ]
+    },
+    {
+      "control": "SW202",
+      "other_ref": "R202",
+      "side": "B.Cu",
+      "reservation": [
+        41.398,
+        21.298,
+        44.602,
+        24.502
+      ],
+      "other_courtyard": [
+        44.054,
+        20.855999999999995,
+        44.95400000000001,
+        22.256
+      ]
+    },
+    {
+      "control": "SW202",
+      "other_ref": "R307",
+      "side": "B.Cu",
+      "reservation": [
+        41.398,
+        21.298,
+        44.602,
+        24.502
+      ],
+      "other_courtyard": [
+        44.054,
+        22.260000000000005,
+        44.95400000000001,
+        23.659999999999997
+      ]
+    },
+    {
+      "control": "SW202",
+      "other_ref": "J301",
+      "side": "B.Cu",
+      "reservation": [
+        41.398,
+        21.298,
+        44.602,
+        24.502
+      ],
+      "other_courtyard": [
+        40.849999999999994,
+        20.855999999999995,
+        44.05000000000001,
+        25.855999999999995
+      ]
+    }
+  ],
+  "return_and_retention_designed": false,
+  "plunger_height_compensation_designed": false,
+  "force_limit_or_overtravel_qualified": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "source_sha256": {
+    "mechanical/v11/aligned-controls/interface.json": "79a5d8144448de27d477cd788abe4267535e7e0eb0d0812bafb243fe6accc1f2",
+    "mechanical/v11/aligned-controls/rehber_controls.scad": "b4193a0a59fc105b0daaefe041d969902ab96e99f5d34ef7840837735b1dd80c",
+    "hardware/v10/research/aligned-controls/rehber-controls-review.kicad_pcb": "7a48f2b5100981a36ebb8880f2662b7a1558b8b373665df19033e7a8731318b8",
+    "hardware/v10/research/aligned-controls/whole-board-cp/problem.json": "0d7fbed0480ef70b31d2860535f9767468981d23c8161960a32760e36c109173",
+    "scripts/check_v11_aligned_controls.py": "4eae560fc34f60be6c401cfa15045b77d06d077380056c6df22c4afb920bcb81",
+    "mechanical/v11/reports/feasibility.json": "8fd31d911a8d6762126fecf693eca817e35cd27bb5f8085aaba33e236dc0a483"
+  },
+  "case_material_estimate": {
+    "additional_volume_mm3": 77.17827603545311,
+    "assumed_PC_density_g_cm3": 1.2,
+    "additional_nominal_mass_g": 0.09261393124254373,
+    "measured_mass": false
+  }
+}

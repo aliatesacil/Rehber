@@ -1,0 +1,40 @@
+{
+  "status": "PASS_NATIVE4L295REF_OCCUPIED_COPPER_MAPPING_AND_PAD_TRACK_NEIGHBOURS_PRESERVED",
+  "refs": 295,
+  "pin_nodes": 1027,
+  "copper_layers": 4,
+  "thickness_nominal_mm": 0.4,
+  "physical_stack_entries": 9,
+  "all_other_PCB_tokens_equal_under_explicit_empty_layer_removal_and_In4_to_In2_map": true,
+  "footprint_blocks_byte_identical": 293,
+  "two_footprint_keepout_layer_lists_restricted_not_removed": 2,
+  "native_pad_track_neighbour_items_compared": 1522,
+  "native_pad_track_neighbours_identical": true,
+  "filled_zone_geometry_tokens_and_netnames_preserved_under_layer_map": true,
+  "all60_copper_object_UUIDs_and_nets_preserved": true,
+  "via_mapping_counts": {
+    "F.Cu -> B.Cu -> F.Cu -> B.Cu": 36,
+    "In4.Cu -> B.Cu -> In2.Cu -> B.Cu": 6
+  },
+  "native_stackup_roundtrip_verified": true,
+  "no_GPIO_or_sensor_firmware_pin_binding_changed": true,
+  "ERC_errors": 0,
+  "ERC_warnings": 4,
+  "DRC_violations": 181,
+  "DRC_violations_equal_after_layer_name_mapping": true,
+  "unrouted_edges": 750,
+  "no_new_part_placement_or_full_route_done": true,
+  "topology_not_SI_PI_impedance_strength_or_manufacturing_acceptance": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/check_four_layer_main.py": "8064d8a37edc8b35904ae4404e0f0ae4be5c50fcb88ef0b05d3297c5714f6686",
+    "scripts/build_four_layer_main.py": "d3ab85b9f2e974de289d6b81739d901671e7f8eb849358bbf8b264638cb0eb08",
+    "scripts/kicad_sexpr.py": "57de37fb986d8f0664e9a013bcaaec35cd987f70398f4be9596fe3d6aa3cf558",
+    "hardware/v10/research/thin-fixed-main/rehber-v29-thin-main.kicad_pcb": "98808923a83b3e38bebbad9989717be8745bcb85c0cd69de2603618437f6e28f",
+    "hardware/v10/research/thin-fixed-main/netlist.xml": "225e13c3d4cf052f3ffcc40f84e54eaec7daa144db42040863f644ff0c629551",
+    "hardware/v10/research/thin-fixed-main/drc.json": "d74cc468ce36d263c6d525dc71bc070ef7e4803a6a2613f7400d7d888ffc3817",
+    "hardware/v10/research/thin-fixed-main/native-check.json": "bf9530ef9c37a9b312c5be3e76809f133fada3641bc46e1a3938604587327c2b",
+    "hardware/v10/research/four-layer-thin-main/build-check.json": "26e930f62120f15fd2aa5a997af0ee0a392dd9550ba02c69ecb06b4417140691"
+  }
+}

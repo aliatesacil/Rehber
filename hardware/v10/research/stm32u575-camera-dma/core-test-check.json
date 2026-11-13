@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "output": "PASS 666 JPEG/bounded-DMA core checks;12 capture state/fault cases;hardware effects mocked\n",
+  "ASan": true,
+  "UBSan": true,
+  "hardware_effects_mocked": true,
+  "structural_JPEG_only": true,
+  "entropy_decode": false,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/test_v11_u575_camera_dma.py": "7e10a26627ebabfe7ae06a6944ff05db4e8709bdffa6a960bc0373aac3e6289a",
+    "tests/u575_camera_dma_test.cpp": "151337ee6a308acde15d964dcdc00aecf5b02a7b11d70e7766a4b8dd38b6a4c1",
+    "firmware/stm32/RehberU575CameraDma/CameraDmaCore.h": "7bef2ddb53d77acf08952ea31df6ae39e94107110c12ce84c00c37641ae4bb23",
+    "firmware/stm32/RehberU575CameraDma/JpegFrame.h": "00222662bac0a592fadaa8d0e20fe74cc97df24b82bd53046b172b550c5eebca",
+    "hardware/v10/research/stm32u575-camera-dma/fixtures/baseline.jpg": "fdb3e23250c644afc48b22337b856d89e7101c658fc5d3195353e73d98245374",
+    "hardware/v10/research/stm32u575-camera-dma/fixtures/progressive.jpg": "5c31e7345b477780352be7e4da5cb2b1ffd1a5668497d20339d03d1245554e2a",
+    "hardware/v10/research/stm32u575-camera-dma/fixtures/wrong-dimensions.jpg": "6ab3642b77fc71b55496da47a396e7af0e0a53b642abf4f934e134af56e30f3e"
+  }
+}

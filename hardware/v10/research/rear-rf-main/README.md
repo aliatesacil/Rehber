@@ -1,0 +1,21 @@
+# v31 — RF modülü arka yüzde, 11 yerel parça ön yüzde
+
+Batarya, servo ve kapalı kamera ana gövdede kalır; kapalı 47 × 41 × 9,85 mm ve kordon/toka dahil 60 g hedefleri değişmez. Tek 24 mm genişliğinde 55/145 mm asimetrik kordon korunur.
+
+`rehber-v31-rear-rf-main.kicad_pro` gerçek KiCad yerleşim adayıdır. Ana295 + batarya altı sağlık45 + hareketli kamera65 =405 PCB referansı; yeni elektronik parça eklenmedi, önceki değerler/footprintler/şematik bağlantılar korundu. U901 nRF9151, B yüzünde gövde koordinatında [32;11,5] mm merkez ve 0° dönüştedir. Eski F yüzü/90° konumu kaldırıldı. Module yakın 36 GND through-via ve iki yerel GND alanı aynı geometrik dönüşümle taşındı; iç alanlar In1/In2 katmanlarında kaldı.
+
+Arka RF cebini boşaltmak için U3,C13,C14,C17,C18,C23,R6,R11,R12,Q501,R502 F yüzüne taşındı. Yeni courtyard’lar bütün aynı yüz parçalarından en az 0,10 mm ayrılır; 0,60 mm kart kenarı iç mesafesini sağlar. Önerilen kesimli MCAD kartında da0,60mm kenar iç payı doğrulandı (`cut-support-check.json`); bu kesim KiCad’a uygulanmadı. Servo izdüşümü dışında, [23,8;18,8]–[44,4;24,8] mm bandındadır. Hall sensörlerinin dört eski rezervi ve spiral FPC için [24,85;23,35]–[32,05;25,0] mm ek XY rezervi boş bırakıldı. Bu ek rezerv tam FPC montaj veya malzeme onayı değildir.
+
+C13–U3 giriş ve C18–U3 çıkış pinleri L1 ≤4 mm; C14 zamanlama pini ≤5 mm; R12/R11–U3 ≤6 mm; R502–Q501 kapısı ≤4 mm proje sınırlarıyla denetlendi. Gerçek iz uzunluğu, kapasitör akımı/DC bias, güç dağıtımı, EMI/empedans ve motor geçişleri doğrulanmadı. Özellikle 47 µF C17’nin gerçek MPN’si/etkin kapasitesi ve modül besleme yolu açık; yalnız geometrik mesafe güç bütünlüğünü kanıtlamaz.
+
+Bağımsız kontrol bütün226 U901 pad konumunu yansıtma+döndürme formülüyle ve36 via konumunu aynı formülle doğrular. Pad UUID/numara/net adı/net kodu/şekil/boyutları ve1027 XML pin düğümü korunur. RF pad–via doğrudan komşulukları aynı. 1522 pad/iz nesnesinden1516’sının doğrudan komşulukları aynı; **altı GND iz/via nesnesinin birbirine komşuluğu değişir**, ayrıntıları raporda saklanır. Tam dolu-alan bağlantısı/geri dönüş akımı onayı verilmez. Taşınan iki alanın outline ve filled-polygon XY koordinatları bağımsız dönüşümle denetlendi. Kalan283 footprint ve değişmeyen bütün PCB nesneleri korunur.
+
+ERC:0 hata/4 eski global-label uyarısı; şematik–PCB paritesi0. DRC:**159 ihlal**, aynı tür ve nesne UUID’leriyle181 eski ihlalden22’si kalktı; yeni ihlal çifti yok. **750 çizilmemiş bağlantı sürer.** Bu11 parçada sökülecek mevcut iz yoktu; yeni sinyal fanout çizilmedi. Mevcut60 bakır nesnesi korunur;36’sının konumu değişti. Özel DRC muafiyeti eklenmedi.
+
+`mechanical/v27-rear-rf/rear_rf_parts.scad`, aşağı alınmış kart datumuna bağlı rezerv çalışmasıdır. Her11 F parça için **1,35 mm monte yükseklik yalnız yeterliliği olmayan proje tavanıdır**; üretici maksimumu olarak kabul edilmez. Bütün0,30–0,50 mm PCB/1,96–2,04 mm alt datum aralığında F parçalar2,26–3,89 mm, RF modülü0,51–2,04 mm Z zarfıyla temsil edilir. Önceki modül1,45 mm gövde+lehim ekranı ve0,37 mm taban üst seviyesi yine üretimle doğrulanmadı. Yeni bileşen yükseklikleri seçilmiş MPN ve gerçek montajla denetlenmelidir.
+
+Sekiz MCAD sorgusu kasa, batarya, servo, RF tabanı, kavrama/Hall rezervi ve kamera/taşıyıcı/cam/cam mekanizması/koruyucu/eski spiral FPC’yi 0/22,5/45° örneklerinde inceler. Sonuçlar `height-check.json` içindedir. **Örnek açılar sürekli hareket veya bütün295 parçanın sığma kanıtı değildir.** Eski spiral FPC’nin malzeme-bükülme başarısızlığı geçersiz kılınmadı; konnektör/lead yolu hâlâ açık.
+
+`preview/F-native-body.svg` ve `B-native-body.svg` KiCad bakır/fab/courtyard çıktısının gövde kırpımlarıdır; B görünümü üst XY üzerinden çizilir, montaj için aynalanmış alt görünüm değildir. Dışarıda duran parçalar kırpımda görünmez, tam SVG ayrıca saklanır. Yerel görsel temiz görünse bile **diğer parçaların tam yerleşimi bitmiş değildir**. Önceki alçaltılmış mekanik kesim native Edge.Cuts’a aktarılmadı; gerçek mesnet/rijitlik/montaj toleransı tasarlanmadı. Önceki238 bilinmeyen yükseklik ve kalan B parçalarının taban boşlukları hâlâ açık.
+
+Firmware değişmedi. Toplam kütle/denge/pil ömrü, Türkiye operatörü/IMEI kabulü, sıkışma güvenliği, kapak dayanıklılığı, ergonomi ve gerçek nabız/SpO₂ doğrulanmadı. Fiziksel numune yok; üretim dosyası değildir.

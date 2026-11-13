@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Export native charger pads/courts for a local shape optimization."""
+from pathlib import Path
+import json,hashlib
+import pcbnew as p
+import argparse
+ap=argparse.ArgumentParser();ap.add_argument('--group',choices=['U1','U2','U3','U4'],default='U1');args=ap.parse_args()
+root=Path(__file__).resolve().parents[1];folder=root/'hardware/v10/research/power-groups'
+d=json.loads((folder/'cells.json').read_text());cell=next(c for c in d['cells'] if c['ref']==args.group)
+b=p.LoadBoard(str(folder/'gallery/power-groups-review.kicad_pcb'));fps={f.GetReference():f for f in b.GetFootprints()}
+parts=[]
+for ref in [args.group]+cell['members_refs']:
+ f=fps[ref];side='B' if ref=='C1' else 'F';options=[]
+ for angle in [0,90,180,270]:
+  f.SetOrientation(p.EDA_ANGLE(angle,p.DEGREES_T));f.SetPosition(p.VECTOR2I(0,0))
+  layer=p.B_CrtYd if side=='B' else p.F_CrtYd
+  bs=[g.GetBoundingBox() for g in f.GraphicalItems() if g.GetLayer()==layer]
+  bounds=[min(z.GetLeft() for z in bs),min(z.GetTop() for z in bs),max(z.GetRight() for z in bs),max(z.GetBottom() for z in bs)]
+  court=[v//500-4 if i<2 else -(-v//500)+4 for i,v in enumerate(bounds)]
+  pads=[]
+  for q in f.Pads():
+   if not q.GetNumber():continue
+   assert q.GetPosition().x%500==q.GetPosition().y%500==0
+   pads.append(dict(number=q.GetNumber(),net=q.GetNetname(),x=q.GetPosition().x//500,y=q.GetPosition().y//500))
+  options.append(dict(angle=angle,court=court,pads=pads))
+ parts.append(dict(ref=ref,side=side,options=options))
+report=dict(parent=args.group,scope='Local U1 compaction;unchanged native courtyards and prior pin limits',unit_mm=.0005,placement_grid_mm=.01,parts=parts,pairs=cell['pair_rules'],source_sha256=hashlib.sha256((folder/'gallery/power-groups-review.kicad_pcb').read_bytes()).hexdigest())
+out=folder/('charger-compaction' if args.group=='U1' else args.group.lower()+'-compaction');out.mkdir(exist_ok=True);(out/'problem.json').write_text(json.dumps(report,indent=2)+'\n');print(args.group,len(parts),'parts;',len(cell['pair_rules']),'pairs exported')

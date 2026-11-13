@@ -1,0 +1,54 @@
+{
+  "status": "CONDITIONAL_OUTPUT_VOLTAGE_MARGIN_ONLY",
+  "primary_sources": [
+    {
+      "url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2801-2900/SKY65943-11_204404H.pdf",
+      "revision": "204404H / September4,2025",
+      "basis": "Table3 enable minVCC-0.3, disable max0.3; no maximum VEN input current found; RF tables25C are not full-temperature guarantee."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0101.pdf",
+      "revision": "SCES940A / May2024",
+      "basis": "Section5.5 VOH>=VCCO-0.1,VOL<=0.1 at output current magnitude<=0.1mA; other current rows have weaker output guarantee. Section7.3.6 sequencing claim; not a system-level startup validation.",
+      "visually_inspected_pdf_pages_1based": [
+        7
+      ]
+    }
+  ],
+  "shared_LNA_supply_range_v": [
+    1.73,
+    1.87
+  ],
+  "supply_range_basis": "Preserved priorTPS7A02 budget; not physical rail measurement",
+  "enable_margin_v_if_load_le_100ua": 0.2,
+  "disable_margin_v_if_load_le_100ua": 0.2,
+  "R917_nominal_ohm": 100000,
+  "R917_tolerance_fraction": 0.01,
+  "R917_worst_pull_current_ua": 18.88888888888889,
+  "remaining_load_budget_ua": 81.11111111111111,
+  "maximum_SKY_VEN_input_current_ua": null,
+  "maximum_total_COEX_load_pf": 50,
+  "maximum_TXU_input_capacitance_qualified": false,
+  "input_DC_thresholds_qualified": false,
+  "output_load_condition_qualified": false,
+  "power_ramp_qualified": false,
+  "startup_shutdown_qualified": false,
+  "scope": "Conditional calculation only; correlated output/LNA rail causes VCC term to cancel. 81.11uA remaining budget is not a measured or manufacturer-guaranteed LNA input-current value. Unspecified current, routing leakage, rail drops/ramp and GPIO/input thresholds remain gates. Not production selection or battery advantage.",
+  "selected_for_production": false,
+  "full_fit_proven": false,
+  "physical_test": false,
+  "source_sha256": {
+    "hardware/v10/research/nrf9151-radio/design-notes.txt": "04084a1984ce1927f230392566f39819ed1b9173094de9b49a13ca6937939871",
+    "hardware/v10/research/nrf9151-radio/sources/provenance.json": "0693c04aa1b52dad50f044911617cb5f4e294739c300a4330eadb5699f58e8a2",
+    "hardware/v10/research/nrf9151-ground-capacity/sources/txu0101.pdf": "e8cbdac70666f37b26a7217f740cdd42c0d3163253df9cea4bdb7fcbd0f1c276"
+  },
+  "TXU_control_Ci_table_pf": {
+    "typ25C": 2.75,
+    "max85C": 3,
+    "max125C": 3.5,
+    "test_VCCA_v": 3.3,
+    "test_VCCB_v": 3.3,
+    "actual_VCCB_v": 1.8,
+    "actual_supply_condition_qualified": false
+  }
+}

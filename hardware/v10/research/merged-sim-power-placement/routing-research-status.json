@@ -1,0 +1,38 @@
+{
+  "status": "INCOMPLETE_LOCAL_ROUTING_SEARCH_NOT_A_GLOBAL_IMPOSSIBILITY_PROOF",
+  "latest_failure": {
+    "net": "ESIM_RST",
+    "target": "C930.1",
+    "search_state": "NO_PATH",
+    "route_order": [
+      "NRF_MAIN_CT",
+      "NRF_MAIN_QOD",
+      "NRF_MAIN_3V8",
+      "ESIM_RST",
+      "ESIM_IO",
+      "ESIM_CLK",
+      "SIM_1V8",
+      "NRF_MAIN_REQ",
+      "NRF_MAIN_PG",
+      "PRE_3V8"
+    ],
+    "global_infeasibility_claim": false
+  },
+  "manual_fanout_copper_edge_hole_clearance_errors": 0,
+  "manual_fanout_dangling_via_warnings_expected": 61,
+  "attempted_copper_layers": 6,
+  "target_thickness_mm": 0.4,
+  "HDI_stackup_vias_filled_capped_process_qualified": false,
+  "accepted_routed_card": false,
+  "full_native_checker_executed_successfully": false,
+  "prototype_not_migrated_into_main": true,
+  "old_F_SIM_flex_incompatible": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "scripts/route_merged_sim_power.py": "74ad4a607c727bcacda7a619de2ac5e08f05fd28c27dd22a331acd78a4f74690",
+    "hardware/v10/research/merged-sim-power-placement/attempt-last-failure.json": "985b7ccef8d25be70cba2814d8f14c20db8995e6604168780a5a04d6345236b0",
+    "hardware/v10/research/merged-sim-power-placement/attempt-last-partial.kicad_pcb": "6ebd04a5ecedf49951ce8f156d59967d365891d97c05556d9f61580c5cae47dd",
+    "hardware/v10/research/merged-sim-power-placement/fanout-drc.json": "01708320cbc07e4ea9a5cd345139c2fdb86377775883312794c0852b387e3584"
+  }
+}

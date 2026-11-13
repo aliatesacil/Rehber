@@ -1,0 +1,90 @@
+{
+  "scope": "Case openings aligned with strap channels; not a complete motor harness",
+  "before_base_sha256": "1a2f116ebf6a069ff5240e2b70f104087b4a70c0e630b124f816b9eb0f5f39e0",
+  "after_base_sha256": "b614874e63e98ec21c730c0763bfaeb44035a9df26be2659f5bb83d914d53066",
+  "case_bounds_mm": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      47.0,
+      41.0,
+      8.85
+    ]
+  ],
+  "body_limit_mm": [
+    47,
+    41,
+    9.85
+  ],
+  "modeled_plastic_removed_mm3": 4.0000000000045475,
+  "nominal_mass_difference_g_at_1p2_g_cm3": 0.004800000000005457,
+  "closed_manifold_case_mesh": true,
+  "open_interior_boolean_inset_mm": 0.001,
+  "waterproof": false,
+  "opening_checks": [
+    {
+      "side": "left",
+      "origin_mm": [
+        -0.1,
+        19.5,
+        1.5
+      ],
+      "size_mm": [
+        1.2,
+        2,
+        1
+      ],
+      "previous_wall_obstruction_mm3": 2.0,
+      "case_and_strap_obstruction_after": "empty"
+    },
+    {
+      "side": "right",
+      "origin_mm": [
+        45.9,
+        19.5,
+        1.5
+      ],
+      "size_mm": [
+        1.2,
+        2,
+        1
+      ],
+      "previous_wall_obstruction_mm3": 2.0,
+      "case_and_strap_obstruction_after": "empty"
+    }
+  ],
+  "current_termination_positions": [
+    {
+      "ref": "M502",
+      "side": "B",
+      "rect_mm": [
+        41.146,
+        19.146,
+        45.0,
+        24.0
+      ]
+    },
+    {
+      "ref": "M501",
+      "side": "B",
+      "rect_mm": [
+        3.646,
+        32.146,
+        7.5,
+        37.0
+      ]
+    }
+  ],
+  "termination_placement_source_sha256": "62c7f3e882fc2757523e59138eb604d0a1df9fcde1533884b7d74da730d2ba08",
+  "full_wire_path_qualified": false,
+  "wire_insulation_OD_known": false,
+  "min_bend_radius_qualified": false,
+  "strain_relief_designed": false,
+  "root_attachment_and_seal_designed": false,
+  "active_electrical_board_changed": false,
+  "physical_test": false,
+  "full_fit_proven": false
+}

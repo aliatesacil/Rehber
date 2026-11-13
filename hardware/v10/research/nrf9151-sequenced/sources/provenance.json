@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-06",
+  "primary_sources": [
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf",
+      "sha256_download": "b59bfa5c4d9d6b4cd91efd46edec046b94670ebe894f3a46ce8089801ac3f36a",
+      "visual_pages_1based": [
+        3,
+        36
+      ],
+      "facts": "DRL pin map and recommended5pad land pattern;0.9uAmax static current only under datasheet test conditions;3.0V threshold/output table used conditionally."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "sha256_download": "74d889c0f68af88032f1633c26381817cc03e10d9fd3b4c177a044ad3ed86eed",
+      "visual_pages_1based": [
+        7
+      ],
+      "facts": "RevN; CTopen12..28ms. MR and SENSE assertion delays are typical only, no guaranteed maximum for brownout."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+      "facts": "VILmax0.35V,PGgate state,QODNC allowed,CT>=30V."
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/txu0202.pdf",
+      "facts": "DTT pinmap1B2,2GND,3VCCA,4A2Y,5A1,6OE,7VCCB,8B1Y; power-domain isolation."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/enable_sequence.html",
+      "facts": "VDD_GPIO>=6msafterVDD+ENABLE; GPIOoffbeforemainoff; preferfloatingGPIOrail."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_054/nreset.html",
+      "facts": "Internal2.2Vpullup; externalpullupforbidden; suggested1k/100nF RC; reset held atpowerup doesnot prevent codeexecution."
+    },
+    {
+      "url": "https://docs.nordicsemi.com/r/bundle/nwp_056/page/wp/nwp_056/powering_circuit_ex.html",
+      "facts": "Host GPIOLOWbeforeGPIOsupplyoff and mainpoweroff."
+    }
+  ],
+  "passive_mpn_catalog_confirmation": false,
+  "temperature_drift_and_aging_in_threshold_calculation": false,
+  "schematic_visual_review": [
+    "sequencer",
+    "uart",
+    "reset",
+    "boundary"
+  ],
+  "overview_visual_review": true,
+  "input_sha256": {
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/DK_0201.kicad_mod": "0a773f4e37b4a0bc0a2853ff14d5b9c25304b4859992bc0a642fc1d5b4089a97",
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/C_0402_1005Metric.kicad_mod": "a365c8bee6c2bf4486e74f2ada7dd87b6d67b3c38fa7e3d74bd7974fb73abaf6",
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/C_0805_2012Metric.kicad_mod": "22efb2aefe4e63e0316c521025d3c258d4be52707468c10347ef3ea900b3c03d",
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/C_0603_1608Metric.kicad_mod": "9e3290b2039aba57340b8a0b8dad2a75512f85428bb1f11e06289b38eaa6958a",
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/DK_BLM18.kicad_mod": "446bb38b610862b23663ba30a6f8dcb9b7a25b297baa14426899a303159005f9",
+    "hardware/v10/research/nrf9151-core/RehberNordic.pretty/nRF9151_LGA113_12p1x11p1.kicad_mod": "ff5485d2071689538cc9bb0504419664e40682d8896084f9bfb566f14cca1aa7",
+    "hardware/v10/research/supervisor-drv-candidate/RehberSupervisor.pretty/TI_DRV0006_TPS3808_REVIEW.kicad_mod": "3af2b6d9e876b7d1ec6e0626d51f3d3edead3c60c0d15a44687cf32fc9b04d4e",
+    "hardware/v10/power/RehberPower.pretty/TI_RXP0008A_TPS22992.kicad_mod": "b396019037329bbfad34d1a94678b2a0b2c5a8a0ba57478f8047d7c5221e0fe3",
+    "hardware/v10/electrical/footprints/RehberGNSS.pretty/TI_DTT0008A_TXU0202.kicad_mod": "4e6047cac0842b56959bded0ad845fd60e2682bbbb328a05a54d9450be9ba866",
+    "hardware/v10/electrical/footprints/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod": "a047eb42e071414312e7f0d76149c378c6f390c6b852d3be21e1331d96b16bf8"
+  }
+}

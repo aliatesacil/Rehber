@@ -1,0 +1,93 @@
+{
+  "status": "NATIVE_HEIGHT_RESERVATION_SCREEN_WITH_UNRESOLVED_CONFLICTS_RETAINED",
+  "results": [
+    {
+      "probe": "camera",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "carrier",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "UNRESOLVED_RESERVATION_OVERLAP",
+      "volume_mm3": 10.458232458305005,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "main0",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "UNRESOLVED_RESERVATION_OVERLAP",
+      "volume_mm3": 112.80556500000006,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "main22",
+      "angle_deg": 22.5,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "UNRESOLVED_RESERVATION_OVERLAP",
+      "volume_mm3": 2.5503633867349955,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "main45",
+      "angle_deg": 45,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "case_nominal_connector",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "case_legacy_unknown_connector",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": true,
+      "status": "UNRESOLVED_RESERVATION_OVERLAP",
+      "volume_mm3": 21.388499999999997,
+      "physical_material_collision_not_claimed": true
+    },
+    {
+      "probe": "servo_battery",
+      "angle_deg": 0,
+      "legacy_connector_2mm_unknown_screen": false,
+      "status": "EMPTY_RESERVATION_INTERSECTION",
+      "volume_mm3": 0.0,
+      "physical_material_collision_not_claimed": true
+    }
+  ],
+  "no_geometry_erased_for_fit": true,
+  "camera_module_and_contact_assembly_max_heights_unknown": true,
+  "proxies_use_courtyard_boxes_not_exact_component_bodies": true,
+  "not_continuous_motion_or_full_assembly_proof": true,
+  "physical_test": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "hardware/v10/research/compact-moving-camera/native-check.json": "fee7ae4a4845aa2eadc0dfa7c2e148ed6e855bc9db29d907639025931f0ef5a1",
+    "hardware/v10/research/compact-moving-camera/native-main-outline.json": "b89816de5a9e83ef00722581d61046942a8bed97345a21b4bbfa6d7265be37ad",
+    "hardware/v10/research/serial-bridge-host-circuit/rehber-v26-serial-bridge-host.kicad_pcb": "aaa579e0518e6cbc915a415e2e187d4e6eb7e4e4fb79fb0088191a5af5410431",
+    "mechanical/v11/battery_flex.scad": "ac0c973160c6b63243be5ca6e363b3a796281c74d2b836a880b1a409cbbd267e",
+    "mechanical/v11/components.scad": "35eb1d50c6b55a2fc3867852387ef422d26b117d416417094845ab89858fed38",
+    "mechanical/v11/rehber_mini.scad": "7750a317c6c1d1fa8ad8c8d6186fcd3a6dea3222e1ac75408ae9d55b8f6d906f",
+    "mechanical/v16-servo-spec/rehber_servo_spec.scad": "296956bf559f5015d6a4c8db8bc07b7cbb236d3d1650c2f31f6546846a104aa8",
+    "mechanical/v19-collar-flanges/rehber_collar_flanges.scad": "d6bb084d5e79997f7d36422fe169b538236d9fa532f9c9e739ea5592ca838d96",
+    "mechanical/v20-helical-drive/rehber_helical_drive.scad": "67072c8887dad444861177cf8ee1eff8da4cb2adf335667b4de4de0e227e4c79",
+    "mechanical/v20-helical-drive/stl/carrier-final.stl": "b63431d935787ad863929b8d3b4db06c7303ff4e1f98c4b64324021fec351b12",
+    "mechanical/v21-slip-clutch/rehber_slip_clutch.scad": "b2cab864ab08619da7681b0c9a595977a8b51b85dc5dba29ecd4eb911013636a",
+    "mechanical/v22-input-feedback/rehber_input_feedback.scad": "27bf7c2cd28ccf1589786be50dbcc4ebaad0a46b56d518d709101376dbe084c1",
+    "mechanical/v23-dynamic-flex/carrier-port.scad": "f06a4130cdceba39b8470c41ec54c49af7910470a69fe93f6eff70801bd59858",
+    "mechanical/v23-dynamic-flex/rehber_dynamic_flex.scad": "d30cb20a37e825e40fee07f14fa75173f2b3163be05a81795f0dadfebe2a1ab0",
+    "mechanical/v24-moving-pcb/moving_pcb_reservations.scad": "efd0a4203140896910dfbc8f35d58c7bf5a3da00a366f7576f65280949c4eb6d",
+    "scripts/screen_compact_moving_height.py": "06af8975c44c115f02fb327cbbfc59b4442486513786fce9c992448d74d133f9"
+  }
+}

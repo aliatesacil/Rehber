@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-02",
+  "target": "esp32 Arduino3.3.2/IDF5.5",
+  "sources": [
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/adc_oneshot.html",
+      "use": "ADC1 bounded oneshot error handling and unit/channel ownership"
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/adc_calibration.html",
+      "use": "curve fitting calibration; no raw fallback"
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/api-reference/peripherals/uart.html",
+      "use": "IDF UART0 driver, finite setup TX wait and nonblocking FIFO writes"
+    },
+    {
+      "url": "https://quectel.com/content/uploads/2024/02/Quectel_EG800Q-EUEG915Q-NA_AT_Commands_Manual_V1.0.pdf",
+      "use": "AT response/baud context pp35-38; CMEE p29, CPIN p63 and CEREG pp142-143 for SIM/EPS monitoring; no PDP/TLS or eSIM profile provisioning"
+    },
+    {
+      "url": "https://forums.quectel.com/uploads/short-url/6g3G4HfqjMLLQCtjd2Ct8TSxS1o.pdf",
+      "use": "Quectel EG800Q/EG91xQ TCP/IP note pp21-23 QICSGP persisted config,QIACT150s command serialization,active context/IP; p43 pdpdeact URC. IPv4/no-auth only implemented; no external connectivity test."
+    }
+  ],
+  "local_verification": [
+    "pinned esp_adc headers curve-fitting channel struct",
+    "pinned Arduino uartSetDebug(nullptr) disables ROM putc callbacks",
+    "qio_qspi SDK UART0 console config; panic behavior unqualified"
+  ],
+  "physical_operation_verified": false
+}

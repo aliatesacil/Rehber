@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-23",
+  "source_datasheet": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+  "revision": "DS11811Rev9September2024",
+  "primary_text_sections_checked": [
+    "Table1pinmap",
+    "Table12powerpinstate",
+    "Section4supplybypass",
+    "Section6.1.1I2Caddress",
+    "Section9package"
+  ],
+  "part": "LIS2DW12TR",
+  "product_status_source": "https://www.st.com/en/mems-and-sensors/lis2dw12.html",
+  "status_text": "Active/volumeproduction",
+  "physical_body_max_mm": [
+    2.1,
+    2.1,
+    0.7
+  ],
+  "supply_range_V": [
+    1.62,
+    3.6
+  ],
+  "I2C_address_7bit": "0x19",
+  "same_PPGlowvoltage_hostbus_through_TCA9406": true,
+  "new_SDA_bus_nodes": [
+    "MAX32664GWEC+D2",
+    "TCA9406D1",
+    "LIS2DW12pin4"
+  ],
+  "existing_host_bus_devices": [
+    "BQ25628",
+    "PCAL6416A",
+    "TMAG5273A1",
+    "TPS63811",
+    "cameraTCA9406/OV3660"
+  ],
+  "address_collision_and_pullup_loading_audit_not_complete": true,
+  "new_firmware_bus_access_not_implemented": "ExistingStm32NrfBoard allowlist isIOX0x20/TPS0x75 only;do not addhealthaccess through that owner without coordinateddriver design.",
+  "INT1_INT2": "NC;polling/FIFOplanned,nohardwarewake",
+  "host_acceleration_feed_protocol_source": "https://www.analog.com/media/en/technical-documentation/user-guides/measuring-spo2-and-heart-rate-using-max32664c.pdf",
+  "direct_hub_SPI_not_used": true,
+  "PPG_1V8_health_cap_nominal_uF_by_ref": {
+    "C1511": 1,
+    "C1512": 1,
+    "C1521": 2.2,
+    "C1502": 10,
+    "C1501": 0.09999999999999999,
+    "C1503": 0.09999999999999999,
+    "C1515": 0.09999999999999999,
+    "C1517": 0.09999999999999999,
+    "C1561": 0.1,
+    "C1562": 0.1,
+    "C1563": 10
+  },
+  "PPG_1V8_health_cap_total_nominal_uF": 24.8,
+  "effectiveC_ESR_inrush_loop_response_and_rails_unqualified": true,
+  "supply_shutdown_contract": "DisableTCAOE beforePPG1V8off;allnewpins on1.8Vside. Realbackfeed andrampmeasurements pending.",
+  "footprint_U1561_not_added": "NativegenericLGA12 alone isnotmanufacturerpinorientation/landproof;visualsourceverification pending.",
+  "source_PDF_downloads": {
+    "st.com_HTTP2": "INTERNAL_ERROR",
+    "st.com_HTTP1_1": "25secondtimeout",
+    "st.com.cn": "HTTP2INTERNAL_ERROR",
+    "st.com_content_address": "HTTP2INTERNAL_ERROR"
+  },
+  "MEMS_process_source": "https://www.st.com/resource/en/technical_note/tn0018-surface-mounting-guidelines-for-mems-sensors--in-an-lga-package--stmicroelectronics.pdf",
+  "MEMS_mounting_constraints_pending": [
+    "symmetrictraces",
+    "noCu/viasunderpackage",
+    "standoff/stencil/pastebalance",
+    "keepawayfromservo/hapticvibration/batteryheat/screws/boardstress"
+  ],
+  "physical_test": false,
+  "goal_complete": false
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-03",
+  "candidate": "M5Stack A182 Stamp-AddOn Cam3660",
+  "status": "screening only; no active BOM substitution",
+  "sources": {
+    "module": "https://docs.m5stack.com/en/stamp/Stamp-AddOn_Cam3660",
+    "purchase": "https://shop.m5stack.com/products/stamp-addon-cam-ov3660-for-stamp-s3bat",
+    "reference_board": "https://docs.m5stack.com/en/core/Stamp-S3Bat",
+    "reference_firmware": "https://docs.m5stack.com/en/arduino/projects/stamp/stamp_addon_cam3660",
+    "connector_drawing": {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1222/BTB0.408-XPLBDR-M41.pdf",
+      "sha256": "a082fdb87e8b50df8a571890a629a9c2e475d554f46be626a1163aa407755994",
+      "visually_checked_pages": [1],
+      "revision": "A"
+    }
+  },
+  "nominal_overall_mm": [37.4, 16.3, 4.8],
+  "catalog_mass_g": 0.7,
+  "optics": {
+    "resolution": [2048, 1536],
+    "FOV_deg": 60,
+    "FOV_axis": null,
+    "fixed_focus": true,
+    "catalog_shooting_min_mm": 200,
+    "catalog_focus_mm": 800,
+    "OCR_tested": false
+  },
+  "supply": {"3V3_V": 3.3, "SYS_VBUS_range_V": [3.7, 5.0]},
+  "camera_pin_signals": ["MCLK", "D7", "NC", "D6", "RESET", "D5", "NC", "PCLK", "VS", "D4", "PWDN", "D3", "GND", "D2", "HS", "D1", "NC", "D0", "SCL", "3V3", "GND", "SYS_VBUS", "SDA", "SYS_VBUS"],
+  "camera_pin_reference_board_signals": ["G46", "G40", "G45", "G38", "G41", "G12", "G43", "G13", "G42", "G14", "G39", "G15", "GND", "G16", "G17", "G18", "G44", "G21", "G47", "3V3", "GND", "SYS_VBUS", "G48", "SYS_VBUS"],
+  "reference_board_pin_signals": ["G40", "G46", "G38", "G45", "G12", "G41", "G13", "G43", "G14", "G42", "G15", "G39", "G16", "GND", "G18", "G17", "G21", "G44", "3V3", "G47", "SYS_VBUS", "GND", "SYS_VBUS", "G48"],
+  "reference_firmware_GPIO": {"MCLK": 46, "D7": 40, "D6": 38, "RESET": 41, "D5": 12, "PCLK": 13, "VS": 42, "D4": 14, "PWDN": 39, "D3": 15, "D2": 16, "HS": 17, "D1": 18, "D0": 21, "SCL": 47, "SDA": 48},
+  "connector": {
+    "reference_board_part": "BTB0.408-24PLBDR-M41",
+    "manufacturer": "DongGuan XunPu Electronics",
+    "pitch_mm": 0.4,
+    "A_mm": 7.3,
+    "A_tolerance_mm": 0.25,
+    "B_mm": 6.2,
+    "C_mm": 4.4,
+    "nominal_single_connector_height_mm": 0.77,
+    "nominal_mated_gap_mm": 0.8,
+    "drawing_land_width_mm": 0.2,
+    "drawing_land_length_mm": 0.4,
+    "drawing_outer_land_span_mm": 2.8,
+    "drawing_pin1_identified": false,
+    "mating_camera_connector_exact_part": null,
+    "qualified_for_custom_board": false
+  },
+  "open": [
+    "Dimensioned module outline, optical center, support hole, FPC and bracket; no image-pixel estimates",
+    "Module assembled height datum relative to socket; no stacking 4.8mm and 0.8mm without drawing",
+    "Connector pad numbering and mating orientation from controlled CAD or continuity measurement",
+    "Module schematic, logic voltage, pullups, rail sequence, current, shutdown leakage and backpower",
+    "Optical focus/MTF, window and actual OCR at intended distances",
+    "Metal bracket RF clearance, shock retention and protected assembly",
+    "OV3660 sensor selection, 0x3C and 16bit SCCB; current firmware is OV2640-specific"
+  ],
+  "active_hardware_changed": false,
+  "active_firmware_changed": false,
+  "full_fit_proven": false
+}

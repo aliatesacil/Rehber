@@ -1,0 +1,280 @@
+[
+  {
+    "ref": "U101",
+    "value": "TCA9539RTWR",
+    "lib": "RehberControl:TCA9539RTW",
+    "footprint": "RehberControl:TI_RTW0024B_TCA9539",
+    "pins": {
+      "1": "CAM_IO_EN",
+      "2": "CAM_ANALOG_EN",
+      "3": "CAM_CORE_EN",
+      "4": "CAM_PWDN_CMD",
+      "5": "CAM_RESET_N_CMD",
+      "6": "GNSS_EN",
+      "7": "AMP_EN",
+      "8": "MODEM_IO_EN",
+      "10": "MODEM_KEY_CMD",
+      "11": "MODEM_RESET_CMD",
+      "12": "MODEM_STATUS_3V3",
+      "13": "GNSS_IO_EN",
+      "14": "CHG_INT",
+      "15": "CHG_STAT",
+      "16": "LTE_RI_3V3",
+      "17": "GNSS_PG",
+      "9": "GND",
+      "18": "GND",
+      "19": "PWR_SCL",
+      "20": "PWR_SDA",
+      "21": "MCU_3V3",
+      "22": "IOX_INT_N",
+      "23": "GND",
+      "24": "IOX_RESET_N",
+      "25": "GND"
+    },
+    "xy": [
+      63.5,
+      83.82
+    ],
+    "note": "Address 0x74; exact package maximum 4.15x4.15x0.8mm. Local PCB power,ground,MCU/charger I2C and MCU reset routed; peripheral outputs and full fit remain pending."
+  },
+  {
+    "ref": "R101",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      30.48
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R102",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_ANALOG_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      60.96
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R103",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_CORE_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      91.44
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R104",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_PWDN_CMD",
+      "2": "MCU_3V3"
+    },
+    "xy": [
+      165.1,
+      121.92
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R105",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "CAM_RESET_N_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      152.4
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R106",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      182.88
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R107",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "AMP_EN",
+      "2": "GND"
+    },
+    "xy": [
+      165.1,
+      213.35999999999999
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R108",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MODEM_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      30.48
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R109",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MODEM_KEY_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      60.96
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R110",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "MODEM_RESET_CMD",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      91.44
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R111",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "IOX_RESET_N",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      121.92
+    ],
+    "note": "Reset pulldown; Panasonic ERJ2RKF1003X candidate,0402,1%,0.1W; land/assembly and reset timing unqualified."
+  },
+  {
+    "ref": "R112",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_IO_EN",
+      "2": "GND"
+    },
+    "xy": [
+      261.62,
+      152.4
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R113",
+    "value": "100k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "GNSS_PG",
+      "2": "GNSS_EN"
+    },
+    "xy": [
+      261.62,
+      182.88
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "R114",
+    "value": "10k",
+    "lib": "Device:R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "pins": {
+      "1": "IOX_INT_N",
+      "2": "MCU_3V3"
+    },
+    "xy": [
+      261.62,
+      213.35999999999999
+    ],
+    "note": "Default bias; downstream domain isolation is required"
+  },
+  {
+    "ref": "C101",
+    "value": "100nF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      350.52,
+      35.56
+    ],
+    "note": ""
+  },
+  {
+    "ref": "C102",
+    "value": "1uF 10V",
+    "lib": "Device:C",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": {
+      "1": "MCU_3V3",
+      "2": "GND"
+    },
+    "xy": [
+      350.52,
+      66.04
+    ],
+    "note": ""
+  }
+]

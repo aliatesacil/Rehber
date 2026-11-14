@@ -1,6 +1,6 @@
 # v75 — GPS'li PoC kasası (satın alınacak sürüm)
 
-> **13 Kasım 2026:** Basılacak sürüm [v76](../v76-poc-son/README.md). Bu sürümde baskı toleransı ve devre hataları düzeltildi.
+> **14 Kasım 2026:** Basılacak sürüm [v77](../v77-poc-duzeltme/README.md).
 
 Tarih: 13 Kasım 2026. Önceki: [v74](../v74-poc-gelistirme/README.md) (değiştirilmedi). CAD: [poc75.scad](poc75.scad).
 - Kontroller: [check_poc75.py](../../scripts/check_poc75.py) → [check.json](check.json)

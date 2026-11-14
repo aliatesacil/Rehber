@@ -1,5 +1,7 @@
 # v76 — Son kontrolden geçmiş PoC kasası (basılacak sürüm)
 
+> **14 Kasım 2026:** Basılacak sürüm [v77](../v77-poc-duzeltme/README.md). Gerçek parçalara göre bulunan kasa hataları (nabız sensörü, kamera kablosu, servo kablosu, tuş kartı, anahtar) ve devre hataları orada düzeltildi.
+
 Tarih: 13 Kasım 2026. Önceki: [v75](../v75-poc-gps/README.md) (değiştirilmedi). CAD: [poc76.scad](poc76.scad).
 - Kontroller: [check_poc76.py](../../scripts/check_poc76.py) → [check.json](check.json)
 - Baskı denetimi: [print_check_poc76.py](../../scripts/print_check_poc76.py) → [print-check.json](print-check.json)

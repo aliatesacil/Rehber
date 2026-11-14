@@ -16,10 +16,12 @@ namespace rehber::poc::espcam {
 constexpr uint8_t I2C_SDA=14,I2C_SCL=15;   // MPU6050 0x68, MAX30102 0x57, ADS1115 0x48 (module pull-ups)
 constexpr uint8_t SERVO=4;                 // LEDC 50 Hz, SG90 on the cell; shares the board's white LED (see above)
 constexpr uint8_t GPS_RX=13;               // UART2 RX <- GY-NEO6MV2 TX, 9600 baud
-constexpr uint8_t ERM=12;                  // LEDC to the MOSFET gate. Strapping pin MTDI: must be LOW at reset
-                                           // (high = 1.8 V flash, no boot): keep the 100 k gate pull-down
-constexpr uint8_t AUDIO=2;                 // LEDC PWM -> 2-stage RC -> PAM8403. Strapping: low/floating for
-                                           // download mode; the RC filter to ground keeps it low
+constexpr uint8_t ERM=12;                  // LEDC -> 1 k -> BC337 base. Strapping pin MTDI: must be LOW at reset
+                                           // (high = 1.8 V flash, no boot): keep the 100 k pull-down
+constexpr uint8_t AUDIO=2;                 // LEDC PWM -> 2-stage RC (1 k / 10 nF x2) -> 10 k / 1 k divider (/11) -> PAM8403.
+                                           // Strapping: must be low/floating for download mode. The RC capacitors give no
+                                           // DC path; the divider does (~13 k to GND against the board's pull-up). If an
+                                           // upload still fails with a boot-mode error, fit 10 k from GPIO2 to GND.
 // pins the board already uses (AI-Thinker): camera DVP/SCCB, PSRAM CS, UART0
 constexpr uint8_t RESERVED[]={0,5,18,19,21,22,23,25,26,27,32,34,35,36,39, 16, 1,3, 6,7,8,9,10,11};
 constexpr uint8_t USED[]={I2C_SDA,I2C_SCL,SERVO,ERM,AUDIO,GPS_RX};

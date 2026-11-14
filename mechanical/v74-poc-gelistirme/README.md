@@ -1,6 +1,6 @@
 # v74 — Kolay montajlı PoC geliştirme kasası
 
-> **13 Kasım 2026:** Basılacak sürüm [v76](../v76-poc-son/README.md). Bu sürümde baskı toleransı ve devre hataları düzeltildi.
+> **14 Kasım 2026:** Basılacak sürüm [v77](../v77-poc-duzeltme/README.md).
 
 Tarih: 13 Kasım 2026. Önceki: [v73](../v73-poc-baski/README.md) (değiştirilmedi). CAD: [poc74.scad](poc74.scad).
 - Kontroller: [check_poc74.py](../../scripts/check_poc74.py) → [check.json](check.json)

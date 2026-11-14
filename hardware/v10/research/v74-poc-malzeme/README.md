@@ -1,8 +1,8 @@
 # v74 — PoC malzeme listesi (Excel)
 
-Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v76 son kasa](../../../../mechanical/v76-poc-son/README.md) (önce v73, v74, v75).
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v77 kasa](../../../../mechanical/v77-poc-duzeltme/README.md) (önce v73, v74, v75).
 
-v76 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+v77 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
 
 | Sayfa | İçerik |
 |---|---|
@@ -12,9 +12,9 @@ v76 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 | Aletler | Havya ve ince uç, stant, multimetre, yan keski, cımbız, tornavida, silikon tabancası, kumpas, eğe, el matkabı… (20 satır) |
 | Sarf Malzeme | Lehim teli, lehim pastası, silikon çubuğu, yapıştırıcı, bant (9 satır) |
 | Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
-| Baskı | 6 STL, adetler, gramajlar, baskı ayarları |
+| Baskı | 9 STL, adetler, gramajlar, baskı ayarları |
 | Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci |
-| Montaj | Masa testi, ölçü, lehim, kart demeti, montaj ve kayış adımları (26 adım, v76 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v77 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
 
 ## Toplamlar (KDV dahil, varsayılan seçimlerle)
 
@@ -29,6 +29,16 @@ v76 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 
 - Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
 - Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 14 Kasım: v77, gerçek parçalara göre düzeltme
+
+- Kart demetinin GND'si: 5V'un yanındaki GND. U0T'nin yanındaki "GND/R" çoğu kartta reset hattı.
+- TPS7333'ün çıkışındaki 470 µF artık zorunlu ve regülatörün dibinde; Montaj'a besleme testi eklendi.
+- Ses: süzgeçten sonra 10 kΩ / 1 kΩ bölücü. Pil bölücüsü anahtardan önce. GPIO2 açıklaması düzeltildi.
+- Bağlantılar'a pil süresi hesabı eklendi (≈2–2,5 saat).
+- Tuş kartı artık basılan tuş plakası; Baskı sayfasına `poc77-keyplate.stl` eklendi.
+- Adetler: 1 kΩ 6 → 7, 10 kΩ 4 → 6, 470 µF 1 → 2. Cihaz 3.168 → 3.174 TL.
+- Ayrıntılar [v77](../../../../mechanical/v77-poc-duzeltme/README.md) belgesinde.
 
 ## 13 Kasım (3): son hata taraması (v76)
 

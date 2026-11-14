@@ -1,8 +1,8 @@
 # v74 — PoC malzeme listesi (Excel)
 
-Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v77 kasa](../../../../mechanical/v77-poc-duzeltme/README.md) (önce v73, v74, v75).
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v78 kasa](../../../../mechanical/v78-poc-kablo-yollari/README.md) (önce v73–v77).
 
-v77 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+v78 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
 
 | Sayfa | İçerik |
 |---|---|
@@ -14,21 +14,28 @@ v77 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 | Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
 | Baskı | 9 STL, adetler, gramajlar, baskı ayarları |
 | Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci |
-| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v77 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v78 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
 
 ## Toplamlar (KDV dahil, varsayılan seçimlerle)
 
 | | TL |
 |---|---|
-| Cihazın parçaları | 3.018 |
+| Cihazın parçaları | 3.024 |
 | Kargo (hepsi birlikte sipariş edilirse) | 150 |
-| **PoC cihaz maliyeti** | **3.168** |
+| **PoC cihaz maliyeti** | **3.174** |
 | Aletler (hiç alet yokmuş gibi) | 2.704 |
 | Sarf malzeme | 711 |
-| Her şey dahil | 6.583 |
+| Her şey dahil | 6.588 |
 
 - Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
 - Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 14 Kasım (2): v78, kablo yolları
+
+- Basılan parçalar v77 ile aynı; dosya adları `poc78-*.stl`.
+- Montaj 6: 2 × 6 konnektör, GPS rafının ortadaki ayağının ≈1,5 mm sağında. Montaj 7: hoparlör kablosunun yolu. Montaj 8: servo kablosu ara rafın önünden kartın önündeki kanala.
+- Yukarıdaki toplamlar tablosu v76'dan kalmıştı (3.168 TL); Excel'deki değerlerle eşitlendi.
+- Ayrıntılar [v78](../../../../mechanical/v78-poc-kablo-yollari/README.md) belgesinde.
 
 ## 14 Kasım: v77, gerçek parçalara göre düzeltme
 

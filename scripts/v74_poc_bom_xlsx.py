@@ -1,4 +1,4 @@
-"""v74 list, updated for the v77 PoC case (2026-11-14: fixes against the real parts and the circuit review): as an Excel workbook (parts, small parts, tools, consumables,
+"""v74 list, updated for the v78 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes): as an Excel workbook (parts, small parts, tools, consumables,
 software, print files, wiring, assembly). Prices KDV dahil. 'stokta 6 Kas' = from the v72 stock scan,
 'stokta 7 Kas' = shop search page showed it in stock with an add-to-cart button on 2026-11-07,
 'tahmin' = estimate. Nothing was ordered."""
@@ -22,7 +22,7 @@ Z, OE, IB = 'Zorunlu', 'Önerilen', 'İsteğe bağlı'
 # (parça, ne için, adet, birim TL, gerekli, al?, elimde var?, mağaza, kaynak, bağlantı, not)
 ELEK = [
  ('ESP32-CAM + ESP32-CAM-MB USB-C programlayıcı + 75 mm OV2640 kamera (set)', 'Ana kart, kamera, USB', 1, 1169.00, Z, 'Evet', 'Hayır', TY, S13, 'https://www.trendyol.com/noname/esp32-cam-esp32-seri-wifi-esp32-75mm-long-ov2640-kamera-type-c-p-1099656165',
-  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77 kasası buna göre'),
+  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77/v78 kasası buna göre'),
  ('MAX30102 nabız / SpO₂ modülü', 'Nabız ölçümü', 1, 276.50, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/max30102-nabiz-kalp-atis-hizi-sensoru-biyosensor-i2c-kandaki-oksijen-konsantrasyonu-olcumu-oksimetr-p-140753279', '20,6 × 15,5 mm (ürün fotoğrafı); v77 kasası buna göre. Sensör yüzü aşağı takılır'),
  ('Hoparlör 14 × 20 mm, 1 W 8 Ω', 'Sesli okuma', 1, 89.90, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/hoparlor-1w-8ohm-14x20mm-8cm-kablolu-mini-speaker-ses-muzik-amfi-urun-muze-otomobil-telefon-sesli-yo-p-898848236', ''),
  ('SG90 servo motor, 180°', 'Kamera tamburunu döndürür', 1, 83.29, Z, 'Evet', 'Hayır', RB, S13, rb('tower-pro-sg90-rc-mini-servo-motor'), ''),
@@ -122,26 +122,26 @@ SOFT = [
  ('Proje yazılımı: firmware/poc/', 'Pin planı (EspCamBoard.h), tuş merdiveni (KeyLadder.h), servo tambur (ServoDrum.h)', 'Bu proje', '—',
   'Hazır ve testli: 248 senaryo, 2.394 kontrol. Yazılacak: ADS1115 ve MPU6050 sürücüleri, ses örnekleyici, kamera pin tablosu, ana program'),
  ('Dilimleyici: PrusaSlicer, OrcaSlicer ya da Cura', 'STL\'den yazıcı dosyası (G-code) üretmek', 'Üreticilerin siteleri', 'Ücretsiz', 'Basmadan önce önizlemeye bir kez bakın (bu makinede dilimleyiciyle denenmedi)'),
- ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc77.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
- ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc77.py, print_check_poc77.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
+ ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc78.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
+ ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc78.py, print_check_poc78.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
  ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı telefon / bulut okur', '—', '—', 'Yazılacak'),
 ]
 
 PRINT = [
- ('poc77-base.stl', 'Taban', 1, '80 × 63 × 31,4', 34.3),
- ('poc77-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
- ('poc77-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
- ('poc77-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 2.9),
- ('poc77-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.4),
- ('poc77-hood.stl', 'Servo kubbesi (her kapağa bir tane)', 2, '32 × 17 × 1,7', 0.9),
- ('poc77-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 18,7', 0.9),
- ('poc77-caps.stl', 'READ / STOP tuş başlıkları (flanşlı)', 1, '17 × 9,6 × 5,1', 0.5),
- ('poc77-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
+ ('poc78-base.stl', 'Taban', 1, '80 × 63 × 31,4', 34.3),
+ ('poc78-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
+ ('poc78-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
+ ('poc78-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 2.9),
+ ('poc78-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.4),
+ ('poc78-hood.stl', 'Servo kubbesi (her kapağa bir tane)', 2, '32 × 17 × 1,7', 0.9),
+ ('poc78-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 18,7', 0.9),
+ ('poc78-caps.stl', 'READ / STOP tuş başlıkları (flanşlı)', 1, '17 × 9,6 × 5,1', 0.5),
+ ('poc78-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
 ]
 PRINT_SET = [('Malzeme', 'PETG'), ('Meme', '0,4 mm, 235–245 °C'), ('Tabla', '75–85 °C'),
  ('Katman', '0,2 mm'), ('Duvar', '3 duvar'), ('Doluluk', '%25 gyroid'), ('Destek', 'Yok'),
- ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc77-build-plate.stl, ≈52 g'),
- ('Dosyaların yeri', 'mechanical/v77-poc-duzeltme/stl/')]
+ ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc78-build-plate.stl, ≈52 g'),
+ ('Dosyaların yeri', 'mechanical/v78-poc-kablo-yollari/stl/')]
 
 PINS = [
  ('GPIO 14', 'I²C SDA', 'MPU6050 (0x68), MAX30102 (0x57), ADS1115 (0x48)', ''),
@@ -183,7 +183,7 @@ STEPS = [
   ['Havya, 40 W', 'Havya standı', 'Lehim teli', 'Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar']),
  ('Masa testi', 'Servo, titreşim (BC337 devresiyle) ve sesi (RC süzgeç + 10 kΩ / 1 kΩ bölücü + PAM8403) tek tek deneyin',
   ['Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar', 'Dijital multimetre']),
- ('Ölçü', 'Kumpasla ölçüp poc77.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (21 mm varsayıldı), kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, IC206, TP4056, ADS1115 ve GPS modülü + anten ölçüleri, SG90 milinin uca uzaklığı. Sonra iki kontrolü yeniden çalıştırın',
+ ('Ölçü', 'Kumpasla ölçüp poc78.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (21 mm varsayıldı), kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, IC206, TP4056, ADS1115 ve GPS modülü + anten ölçüleri, SG90 milinin uca uzaklığı. Sonra iki kontrolü yeniden çalıştırın',
   ['Dijital kumpas', 'Bilgisayar']),
  ('Baskı', 'Önce yalnız tabanı basıp parçaları içine koyarak deneyin; sığıyorsa geri kalanını basın. Çapakları ve tamburun brimini temizleyin',
   ['3D yazıcı', 'Maket bıçağı', 'Zımpara kağıdı', 'İğne eğe seti', 'El matkabı']),
@@ -208,12 +208,12 @@ STEPS = [
   ['Hızlı yapıştırıcı', 'Çift taraflı bant', 'Kapton bant', 'Cımbız', 'Sıcak silikon tabancası']),
  ('Montaj 5', 'Alt kat (sol bölme, zemin): TP4056, MPU6050 ve pertinaksı çift taraflı bantla yapıştırın; kablolarını bağlayın',
   ['Çift taraflı bant', 'Kapton bant', 'Cımbız']),
- ('Montaj 6', 'Ara rafı duvar rafına ve dört direğin pimlerine oturtun. Üstüne ADS1115, PAM8403 ve 2 × 6 dişi konnektörü yapıştırın; alt kattan gelen kabloları raf yarıklarından geçirin',
+ ('Montaj 6', 'Ara rafı duvar rafına ve dört direğin pimlerine oturtun. Üstüne ADS1115, PAM8403 ve 2 × 6 dişi konnektörü yapıştırın. Konnektörü GPS rafının ortadaki ayağının yerinden ≈1,5 mm sağa koyun: hoparlör kablosu aradan geçer. Alt kattan gelen kabloları raf yarıklarından geçirin',
   ['Çift taraflı bant', 'Cımbız']),
- ('Montaj 7', 'Hoparlörü arka duvardaki ızgaranın arkasına yapıştırın; kablosunu amfiye bağlayın', ['Sıcak silikon tabancası', 'Sıcak silikon çubuğu']),
+ ('Montaj 7', 'Hoparlörü arka duvardaki ızgaranın arkasına yapıştırın. Kablosunu ADS1115\'in arkasından, sonra ADS1115 ile konnektörün arasından öne, amfiye götürün', ['Sıcak silikon tabancası', 'Sıcak silikon çubuğu']),
  ('Montaj 7b', 'GPS rafını üç ayağı ara rafa, kenarı sol duvardaki çıkıntılara gelecek şekilde oturtun. GPS modülünü anteni yukarı bakacak şekilde rafa yapıştırın; kablolarını raf yarığından konnektöre indirin',
   ['Çift taraflı bant', 'Cımbız']),
- ('Montaj 8', 'Servo kablosunu yuvanın altındaki oluğa yatırıp arka duvardaki açık yarıktan bölmeye çıkarın (fişi yukarıdan geçer). Sonra servoyu yuvasına, tamburun milini dikmedeki U yuvasına aynı anda yukarıdan oturtun. Servo yuvasının tabanına tam oturmalı', ['İğne eğe seti', 'Cımbız']),
+ ('Montaj 8', 'Servo kablosunu yuvanın altındaki oluğa yatırıp arka duvardaki açık yarıktan çıkarın (fişi yukarıdan geçer). Kabloyu ara rafın ön kenarı boyunca, MPU6050\'nin üstünden sağa götürüp kartın önündeki dikey kanaldan aşağı indirin. Sonra servoyu yuvasına, tamburun milini dikmedeki U yuvasına aynı anda yukarıdan oturtun. Servo yuvasının tabanına tam oturmalı', ['İğne eğe seti', 'Cımbız']),
  ('Montaj 9', 'Tuş plakasını ön duvar rafına ve arkadaki iki direğe oturtun; anahtar, motor ve tuş kablolarını ön kanaldan bölmeye indirin',
   ['Cımbız', 'Hassas tornavida seti']),
  ('Montaj 10', 'Kart: demeti kartın altından bölmeye geçirin; ESP32-CAM\'i MB\'ye takın. Kamera kablosu: tamburdan çıkıp kartla tambur arasında bir kez sarksın, kartın üstünde iki 45° katlamayla 13 mm sağa kayıp ön taraftan sokete girsin. Önce 13 mm genişliğinde kağıt şeritle deneyin; katlamaları kapton bantla karta sabitleyin, sarkan kısım serbest kalsın; yığını ön ray ile arka rafa oturtun (USB-C arka duvardaki deliğe); 2 × 6 konnektörü birleştirin',
@@ -341,7 +341,7 @@ for name, rows in (('Elektronik', ELEK), ('Küçük Parçalar', KUCUK), ('Aletle
 ws = ws0
 OW = {1: 30, 2: 15, 3: 15, 4: 15, 5: 15}
 for c, w in OW.items(): ws.column_dimensions[COL(c)].width = w
-title(ws, 'REHBER PoC (v77) malzeme listesi', None, 5)
+title(ws, 'REHBER PoC (v78) malzeme listesi', None, 5)
 ws['A2'] = '13 Kasım 2026 · fiyatlar TL, KDV dahil'; ws['A2'].font = f_note
 
 def q(name): return f"'{name}'" if ' ' in name else name

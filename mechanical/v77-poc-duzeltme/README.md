@@ -1,4 +1,6 @@
-# v77 — Gerçek parçalara göre düzeltilmiş PoC kasası (basılacak sürüm)
+# v77 — Gerçek parçalara göre düzeltilmiş PoC kasası
+
+> **Yeni sürüm: [v78](../v78-poc-kablo-yollari/README.md).** Basılan parçalar aynı; v78 servo ve hoparlör kablolarının yolunu ve 2 × 6 konnektörün yerini düzeltiyor.
 
 Tarih: 14 Kasım 2026. Önceki: [v76](../v76-poc-son/README.md) (değiştirilmedi). CAD: [poc77.scad](poc77.scad).
 - Kontroller: [check_poc77.py](../../scripts/check_poc77.py) → [check.json](check.json)

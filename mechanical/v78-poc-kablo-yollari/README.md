@@ -1,4 +1,6 @@
-# v78 — Kablo yolları düzeltilmiş PoC kasası (basılacak sürüm)
+# v78 — Kablo yolları düzeltilmiş PoC kasası
+
+> **Yeni sürüm: [v79](../v79-poc-servo-devre/README.md).** v79 servo kablosunun çıktığı ucu, servo yüksekliğini, küçük devrelerin yerini, tuş başlıklarını ve anahtar yarığını düzeltiyor. Ayrıca bu sürümün `poc78-build-plate.stl` dosyasında **taban yok**; tek tek STL'ler tam.
 
 Tarih: 14 Kasım 2026. Önceki: [v77](../v77-poc-duzeltme/README.md) (değiştirilmedi). CAD: [poc78.scad](poc78.scad).
 - Kontroller: [check_poc78.py](../../scripts/check_poc78.py) → [check.json](check.json)

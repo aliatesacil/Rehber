@@ -1,34 +1,45 @@
 # v74 — PoC malzeme listesi (Excel)
 
-Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v78 kasa](../../../../mechanical/v78-poc-kablo-yollari/README.md) (önce v73–v77).
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v79 kasa](../../../../mechanical/v79-poc-servo-devre/README.md) (önce v73–v78).
 
-v78 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+v79 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
 
 | Sayfa | İçerik |
 |---|---|
 | Özet | Kategori toplamları, mağaza başına kargo, bütçe sınırı |
-| Elektronik | Cihaza giren modüller, GPS, pil, kasa baskısı, kayış (19 satır) |
+| Elektronik | Cihaza giren modüller, GPS, pil, regülatör ve dönüştürücü kartı, kasa baskısı, kayış (20 satır) |
 | Küçük Parçalar | Direnç, kondansatör, transistör, tuş, header, kablo (18 satır) |
 | Aletler | Havya ve ince uç, stant, multimetre, yan keski, cımbız, tornavida, silikon tabancası, kumpas, eğe, el matkabı… (20 satır) |
 | Sarf Malzeme | Lehim teli, lehim pastası, silikon çubuğu, yapıştırıcı, bant (9 satır) |
 | Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
 | Baskı | 9 STL, adetler, gramajlar, baskı ayarları |
-| Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci |
-| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v78 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+| Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci, devrelerin yeri |
+| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v79 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
 
 ## Toplamlar (KDV dahil, varsayılan seçimlerle)
 
 | | TL |
 |---|---|
-| Cihazın parçaları | 3.024 |
+| Cihazın parçaları | 3.040 |
 | Kargo (hepsi birlikte sipariş edilirse) | 150 |
-| **PoC cihaz maliyeti** | **3.174** |
+| **PoC cihaz maliyeti** | **3.190** |
 | Aletler (hiç alet yokmuş gibi) | 2.704 |
 | Sarf malzeme | 711 |
-| Her şey dahil | 6.588 |
+| Her şey dahil | 6.604 |
 
 - Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
 - Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 14 Kasım (3): v79, servo kablosu, servo yüksekliği, devrelerin yeri
+
+- Yeni parça: SOP8/SOIC8 → DIP8 dönüştürücü kartı (Robotistan, 16,05 TL, 14 Kasım'da stokta). TPS7333'ün bacak aralığı 1,27 mm; pertinaksa doğrudan oturmuyor. Cihaz 3.174 → 3.190 TL.
+- Bağlantılar'a "Devrelerin yeri" satırı eklendi: regülatör ön kartta (7 × 5 delik, tamburun altında), ses süzgeci bölme kartında (6 × 5 delik), tuş merdiveni ve pil bölücüsünün alt direnci ADS1115'in deliklerinde, titreşim sürücüsü motorun yanında.
+- BC337'nin bacak sırası yazıldı (düz yüz size bakarken kolektör, baz, emiter).
+- Montaj 4: ön kart, titreşim sürücüsü, anahtarın ayak yönü. Montaj 8: servo kablosu üstten, kubbenin bacasından. Montaj 11: dönüş denemesi kapakla da yapılır.
+- Ölçü adımına servo yüksekliği, servo kablosunun ucu, anahtar kolu ve 470 µF'ın ölçüsü eklendi.
+- GPS anteni modüle yapışık değil, kısa kabloyla bağlı (ürün fotoğrafı); satır ve Montaj 7b düzeltildi.
+- Baskı sayfası: `poc79-*.stl`, ≈53 g. v76–v78'in tek tabla dosyasında taban yoktu.
+- Ayrıntılar [v79](../../../../mechanical/v79-poc-servo-devre/README.md) belgesinde.
 
 ## 14 Kasım (2): v78, kablo yolları
 

@@ -1,4 +1,4 @@
-"""v74 list, updated for the v78 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes): as an Excel workbook (parts, small parts, tools, consumables,
+"""v74 list, updated for the v79 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes; v79 servo cable end, servo height, where the small circuits go): as an Excel workbook (parts, small parts, tools, consumables,
 software, print files, wiring, assembly). Prices KDV dahil. 'stokta 6 Kas' = from the v72 stock scan,
 'stokta 7 Kas' = shop search page showed it in stock with an add-to-cart button on 2026-11-07,
 'tahmin' = estimate. Nothing was ordered."""
@@ -14,7 +14,7 @@ O = R / 'hardware/v10/research/v74-poc-malzeme'; O.mkdir(parents=True, exist_ok=
 OUT = O / 'REHBER-PoC-malzeme-listesi.xlsx'
 
 RB, DN, TY, AK, YR = 'Robotistan', 'Direnc.net', 'Trendyol', 'Trendyol (Alkatronik)', 'Yerel / kırtasiye / hırdavat'
-S6, S7, S13, T = 'stokta 6 Kas', 'stokta 7 Kas', 'stokta 13 Kas', 'tahmin'
+S6, S7, S13, S14, T = 'stokta 6 Kas', 'stokta 7 Kas', 'stokta 13 Kas', 'stokta 14 Kas', 'tahmin'
 rb = lambda p: 'https://www.robotistan.com/' + p
 dn = lambda p: 'https://www.direnc.net/' + p
 Z, OE, IB = 'Zorunlu', 'Önerilen', 'İsteğe bağlı'
@@ -22,25 +22,27 @@ Z, OE, IB = 'Zorunlu', 'Önerilen', 'İsteğe bağlı'
 # (parça, ne için, adet, birim TL, gerekli, al?, elimde var?, mağaza, kaynak, bağlantı, not)
 ELEK = [
  ('ESP32-CAM + ESP32-CAM-MB USB-C programlayıcı + 75 mm OV2640 kamera (set)', 'Ana kart, kamera, USB', 1, 1169.00, Z, 'Evet', 'Hayır', TY, S13, 'https://www.trendyol.com/noname/esp32-cam-esp32-seri-wifi-esp32-75mm-long-ov2640-kamera-type-c-p-1099656165',
-  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77/v78 kasası buna göre'),
+  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77–v79 kasası buna göre'),
  ('MAX30102 nabız / SpO₂ modülü', 'Nabız ölçümü', 1, 276.50, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/max30102-nabiz-kalp-atis-hizi-sensoru-biyosensor-i2c-kandaki-oksijen-konsantrasyonu-olcumu-oksimetr-p-140753279', '20,6 × 15,5 mm (ürün fotoğrafı); v77 kasası buna göre. Sensör yüzü aşağı takılır'),
  ('Hoparlör 14 × 20 mm, 1 W 8 Ω', 'Sesli okuma', 1, 89.90, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/hoparlor-1w-8ohm-14x20mm-8cm-kablolu-mini-speaker-ses-muzik-amfi-urun-muze-otomobil-telefon-sesli-yo-p-898848236', ''),
  ('SG90 servo motor, 180°', 'Kamera tamburunu döndürür', 1, 83.29, Z, 'Evet', 'Hayır', RB, S13, rb('tower-pro-sg90-rc-mini-servo-motor'), ''),
  ('PAM8403 mini amfi (2 × 3 W)', 'Hoparlör yükselteci', 1, 22.05, Z, 'Evet', 'Hayır', RB, S13, rb('23w-mini-amfi-devresi-pam8403'), ''),
  ('MPU6050 ivme + jiroskop (GY-521)', 'Düşme / hareket algılama', 1, 122.49, Z, 'Evet', 'Hayır', RB, S13, rb('mpu6050-6-eksen-ivme-ve-gyro-sensoru-6-dof-3-axis-accelerometer-and-gyros'), ''),
  ('Şaftsız titreşim motoru 10 × 3 mm', 'Titreşimli uyarı', 1, 71.66, Z, 'Evet', 'Hayır', RB, S13, rb('saftsiz-titresim-motoru-10x3mm-50mm-kablo-boyu'), '3 V\'ta 13.500 dev/dk'),
- ('IC206 90° sürgülü anahtar', 'Açma / kapama', 1, 6.31, Z, 'Evet', 'Hayır', RB, S13, rb('ic206-90-derece-surgulu-switch'), '10,5 × 5,7 × 10 mm (Robotistan). Sağ duvardaki yuvada dik durur, kolu yukarı-aşağı kayar'),
- ('5 × 10 cm delikli pertinaks (bakır, tek yüzlü)', 'Küçük devreler (regülatör, sürücü, tuş merdiveni, bölücüler, ses süzgeci)', 1, 19.48, Z, 'Evet', 'Hayır', RB, S13, rb('5x10-cm-delikli-pertinaks-tek-yuzlu'), '10 × 10 cm tükendi (13 Kas)'),
+ ('IC206 90° sürgülü anahtar', 'Açma / kapama', 1, 6.31, Z, 'Evet', 'Hayır', RB, S13, rb('ic206-90-derece-surgulu-switch'), '10,5 × 5,7 × 10 mm (Robotistan). Sağ duvardaki yuvada dik durur, kolu yukarı-aşağı kayar; bükük ayakları arkaya bakar'),
+ ('5 × 10 cm delikli pertinaks (bakır, tek yüzlü)', 'İki küçük kart: ön kart (regülatör, 7 × 5 delik) ve bölme kartı (ses süzgeci, 6 × 5 delik)', 1, 19.48, Z, 'Evet', 'Hayır', RB, S13, rb('5x10-cm-delikli-pertinaks-tek-yuzlu'), '10 × 10 cm tükendi (13 Kas)'),
  ('M2 × 8 mm yıldız silindirik baş vida', 'Kapak vidaları', 6, 0.69, Z, 'Evet', 'Hayır', RB, S13, rb('m2-8mm-yildiz-basli-civata'), '4 gerekli + 2 yedek. Doğrudan baskı direklerine vidalanır (kılavuz delik 1,7 mm)'),
- ('GY-NEO6MV2 GPS modülü (25 × 25 mm seramik anten takılı)', 'Konum (acil durum)', 1, 247.43, Z, 'Evet', 'Hayır', RB, S13, rb('gy-neo6mv2-gps-modulu-ucus-kontrol-sistem-gpsi'), ''),
+ ('GY-NEO6MV2 GPS modülü (25 × 25 mm seramik anten, kısa kablolu)', 'Konum (acil durum)', 1, 247.43, Z, 'Evet', 'Hayır', RB, S13, rb('gy-neo6mv2-gps-modulu-ucus-kontrol-sistem-gpsi'), 'Ürün fotoğrafında anten modüle kısa bir kabloyla (u.FL) bağlı, yapışık değil. Modülün üstüne, araya kapton bant koyarak yapıştırılır'),
  ('3,7 V 400 mAh Li-Po pil, koruma devreli (35 × 25 × 5 mm)', 'Güç', 1, 202.65, Z, 'Evet', 'Hayır', DN, S13, dn('37v-400mah-li-polymer-pil'), 'Power-Xtra 16406'),
  ('ADS1115 16 bit I²C ADC modülü', 'Tuşları ve pil gerilimini okur', 1, 145.18, Z, 'Evet', 'Hayır', DN, S13, dn('ads1115-16-bit-i2c-4-kanal-modul'),
   'ESP32-CAM\'in boş pinleri WiFi açıkken analog okuyamıyor; bu yüzden gerekli'),
  ('TP4056 USB Tip-C Li-Po şarj modülü', 'Pili şarj eder', 1, 17.01, Z, 'Evet', 'Hayır', DN, S13, dn('tp4056-18650-lityum-pil-sarj-modulu-usb-tip-c'), ''),
  ('TPS7333QDR 3,3 V 500 mA LDO regülatör (SOIC-8)', '3,3 V besleme', 1, 60.79, Z, 'Evet', 'Hayır', DN, S13, dn('tps7333qdr-smd-lineer-voltaj-regulatoru'),
   '400 mA\'lık LR9102 yerine: WiFi + kamera + GPS tepe akımı 500 mA\'e yaklaşıyor. SOIC-8 elle lehimlenebilir'),
+ ('SOP8 / SOIC8 → DIP8 dönüştürücü kartı', 'TPS7333\'ü pertinaksa takmak', 1, 16.05, Z, 'Evet', 'Hayır', RB, S14, rb('sop8-soic8-dip8-smd-donusturucu-karti'),
+  'TPS7333\'ün bacak aralığı 1,27 mm; 2,54 mm\'lik pertinaksa doğrudan oturmaz'),
  ('1N5819 1 A 40 V Schottky diyot', 'MB 5 V → TP4056 girişi (iki USB beslemesini ayırır)', 1, 1.57, Z, 'Evet', 'Hayır', DN, S13, dn('1n5819-1a-40v-schottky-rectifier-mic'), ''),
- ('PETG kasa baskısı (≈52 g, 10 parça)', 'Kasa', 1, 70.00, Z, 'Evet', 'Hayır', YR, T, '',
+ ('PETG kasa baskısı (≈53 g, 10 parça)', 'Kasa', 1, 70.00, Z, 'Evet', 'Hayır', YR, T, '',
   'Kendi yazıcınız varsa yalnız filament (≈45 g). Yoksa baskı hizmeti fiyatını buraya yazın. Dosyalar "Baskı" sayfasında'),
  ('22 mm kumaş saat kayışı (NATO tipi)', 'Bileklik kayışı', 1, 150.00, Z, 'Evet', 'Hayır', YR, T, '',
   'Kasanın iki kulağındaki yuvalar 22,5 × 2,5 mm. Saatçi ya da Trendyol. Kendinden yapışkanlı velkro sırt sırta yapıştırılınca ≈3 mm oluyor ve yuvaya girmiyor'),
@@ -59,7 +61,7 @@ KUCUK = [
  ('10 nF seramik kondansatör', 'Ses için 2 kademeli RC süzgeç', 4, 0.55, Z, 'Evet', 'Hayır', RB, S13, '', '2 gerekli + 2 yedek'),
  ('100 nF seramik kondansatör', 'Modüllerin besleme ayağına (parazit süzme)', 6, 1.16, Z, 'Evet', 'Hayır', RB, S13, '', ''),
  ('10 µF 25 V elektrolitik kondansatör', 'Regülatörün giriş ve çıkışı', 3, 2.08, Z, 'Evet', 'Hayır', RB, S13, '', '2 gerekli + 1 yedek'),
- ('470 µF 16 V elektrolitik kondansatör', 'Regülatör çıkışı: kararlılık ve WiFi anlık akımı', 2, 4.10, Z, 'Evet', 'Hayır', RB, S13, '', '1 gerekli + 1 yedek. Regülatörün OUT–GND bacaklarının dibine. TPS7333 veri sayfası: seramik kondansatörlü yükte çıkış kondansatörünün ESR\'si 1,2 Ω\'un altında olmalı'),
+ ('470 µF 16 V elektrolitik kondansatör', 'Regülatör çıkışı: kararlılık ve WiFi anlık akımı', 2, 4.10, Z, 'Evet', 'Hayır', RB, S13, '', '1 gerekli + 1 yedek. Ön kartta, regülatörün OUT–GND bacaklarının dibinde, yatık. Kasada Ø8 × 12 mm\'ye kadar yer var. TPS7333 veri sayfası: seramik kondansatörlü yükte çıkış kondansatörünün ESR\'si 1,2 Ω\'un altında olmalı'),
  ('6 × 6 mm tact buton', 'READ ve STOP tuşları', 4, 3.00, Z, 'Evet', 'Hayır', YR, T, '',
   '2 gerekli + 2 yedek. 4 bacaklı, 6 × 6 × 5 mm; bacakları basılan tuş plakasından geçer. Robotistan\'da yalnız 200\'lü set var (190,89 TL); tek tek elektronikçiden alınabilir'),
  ('1 × 40 dişi pin header', 'Modülleri sökülebilir takmak', 2, 11.45, Z, 'Evet', 'Hayır', RB, S13, '', 'Yan keskiyle istenen boya kesilir'),
@@ -122,33 +124,33 @@ SOFT = [
  ('Proje yazılımı: firmware/poc/', 'Pin planı (EspCamBoard.h), tuş merdiveni (KeyLadder.h), servo tambur (ServoDrum.h)', 'Bu proje', '—',
   'Hazır ve testli: 248 senaryo, 2.394 kontrol. Yazılacak: ADS1115 ve MPU6050 sürücüleri, ses örnekleyici, kamera pin tablosu, ana program'),
  ('Dilimleyici: PrusaSlicer, OrcaSlicer ya da Cura', 'STL\'den yazıcı dosyası (G-code) üretmek', 'Üreticilerin siteleri', 'Ücretsiz', 'Basmadan önce önizlemeye bir kez bakın (bu makinede dilimleyiciyle denenmedi)'),
- ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc78.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
- ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc78.py, print_check_poc78.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
+ ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc79.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
+ ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc79.py, print_check_poc79.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
  ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı telefon / bulut okur', '—', '—', 'Yazılacak'),
 ]
 
 PRINT = [
- ('poc78-base.stl', 'Taban', 1, '80 × 63 × 31,4', 34.3),
- ('poc78-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
- ('poc78-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
- ('poc78-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 2.9),
- ('poc78-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.4),
- ('poc78-hood.stl', 'Servo kubbesi (her kapağa bir tane)', 2, '32 × 17 × 1,7', 0.9),
- ('poc78-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 18,7', 0.9),
- ('poc78-caps.stl', 'READ / STOP tuş başlıkları (flanşlı)', 1, '17 × 9,6 × 5,1', 0.5),
- ('poc78-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
+ ('poc79-base.stl', 'Taban', 1, '80 × 63 × 31,4', 34.3),
+ ('poc79-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
+ ('poc79-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
+ ('poc79-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 3.0),
+ ('poc79-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.4),
+ ('poc79-hood.stl', 'Servo kubbesi, arkasında kablo bacası (her kapağa bir tane)', 2, '32,6 × 18,6 × 4,5', 1.4),
+ ('poc79-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 17,3', 0.8),
+ ('poc79-caps.stl', 'READ / STOP tuş başlıkları (flanşlı)', 1, '16,6 × 9,6 × 5,1', 0.5),
+ ('poc79-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
 ]
 PRINT_SET = [('Malzeme', 'PETG'), ('Meme', '0,4 mm, 235–245 °C'), ('Tabla', '75–85 °C'),
  ('Katman', '0,2 mm'), ('Duvar', '3 duvar'), ('Doluluk', '%25 gyroid'), ('Destek', 'Yok'),
- ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc78-build-plate.stl, ≈52 g'),
- ('Dosyaların yeri', 'mechanical/v78-poc-kablo-yollari/stl/')]
+ ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc79-build-plate.stl, ≈53 g (10 parça; v76–v78\'in tek tabla dosyasında taban yoktu)'),
+ ('Dosyaların yeri', 'mechanical/v79-poc-servo-devre/stl/')]
 
 PINS = [
  ('GPIO 14', 'I²C SDA', 'MPU6050 (0x68), MAX30102 (0x57), ADS1115 (0x48)', ''),
  ('GPIO 15', 'I²C SCL', 'Aynı üç modül', ''),
  ('GPIO 13', 'GPS (UART2 RX)', 'GY-NEO6MV2 TX; GPS\'in RX ucu bağlanmaz; 9600 baud', ''),
  ('GPIO 4', 'Servo sinyali', 'SG90 turuncu kablo (kırmızı → pil +, kahverengi → GND); kartın beyaz LED\'i de bu pinde, servo sürülürken kasanın içinde yanıp söner', ''),
- ('GPIO 12', 'Titreşim', '1 kΩ → BC337 bazı; GPIO12 ile GND arasına 100 kΩ', ''),
+ ('GPIO 12', 'Titreşim', '1 kΩ → BC337 bazı; GPIO12 ile GND arasına 100 kΩ. BC337\'nin düz yüzü size bakarken bacaklar soldan sağa: kolektör, baz, emiter', ''),
  ('GPIO 2', 'Ses (PWM)', '1 kΩ → 10 nF GND\'ye → 1 kΩ → 10 nF GND\'ye → 10 kΩ → PAM8403 sol giriş; sol giriş → 1 kΩ → GND (bölücü, ÷11)', ''),
  ('ADS1115 AIN0', 'READ / STOP', '3,3 V → 10 kΩ → AIN0; AIN0 → READ → 10 kΩ → GND; AIN0 → STOP → 1 kΩ → GND', ''),
  ('ADS1115 AIN1', 'Pil gerilimi', 'Pil + (anahtardan ÖNCE) → 100 kΩ → AIN1 → 100 kΩ → GND', ''),
@@ -162,6 +164,7 @@ POWER = [
  ('Şarj', 'MB 5 V (kart demetinde) → 1N5819 (çizgili uç TP4056 tarafında) → TP4056 IN+ ; TP4056 IN− → GND ; B+ / B− → pil. TP4056\'nın kendi USB-C\'si kullanılmaz'),
  ('TP4056 şarj akımı', 'Modüldeki R_PROG (1,2 kΩ, üstünde "122") sökülür, yerine 4,7 kΩ takılır → ≈250 mA. 1,2 kΩ ile 1 A: 400 mAh pil için 2,5 kat fazla, bilgisayar USB\'si için de fazla'),
  ('Kart bağlantıları', 'Kablolar ESP32-CAM-MB\'nin alt yüzündeki header lehimlerine (GPIO 2, 4, 12, 13, 14, 15, 3V3, GND, 5V); kartın altından geçip sol bölmedeki 2 × 6 konnektöre bağlanır'),
+ ('Devrelerin yeri', 'ÖN KART (7 × 5 delik, 18 × 13 mm; nabız sensörünün üstünde, tamburun altında): TPS7333 dönüştürücü kartıyla, girişte 10 µF, çıkışta 10 µF + 470 µF. Kondansatörler yatık; kartın altı dahil toplam yükseklik 12 mm\'yi geçmemeli. BÖLME KARTI (6 × 5 delik, 16 × 13 mm; sol bölmenin zemininde, rafın altında): yalnız ses süzgeci ve bölücüsü (3 × 1 kΩ, 10 kΩ, 2 × 10 nF), parçalar yatık, en çok 4 mm. ADS1115\'İN LEHİM DELİKLERİNDE: VDD–A0 arası 10 kΩ; READ\'in 10 kΩ\'u ve STOP\'un 1 kΩ\'u (birer ucu GND deliğinde, öbür uçları tuşlardan gelen tellere); A1–GND arası 100 kΩ. KABLO ÜSTÜNDE, makaron içinde: pil ölçümünün üst 100 kΩ\'u (pil + teli ile A1 arasında), 1N5819 (5 V telinde), 1N4148 (motorun iki ucunda). TİTREŞİM MOTORUNUN YANINDA, makaron içinde: BC337 + 1 kΩ + 100 kΩ'),
  ('GND pini', 'Kart demetinin GND\'si ESP32-CAM\'in 5V pininin YANINDAKİ GND\'dir. U0T\'nin yanındaki "GND" (bazı kartlarda "GND/R") çoğu kartta reset hattıdır; oraya lehimlenirse kart açılmaz. Lehimden önce multimetreyle MB\'nin USB-C kılıfına süreklilik ölçün'),
  ('Pil ölçümü', 'Bölücü pil + ucuna, anahtardan ÖNCE bağlanır. Anahtardan sonra bağlanırsa USB takılı ve anahtar kapalıyken ≈2,7 V gibi yanlış okur. Anahtar kapalıyken bölücü ≈20 µA çeker (önemsiz)'),
  ('Ses seviyesi', 'GPIO2\'deki 3,3 V PWM süzgeçten sonra 10 kΩ seri + 1 kΩ GND\'ye bölücüden geçer (÷11). Bölücü olmazsa PAM8403 (≈16 kat kazanç) sesi kırpar'),
@@ -183,11 +186,11 @@ STEPS = [
   ['Havya, 40 W', 'Havya standı', 'Lehim teli', 'Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar']),
  ('Masa testi', 'Servo, titreşim (BC337 devresiyle) ve sesi (RC süzgeç + 10 kΩ / 1 kΩ bölücü + PAM8403) tek tek deneyin',
   ['Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar', 'Dijital multimetre']),
- ('Ölçü', 'Kumpasla ölçüp poc78.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (21 mm varsayıldı), kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, IC206, TP4056, ADS1115 ve GPS modülü + anten ölçüleri, SG90 milinin uca uzaklığı. Sonra iki kontrolü yeniden çalıştırın',
+ ('Ölçü', 'Kumpasla ölçüp poc79.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (22 mm varsayıldı); SG90\'ın tabanından kolun üst yüzüne yükseklik (31 mm varsayıldı, ±0,9 mm pay var) ve milinin uca uzaklığı; SG90 kablosunun hangi uçtan çıktığı; IC206\'nın kolu (3,5 × 2,6 mm varsayıldı) ve ayaklarının yönü; 470 µF kondansatörün çapı ve boyu (en çok Ø8 × 12 mm); kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, TP4056, ADS1115 ve GPS modülü + anten ölçüleri. Sonra iki kontrolü yeniden çalıştırın',
   ['Dijital kumpas', 'Bilgisayar']),
  ('Baskı', 'Önce yalnız tabanı basıp parçaları içine koyarak deneyin; sığıyorsa geri kalanını basın. Çapakları ve tamburun brimini temizleyin',
   ['3D yazıcı', 'Maket bıçağı', 'Zımpara kağıdı', 'İğne eğe seti', 'El matkabı']),
- ('Lehim', 'Pertinaksı yan keskiyle gereken boya bölün. Küçük devreleri lehimleyin: TPS7333 + kondansatörler (470 µF ve 10 µF regülatörün OUT–GND bacaklarının dibinde), titreşim sürücüsü, tuş merdiveni, pil bölücü, ses süzgeci + bölücü. Kablo eklerine makaron geçirin; flux kalıntısını alkolle silin',
+ ('Lehim', 'Pertinaksı yan keskiyle iki parçaya bölün: ön kart 7 × 5 delik, bölme kartı 6 × 5 delik. Ön kart: TPS7333\'ü önce dönüştürücü karta lehimleyin, sonra kartı pertinaksa takın; 10 µF giriş, 10 µF ve 470 µF çıkış kondansatörlerini regülatörün bacaklarının dibine, yatık lehimleyin (toplam yükseklik en çok 12 mm). Bölme kartı: ses süzgeci + bölücü, parçalar yatık (en çok 4 mm). Öbür parçaların yeri Bağlantılar sayfasındaki "Devrelerin yeri" satırında: ADS1115\'in deliklerine dört direnç, motorun yanına titreşim sürücüsü, kablo üstüne iki diyot ve bir direnç. Kablo eklerine makaron geçirin; flux kalıntısını alkolle silin',
   ['Havya, 40 W', 'İnce havya ucu', 'Havya standı', 'Lehim teli', 'Lehim pastası', 'Cımbız', 'Büyüteçli yardımcı el',
    'Yan keski', 'Isıyla daralan makaron', 'Çakmak', 'İzopropil alkol', 'Lehim pompası']),
  ('Lehim', 'Besleme testi: ESP32-CAM\'i yalnız pil → anahtar → TPS7333 devresinden besleyin (USB takılı değil). WiFi ile fotoğraf gönderin: kart kendini sıfırlamamalı, 3V3 ≈3,3 V olmalı, regülatör ısınmamalı. Bu test geçmeden devre kasaya girmez',
@@ -204,22 +207,22 @@ STEPS = [
   ['Yan keski', 'Bilgisayar', 'USB-A – USB-C veri kablosu', 'Hassas tornavida seti', 'Dijital kumpas', 'Zımpara kağıdı']),
  ('Montaj 3', 'Tambur: kamerayı kablosu tamburun ARKA duvarındaki yarıktan çıkacak şekilde yerleştirin, mercek üst pencereden baksın, bir damla sıcak silikonla sabitleyin. Tamburun düz ucunu kola hızlı yapıştırıcıyla yapıştırın',
   ['Sıcak silikon tabancası', 'Sıcak silikon çubuğu', 'Hızlı yapıştırıcı', 'Cımbız']),
- ('Montaj 4', 'Taban zemini: titreşim motorunu tuş plakası rafının arkasına yapıştırın. Nabız sensörünü sensör yüzü aşağı, VIN-SDA-SCL-GND ayakları arkaya bakacak şekilde penceresinin üstüne yapıştırın. Anahtarı dik olarak, kolu sağ duvardaki dikey yarığa girecek şekilde yuvasına takıp bir damla sıcak silikonla sabitleyin; pilin altını kapton bantla yalıtıp kartın yerine, tabana koyun',
+ ('Montaj 4', 'Taban zemini: titreşim motorunu tuş plakası rafının arkasına yapıştırın. Nabız sensörünü sensör yüzü aşağı, VIN-SDA-SCL-GND ayakları arkaya bakacak şekilde penceresinin üstüne yapıştırın. Ön kartın altını kapton bantla yalıtıp nabız sensörünün üstüne çift taraflı bantla yapıştırın (tamburun altında kalır). Anahtarı dik olarak, kolu sağ duvardaki dikey yarığa girecek, bükük ayakları arkaya bakacak şekilde yuvasına takıp bir damla sıcak silikonla sabitleyin (ön duvar ayaklara 2,5 mm uzakta; öne bakarlarsa kısaltın). Titreşim sürücüsünü motorun solundaki boşluğa koyun; pilin altını kapton bantla yalıtıp kartın yerine, tabana koyun',
   ['Hızlı yapıştırıcı', 'Çift taraflı bant', 'Kapton bant', 'Cımbız', 'Sıcak silikon tabancası']),
- ('Montaj 5', 'Alt kat (sol bölme, zemin): TP4056, MPU6050 ve pertinaksı çift taraflı bantla yapıştırın; kablolarını bağlayın',
+ ('Montaj 5', 'Alt kat (sol bölme, zemin): TP4056, MPU6050 ve bölme kartını çift taraflı bantla yapıştırın; kablolarını bağlayın',
   ['Çift taraflı bant', 'Kapton bant', 'Cımbız']),
  ('Montaj 6', 'Ara rafı duvar rafına ve dört direğin pimlerine oturtun. Üstüne ADS1115, PAM8403 ve 2 × 6 dişi konnektörü yapıştırın. Konnektörü GPS rafının ortadaki ayağının yerinden ≈1,5 mm sağa koyun: hoparlör kablosu aradan geçer. Alt kattan gelen kabloları raf yarıklarından geçirin',
   ['Çift taraflı bant', 'Cımbız']),
  ('Montaj 7', 'Hoparlörü arka duvardaki ızgaranın arkasına yapıştırın. Kablosunu ADS1115\'in arkasından, sonra ADS1115 ile konnektörün arasından öne, amfiye götürün', ['Sıcak silikon tabancası', 'Sıcak silikon çubuğu']),
- ('Montaj 7b', 'GPS rafını üç ayağı ara rafa, kenarı sol duvardaki çıkıntılara gelecek şekilde oturtun. GPS modülünü anteni yukarı bakacak şekilde rafa yapıştırın; kablolarını raf yarığından konnektöre indirin',
+ ('Montaj 7b', 'GPS rafını üç ayağı ara rafa, kenarı sol duvardaki çıkıntılara gelecek şekilde oturtun. GPS modülünü rafa yapıştırın; anteni, altına kapton bant koyup seramik yüzü yukarı bakacak şekilde modülün üstüne yapıştırın; kablolarını raf yarığından konnektöre indirin',
   ['Çift taraflı bant', 'Cımbız']),
- ('Montaj 8', 'Servo kablosunu yuvanın altındaki oluğa yatırıp arka duvardaki açık yarıktan çıkarın (fişi yukarıdan geçer). Kabloyu ara rafın ön kenarı boyunca, MPU6050\'nin üstünden sağa götürüp kartın önündeki dikey kanaldan aşağı indirin. Sonra servoyu yuvasına, tamburun milini dikmedeki U yuvasına aynı anda yukarıdan oturtun. Servo yuvasının tabanına tam oturmalı', ['İğne eğe seti', 'Cımbız']),
+ ('Montaj 8', 'Servoyu yuvasına, tamburun milini dikmedeki U yuvasına aynı anda yukarıdan oturtun; servo yuvasının tabanına tam oturmalı. Servo kablosu SG90 çizimine göre mile yakın uçtan çıkar; kasada bu uç üstte kalır. Kabloyu servonun üst yüzünde arkaya yatırın, servonun arkasından aşağı indirin (kapak kapanınca kubbenin arkasındaki baca bu kablonun üstüne gelir), ara rafın ön kenarı boyunca, MPU6050\'nin üstünden sağa götürüp kartın önündeki dikey kanaldan aşağı indirin. Sizin servonuzda kablo öbür uçtan çıkıyorsa servoyu oturtmadan önce kabloyu yuvanın altındaki oluğa yatırıp arka duvardaki açık yarıktan çıkarın', ['İğne eğe seti', 'Cımbız']),
  ('Montaj 9', 'Tuş plakasını ön duvar rafına ve arkadaki iki direğe oturtun; anahtar, motor ve tuş kablolarını ön kanaldan bölmeye indirin',
   ['Cımbız', 'Hassas tornavida seti']),
  ('Montaj 10', 'Kart: demeti kartın altından bölmeye geçirin; ESP32-CAM\'i MB\'ye takın. Kamera kablosu: tamburdan çıkıp kartla tambur arasında bir kez sarksın, kartın üstünde iki 45° katlamayla 13 mm sağa kayıp ön taraftan sokete girsin. Önce 13 mm genişliğinde kağıt şeritle deneyin; katlamaları kapton bantla karta sabitleyin, sarkan kısım serbest kalsın; yığını ön ray ile arka rafa oturtun (USB-C arka duvardaki deliğe); 2 × 6 konnektörü birleştirin',
   ['Cımbız', 'Kapton bant']),
- ('Montaj 11', 'Kapağı kapatmadan servoyu ±45° döndürüp kablonun takılmadığını görün', ['Bilgisayar', 'USB-A – USB-C veri kablosu']),
- ('Montaj 12', 'Kubbe karosunu kapağın servo açıklığına yapıştırın. Tuş başlıklarını kapağın ALTINDAN, flanşları içeride kalacak şekilde deliklerine takın; kapağı 4 vidayla kapatın. Yazılım geliştirirken geliştirme kapağı, gösterimde kapalı kapak',
+ ('Montaj 11', 'Servoyu ±45° döndürüp kamera kablosunun takılmadığını görün: önce kapaksız, sonra kapağı vidalamadan yerine koyup bir kez daha (kablo +45°\'de kapak açıklığının kenarına yaklaşır). Tamburun iki ucunda ≈1 mm boşluk olmalı', ['Bilgisayar', 'USB-A – USB-C veri kablosu']),
+ ('Montaj 12', 'Kubbe karosunu kapağın servo açıklığına, arkasındaki baca kapaktaki çentiğin üstüne gelecek şekilde yapıştırın. Tuş başlıklarını kapağın ALTINDAN, flanşları içeride kalacak şekilde deliklerine takın; kapağı 4 vidayla kapatın. Yazılım geliştirirken geliştirme kapağı, gösterimde kapalı kapak',
   ['Hızlı yapıştırıcı', 'Hassas tornavida seti']),
  ('Kayış', 'Kayışı tabanın iki ucundaki kulak yuvalarından (22,5 × 2,5 mm) geçirin', ['22 mm kumaş saat kayışı']),
  ('Son kontrol', 'İlk açılışı USB\'den yapın; sonra pil ile açın. Isınan parça var mı elle kontrol edin', ['USB-A – USB-C veri kablosu', 'Dijital multimetre']),
@@ -341,7 +344,7 @@ for name, rows in (('Elektronik', ELEK), ('Küçük Parçalar', KUCUK), ('Aletle
 ws = ws0
 OW = {1: 30, 2: 15, 3: 15, 4: 15, 5: 15}
 for c, w in OW.items(): ws.column_dimensions[COL(c)].width = w
-title(ws, 'REHBER PoC (v78) malzeme listesi', None, 5)
+title(ws, 'REHBER PoC (v79) malzeme listesi', None, 5)
 ws['A2'] = '13 Kasım 2026 · fiyatlar TL, KDV dahil'; ws['A2'].font = f_note
 
 def q(name): return f"'{name}'" if ' ' in name else name

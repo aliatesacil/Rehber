@@ -1,4 +1,6 @@
-# v79 — Servo kablosu, servo yüksekliği ve devre yeri düzeltilmiş PoC kasası (basılacak sürüm)
+# v79 — Servo kablosu, servo yüksekliği ve devre yeri düzeltilmiş PoC kasası
+
+> **Yeni sürüm: [v80](../v80-poc-baski-oncesi/README.md).** v80, basılan parçaları birbirine karşı denetledi: kapağın iç dudağı vida direklerine basıyordu. Basmak için v80'i kullanın.
 
 Tarih: 14 Kasım 2026. Önceki: [v78](../v78-poc-kablo-yollari/README.md) (değiştirilmedi). CAD: [poc79.scad](poc79.scad).
 - Kontroller: [check_poc79.py](../../scripts/check_poc79.py) → [check.json](check.json)

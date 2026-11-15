@@ -1,8 +1,8 @@
 # v74 — PoC malzeme listesi (Excel)
 
-Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v79 kasa](../../../../mechanical/v79-poc-servo-devre/README.md) (önce v73–v78).
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v80 kasa](../../../../mechanical/v80-poc-baski-oncesi/README.md) (önce v73–v79).
 
-v79 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+v80 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
 
 | Sayfa | İçerik |
 |---|---|
@@ -14,7 +14,7 @@ v79 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 | Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
 | Baskı | 9 STL, adetler, gramajlar, baskı ayarları |
 | Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci, devrelerin yeri |
-| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v79 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v80 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
 
 ## Toplamlar (KDV dahil, varsayılan seçimlerle)
 
@@ -29,6 +29,13 @@ v79 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 
 - Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
 - Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 15 Kasım: v80, basım öncesi son denetim
+
+- Basılan parçalar birbirine karşı denetlendi. Kapağın iç dudağı dört vida direğine basıyordu (v74'ten beri); dudakta artık direklerin çentikleri var. Raf pim delikleri genişledi, tambur mil yatağı tabana kaynaştı.
+- Baskı sayfası `poc80-*.stl` dosyalarını gösteriyor. Montaj 12: kapak önce vidasız denenir, her kenarda boşluksuz oturmalı.
+- Malzeme ve maliyet değişmedi (3.190 TL).
+- Ayrıntılar [v80](../../../../mechanical/v80-poc-baski-oncesi/README.md) belgesinde.
 
 ## 14 Kasım (3): v79, servo kablosu, servo yüksekliği, devrelerin yeri
 

@@ -1,4 +1,6 @@
-# v81 — Baskıdan sonra çıkabilecek hatalara karşı denetim (basılacak sürüm)
+# v81 — Baskıdan sonra çıkabilecek hatalara karşı denetim
+
+> **Yeni sürüm: [v82](../v82-poc-dilimlenmis/README.md).** v82'de parçalar PrusaSlicer'la dilimlendi. Dilimleyici yalnız tamburda bir köprü uyarısı verdi; tamburun tabladan uzak ucundaki duvarın altına pah eklenerek giderildi. Ayrıca bütün geçmeleri 37 dakikada denemek için bir deneme tablası eklendi. Öbür parçalar v81 ile aynı.
 
 Tarih: 15 Kasım 2026. Önceki: [v80](../v80-poc-baski-oncesi/README.md) (değiştirilmedi). CAD: [poc81.scad](poc81.scad).
 - Kontroller: [check_poc81.py](../../scripts/check_poc81.py) → [check.json](check.json)

@@ -1,4 +1,4 @@
-"""v74 list, updated for the v79 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes; v79 servo cable end, servo height, where the small circuits go; v80 lid lip, shelf pin holes, pre-print checks; v81 after-print checks: thin walls, first layer, fits, strap lugs): as an Excel workbook (parts, small parts, tools, consumables,
+"""v74 list, updated for the v79 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes; v79 servo cable end, servo height, where the small circuits go; v80 lid lip, shelf pin holes, pre-print checks; v81 after-print checks: thin walls, first layer, fits, strap lugs; v82 sliced with PrusaSlicer, drum chamfer, fit-test plate): as an Excel workbook (parts, small parts, tools, consumables,
 software, print files, wiring, assembly). Prices KDV dahil. 'stokta 6 Kas' = from the v72 stock scan,
 'stokta 7 Kas' = shop search page showed it in stock with an add-to-cart button on 2026-11-07,
 'tahmin' = estimate. Nothing was ordered."""
@@ -22,7 +22,7 @@ Z, OE, IB = 'Zorunlu', 'Önerilen', 'İsteğe bağlı'
 # (parça, ne için, adet, birim TL, gerekli, al?, elimde var?, mağaza, kaynak, bağlantı, not)
 ELEK = [
  ('ESP32-CAM + ESP32-CAM-MB USB-C programlayıcı + 75 mm OV2640 kamera (set)', 'Ana kart, kamera, USB', 1, 1169.00, Z, 'Evet', 'Hayır', TY, S13, 'https://www.trendyol.com/noname/esp32-cam-esp32-seri-wifi-esp32-75mm-long-ov2640-kamera-type-c-p-1099656165',
-  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77–v81 kasası buna göre'),
+  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77–v82 kasası buna göre'),
  ('MAX30102 nabız / SpO₂ modülü', 'Nabız ölçümü', 1, 276.50, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/max30102-nabiz-kalp-atis-hizi-sensoru-biyosensor-i2c-kandaki-oksijen-konsantrasyonu-olcumu-oksimetr-p-140753279', '20,6 × 15,5 mm (ürün fotoğrafı); v77 kasası buna göre. Sensör yüzü aşağı takılır'),
  ('Hoparlör 14 × 20 mm, 1 W 8 Ω', 'Sesli okuma', 1, 89.90, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/hoparlor-1w-8ohm-14x20mm-8cm-kablolu-mini-speaker-ses-muzik-amfi-urun-muze-otomobil-telefon-sesli-yo-p-898848236', ''),
  ('SG90 servo motor, 180°', 'Kamera tamburunu döndürür', 1, 83.29, Z, 'Evet', 'Hayır', RB, S13, rb('tower-pro-sg90-rc-mini-servo-motor'), ''),
@@ -124,29 +124,31 @@ SOFT = [
  ('Proje yazılımı: firmware/poc/', 'Pin planı (EspCamBoard.h), tuş merdiveni (KeyLadder.h), servo tambur (ServoDrum.h)', 'Bu proje', '—',
   'Hazır ve testli: 248 senaryo, 2.394 kontrol. Yazılacak: ADS1115 ve MPU6050 sürücüleri, ses örnekleyici, kamera pin tablosu, ana program'),
  ('Dilimleyici: PrusaSlicer, OrcaSlicer ya da Cura', 'STL\'den yazıcı dosyası (G-code) üretmek', 'Üreticilerin siteleri', 'Ücretsiz', 'Basmadan önce önizlemeye bir kez bakın (bu makinede dilimleyiciyle denenmedi)'),
- ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc81.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
- ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc81.py, print_check_poc81.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
+ ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc82.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
+ ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc82.py, print_check_poc82.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
  ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı telefon / bulut okur', '—', '—', 'Yazılacak'),
 ]
 
 PRINT = [
- ('poc81-base.stl', 'Taban', 1, '81,6 × 63 × 31,4', 34.7),
- ('poc81-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
- ('poc81-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
- ('poc81-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 3.0),
- ('poc81-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.3),
- ('poc81-hood.stl', 'Servo kubbesi, arkasında kablo bacası (her kapağa bir tane)', 2, '32,6 × 18,6 × 4,5', 1.4),
- ('poc81-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 17,3', 0.8),
- ('poc81-caps.stl', 'READ / STOP tuş başlıkları (flanşlı, Ø7,2)', 1, '16,3 × 9,6 × 5,1', 0.5),
- ('poc81-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
+ ('poc82-base.stl', 'Taban', 1, '81,6 × 63 × 31,4', 34.7, 220.5),
+ ('poc82-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9, 16.2),
+ ('poc82-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0, 18.3),
+ ('poc82-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 3.0, 23.7),
+ ('poc82-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.3, 62.7),
+ ('poc82-hood.stl', 'Servo kubbesi, arkasında kablo bacası (her kapağa bir tane)', 2, '32,6 × 18,6 × 4,5', 1.4, 10.0),
+ ('poc82-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda; dik basılır, uçta 3 mm brim)', 1, '13 × 13 × 17,3', 0.8, 9.4),
+ ('poc82-caps.stl', 'READ / STOP tuş başlıkları (flanşlı, Ø7,2)', 1, '16,3 × 9,6 × 5,1', 0.5, 5.3),
+ ('poc82-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3, 2.7),
 ]
-PRINT_SET = [('Malzeme', 'PETG'), ('Meme', '0,4 mm, 235–245 °C'), ('Tabla', '75–85 °C'),
+PRINT_SET = [('Dilimleyici', 'PrusaSlicer 2.9.2 ile dilimlendi, uyarı yok (REHBER-PETG-0.4mm.ini). Süreler genel bir 220 × 220 Marlin yazıcısı için; kendi yazıcı profilinizle yeniden dilimleyin'),
+ ('Önce deneme tablası', 'poc82-fit-test.stl, ≈4 g, ≈37 dk: kapak deliği, vida direği, mil yuvası ve mil, pim ve raf deliği, kayış kulağı, USB-C deliği, tuş başlıkları ve tuş plakası. Montaj sayfasındaki "Deneme baskısı" adımı'),
+ ('Malzeme', 'PETG'), ('Meme', '0,4 mm, 235–245 °C'), ('Tabla', '75–85 °C'),
  ('Katman', '0,2 mm'), ('Duvar', '3 duvar'), ('Doluluk', '%25 gyroid'), ('Destek', 'Yok'),
- ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc81-build-plate.stl, ≈53 g, 10 parça, 199 × 189 mm: en az 200 × 200 mm tabla. Daha küçük tablada parçaları ayrı basın (en büyüğü taban, 82 × 63 mm)'),
+ ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc82-build-plate.stl, ≈53 g, 10 parça, 199 × 189 mm: en az 200 × 200 mm tabla. Daha küçük tablada parçaları ayrı basın (en büyüğü taban, 82 × 63 mm)'),
  ('Filament', 'Kuru olmalı: nemli PETG iplik bırakır, yüzeyi kabarır ve delikleri daraltır'),
  ('İlk katman', 'Dilimleyicide fil ayağı telafisi (elephant foot) varsa 0,1–0,15 mm. Tasarım ilk katmanın 0,2 mm yayılmasına göre denetlendi'),
  ('Dikiş (seam)', 'Arkada ya da köşede; tuş başlıklarında ve tambur milinde kabarık dikiş kaymayı zorlaştırır'),
- ('Dosyaların yeri', 'mechanical/v81-poc-baski-sonrasi/stl/')]
+ ('Dosyaların yeri', 'mechanical/v82-poc-dilimlenmis/stl/')]
 
 PINS = [
  ('GPIO 14', 'I²C SDA', 'MPU6050 (0x68), MAX30102 (0x57), ADS1115 (0x48)', ''),
@@ -189,8 +191,10 @@ STEPS = [
   ['Havya, 40 W', 'Havya standı', 'Lehim teli', 'Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar']),
  ('Masa testi', 'Servo, titreşim (BC337 devresiyle) ve sesi (RC süzgeç + 10 kΩ / 1 kΩ bölücü + PAM8403) tek tek deneyin',
   ['Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar', 'Dijital multimetre']),
- ('Ölçü', 'Kumpasla ölçüp poc81.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (22 mm varsayıldı); SG90\'ın tabanından kolun üst yüzüne yükseklik (31 mm varsayıldı, ±0,9 mm pay var) ve milinin uca uzaklığı; SG90 kablosunun hangi uçtan çıktığı; IC206\'nın kolu (3,5 × 2,6 mm varsayıldı) ve ayaklarının yönü; 470 µF kondansatörün çapı ve boyu (en çok Ø8 × 12 mm); kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, TP4056, ADS1115 ve GPS modülü + anten ölçüleri. Sonra iki kontrolü yeniden çalıştırın',
+ ('Ölçü', 'Kumpasla ölçüp poc82.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (22 mm varsayıldı); SG90\'ın tabanından kolun üst yüzüne yükseklik (31 mm varsayıldı, ±0,9 mm pay var) ve milinin uca uzaklığı; SG90 kablosunun hangi uçtan çıktığı; IC206\'nın kolu (3,5 × 2,6 mm varsayıldı) ve ayaklarının yönü; 470 µF kondansatörün çapı ve boyu (en çok Ø8 × 12 mm); kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, TP4056, ADS1115 ve GPS modülü + anten ölçüleri. Sonra iki kontrolü yeniden çalıştırın',
   ['Dijital kumpas', 'Bilgisayar']),
+ ('Deneme baskısı', 'Önce deneme tablasını basın (poc82-fit-test.stl, ≈37 dk). Tuş başlığı kapak deliğinde kendi ağırlığıyla kaymalı; M2 vida kapak deliğinden elle geçmeli ve vida direğine diş açarak girmeli; tambur mili U yuvasına zorlanmadan girip dönmeli; raf deliği pime oturmalı; kayış kulaktan geçmeli; USB-C kablosu delikten üst kenara değmeden girmeli; tuş bacakları plakadaki deliklerden geçmeli. Biri sıkıysa yazıcının akış ya da fil ayağı ayarını düzeltip yeniden basın; ancak hepsi olunca tabanı basın',
+  ['3D yazıcı', 'Dijital kumpas', 'Hassas tornavida seti', 'USB-A – USB-C veri kablosu', '22 mm kumaş saat kayışı']),
  ('Baskı', 'Önce yalnız tabanı basıp parçaları içine koyarak deneyin; sığıyorsa geri kalanını basın. Çapakları ve tamburun brimini temizleyin',
   ['3D yazıcı', 'Maket bıçağı', 'Zımpara kağıdı', 'İğne eğe seti', 'El matkabı']),
  ('Baskı kontrolü', 'Her parçayı montajdan önce deneyin: tuş başlıkları kapaktaki deliklerinde kendi ağırlığıyla kayıyor; tambur mili dikmedeki U yuvasına zorlanmadan girip dönüyor; ara raf iki pime ve duvar rafına oturuyor; M2 vida kapak deliğinden elle geçiyor; kayış iki kulaktan geçiyor; USB-C kablosu arka delikten girerken üst kenara değmiyor. Sıkı olanı iğne eğe ya da zımparayla açın, zorlamayın (PETG çatlar)',
@@ -349,7 +353,7 @@ for name, rows in (('Elektronik', ELEK), ('Küçük Parçalar', KUCUK), ('Aletle
 ws = ws0
 OW = {1: 30, 2: 15, 3: 15, 4: 15, 5: 15}
 for c, w in OW.items(): ws.column_dimensions[COL(c)].width = w
-title(ws, 'REHBER PoC (v81) malzeme listesi', None, 5)
+title(ws, 'REHBER PoC (v82) malzeme listesi', None, 5)
 ws['A2'] = '13 Kasım 2026 · fiyatlar TL, KDV dahil'; ws['A2'].font = f_note
 
 def q(name): return f"'{name}'" if ' ' in name else name
@@ -431,22 +435,24 @@ def table(name, head, rows, widths, intro=None, centered=()):
 
 table('Yazılım', ['Yazılım', 'Ne için', 'Nereden', 'Ücret'], [r_[:4] for r_ in SOFT], [40, 70, 30, 12], centered=(4,))
 
-wp, r = table('Baskı', ['Dosya', 'Parça', 'Adet', 'Ölçü (mm)', 'PETG (g, tek parça)', 'PETG toplam (g)'],
-              [(f, p, n, d, g, None) for f, p, n, d, g in PRINT], [24, 38, 7, 18, 16, 16],
+wp, r = table('Baskı', ['Dosya', 'Parça', 'Adet', 'Ölçü (mm)', 'PETG (g, tek parça)', 'PETG toplam (g)', 'Süre (dk, tek parça)'],
+              [(f, p, n, d, g, None, t) for f, p, n, d, g, t in PRINT], [24, 38, 7, 18, 16, 16, 16],
               None, centered=(3, 4))
 for rr in range(4, r + 1):
     x = wp.cell(row=rr, column=6, value=f'=C{rr}*E{rr}'); x.font = f_base; x.border = box; x.number_format = '0.0'; x.alignment = right
     wp.cell(row=rr, column=5).number_format = '0.0'; wp.cell(row=rr, column=5).alignment = right
-for c in range(1, 7): wp.cell(row=r + 1, column=c).fill = fill_total; wp.cell(row=r + 1, column=c).border = box
+    wp.cell(row=rr, column=7).number_format = '0'; wp.cell(row=rr, column=7).alignment = right
+for c in range(1, 8): wp.cell(row=r + 1, column=c).fill = fill_total; wp.cell(row=r + 1, column=c).border = box
+x = wp.cell(row=r + 1, column=7, value=f'=SUMPRODUCT(C4:C{r},G4:G{r})'); x.font = f_bold; x.number_format = '0'; x.alignment = right
 wp.cell(row=r + 1, column=2, value='Toplam').font = f_bold
 x = wp.cell(row=r + 1, column=6, value=f'=SUM(F4:F{r})'); x.font = f_bold; x.number_format = '0.0'; x.alignment = right
 rr = r + 3; wp.cell(row=rr, column=1, value='Baskı ayarları').font = f_sec; rr += 1
-head_row(wp, rr, ['Ayar', 'Değer', None, None, None, None], merge=(2, 6))
+head_row(wp, rr, ['Ayar', 'Değer', None, None, None, None, None], merge=(2, 7))
 for k_, v in PRINT_SET:
     rr += 1
-    for c in range(1, 7): wp.cell(row=rr, column=c).border = box
+    for c in range(1, 8): wp.cell(row=rr, column=c).border = box
     wp.cell(row=rr, column=1, value=k_).font = f_bold; x = wp.cell(row=rr, column=2, value=v); x.font = f_base; x.alignment = wrap
-    wp.merge_cells(start_row=rr, start_column=2, end_row=rr, end_column=6); wp.row_dimensions[rr].height = 16
+    wp.merge_cells(start_row=rr, start_column=2, end_row=rr, end_column=7); wp.row_dimensions[rr].height = 16
 
 wbg, r = table('Bağlantılar', ['Pin', 'Görev', 'Bağlantı', ''], [r_[:3] + ('',) for r_ in PINS], [16, 20, 70, 55])
 for rr in range(4, r + 1): wbg.merge_cells(start_row=rr, start_column=3, end_row=rr, end_column=4)

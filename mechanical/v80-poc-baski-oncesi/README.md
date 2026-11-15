@@ -1,4 +1,6 @@
-# v80 — Basım öncesi son denetim (basılacak sürüm)
+# v80 — Basım öncesi son denetim
+
+> **Yeni sürüm: [v81](../v81-poc-baski-sonrasi/README.md).** Bu sürümün ince yer taraması, bazı katmanlarda tabanın dış duvarları gibi bütün konturları kaybediyordu; aşağıdaki "ince yer yok" sonucu bu yüzden eksik. Düzeltilmiş tarama v80'de basılamayacak ya da kırılabilecek yerler buldu: rafta 0,25 mm'lik ve pim deliklerinin çevresinde 0,15–0,45 mm'lik duvarlar, GPS rafında, tuş plakasında ve kapak dudağında ince şeritler, birbirine 0,33 mm yaklaşan iki direk. v81 bunları ve baskının parçalara yaptığı değişiklikleri (ilk katman, büzülme, köprü sarkması) düzeltiyor.
 
 Tarih: 15 Kasım 2026. Önceki: [v79](../v79-poc-servo-devre/README.md) (değiştirilmedi). CAD: [poc80.scad](poc80.scad).
 - Kontroller: [check_poc80.py](../../scripts/check_poc80.py) → [check.json](check.json)

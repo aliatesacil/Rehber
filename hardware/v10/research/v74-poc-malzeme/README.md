@@ -1,8 +1,8 @@
 # v74 — PoC malzeme listesi (Excel)
 
-Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v80 kasa](../../../../mechanical/v80-poc-baski-oncesi/README.md) (önce v73–v79).
+Tarih: 7 Kasım 2026. Dosya: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v81 kasa](../../../../mechanical/v81-poc-baski-sonrasi/README.md) (önce v73–v80).
 
-v80 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
+v81 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar var: not ve açıklama sütunları, sayfa başı açıklamaları ve kullanım notları 7 Kasım'da kaldırıldı. Seçimlerin gerekçeleri bu belgede ve üretici betikteki veri satırlarında duruyor.
 
 | Sayfa | İçerik |
 |---|---|
@@ -14,7 +14,7 @@ v80 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 | Yazılım | Arduino IDE, ESP32 paketi, CH340 sürücüsü, dilimleyici; yazılacak kısımlar |
 | Baskı | 9 STL, adetler, gramajlar, baskı ayarları |
 | Bağlantılar | Pin planı, besleme, titreşim sürücüsü, tuş merdiveni, ses süzgeci, devrelerin yeri |
-| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (28 adım, v80 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
+| Montaj | Masa testi, ölçü, lehim, besleme testi, kart demeti, tuş plakası, montaj ve kayış adımları (29 adım, v81 kasasının sırasıyla). Her adımın gerektirdiği alet ve malzeme yanında |
 
 ## Toplamlar (KDV dahil, varsayılan seçimlerle)
 
@@ -29,6 +29,23 @@ v80 PoC'yi yapmak için gereken her şey tek dosyada. Dosyada yalnız tablolar v
 
 - Elinizde olan aletlerde "Elimde var" = Evet yapılınca toplamlar kendiliğinden düşer.
 - Robotistan ve Direnc.net'te 1.500 TL üstü kargo bedava (sitede yazıyor). Aletler de Robotistan'dan alınırsa oradaki sipariş bu sınırı geçiyor.
+
+## 15 Kasım (2): v81, baskıdan sonra çıkabilecek hatalara karşı
+
+- v80'in ince yer taraması bazı katmanlarda bütün konturları kaybediyordu. Düzeltilmiş tarama rafta, GPS rafında, tuş plakasında ve kapak dudağında basılamayacak ya da kırılabilecek ince duvarlar buldu. Sağ arka tuş direği de vida direğine 0,33 mm yaklaşıyordu. Hepsi düzeltildi.
+- İlk katmanın yayılmasına, büzülmeye ve köprü sarkmasına karşı paylar büyütüldü:
+  - Tuş başlıkları Ø7,2 mm, delikleri 8,0 mm.
+  - Kapak vida delikleri 2,6 mm.
+  - Tambur mili payı 0,35 mm.
+  - USB-C deliği 0,4 mm daha yüksek.
+- Kayış kulağının dış çubuğu 1,2 × 4 mm'den 2,0 × 5 mm'ye kalınlaştı (hesapla ≈25 N'dan ≈85 N'a; denenmedi).
+- Excel:
+  - Baskı sayfası `poc81-*.stl` dosyalarını gösteriyor.
+  - Baskı ayarlarına ilk katman, dikiş, filament ve tabla boyu satırları eklendi.
+  - Montaj sayfasına "Baskı kontrolü" adımı eklendi (29 adım). Montaj 6: raf ortadaki iki direğin pimlerine oturur.
+  - Kayış adımına uyarı eklendi.
+- Malzeme ve maliyet değişmedi.
+- Ayrıntılar [v81](../../../../mechanical/v81-poc-baski-sonrasi/README.md) belgesinde.
 
 ## 15 Kasım: v80, basım öncesi son denetim
 

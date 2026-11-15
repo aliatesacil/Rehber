@@ -1,4 +1,4 @@
-"""v74 list, updated for the v79 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes; v79 servo cable end, servo height, where the small circuits go; v80 lid lip, shelf pin holes, pre-print checks): as an Excel workbook (parts, small parts, tools, consumables,
+"""v74 list, updated for the v79 PoC case (2026-11-14: v77 fixes against the real parts and the circuit review; v78 wire routes; v79 servo cable end, servo height, where the small circuits go; v80 lid lip, shelf pin holes, pre-print checks; v81 after-print checks: thin walls, first layer, fits, strap lugs): as an Excel workbook (parts, small parts, tools, consumables,
 software, print files, wiring, assembly). Prices KDV dahil. 'stokta 6 Kas' = from the v72 stock scan,
 'stokta 7 Kas' = shop search page showed it in stock with an add-to-cart button on 2026-11-07,
 'tahmin' = estimate. Nothing was ordered."""
@@ -22,7 +22,7 @@ Z, OE, IB = 'Zorunlu', 'Önerilen', 'İsteğe bağlı'
 # (parça, ne için, adet, birim TL, gerekli, al?, elimde var?, mağaza, kaynak, bağlantı, not)
 ELEK = [
  ('ESP32-CAM + ESP32-CAM-MB USB-C programlayıcı + 75 mm OV2640 kamera (set)', 'Ana kart, kamera, USB', 1, 1169.00, Z, 'Evet', 'Hayır', TY, S13, 'https://www.trendyol.com/noname/esp32-cam-esp32-seri-wifi-esp32-75mm-long-ov2640-kamera-type-c-p-1099656165',
-  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77–v80 kasası buna göre'),
+  'Trendyol ürün no 1099656165, kargo bedava. 13 Kasım\'da sayfada "Son 1 Ürün" yazıyordu. Set fotoğrafına göre 75 mm kamera modülü dahil, kablo ≈64 mm; v77–v81 kasası buna göre'),
  ('MAX30102 nabız / SpO₂ modülü', 'Nabız ölçümü', 1, 276.50, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/max30102-nabiz-kalp-atis-hizi-sensoru-biyosensor-i2c-kandaki-oksijen-konsantrasyonu-olcumu-oksimetr-p-140753279', '20,6 × 15,5 mm (ürün fotoğrafı); v77 kasası buna göre. Sensör yüzü aşağı takılır'),
  ('Hoparlör 14 × 20 mm, 1 W 8 Ω', 'Sesli okuma', 1, 89.90, Z, 'Evet', 'Hayır', AK, S13, 'https://www.trendyol.com/alkatronik/hoparlor-1w-8ohm-14x20mm-8cm-kablolu-mini-speaker-ses-muzik-amfi-urun-muze-otomobil-telefon-sesli-yo-p-898848236', ''),
  ('SG90 servo motor, 180°', 'Kamera tamburunu döndürür', 1, 83.29, Z, 'Evet', 'Hayır', RB, S13, rb('tower-pro-sg90-rc-mini-servo-motor'), ''),
@@ -124,26 +124,29 @@ SOFT = [
  ('Proje yazılımı: firmware/poc/', 'Pin planı (EspCamBoard.h), tuş merdiveni (KeyLadder.h), servo tambur (ServoDrum.h)', 'Bu proje', '—',
   'Hazır ve testli: 248 senaryo, 2.394 kontrol. Yazılacak: ADS1115 ve MPU6050 sürücüleri, ses örnekleyici, kamera pin tablosu, ana program'),
  ('Dilimleyici: PrusaSlicer, OrcaSlicer ya da Cura', 'STL\'den yazıcı dosyası (G-code) üretmek', 'Üreticilerin siteleri', 'Ücretsiz', 'Basmadan önce önizlemeye bir kez bakın (bu makinede dilimleyiciyle denenmedi)'),
- ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc80.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
- ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc80.py, print_check_poc80.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
+ ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc81.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
+ ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc81.py, print_check_poc81.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
  ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı telefon / bulut okur', '—', '—', 'Yazılacak'),
 ]
 
 PRINT = [
- ('poc80-base.stl', 'Taban', 1, '80 × 63 × 31,4', 34.3),
- ('poc80-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
- ('poc80-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
- ('poc80-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 3.0),
- ('poc80-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.3),
- ('poc80-hood.stl', 'Servo kubbesi, arkasında kablo bacası (her kapağa bir tane)', 2, '32,6 × 18,6 × 4,5', 1.4),
- ('poc80-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 17,3', 0.8),
- ('poc80-caps.stl', 'READ / STOP tuş başlıkları (flanşlı)', 1, '16,6 × 9,6 × 5,1', 0.5),
- ('poc80-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
+ ('poc81-base.stl', 'Taban', 1, '81,6 × 63 × 31,4', 34.7),
+ ('poc81-shelf.stl', 'Ara raf (sol bölme, 2. kat)', 1, '37,3 × 37,4 × 1,2', 1.9),
+ ('poc81-deck.stl', 'GPS rafı (3. kat, ayakları üstte basılır)', 1, '35,9 × 36,9 × 7', 2.0),
+ ('poc81-lid-dev.stl', 'Geliştirme kapağı (büyük pencereli)', 1, '70 × 63 × 4,2', 3.0),
+ ('poc81-lid-closed.stl', 'Kapalı gösterim kapağı', 1, '70 × 63 × 4,2', 7.3),
+ ('poc81-hood.stl', 'Servo kubbesi, arkasında kablo bacası (her kapağa bir tane)', 2, '32,6 × 18,6 × 4,5', 1.4),
+ ('poc81-drum.stl', 'Kamera tamburu (kablo yarığı arka duvarda)', 1, '13 × 13 × 17,3', 0.8),
+ ('poc81-caps.stl', 'READ / STOP tuş başlıkları (flanşlı, Ø7,2)', 1, '16,3 × 9,6 × 5,1', 0.5),
+ ('poc81-keyplate.stl', 'Tuş plakası (tuşların bacakları deliklerinden geçer)', 1, '15,2 × 11 × 1,6', 0.3),
 ]
 PRINT_SET = [('Malzeme', 'PETG'), ('Meme', '0,4 mm, 235–245 °C'), ('Tabla', '75–85 °C'),
  ('Katman', '0,2 mm'), ('Duvar', '3 duvar'), ('Doluluk', '%25 gyroid'), ('Destek', 'Yok'),
- ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc80-build-plate.stl, ≈53 g (10 parça; v76–v78\'in tek tabla dosyasında taban yoktu)'),
- ('Dosyaların yeri', 'mechanical/v80-poc-baski-oncesi/stl/')]
+ ('Brim', 'Yalnız tambura 3 mm'), ('Hepsi tek tablada', 'poc81-build-plate.stl, ≈53 g, 10 parça, 199 × 189 mm: en az 200 × 200 mm tabla. Daha küçük tablada parçaları ayrı basın (en büyüğü taban, 82 × 63 mm)'),
+ ('Filament', 'Kuru olmalı: nemli PETG iplik bırakır, yüzeyi kabarır ve delikleri daraltır'),
+ ('İlk katman', 'Dilimleyicide fil ayağı telafisi (elephant foot) varsa 0,1–0,15 mm. Tasarım ilk katmanın 0,2 mm yayılmasına göre denetlendi'),
+ ('Dikiş (seam)', 'Arkada ya da köşede; tuş başlıklarında ve tambur milinde kabarık dikiş kaymayı zorlaştırır'),
+ ('Dosyaların yeri', 'mechanical/v81-poc-baski-sonrasi/stl/')]
 
 PINS = [
  ('GPIO 14', 'I²C SDA', 'MPU6050 (0x68), MAX30102 (0x57), ADS1115 (0x48)', ''),
@@ -186,10 +189,12 @@ STEPS = [
   ['Havya, 40 W', 'Havya standı', 'Lehim teli', 'Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar']),
  ('Masa testi', 'Servo, titreşim (BC337 devresiyle) ve sesi (RC süzgeç + 10 kΩ / 1 kΩ bölücü + PAM8403) tek tek deneyin',
   ['Orta boy breadboard', 'Erkek-dişi jumper kablo', 'Bilgisayar', 'Dijital multimetre']),
- ('Ölçü', 'Kumpasla ölçüp poc80.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (22 mm varsayıldı); SG90\'ın tabanından kolun üst yüzüne yükseklik (31 mm varsayıldı, ±0,9 mm pay var) ve milinin uca uzaklığı; SG90 kablosunun hangi uçtan çıktığı; IC206\'nın kolu (3,5 × 2,6 mm varsayıldı) ve ayaklarının yönü; 470 µF kondansatörün çapı ve boyu (en çok Ø8 × 12 mm); kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, TP4056, ADS1115 ve GPS modülü + anten ölçüleri. Sonra iki kontrolü yeniden çalıştırın',
+ ('Ölçü', 'Kumpasla ölçüp poc81.scad başına yazın: kamera kablosunun uzunluğu (modül hariç; 64 mm varsayıldı) ve soketin kartın ön (microSD) kenarına uzaklığı (22 mm varsayıldı); SG90\'ın tabanından kolun üst yüzüne yükseklik (31 mm varsayıldı, ±0,9 mm pay var) ve milinin uca uzaklığı; SG90 kablosunun hangi uçtan çıktığı; IC206\'nın kolu (3,5 × 2,6 mm varsayıldı) ve ayaklarının yönü; 470 µF kondansatörün çapı ve boyu (en çok Ø8 × 12 mm); kart yığını yüksekliği, MB\'nin alt yüzündeki header lehimlerinin yüksekliği, USB-C yüksekliği, MAX30102, TP4056, ADS1115 ve GPS modülü + anten ölçüleri. Sonra iki kontrolü yeniden çalıştırın',
   ['Dijital kumpas', 'Bilgisayar']),
  ('Baskı', 'Önce yalnız tabanı basıp parçaları içine koyarak deneyin; sığıyorsa geri kalanını basın. Çapakları ve tamburun brimini temizleyin',
   ['3D yazıcı', 'Maket bıçağı', 'Zımpara kağıdı', 'İğne eğe seti', 'El matkabı']),
+ ('Baskı kontrolü', 'Her parçayı montajdan önce deneyin: tuş başlıkları kapaktaki deliklerinde kendi ağırlığıyla kayıyor; tambur mili dikmedeki U yuvasına zorlanmadan girip dönüyor; ara raf iki pime ve duvar rafına oturuyor; M2 vida kapak deliğinden elle geçiyor; kayış iki kulaktan geçiyor; USB-C kablosu arka delikten girerken üst kenara değmiyor. Sıkı olanı iğne eğe ya da zımparayla açın, zorlamayın (PETG çatlar)',
+  ['İğne eğe seti', 'Zımpara kağıdı', 'Dijital kumpas', 'Hassas tornavida seti']),
  ('Lehim', 'Pertinaksı yan keskiyle iki parçaya bölün: ön kart 7 × 5 delik, bölme kartı 6 × 5 delik. Ön kart: TPS7333\'ü önce dönüştürücü karta lehimleyin, sonra kartı pertinaksa takın; 10 µF giriş, 10 µF ve 470 µF çıkış kondansatörlerini regülatörün bacaklarının dibine, yatık lehimleyin (toplam yükseklik en çok 12 mm). Bölme kartı: ses süzgeci + bölücü, parçalar yatık (en çok 4 mm). Öbür parçaların yeri Bağlantılar sayfasındaki "Devrelerin yeri" satırında: ADS1115\'in deliklerine dört direnç, motorun yanına titreşim sürücüsü, kablo üstüne iki diyot ve bir direnç. Kablo eklerine makaron geçirin; flux kalıntısını alkolle silin',
   ['Havya, 40 W', 'İnce havya ucu', 'Havya standı', 'Lehim teli', 'Lehim pastası', 'Cımbız', 'Büyüteçli yardımcı el',
    'Yan keski', 'Isıyla daralan makaron', 'Çakmak', 'İzopropil alkol', 'Lehim pompası']),
@@ -211,7 +216,7 @@ STEPS = [
   ['Hızlı yapıştırıcı', 'Çift taraflı bant', 'Kapton bant', 'Cımbız', 'Sıcak silikon tabancası']),
  ('Montaj 5', 'Alt kat (sol bölme, zemin): TP4056, MPU6050 ve bölme kartını çift taraflı bantla yapıştırın; kablolarını bağlayın',
   ['Çift taraflı bant', 'Kapton bant', 'Cımbız']),
- ('Montaj 6', 'Ara rafı duvar rafına ve dört direğin pimlerine oturtun. Üstüne ADS1115, PAM8403 ve 2 × 6 dişi konnektörü yapıştırın. Konnektörü GPS rafının ortadaki ayağının yerinden ≈1,5 mm sağa koyun: hoparlör kablosu aradan geçer. Alt kattan gelen kabloları raf yarıklarından geçirin',
+ ('Montaj 6', 'Ara rafı duvar rafına ve dört direğe oturtun: ortadaki iki direğin pimleri raftaki deliklere girer, sağdaki iki direk yalnız taşır. Üstüne ADS1115, PAM8403 ve 2 × 6 dişi konnektörü yapıştırın. Konnektörü GPS rafının ortadaki ayağının yerinden ≈1,5 mm sağa koyun: hoparlör kablosu aradan geçer. Alt kattan gelen kabloları raf yarıklarından geçirin',
   ['Çift taraflı bant', 'Cımbız']),
  ('Montaj 7', 'Hoparlörü arka duvardaki ızgaranın arkasına yapıştırın. Kablosunu ADS1115\'in arkasından, sonra ADS1115 ile konnektörün arasından öne, amfiye götürün', ['Sıcak silikon tabancası', 'Sıcak silikon çubuğu']),
  ('Montaj 7b', 'GPS rafını üç ayağı ara rafa, kenarı sol duvardaki çıkıntılara gelecek şekilde oturtun. GPS modülünü rafa yapıştırın; anteni, altına kapton bant koyup seramik yüzü yukarı bakacak şekilde modülün üstüne yapıştırın; kablolarını raf yarığından konnektöre indirin',
@@ -224,7 +229,7 @@ STEPS = [
  ('Montaj 11', 'Servoyu ±45° döndürüp kamera kablosunun takılmadığını görün: önce kapaksız, sonra kapağı vidalamadan yerine koyup bir kez daha (kablo +45°\'de kapak açıklığının kenarına yaklaşır). Tamburun iki ucunda ≈1 mm boşluk olmalı', ['Bilgisayar', 'USB-A – USB-C veri kablosu']),
  ('Montaj 12', 'Kubbe karosunu kapağın servo açıklığına, arkasındaki baca kapaktaki çentiğin üstüne gelecek şekilde yapıştırın. Tuş başlıklarını kapağın ALTINDAN, flanşları içeride kalacak şekilde deliklerine takın; kapağı önce vidasız yerine koyun: her kenarda kasaya boşluksuz oturmalı (v79\'a kadar kapağın iç dudağı vida direklerine basıyordu). Sonra 4 vidayla kapatın. Yazılım geliştirirken geliştirme kapağı, gösterimde kapalı kapak',
   ['Hızlı yapıştırıcı', 'Hassas tornavida seti']),
- ('Kayış', 'Kayışı tabanın iki ucundaki kulak yuvalarından (22,5 × 2,5 mm) geçirin', ['22 mm kumaş saat kayışı']),
+ ('Kayış', 'Kayışı tabanın iki ucundaki kulak yuvalarından (22,5 × 2,5 mm) geçirin. Cihazı kayışından sallamayın, asmayın: kulak çubuğu ≈85 N\'a kadar hesaplandı (tahmin, denenmedi)', ['22 mm kumaş saat kayışı']),
  ('Son kontrol', 'İlk açılışı USB\'den yapın; sonra pil ile açın. Isınan parça var mı elle kontrol edin', ['USB-A – USB-C veri kablosu', 'Dijital multimetre']),
 ]
 _ALL = [r_[0] for r_ in ELEK + KUCUK + ALET + SARF]
@@ -344,7 +349,7 @@ for name, rows in (('Elektronik', ELEK), ('Küçük Parçalar', KUCUK), ('Aletle
 ws = ws0
 OW = {1: 30, 2: 15, 3: 15, 4: 15, 5: 15}
 for c, w in OW.items(): ws.column_dimensions[COL(c)].width = w
-title(ws, 'REHBER PoC (v80) malzeme listesi', None, 5)
+title(ws, 'REHBER PoC (v81) malzeme listesi', None, 5)
 ws['A2'] = '13 Kasım 2026 · fiyatlar TL, KDV dahil'; ws['A2'].font = f_note
 
 def q(name): return f"'{name}'" if ' ' in name else name

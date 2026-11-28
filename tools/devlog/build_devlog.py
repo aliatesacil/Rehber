@@ -8,7 +8,7 @@ import os, json, re, shutil, sys, html as _h
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.abspath(os.path.join(HERE, "..", ".."))
 DST = sys.argv[sys.argv.index("--dst")+1] if "--dst" in sys.argv else os.path.expanduser("~/Desktop/devlog")
-SCOPE = ["README.md", "docs", "hardware", "mechanical", "firmware", "android-u575-private"]   # as the first devlog
+SCOPE = ["README.md", "docs", "hardware", "mechanical", "firmware", "apps/android"]   # as the first devlog
 
 def sync():
     """Copy every .md and .svg in SCOPE, and every .png a document shows, keeping modification times."""
@@ -137,7 +137,7 @@ def build_log(rel):
         if not x["day"]: x["day"] = first
     return entries
 
-SRC_LOGS = ["README.md", "docs/V11.md"]
+SRC_LOGS = ["README.md", "docs/versions/V11.md"]
 docs, store, logs = [], [], []
 n = 0
 for rel in SRC_LOGS:

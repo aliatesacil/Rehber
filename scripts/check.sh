@@ -17,4 +17,4 @@ for name in firmware gnss firmware_integration; do
  g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Itests/stubs "tests/${name}_test.cpp" -o "$TEST_DIR/$name"
  "$TEST_DIR/$name" /tmp/rehber-test-route.bin
 done
-(cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug)
+(cd apps/android && ./gradlew testDebugUnitTest lintDebug assembleDebug)

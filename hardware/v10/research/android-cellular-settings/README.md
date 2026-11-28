@@ -38,7 +38,7 @@ Android bu ekranın ayarlarını dosya, tercih veya kaydedilmiş view state içi
 
 **Prototipin NVS bölümü şifrelenmemiştir.** Flash’a fiziksel erişim erişim anahtarını açığa çıkarabilir. Ayar silme flash’ın eski sayfalarını adli olarak temizlemez; kayıp cihazın anahtarı hizmet tarafında iptal edilmelidir. Üretim için anahtar saklama, secure boot/flash encryption ve güncelleme düzeni ayrıca tasarlanmalıdır; bu çalışma eFuse programlamaz.
 
-Bu ekran eSIM profili indirme/etkinleştirme, operatör aboneliği veya Türkiye IMEI uygunluğu sağlamaz. Operatör ve modül tedarikçisiyle doğrulama hâlâ gereklidir. Hizmet adresi/token/CA için varsayılan canlı hesap oluşturulmadı; [servis kodu](../../../../service/app.py) mevcut prototip HTTPS/OCR uç noktasını içerir.
+Bu ekran eSIM profili indirme/etkinleştirme, operatör aboneliği veya Türkiye IMEI uygunluğu sağlamaz. Operatör ve modül tedarikçisiyle doğrulama hâlâ gereklidir. Hizmet adresi/token/CA için varsayılan canlı hesap oluşturulmadı; [servis kodu](../../../../services/ocr/app.py) mevcut prototip HTTPS/OCR uç noktasını içerir.
 
 ## Doğrulama
 

@@ -41,7 +41,7 @@ for dirpath, dirnames, filenames in os.walk(dst_root):
             })
             svg_set.add(rel)
 
-# Sort newest first, but keep root README.md at the very top, followed by docs/V11.md..V03.md or by mtime
+# Sort newest first, but keep root README.md at the very top, followed by docs/versions/V11.md..V03.md or by mtime
 md_files.sort(key=lambda x: (0 if x["rel"] == "README.md" else 1, -x["mtime"], x["rel"]))
 svg_files.sort(key=lambda x: (-x["mtime"], x["rel"]))
 
@@ -294,7 +294,7 @@ def get_category(rel):
         return "docs"
     if rel.startswith("mechanical/"):
         return "mechanical"
-    if rel.startswith("firmware/") or rel.startswith("android") or rel.startswith("service/"):
+    if rel.startswith("firmware/") or rel.startswith("apps/android") or rel.startswith("services/ocr/"):
         return "firmware"
     if rel.startswith("hardware/"):
         return "hardware"

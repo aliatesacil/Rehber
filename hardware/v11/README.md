@@ -2,7 +2,7 @@
 
 Güncel mekanik hedef: **47 × 41 × 9,85 mm**, kordon ve toka dahil **en fazla 60 g**. `rehber-v11-fit.kicad_pro` dosyasını KiCad 9 ile açın. Üst bileşenler F.Fab, alt bileşenler B.Fab, kasa sınırı Eco1.User üzerindedir.
 
-**Şema, pad, net veya bakır yol yoktur.** Kamera penceresinin 0,30 mm kalınlığı yalnız bir rezervdir; parça, montaj ve toleranslar doğrulanmadı. [Sonuç ve açık işler](../../docs/V11.md).
+**Şema, pad, net veya bakır yol yoktur.** Kamera penceresinin 0,30 mm kalınlığı yalnız bir rezervdir; parça, montaj ve toleranslar doğrulanmadı. [Sonuç ve açık işler](../../docs/versions/V11.md).
 
 Yeniden üretim: proje kökünde `python3 scripts/build_v11_mechanical.py`, ardından `source scripts/env.sh` ve `python3 scripts/build_v11_fit.py`.
 

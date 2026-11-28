@@ -1,6 +1,6 @@
 # REHBER — TÜBİTAK 2204-A Biçimsel Uyumluluk, Bilimsel Dürüstlük ve Etik Kontrol Listesi
 
-Bu kontrol listesi, [2204A Proje Rehberi (2027)](../../2204A_proje_rehberi_2027.pdf) ve [Bilimsel Proje Raporu Hazırlama Rehberi](../../Bilimsel%20Proje%20Raporu%20Hazırlama%20Rehberi.pdf) esaslarına göre oluşturulmuştur. Başvuru PDF'si yüklenmeden önce tüm maddeler işaretlenmelidir.
+Bu kontrol listesi, [2204A Proje Rehberi (2027)](kaynaklar/2204A_proje_rehberi_2027.pdf) ve [Bilimsel Proje Raporu Hazırlama Rehberi](kaynaklar/bilimsel-proje-raporu-hazirlama-rehberi.pdf) esaslarına göre oluşturulmuştur. Başvuru PDF'si yüklenmeden önce tüm maddeler işaretlenmelidir.
 
 ---
 

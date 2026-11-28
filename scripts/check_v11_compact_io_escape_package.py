@@ -10,7 +10,7 @@ for name in v['prior_manifest_names']+['nrf9151-compact-io-escape']:
  manifest=BASE/name/'validation.json';files.add(manifest)
  for rel,h in read(manifest)['source_sha256'].items():
   f=ROOT/rel;assert sha(f)==h,rel;files.add(f)
-files.update(ROOT/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(ROOT/n for n in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 results=[]
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
  archive=ROOT/'release'/name

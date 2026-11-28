@@ -18,5 +18,5 @@ g++ -std=c++17 -Wall -Wextra -Werror -Itests/i2c_stubs tests/bounded_i2c_test.cp
 "$TEST_DIR/i2c"
 g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-misleading-indentation -Itests/v03_stubs -Itests/stubs tests/firmware_v03_integration_test.cpp -o "$TEST_DIR/integration"
 "$TEST_DIR/integration"
-"$V03_PYTHON" tests/service_test.py
+"$V03_PYTHON" tests/service/service_test.py
 printf '\nEngineering checks completed; read hardware/v03/drc.txt for open PCB connections.\n'

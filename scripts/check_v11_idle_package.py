@@ -16,7 +16,7 @@ for board in [B/'molex-camera-candidate/rehber-molex-camera.kicad_pcb',B/'nrf915
     for f in p.LoadBoard(str(board)).GetFootprints():
         fid=f.GetFPID();path=libs[str(fid.GetLibNickname())]/(str(fid.GetLibItemName())+'.kicad_mod')
         assert path.is_file();footprints.add(path);files.add(path)
-files.update(R/f for f in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(R/f for f in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 result=dict(status='PASS',archives=[],idle_CPU_scaling_present=True,light_sleep=False,new_native_Nordic_cellular_present=True,ESP32_compile_object_present=True,ESP32_cellular_application_integrated=True,
     full_fit_proven=False,complete_firmware=False,physical_test=False)
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:

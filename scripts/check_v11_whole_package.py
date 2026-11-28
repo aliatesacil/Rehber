@@ -7,7 +7,7 @@ files=set();v=read(O/'validation.json')
 for name in v['prior_manifest_names']+['nrf9151-whole-placement']:
  m=B/name/'validation.json';files.add(m)
  for rel,h in read(m)['source_sha256'].items():f=R/rel;assert sha(f)==h,rel;files.add(f)
-files.update(R/f for f in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(R/f for f in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 result=dict(status='PASS',archives=[],subset_components=79,subset_DRC=0,subset_unconnected=199,central_GND_pads=9,GND_vias=36,inner_GND_fills=2,full_components=238,full_ERC=0,full_DRC=263,full_unconnected=499,whole_placement_search='UNKNOWN',physical_test=False,full_fit_proven=False,goal_complete=False)
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
  path=R/'release'/name

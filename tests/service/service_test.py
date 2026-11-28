@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 from PIL import Image
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'service'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'services/ocr'))
 from app import App, Engine, EngineError, MAX_JPEG
 TOKEN = 'a1' * 32
 

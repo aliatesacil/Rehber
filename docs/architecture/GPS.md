@@ -21,7 +21,7 @@ Anten seramiği gökyüzüne, alt GND düzlemi cilde bakar. GPS kartını ana ka
 ## Bir kere rota yükle
 
 1. v0.2 firmware’i yükle. Ana kartta STOP artık **D8**’dir. v0.1 PCB/firmware karışımı kullanılmaz.
-2. `docs/routes/template.json` dosyasını kopyala. Gerçek, yürünerek kontrol edilmiş rotanın koordinatlarını yaz. Denetim gerçekten yapıldıktan sonra `walked_and_reviewed:true` yap. Şablon koordinatlarıyla yürüme.
+2. `docs/examples/routes/template.json` dosyasını kopyala. Gerçek, yürünerek kontrol edilmiş rotanın koordinatlarını yaz. Denetim gerçekten yapıldıktan sonra `walked_and_reviewed:true` yap. Şablon koordinatlarıyla yürüme.
 3. Bağımsız rota 2–100 nokta içerir. İlk `cue:3`, son `cue:4`, ara noktalar 1/2/3; komşu noktalar 25–200 m olmalı. Enlem −85…85, boylam −180…180. Dönüş talimatı, o noktada yapılacak harekettir. Sözlü `instruction` yalnız Android’de kullanılır; bileklikte ses çıkışı yoktur.
 4. Anahtarı ON yap, USB bağla; motorlar ve bağımsız GPS kapanır. Python ortamında `pip install pyserial==3.5` kur.
 5. READ düğmesini basılı tutarken aşağıdaki komutu çalıştır. `OK` / “Rota flash hafızaya kaydedildi” yanıtına kadar tut. Seri portu kendi cihazına göre değiştir.

@@ -9,7 +9,7 @@ for name in read(O/'validation.json')['prior_manifest_names']+['nrf9151-packing-
  m=B/name/'validation.json';files.add(m)
  for rel,h in read(m)['source_sha256'].items():
   f=R/rel;assert sha(f)==h,rel;files.add(f)
-files.update(R/f for f in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(R/f for f in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 result=dict(status='PASS',archives=[],subset_components=33,subset_omitted_components=205,subset_DRC_violations=13,subset_unconnected=91,full_board_components=238,full_board_thickness_mm=.6,local_coupon_DRC=0,local_coupon_unconnected=0,full_fit_proven=False,physical_test=False,goal_complete=False)
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
  path=R/'release'/name

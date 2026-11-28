@@ -4,7 +4,7 @@
 
 Pil yan bölmeye alındı, kart L biçiminde ve 0,6 mm / 6 katman hedefindedir. Üst zarflar F.Fab, alt bileşen zarfları B.Fab, kasa sınırı Eco1.User üzerindedir. Footprint veya net doğrulaması yapılmış sayılmaz.
 
-[Seçimler, kaynaklar ve açık işler](../../docs/V10.md) · [Parça kayıtları](research/selected-candidates.json) · [Alternatifler](research/alternatives.json).
+[Seçimler, kaynaklar ve açık işler](../../docs/versions/V10.md) · [Parça kayıtları](research/selected-candidates.json) · [Alternatifler](research/alternatives.json).
 
 Yeniden üretim: `source scripts/env.sh && python3 scripts/build_v10_fit.py` (proje kökünden). Gerçek devre geliştirmesi bu alan çalışmasının yerine geçmelidir.
 

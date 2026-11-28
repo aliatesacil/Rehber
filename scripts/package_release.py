@@ -14,7 +14,7 @@ for src,dest in [('firmware-build-v02.log','firmware-build.txt'),('android-build
 # Source+hardware package; SDKs, caches, ELF/debug intermediates excluded.
 archive=release/'rehber-v0.2-gps-proje.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
- for folder in ('hardware','firmware/RehberBileklik','android','docs','mechanical','scripts','tests'):
+ for folder in ('hardware','firmware/RehberBileklik','archive/android-esp32-0.4','docs','mechanical','scripts','tests'):
   for f in (root/folder).rglob('*'):
    if not f.is_file() or any(s in ('.gradle','build','__pycache__') for s in f.relative_to(root).parts) or f.name=='local.properties' or f.suffix in ('.kicad_prl','.lck'):continue
    z.write(f,f.relative_to(root))

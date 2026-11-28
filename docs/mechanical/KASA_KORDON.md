@@ -1,12 +1,12 @@
 # Su ve toz korumalı kasa ve kordon tasarımı
 
-Güncel boyut ve montaj düzeltmeleri [v0.5 belgesinde](V05.md). Aşağıdaki ölçüler önceki v0.4 tasarımına aittir.
+Güncel boyut ve montaj düzeltmeleri [v0.5 belgesinde](../versions/V05.md). Aşağıdaki ölçüler önceki v0.4 tasarımına aittir.
 
 2 Ekim 2026. Mevcut v0.3 elektronik kartını içine alan **v0.4 mekanik mühendislik prototipi**. Su giriş yollarını kapatan bir tasarım geliştirildi; gerçek bir numune üzerinde su, toz, ter veya cilt testi yapılmadı. **IP67 bir tasarım hedefidir, ürünün kazanılmış derecesi değildir.**
 
-[Parametrik OpenSCAD modeli](../mechanical/v04/rehber_sealed.scad) · [STL parçaları](../mechanical/v04/stl/) · [Ölçüler ve arayüzler](../mechanical/v04/interface.json) · [Geometri raporu](../mechanical/v04/reports/geometry.json) · [Elektrik montaj değişiklikleri](../hardware/v04/mechanical_harness.csv)
+[Parametrik OpenSCAD modeli](../../mechanical/v04/rehber_sealed.scad) · [STL parçaları](../../mechanical/v04/stl) · [Ölçüler ve arayüzler](../../mechanical/v04/interface.json) · [Geometri raporu](../../mechanical/v04/reports/geometry.json) · [Elektrik montaj değişiklikleri](../../hardware/v04/mechanical_harness.csv)
 
-![Gövdenin gerçek CAD önizlemesi](../mechanical/v04/preview/assembly.png)
+![Gövdenin gerçek CAD önizlemesi](../../mechanical/v04/preview/assembly.png)
 
 ## Görünüş ve boyut
 
@@ -50,7 +50,7 @@ Kordon CAD dosyası genel ölçü/kalıp başlangıcıdır; BARTON veya HORUS ü
 
 [Adafruit 1901 Qi alıcı](https://www.adafruit.com/product/1901) 4,8–5,2 V / 500 mA olarak listeleniyor. Sayfa donanım revizyonlarının değiştiğini belirtiyor; modelde 48 × 32 × 2 mm rezerv var, alınan revizyon ölçülmelidir. Alıcının koruyucu ekranı korunur; bobin dışarıya, şarj tabanına bakar. Pilin altına çıplak bobin koyulmaz. Qi çıkışı **J5'e** bağlanır; pil doğrudan alıcıya bağlanmaz.
 
-BQ24074 giriş sınırını yaklaşık 376 mA yapmak için v0.3 **R16 / CHG_ILIM** direnci 3,09 kΩ yerine 4,12 kΩ %1 olmalıdır. Bu değişiklik ve SW2/SW3 DNP durumu [v0.4 KiCad projesine](../hardware/v04/rehber-v04.kicad_pro) işlendi. v0.3 sürümü korunur; yeni kart da henüz yönlendirilmiş değildir. Diğer iç kablolar [montaj listesinde](../hardware/v04/mechanical_harness.csv). Mevcut firmware J5 gerilimini algıladığından şarj sırasında kamera/GPS kullanımını engeller. Isıl test tamamlanana kadar bilekte şarj planlanmaz. Üreticinin alıcı için verdiği çalışma sıcaklığı üst sınırı 40 °C olduğundan kapalı kasada alıcı ve pil sıcaklığı birlikte ölçülmelidir.
+BQ24074 giriş sınırını yaklaşık 376 mA yapmak için v0.3 **R16 / CHG_ILIM** direnci 3,09 kΩ yerine 4,12 kΩ %1 olmalıdır. Bu değişiklik ve SW2/SW3 DNP durumu [v0.4 KiCad projesine](../../hardware/v04/rehber-v04.kicad_pro) işlendi. v0.3 sürümü korunur; yeni kart da henüz yönlendirilmiş değildir. Diğer iç kablolar [montaj listesinde](../../hardware/v04/mechanical_harness.csv). Mevcut firmware J5 gerilimini algıladığından şarj sırasında kamera/GPS kullanımını engeller. Isıl test tamamlanana kadar bilekte şarj planlanmaz. Üreticinin alıcı için verdiği çalışma sıcaklığı üst sınırı 40 °C olduğundan kapalı kasada alıcı ve pil sıcaklığı birlikte ölçülmelidir.
 
 Kapaktaki READ ve STOP anahtarları ilgili GPIO/GND hatlarına kabloyla bağlanır; kart üzerindeki SW2/SW3 bu varyantta takılmaz. **Omron B3U-1000P** küçük üstten basılan anahtar adayıdır; aktüatör boşluğu gerçek anahtar ve taşıyıcıyla ayarlanmalıdır. [B3U veri sayfası](https://components.omron.com/us-en/system/files/2023-01/datasheet_pdf/A162-E1.pdf). Firmware güncellemesi ve SW1 ana güç anahtarına erişim servis kapağı açılarak yapılır; dışarıda açık servis portu yoktur. Kapağın açılması sonrasında conta tekrar kontrol edilir ve sızdırmazlık yeniden sınanır.
 

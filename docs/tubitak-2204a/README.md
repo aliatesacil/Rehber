@@ -22,8 +22,8 @@ Bu klasör, **REHBER** projesinin **2204-A Lise Öğrencileri Araştırma Projel
 4. **Kişisel Bilgi ve Anonimlik:** PDF dönüşümünden önce [PROJE_RAPORU.md](./PROJE_RAPORU.md) içindeki `[Öğrenci Adı 1]`, `[Okul Adı]`, `[Danışman Adı]` alanlarını başvuru kılavuzu anonimlik kurallarına uygun şekilde düzenleyiniz; rapor metnine kişisel/okul adı yazmamaya özen gösteriniz.
 5. **İlgili Ana Proje Belgeleri:**
    - [Ana Proje README](../../README.md)
-   - [Doğrulama Matrisi](../../docs/DOGRULAMA.md)
-   - [Proje Ana Kaynakçası](../../docs/KAYNAKLAR.md)
+   - [Doğrulama Matrisi](../verification/DOGRULAMA.md)
+   - [Proje Ana Kaynakçası](../references/KAYNAKLAR.md)
    - [Mekanik Dilimleme ve Baskı Özeti (v82)](../../mechanical/v82-poc-dilimlenmis/README.md)
    - [PoC Malzeme Listesi Özeti (v74–v82)](../../hardware/v10/research/v74-poc-malzeme/README.md)
    - [Sürüş, Haptik ve Sağlık Simülasyonları (v61)](../../hardware/v10/research/v61-drive-haptics-vitals/README.md)

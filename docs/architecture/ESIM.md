@@ -1,6 +1,6 @@
 # Bileklikte kamera ve operatör bağımsız eSIM seçimi
 
-1 Ekim 2026. Kullanıcı tercihi: Android desteği korunacak; bileklikte kendi GPS alıcısı ve kamera bulunacak; telefonsuz yazı okuma, eSIM interneti üzerinden yapılacak. Bu belge ilk donanım seçim çalışmasıdır. Seçimler daha sonra [v0.3 şema, PCB yerleşim taslağı ve yazılımına](V03.md) eklendi. Önceki v0.2 kartları kamera/LTE içermez; bu araştırmadaki ilk güç/veri hesabı ile v0.3 MP3 hesabı ayrı senaryolardır.
+1 Ekim 2026. Kullanıcı tercihi: Android desteği korunacak; bileklikte kendi GPS alıcısı ve kamera bulunacak; telefonsuz yazı okuma, eSIM interneti üzerinden yapılacak. Bu belge ilk donanım seçim çalışmasıdır. Seçimler daha sonra [v0.3 şema, PCB yerleşim taslağı ve yazılımına](../versions/V03.md) eklendi. Önceki v0.2 kartları kamera/LTE içermez; bu araştırmadaki ilk güç/veri hesabı ile v0.3 MP3 hesabı ayrı senaryolardır.
 
 **Mühendislik önerisi:** Kamera için ESP32-S3 Sense, bağlantı için Quectel EG915U-EU ve operatör/entegratör tarafından profillenmiş, uzaktan profil değiştirebilen MFF2 eUICC kullanılması. Bağımsız SAM-M10Q GPS ve nRF52840 yönlendirme denetleyicisi korunur. Henüz hiçbir modem biriminin Türkiye IMEI kaydı, hiçbir eSIM sipariş kodunun üç operatörle uyumu veya abonelik fiyatı doğrulanmış değildir.
 

@@ -380,7 +380,7 @@ nRF9151’in113 gerçek bakır pad şekli, resmi üretici referansıyla1µm koor
 
 ## Paketler ve devam eden işler
 
-[Güncel 9,85 mm paketi](release/rehber-v0.11-47x41x9p85-yerlesim.zip) ve [korunan 10,7 mm karşılaştırması](release/rehber-v0.10-47x41x10p7-yerlesim.zip) kaynak, KiCad, mekanik ve derleme kanıtlarını içerir. [Tarihsel aşamalar](docs/V11.md) ayrı kayıtlarıyla korunur.
+[Güncel 9,85 mm paketi](release/rehber-v0.11-47x41x9p85-yerlesim.zip) ve [korunan 10,7 mm karşılaştırması](release/rehber-v0.10-47x41x10p7-yerlesim.zip) kaynak, KiCad, mekanik ve derleme kanıtlarını içerir. [Tarihsel aşamalar](docs/versions/V11.md) ayrı kayıtlarıyla korunur.
 
 Öncelikli işler: bütün 252 parçayı sıfır çakışmayla yerleştirmek, tam yollar/HDI/3D montajı doğrulamak; STM32 gerçek JPEG çekimi ve warmup akışını bağlamak, READ/OCR/sesi port etmek; eSIM/IMEI ve ürün USB kimliğini doğrulamak. Numune erişimi olduğunda ≤60 g, pil süresi, ısı/RF/GNSS ve kullanım testleri gerekir. Hedef tamamlanmış sayılmıyor.
 

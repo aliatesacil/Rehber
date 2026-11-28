@@ -6,7 +6,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads
 for name in v['prior_manifest_names']+['stm32u575-lid-read-control']:
  m=B/name/'validation.json';files.add(m)
  for rel,h in read(m)['source_sha256'].items():assert sha(R/rel)==h,rel;files.add(R/rel)
-files|={R/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json']}
+files|={R/n for n in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json']}
 archives=[]
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
  p=R/'release'/name

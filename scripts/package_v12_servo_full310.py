@@ -3,7 +3,7 @@ import hashlib,json,shutil,zipfile
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/servo-full310'
 v=json.loads((O/'validation.json').read_text())
 files={R/n for n in v['source_sha256']}|{O/'validation.json'}
-mutable={'README.md','docs/V11.md','release/v10/completion-audit.json'}
+mutable={'README.md','docs/versions/V11.md','release/v10/completion-audit.json'}
 for rel,h in v['source_sha256'].items():assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==h,rel
 for ver,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v0.10-47x41x10p7-yerlesim.zip')]:
     dest=R/'release'/name;temp=Path('/tmp')/(name+'.full310.tmp');shutil.copyfile(dest,temp)

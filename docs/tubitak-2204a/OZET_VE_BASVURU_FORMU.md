@@ -56,5 +56,5 @@ Mevcut yardımcı teknolojiler yüksek maliyetli ticari gözlükler veya el meş
 3. **EK BELGELER (YBS Ek Dosya Yüklemesi):**
    - [PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md](./PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md)
    - PoC Malzeme Tablosu (`REHBER-PoC-malzeme-listesi.xlsx` / `.pdf`) ve devre şeması özetleri ([v74-poc-malzeme](../../hardware/v10/research/v74-poc-malzeme/README.md))
-   - Doğrulama kayıtları ([DOGRULAMA.md](../../docs/DOGRULAMA.md))
+   - Doğrulama kayıtları ([DOGRULAMA.md](../verification/DOGRULAMA.md))
 4. **Varsa Proje Videosu (Opsiyonel):** Yalnızca yazılım simülasyonu veya 3B CAD dönme animasyonu gösterilecekse öğrencinin/okulun kimliğini açığa çıkaran forma, okul tabelası veya isim yer almamalıdır.

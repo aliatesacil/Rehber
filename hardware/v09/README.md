@@ -4,4 +4,4 @@
 
 Bu dosya v0.5 PCB'nin küçültülmüş elektriksel karşılığı değildir. Tam şema, modem üretici land pattern'i, farklı EPAD gerektiren ESP32-S3FH4R2, RF matching, güç devreleri, kamera konnektörü ve gerçek pasifler doğrulanarak yeniden çizilmelidir. Modemin kamuya açık sayfasındaki ayrıntılı donanım/footprint belgeleri oturum açma gerektiriyor; burada pinleri tahmin edilmedi.
 
-[Boyut, güç ve ağırlık fizibilitesi](../../docs/V09.md) ve `component_candidates.csv` seçilen adayları ve henüz tedarik edilmemiş gereksinimleri ayırır. Eski firmware bu karta uygun değildir.
+[Boyut, güç ve ağırlık fizibilitesi](../../docs/versions/V09.md) ve `component_candidates.csv` seçilen adayları ve henüz tedarik edilmemiş gereksinimleri ayırır. Eski firmware bu karta uygun değildir.

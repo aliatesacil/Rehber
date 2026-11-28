@@ -17,7 +17,7 @@ Prototip adayı **GORE PE30509**: dış çap 9,4 mm, aktif iç çap 5 mm, nomina
 
 Hedef çemberi tek başına 0,2 mm doğruluk sağlamaz. Membran dış çapıyla arasındaki nominal radyal boşluk 0,75 mm'dir. Baskı ucunun membrana göre de en fazla 0,2 mm kaçık olduğu varsayılırsa aktif alana kalan nominal pay 0,2 mm, dış kenara pay 0,1 mm olur. Üreticinin parça toleransları ve alınan numune ölçülmeden bu paylar seri üretim toleransı sayılmaz.
 
-[Montaj araçları OpenSCAD](../mechanical/v05/vent_tools.scad) ve [STL dosyaları](../mechanical/v05/tooling/): aynı kapak kalınlığında 30 × 30 × 5 mm yüzey numunesi, halka biçimli baskı ucu ve hedef çemberi için geçme mastarı. Numune sızdırmaz bir basınç kabı değildir; bağımsız bir test düzeneğine bağlanmalıdır. Mastar yalnız çember geçmesini kontrol eder, membranı ortalamaz ve membrana bastırılmaz.
+[Montaj araçları OpenSCAD](../../mechanical/v05/vent_tools.scad) ve [STL dosyaları](../../mechanical/v05/tooling): aynı kapak kalınlığında 30 × 30 × 5 mm yüzey numunesi, halka biçimli baskı ucu ve hedef çemberi için geçme mastarı. Numune sızdırmaz bir basınç kabı değildir; bağımsız bir test düzeneğine bağlanmalıdır. Mastar yalnız çember geçmesini kontrol eder, membranı ortalamaz ve membrana bastırılmaz.
 
 Baskı ucunun temas eden kısmı **70 Shore A elastomer** olmalı; rijit baskı reçinesiyle membrana basılmaz. Düz yüzey temiz ve kuru olmalı, aktif alana temas edilmemeli, yanlış yerleştirilmiş membran yeniden kullanılmamalıdır. Üretici denemeden önce 24 saat bekleme önerir. Belgedeki küçük bir membrana ait kuvvet/süre örneği bu parçaya kopyalanmadı; PE30509 için ikisi de süreç denemesiyle belirlenmeli. [GORE montaj kılavuzu](https://www.gore.com/resources/installation-guide-install-and-handling-gore-portable-electronic-vents).
 
@@ -37,4 +37,4 @@ Hazır kordonların tahriş testi belgesi doğrulanmadı. Özel kordon/altlık i
 
 ## Henüz kanıtlanamayan sonuçlar
 
-Gerçek kasa ve kordon olmadan conta baskısı, membran yapışması, kapak eğilmesi, pim dayanımı, bilekte basınç ve cilt tepkisi doğrulanamaz. Bu nedenle su/toz dayanımı ve tahriş etmeme hedefleri açık kalır. Numune üretme imkânı bulunmadığı bilgisi kaydedildi; herhangi bir numune testi yapılmış gibi işaretlenmedi. [Hedefin kanıt durumu](../release/v05/reports/goal-audit.json).
+Gerçek kasa ve kordon olmadan conta baskısı, membran yapışması, kapak eğilmesi, pim dayanımı, bilekte basınç ve cilt tepkisi doğrulanamaz. Bu nedenle su/toz dayanımı ve tahriş etmeme hedefleri açık kalır. Numune üretme imkânı bulunmadığı bilgisi kaydedildi; herhangi bir numune testi yapılmış gibi işaretlenmedi. [Hedefin kanıt durumu](../../release/v05/reports/goal-audit.json).

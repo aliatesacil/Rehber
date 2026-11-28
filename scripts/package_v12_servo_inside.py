@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib,json,shutil,zipfile
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/servo-camera-inside'
 v=json.loads((O/'validation.json').read_text());new={R/n for n in v['source_sha256']}|{O/'validation.json'}
-mutable={'README.md','docs/V11.md','release/v10/completion-audit.json'}
+mutable={'README.md','docs/versions/V11.md','release/v10/completion-audit.json'}
 for f in new:assert hashlib.sha256(f.read_bytes()).hexdigest()==v['source_sha256'].get(f.relative_to(R).as_posix(),hashlib.sha256(f.read_bytes()).hexdigest())
 for version,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v0.10-47x41x10p7-yerlesim.zip')]:
  p=R/'release'/name;temp=Path('/tmp')/(name+'.servo-stage.tmp');shutil.copyfile(p,temp)

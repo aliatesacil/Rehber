@@ -17,7 +17,7 @@ for board in [B/'molex-camera-candidate/rehber-molex-camera.kicad_pcb',B/'nrf915
  for f in p.LoadBoard(str(board)).GetFootprints():
   fid=f.GetFPID();path=libs[str(fid.GetLibNickname())]/(str(fid.GetLibItemName())+'.kicad_mod')
   assert path.is_file();footprints.add(path);files.add(path)
-files.update(R/f for f in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(R/f for f in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 result=dict(status='PASS',archives=[],native_subset_parts=12,omitted_subset_parts=226,
  all238part_baseline_preserved=True,idle_READ_firmware_preserved=True,
  full_fit_proven=False,complete_firmware=False,physical_test=False)

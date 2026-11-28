@@ -4,7 +4,7 @@ R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'servo-int
 for name in v['prior_manifest_names']+['servo-internal-battery']:
  p=B/name/'validation.json';files.add(p)
  for n,h in read(p)['source_sha256'].items():assert sha(R/n)==h,n;files.add(R/n)
-files|={R/n for n in ['README.md','docs/V11.md','release/v10/completion-audit.json']};archives=[]
+files|={R/n for n in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json']};archives=[]
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:
  p=R/'release'/name
  with zipfile.ZipFile(p)as z:

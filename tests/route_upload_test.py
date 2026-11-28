@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('u',root/'scripts/route_upload.py');u=importlib.util.module_from_spec(spec);spec.loader.exec_module(u)
 class RouteTest(unittest.TestCase):
  def setUp(self):
-  self.route=json.loads((root/'docs/routes/template.json').read_text());self.route['walked_and_reviewed']=True
+  self.route=json.loads((root/'docs/examples/routes/template.json').read_text());self.route['walked_and_reviewed']=True
  def test_round_trip_fixture(self):
   b=u.encode(self.route);self.assertEqual(len(b),39);Path('/tmp/rehber-test-route.bin').write_bytes(b)
  def test_unreviewed(self):

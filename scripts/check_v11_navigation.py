@@ -40,7 +40,7 @@ for name,compiler,std,includes,sources in commands:
  (P/(name+'.log')).write_text(run.stdout+run.stderr);assert run.returncode==0,run.stderr
  tests.append(dict(name=name,output=run.stdout.strip(),sanitizers='ASan+UBSan; LeakSanitizer disabled in sandbox'))
 # Route upload markers must remain identical to the existing Android implementation.
-java=next((R/'android').rglob('UsbRouteTransfer.java'));android=java.read_text()
+java=next((R/'apps/android').rglob('UsbRouteTransfer.java'));android=java.read_text()
 for marker in ['REHBER-V10-ROUTE/1','READY-V10-FLASH1','OK-V10-FLASH1']:
  assert marker in android and marker in (R/'firmware/RehberV11Navigation/RehberV11Navigation.ino').read_text()
 result=dict(status='PASS',paired_native_targets_built=True,shared_C_Cpp_wire='RPOS2 + correlated request id + CRC32/ISO-HDLC',

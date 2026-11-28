@@ -21,7 +21,7 @@ for f in p.LoadBoard(str(board)).GetFootprints():
     name=f.GetFPID();path=libs[str(name.GetLibNickname())]/(str(name.GetLibItemName())+'.kicad_mod')
     assert path.is_file(),path
     footprints.add(path);files.add(path)
-files.update(R/f for f in ['README.md','docs/V11.md','release/v10/completion-audit.json'])
+files.update(R/f for f in ['README.md','docs/versions/V11.md','release/v10/completion-audit.json'])
 result=dict(candidate=str(O.relative_to(R)),status='PASS',archives=[],keep_hardware_tree=True,
     standalone_candidate_folder_sufficient=False,production_ready=False,whole_board_fit=False)
 for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yerlesim.zip']:

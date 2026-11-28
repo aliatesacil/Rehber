@@ -5,7 +5,7 @@ import hashlib
 import zipfile
 root=Path(__file__).resolve().parents[1]
 archive=root/'release/rehber-v0.9-47x41-hedef.zip'
-folders=['hardware','firmware/RehberBileklik','firmware/RehberBileklikV03','firmware/RehberKamera','android','docs','mechanical','scripts','tests','release/v03','release/v04','release/v05','release/v06','release/v07','release/v08','release/v09','release/licenses','release/firmware']
+folders=['hardware','firmware/RehberBileklik','firmware/RehberBileklikV03','firmware/RehberKamera','archive/android-esp32-0.4','docs','mechanical','scripts','tests','release/v03','release/v04','release/v05','release/v06','release/v07','release/v08','release/v09','release/licenses','release/firmware']
 files=[root/'README.md',root/'release/rehber-debug.apk']
 for folder in folders:files.extend((root/folder).rglob('*'))
 # Server files are explicitly allowed: .env and uploaded images must never enter the archive.
@@ -18,7 +18,7 @@ with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
 with zipfile.ZipFile(archive) as z:
  assert z.testzip() is None
  assert 'hardware/v05/rehber-v05.kicad_pcb' in z.namelist()
- assert 'service/app.py' in z.namelist()
+ assert 'services/ocr/app.py' in z.namelist()
  assert 'hardware/v09/rehber-v09-fit.kicad_pcb' in z.namelist()
  assert 'mechanical/v09/reports/feasibility.json' in z.namelist()
  assert not any(n.endswith('/ConfigPrivate.h') or n.endswith('/.env') for n in z.namelist())

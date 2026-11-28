@@ -1,6 +1,6 @@
 # Montaj, derleme ve ilk kullanım
 
-**v0.2:** Bileklik kendi GPS alıcısını içerir. GPS kartı bağlantıları, USB ile rota yükleme ve telefonsuz kullanım için [GPS kılavuzunu](GPS.md) izle. Aşağıdaki günlük akış telefonlu moda aittir. v0.1 kartı yeni firmware ile pin uyumlu değildir: STOP D8, GPS UART D6/D7, GPS güç D10.
+**v0.2:** Bileklik kendi GPS alıcısını içerir. GPS kartı bağlantıları, USB ile rota yükleme ve telefonsuz kullanım için [GPS kılavuzunu](../architecture/GPS.md) izle. Aşağıdaki günlük akış telefonlu moda aittir. v0.1 kartı yeni firmware ile pin uyumlu değildir: STOP D8, GPS UART D6/D7, GPS güç D10.
 
 ## 1. Parçalar ve mekanik montaj
 
@@ -42,10 +42,10 @@ Port örnektir; kendi portunu seç. Linux'ta paketleme aracı bulunamazsa bir Py
 
 Android 8.0/API 26 veya üzeri ve BLE destekli telefon gerekir. `release/rehber-debug.apk` geliştirme imzasıyla imzalanmış prototiptir; telefona kopyalayıp yalnızca bu kaynak için kurulum izniyle yükle. Mağaza sürümü değildir. İlk çalıştırmada Yakındaki Cihazlar (Android 12+) ve hassas konum izinlerini ver; yalnızca yaklaşık konum rota takibi için yeterli değildir.
 
-Kaynak koddan derlemek için `android/` klasörünü Android Studio'da aç. Proje AGP 8.7.3, Gradle 8.9, compile/target SDK 35 kullanır; JDK 17 veya uyumlu JDK 21 gerekir. İlk derleme için internet gerekir, uygulamanın kendisinden INTERNET izni kaldırılmıştır. SDK yolunu Android Studio veya yerel `local.properties` belirler.
+Kaynak koddan derlemek için `apps/android/` klasörünü Android Studio'da aç. Proje AGP 8.7.3, Gradle 8.9, compile/target SDK 35 kullanır; JDK 17 veya uyumlu JDK 21 gerekir. İlk derleme için internet gerekir, uygulamanın kendisinden INTERNET izni kaldırılmıştır. SDK yolunu Android Studio veya yerel `local.properties` belirler.
 
 ```sh
-cd android
+cd apps/android
 ./gradlew assembleDebug testDebugUnitTest lintDebug
 ```
 
@@ -64,7 +64,7 @@ Pil 3,3 V altında motorlar engellenir; yeniden açılmak için 3,5 V üzeri ger
 
 ## 5. Rota hazırlama
 
-Bu sürümde otomatik harita/yaya yolu sağlayıcısı yoktur. `docs/routes/template.json` **kasıtlı olarak** `walked_and_reviewed:false` içerir ve uygulama tarafından reddedilir; içindeki koordinatlar gerçek kullanım için seçilmedi.
+Bu sürümde otomatik harita/yaya yolu sağlayıcısı yoktur. `docs/examples/routes/template.json` **kasıtlı olarak** `walked_and_reviewed:false` içerir ve uygulama tarafından reddedilir; içindeki koordinatlar gerçek kullanım için seçilmedi.
 
 Refakatçiyle uygun bir yaya rotası belirle, koordinatları ve sözlü talimatları kaydet. Her noktada `lat`, `lon`, `instruction` ve `cue` bulunur. `cue`: 1 sol, 2 sağ, 3 düz, 4 varış. Son nokta varış olmalı; başka noktalarda 4 kullanılmaz. İlk nokta doğru yöne bakılarak başlanacak başlangıçtır; bağımsız mod için cue değeri 3 olmalıdır. Noktalar 25–200 m aralıkta olmalı; dönüşler ve yol geometrisi ara noktalarla tarif edilmeli. Kontrol gerçekten yapıldıktan sonra `walked_and_reviewed:true` yap ve dosyayı telefona aktar.
 

@@ -11,8 +11,8 @@
 | `.tools/gradle-home/` | 0,8 GB | Gradle önbelleği |
 | `.tools/java/` | 0,3 GB | JDK 21 |
 | `.tools/placement-python/` | 0,3 GB | OR-Tools/trimesh/shapely sanal ortamı |
-| `.tools/build-stm32u575-*` | 2,8 GB | ARM derleme çıktıları (yeniden üretilir) |
-| `.tools/kicad/` | — | KiCad CLI ve kütüphaneleri |
+| `.tools/build-stm32u575-*` | temizlendi | ARM derleme çıktıları (yeniden üretilir) |
+| `.tools/kicad/` | varsa | KiCad CLI ve kütüphaneleri; yoksa `check.sh` ERC/DRC adımını atlar |
 | `.tools/stm32-downloads/` | 0,1 GB | ARM toolchain arşivi |
 
 ## Kullanım

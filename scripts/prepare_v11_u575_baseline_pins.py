@@ -2,7 +2,7 @@
 """Bind original39 functional allocations to current native U201 nets."""
 from pathlib import Path
 import csv,hashlib,json,re,xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[1];F=R/'firmware/stm32/RehberU575Baseline';O=R/'hardware/v10/research/stm32u575-firmware-baseline';src=R/'hardware/v10/research/stm32u575-3v3-candidate/pin-allocation.csv';nf=R/'hardware/v10/research/stm32u575-neighbor-release/full-candidate/netlist.xml'
+R=Path(__file__).resolve().parents[1];F=R/'firmware/stm32u575/RehberU575Baseline';O=R/'hardware/v10/research/stm32u575-firmware-baseline';src=R/'hardware/v10/research/stm32u575-3v3-candidate/pin-allocation.csv';nf=R/'hardware/v10/research/stm32u575-neighbor-release/full-candidate/netlist.xml'
 rows=list(csv.DictReader(src.open()));nt=ET.parse(nf).getroot();nets={q.get('pin'):net.get('name') for net in nt.findall('nets/net') for q in net.findall('node') if q.get('ref')=='U201'}
 assert len(rows)==39 and all(nets[q['ball']]==q['net'] for q in rows)
 lines=['#ifndef REHBER_U575_BOARD_PINS_H','#define REHBER_U575_BOARD_PINS_H','#include "stm32u5xx_hal.h"','typedef struct {GPIO_TypeDef *port; uint16_t mask; uint8_t af;} RehberPin;']

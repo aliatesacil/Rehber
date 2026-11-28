@@ -10,11 +10,11 @@ for report in [n,e]:
  for rel,h in report['source_sha256'].items():assert sha(R/rel)==h,rel
 for rel,h in c['prior_sha256'].items():assert sha(R/rel)==h,rel
 files=set()
-for folder in [O,R/'firmware/RehberV11Navigation',R/'firmware/nordic/RehberNrf91Nav',R/'firmware/protocol',R/'release/firmware/nrf9151-navigation',R/'tests/navigation_sketch_stubs',R/'tests/nrf91_nav_stubs']:
+for folder in [O,R/'firmware/esp32/RehberV11Navigation',R/'firmware/nrf91/RehberNrf91Nav',R/'firmware/protocol',R/'release/firmware/nrf9151-navigation',R/'tests/stubs/navigation_sketch_stubs',R/'tests/stubs/nrf91_nav_stubs']:
  files|={p for p in folder.rglob('*') if p.is_file() and p.name!='validation.json' and '__pycache__' not in p.parts}
 for rel in ['scripts/build_v11_navigation_esp32.py','scripts/build_v11_nordic_navigation.py','scripts/check_v11_navigation.py',
- 'scripts/validate_v11_navigation.py','tests/nrf_position_client_test.cpp','tests/nrf91_nav_application_test.c','tests/nrf_navigation_sketch_test.cpp',
- 'android/app/src/main/java/org/rehber/bileklik/UsbRouteTransfer.java']:
+ 'scripts/validate_v11_navigation.py','tests/nrf/nrf_position_client_test.cpp','tests/nrf/nrf91_nav_application_test.c','tests/nrf/nrf_navigation_sketch_test.cpp',
+ 'apps/android/app/src/main/java/org/rehber/bileklik/UsbRouteTransfer.java']:
  files.add(R/rel)
 # Track every reused local source dependency from both real build manifests too.
 for report in [n,e]:files|={R/f for f in report['source_sha256']}

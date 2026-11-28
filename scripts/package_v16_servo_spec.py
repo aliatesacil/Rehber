@@ -19,7 +19,7 @@ for ver,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v
    for f in files|{R/n for n in mutable}:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
   shutil.copyfile(temp,dest)
  (R/'release'/(ver+'-SHA256SUMS')).write_text(hashlib.sha256(dest.read_bytes()).hexdigest()+'  '+name+'\n');print(name,'servo height/PWM stage appended;fullproduct incomplete.',flush=True)
-focus={f for f in files if f.is_relative_to(O)or f.is_relative_to(M)or f.is_relative_to(F)or f.is_relative_to(R/'firmware/stm32/RehberU575Servo333')or f.is_relative_to(R/'release/firmware/stm32u575-servo333')or(f.parent==R/'scripts'and '_v16_'in f.name)or(f.parent==R/'tests'and f.name.startswith('u575_servo333'))}
+focus={f for f in files if f.is_relative_to(O)or f.is_relative_to(M)or f.is_relative_to(F)or f.is_relative_to(R/'firmware/stm32u575/RehberU575Servo333')or f.is_relative_to(R/'release/firmware/stm32u575-servo333')or(f.parent==R/'scripts'and '_v16_'in f.name)or(f.parent==R/'tests/stm32u575'and f.name.startswith('u575_servo333'))}
 focus|={R/'mechanical/v11/rehber_mini.scad',R/'mechanical/v11/components.scad'}
 dest=R/'release/rehber-servo-yukseklik-ve-pwm-inceleme.zip'
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED)as z:

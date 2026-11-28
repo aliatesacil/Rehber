@@ -1,6 +1,6 @@
 """Wrist-felt vibration from the v61 camera drum drive (model, not a measurement).
 
-Input: the -45 -> +45 deg minimum-jerk sweep exported by tests/drum_motion_test.cpp; optional
+Input: the -45 -> +45 deg minimum-jerk sweep exported by tests/media/drum_motion_test.cpp; optional
 argv[2] = drum seal friction torque (N m).
 
 Physics. Stepper, lead screw, helical cam and drum sit on one rigid drive frame, so motor torque

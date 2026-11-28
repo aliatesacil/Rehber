@@ -86,7 +86,7 @@ Pin planı [EspCamBoard.h](../../../../firmware/poc/EspCamBoard.h) dosyasında. 
 
 ## Yazılım
 
-- **Yeni:** [EspCamBoard.h](../../../../firmware/poc/EspCamBoard.h) — pin planı, ADS1115'ten tuş ve pil okuma, PWM ses. Testi [poc_espcam_test.cpp](../../../../tests/poc_espcam_test.cpp): **248 senaryo, 2.394 kontrol geçti.**
+- **Yeni:** [EspCamBoard.h](../../../../firmware/poc/EspCamBoard.h) — pin planı, ADS1115'ten tuş ve pil okuma, PWM ses. Testi [poc_espcam_test.cpp](../../../../tests/poc/poc_espcam_test.cpp): **248 senaryo, 2.394 kontrol geçti.**
   - Dirençler ±%20, ADS kazancı ±%1, kayma ±40 sayım ve 3,2–3,4 V besleme altında READ, STOP ve ikisi birden her durumda doğru ayrılıyor.
   - Test, hesaplardan birinde 32 bit taşmasını yakaladı (`26400 × 125 × 4095`); 64 bite çevrildi.
 - **Derleme:** Servo tambur, titreşim, nabız ve yük hakemiyle birlikte ESP32 için `-Werror -Wdouble-promotion` ile derleniyor; ESP32-S3 için de derleniyor. Mevcut 32 senaryoluk servo/tuş testi yine geçiyor.

@@ -1,12 +1,12 @@
 # STM32: iki giriş sensöründen gerçek HAL üzerinden ham ölçüm adayı
 
-Yeni hedef: `firmware/stm32/RehberU575InputRaw`. **133208 bayt ARM ikilisi**, ELF/HEX/BIN tutarlılığı ve 58 GPIO'nun güncel KiCad netlerine eşleşmesi doğrulandı. Önceki InputPark hedefinin 81 dosyası aynen korundu; üç dosya değişti, üç başlık eklendi. Batarya, servo, kamera ve mevcut PCB değiştirilmedi.
+Yeni hedef: `firmware/stm32u575/RehberU575InputRaw`. **133208 bayt ARM ikilisi**, ELF/HEX/BIN tutarlılığı ve 58 GPIO'nun güncel KiCad netlerine eşleşmesi doğrulandı. Önceki InputPark hedefinin 81 dosyası aynen korundu; üç dosya değişti, üç başlık eklendi. Batarya, servo, kamera ve mevcut PCB değiştirilmedi.
 
 Bu hedef, önceki ham ölçüm bileşenini gerçek **aynı I2C1 HAL nesnesine**, mevcut `lidTransaction` bayrağına ve ana foreground döngüsüne bağlar. Yeni HAL/bus/ADC sahibi veya motor izni eklemez. **Hareket sırasında kullanılacak milimetre konum sağlayıcısı henüz bağlı değildir; mevcut sağlayıcı false, fiziksel hareket/koruma/kalibrasyon profilleri kapalı kalır.**
 
 ## Kullanım
 
-[InputRawApi.h](../../../../firmware/stm32/RehberU575InputRaw/InputRawApi.h) içindeki üç foreground prototipi:
+[InputRawApi.h](../../../../firmware/stm32u575/RehberU575InputRaw/InputRawApi.h) içindeki üç foreground prototipi:
 
 - `Rehber_InputRawRequest()`: yalnız açık istekle başlar. Açılış parkları başarılı, düğmeler bırakılmış, USB kablosu yok, kapak Disabled, kamera/READ/sağlık güç/ADC servisleri boşta, modem servisi hazır, titreşim motoru sağlıklı ve donanım sessiz olmalıdır.
 - `Rehber_InputRawCancel()`: yayımlanmış veya bekleyen veriyi geçersizleştirir; sürmekteki ölçümü temizleme yoluna geçirir.

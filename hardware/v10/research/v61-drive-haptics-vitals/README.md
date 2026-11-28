@@ -22,7 +22,7 @@ Tarih: 2 Kasım 2026.
 | Bağlantı | motor gövdeye sabit | motor, vida, somun **ve tambur** tek alüminyum çerçevede, 4 jel takoz üstünde |
 | Enerjisiz tutma | evet | evet (vida geri dönmez) |
 
-Hareket profili minimum-sarsıntı (5. derece) eğrisidir. Hız gerektiğinde yumuşak STOP yapılır. Kaynak: [DrumMotion.h](../../../../firmware/mechanics/DrumMotion.h), [drum_motion_test.cpp](../../../../tests/drum_motion_test.cpp).
+Hareket profili minimum-sarsıntı (5. derece) eğrisidir. Hız gerektiğinde yumuşak STOP yapılır. Kaynak: [DrumMotion.h](../../../../firmware/mechanics/DrumMotion.h), [drum_motion_test.cpp](../../../../tests/media/drum_motion_test.cpp).
 - −45° → +45°: **0,443 s**. 0 → 45°: **0,222 s**.
 - Tam hızdan STOP: 87 ms (en çok 16,4° ileri gider).
 
@@ -45,8 +45,8 @@ Sonuç:
 - **Yön kodu:** Navigasyondaki sol/sağ yön artık frekansla veriliyor: sol = düşük, sağ = yüksek ([SingleErmHaptic.h](../../../../firmware/haptics/SingleErmHaptic.h)). Mevcut `HapticCues` ritimleri değişmedi.
 
 Testler:
-- [erm_tone_test.cpp](../../../../tests/erm_tone_test.cpp): 418 senaryo. Motor ve pil toleransları altında kalkış ≤83 ms, motor gerilimi hiçbir zaman 3,6 V'u aşmıyor.
-- [single_erm_haptic_test.cpp](../../../../tests/single_erm_haptic_test.cpp): 22 senaryo. Ton hatası en çok %0,5. STOP, düşük pil ve PWM arızası da test edildi.
+- [erm_tone_test.cpp](../../../../tests/media/erm_tone_test.cpp): 418 senaryo. Motor ve pil toleransları altında kalkış ≤83 ms, motor gerilimi hiçbir zaman 3,6 V'u aşmıyor.
+- [single_erm_haptic_test.cpp](../../../../tests/media/single_erm_haptic_test.cpp): 22 senaryo. Ton hatası en çok %0,5. STOP, düşük pil ve PWM arızası da test edildi.
 
 ## 3. Sağlık sensörü: nabız ve SpO₂
 
@@ -57,7 +57,7 @@ MAX30101 (kırmızı + IR, 100 örnek/s) gövde altındaki sağlık kartında, c
   - SpO₂: kırmızı/IR AC regresyon oranı.
   - İvmeölçer hareket görünce sonuç 2 s geçersiz sayılır. Cilt teması da kontrol edilir.
 
-Test: [ppg_vitals_test.cpp](../../../../tests/ppg_vitals_test.cpp), 34 senaryo. Sentetik ama gerçekçi PPG kullanıldı: dikrotik dalga, nabız değişkenliği, solunum, gürültü.
+Test: [ppg_vitals_test.cpp](../../../../tests/media/ppg_vitals_test.cpp), 34 senaryo. Sentetik ama gerçekçi PPG kullanıldı: dikrotik dalga, nabız değişkenliği, solunum, gürültü.
 - 40–180 bpm aralığında en kötü nabız hatası **1,97 bpm**.
 - SpO₂ %85–99 aralığında en kötü hata **%1,44**.
 - Düşük perfüzyon, temassızlık ve hareket durumları da geçti.

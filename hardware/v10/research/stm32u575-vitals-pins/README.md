@@ -1,6 +1,6 @@
 # Sağlık GPIO'ları ve LED kapatma geri bildirimi
 
-[Yeni STM32 hedefi](../../../../firmware/stm32/RehberU575VitalsPins/BoardPins.h), [birleşik ana KiCad şemasındaki](../wrist-vitals/main-schematic/README.md) beş sağlık GPIO'sunu bağlar. Önceki SharedPre hedefi korunur. Yeni hedefte BoardPins.h, board_init.c ve Stm32NrfBoard.h değişti; VitalsHardware.h/.cpp eklendi. Kamera, servo, ortak PRE kontrolü, USB ve diğer mevcut hedef kaynakları aynı kaldı.
+[Yeni STM32 hedefi](../../../../firmware/stm32u575/RehberU575VitalsPins/BoardPins.h), [birleşik ana KiCad şemasındaki](../wrist-vitals/main-schematic/README.md) beş sağlık GPIO'sunu bağlar. Önceki SharedPre hedefi korunur. Yeni hedefte BoardPins.h, board_init.c ve Stm32NrfBoard.h değişti; VitalsHardware.h/.cpp eklendi. Kamera, servo, ortak PRE kontrolü, USB ve diğer mevcut hedef kaynakları aynı kaldı.
 
 | İşlev | GPIO / ball | Açılış durumu |
 |---|---|---|

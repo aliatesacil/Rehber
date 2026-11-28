@@ -1,7 +1,7 @@
 """Freeze the new firmware branch and its host test/reproduction inputs."""
 from pathlib import Path
 import hashlib,json,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-clutch-feedback';F=R/'firmware/stm32/RehberU575ClutchFeedback';D=R/'release/firmware/stm32u575-clutch-feedback'
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-clutch-feedback';F=R/'firmware/stm32u575/RehberU575ClutchFeedback';D=R/'release/firmware/stm32u575-clutch-feedback'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();mutable={'README.md','hardware/current-requirements.json','release/v10/completion-audit.json'}
 assert not(O/'review-manifest.json').exists(),'Frozen review stage: create a new revision'
 proof=[]

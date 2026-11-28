@@ -53,4 +53,4 @@ Servo tamamen gövdede ve kapalı 47 × 41 × 9,85 mm / ≤60 g hedefi sürer. [
 
 Gerçek guard/kavrama/FPC/körük/çatı/pim/servo PWM/current/magnet/clock/rail ölçümü, dayanıklılık, fiziksel sıkışma güvenliği, toplam tartım ve pil süresi yoktur. OCR/ağ/ses/Android portu açık. Bu hedef tamamlanmış cihaz değildir; doğrulanmış profil/numune olmadan kullanıma hazır sayılmaz.
 
-Kaynak `firmware/stm32/RehberU575LidReadControl`, ARM `release/firmware/stm32u575-lid-read-control`; kanıtlar `read-test-check.json`, `native-check.json`, `target-build-check.json`, `validation.json` içindedir. Dondurulduktan sonra bu dizine yazan build/test/check scriptlerini yeniden çalıştırmayın; yeni hedef dizinine ilerleyin.
+Kaynak `firmware/stm32u575/RehberU575LidReadControl`, ARM `release/firmware/stm32u575-lid-read-control`; kanıtlar `read-test-check.json`, `native-check.json`, `target-build-check.json`, `validation.json` içindedir. Dondurulduktan sonra bu dizine yazan build/test/check scriptlerini yeniden çalıştırmayın; yeni hedef dizinine ilerleyin.

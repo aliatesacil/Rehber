@@ -1,13 +1,13 @@
 """Real shared transport, adapter/session and frozen acquisition core under mocks."""
 from pathlib import Path
 import subprocess,os,json,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32/RehberU575InputRaw';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32u575/RehberU575InputRaw';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not(O/'review-manifest.json').exists(),'Frozen stage: create a new revision'
-files={p for p in F.iterdir()if p.is_file()}|{R/'firmware/sensors/Tmag3001Pair.h',Path(__file__),R/'tests/u575_input_raw_test.cpp',R/'tests/u575_input_raw_fixture.h',R/'tests/u575_input_raw_legacy_transport_test.cpp',R/'tests/tmag3001_pair_test.cpp'}|{p for p in(R/'tests/u575_input_park_stubs').rglob('*')if p.is_file()}
+files={p for p in F.iterdir()if p.is_file()}|{R/'firmware/sensors/Tmag3001Pair.h',Path(__file__),R/'tests/stm32u575/u575_input_raw_test.cpp',R/'tests/stm32u575/u575_input_raw_fixture.h',R/'tests/stm32u575/u575_input_raw_legacy_transport_test.cpp',R/'tests/media/tmag3001_pair_test.cpp'}|{p for p in(R/'tests/stubs/u575_input_park_stubs').rglob('*')if p.is_file()}
 initial={str(p.relative_to(R)):sha(p)for p in files};rows=[]
 for name in ['u575_input_raw_test','tmag3001_pair_test','u575_input_raw_legacy_transport_test']:
  out=Path('/tmp')/('rehber-raw-'+name)
- cmd=['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-I'+str(R/'tests/u575_input_park_stubs'),str(R/'tests'/(name+'.cpp')),'-o',str(out)]
+ cmd=['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-I'+str(R/'tests/stubs/u575_input_park_stubs'),str(R/'tests/stm32u575'/(name+'.cpp')),'-o',str(out)]
  p=subprocess.run(cmd,capture_output=True,text=True);(O/(name+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
  p=subprocess.run([str(out)],capture_output=True,text=True,env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'});(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
  rows.append({'test':name,**json.loads(p.stdout)});print(name,p.stdout.strip(),flush=True)

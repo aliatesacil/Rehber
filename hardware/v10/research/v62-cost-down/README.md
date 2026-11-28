@@ -19,7 +19,7 @@ Hiçbiri çıkarılmadı:
 **1. Parça listesi**
 - **Servo döneminden kalanlar çıkarıldı:** INA301 (servo akımı; beklemede de sürekli 700 µA çekiyordu), iki TMAG3001 (servo konumu) ve kapak kilidi parçaları. Akım sınırını artık TMC2300 kendisi yapıyor; tambur açısını TMAG5273 ölçüyor.
 - **Titreşim motorunun LDO'su ve ikinci kanalı çıkarıldı:** `ErmTone`, PWM oranını zaten pil gerilimine göre ayarlıyor. Testler 3,4–4,35 V pille geçiyor.
-- **Prototipte jenerik coin ERM:** Şart: 3 V'ta ≥11.000 devir/dk, zaman sabiti ≤50 ms. Kalibrasyondan sonra üç ton da en çok %0,4 hatayla ve ≤93 ms'de oturuyor ([erm_tone_test.cpp](../../../../tests/erm_tone_test.cpp), 526 senaryo). Seri üretimde 307-105 kalıyor.
+- **Prototipte jenerik coin ERM:** Şart: 3 V'ta ≥11.000 devir/dk, zaman sabiti ≤50 ms. Kalibrasyondan sonra üç ton da en çok %0,4 hatayla ve ≤93 ms'de oturuyor ([erm_tone_test.cpp](../../../../tests/media/erm_tone_test.cpp), 526 senaryo). Seri üretimde 307-105 kalıyor.
 - **Prototipte jenerik ePTFE vent.**
 
 **2. Yapım yöntemi**

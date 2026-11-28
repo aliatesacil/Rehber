@@ -1,5 +1,5 @@
 {
-  "test": "tests/modem_power_v10_test.cpp",
+  "test": "tests/app/modem_power_v10_test.cpp",
   "result": "PASS 53 modem-power scenarios (host model, no physical hardware)",
   "compiler": "g++ -std=c++17 -Wall -Wextra -Werror -pedantic",
   "sanitizers": [
@@ -9,5 +9,5 @@
   "leak_sanitizer": "disabled: runtime reported ptrace incompatibility",
   "hardware_execution": false,
   "ESP32_platform_adapter_complete": false,
-  "source": "firmware/RehberV10/ModemPower.h"
+  "source": "firmware/esp32/RehberV10/ModemPower.h"
 }

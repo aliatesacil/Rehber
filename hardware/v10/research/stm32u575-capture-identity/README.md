@@ -2,7 +2,7 @@
 
 Batarya, servo ve kapalı kamera tamamen ana gövdede kalır. Kapalı gövde 47 × 41 × 9,85 mm, tek asimetrik kordon ve toka dahil en fazla 60 g hedefi korunur. Bu aşama elektronik yerleşimini değiştirmez; tam sığma, ağırlık ve pil süresi doğrulanmadı.
 
-Yeni `firmware/stm32/RehberU575CaptureIdentity` hedefinde çekim epoch/ticket değerlerini artık dış çağıran sağlamaz. `Rehber_SerialCaptureRequest()` parametresizdir. İlk uygun boşta döngüde ayrılan flash kaydı epoch'u, aynı açılıştaki artan 32 bit sayaç ticket'ı sağlar. Başarısız çekim isteği de ticket tüketir. Eski elle kimlik alan API ile kaynak uyumlu değildir. Kamera güç açma isteği kalıcı kimlik hazır olana kadar reddedilir. Kimlik hatası cihazın bütün işlevlerini durdurmaz; kamera izni kapalı kalır.
+Yeni `firmware/stm32u575/RehberU575CaptureIdentity` hedefinde çekim epoch/ticket değerlerini artık dış çağıran sağlamaz. `Rehber_SerialCaptureRequest()` parametresizdir. İlk uygun boşta döngüde ayrılan flash kaydı epoch'u, aynı açılıştaki artan 32 bit sayaç ticket'ı sağlar. Başarısız çekim isteği de ticket tüketir. Eski elle kimlik alan API ile kaynak uyumlu değildir. Kamera güç açma isteği kalıcı kimlik hazır olana kadar reddedilir. Kimlik hatası cihazın bütün işlevlerini durdurmaz; kamera izni kapalı kalır.
 
 ## Flash sınırı ve hata politikası
 

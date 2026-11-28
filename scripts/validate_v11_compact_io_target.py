@@ -31,8 +31,8 @@ assert contract['writeVerify_address_7bit']==32 and contract['inputs_address_7bi
 assert contract['real_HAL_read_write_allowlist']==[32,117]
 files=[f for f in O.rglob('*') if f.is_file() and f.name!='validation.json']
 files+=list((R/'release/firmware/nrf9151-compact-io-target/esp32').iterdir())
-files+=list((R/'firmware/RehberV11CompactTarget').iterdir())
-files+=[R/'tests'/n for n in ['nrf_compact_target_controller_test.cpp','nrf_compact_target_sketch_test.cpp','esp32_compact_target_test.cpp']]
+files+=list((R/'firmware/esp32/RehberV11CompactTarget').iterdir())
+files+=[R/'tests/nrf'/n for n in ['nrf_compact_target_controller_test.cpp','nrf_compact_target_sketch_test.cpp']]+[R/'tests/esp32/esp32_compact_target_test.cpp']
 files+=[R/'scripts'/n for n in ['build_v11_compact_io_target.py','snapshot_v11_compact_io_toolchain.py',
     'check_v11_compact_io_native_contract.py','check_v11_compact_io_target.py','check_v11_compact_io_target_package.py','package_v11_compact_io_target.py']]
 files+=[Path(__file__)]+[B/name/'validation.json' for name in names]

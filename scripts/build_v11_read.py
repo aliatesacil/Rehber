@@ -5,7 +5,7 @@ import hashlib,json,re,subprocess
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/nrf9151-read'
 P=O/'reports';P.mkdir(parents=True,exist_ok=True)
 OUT=R/'release/firmware/nrf9151-read/esp32';OUT.mkdir(parents=True,exist_ok=True)
-SKETCH=R/'firmware/RehberV11Read';BUILD=R/'.tools/build-nrf9151-read-esp32'
+SKETCH=R/'firmware/esp32/RehberV11Read';BUILD=R/'.tools/build-nrf9151-read-esp32'
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 protected=[f for d in ['v10','pico1-n8r2','pico1-wlp-audio6','pico1-wlp-ov3660-experimental','nrf9151-navigation/esp32','nrf9151-peripherals/esp32'] for f in (R/'release/firmware'/d).iterdir() if f.is_file()]
 before={str(f.relative_to(R)):sha(f) for f in protected}
@@ -14,7 +14,7 @@ cli=R/'.tools/arduino-cli';config=R/'.tools/esp32.yaml'
 fqbn='esp32:esp32:esp32s3:FlashSize=8M,PSRAM=enabled,FlashMode=qio,PartitionScheme=no_fs,USBMode=hwcdc,CDCOnBoot=cdc'
 core=subprocess.run([str(cli),'core','list','--config-file',str(config)],text=True,capture_output=True,check=True).stdout
 assert re.search(r'^esp32:esp32\s+3\.3\.2\s',core,re.M)
-cmd=[str(cli),'compile','--config-file',str(config),'--fqbn',fqbn,'--warnings','all','--build-path',str(BUILD),'--output-dir',str(OUT),'--build-property','compiler.cpp.extra_flags=-DREHBER_PICO1_N8R2=1 -DREHBER_AUDIO_GAIN_DB=6 -DREHBER_CAMERA_MODEL=3660 -DREHBER_CAMERA_CORE_MV=1500 '+' '.join('-I'+str(R/p) for p in ['firmware/RehberV11','firmware/RehberV11Navigation','firmware/RehberV10','firmware/protocol','firmware/RehberV11Assistive','firmware/RehberV11Cellular']),str(SKETCH)]
+cmd=[str(cli),'compile','--config-file',str(config),'--fqbn',fqbn,'--warnings','all','--build-path',str(BUILD),'--output-dir',str(OUT),'--build-property','compiler.cpp.extra_flags=-DREHBER_PICO1_N8R2=1 -DREHBER_AUDIO_GAIN_DB=6 -DREHBER_CAMERA_MODEL=3660 -DREHBER_CAMERA_CORE_MV=1500 '+' '.join('-I'+str(R/p) for p in ['firmware/esp32/RehberV11','firmware/esp32/RehberV11Navigation','firmware/esp32/RehberV10','firmware/protocol','firmware/esp32/RehberV11Assistive','firmware/esp32/RehberV11Cellular']),str(SKETCH)]
 props=subprocess.run(cmd+['--show-properties=expanded'],capture_output=True,text=True,check=True).stdout
 (P/'build-properties.txt').write_text(props);properties=dict(s.split('=',1) for s in props.splitlines() if '=' in s)
 assert properties['build.flash_size']=='8MB' and properties['build.memory_type']=='qio_qspi'
@@ -37,8 +37,8 @@ for label,filename in [('application','RehberV11Read.ino.bin'),('bootloader','Re
     (P/(label+'-image-info.txt')).write_text(info)
 assert all(sha(R/f)==h for f,h in before.items())
 log=(P/'target-build.log').read_text()
-files=list((R/'firmware/RehberV10').glob('*.h'))+[R/'firmware/RehberV10/CameraSccb.cpp']+list((R/'firmware/RehberV11Navigation').glob('*.h'))+[f for f in SKETCH.iterdir() if f.suffix in ['.h','.cpp','.ino','.csv']]+[f for f in OUT.iterdir() if f.is_file()]+[Path(__file__),R/'firmware/protocol/NrfPositionWire.h']+[R/'firmware/RehberV10'/n for n in ['RouteGuidance.h','GnssPosition.h','GnssUtc.h','HapticCues.h','RouteStore.h','RouteUpload.h','Esp32RouteStorage.h','ReadSession.h']]+[R/'firmware/RehberV11'/n for n in ['NrfModelProbe.h','NrfBoardController.h','NrfBoardPins.h','Esp32NrfBoard.h']]
-files+=list((R/'firmware/RehberV11Assistive').glob('*.h'))+list((R/'firmware/RehberV11Cellular').glob('*.h'))+[R/'firmware/protocol/NrfCellWire.h',R/'firmware/protocol/NrfCellPolicy.h']
+files=list((R/'firmware/esp32/RehberV10').glob('*.h'))+[R/'firmware/esp32/RehberV10/CameraSccb.cpp']+list((R/'firmware/esp32/RehberV11Navigation').glob('*.h'))+[f for f in SKETCH.iterdir() if f.suffix in ['.h','.cpp','.ino','.csv']]+[f for f in OUT.iterdir() if f.is_file()]+[Path(__file__),R/'firmware/protocol/NrfPositionWire.h']+[R/'firmware/esp32/RehberV10'/n for n in ['RouteGuidance.h','GnssPosition.h','GnssUtc.h','HapticCues.h','RouteStore.h','RouteUpload.h','Esp32RouteStorage.h','ReadSession.h']]+[R/'firmware/esp32/RehberV11'/n for n in ['NrfModelProbe.h','NrfBoardController.h','NrfBoardPins.h','Esp32NrfBoard.h']]
+files+=list((R/'firmware/esp32/RehberV11Assistive').glob('*.h'))+list((R/'firmware/esp32/RehberV11Cellular').glob('*.h'))+[R/'firmware/protocol/NrfCellWire.h',R/'firmware/protocol/NrfCellPolicy.h']
 result=dict(status='PASS',scope='ESP32-S3 two-press READ: GNSS UTC, aim notice, camera/off, Nordic cellular JPEG/HTTP, radio/off, speech; route and Android settings retained; no physical or live network test',
     core='3.3.2',IDF='5.5',fqbn=fqbn,flash_bytes=int(re.search(r'Sketch uses (\d+) bytes',log)[1]),
     static_RAM_bytes=int(re.search(r'Global variables use (\d+) bytes',log)[1]),linked_symbols=symbols,

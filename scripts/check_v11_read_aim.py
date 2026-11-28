@@ -16,12 +16,12 @@ private=read(reports+'pdp-target-build.json')
 assert default['passed'] and pico['passed'] and private['passed']
 assert not default['private_config_present'] and not pico['private_config_present']
 for name,sha in default['sha256'].items():assert digest(name)==sha,name
-manifest=read('firmware/RehberV10/read-notices/manifest.json')
+manifest=read('firmware/esp32/RehberV10/read-notices/manifest.json')
 assert len(manifest['clips'])==10 and 'AimReady' in manifest['clips']
 for folder in ['v10','pico1-n8r2']:
  image=(root/'release/firmware'/folder/'RehberV10.ino.bin').read_bytes()
  for name,clip in manifest['clips'].items():
-  p=root/'firmware/RehberV10/read-notices'/(name+'.mp3')
+  p=root/'firmware/esp32/RehberV10/read-notices'/(name+'.mp3')
   assert hashlib.sha256(p.read_bytes()).hexdigest()==clip['sha256'] and p.read_bytes() in image,name
 pcm=read(reports+'read-notice-pcm.json')
 assert pcm['passed'] and len(pcm['clips'])==10
@@ -32,15 +32,15 @@ protected={
  'hardware/v10/research/flex-lap-candidate/rehber-pico1.kicad_pcb':'29bf571cd9abb04a68e98e60d5c6c09492c813d740130d33d94dcde59d392620'}
 for name,sha in protected.items():assert digest(name)==sha,name
 files=[
- 'firmware/RehberV10/ReadSession.h','firmware/RehberV10/ReadVoice.h','firmware/RehberV10/ReadNotice.h',
- 'firmware/RehberV10/ReadNoticeAudio.h','firmware/RehberV10/RehberV10.ino','firmware/RehberV10/SessionUtcClock.h',
- 'firmware/RehberV10/READ_WORKFLOW.md','firmware/RehberV10/READ_VOICE.md',
- 'tests/read_aim_v10_test.cpp','tests/read_session_v10_test.cpp','tests/read_voice_v10_test.cpp',
+ 'firmware/esp32/RehberV10/ReadSession.h','firmware/esp32/RehberV10/ReadVoice.h','firmware/esp32/RehberV10/ReadNotice.h',
+ 'firmware/esp32/RehberV10/ReadNoticeAudio.h','firmware/esp32/RehberV10/RehberV10.ino','firmware/esp32/RehberV10/SessionUtcClock.h',
+ 'firmware/esp32/RehberV10/READ_WORKFLOW.md','firmware/esp32/RehberV10/READ_VOICE.md',
+ 'tests/media/read_aim_v10_test.cpp','tests/media/read_session_v10_test.cpp','tests/media/read_voice_v10_test.cpp',
  'scripts/check_v11_read_aim.py','scripts/build_v10_firmware.sh','scripts/build_v11_pico1_firmware.py',
  reports+'target-build.json',reports+'pdp-target-build.json',reports+'read-aim-test.txt',
  reports+'read-session-test.txt',reports+'read-voice-test.txt',reports+'read-notice-pcm.json',
  reports+'read-voice-real-codec-test.txt','hardware/v10/research/pico1-candidate/firmware/reports/target-build.json']
-files += [str(p.relative_to(root)) for p in (root/'firmware/RehberV10/read-notices').iterdir() if p.is_file()]
+files += [str(p.relative_to(root)) for p in (root/'firmware/esp32/RehberV10/read-notices').iterdir() if p.is_file()]
 files += [str(p.relative_to(root)) for p in (root/'release/firmware').glob('*/*.bin') if p.parent.name in ['v10','pico1-n8r2']]
 result=dict(date='2026-10-04',scope='Two physical READ gestures separated by completed offline aim prompt; host simulations and target build/image evidence only',
  target_dimensions_mm=[47,41,9.85],mass_limit_g=60,first_press='GNSS UTC preparation',

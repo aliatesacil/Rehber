@@ -2,7 +2,7 @@
 """Compile genuine Cortex-M33 modem power/identity/GNSS host with pinned ST HAL."""
 from pathlib import Path
 import hashlib,json,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-lid-control';F=R/'firmware/stm32/RehberU575LidControl';P=R/'hardware/v10/research/stm32u575-firmware-baseline';S=P/'sources';D=R/'release/firmware/stm32u575-lid-control';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-lid-control';W.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-lid-control';F=R/'firmware/stm32u575/RehberU575LidControl';P=R/'hardware/v10/research/stm32u575-firmware-baseline';S=P/'sources';D=R/'release/firmware/stm32u575-lid-control';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-lid-control';W.mkdir(exist_ok=True)
 T=Path('/tmp/rehber-stm32-arm/bin');gcc=T/'arm-none-eabi-gcc';gxx=T/'arm-none-eabi-g++';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for rel,h in json.loads((P/'sdk-source-check.json').read_text())['source_sha256'].items():assert sha(R/rel)==h,rel
 for rel,h in json.loads((R/'hardware/v10/research/stm32u575-usb-cdc/sdk-source-check.json').read_text())['source_sha256'].items():assert sha(R/rel)==h,rel

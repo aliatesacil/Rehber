@@ -13,9 +13,9 @@ for n in ['stm32u575-input-park','slider-feedback-circuit','input-feedback-fit']
 tests=json.loads((O/'test-check.json').read_text());assert tests['tests']['scenarios']==163
 for f,h in tests['source_sha256'].items():assert sha(R/f)==h,f
 assert sha(O/'tmag3001-pair.o')==tests['ARM_object_SHA256']
-p=R/'firmware/stm32/RehberU575InputPark';assert 'Rehber_LidSliderRead(float*,uint32_t*){return false;}'in(p/'lid_hardware.cpp').read_text();s=(p/'LidMotion.h').read_text();assert 'bool guardVerified=false,clutchVerified=false,adcVerified=false;'in s and 'bool passiveHoldVerified=false;'in s
+p=R/'firmware/stm32u575/RehberU575InputPark';assert 'Rehber_LidSliderRead(float*,uint32_t*){return false;}'in(p/'lid_hardware.cpp').read_text();s=(p/'LidMotion.h').read_text();assert 'bool guardVerified=false,clutchVerified=false,adcVerified=false;'in s and 'bool passiveHoldVerified=false;'in s
 files={p for p in O.rglob('*')if p.is_file()and p.name not in ['review-manifest.json','package-check.json']}
-files|={R/'firmware/sensors/Tmag3001Pair.h',R/'tests/tmag3001_pair_test.cpp',R/'scripts/test_tmag3001_pair.py',Path(__file__)}
+files|={R/'firmware/sensors/Tmag3001Pair.h',R/'tests/media/tmag3001_pair_test.cpp',R/'scripts/test_tmag3001_pair.py',Path(__file__)}
 m=O/'review-manifest.json';m.write_text(json.dumps({'stage':'TMAG3001A1_dual_XZ_raw_one_shot_acquisition_component','ASan_UBSan_scenarios':163,'ARM_component_object_only':True,'current_STM32_target_unchanged':True,'physical_calibrated_position_provider_bound':False,'HAL_scheduler_bound':False,'all_motion_qualification_defaults_false':True,'physical_test':False,'goal_complete':False,'frozen_parents_verified':proof,'files':{str(p.relative_to(R)):sha(p)for p in sorted(files)}},indent=2)+'\n');files.add(m)
 zpath=R/'release/rehber-cift-konum-sensoru-ham-olcum-surucusu-inceleme.zip'
 with zipfile.ZipFile(zpath,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:

@@ -2,7 +2,7 @@
 """Independent native ARM ELF/HEX/BIN and real-source host test checks."""
 from pathlib import Path
 import hashlib,json,struct,subprocess,os,re
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-route-persistence';F=R/'firmware/stm32/RehberU575Persistent';D=R/'release/firmware/stm32u575-route-persistence';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-route-persistence';F=R/'firmware/stm32u575/RehberU575Persistent';D=R/'release/firmware/stm32u575-route-persistence';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 b=read(O/'target-build-check.json');pins=read(R/'hardware/v10/research/stm32u575-navigation/pin-binding-check.json')
 for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
 assert pins['normal_GPIO_bindings']==38 and len(pins['pins'])==39 and pins['hardware_NRST_not_GPIO']
@@ -42,10 +42,10 @@ assert syms['_sbrk']!=0 and '_sbrk' in (F/'syscalls.cpp').read_text()
 dis=(O/'disassembly.txt').read_text();startup=dis[dis.index('<Reset_Handler>:'):dis.index('<LoopForever>:')];assert startup.index('<__libc_init_array>')<startup.index('<main>')
 ctor=struct.unpack_from('<I',raw,syms['__init_array_start']-0x08000000)[0];constructors=[syms[k] for k in syms if k.startswith('_GLOBAL__sub_I_')];assert len(constructors)==1 and ctor==(constructors[0]|1)
 results={};env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0')
-assert (F/'HeapBounds.h').read_bytes()==(R/'firmware/stm32/RehberU575NrfHost/HeapBounds.h').read_bytes()
-for label,test,includes in [('navigation','u575_persistent_application_test.cpp',[R/'firmware/protocol']),('motor','u575_persistent_motor_test.cpp',[R/'tests/u575_motor_stubs']),('transport','u575_persistent_transport_test.cpp',[R/'tests/u575_transport_stubs']),('heap','u575_heap_test.cpp',[]),('journal','u575_flash_journal_test.cpp',[]),('flash','u575_flash_hardware_test.cpp',[R/'tests/u575_flash_stubs'])]:
+assert (F/'HeapBounds.h').read_bytes()==(R/'firmware/stm32u575/RehberU575NrfHost/HeapBounds.h').read_bytes()
+for label,test,includes in [('navigation','u575_persistent_application_test.cpp',[R/'firmware/protocol']),('motor','u575_persistent_motor_test.cpp',[R/'tests/stubs/u575_motor_stubs']),('transport','u575_persistent_transport_test.cpp',[R/'tests/stubs/u575_transport_stubs']),('heap','u575_heap_test.cpp',[]),('journal','u575_flash_journal_test.cpp',[]),('flash','u575_flash_hardware_test.cpp',[R/'tests/stubs/u575_flash_stubs'])]:
  executable='/tmp/rehber-u575-nav-'+label+'-checked'
- cmd=['g++','-std=c++17','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined',*['-I'+str(p) for p in includes],str(R/'tests'/test),'-o',executable]
+ cmd=['g++','-std=c++17','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined',*['-I'+str(p) for p in includes],str(R/'tests/stm32u575'/test),'-o',executable]
  subprocess.run(cmd,check=True);r=subprocess.run([executable],env=env,capture_output=True,text=True);assert r.returncode==0,(r.stdout,r.stderr)
  assert r.stdout.startswith('PASS:') and not r.stderr,(r.stdout,r.stderr)
  (O/(label+'-host-tests.log')).write_text(r.stdout);results[label]=r.stdout.strip()
@@ -53,7 +53,7 @@ assert '25 persistent navigation integration scenarios' in results['navigation']
 assert '56 real transport source scenarios' in results['transport'] and '38 heap bounds/overflow/shrink checks' in results['heap']
 registers=read(R/'hardware/v10/research/stm32u575-navigation/motor-register-check.json');assert len(registers['constants'])==23
 for rel,h in registers['source_sha256'].items():assert sha(R/rel)==h,rel
-files=[Path(__file__),O/'target-build-check.json',R/'hardware/v10/research/stm32u575-navigation/pin-binding-check.json',R/'hardware/v10/research/stm32u575-navigation/motor-register-check.json',O/'flash-register-check.json',O/'navigation-host-tests.log',O/'motor-host-tests.log',O/'transport-host-tests.log',O/'heap-host-tests.log',O/'disassembly.txt',O/'symbols.txt',O/'elf.txt',R/'tests/u575_persistent_application_test.cpp',R/'tests/u575_flash_fixture.h',R/'tests/u575_flash_journal_test.cpp',R/'tests/u575_flash_hardware_test.cpp',O/'journal-host-tests.log',O/'flash-host-tests.log',*sorted((R/'tests/u575_flash_stubs').iterdir()),R/'tests/u575_nrf_host_fixture.h',R/'tests/u575_persistent_motor_test.cpp',R/'tests/u575_persistent_transport_test.cpp',R/'tests/u575_heap_test.cpp',R/'firmware/stm32/RehberU575NrfHost/HeapBounds.h',*sorted((R/'tests/u575_motor_stubs').iterdir()),*sorted((R/'tests/u575_transport_stubs').iterdir()),*sorted(F.iterdir()),*sorted(D.iterdir())]
+files=[Path(__file__),O/'target-build-check.json',R/'hardware/v10/research/stm32u575-navigation/pin-binding-check.json',R/'hardware/v10/research/stm32u575-navigation/motor-register-check.json',O/'flash-register-check.json',O/'navigation-host-tests.log',O/'motor-host-tests.log',O/'transport-host-tests.log',O/'heap-host-tests.log',O/'disassembly.txt',O/'symbols.txt',O/'elf.txt',R/'tests/stm32u575/u575_persistent_application_test.cpp',R/'tests/stm32u575/u575_flash_fixture.h',R/'tests/stm32u575/u575_flash_journal_test.cpp',R/'tests/stm32u575/u575_flash_hardware_test.cpp',O/'journal-host-tests.log',O/'flash-host-tests.log',*sorted((R/'tests/stubs/u575_flash_stubs').iterdir()),R/'tests/stm32u575/u575_nrf_host_fixture.h',R/'tests/stm32u575/u575_persistent_motor_test.cpp',R/'tests/stm32u575/u575_persistent_transport_test.cpp',R/'tests/stm32u575/u575_heap_test.cpp',R/'firmware/stm32u575/RehberU575NrfHost/HeapBounds.h',*sorted((R/'tests/stubs/u575_motor_stubs').iterdir()),*sorted((R/'tests/stubs/u575_transport_stubs').iterdir()),*sorted(F.iterdir()),*sorted(D.iterdir())]
 assert '8672 journal/reset/bit-corruption/ECC/I/O scenarios' in results['journal'] and '36 real flash adapter' in results['flash']
 flash=read(O/'flash-register-check.json');assert len(flash['constants'])==13
 for rel,h in flash['source_sha256'].items():assert sha(R/rel)==h,rel

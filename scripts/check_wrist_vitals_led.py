@@ -36,7 +36,7 @@ for net in base.findall('./nets/net'):
   if node.get('ref')=='U201':base_nets[node.get('pin')]=(node.get('pinfunction'),net.get('name'))
 proposed={'H8':'PE7','J9':'PE8','K8':'PE9','J7':'PE10','C15':'PE3'}
 import re
-board=(R/'firmware/stm32/RehberU575PassiveHold/BoardPins.h').read_text()
+board=(R/'firmware/stm32u575/RehberU575PassiveHold/BoardPins.h').read_text()
 for ball,gpio in proposed.items():
  assert base_nets[ball][0]==gpio and 'unconnected-' in base_nets[ball][1]
  assert not re.search(r'GPIOE\s*,\s*GPIO_PIN_'+gpio[2:]+r'\b',board)
@@ -66,6 +66,6 @@ assert nodes['C1522','1']=='PRE_3V8' and nodes['C1523','1']=='PPG_VLED'
 assert nodes['C1522','2']==nodes['C1523','2']=='GND'
 assert set((ref,pin)for(ref,pin),net in nodes.items()if net=='VITALS_LED_EN_3V3')=={('U1507','B2')}
 assert any(n.get('name')=='PRE_3V8' and any(p.get('ref')=='U2' and p.get('pin')=='E2' for p in n.findall('node')) for n in base.findall('./nets/net'))
-files=[Path(__file__),R/'scripts/build_wrist_vitals_led.py',R/'firmware/stm32/RehberU575PassiveHold/BoardPins.h',O/'pin-contract.json',O/'netlist.xml',*O.glob('*.kicad_sch'),R/'hardware/v10/research/servo-camera-circuit/full-candidate/netlist.xml']
+files=[Path(__file__),R/'scripts/build_wrist_vitals_led.py',R/'firmware/stm32u575/RehberU575PassiveHold/BoardPins.h',O/'pin-contract.json',O/'netlist.xml',*O.glob('*.kicad_sch'),R/'hardware/v10/research/servo-camera-circuit/full-candidate/netlist.xml']
 out=dict(status='PASS_NATIVE_LED_SOURCE_CANDIDATE',LED_switch_terminals=4,LED_source_candidate_not_qualified=True,shared_PRE_rail_ownership_unimplemented=True,logic_LDO_terminals=5,logic_LDO_enable_proposal='PE10/J7',logic_LDO_regulator_added_but_unqualified=True,LED_supply_unpowered=False,physical_noise_thermal_current_and_sequencing_test=False,hub_terminals=25,translator_terminals=8,control_translator_terminals=8,reset_buffer_terminals=5,proposed_GPIO_balls=proposed,GPIOs_still_NC_in_mainboard_and_absent_in_firmware=True,mainboard_or_GPIO_hardware_not_modified=True,AFE_terminals=20,interchip_SPI_and_INT_paths_checked=5,VCORE_only_bypass=True,DNC_and_NC_unconnected=True,host_sensor_I2C_nets_separated_by_translator=True,existing_host_pullups_3V3_verified=True,new_physical_symbol_count=len(components),new_references_do_not_collide=True,MFIO_reset_controls_not_directly_bound_to3V3=True,clock_part_and_load_parasitics_pending=True,regulators_optics_IMU_firmware_footprints_physical_measurement_and_fullPCB_not_complete=True,source_PDF_visual_review_pending=True,medical_accuracy_verified=False,goal_complete=False,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest()for p in files})
 (O/'native-check.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS:75ICterminals,5interchipnets,voltageboundary,VCORE,DNC,refuniqueness;',len(components),'partialphysicalsymbols.')

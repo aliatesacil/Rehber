@@ -38,11 +38,11 @@ for key in ['CONFIG_BUILD_WITH_TFM=y','CONFIG_UART_ASYNC_API=y','CONFIG_UART_0_A
 assert not re.search(r'^CONFIG_UART_CONSOLE=y$',config,re.M)
 assert 'PLATFORM_DEFAULT_UART_STDOUT:BOOL=OFF' in (P/'tfm-cache.txt').read_text()
 tests=[]
-for name,extra in [('nrf91_protocol_test',[]),('nrf91_application_test',['-I',str(R/'tests/nrf91_stubs')])]:
+for name,extra in [('nrf91_protocol_test',[]),('nrf91_application_test',['-I',str(R/'tests/stubs/nrf91_stubs')])]:
     out=Path('/tmp')/('rehber-'+name)
     command=['cc','-std=c11','-Wall','-Wextra','-Werror','-g','-O1','-fsanitize=address,undefined','-fno-omit-frame-pointer',
-      '-I',str(R/'firmware/nordic/RehberNrf91/src'),*extra,str(R/'tests'/(name+'.c')),
-      str(R/'firmware/nordic/RehberNrf91/src/protocol.c'),'-lm','-o',str(out)]
+      '-I',str(R/'firmware/nrf91/RehberNrf91/src'),*extra,str(R/'tests/nrf'/(name+'.c')),
+      str(R/'firmware/nrf91/RehberNrf91/src/protocol.c'),'-lm','-o',str(out)]
     subprocess.run(command,check=True)
     result=subprocess.run([str(out)],env=os.environ|{'ASAN_OPTIONS':'detect_leaks=0'},text=True,capture_output=True)
     (P/(name+'.log')).write_text(result.stdout+result.stderr);assert result.returncode==0,result.stderr

@@ -24,7 +24,7 @@ def verify_variant(root,variant,candidate,gain,camera=2640):
         assert '-DREHBER_AUDIO_GAIN_DB=6' in data['cpp_profile_flag']
         assert data['audio_compensation_Q15']==23197
     for name,sha in data['sha256'].items():
-        if name.startswith('firmware/RehberV10/'):
+        if name.startswith('firmware/esp32/RehberV10/'):
             assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,f'PICO1 firmware source changed since build: {name}'
     for p in files:
         name=str(p.relative_to(root))

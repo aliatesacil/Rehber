@@ -6,7 +6,7 @@ O=R/'hardware/v10/research/camera-serial-transfer'
 assert not (O/'review-manifest.json').exists(),'Frozen: use another stage'
 O.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-sources=[Path(__file__),R/'firmware/protocol/CameraTransfer.h',R/'tests/camera_transfer_test.cpp',R/'tests/camera_transfer_codec.cpp']
+sources=[Path(__file__),R/'firmware/protocol/CameraTransfer.h',R/'tests/media/camera_transfer_test.cpp',R/'tests/media/camera_transfer_codec.cpp']
 initial={str(p.relative_to(R)):sha(p) for p in sources}
 env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
 def run(cmd,name,input=None):
@@ -16,7 +16,7 @@ def run(cmd,name,input=None):
  return p.stdout
 flags=['-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-fno-pie','-no-pie']
 for stem in ['test','codec']:
- run(['g++',*flags,str(R/f'tests/camera_transfer_{stem}.cpp'),'-o',f'/tmp/rehber-camera-transfer-{stem}'],stem+'-compile')
+ run(['g++',*flags,str(R/f'tests/media/camera_transfer_{stem}.cpp'),'-o',f'/tmp/rehber-camera-transfer-{stem}'],stem+'-compile')
 host=json.loads(run(['/tmp/rehber-camera-transfer-test'],'host-test'))
 assert host['synthetic_cases']==7076
 # Independent little-endian layout and zlib CRC, no project codec imported.

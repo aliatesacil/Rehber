@@ -14,7 +14,7 @@ for path in ['hardware/v10/research/helical-drive/review-manifest.json','hardwar
 for name in ['check.json','independent-check.json']:
  for f,h in json.loads((O/name).read_text())['source_sha256'].items():assert sha(R/f)==h,f
 d=json.loads((O/'check.json').read_text());assert d['native_checks']==45 and not d['force_limit_physically_qualified']
-firm=R/'firmware/stm32/RehberU575LogicPower/LidMotion.h';ft=firm.read_text()
+firm=R/'firmware/stm32u575/RehberU575LogicPower/LidMotion.h';ft=firm.read_text()
 assert 'bool guardVerified=false,clutchVerified=false,adcVerified=false;'in ft and 'bool passiveHoldVerified=false;'in ft
 source={'primary_source':'https://integration.alleima.com/en/technical-center/material-datasheets/strip-steel/alleima-11r51/','checked_on':'2026-10-24','datasheet_updated':'2025-05-09','material_candidate':'Alleima11R51 cold-rolled C2050 strip','stock_thickness_candidate_mm':.10,'E_approx_at20C_MPa':185000,'proof_strength_nominal_MPa':1975,'nominal_values_not_part_guarantees':True,'standard_min_strip_width_mm':2,'project_cut_beam_width_mm':1.5,'finished_part_edge_condition_retention_and_fatigue_qualified':False,'project_not_vendor_tolerances':{'E_percent':5,'width_mm':.05,'thickness_mm':.005,'length_mm':.05,'deflection_mm':.02,'combined_mu_range':[.2,.8]},'friction_material_selected':False,'firmware_default_motion_flags_remain_false':True,'unchanged_firmware_file':str(firm.relative_to(R)),'unchanged_firmware_SHA256':sha(firm),'full_vendor_documents_redistributed':False}
 (O/'source-review.json').write_text(json.dumps(source,indent=2)+'\n')

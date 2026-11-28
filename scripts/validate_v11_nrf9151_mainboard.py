@@ -20,13 +20,13 @@ for folder in ['resistor-array-candidate','nrf9151-core','nrf9151-sequenced','nr
 for rel,h in read(O/'integration.json')['input_sha256'].items():assert sha(R/rel)==h,rel
 for rel,h in read(O/'sources/provenance.json')['inherited_source_sha256'].items():assert sha(R/rel)==h,rel
 q=subprocess.run(['g++','-std=c++17','-Wall','-Wextra','-Werror','-pedantic','-fsyntax-only','-x','c++','-'],
-    input='#include "firmware/RehberV11/NrfBoardPins.h"\n#include "firmware/RehberV11/NrfPowerSequence.h"\nint main() { return 0; }\n',
+    input='#include "firmware/esp32/RehberV11/NrfBoardPins.h"\n#include "firmware/esp32/RehberV11/NrfPowerSequence.h"\nint main() { return 0; }\n',
     text=True,capture_output=True,cwd=R)
 assert q.returncode==0,(q.stdout,q.stderr)
 j['host_headers_syntax_check']='g++ C++17 -Wall -Wextra -Werror -pedantic: PASS; not an ESP32/Nordic application build'
 files=[f for f in O.rglob('*') if f.is_file() and f.name!='validation.json' and f.suffix!='.kicad_prl']
 files += [R/'scripts'/(n+'_v11_nrf9151_mainboard.py') for n in ['build','check','preview','validate']]
-files += [R/'firmware/RehberV11/NrfBoardPins.h']
+files += [R/'firmware/esp32/RehberV11/NrfBoardPins.h']
 j['source_sha256']={str(f.relative_to(R)):sha(f) for f in sorted(files)}
 (O/'validation.json').write_text(json.dumps(j,indent=2,ensure_ascii=False)+'\n')
 print('Validated complete circuit candidate:',len(files),'evidence files. Unrouted/staged PCB; full goal remains incomplete.')

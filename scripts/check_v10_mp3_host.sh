@@ -18,11 +18,11 @@ tar -xzf "$task_archive" -C "$task_dir/source" --strip-components=1
 # with ASan and -fwrapv, not UBSan. Our state model is separately ASan+UBSan tested.
 for task_c in "$task_dir/source/mp3dec.c" "$task_dir/source/mp3tabs.c" "$task_dir/source/real/"*.c; do
   gcc -std=c99 -O1 -fwrapv -fsanitize=address -fno-omit-frame-pointer \
-    -include "$task_root/tests/helix_host_math.h" -I"$task_dir/source/pub" -I"$task_dir/source/real" \
+    -include "$task_root/tests/media/helix_host_math.h" -I"$task_dir/source/pub" -I"$task_dir/source/real" \
     -c "$task_c" -o "$task_dir/objects/$(basename "$task_c").o"
 done
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address -fno-omit-frame-pointer \
-  -I"$task_dir/source/pub" -Itests/esp32_stubs tests/helix_speech_integration_test.cpp "$task_dir/objects/"*.o -o "$task_dir/test"
+  -I"$task_dir/source/pub" -Itests/stubs/esp32_stubs tests/media/helix_speech_integration_test.cpp "$task_dir/objects/"*.o -o "$task_dir/test"
 mkdir -p hardware/v10/electrical/reports
 "${REHBER_SERVICE_PYTHON:-python3}" scripts/build_v10_http_fixture.py
 ASAN_OPTIONS=detect_leaks=0 "$task_dir/test" release/v03/reports/ocr-test.mp3 \
@@ -30,7 +30,7 @@ ASAN_OPTIONS=detect_leaks=0 "$task_dir/test" release/v03/reports/ocr-test.mp3 \
 cat hardware/v10/electrical/reports/mp3-real-codec-test.txt
 
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address -fno-omit-frame-pointer \
-  -I"$task_dir/source/pub" tests/helix_read_voice_integration_test.cpp "$task_dir/objects/"*.o -o "$task_dir/notice-test"
+  -I"$task_dir/source/pub" tests/media/helix_read_voice_integration_test.cpp "$task_dir/objects/"*.o -o "$task_dir/notice-test"
 mkdir "$task_dir/notice-pcm"
 ASAN_OPTIONS=detect_leaks=0 "$task_dir/notice-test" "$task_dir/notice-pcm" > hardware/v10/electrical/reports/read-voice-real-codec-test.txt
 python3 scripts/check_v10_read_notice_pcm.py "$task_dir/notice-pcm"

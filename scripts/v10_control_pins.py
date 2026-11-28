@@ -77,7 +77,7 @@ def generate():
     header += [f'constexpr uint8_t {n} = {g};' for n, g in GPIO.items()]
     header += ['namespace iox {'] + [f'constexpr uint8_t {n} = {i};' for i, n in enumerate(IOX)]
     header += ['}', '} }', '']
-    (ROOT / 'firmware/RehberV10/BoardPins.h').write_text('\n'.join(header))
+    (ROOT / 'firmware/esp32/RehberV10/BoardPins.h').write_text('\n'.join(header))
     return mapping
 
 

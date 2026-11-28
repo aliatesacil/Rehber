@@ -1,6 +1,6 @@
 # ADC geri bildirimli logic güç sıralaması çekirdeği
 
-[Gerçek C++ kaynak](../../../../firmware/health/LogicPowerSequence.h), [testler](../../../../tests/health_logic_power_test.cpp) ve [test raporu](test-check.json). Bu yeni bileşen, sağlık logic beslemesi için PRE edinme, kapalı başlangıç kontrolü, logic açma, arayüz etkinleştirme, sürekli denetim ve ADC ile kapanış koşullarını uygular. **Henüz mevcut STM32 uygulamasına/HAL/güç sahibine bağlanmadı.** ARM çıktısı yalnız derleme nesnesidir; yüklenebilir firmware veya çalışan donanım değildir. Güncel gerçek uygulama [RehberU575HealthIsolate](../stm32u575-health-isolate/README.md) olarak korunur.
+[Gerçek C++ kaynak](../../../../firmware/health/LogicPowerSequence.h), [testler](../../../../tests/media/health_logic_power_test.cpp) ve [test raporu](test-check.json). Bu yeni bileşen, sağlık logic beslemesi için PRE edinme, kapalı başlangıç kontrolü, logic açma, arayüz etkinleştirme, sürekli denetim ve ADC ile kapanış koşullarını uygular. **Henüz mevcut STM32 uygulamasına/HAL/güç sahibine bağlanmadı.** ARM çıktısı yalnız derleme nesnesidir; yüklenebilir firmware veya çalışan donanım değildir. Güncel gerçek uygulama [RehberU575HealthIsolate](../stm32u575-health-isolate/README.md) olarak korunur.
 
 ## İşleyiş
 

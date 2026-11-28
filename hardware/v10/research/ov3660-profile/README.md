@@ -4,7 +4,7 @@ Yeni tedarik araştırması: [IADIY DCM3M120M7 / 21 mm FPC](../iadiy-camera/READ
 
 Kasa araştırmasındaki OV3660 adayının yazılım uyumsuzluğu için bir deneysel profil eklendi. **Tam kamera değişimi yapılmadı.** Aktif elektrik kartı ve yayımlanan varsayılan firmware hâlâ OV2640 / 1,3 V kullanır. Kesin modül sipariş kodu, soket/kontak yönü, modülün dahili regülatör bağlantısı ve optik performansı doğrulanmadan OV3660 profili donanıma yüklenmemelidir.
 
-[Ayrı KiCad çekirdek şeması](ov3660-core.kicad_sch) · [Proje](ov3660-core.kicad_pro) · [Pin/net denetimi](reports/core-check.json) · [Yazılım profili](../../../../firmware/RehberV10/CameraBoardProfile.h).
+[Ayrı KiCad çekirdek şeması](ov3660-core.kicad_sch) · [Proje](ov3660-core.kicad_pro) · [Pin/net denetimi](reports/core-check.json) · [Yazılım profili](../../../../firmware/esp32/RehberV10/CameraBoardProfile.h).
 
 ## Uygulanan yazılım
 

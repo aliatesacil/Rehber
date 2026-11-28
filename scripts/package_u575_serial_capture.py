@@ -17,7 +17,7 @@ for f in ['hardware/v10/research/stm32u575-firmware-baseline/sdk-source-check.js
  p=R/f;files.add(p)
  for rel,h in json.loads(p.read_text())['source_sha256'].items():assert sha(R/rel)==h,rel;files.add(R/rel)
 # Native checker explicitly compares all parent target bytes.
-files|=set((R/'firmware/stm32/RehberU575BridgeGuard').iterdir())
+files|=set((R/'firmware/stm32u575/RehberU575BridgeGuard').iterdir())
 files|={p for p in O.rglob('*')if p.is_file()and p.name not in ['review-manifest.json','package-check.json']}|{Path(__file__)}
 env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'};logs=[]
 def run_replay(root):

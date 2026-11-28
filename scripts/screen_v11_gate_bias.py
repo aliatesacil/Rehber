@@ -55,6 +55,6 @@ screen=dict(scope='Linear DC network comparison and conditional25C leakage examp
     source_erratum=dict(previous='hardware/v10/research/neighborhood-repair/architecture-leads.json',
       correction='The earlier MCU source URL names classicESP32-PICO. ActualU201 isESP32-S3-PICO-1-N8R2. UseS3PICOv1.2p18. VIH0.75VDD and2.475Vnominal remain numerically unchanged; camera level shifters remain required under that screen.'),
     electrical_qualified=False,full_fit_proven=False,
-    source_sha256={str(p.relative_to(R)):sha(p) for p in [Path(__file__),R/'hardware/v10/research/compact-passives/sources.json',O/'design.json',R/'firmware/RehberV10/Esp32Haptic.h']})
+    source_sha256={str(p.relative_to(R)):sha(p) for p in [Path(__file__),R/'hardware/v10/research/compact-passives/sources.json',O/'design.json',R/'firmware/esp32/RehberV10/Esp32Haptic.h']})
 (O/'electrical-screen.json').write_text(json.dumps(screen,indent=2)+'\n')
 print(json.dumps({k:screen[k] for k in ['old_nominal_gate_Thevenin_ohm','new_nominal_gate_Thevenin_ohm','added_current_per_asserted_command_uA','conditional_gate_voltage_example_V','TCA_VOH2p6_divided_example_V']},indent=2))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import hashlib,json
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-control';F=R/'firmware/stm32/RehberU575LidControl';D=R/'release/firmware/stm32u575-lid-control';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-control';F=R/'firmware/stm32u575/RehberU575LidControl';D=R/'release/firmware/stm32u575-lid-control';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 parent=read(B/'servo-camera-circuit/validation.json');names=parent['prior_manifest_names']+['servo-camera-circuit'];prior={}
 for name in names:
  for rel,h in read(B/name/'validation.json')['source_sha256'].items():assert rel not in prior or prior[rel]==h,rel;prior[rel]=h
@@ -13,7 +13,7 @@ assert n['flash_binary_bytes']==b['binary_bytes']==112108 and n['initialized_dat
 assert n['ELF_HEX_BIN_equal'] and n['GPIO_pin_net_bindings']==51 and n['hardware_NRST_not_GPIO'] and n['shared_single_I2C1_ADC1']
 assert n['motion_disabled_without_explicit_profile'] and n['heartbeat_not_in_interrupt'] and not n['actual_camera_capture_gate_bound'] and not n['physical_test'] and not n['flashed']
 assert read(O/'review-status.json')['all_current_build_test_check_handles_terminal']
-files={p for folder in [O,F,D,R/'tests/u575_lid_stubs']for p in folder.rglob('*')if p.is_file()and p.name not in ['validation.json','package-check.json']}
+files={p for folder in [O,F,D,R/'tests/stubs/u575_lid_stubs']for p in folder.rglob('*')if p.is_file()and p.name not in ['validation.json','package-check.json']}
 files|={R/n for n in t['source_sha256']}
 files|={R/'scripts'/name for name in ['build_v12_u575_lid_control.py','test_v12_u575_lid_control.py','check_v12_u575_lid_native.py','validate_v12_u575_lid_control.py','package_v12_u575_lid_control.py','check_v12_u575_lid_control_package.py']}
 files|={B/name/'validation.json'for name in names}

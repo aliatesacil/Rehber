@@ -10,11 +10,11 @@ for board_dir in hardware hardware/gnss; do
 done
 python3 scripts/verify_netlist.py
 python3 scripts/verify_netlist.py --gnss
-python3 tests/route_upload_test.py
+python3 tests/app/route_upload_test.py
 TEST_DIR="$(mktemp -d /tmp/rehber-tests.XXXXXX)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 for name in firmware gnss firmware_integration; do
- g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Itests/stubs "tests/${name}_test.cpp" -o "$TEST_DIR/$name"
+ g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Itests/stubs/generic "tests/integration/${name}_test.cpp" -o "$TEST_DIR/$name"
  "$TEST_DIR/$name" /tmp/rehber-test-route.bin
 done
 (cd apps/android && ./gradlew testDebugUnitTest lintDebug assembleDebug)

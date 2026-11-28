@@ -1,6 +1,6 @@
 # Enerjisiz konum tutma doğrulaması — 23 Ekim 2026
 
-Yeni hedef: [RehberU575PassiveHold](../../../../firmware/stm32/RehberU575PassiveHold). Önceki Servo333 hedefindeki yalnız `LidMotion.h` değişti; kaynakların geri kalanı byte olarak korundu. Tutma mekanizması hâlâ fiziksel olarak doğrulanmadı.
+Yeni hedef: [RehberU575PassiveHold](../../../../firmware/stm32u575/RehberU575PassiveHold). Önceki Servo333 hedefindeki yalnız `LidMotion.h` değişti; kaynakların geri kalanı byte olarak korundu. Tutma mekanizması hâlâ fiziksel olarak doğrulanmadı.
 
 `MotionProfile.passiveHoldVerified` varsayılan false. PWM/Hall/ADC/guard/kavrama şartlarına ek olarak bu alan true olmadan hareket profili kabul edilmez. 500ms Hall kararlılığı, ayrı bir tutma doğrulaması değildir. Doğrulama, gerçek servo/aktarma/kavrama, FPC ve örtüyle; kapalı ve açık açılarda, farklı bilek yönlerinde ve hedef sıcaklık/yük aralığında yapılmalıdır. 6g proje üst yükü düşürülmedi. Mevcut sabit sürtünmeli tutma modelinin tork sorunu çözülmüş sayılmadı.
 

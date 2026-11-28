@@ -15,7 +15,7 @@
 
 ## Yazılım bağlantısı
 
-[ModemPower.h](../../../firmware/RehberV10/ModemPower.h), EN ve modem anahtarını önce kapatır; EN'yi açıp programlama arayüzünü bekler; 3,8 V yazma/geri okuma, durum yazmacı ve ADC gerilim kontrolünden sonra anahtarı açar. EN'nin kapatılması yazmaçları sıfırlamaz. Bu nedenle anahtarın ayrı olması, işlemci yeniden başlarken eski ayarla modemin beslenmesini önler.
+[ModemPower.h](../../../firmware/esp32/RehberV10/ModemPower.h), EN ve modem anahtarını önce kapatır; EN'yi açıp programlama arayüzünü bekler; 3,8 V yazma/geri okuma, durum yazmacı ve ADC gerilim kontrolünden sonra anahtarı açar. EN'nin kapatılması yazmaçları sıfırlamaz. Bu nedenle anahtarın ayrı olması, işlemci yeniden başlarken eski ayarla modemin beslenmesini önler.
 
 İki başarılı örnek ve açılış zaman aşımı kullanılır. Veri yolu hatası, gerilim kaybı, düşük SYS veya termal hata çıkışı kapatır; yeniden deneme açık `begin()` çağrısı ister. `stop()` I²C'yi beklemeden iki GPIO üzerinden keser. Normal modem kapatma için uygulamanın AT kapatma süreci ayrıca gerekir.
 
@@ -44,7 +44,7 @@ kicad-cli sch erc --format json --output hardware/v10/power/reports/erc.json har
 kicad-cli sch export netlist --format kicadxml --output hardware/v10/power/reports/power.net.xml hardware/v10/power/rehber-v10-power.kicad_sch
 python3 scripts/check_v10_power.py
 python3 scripts/v10_power_limits.py
-g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer tests/modem_power_v10_test.cpp -o /tmp/rehber-modem-power-test
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer tests/app/modem_power_v10_test.cpp -o /tmp/rehber-modem-power-test
 ASAN_OPTIONS=detect_leaks=0 /tmp/rehber-modem-power-test
 ```
 

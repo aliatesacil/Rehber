@@ -22,10 +22,10 @@ assert '29 ESP32 nRF HAL scenarios PASS' in check['tests'][1]['output']
 assert 'historical policy rejects a fresh sample' in check['tests'][2]['output']
 assert build['old_Quectel_and_UBX_adapters_not_linked'] and not build['complete_firmware']
 files=[f for f in O.rglob('*') if f.is_file() and f.name!='validation.json']
-files += [f for f in (R/'firmware/RehberV11').iterdir() if f.is_file()]
+files += [f for f in (R/'firmware/esp32/RehberV11').iterdir() if f.is_file()]
 files += [f for f in (R/'release/firmware/nrf9151-host-bringup').iterdir() if f.is_file()]
-files += [f for f in (R/'tests/nrf_esp32_stubs').rglob('*') if f.is_file()]
-files += [R/'tests'/n for n in ['nrf_board_controller_test.cpp','esp32_nrf_board_test.cpp','nrf_sample_clock_regression.cpp']]
+files += [f for f in (R/'tests/stubs/nrf_esp32_stubs').rglob('*') if f.is_file()]
+files += [R/'tests/nrf'/n for n in ['nrf_board_controller_test.cpp','nrf_sample_clock_regression.cpp']]+[R/'tests/esp32/esp32_nrf_board_test.cpp']
 files += [R/'scripts'/n for n in ['build_v11_nrf_host.py','check_v11_nrf_host.py','validate_v11_nrf_host.py','check_v11_nrf_host_package.py']]
 j=dict(status='PASS',scope='New native ESP32 host power/UART/probe and programming power mode; not the full assistive application',
     native_target_build=build,controller_probe_scenarios=602,HAL_scenarios=29,old_clock_regression_reproduced=True,

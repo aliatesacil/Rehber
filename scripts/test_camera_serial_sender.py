@@ -4,7 +4,7 @@ import hashlib,json,os,subprocess
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/camera-serial-sender'
 assert not(O/'review-manifest.json').exists(),'Frozen stage: use new revision'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-inputs=['firmware/protocol/CameraSender.h','firmware/protocol/CameraTransfer.h','tests/camera_sender_test.cpp','tests/camera_transfer_test.cpp','tests/camera_transfer_codec.cpp','hardware/v10/research/camera-serial-transfer/interop-vectors.json','hardware/v10/research/camera-serial-transfer/arm-wrapper.cpp']
+inputs=['firmware/protocol/CameraSender.h','firmware/protocol/CameraTransfer.h','tests/media/camera_sender_test.cpp','tests/media/camera_transfer_test.cpp','tests/media/camera_transfer_codec.cpp','hardware/v10/research/camera-serial-transfer/interop-vectors.json','hardware/v10/research/camera-serial-transfer/arm-wrapper.cpp']
 initial={str(Path(__file__).relative_to(R)):sha(Path(__file__)),**{f:sha(R/f)for f in inputs}}
 env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
 def run(cmd,name,input=None):
@@ -15,7 +15,7 @@ flags=['-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,u
 tests={}
 for name,file in [('sender','camera_sender_test'),('receiver','camera_transfer_test'),('codec','camera_transfer_codec')]:
  exe='/tmp/rehber-camera-joint-'+name
- run(['g++',*flags,str(R/f'tests/{file}.cpp'),'-o',exe],name+'-compile')
+ run(['g++',*flags,str(R/f'tests/media/{file}.cpp'),'-o',exe],name+'-compile')
  if name!='codec':tests[name]=json.loads(run([exe],name+'-test'))
 assert tests['sender']['synthetic_cases']==1420 and tests['receiver']['synthetic_cases']==7076
 vectors=json.loads((R/inputs[5]).read_text())['vectors'];actual=run(['/tmp/rehber-camera-joint-codec'],'wire-interop','\n'.join(v['hex']for v in vectors)+'\n')

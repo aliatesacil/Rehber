@@ -2,7 +2,7 @@
 """Compile genuine Cortex-M33 startup/clock/off-state baseline with pinned ST HAL."""
 from pathlib import Path
 import hashlib,json,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-firmware-baseline';F=R/'firmware/stm32/RehberU575Baseline';S=O/'sources';D=R/'release/firmware/stm32u575-baseline';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-baseline';W.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-firmware-baseline';F=R/'firmware/stm32u575/RehberU575Baseline';S=O/'sources';D=R/'release/firmware/stm32u575-baseline';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-baseline';W.mkdir(exist_ok=True)
 T=Path('/tmp/rehber-stm32-arm/bin');gcc=T/'arm-none-eabi-gcc';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for rel,h in json.loads((O/'sdk-source-check.json').read_text())['source_sha256'].items():assert sha(R/rel)==h,rel
 src=[F/'main.c',F/'clock_setup.c',F/'board_init.c',S/'device/Source/Templates/system_stm32u5xx.c',S/'device/Source/Templates/gcc/startup_stm32u575xx.s']+[S/'hal/Src'/('stm32u5xx_hal'+q+'.c') for q in ['', '_cortex','_gpio','_rcc','_rcc_ex','_pwr','_pwr_ex','_flash','_flash_ex']]

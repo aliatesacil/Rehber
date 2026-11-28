@@ -2,7 +2,7 @@
 """Independent ELF/HEX/BIN, actual native pin-net and source ownership checks."""
 from pathlib import Path
 import hashlib,json,re,struct,xml.etree.ElementTree as E
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-shared-pre';F=R/'firmware/stm32/RehberU575SharedPre';D=R/'release/firmware/stm32u575-shared-pre';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-shared-pre';F=R/'firmware/stm32u575/RehberU575SharedPre';D=R/'release/firmware/stm32u575-shared-pre';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 b=read(O/'target-build-check.json');t=read(O/'read-test-check.json')
 for proof in [b,t]:
  for rel,h in {**proof.get('source_sha256',{}),**proof.get('artifacts',{})}.items():assert sha(R/rel)==h,rel
@@ -47,7 +47,7 @@ assert 'static ADC_HandleTypeDef ' not in (F/'lid_hardware.cpp').read_text()
 main=(F/'main.cpp').read_text();systick=main[main.index('void SysTick_Handler'):main.index('static void latched_fault')];assert 'Lid' not in systick and 'heartbeat' not in systick
 assert 'static rehber::lid::LidMotion lid(lidIo)' in main and 'lid.poll(stop||cable)' in main and 'if(!Rehber_LidHardwareBegin())' in main
 assert 'MotionProfile' in main and 'Rehber_LidConfigure' in main and 'pwmQualified(p.pwm)' in (F/'LidMotion.h').read_text()
-parent=R/'firmware/stm32/RehberU575PassiveHold';changed=[];same=[]
+parent=R/'firmware/stm32u575/RehberU575PassiveHold';changed=[];same=[]
 for old in parent.iterdir():
  if not old.is_file():continue
  if sha(old)==sha(F/old.name):same.append(old.name)

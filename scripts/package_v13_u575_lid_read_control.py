@@ -23,5 +23,5 @@ for ver,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),('v10','rehber-v
 dest=R/'release/rehber-stm32-read-kapak-inceleme.zip'
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED)as z:
  for f in sorted(files):
-  if f.is_relative_to(O)or f.is_relative_to(R/'firmware/stm32/RehberU575LidReadControl')or f.is_relative_to(R/'release/firmware/stm32u575-lid-read-control')or f.is_relative_to(R/'tests')or f.name in ['build_v13_u575_lid_read_control.py','test_v13_u575_lid_read_control.py','check_v13_u575_lid_read_native.py','validate_v13_u575_lid_read_control.py','package_v13_u575_lid_read_control.py','check_v13_u575_lid_read_package.py']:z.write(f,f.relative_to(R).as_posix())
+  if f.is_relative_to(O)or f.is_relative_to(R/'firmware/stm32u575/RehberU575LidReadControl')or f.is_relative_to(R/'release/firmware/stm32u575-lid-read-control')or f.is_relative_to(R/'tests')or f.name in ['build_v13_u575_lid_read_control.py','test_v13_u575_lid_read_control.py','check_v13_u575_lid_read_native.py','validate_v13_u575_lid_read_control.py','package_v13_u575_lid_read_control.py','check_v13_u575_lid_read_package.py']:z.write(f,f.relative_to(R).as_posix())
 print('Focused STM32 source/firmware evidence package written;notflashed/physicaltest incomplete.',flush=True)

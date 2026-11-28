@@ -29,7 +29,7 @@ Bu düşük geçiren DC kanalları hızlı LED darbesi, kısa brownout veya aş�
 
 ## Tamamlanmayan işler
 
-ADC başlangıcı/sonlu örnekleme/dönüşüm, sağlık güç sıralaması, rail hata eşikleri ve gerçek ölçümler; hub/host-feed/nabız/satürasyon algoritması ve optik kalibrasyon açık. Güncel firmware [RehberU575MotionBus](../../../../../firmware/stm32/RehberU575MotionBus/main.cpp) olarak korunur; bu aşamada firmware değiştirilmedi ve sağlık ölçümü etkinleştirilmedi.
+ADC başlangıcı/sonlu örnekleme/dönüşüm, sağlık güç sıralaması, rail hata eşikleri ve gerçek ölçümler; hub/host-feed/nabız/satürasyon algoritması ve optik kalibrasyon açık. Güncel firmware [RehberU575MotionBus](../../../../../firmware/stm32u575/RehberU575MotionBus/main.cpp) olarak korunur; bu aşamada firmware değiştirilmedi ve sağlık ölçümü etkinleştirilmedi.
 
 Servo, kamera ve batarya tamamen ana gövdede; kapalı47×41×9,85mm ve tek asimetrik kordon/toka dahil≤60g hedefi değişmedi. Tam PCB sığması, gerçek ağırlık, güç bütçesi/pil süresi, servo tutma/aktarma, sıkışma güvenliği, kamera FPC, dayanıklılık ve ergonomi doğrulanmadı.57,4g mekanik bütçe sağlık elektroniğini içermez. Android/OCR/ses ve Türkiye operatör/IMEI kabulü de tamamlanmadı.
 

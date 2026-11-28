@@ -2,7 +2,7 @@
 
 47 × 41 × 9,85 mm / kordon ve toka dahil ≤60 g hedefindeki
 [koşullu 238 parçalı KiCad adayının](../nrf9151-compact-io-escape/full-candidate/rehber-v11-compact-io.kicad_pro)
-kontrol entegresine uygun [kaynak uygulama](../../../../firmware/RehberV11CompactIO/RehberV11CompactIO.ino)
+kontrol entegresine uygun [kaynak uygulama](../../../../firmware/esp32/RehberV11CompactIO/RehberV11CompactIO.ino)
 hazırlandı. Tam PCB yerleşimi ve yolları tamamlanmış değildir.
 
 U101 PCAL6416AEX1Z için ADDR=GND ve 7-bit I²C adresi **0x20** kullanılır.

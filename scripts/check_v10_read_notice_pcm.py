@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 ROOT=Path(__file__).resolve().parents[1]
-assets=ROOT/'firmware/RehberV10/read-notices'
+assets=ROOT/'firmware/esp32/RehberV10/read-notices'
 manifest=json.loads((assets/'manifest.json').read_text())
 ffmpeg=os.environ.get('REHBER_FFMPEG',shutil.which('ffmpeg') or '/tmp/rehber-v03-tools/speech/usr/bin/ffmpeg')
 results=[]

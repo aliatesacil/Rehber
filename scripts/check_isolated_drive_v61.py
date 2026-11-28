@@ -49,7 +49,7 @@ iso={'module_mass_g':round(m,2),'mass_breakdown_g':{a:round(b,3)for a,b in mass.
 report={'status':'V61_ISOLATED_DRIVE_CHECK','all_ok':all(r['ok']for r in res)and iso['fn_in_passing_band'],'probes':res,'isolation':iso,
  'drive':{'motor':'6 mm lead-screw micro stepper, M2 x 0.4 lead, 20 full steps/rev, 16 microsteps (TMC2300 StealthChop)','cam':'helical groove on the left journal, 2.0 mm nut travel per 45 deg (linear)',
   'groove_centre_x_mm':num('XC'),'nut_travel_mm':[-2.0,2.0],'drum_hold_unpowered':'lead screw is not back-drivable','position_feedback':'TMAG5273 under a diametral magnet in the cam sleeve (rehome/verify)',
-  'speed':'firmware/mechanics/DrumMotion.h: -45 -> +45 in 0.443 s (tests/drum_motion_test.cpp)'},
+  'speed':'firmware/mechanics/DrumMotion.h: -45 -> +45 in 0.443 s (tests/media/drum_motion_test.cpp)'},
  'drum':{'barrel_X_mm':[25.5,43.5]and[float(x)for x in re.search(r'XB=\[([\d.]+),([\d.]+)\]',src).groups()],'journal_X_mm':[float(x)for x in re.search(r'XJ=\[([\d.]+),([\d.]+)\]',src).groups()],
   'window_mm':float(re.search(r'WIN=\[([\d.]+)',src).group(1)),'radius_mm':num('R'),'radial_clearance_mm':num('CLR'),
   'sealing':'drum box (static walls roof->PCB + bead) around the barrel; LSR V-rings on both journals are the only moving IP67 seals; slot wiper lips keep sand out'},

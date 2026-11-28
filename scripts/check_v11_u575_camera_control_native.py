@@ -2,7 +2,7 @@
 """Independent native ARM ELF/HEX/BIN and real-source host test checks."""
 from pathlib import Path
 import hashlib,json,struct,subprocess,os,re
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-control';F=R/'firmware/stm32/RehberU575CameraControl';D=R/'release/firmware/stm32u575-camera-control';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-control';F=R/'firmware/stm32u575/RehberU575CameraControl';D=R/'release/firmware/stm32u575-camera-control';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 b=read(O/'target-build-check.json');pins=read(R/'hardware/v10/research/stm32u575-usb-cdc/usb-register-check.json')
 for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
 assert pins['ordinary_GPIO_bindings']==39 and len(pins['pins'])==40 and pins['hardware_NRST_not_GPIO']
@@ -47,7 +47,7 @@ address=syms['USBD_CDC_DeviceDesc']
 start=(syms['_sidata']+address-syms['_sdata'] if 0x20000000<=address<0x20030000 else address)-0x08000000
 assert raw[start]==18 and struct.unpack_from('<HH',raw,start+8)==(0x1209,1)
 # All inherited hardware/application sources except main/linker/HAL switch are byte-identical.
-old=R/'firmware/stm32/RehberU575UsbCdc';changed={'main.cpp','STM32U575.ld','stm32u5xx_hal_conf.h','transport_hardware.cpp'};unchanged=[]
+old=R/'firmware/stm32u575/RehberU575UsbCdc';changed={'main.cpp','STM32U575.ld','stm32u5xx_hal_conf.h','transport_hardware.cpp'};unchanged=[]
 for f in old.iterdir():
  if f.is_file() and f.name not in changed:assert (F/f.name).read_bytes()==f.read_bytes(),f.name;unchanged.append(f.name)
 for name,irq in [('GPDMA1_Channel0_IRQHandler',29),('DCMI_PSSI_IRQHandler',119)]:
@@ -64,13 +64,13 @@ assert len(sram3_segments)==1
 main=(F/'main.cpp').read_text();assert 'Rehber_CameraRequest(' not in main and 'Rehber_CameraPoll(HAL_GetTick())' in main
 previous=R/'hardware/v10/research/stm32u575-camera-dma';checks=read(previous/'core-test-check.json');assert checks['status']=='PASS'
 for name in ['CameraDmaCore.h','JpegFrame.h','CameraDmaHardware.h','camera_dma_hardware.cpp']:
- assert (F/name).read_bytes()==(R/'firmware/stm32/RehberU575CameraDma'/name).read_bytes(),name
+ assert (F/name).read_bytes()==(R/'firmware/stm32u575/RehberU575CameraDma'/name).read_bytes(),name
 control=read(O/'control-test-check.json');registers=read(O/'control-register-check.json');assert control['status']==registers['status']=='PASS' and control['source_scenarios']==88 and len(registers['SDK_constants'])==26
 for proof in [control,registers]:
  for rel,h in proof['source_sha256'].items():assert sha(R/rel)==h,rel
 transport=(F/'transport_hardware.cpp').read_text().replace('#include "CameraControlHardware.h"\n','').replace('static bool cameraTransaction=false;\n','')
 a=transport.index('extern "C" bool Rehber_CameraRegisterRead16(');z=transport.index('extern "C" bool Rehber_RailMillivolts',a);assert transport[:a]+transport[z:]==(old/'transport_hardware.cpp').read_text()
-assert (F/'main.cpp').read_bytes()==(R/'firmware/stm32/RehberU575CameraDma/main.cpp').read_bytes() and 'Rehber_CameraClockStart(' not in main
+assert (F/'main.cpp').read_bytes()==(R/'firmware/stm32u575/RehberU575CameraDma/main.cpp').read_bytes() and 'Rehber_CameraClockStart(' not in main
 for name in ['Rehber_CameraClockStart','Rehber_CameraClockStop','Rehber_CameraClockReady','Rehber_CameraControlArm','Rehber_CameraControlCancel','Rehber_CameraRegisterRead16','Rehber_CameraRegisterWrite16','Rehber_CameraIdentify','Rehber_CameraIdentified','HAL_TIM_PWM_DeInit','HAL_I2C_GetState']:
  assert name in syms,name
 for rel,h in checks['source_sha256'].items():assert sha(R/rel)==h,rel

@@ -5,7 +5,7 @@ import hashlib,json,re,subprocess
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/nrf9151-compact-io-target'
 P=O/'reports';P.mkdir(parents=True,exist_ok=True)
 OUT=R/'release/firmware/nrf9151-compact-io-target/esp32';OUT.mkdir(parents=True,exist_ok=True)
-SKETCH=R/'firmware/RehberV11CompactTarget';BUILD=R/'.tools/build-nrf9151-compact-io-target-esp32'
+SKETCH=R/'firmware/esp32/RehberV11CompactTarget';BUILD=R/'.tools/build-nrf9151-compact-io-target-esp32'
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 protected=[f for d in ['v10','pico1-n8r2','pico1-wlp-audio6','pico1-wlp-ov3660-experimental','nrf9151-navigation/esp32','nrf9151-peripherals/esp32','nrf9151-read/esp32','nrf9151-idle/esp32'] for f in (R/'release/firmware'/d).iterdir() if f.is_file()]
 before={str(f.relative_to(R)):sha(f) for f in protected}
@@ -22,7 +22,7 @@ if not (data/'packages/esp32/hardware/esp32/3.3.2/platform.txt').exists():
 fqbn='esp32:esp32:esp32s3:FlashSize=8M,PSRAM=enabled,FlashMode=qio,PartitionScheme=no_fs,USBMode=hwcdc,CDCOnBoot=cdc'
 core=subprocess.run([str(cli),'core','list','--config-file',str(config)],text=True,capture_output=True,check=True).stdout
 assert re.search(r'^esp32:esp32\s+3\.3\.2\s',core,re.M)
-cmd=[str(cli),'compile','--config-file',str(config),'--fqbn',fqbn,'--warnings','all','--jobs','4','--build-path',str(BUILD),'--output-dir',str(OUT),'--build-property','compiler.cpp.extra_flags=-DREHBER_PICO1_N8R2=1 -DREHBER_AUDIO_GAIN_DB=6 -DREHBER_CAMERA_MODEL=3660 -DREHBER_CAMERA_CORE_MV=1500 '+' '.join('-I'+str(R/p) for p in ['firmware/RehberV11CompactTarget','firmware/RehberV10','firmware/protocol']),str(SKETCH)]
+cmd=[str(cli),'compile','--config-file',str(config),'--fqbn',fqbn,'--warnings','all','--jobs','4','--build-path',str(BUILD),'--output-dir',str(OUT),'--build-property','compiler.cpp.extra_flags=-DREHBER_PICO1_N8R2=1 -DREHBER_AUDIO_GAIN_DB=6 -DREHBER_CAMERA_MODEL=3660 -DREHBER_CAMERA_CORE_MV=1500 '+' '.join('-I'+str(R/p) for p in ['firmware/esp32/RehberV11CompactTarget','firmware/esp32/RehberV10','firmware/protocol']),str(SKETCH)]
 props=subprocess.run(cmd+['--show-properties=expanded'],capture_output=True,text=True,check=True).stdout
 (P/'build-properties.txt').write_text(props);properties=dict(s.split('=',1) for s in props.splitlines() if '=' in s)
 assert properties['build.flash_size']=='8MB' and properties['build.memory_type']=='qio_qspi'
@@ -45,7 +45,7 @@ for label,filename in [('application','RehberV11CompactTarget.ino.bin'),('bootlo
     (P/(label+'-image-info.txt')).write_text(info)
 assert all(sha(R/f)==h for f,h in before.items())
 log=(P/'target-build.log').read_text()
-files=list((R/'firmware/RehberV10').glob('*.h'))+[f for f in SKETCH.iterdir() if f.suffix in ['.h','.cpp','.ino','.csv']]+[f for f in OUT.iterdir() if f.is_file()]+[Path(__file__)]+list((R/'firmware/protocol').glob('*.h'))
+files=list((R/'firmware/esp32/RehberV10').glob('*.h'))+[f for f in SKETCH.iterdir() if f.suffix in ['.h','.cpp','.ino','.csv']]+[f for f in OUT.iterdir() if f.is_file()]+[Path(__file__)]+list((R/'firmware/protocol').glob('*.h'))
 # Arduino copies sketch headers; confirm the target uses this isolated contract.
 for header in SKETCH.glob('*.h'):
     copied=(BUILD/'sketch'/header.name).read_text()

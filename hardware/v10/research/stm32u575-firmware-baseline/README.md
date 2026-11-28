@@ -1,6 +1,6 @@
 # STM32U575 için ilk gerçek hedef derlemesi
 
-[Kaynak](../../../../firmware/stm32/RehberU575Baseline/main.c), [ARM ELF](../../../../release/firmware/stm32u575-baseline/rehber-u575-baseline.elf), [BIN](../../../../release/firmware/stm32u575-baseline/rehber-u575-baseline.bin), [native ve test denetimi](baseline-native-check.json).
+[Kaynak](../../../../firmware/stm32u575/RehberU575Baseline/main.c), [ARM ELF](../../../../release/firmware/stm32u575-baseline/rehber-u575-baseline.elf), [BIN](../../../../release/firmware/stm32u575-baseline/rehber-u575-baseline.bin), [native ve test denetimi](baseline-native-check.json).
 
 Hedef gövde **47 × 41 × 9,85 mm**, tek geniş asimetrik kordon/toka dahil **≤60 g**. Bu sürüm yerleşim, ağırlık veya pil ömrü doğrulaması değildir. KiCad'ın mevcut 248 parçalı STM32U575 adayına bağlı başlangıç altyapısıdır.
 

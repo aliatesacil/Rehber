@@ -18,17 +18,17 @@ for setting in ['CONFIG_MODEM_KEY_MGMT=y','CONFIG_NRF_MODEM_LIB=y','CONFIG_UART_
 tests=[]
 common=['-Wall','-Wextra','-Werror','-Wno-misleading-indentation','-g','-O1','-fsanitize=address,undefined','-fno-omit-frame-pointer']
 cpp=['c++','-std=c++17']+common
-for path in ['firmware/RehberV11Cellular','firmware/RehberV11','firmware/RehberV10','firmware/protocol']:cpp+=['-I',str(R/path)]
-c=['cc','-std=c11']+common+['-I',str(R/'tests/cell_stubs'),'-I',str(S/'nrfxlib/nrf_modem/include'),'-I',str(S/'nrf/include'),'-I',str(R/'firmware/protocol')]
+for path in ['firmware/esp32/RehberV11Cellular','firmware/esp32/RehberV11','firmware/esp32/RehberV10','firmware/protocol']:cpp+=['-I',str(R/path)]
+c=['cc','-std=c11']+common+['-I',str(R/'tests/stubs/cell_stubs'),'-I',str(S/'nrfxlib/nrf_modem/include'),'-I',str(S/'nrf/include'),'-I',str(R/'firmware/protocol')]
 app=['cc','-std=c11']+common
-for path in ['tests/cell_app_stubs','tests/nrf91_nav_stubs','tests/nrf91_stubs','firmware/nordic/RehberNrf91/src','firmware/nordic/RehberNrf91Nav/src','firmware/protocol']:app+=['-I',str(R/path)]
+for path in ['tests/stubs/cell_app_stubs','tests/stubs/nrf91_nav_stubs','tests/stubs/nrf91_stubs','firmware/nrf91/RehberNrf91/src','firmware/nrf91/RehberNrf91Nav/src','firmware/protocol']:app+=['-I',str(R/path)]
 with tempfile.TemporaryDirectory(prefix='rehber-cellular-') as temp:
  T=Path(temp);obj=T/'backend.o'
- subprocess.run(c+['-Wno-unused-function','-DCELL_BACKEND_LIBRARY','-c',str(R/'tests/nrf_cell_backend_test.c'),'-o',str(obj)],check=True)
- commands=[('nrf_cell_wire_client_test',cpp,[]),('nrf_cell_backend_test',c,[]),('nrf_cell_application_test',app,[str(R/'firmware/nordic/RehberNrf91/src/protocol.c'),'-lm']),('nrf_ocr_transfer_test',cpp,[str(obj)])]
+ subprocess.run(c+['-Wno-unused-function','-DCELL_BACKEND_LIBRARY','-c',str(R/'tests/nrf/nrf_cell_backend_test.c'),'-o',str(obj)],check=True)
+ commands=[('nrf_cell_wire_client_test',cpp,[]),('nrf_cell_backend_test',c,[]),('nrf_cell_application_test',app,[str(R/'firmware/nrf91/RehberNrf91/src/protocol.c'),'-lm']),('nrf_ocr_transfer_test',cpp,[str(obj)])]
  for name,cmd,extra in commands:
   ext='.cpp' if cmd[0]=='c++' else '.c';exe=T/name
-  subprocess.run(cmd+[str(R/'tests'/(name+ext))]+extra+['-o',str(exe)],check=True)
+  subprocess.run(cmd+[str(R/'tests/nrf'/(name+ext))]+extra+['-o',str(exe)],check=True)
   run=subprocess.run([str(exe)],capture_output=True,text=True,env=os.environ|{'ASAN_OPTIONS':'detect_leaks=0'})
   (P/(name+'.log')).write_text(run.stdout+run.stderr);assert run.returncode==0,run.stderr
   tests.append(dict(name=name,output=run.stdout.strip(),sanitizers='ASan+UBSan; LeakSanitizer disabled in sandbox',physical=False))

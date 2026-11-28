@@ -84,7 +84,7 @@ Pin numaraları Seeed'in XIAO ESP32S3 sayfasıyla montajdan önce bir kez kontro
 
 | Parça | Dosya | Durum |
 |---|---|---|
-| Kamera yakalama (SCCB, JPEG) | `firmware/RehberV10/CameraSccb.cpp` | host testi 22 senaryo |
+| Kamera yakalama (SCCB, JPEG) | `firmware/esp32/RehberV10/CameraSccb.cpp` | host testi 22 senaryo |
 | I2S konuşma | ESP32 ses adaptörü | host testi 20 senaryo |
 | GPS UART | ESP32 GNSS adaptörü | host testi 16 senaryo |
 | Frekanslı titreşim + kalibrasyon | `firmware/haptics/ErmTone.h`, `SingleErmHaptic.h` | 526 + 22 senaryo |
@@ -93,7 +93,7 @@ Pin numaraları Seeed'in XIAO ESP32S3 sayfasıyla montajdan önce bir kez kontro
 | **Yeni:** servoyla tambur | [ServoDrum.h](../../../../firmware/poc/ServoDrum.h) | test aşağıda |
 | **Yeni:** tek pinli READ/STOP | [KeyLadder.h](../../../../firmware/poc/KeyLadder.h) | test aşağıda |
 
-[poc_drum_keys_test.cpp](../../../../tests/poc_drum_keys_test.cpp): **32 senaryo, 323 kontrol geçti.**
+[poc_drum_keys_test.cpp](../../../../tests/poc/poc_drum_keys_test.cpp): **32 senaryo, 323 kontrol geçti.**
 - **Servo tambur:**
   - −45 → +45° tarama 0,46 s (v61 profili + 20 ms servo karesi).
   - ±45° = 1000/2000 µs. Ters montaj ve sıfır ayarı destekleniyor; servo durdurucularının ötesine komut gitmiyor. STOP hedefe varmadan durduruyor.

@@ -5,7 +5,7 @@ import hashlib
 import zipfile
 root=Path(__file__).resolve().parents[1]
 archive=root/'release/rehber-v0.4-kasa-kordon.zip'
-folders=['hardware','firmware/RehberBileklik','firmware/RehberBileklikV03','firmware/RehberKamera','archive/android-esp32-0.4','docs','mechanical','scripts','tests','release/v03','release/v04','release/licenses','release/firmware']
+folders=['hardware','firmware/nrf52/RehberBileklik','firmware/nrf52/RehberBileklikV03','firmware/esp32/RehberKamera','archive/android-esp32-0.4','docs','mechanical','scripts','tests','release/v03','release/v04','release/licenses','release/firmware']
 files=[root/'README.md',root/'release/rehber-debug.apk']
 for folder in folders:files.extend((root/folder).rglob('*'))
 # Server files are explicitly allowed: .env and uploaded images must never enter the archive.

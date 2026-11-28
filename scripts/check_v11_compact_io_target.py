@@ -22,10 +22,10 @@ for f,h in prior.items():assert sha(R/f)==h,f
 sdk=read(R/'hardware/v10/research/nrf9151-compact-io-firmware/sdk-headers.json')
 for file in sdk['files']:assert sha(S/file['path'])==file['sha256'],file['path']
 
-F=R/'firmware/RehberV11CompactTarget'
+F=R/'firmware/esp32/RehberV11CompactTarget'
 # Shared application logic remains byte-identical except the testable angle include.
 app=(F/'RehberV11CompactTarget.ino').read_text()
-assert app.replace('#include <Esp32NrfBoard.h>','#include "Esp32NrfBoard.h"',1)==(R/'firmware/RehberV11Idle/RehberV11Idle.ino').read_text()
+assert app.replace('#include <Esp32NrfBoard.h>','#include "Esp32NrfBoard.h"',1)==(R/'firmware/esp32/RehberV11Idle/RehberV11Idle.ino').read_text()
 changed={'NrfBoardPins.h','NrfBoardController.h','Esp32NrfBoard.h'}
 origins={}
 for folder in ['RehberV11Read','RehberV11Navigation','RehberV11Assistive','RehberV11Cellular','RehberV11Idle','RehberV11']:
@@ -39,7 +39,7 @@ for name,f in origins.items():
         text=text[:-len('\n#endif // '+original_guard+'\n')]
         assert text==f.read_text(),name
 for name in ['CameraSccb.cpp','partitions.csv']:
-    assert (F/name).read_bytes()==(R/'firmware/RehberV11Idle'/name).read_bytes(),name
+    assert (F/name).read_bytes()==(R/'firmware/esp32/RehberV11Idle'/name).read_bytes(),name
 assert 'ADDRESS = 0x20;' in (F/'NrfBoardPins.h').read_text()
 assert all('0x74' not in (F/n).read_text() for n in changed)
 mapping=read(R/'hardware/v10/research/nrf9151-compact-io/review.json')['pin_map']
@@ -48,13 +48,13 @@ assert next(p for p in mapping if p['signal']=='ADDR')['net']=='GND'
 common=['-Wall','-Wextra','-Werror','-Wno-misleading-indentation','-g','-O1',
         '-fsanitize=address,undefined','-fno-omit-frame-pointer']
 cpp=['c++','-std=c++17']+common
-for folder in ['tests/compact_io_stubs','tests/idle_sketch_stubs','tests/read_sketch_stubs',
-               'tests/assistive_sketch_stubs','tests/peripheral_stubs','tests/nrf_esp32_stubs',
-               'tests/esp32_stubs','firmware/RehberV11CompactTarget','firmware/RehberV10','firmware/protocol']:
+for folder in ['tests/stubs/compact_io_stubs','tests/stubs/idle_sketch_stubs','tests/stubs/read_sketch_stubs',
+               'tests/stubs/assistive_sketch_stubs','tests/stubs/peripheral_stubs','tests/stubs/nrf_esp32_stubs',
+               'tests/stubs/esp32_stubs','firmware/esp32/RehberV11CompactTarget','firmware/esp32/RehberV10','firmware/protocol']:
     cpp+=['-I',str(R/folder)]
 cpp+=['-DREHBER_CAMERA_MODEL=3660','-DREHBER_CAMERA_CORE_MV=1500','-DREHBER_AUDIO_GAIN_DB=6']
 c=['cc','-std=c11']+common+['-Wno-unused-function','-DCELL_BACKEND_LIBRARY',
-    '-I',str(R/'tests/cell_stubs'),'-I',str(S/'nrfxlib/nrf_modem/include'),
+    '-I',str(R/'tests/stubs/cell_stubs'),'-I',str(S/'nrfxlib/nrf_modem/include'),
     '-I',str(S/'nrf/include'),'-I',str(R/'firmware/protocol')]
 env=os.environ|{'ASAN_OPTIONS':'detect_leaks=0'};tests=[]
 def run(name,cmd):
@@ -72,16 +72,16 @@ modes += [[m] for m in ['idle_usb_guard','idle_slow_fail','idle_readback_fail','
 modes += [["idle_agile",format(r,"02x")] for r in list(range(0x40,0x4c))+[0x4f]]
 with tempfile.TemporaryDirectory(prefix='rehber-compact-') as tmp:
     T=Path(tmp);backend=T/'backend.o'
-    subprocess.run(c+['-c',str(R/'tests/nrf_cell_backend_test.c'),'-o',str(backend)],check=True)
+    subprocess.run(c+['-c',str(R/'tests/nrf/nrf_cell_backend_test.c'),'-o',str(backend)],check=True)
     for name in ['nrf_compact_target_controller_test','nrf_idle_policy_test','nrf_compact_target_sketch_test']:
         extra=[str(F/'CameraSccb.cpp'),str(backend)] if name=='nrf_compact_target_sketch_test' else []
-        subprocess.run(cpp+[str(R/'tests'/(name+'.cpp'))]+extra+['-o',str(T/name)],check=True)
-    subprocess.run(['c++','-std=c++17']+common+['-I',str(R/'tests/nrf_esp32_stubs'),
-        str(R/'tests/esp32_compact_target_test.cpp'),'-o',str(T/'hal')],check=True)
+        subprocess.run(cpp+[str(R/'tests/nrf'/(name+'.cpp'))]+extra+['-o',str(T/name)],check=True)
+    subprocess.run(['c++','-std=c++17']+common+['-I',str(R/'tests/stubs/nrf_esp32_stubs'),
+        str(R/'tests/esp32/esp32_compact_target_test.cpp'),'-o',str(T/'hal')],check=True)
     for name in ['nrf_compact_target_controller_test','nrf_idle_policy_test']:run(name,[str(T/name)])
     run('esp32_compact_target_test',[str(T/'hal')])
     for mode in modes:run('compact_sketch_'+'_'.join(mode),[str(T/'nrf_compact_target_sketch_test')]+mode)
-android=(R/'android/app/src/main/java/org/rehber/bileklik/UsbRouteTransfer.java').read_text()
+android=(R/'apps/android/app/src/main/java/org/rehber/bileklik/UsbRouteTransfer.java').read_text()
 for marker in ['REHBER-V10-ROUTE/1','READY-V10-FLASH1','OK-V10-FLASH1',
                'REHBER-V10-CONFIG/1 MAX=4366','READY-V10-CONFIG1','OK-V10-CONFIG1']:
     assert marker in android and marker in app,marker

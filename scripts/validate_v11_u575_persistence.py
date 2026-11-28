@@ -2,7 +2,7 @@
 """Freeze real ARM baseline, preserving all historical hardware/software evidence."""
 from pathlib import Path
 import hashlib,json
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-route-persistence';F=R/'firmware/stm32/RehberU575Persistent';D=R/'release/firmware/stm32u575-route-persistence'
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-route-persistence';F=R/'firmware/stm32u575/RehberU575Persistent';D=R/'release/firmware/stm32u575-route-persistence'
 read=lambda f:json.loads(f.read_text());sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 p=read(B/'stm32u575-navigation/validation.json');names=p['prior_manifest_names']+['stm32u575-navigation'];prior={}
 for name in names:

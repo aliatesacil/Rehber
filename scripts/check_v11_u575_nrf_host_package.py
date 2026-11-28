@@ -19,9 +19,9 @@ for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yer
         for rel in ['release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.merged.bin',
                     'hardware/v10/research/stm32u575-neighbor-release/full-candidate/rehber-v11-u575-3v3.kicad_pro',
                     'hardware/v10/research/stm32u575-radio-flex/preview/full248-hint.png',
-                    'firmware/stm32/RehberU575Baseline/main.c',
+                    'firmware/stm32u575/RehberU575Baseline/main.c',
                     'release/firmware/stm32u575-baseline/rehber-u575-baseline.elf',
-                    'firmware/stm32/RehberU575NrfHost/main.cpp','firmware/stm32/RehberU575NrfHost/syscalls.cpp',
+                    'firmware/stm32u575/RehberU575NrfHost/main.cpp','firmware/stm32u575/RehberU575NrfHost/syscalls.cpp',
                     'release/firmware/stm32u575-nrf-host/rehber-u575-nrf-host.elf']:
             assert rel in z.namelist(),rel
     archives.append(dict(archive=name,bytes=path.stat().st_size,sha256=sha(path),byte_identical_evidence_files=len(files)))

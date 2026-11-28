@@ -1,6 +1,6 @@
 # Kayabilir kavrama için bağımsız servo giriş konumu — STM32 adayı
 
-Kamera açısı kavramanın **çıkışını**, servo komutu ise **girişini** anlatır. Kavrama kayınca veya enerji kesikken iki taraf ayrı hareket edince bunların sıfır noktaları ayrılabilir. Önceki yazılım kamera açısını doğrudan servo strokuna dönüştürüyordu. Bu sürüm her hareket öncesi iki tarafın gerçek konumundan yeni bir ilişki kurar. [Yeni hedef](../../../../firmware/stm32/RehberU575ClutchFeedback/LidMotion.h), [konum veri sözleşmesi](../../../../firmware/stm32/RehberU575ClutchFeedback/LidSliderFeedback.h).
+Kamera açısı kavramanın **çıkışını**, servo komutu ise **girişini** anlatır. Kavrama kayınca veya enerji kesikken iki taraf ayrı hareket edince bunların sıfır noktaları ayrılabilir. Önceki yazılım kamera açısını doğrudan servo strokuna dönüştürüyordu. Bu sürüm her hareket öncesi iki tarafın gerçek konumundan yeni bir ilişki kurar. [Yeni hedef](../../../../firmware/stm32u575/RehberU575ClutchFeedback/LidMotion.h), [konum veri sözleşmesi](../../../../firmware/stm32u575/RehberU575ClutchFeedback/LidSliderFeedback.h).
 
 Önceki hedef değiştirilmedi. Eski gerçek kontrolcüyle taklit testte kamera 0° iken varsayılan bağımsız giriş 6 mm alındı: eski ilk PWM 1000 µs (0 mm), aynı taklit 1000/2000 µs uç profiliyle doğru başlangıç yaklaşık1667 µs (6 mm) olmalıydı. Bu elektriksel veya fiziksel ölçüm değildir; kontrolcünün başlangıç varsayımını gösteren bir karşı örnektir. Eski hedefte de gerçek hareket varsayılan kapalıdır.
 

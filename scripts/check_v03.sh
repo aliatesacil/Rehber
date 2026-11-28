@@ -12,11 +12,11 @@ python3 scripts/verify_netlist.py --v03
 kicad-cli pcb drc hardware/v03/rehber-v03.kicad_pcb -o hardware/v03/drc.txt
 TEST_DIR="$(mktemp -d /tmp/rehber-v03-test.XXXXXX)"
 trap 'rm -rf "$TEST_DIR"' EXIT
-g++ -std=c++17 -Wall -Wextra -Werror tests/camera_session_test.cpp -o "$TEST_DIR/camera"
+g++ -std=c++17 -Wall -Wextra -Werror tests/media/camera_session_test.cpp -o "$TEST_DIR/camera"
 "$TEST_DIR/camera"
-g++ -std=c++17 -Wall -Wextra -Werror -Itests/i2c_stubs tests/bounded_i2c_test.cpp -o "$TEST_DIR/i2c"
+g++ -std=c++17 -Wall -Wextra -Werror -Itests/stubs/i2c_stubs tests/media/bounded_i2c_test.cpp -o "$TEST_DIR/i2c"
 "$TEST_DIR/i2c"
-g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-misleading-indentation -Itests/v03_stubs -Itests/stubs tests/firmware_v03_integration_test.cpp -o "$TEST_DIR/integration"
+g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-misleading-indentation -Itests/stubs/v03_stubs -Itests/stubs/generic tests/integration/firmware_v03_integration_test.cpp -o "$TEST_DIR/integration"
 "$TEST_DIR/integration"
 "$V03_PYTHON" tests/service/service_test.py
 printf '\nEngineering checks completed; read hardware/v03/drc.txt for open PCB connections.\n'

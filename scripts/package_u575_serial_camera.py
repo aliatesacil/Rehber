@@ -17,7 +17,7 @@ for f in ['hardware/v10/research/stm32u575-firmware-baseline/sdk-source-check.js
  p=R/f;files.add(p)
  for rel,h in json.loads(p.read_text())['source_sha256'].items():assert sha(R/rel)==h,rel;files.add(R/rel)
 # Native checker explicitly compares all parent target bytes.
-files|=set((R/'firmware/stm32/RehberU575InputRaw').iterdir())
+files|=set((R/'firmware/stm32u575/RehberU575InputRaw').iterdir())
 files|={p for p in O.rglob('*')if p.is_file()and p.name not in ['review-manifest.json','package-check.json']}|{Path(__file__)}
 manifest=O/'review-manifest.json';manifest.write_text(json.dumps({'stage':'native_STM32_serial_UART_transport_target_only','default_UART_off_no_callbacks_no_capture':True,'all_UART_qualification_false':True,'native_KiCad_rewired':False,'power_guard_capture_coordinator_OCR_actual_backend_bound':False,'pinned_ST_SDK_sources_and_licenses_included':True,'external_ARM_toolchain_included':False,'physical_test':False,'goal_complete':False,'frozen_parents_verified':parents,'files':{str(p.relative_to(R)):sha(p)for p in sorted(files)}},indent=2)+'\n');files.add(manifest)
 zpath=R/'release/rehber-stm32-seri-kamera-uart-hedefi-inceleme.zip';assert not zpath.exists()

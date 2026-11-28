@@ -11,9 +11,9 @@ for report,key in [(b,'source_sha256'),(esp,'source_sha256'),(c,'prior_sha256')]
  for f,h in report[key].items():
   assert sha(R/f)==h,f
   if key=='source_sha256':files.add(R/f)
-for path in [O,R/'firmware/RehberV11Cellular',R/'release/firmware/nrf9151-cellular',R/'tests/cell_stubs',R/'tests/cell_app_stubs',R/'tests/nrf91_stubs',R/'tests/nrf91_nav_stubs']:
+for path in [O,R/'firmware/esp32/RehberV11Cellular',R/'release/firmware/nrf9151-cellular',R/'tests/stubs/cell_stubs',R/'tests/stubs/cell_app_stubs',R/'tests/stubs/nrf91_stubs',R/'tests/stubs/nrf91_nav_stubs']:
  files|={f for f in path.rglob('*') if f.is_file() and f.name!='validation.json' and '__pycache__' not in f.parts}
-for rel in ['scripts/check_v11_cellular.py','scripts/validate_v11_cellular.py','scripts/check_v11_cellular_package.py','tests/nrf_cell_wire_client_test.cpp','tests/nrf_cell_backend_test.c','tests/nrf_cell_application_test.c','tests/nrf_ocr_transfer_test.cpp']:
+for rel in ['scripts/check_v11_cellular.py','scripts/validate_v11_cellular.py','scripts/check_v11_cellular_package.py','tests/nrf/nrf_cell_wire_client_test.cpp','tests/nrf/nrf_cell_backend_test.c','tests/nrf/nrf_cell_application_test.c','tests/nrf/nrf_ocr_transfer_test.cpp']:
  files.add(R/rel)
 result=dict(status='PASS',scope='Nordic cellular TLS stream RPC and reusable ESP32 JPEG/HTTP response client; hardware network APIs mocked; not integrated into READ application',Nordic_native_build=b,ESP32_client_compile=esp,tests=c['tests'],prior_unique_hashed_files_preserved=c['prior_unique_hashed_files_preserved'],full_fit_proven=False,complete_firmware=False,ESP32_application_integrated=False,cellular_OCR_hardware_test=False,physical_test=False,goal_complete=False,source_sha256={str(f.relative_to(R)):sha(f) for f in sorted(files)})
 (O/'validation.json').write_text(json.dumps(result,indent=2)+'\n')

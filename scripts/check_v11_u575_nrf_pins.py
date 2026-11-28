@@ -2,11 +2,11 @@
 """Check immutable native electrical bindings and new target aliases."""
 from pathlib import Path
 import csv,hashlib,json,re,xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-nrf-host';F=R/'firmware/stm32/RehberU575NrfHost';P=B/'stm32u575-firmware-baseline'
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-nrf-host';F=R/'firmware/stm32u575/RehberU575NrfHost';P=B/'stm32u575-firmware-baseline'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 csvfile=B/'stm32u575-3v3-candidate/pin-allocation.csv';nf=B/'stm32u575-neighbor-release/full-candidate/netlist.xml';old=B/'nrf9151-compact-complete/full-candidate/netlist.xml'
 rows=list(csv.DictReader(csvfile.open()));tree=ET.parse(nf).getroot();nets={n.get('name'):n.findall('node') for n in tree.findall('nets/net')};oldnets={n.get('name'):n.findall('node') for n in ET.parse(old).getroot().findall('nets/net')}
-assert len(rows)==39 and (F/'BoardPins.h').read_bytes()==(R/'firmware/stm32/RehberU575Baseline/BoardPins.h').read_bytes()
+assert len(rows)==39 and (F/'BoardPins.h').read_bytes()==(R/'firmware/stm32u575/RehberU575Baseline/BoardPins.h').read_bytes()
 header=(F/'BoardPins.h').read_text()
 for row in rows:
  node=[n for n in nets[row['net']] if n.get('ref')=='U201'];assert len(node)==1 and node[0].get('pin')==row['ball'] and node[0].get('pinfunction')==row['GPIO']
@@ -27,8 +27,8 @@ for token in ['NRF_BUCK_EN)return Rehber_EndpointOutput(REHBER_EP_BUCK','NRF_MAI
 for token in ['REHBER_EP_BUCK:pin=REHBER_BB_EN','REHBER_EP_MAIN:pin=REHBER_NRF_MAIN_REQ','REHBER_EP_IOX_RESET:pin=REHBER_IOX_RESET_N','UART_HWCONTROL_RTS_CTS','ADC_RESOLUTION_14B','ADC_CLOCK_ASYNC_DIV8']:assert token in bsp,token
 ll=P/'sources/hal/Inc/stm32u5xx_ll_adc.h';llt=ll.read_text();assert '#define VREFINT_CAL_ADDR' in llt and '0x0BFA07A5UL' in llt and 'LL_ADC_RESOLUTION_14B' in llt and '#define VREFINT_CAL_VREF            (3000UL)' in llt
 copies=['NrfBoardPins.h','NrfBoardController.h','NrfModelProbe.h','NrfPositionClient.h']
-for name in copies:assert (F/name).read_bytes()==(R/'firmware/RehberV11CompactTarget'/name).read_bytes(),name
-files=[Path(__file__),csvfile,nf,old,ll,P/'pin-binding-check.json',*sorted(F.iterdir()),*[R/'firmware/RehberV11CompactTarget'/n for n in copies]]
+for name in copies:assert (F/name).read_bytes()==(R/'firmware/esp32/RehberV11CompactTarget'/name).read_bytes(),name
+files=[Path(__file__),csvfile,nf,old,ll,P/'pin-binding-check.json',*sorted(F.iterdir()),*[R/'firmware/esp32/RehberV11CompactTarget'/n for n in copies]]
 d=dict(status='39_NATIVE_PINS_AND_13_MODEM_PERIPHERAL_BINDINGS_PASS',pins=rows,normal_GPIO_bindings=38,hardware_NRST_not_GPIO=True,active_peripheral_bindings=bindings,
  logical_ids_are_not_STM32_ball_numbers=True,buck_enable_terminates_at_U2_EN=True,main_request_terminates_at_U3_ON=True,nominal_divider_47k_47k=True,ADC1_resolution_bits=14,factory_calibration_bits=14,
  register_timing_electrically_qualified=False,HAL_and_register_physical_test=False,full_firmware=False,physical_test=False,source_sha256={str(p.relative_to(R)):sha(p) for p in files})

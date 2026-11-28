@@ -39,7 +39,7 @@ assert parts['R19']['value'] == parts['R20']['value'] == '47k 1%'
 assert parts['C23']['value'] == '100nF 10V'
 assert connected(pad('U201', 7)) == {('U201','7'),('R19','2'),('R20','1'),('C23','1')}
 assert {('U3','6'),('U601','42'),('U601','43')} <= connected(pad('R19', 1))
-assert re.search(r'ADC_LTE\s*=\s*2\s*;', (root/'firmware/RehberV10/BoardPins.h').read_text())
+assert re.search(r'ADC_LTE\s*=\s*2\s*;', (root/'firmware/esp32/RehberV10/BoardPins.h').read_text())
 ground = json.loads((out/'reports/ground.json').read_text())
 assert ground['passed']
 assert {('R20','2'),('C23','2')} <= {(a['ref'],a['pin']) for a in ground['connected_ground_pads']}

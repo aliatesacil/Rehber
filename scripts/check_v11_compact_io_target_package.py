@@ -18,7 +18,7 @@ for name in ['rehber-v0.11-47x41x9p85-yerlesim.zip','rehber-v0.10-47x41x10p7-yer
         for f in files:assert z.read(f.relative_to(R).as_posix())==f.read_bytes(),f
         assert not any(n.endswith('/ConfigPrivate.h') or n.endswith('/.env') for n in z.namelist())
         assert 'release/firmware/nrf9151-compact-io-target/esp32/RehberV11CompactTarget.ino.merged.bin' in z.namelist()
-        assert 'firmware/RehberV11CompactTarget/RehberV11CompactTarget.ino' in z.namelist()
+        assert 'firmware/esp32/RehberV11CompactTarget/RehberV11CompactTarget.ino' in z.namelist()
     archives.append(dict(archive=name,bytes=p.stat().st_size,sha256=sha(p),byte_identical_evidence_files=len(files)))
 (R/'release/v11-compact-io-target-package-check.json').write_text(json.dumps(dict(status='PASS',
     archives=archives,body_target_mm=[47,41,9.85],native_ESP32_app_built=True,new_target_binary=True,

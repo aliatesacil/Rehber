@@ -106,7 +106,7 @@ for f in old.GetFootprints():
 tree=parse((O/'mcu_core.kicad_sch').read_text())
 symbol=next(s for ls in children(tree,'lib_symbols') for s in children(ls,'symbol') if s[1]==after['U201']['lib'])
 gpio={child(pin,'number')[1]:child(pin,'name')[1] for u in children(symbol,'symbol') for pin in children(u,'pin')}
-header=(R/'firmware/RehberV11/NrfBoardPins.h').read_text()
+header=(R/'firmware/esp32/RehberV11/NrfBoardPins.h').read_text()
 decls={name:int(value) for name,value in re.findall(r'constexpr uint8_t (\w+) = (\d+);',header)}
 pin_contract={'NRF_UART_TX':'49','NRF_UART_RX':'50','NRF_UART_RTS':'42','NRF_UART_CTS':'41',
  'NRF_BUCK_EN':'47','NRF_MAIN_REQ':'48','NRF_MAIN_PG':'37','ADC_NRF_VDD':'7','IOX_RESET_N':'36','PWR_SDA':'10','PWR_SCL':'11'}

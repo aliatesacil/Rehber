@@ -2,7 +2,7 @@
 
 Hedef gövde **47 × 41 × 9,85 mm**, tek geniş asimetrik kordon/toka dahil **≤60 g**. [Güncel KiCad](../stm32u575-neighbor-release/full-candidate/rehber-v11-u575-3v3.kicad_pro) 248 parça / ERC 0 / DRC 262 / 499 açık durumundadır. Bu sürüm yeni işlemciye yazılım portunu ilerletir; tam yerleşim, fiziksel sığma, ağırlık veya pil ömrü doğrulaması değildir.
 
-[Uygulama kaynağı](../../../../firmware/stm32/RehberU575NrfHost/main.cpp), [gerçek Cortex-M33 ARM ELF](../../../../release/firmware/stm32u575-nrf-host/rehber-u575-nrf-host.elf), [BIN](../../../../release/firmware/stm32u575-nrf-host/rehber-u575-nrf-host.bin), [bağımsız ikili/test denetimi](host-native-check.json), [pin–ağ denetimi](pin-binding-check.json).
+[Uygulama kaynağı](../../../../firmware/stm32u575/RehberU575NrfHost/main.cpp), [gerçek Cortex-M33 ARM ELF](../../../../release/firmware/stm32u575-nrf-host/rehber-u575-nrf-host.elf), [BIN](../../../../release/firmware/stm32u575-nrf-host/rehber-u575-nrf-host.bin), [bağımsız ikili/test denetimi](host-native-check.json), [pin–ağ denetimi](pin-binding-check.json).
 
 İlk ARM başlangıç sürümünden ayrı yeni hedefin davranışı:
 

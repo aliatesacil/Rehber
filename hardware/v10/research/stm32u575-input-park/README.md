@@ -1,6 +1,6 @@
 # STM32 — iki servo giriş sensörünü açılışta uyutma
 
-[Yeni kaynak hedefi](../../../../firmware/stm32/RehberU575InputPark), [uyku çekirdeği](../../../../firmware/stm32/RehberU575InputPark/InputHallPark.h), [gerçek ortak I2C bağlantısı](../../../../firmware/stm32/RehberU575InputPark/transport_hardware.cpp). [KiCad v25](../slider-feedback-circuit/README.md) içindeki U1601/U1602, servo anahtarlanan beslemesinden bağımsız MCU_3V3'e bağlıdır. Önceki yazılım bu iki cihazı uyutmuyordu. Bu sürüm açılışta uyku komutlarını gönderen sınırlı akışı ana döngüye bağlar.
+[Yeni kaynak hedefi](../../../../firmware/stm32u575/RehberU575InputPark), [uyku çekirdeği](../../../../firmware/stm32u575/RehberU575InputPark/InputHallPark.h), [gerçek ortak I2C bağlantısı](../../../../firmware/stm32u575/RehberU575InputPark/transport_hardware.cpp). [KiCad v25](../slider-feedback-circuit/README.md) içindeki U1601/U1602, servo anahtarlanan beslemesinden bağımsız MCU_3V3'e bağlıdır. Önceki yazılım bu iki cihazı uyutmuyordu. Bu sürüm açılışta uyku komutlarını gönderen sınırlı akışı ana döngüye bağlar.
 
 **Bu, ölçülmüş düşük akım veya çalışan konum geri bildirimi değildir.** Yeni yazılımda da `Rehber_LidSliderRead` false döndürür; hareket, kamera izni ve fiziksel kalibrasyon varsayılan kapalıdır. Park sonucunun başarılı olması, guard/clutch/ADC/pasif tutma/PWM/Hall/slider doğrulamalarının yerine geçmez. Donanıma yükleme veya fiziksel test yapılmadı.
 

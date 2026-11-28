@@ -2,7 +2,7 @@
 """Compile genuine Cortex-M33 modem power/identity/GNSS host with pinned ST HAL."""
 from pathlib import Path
 import hashlib,json,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-route-persistence';F=R/'firmware/stm32/RehberU575Persistent';P=R/'hardware/v10/research/stm32u575-firmware-baseline';S=P/'sources';D=R/'release/firmware/stm32u575-route-persistence';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-route-persistence';W.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-route-persistence';F=R/'firmware/stm32u575/RehberU575Persistent';P=R/'hardware/v10/research/stm32u575-firmware-baseline';S=P/'sources';D=R/'release/firmware/stm32u575-route-persistence';D.mkdir(parents=True,exist_ok=True);W=R/'.tools/build-stm32u575-route-persistence';W.mkdir(exist_ok=True)
 T=Path('/tmp/rehber-stm32-arm/bin');gcc=T/'arm-none-eabi-gcc';gxx=T/'arm-none-eabi-g++';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for rel,h in json.loads((P/'sdk-source-check.json').read_text())['source_sha256'].items():assert sha(R/rel)==h,rel
 src=[F/'main.cpp',F/'syscalls.cpp',F/'motor_hardware.cpp',F/'flash_hardware.cpp',F/'transport_hardware.cpp',F/'clock_setup.c',F/'board_init.c',S/'device/Source/Templates/system_stm32u5xx.c',S/'device/Source/Templates/gcc/startup_stm32u575xx.s']+[S/'hal/Src'/('stm32u5xx_hal'+q+'.c') for q in ['', '_cortex','_gpio','_rcc','_rcc_ex','_pwr','_pwr_ex','_flash','_flash_ex','_dma','_dma_ex','_i2c','_i2c_ex','_uart','_uart_ex','_adc','_adc_ex','_tim','_tim_ex']]

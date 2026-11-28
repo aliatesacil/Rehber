@@ -1,6 +1,6 @@
 # STM32 ivmeölçer veri yolu ve oturum bağlantısı
 
-[Yeni hedef kaynakları](../../../../firmware/stm32/RehberU575MotionBus/main.cpp), önceki VitalsPins hedefini ayrı bir dizinde ilerletir. LIS2DW12 FIFO sürücüsü artık gerçek uygulamanın foreground döngüsünde ve mevcut I²C1 sahibine bağlıdır. **Otomatik başlatma ve sağlık güç hattını açma uygulaması yoktur.** Varsayılan açılışta logic/OE/LED kapalı kalır; bu sürüm fiziksel ölçüm yapan tamamlanmış ürün değildir.
+[Yeni hedef kaynakları](../../../../firmware/stm32u575/RehberU575MotionBus/main.cpp), önceki VitalsPins hedefini ayrı bir dizinde ilerletir. LIS2DW12 FIFO sürücüsü artık gerçek uygulamanın foreground döngüsünde ve mevcut I²C1 sahibine bağlıdır. **Otomatik başlatma ve sağlık güç hattını açma uygulaması yoktur.** Varsayılan açılışta logic/OE/LED kapalı kalır; bu sürüm fiziksel ölçüm yapan tamamlanmış ürün değildir.
 
 ## Bağlanan yol
 

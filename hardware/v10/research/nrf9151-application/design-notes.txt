@@ -65,8 +65,8 @@ GNSS sürekli modda 1 s aralık ister; performans odaklı duty-cycling seçilmi�
 Bu ayar tek başına uzun pil ömrü kanıtı değildir. A-GNSS internet desteği yoktur.
 
 Derleme / çıktı
-Kaynak: firmware/nordic/RehberNrf91
-Kart: firmware/nordic/boards/rehber/rehber_nrf9151
+Kaynak: firmware/nrf91/RehberNrf91
+Kart: firmware/nrf91/boards/rehber/rehber_nrf9151
 Hedef: rehber_nrf9151/nrf9151/ns
 Resmi NCS v3.2.4 modülleri ve araç zinciri kurulu Python ortamından proje kökünde:
   python scripts/build_v11_nordic.py --sdk <NCS kökü> --toolchain <Zephyr SDK0.17.0>

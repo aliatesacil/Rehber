@@ -32,6 +32,6 @@ fast=next(r for r in d['scenarios'] if r['supply_V']==3.6 and r['load_pF']==25 a
 assert abs(fast['full_charge_average_upper_mW']-32.4)<1e-9 and not fast['average_budget_pass']
 assert not d['candidate_adopted'] and not d['PCLK_bound_proven'] and d['area_credit_applied_mm2']==0
 assert d['firmware_XCLK_Hz']==20000000
-assert hashlib.sha256((root/'firmware/RehberV10/CameraPower.h').read_bytes()).hexdigest()==d['firmware_XCLK_source_sha256']
+assert hashlib.sha256((root/'firmware/esp32/RehberV10/CameraPower.h').read_bytes()).hexdigest()==d['firmware_XCLK_source_sha256']
 report=dict(scope='Actual12source/series-net mappings,manufacturer-range land geometry and24RC steady-energy calculations',series_connections_checked=12,RC_scenarios_checked=len(d['scenarios']),energy_check_passed=True,land_ranges_checked=True,physical_test=False,pulse_qualification=False,substitution_approved=False,area_credit_mm2=0,existing_camera_bypass_placement_unchanged=True)
 (out/'check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

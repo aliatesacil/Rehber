@@ -2,7 +2,7 @@
 
 Hedef **47 × 41 × 9,85 mm**, tek asimetrik kordon/toka dahil **≤60 g**. 10,7 mm karşılaştırma paketi korunur. Bu aşama yeni USB firmware’ini ve ayrı Android test sürümünü ekler. [252 parçalı KiCad projesi](../stm32u575-usb-vbus/full-candidate/rehber-v11-u575-usb-vbus.kicad_pro) değişmedi: **ERC0 / DRC262 / 499 açık**; dört USB algılama parçası hâlâ taslak konumda. Tam yerleşim, yollar ve fiziksel sığma doğrulanmadı.
 
-[ARM firmware](../../../../release/firmware/stm32u575-usb-cdc/rehber-u575-usb-cdc.elf), [kaynak](../../../../firmware/stm32/RehberU575UsbCdc/main.cpp), [Android APK](../../../../release/firmware/android-u575-private/rehber-u575-private-usb-debug.apk), [native kontroller](usb-native-check.json), [Android ve ortak aktarım kontrolleri](android-private-check.json).
+[ARM firmware](../../../../release/firmware/stm32u575-usb-cdc/rehber-u575-usb-cdc.elf), [kaynak](../../../../firmware/stm32u575/RehberU575UsbCdc/main.cpp), [Android APK](../../../../release/firmware/android-u575-private/rehber-u575-private-usb-debug.apk), [native kontroller](usb-native-check.json), [Android ve ortak aktarım kontrolleri](android-private-check.json).
 
 ## Yeni davranış
 

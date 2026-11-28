@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'firmware/RehberV10/read-notices'
-HEADER = ROOT / 'firmware/RehberV10/ReadNoticeAudio.h'
+ASSETS = ROOT / 'firmware/esp32/RehberV10/read-notices'
+HEADER = ROOT / 'firmware/esp32/RehberV10/ReadNoticeAudio.h'
 NAMES = ['Unavailable', 'Setup', 'Clock', 'Camera', 'Connection', 'SecureConnection', 'Service', 'Device', 'Timeout', 'AimReady']
 
 

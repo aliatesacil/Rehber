@@ -5,12 +5,12 @@ task_cli="${REHBER_ARDUINO_CLI:-.tools/arduino-cli}"
 task_config="${REHBER_ARDUINO_CONFIG:-.tools/esp32.yaml}"
 task_fqbn='esp32:esp32:esp32s3:FlashSize=4M,PSRAM=enabled,FlashMode=qio,PartitionScheme=no_fs,USBMode=hwcdc,CDCOnBoot=cdc'
 # This fixture is never a carrier APN or an uploaded image.
-test ! -e firmware/RehberV10/ConfigPrivate.h
+test ! -e firmware/esp32/RehberV10/ConfigPrivate.h
 task_scratch=$(mktemp -d /tmp/rehber-pdp-target.XXXXXX)
 trap 'rm -rf "$task_scratch"' EXIT
 rm -f hardware/v10/electrical/reports/pdp-target-build.json
 mkdir "$task_scratch/RehberV10"
-cp -R firmware/RehberV10/. "$task_scratch/RehberV10/"
+cp -R firmware/esp32/RehberV10/. "$task_scratch/RehberV10/"
 cat > "$task_scratch/RehberV10/ConfigPrivate.h" <<'CONFIG'
 #pragma once
 #define REHBER_CELLULAR_APN "test.invalid"
@@ -33,7 +33,7 @@ r=dict(passed=True,scope='ESP32 build with synthetic APN/OCR host/token/CA to re
        synthetic_apn='test.invalid',synthetic_ocr_host='ocr.example.invalid',tls_http_strings_present=True,RTC_command_strings_present=True,CA_command_strings_present=True,CA_fixture_is_X509=False,flash_bytes=int(re.search(r'Sketch uses (\d+) bytes',log).group(1)),
        static_RAM_bytes=int(re.search(r'Global variables use (\d+) bytes',log).group(1)),
        test_binary_sha256=hashlib.sha256(blob).hexdigest(),binary_distributed=False,
-       source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path('firmware/RehberV10').iterdir()) if p.suffix in ('.ino','.h','.cpp','.csv')})
+       source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path('firmware/esp32/RehberV10').iterdir()) if p.suffix in ('.ino','.h','.cpp','.csv')})
 Path('hardware/v10/electrical/reports/pdp-target-build.json').write_text(json.dumps(r,indent=2)+'\n')
 print('Synthetic APN/OCR target build PASS; binary removed, no device or network used')
 PY

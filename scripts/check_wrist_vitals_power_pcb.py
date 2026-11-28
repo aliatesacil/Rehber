@@ -56,7 +56,7 @@ for pin,(x,y)in {'A1':(-.2,-.2),'A2':(.2,-.2),'B1':(-.2,.2),'B2':(.2,.2)}.items(
 assert len([x for x in f.Pads()if not x.GetNumber()])==4
 for q in f.Pads():
  if not q.GetNumber():assert set(q.GetLayerSet().Seq())=={p.F_Paste}and pt(q.GetSize())==(p.FromMM(.25),p.FromMM(.25))and q.GetRoundRectCornerRadius()==p.FromMM(.05)
-fw=R/'firmware/stm32/RehberU575VitalsPins/BoardPins.h';bindings=re.findall(r'static const RehberPin (\w+) = \{GPIO([A-Z]),GPIO_PIN_(\d+),(\d+)\}; /\* ([A-Z]\d+)',fw.read_text());assert len(bindings)==56
+fw=R/'firmware/stm32u575/RehberU575VitalsPins/BoardPins.h';bindings=re.findall(r'static const RehberPin (\w+) = \{GPIO([A-Z]),GPIO_PIN_(\d+),(\d+)\}; /\* ([A-Z]\d+)',fw.read_text());assert len(bindings)==56
 for role,port,bit,af,ball in bindings:assert fun['U201',ball]=='P'+port+bit and next(x for x in fs['U201'].Pads()if x.GetNumber()==ball).GetNetname()==nets['U201',ball]
 missing=sorted(set(cs)-set(fs));assert len(missing)==26
 oldrules=(S/(old+'.kicad_dru')).read_text();newrules=(O/(name+'.kicad_dru')).read_text();assert newrules.startswith(oldrules)

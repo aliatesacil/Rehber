@@ -1,6 +1,6 @@
 # STM32U575 seri kamera taşıma hedefi — 25 Ekim 2026
 
-**Ayrı yerel firmware hedefi:** `firmware/stm32/RehberU575SerialCamera`. Eski `RehberU575InputRaw` ve dondurulmuş incelemeler değiştirilmedi. Batarya/servo/kapalı kamera tamamen ana gövdede, 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefleri korunur; bu çalışma fiziksel yeterlilik kanıtı değildir.
+**Ayrı yerel firmware hedefi:** `firmware/stm32u575/RehberU575SerialCamera`. Eski `RehberU575InputRaw` ve dondurulmuş incelemeler değiştirilmedi. Batarya/servo/kapalı kamera tamamen ana gövdede, 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefleri korunur; bu çalışma fiziksel yeterlilik kanıtı değildir.
 
 ## Gerçek hedefe eklenenler
 

@@ -1,11 +1,11 @@
 """Execute new real-header integration and changed-header regressions; effects mocked."""
 from pathlib import Path
 import hashlib,json,os,re,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-lid-capture';F=R/'firmware/stm32/RehberU575LidCapture'
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-lid-capture';F=R/'firmware/stm32u575/RehberU575LidCapture'
 names=['u575_lid_capture_session_test','u575_lid_capture_motion_regression_test','u575_lid_capture_probe_regression_test']
-rows=[];files={Path(__file__),R/'tests/u575_nrf_host_fixture.h',O/'synthetic-uxga.jpg'}
+rows=[];files={Path(__file__),R/'tests/stm32u575/u575_nrf_host_fixture.h',O/'synthetic-uxga.jpg'}
 for name in names:
- src=R/'tests'/(name+'.cpp');exe=Path('/tmp')/('rehber-'+name);files.add(src)
+ src=R/'tests/stm32u575'/(name+'.cpp');exe=Path('/tmp')/('rehber-'+name);files.add(src)
  subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-I'+str(R/'firmware/protocol'),'-DREHBER_CAMERA_MODEL=3660','-DREHBER_CAMERA_CORE_MV=1500','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(src),'-o',str(exe)],check=True)
  argv=[str(exe)]+([str(O/'synthetic-uxga.jpg')]if name=='u575_lid_capture_session_test'else [])
  p=subprocess.run(argv,env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},capture_output=True,text=True)

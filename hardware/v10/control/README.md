@@ -2,7 +2,7 @@
 
 **Tam bileklik şeması veya üretim PCB'si değildir.** `rehber-v10-control.kicad_pro` dosyası KiCad'da açılır. 17 gerçek parça içerir: TCA9539RTWR, 14 kutuplama direnci ve iki besleme kondansatörü. Güç alt devresi ayrı `../power/` projesindedir. Bu bağımsız alt devre korunur; güç ve işlemciyle birleşik güncel şema `../electrical/` klasöründedir.
 
-`pin-map.json` ve bundan üretilen `firmware/RehberV10/BoardPins.h`, ESP32-S3FH4R2 için 35 GPIO atamasını tutar. Kamera sekiz bit verisi sensörün **D2–D9** pinlerinden alınır. GPIO26–32 paket içindeki Quad flash/PSRAM'a ayrılmıştır. GPIO45 şarj izni için kullanılacaksa açılış boyunca LOW tutulmalıdır; şarj ARM direnci hâlâ takılmayacaktır. Bu tablo işlemcinin besleme, kristal, RF veya USB devresinin tamamlandığı anlamına gelmez.
+`pin-map.json` ve bundan üretilen `firmware/esp32/RehberV10/BoardPins.h`, ESP32-S3FH4R2 için 35 GPIO atamasını tutar. Kamera sekiz bit verisi sensörün **D2–D9** pinlerinden alınır. GPIO26–32 paket içindeki Quad flash/PSRAM'a ayrılmıştır. GPIO45 şarj izni için kullanılacaksa açılış boyunca LOW tutulmalıdır; şarj ARM direnci hâlâ takılmayacaktır. Bu tablo işlemcinin besleme, kristal, RF veya USB devresinin tamamlandığı anlamına gelmez.
 
 TCA9539 adresi A0=A1=GND ile `0x74`; güç dönüştürücü `0x75`, şarj entegresi `0x6A`, kamera `0x30`. Kamera SCCB ile güç I²C'sinin yazılımda ortak kullanımı ve kamera kapalıyken hat izolasyonu henüz doğrulanmadı.
 
@@ -16,7 +16,7 @@ RTW0024B footprint'i üretici çizimindeki 2,45 mm merkez pad ile üretildi; 2,7
 
 Kaynaklar: [TI TCA9539, SCPS202C](https://www.ti.com/lit/ds/symlink/tca9539.pdf), [Espressif ESP32-S3 veri sayfası](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf), [Arducam OV2640 bağlantı tablosu](https://blog.arducam.com/ov2640-vs-ov7670-detailed-comparisons-and-resources/). Kamera DVDD regülatör modu, gerçek FFC yönü ve konnektör yerleşimi açık konulardır.
 
-Yeniden üretim: `source scripts/env.sh`, ardından `python3 scripts/build_v10_control.py`. KiCad CLI ile ERC ve XML netlist dışa aktarımından sonra `python3 scripts/check_v10_control.py`. Sürücü testi: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined tests/control_expander_v10_test.cpp -o /tmp/control-expander-v10-test`; `ASAN_OPTIONS=detect_leaks=0 /tmp/control-expander-v10-test`. Test, gerçek zamanlama veya elektriksel performans ölçümü değildir.
+Yeniden üretim: `source scripts/env.sh`, ardından `python3 scripts/build_v10_control.py`. KiCad CLI ile ERC ve XML netlist dışa aktarımından sonra `python3 scripts/check_v10_control.py`. Sürücü testi: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined tests/app/control_expander_v10_test.cpp -o /tmp/control-expander-v10-test`; `ASAN_OPTIONS=detect_leaks=0 /tmp/control-expander-v10-test`. Test, gerçek zamanlama veya elektriksel performans ölçümü değildir.
 
 Birleşik işlemci devresi sırasında fiziksel pin eşlemesi düzeltildi: GPIO48 bacak36, GPIO47 bacak37. `pin-map.json` güncellendi; yazılım GPIO numaraları değişmedi.
 

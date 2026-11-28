@@ -1,7 +1,7 @@
 """Package the bounded motion binding review, preserving original source layout."""
 from pathlib import Path
 import hashlib,json,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-health-isolate';F=R/'firmware/stm32/RehberU575HealthIsolate';D=R/'release/firmware/stm32u575-health-isolate'
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-health-isolate';F=R/'firmware/stm32u575/RehberU575HealthIsolate';D=R/'release/firmware/stm32u575-health-isolate'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 # Reject outdated build/test evidence rather than packaging unreviewed changes.
 for name in ['target-build-check.json','read-test-check.json','native-check.json','source-review.json']:
@@ -15,9 +15,9 @@ for stage in ['stm32u575-health-adc','wrist-vitals/rail-sense','lis2dw12-fifo-dr
 files={p for p in F.rglob('*')if p.is_file()}|{p for p in D.iterdir()if p.is_file()}
 files|={p for p in O.rglob('*')if p.is_file()and p.name not in ['review-manifest.json','package-check.json']}
 files|={R/'firmware/health'/q for q in ['VitalReadingGate.h','Lis2dw12Fifo.h','MotionBusAccess.h','HealthRailMonitor.h','SingleHealthAdc.h']}
-files|={p for p in (R/'tests').glob('u575_health_isolate*test.cpp')}
-files|={R/'tests'/q for q in ['lis2dw12_fifo_test.cpp','u575_health_isolation_sequence_test.cpp','u575_health_isolate_regression_hooks.cpp','u575_nrf_host_fixture.h','u575_flash_fixture.h']}
-files|={p for p in (R/'tests/u575_lid_stubs').rglob('*')if p.is_file()}
+files|={p for p in (R/'tests/stm32u575').glob('u575_health_isolate*test.cpp')}
+files|={R/'tests/stm32u575'/q for q in ['lis2dw12_fifo_test.cpp','u575_health_isolation_sequence_test.cpp','u575_health_isolate_regression_hooks.cpp','u575_nrf_host_fixture.h','u575_flash_fixture.h']}
+files|={p for p in (R/'tests/stubs/u575_lid_stubs').rglob('*')if p.is_file()}
 files|={R/'hardware/v10/research/stm32u575-lid-capture/synthetic-uxga.jpg',R/'hardware/current-requirements.json'}
 files|={R/'scripts'/q for q in ['build_u575_health_isolate.py','test_u575_health_isolate.py','check_u575_health_isolate_native.py','package_u575_health_isolate.py']}
 b=json.loads((O/'target-build-check.json').read_text());t=json.loads((O/'read-test-check.json').read_text())

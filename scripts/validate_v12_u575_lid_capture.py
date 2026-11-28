@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-capture';F=R/'firmware/stm32/RehberU575LidCapture';D=R/'release/firmware/stm32u575-lid-capture'
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-capture';F=R/'firmware/stm32u575/RehberU575LidCapture';D=R/'release/firmware/stm32u575-lid-capture'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 parent=read(B/'servo-full310/validation.json');names=parent['prior_manifest_names']+['servo-full310'];prior={}
 for name in names:

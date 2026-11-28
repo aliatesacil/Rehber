@@ -23,13 +23,13 @@ Alıcının donanım yedekleme akımı 3,3 V'ta **tipik 28 µA**; bu ölçülmü
 
 ## Yazılım
 
-`firmware/RehberV10/GnssPower.h`, UART'ı ayırır, alıcı beslemesini kapatıp yeniden açar, en az 20 ms ve iki ardışık PG okumasından sonra UART arayüzünü etkinleştirir. Başlangıç zaman aşımı 200 ms; çalışma sırasındaki PG kontrol aralığı 50 ms'dir. Kapanırken önce UART izolasyonu uygulanır. Hata kilitlenir; otomatik yeniden başlatma döngüsü yoktur.
+`firmware/esp32/RehberV10/GnssPower.h`, UART'ı ayırır, alıcı beslemesini kapatıp yeniden açar, en az 20 ms ve iki ardışık PG okumasından sonra UART arayüzünü etkinleştirir. Başlangıç zaman aşımı 200 ms; çalışma sırasındaki PG kontrol aralığı 50 ms'dir. Kapanırken önce UART izolasyonu uygulanır. Hata kilitlenir; otomatik yeniden başlatma döngüsü yoktur.
 
 I²C arızasında fiziksel expander RESET kullanılır. **Bu, expander tarafından kontrol edilen diğer çevrebirimleri de kapatır.** Uygulama bu durumu tüm ilgili alt sistemlere bildirmeli ve onları yeniden başlatmalıdır. Bu modül GPS konfigürasyonu, UBX/NMEA çözümlemesi, rota kararı veya hedef ESP32 HAL'i değildir. `interfaceReady()` yalnız alıcıyla konuşmaya başlanabileceğini ifade eder.
 
 23 host senaryosu; komut/okuma hataları, zaman aşımı, PG kararsızlığı/kaybı, yeniden başlatma, kapanış, sayaç taşması ve gerçek expander adaptöründeki bit eşlemelerini kapsar. Değişen expander sürücüsünün 79 testi de yeniden çalıştırıldı. Gerçek kart ve UART dalga biçimleri test edilmedi.
 
-Hedef program artık `GnssReceiver` ve `Esp32GnssSerial` üzerinden UART1'i GPIO36/37'ye bağlar; 38400 baud ile UBX-NAV-PVT sorgular. `GnssPower` tek başına konum çözümleyici değildir; yeni katman checksum, kalite ve yaş kontrolünü ayrıca yapar. 40 parser/alıcı ve 16 UART adaptörü senaryosu geçti; ESP32-S3 binary'si üretildi. [Komutlar ve filtre sınırları](../../../firmware/RehberV10/TARGET.md#gnss-alımı-ve-konum-filtresi). Fiziksel alıcıyla test, sahada rota yönlendirmesi, anten ve RF doğrulaması hâlâ eksiktir.
+Hedef program artık `GnssReceiver` ve `Esp32GnssSerial` üzerinden UART1'i GPIO36/37'ye bağlar; 38400 baud ile UBX-NAV-PVT sorgular. `GnssPower` tek başına konum çözümleyici değildir; yeni katman checksum, kalite ve yaş kontrolünü ayrıca yapar. 40 parser/alıcı ve 16 UART adaptörü senaryosu geçti; ESP32-S3 binary'si üretildi. [Komutlar ve filtre sınırları](../../../firmware/esp32/RehberV10/TARGET.md#gnss-alımı-ve-konum-filtresi). Fiziksel alıcıyla test, sahada rota yönlendirmesi, anten ve RF doğrulaması hâlâ eksiktir.
 
 ## Anten ve mekanik durum
 
@@ -41,4 +41,4 @@ U301 için PCB'nin alt yüzünde (gövde koordinatlarıyla) 40,25 / 28,75 mm mer
 
 Kaynaklar: [u-blox veri sayfası R08](https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf), [u-blox entegrasyon kılavuzu R05](https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_IntegrationManual_UBX-21028173.pdf), [TI TXU0202](https://www.ti.com/lit/ds/symlink/txu0202.pdf), [TI TPS22992](https://www.ti.com/lit/ds/symlink/tps22992.pdf), [Epson FC-135](https://download.epsondevice.com/td/pdf/app/FC-135_en.pdf), [FXP611](https://www.taoglas.com/datasheets/FXP611.07.0092C.pdf), [FXP612](https://www.taoglas.com/datasheets/FXP612.07.0095A.pdf).
 
-GNSS hız/hareket yönü ve doğruluk alanları deneysel rota/titreşim oturumuna bağlandı. RAM/kalıcı NVS RBR2 yükleme, koridor ve yön denetimleri hedefte derlendi. [Rota sınırları](../../../firmware/RehberV10/TARGET.md#deneysel-rota-ve-titreşim-oturumu); gerçek anten/konum veya yürüyüş testi yapılmadı.
+GNSS hız/hareket yönü ve doğruluk alanları deneysel rota/titreşim oturumuna bağlandı. RAM/kalıcı NVS RBR2 yükleme, koridor ve yön denetimleri hedefte derlendi. [Rota sınırları](../../../firmware/esp32/RehberV10/TARGET.md#deneysel-rota-ve-titreşim-oturumu); gerçek anten/konum veya yürüyüş testi yapılmadı.

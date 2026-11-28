@@ -8,12 +8,12 @@ rows=[]
 with tempfile.TemporaryDirectory(prefix='rehber-memory-profile-') as tmp:
  for profile in [0,1]:
   binary=Path(tmp)/f'memory-{profile}'
-  subprocess.run(['g++','-std=c++17','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=address,undefined','-fno-omit-frame-pointer',f'-DREHBER_PICO1_N8R2={profile}','tests/board_memory_profile_v10_test.cpp','-o',str(binary)],cwd=ROOT,check=True)
+  subprocess.run(['g++','-std=c++17','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=address,undefined','-fno-omit-frame-pointer',f'-DREHBER_PICO1_N8R2={profile}','tests/app/board_memory_profile_v10_test.cpp','-o',str(binary)],cwd=ROOT,check=True)
   result=subprocess.run([str(binary)],cwd=ROOT,env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0'),capture_output=True,text=True,check=True)
   rows.append(dict(profile=profile,cases=12,output=result.stdout.strip()))
  for value in [-1,2,8]:
-  result=subprocess.run(['g++','-std=c++17','-I.','-x','c++','-fsyntax-only',f'-DREHBER_PICO1_N8R2={value}','-'],input='#include "firmware/RehberV10/BoardMemoryProfile.h"\n',cwd=ROOT,text=True,capture_output=True)
+  result=subprocess.run(['g++','-std=c++17','-I.','-x','c++','-fsyntax-only',f'-DREHBER_PICO1_N8R2={value}','-'],input='#include "firmware/esp32/RehberV10/BoardMemoryProfile.h"\n',cwd=ROOT,text=True,capture_output=True)
   assert result.returncode!=0 and 'static assertion failed' in result.stderr
-files=['firmware/RehberV10/BoardMemoryProfile.h','firmware/RehberV10/RehberV10.ino','tests/board_memory_profile_v10_test.cpp']
+files=['firmware/esp32/RehberV10/BoardMemoryProfile.h','firmware/esp32/RehberV10/RehberV10.ino','tests/app/board_memory_profile_v10_test.cpp']
 r=dict(scope='Host memory guard tests with ASan/UBSan; not physical flash/PSRAM detection',results=rows,invalid_compile_profiles_rejected=3,physical_test=False,source_sha256={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in files})
 (OUT/'memory-profile-check.json').write_text(json.dumps(r,indent=2)+'\n');print('24 memory guard cases and 3 invalid profile compile rejections PASS')

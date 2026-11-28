@@ -2,7 +2,7 @@
 
 Güncel gövde hedefi **47 × 41 × 9,85 mm**, tek asimetrik 24 mm kordon ve toka dahil **≤60 g**. Önceki 10,7 mm çalışma korunur. Bu aşama yazılım bileşenidir; tam sığma, ağırlık ve pil ömrü kanıtı değildir.
 
-Yeni [kaynak](../../../../firmware/stm32/RehberU575CameraDma/camera_dma_hardware.cpp), STM32U575'in SRAM3 bölgesinde 512 KiB görüntü belleği ve 16 sonlu GPDMA düğümü kullanır. Kamera çerçeve kesmesi aktarım başında açılır; kısa JPEG için bütün belleğin dolması beklenmez. Çerçeve sonunda FIFO boşalması, CAPTURE kapanması ve yazma adresinin kararlılığı denetlenir. DMA durdurma başarısızsa bellek tekrar kullanıma açılmaz. İptal, taşma ve zaman aşımında görüntü yayımlanmaz.
+Yeni [kaynak](../../../../firmware/stm32u575/RehberU575CameraDma/camera_dma_hardware.cpp), STM32U575'in SRAM3 bölgesinde 512 KiB görüntü belleği ve 16 sonlu GPDMA düğümü kullanır. Kamera çerçeve kesmesi aktarım başında açılır; kısa JPEG için bütün belleğin dolması beklenmez. Çerçeve sonunda FIFO boşalması, CAPTURE kapanması ve yazma adresinin kararlılığı denetlenir. DMA durdurma başarısızsa bellek tekrar kullanıma açılmaz. İptal, taşma ve zaman aşımında görüntü yayımlanmaz.
 
 JPEG kontrolü 1600 × 1200, üç bileşenli baseline yapıyı, tabloları ve SOI/EOI sınırlarını denetler. Piksel/entropy çözme, OCR doğruluğu veya gerçek kamera görüntüsü denetimi değildir. 512 KiB'ı dolduran çerçeve taşma olarak reddedilir. Süre sınırları prototip değerleridir: çekim 3 saniye, son aktarım boşaltma 20 ms; sensörle ölçülmedi.
 

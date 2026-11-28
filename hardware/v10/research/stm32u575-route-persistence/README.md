@@ -2,7 +2,7 @@
 
 Gövde hedefi **47 × 41 × 9,85 mm**, tek geniş asimetrik kordon ve toka dahil **≤60 g**. Bu aşama yeni bir harici bellek çipi gerektirmez. Önceki donanım/yazılım aşamaları korunur; tam fiziksel sığma ve ürün tamamlanması kanıtlanmadı.
 
-[Kaynak](../../../../firmware/stm32/RehberU575Persistent/main.cpp), [ARM ELF](../../../../release/firmware/stm32u575-route-persistence/rehber-u575-persistent.elf), [native denetim](persistence-native-check.json).
+[Kaynak](../../../../firmware/stm32u575/RehberU575Persistent/main.cpp), [ARM ELF](../../../../release/firmware/stm32u575-route-persistence/rehber-u575-persistent.elf), [native denetim](persistence-native-check.json).
 
 Gerçek Cortex-M33/hardfloat derleme: **78.296 bayt flash, 1.816 bayt başlangıç verisi, 4.848 bayt BSS**, 1.024 bayt sınırlandırılmış heap ve en az 3.072 bayt stack rezervi. ELF/HEX/BIN yüklenen flash verisi eşit; reset, C++ başlangıcı ve foreground servis girişleri denetlendi. Derleyici stack kullanım raporları yalnız yerel fonksiyon çerçevelerini ölçer; bütün çağrı zinciri/IRQ ve gerçek maksimum stack ölçümü açık.
 

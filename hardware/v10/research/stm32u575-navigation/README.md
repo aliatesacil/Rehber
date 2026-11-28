@@ -1,6 +1,6 @@
 # STM32U575 bağımsız GNSS, rota ve titreşim sürümü
 
-[Uygulama kaynağı](../../../../firmware/stm32/RehberU575Navigation/main.cpp), [gerçek ARM ELF](../../../../release/firmware/stm32u575-navigation/rehber-u575-navigation.elf), [ikili/test denetimi](navigation-native-check.json), [motor register denetimi](motor-register-check.json), [pin–ağ denetimi](pin-binding-check.json).
+[Uygulama kaynağı](../../../../firmware/stm32u575/RehberU575Navigation/main.cpp), [gerçek ARM ELF](../../../../release/firmware/stm32u575-navigation/rehber-u575-navigation.elf), [ikili/test denetimi](navigation-native-check.json), [motor register denetimi](motor-register-check.json), [pin–ağ denetimi](pin-binding-check.json).
 
 Hedef **47 × 41 × 9,85 mm**, tek geniş asimetrik kordon/toka dahil **≤60 g**. Bu yazılım portu tam fiziksel sığma/ağırlık/pil ömrü doğrulaması değildir. [Güncel KiCad](../stm32u575-neighbor-release/full-candidate/rehber-v11-u575-3v3.kicad_pro) 248 parça / ERC 0 / DRC 262 / 499 açık. [Yeni yerleşim deneyi](../stm32u575-packing-checkpoints/README.md) 16 çakışmalıdır ve geçersizdir; PCB'ye uygulanmadı.
 

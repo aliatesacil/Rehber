@@ -19,10 +19,10 @@ for file in read(O/'source-origins.json')['files']:
     assert sha(R/file['origin'])==file['origin_sha256'],file['origin']
     assert sha(R/file['variant'])==file['variant_sha256'],file['variant']
 files=[f for f in O.rglob('*') if f.is_file() and f.name!='validation.json']
-files+=list((R/'firmware/RehberV11CompactIO').iterdir())
-files+=[R/n for n in ['tests/nrf_compact_io_controller_test.cpp','tests/esp32_compact_io_test.cpp',
-    'tests/nrf_compact_io_sketch_test.cpp','tests/compact_io_idle_scenarios.h',
-    'tests/compact_io_stubs/NrfFake.h','tests/compact_io_stubs/Esp32NrfBoard.h',
+files+=list((R/'firmware/esp32/RehberV11CompactIO').iterdir())
+files+=[R/n for n in ['tests/nrf/nrf_compact_io_controller_test.cpp','tests/esp32/esp32_compact_io_test.cpp',
+    'tests/nrf/nrf_compact_io_sketch_test.cpp','tests/app/compact_io_idle_scenarios.h',
+    'tests/stubs/compact_io_stubs/NrfFake.h','tests/stubs/compact_io_stubs/Esp32NrfBoard.h',
     'scripts/build_v11_compact_io_firmware.py','scripts/check_v11_compact_io_firmware.py',
     'scripts/package_v11_compact_io_firmware.py','scripts/check_v11_compact_io_firmware_package.py']]
 files+=[Path(__file__)]+[B/name/'validation.json' for name in names]

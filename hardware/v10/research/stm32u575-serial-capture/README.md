@@ -1,6 +1,6 @@
 # STM32: güç/poz kapılı seri çekim oturumu — 27 Ekim 2026
 
-`firmware/stm32/RehberU575SerialCapture` gerçek GPIO/ADC güç denetimi ile UART byte backend'ini `HostCaptureSession` üzerinden birleştirir. **96 dosya:91 parent dosyası aynı,3 değişik,2 yeni.** Batarya,servo ve kapalı kamera ana gövdede;47×41×9,85mm ve kordon/toka dahil≤60g gereksinimleri korunur. Önceki firmware/KiCad/mekanik kaynakları değiştirilmez.
+`firmware/stm32u575/RehberU575SerialCapture` gerçek GPIO/ADC güç denetimi ile UART byte backend'ini `HostCaptureSession` üzerinden birleştirir. **96 dosya:91 parent dosyası aynı,3 değişik,2 yeni.** Batarya,servo ve kapalı kamera ana gövdede;47×41×9,85mm ve kordon/toka dahil≤60g gereksinimleri korunur. Önceki firmware/KiCad/mekanik kaynakları değiştirilmez.
 
 ## Yeni bağlantı
 

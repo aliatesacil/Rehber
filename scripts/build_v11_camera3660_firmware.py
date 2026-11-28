@@ -7,7 +7,7 @@ args=argparse.Namespace(audio_wlp=True)
 variant='pico1-wlp-ov3660-experimental'
 REPORTS=ROOT/('hardware/v10/research/'+'camera3660-coherent-candidate'+'/firmware/reports');REPORTS.mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'release/firmware'/variant;OUT.mkdir(parents=True,exist_ok=True)
-BUILD=ROOT/'.tools'/('build-'+variant);SKETCH=ROOT/'firmware/RehberV10'
+BUILD=ROOT/'.tools'/('build-'+variant);SKETCH=ROOT/'firmware/esp32/RehberV10'
 assert not (SKETCH/'ConfigPrivate.h').exists(),'A public candidate build must not contain private configuration'
 cli=Path(os.environ.get('REHBER_ARDUINO_CLI',str(ROOT/'.tools/arduino-cli')))
 config=Path(os.environ.get('REHBER_ARDUINO_CONFIG',str(ROOT/'.tools/esp32.yaml')))

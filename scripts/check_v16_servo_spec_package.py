@@ -17,7 +17,7 @@ with zipfile.ZipFile(p)as z:
  assert z.testzip()is None and len(z.namelist())==len(set(z.namelist()))
  for n in z.namelist():assert z.read(n)==(R/n).read_bytes(),n
  assert 'mechanical/v16-servo-spec/rehber_servo_spec.scad'in z.namelist()
- assert 'firmware/stm32/RehberU575Servo333/LidPwmBounds.h' in z.namelist()
+ assert 'firmware/stm32u575/RehberU575Servo333/LidPwmBounds.h' in z.namelist()
  assert 'release/firmware/stm32u575-servo333/rehber-u575-servo333.elf' in z.namelist()
  count=len(z.namelist())
 (O/'package-check.json').write_text(json.dumps(dict(status='PASS',archives=records,focused_package_sha256=sha(p),focused_package_files=count,carrier_333Hz_profile_supported=True,test_scenarios=2374,current_native_full_parts=310,full_fit=False,budget_g=57.2,actual_mass_g=None,physical_test=False,goal_complete=False),indent=2)+'\n');print('Focused servoheight/PWM package PASS',count,'files;fullgoal incomplete.',flush=True)

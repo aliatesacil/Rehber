@@ -22,9 +22,9 @@ profiles=[]
 for path in paths:
     d=read(path);assert d['passed'] and not d['private_config_present']
     key='sha256'
-    assert d[key]['firmware/RehberV10/Esp32Haptic.h']==sha(R/'firmware/RehberV10/Esp32Haptic.h')
+    assert d[key]['firmware/esp32/RehberV10/Esp32Haptic.h']==sha(R/'firmware/esp32/RehberV10/Esp32Haptic.h')
     for name,digest in d[key].items():
-        if name.startswith('release/firmware/') or name.startswith('firmware/RehberV10/'):
+        if name.startswith('release/firmware/') or name.startswith('firmware/esp32/RehberV10/'):
             assert sha(R/name)==digest,name
     log=(path.parent/'target-build.log').read_text()
     flash=int(re.search(r'Sketch uses (\d+) bytes',log).group(1))

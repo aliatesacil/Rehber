@@ -1,14 +1,14 @@
 """Actual park core, adapter and shared transport; device/HAL effects mocked."""
 from pathlib import Path
 import subprocess,os,json,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-park';F=R/'firmware/stm32/RehberU575InputPark';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-park';F=R/'firmware/stm32u575/RehberU575InputPark';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 names=['u575_input_park_test','u575_input_park_transport_test','u575_input_park_boot_test']
-files={Path(__file__)}|{p for p in F.iterdir()if p.is_file()}|{R/'tests'/(n+'.cpp')for n in names}|{p for p in (R/'tests/u575_input_park_stubs').rglob('*')if p.is_file()}
+files={Path(__file__)}|{p for p in F.iterdir()if p.is_file()}|{R/'tests/stm32u575'/(n+'.cpp')for n in names}|{p for p in (R/'tests/stubs/u575_input_park_stubs').rglob('*')if p.is_file()}
 files|={R/'firmware/health'/n for n in ['VitalReadingGate.h','MotionBusAccess.h','Lis2dw12Fifo.h','HealthRailMonitor.h','SingleHealthAdc.h','LogicPowerSequence.h']}
 initial={str(p.relative_to(R)):sha(p)for p in files};rows=[]
 for name in names:
  out=Path('/tmp')/('rehber-'+name)
- p=subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-I'+str(R/'tests/u575_input_park_stubs'),str(R/'tests'/(name+'.cpp')),'-o',str(out)],capture_output=True,text=True)
+ p=subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-I'+str(R/'tests/stubs/u575_input_park_stubs'),str(R/'tests/stm32u575'/(name+'.cpp')),'-o',str(out)],capture_output=True,text=True)
  (O/(name+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,p.stderr)
  p=subprocess.run([str(out)],env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},capture_output=True,text=True);(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,p.stderr)
  row=json.loads(p.stdout);rows.append({'test':name,**row});print(name,p.stdout.strip(),flush=True)

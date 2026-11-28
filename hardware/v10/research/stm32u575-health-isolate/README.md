@@ -1,6 +1,6 @@
 # Sağlık devresinin güç sahibine bağlı GPIO izolasyonu
 
-[Yeni firmware hedefi](../../../../firmware/stm32/RehberU575HealthIsolate/VitalsHardware.cpp), sağlık PRE kullanımını edinmeden veya bırakmadan önce yalnız LED kapatmak yerine bütün sağlık kontrol pinleri için kapanış isteği uygular. Bu, besleme sıralamasının gerekli bir parçasıdır; **ADC ile doğrulanmış tam açılış/deşarj akışı ve gerçek sağlık ölçümü hâlâ yoktur.** [Önceki ADC hedefi](../stm32u575-health-adc/README.md), güncel KiCad ve mekanik aşamalar korunur.
+[Yeni firmware hedefi](../../../../firmware/stm32u575/RehberU575HealthIsolate/VitalsHardware.cpp), sağlık PRE kullanımını edinmeden veya bırakmadan önce yalnız LED kapatmak yerine bütün sağlık kontrol pinleri için kapanış isteği uygular. Bu, besleme sıralamasının gerekli bir parçasıdır; **ADC ile doğrulanmış tam açılış/deşarj akışı ve gerçek sağlık ölçümü hâlâ yoktur.** [Önceki ADC hedefi](../stm32u575-health-adc/README.md), güncel KiCad ve mekanik aşamalar korunur.
 
 TI'nin [TXS0102 RevL bölüm8.3](https://www.ti.com/lit/ds/symlink/txs0102.pdf) ve [TCA9406 RevG bölüm10](https://www.ti.com/lit/ds/symlink/tca9406.pdf) güç önerileri OE düşükken arayüzlerin yüksek empedans isteğinde olduğunu, açılışta beslemeler kararlı olmadan etkinleştirilmemesi gerektiğini belirtir. Güncel netlistte PE9/K8 iki çeviricinin ortak OE girişini sürer. MCU pad geri okuması çevirici pinini, dış bağlantıyı veya fiziksel yüksek empedansı ölçmez.
 
@@ -20,7 +20,7 @@ Reset bırakma pininin LOW olması, filtrelenmiş hub RSTN pininin fiziksel olar
 
 ## Doğrulama ve sınırları
 
-[Yeni izolasyon testi](../../../../tests/u575_health_isolation_sequence_test.cpp) gerçek VitalsHardware.cpp ve gerçek NrfBoardController'ı çalıştırır.45 senaryo/1640 denetim:16 ilk çıkış kombinasyonu; LED/OE/reset/logic için yazı/pad/mod/pull/tip hataları; MFIO ayar hatası; MFIO ayarı sırasında ön koşul bozulması; clock/ISR reddi; komşu pinlerin korunması; ilk GPIO yazısından önce eski ölçümün geçersizliği; OE hatasında gerçek controller'ın Held/PRE koruması ve iyileşme; modemle ortak sahiplik. HAL/GPIO/I²C/rail etkileri taklittir. GPIO fonksiyonu, fiziksel sensör veya besleme ölçümü yerine geçmez.
+[Yeni izolasyon testi](../../../../tests/stm32u575/u575_health_isolation_sequence_test.cpp) gerçek VitalsHardware.cpp ve gerçek NrfBoardController'ı çalıştırır.45 senaryo/1640 denetim:16 ilk çıkış kombinasyonu; LED/OE/reset/logic için yazı/pad/mod/pull/tip hataları; MFIO ayar hatası; MFIO ayarı sırasında ön koşul bozulması; clock/ISR reddi; komşu pinlerin korunması; ilk GPIO yazısından önce eski ölçümün geçersizliği; OE hatasında gerçek controller'ın Held/PRE koruması ve iyileşme; modemle ortak sahiplik. HAL/GPIO/I²C/rail etkileri taklittir. GPIO fonksiyonu, fiziksel sensör veya besleme ölçümü yerine geçmez.
 
 [Toplam host raporu](read-test-check.json):71328 taklit senaryo/kombinasyon ve1477628 denetim.65.536 kayıt/değer ve2.048 kayıt/uzunluk taraması toplamın içindedir; fiziksel test sayısı değildir.50 gerçek GPIO/başlangıç kaynak senaryosu,400 ADC senaryosu ve önceki kamera/servo/navigasyon/ortak PRE/FIFO regresyonları da geçer. ASan/UBSan kullanılır; ptrace ortamında LSan kapalıdır. Eski uygulama regresyonları hardware hook'larını taklit eder; gerçek GPIO ile PRE controller birleşimi yeni45 senaryoda ayrıca çalışır.
 

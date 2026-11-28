@@ -6,9 +6,9 @@ Güncel mekanik hedef 47 × 41 × 9,85 mm, kordon/toka dahil en çok 60 g'dır.
 Tam yerleşim/yollar, kamera kablosu, anten, gerçek kütle ve pil ömrü açık kalır.
 
 İki gerçek hedef derlendi:
-- ESP32-S3: firmware/RehberV11Navigation; yeni güç denetleyicisi, model sorgusu,
+- ESP32-S3: firmware/esp32/RehberV11Navigation; yeni güç denetleyicisi, model sorgusu,
   RPOS2 GPS istemcisi, eski doğrulanmış RBR2 rota/NVS biçimi ve titreşim motoru.
-- nRF9151: firmware/nordic/RehberNrf91Nav; önceki kartın aynı UART0/COEX0
+- nRF9151: firmware/nrf91/RehberNrf91Nav; önceki kartın aynı UART0/COEX0
   tanımı, gerçek GNSS PVT okuması, genişletilmiş konum yanıtı ve TF-M.
 Önceki sade ESP32 ve Nordic devreye alma uygulamaları değişmeden korunmuştur.
 Bu yeni iki görüntü birlikte kullanılmalıdır; eski Nordic uygulaması RPOS2

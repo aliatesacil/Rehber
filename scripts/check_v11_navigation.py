@@ -28,9 +28,9 @@ assert d['U901']['pins']['52']=='GNSS_LNA_EN'
 # Native application header asserts compile against the real SDK in the ARM build.
 tests=[]
 commands=[
- ('nrf_position_client_test','c++','c++17',['firmware/RehberV11Navigation','firmware/RehberV11','firmware/RehberV10','firmware/protocol'],['tests/nrf_position_client_test.cpp']),
- ('nrf91_nav_application_test','cc','c11',['tests/nrf91_nav_stubs','tests/nrf91_stubs','firmware/nordic/RehberNrf91/src','firmware/protocol'],['tests/nrf91_nav_application_test.c','firmware/nordic/RehberNrf91/src/protocol.c']),
- ('nrf_navigation_sketch_test','c++','c++17',['tests/navigation_sketch_stubs','tests/nrf_esp32_stubs','tests/esp32_stubs','firmware/RehberV11','firmware/RehberV10','firmware/protocol'],['tests/nrf_navigation_sketch_test.cpp'])]
+ ('nrf_position_client_test','c++','c++17',['firmware/esp32/RehberV11Navigation','firmware/esp32/RehberV11','firmware/esp32/RehberV10','firmware/protocol'],['tests/nrf/nrf_position_client_test.cpp']),
+ ('nrf91_nav_application_test','cc','c11',['tests/stubs/nrf91_nav_stubs','tests/stubs/nrf91_stubs','firmware/nrf91/RehberNrf91/src','firmware/protocol'],['tests/nrf/nrf91_nav_application_test.c','firmware/nrf91/RehberNrf91/src/protocol.c']),
+ ('nrf_navigation_sketch_test','c++','c++17',['tests/stubs/navigation_sketch_stubs','tests/stubs/nrf_esp32_stubs','tests/stubs/esp32_stubs','firmware/esp32/RehberV11','firmware/esp32/RehberV10','firmware/protocol'],['tests/nrf/nrf_navigation_sketch_test.cpp'])]
 for name,compiler,std,includes,sources in commands:
  out=Path('/tmp')/('rehber-'+name)
  cmd=[compiler,'-std='+std,'-Wall','-Wextra','-Werror','-g','-O1','-fsanitize=address,undefined','-fno-omit-frame-pointer']
@@ -42,7 +42,7 @@ for name,compiler,std,includes,sources in commands:
 # Route upload markers must remain identical to the existing Android implementation.
 java=next((R/'apps/android').rglob('UsbRouteTransfer.java'));android=java.read_text()
 for marker in ['REHBER-V10-ROUTE/1','READY-V10-FLASH1','OK-V10-FLASH1']:
- assert marker in android and marker in (R/'firmware/RehberV11Navigation/RehberV11Navigation.ino').read_text()
+ assert marker in android and marker in (R/'firmware/esp32/RehberV11Navigation/RehberV11Navigation.ino').read_text()
 result=dict(status='PASS',paired_native_targets_built=True,shared_C_Cpp_wire='RPOS2 + correlated request id + CRC32/ISO-HDLC',
  native_GPIO_net_bindings=bindings,compiled_Nordic_pins_checked=True,COEX0_net_checked=True,tests=tests,
  prior_unique_hashed_files_preserved=len(prior),prior_sha256=prior,Android_markers_match=True,

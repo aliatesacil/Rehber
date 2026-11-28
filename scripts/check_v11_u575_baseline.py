@@ -2,7 +2,7 @@
 """Independent native ARM ELF/HEX/BIN and real-source host test checks."""
 from pathlib import Path
 import hashlib,json,struct,subprocess,os,re
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-firmware-baseline';F=R/'firmware/stm32/RehberU575Baseline';D=R/'release/firmware/stm32u575-baseline';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-firmware-baseline';F=R/'firmware/stm32u575/RehberU575Baseline';D=R/'release/firmware/stm32u575-baseline';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 b=read(O/'target-build-check.json');pins=read(O/'pin-binding-check.json')
 for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
 assert pins['normal_GPIO_bindings']==38 and len(pins['pins'])==39 and pins['hardware_NRST_not_GPIO']
@@ -33,10 +33,10 @@ for row in (D/'rehber-u575-baseline.hex').read_text().splitlines():
  elif kind==5:assert int.from_bytes(z[4:-1],'big')==entry
  else:raise AssertionError(kind)
 assert hexbytes==flash
-cmd=['cc','-std=c11','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined','-I'+str(R/'tests/u575_baseline_stubs'),'-I'+str(F),str(R/'tests/u575_baseline_test.c'),str(F/'clock_setup.c'),str(F/'board_init.c'),'-o','/tmp/rehber-u575-baseline-test']
+cmd=['cc','-std=c11','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined','-I'+str(R/'tests/stubs/u575_baseline_stubs'),'-I'+str(F),str(R/'tests/stm32u575/u575_baseline_test.c'),str(F/'clock_setup.c'),str(F/'board_init.c'),'-o','/tmp/rehber-u575-baseline-test']
 subprocess.run(cmd,check=True);env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0');r=subprocess.run(['/tmp/rehber-u575-baseline-test'],env=env,capture_output=True,text=True);assert r.returncode==0,(r.stdout,r.stderr)
 (O/'host-tests.log').write_text(r.stdout+r.stderr);assert 'PASS:6 clock/fault cases,13 startup/readback cases' in r.stdout
-files=[Path(__file__),O/'target-build-check.json',O/'pin-binding-check.json',O/'host-tests.log',O/'symbols.txt',O/'elf.txt',R/'tests/u575_baseline_test.c',R/'tests/u575_baseline_stubs/stm32u5xx_hal.h',*sorted(F.iterdir()),*sorted(D.iterdir())]
+files=[Path(__file__),O/'target-build-check.json',O/'pin-binding-check.json',O/'host-tests.log',O/'symbols.txt',O/'elf.txt',R/'tests/stm32u575/u575_baseline_test.c',R/'tests/stubs/u575_baseline_stubs/stm32u5xx_hal.h',*sorted(F.iterdir()),*sorted(D.iterdir())]
 d=dict(status='NATIVE_ARM_BASELINE_AND_REAL_SOURCE_HOST_FAULT_CHECKS_PASS',machine='EM_ARM',hard_float=True,entry=hex(entry),initial_stack_pointer=hex(sp),flash_binary_bytes=len(raw),ELF_HEX_BIN_flash_bytes_equal=True,
  initialized_data_bytes=syms['_edata']-syms['_sdata'],zeroed_BSS_bytes=syms['_ebss']-syms['_sbss'],linker_heap_stack_reserve_bytes=4096,SRAM1_budget_bytes=192*1024,
  functional_pin_nets_matched=39,ordinary_GPIO_bindings=38,clock_fault_scenarios=6,startup_readback_scenarios=13,host_sanitizers='ASan/UBSan;LeakSanitizer disabled because ptrace sandbox, no heap allocations in these tests',

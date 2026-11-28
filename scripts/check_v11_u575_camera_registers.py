@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import hashlib,json,struct,subprocess,re,xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-camera-dma';F=R/'firmware/stm32/RehberU575CameraDma';S=B/'stm32u575-firmware-baseline/sources';T=Path('/tmp/rehber-stm32-arm/bin');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-camera-dma';F=R/'firmware/stm32u575/RehberU575CameraDma';S=B/'stm32u575-firmware-baseline/sources';T=Path('/tmp/rehber-stm32-arm/bin');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 names=['SRAM3_BASE','SRAM3_SIZE','GPDMA1_REQUEST_DCMI_PSSI','GPDMA1_Channel0_IRQn','DCMI_PSSI_IRQn','DMA_CCR_EN','DCMI_SR_FNE','DCMI_CR_CAPTURE','DCMI_CR_ENABLE','DCMI_CR_CM','DCMI_IER_FRAME_IE','DCMI_ICR_FRAME_ISC','DCMI_MIS_FRAME_MIS','DCMI_RIS_OVR_RIS','DCMI_RIS_ERR_RIS','DMA_SRC_DATAWIDTH_WORD','DMA_DEST_DATAWIDTH_WORD','DMA_BREQ_SINGLE_BURST','DMA_TCEM_LAST_LL_ITEM_TRANSFER','DMA_NODE_MAX_SIZE']
 # Node size is taken directly from the ABI, not a guessed wrapper constant.
 names=names[:-1];source=O/'camera-register-contract.c';source.write_text('#include <stddef.h>\n#include "stm32u5xx_hal.h"\nconst uint32_t camera_contract[] __attribute__((section(".camera_contract"),used))={'+','.join(names)+',sizeof(DMA_NodeTypeDef),offsetof(DCMI_TypeDef,DR),offsetof(DMA_Channel_TypeDef,CDAR)};\n')

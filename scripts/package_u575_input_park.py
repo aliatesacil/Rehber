@@ -1,7 +1,7 @@
 """Freeze the boot sensor-sleep binding and its standalone host tests."""
 from pathlib import Path
 import hashlib,json,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-park';F=R/'firmware/stm32/RehberU575InputPark';D=R/'release/firmware/stm32u575-input-park';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-park';F=R/'firmware/stm32u575/RehberU575InputPark';D=R/'release/firmware/stm32u575-input-park';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not(O/'review-manifest.json').exists(),'Frozen stage: create a new revision'
 mutable={'README.md','hardware/current-requirements.json','release/v10/completion-audit.json'};parents=[]
 for name in ['stm32u575-clutch-feedback','slider-feedback-circuit']:

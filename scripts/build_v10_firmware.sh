@@ -13,105 +13,105 @@ rm -f hardware/v10/electrical/reports/target-build.json
 task_hal_test=$(mktemp /tmp/rehber-esp32-hal.XXXXXX)
 trap 'rm -f "$task_hal_test"' EXIT
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_bringup_hal_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_bringup_hal_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/target-hal-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/camera_capture_v10_test.cpp firmware/RehberV10/CameraSccb.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/media/camera_capture_v10_test.cpp firmware/esp32/RehberV10/CameraSccb.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/capture-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/gnss_receiver_v10_test.cpp -o "$task_hal_test"
+  tests/app/gnss_receiver_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/gnss-receiver-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/session_utc_clock_v10_test.cpp -o "$task_hal_test"
+  tests/app/session_utc_clock_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/session-utc-clock-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/gnss_utc_v10_test.cpp -o "$task_hal_test"
+  tests/app/gnss_utc_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/gnss-utc-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_gnss_hal_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_gnss_hal_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/gnss-uart-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/route_guidance_v10_test.cpp -o "$task_hal_test"
+  tests/app/route_guidance_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/route-guidance-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_haptic_hal_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_haptic_hal_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/haptic-gpio-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/route_storage_v10_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/app/route_storage_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/route-storage-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/cellular_settings_v10_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/nrf/cellular_settings_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/cellular-settings-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_modem_power_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_modem_power_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-adc-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_modem_uart_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_modem_uart_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-uart-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/modem_probe_v10_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/app/modem_probe_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-probe-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/modem_power_v10_test.cpp -o "$task_hal_test"
+  tests/app/modem_power_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem_power-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/modem_lifecycle_v10_test.cpp -o "$task_hal_test"
+  tests/app/modem_lifecycle_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem_lifecycle-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/modem_network_v10_test.cpp -o "$task_hal_test"
+  tests/app/modem_network_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-network-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/modem_pdp_v10_test.cpp -o "$task_hal_test"
+  tests/app/modem_pdp_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-pdp-test.txt
-python3 tests/prepare_ocr_ca_test.py > hardware/v10/electrical/reports/ca-prepare-python-test.txt 2>&1
+python3 tests/app/prepare_ocr_ca_test.py > hardware/v10/electrical/reports/ca-prepare-python-test.txt 2>&1
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/modem_ca_store_v10_test.cpp -o "$task_hal_test"
+  tests/app/modem_ca_store_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/modem-ca-store-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/cellular_ocr_v10_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/nrf/cellular_ocr_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/cellular-ocr-test.txt
-python3 tests/route_upload_test.py > hardware/v10/electrical/reports/route-upload-python.txt 2>&1
+python3 tests/app/route_upload_test.py > hardware/v10/electrical/reports/route-upload-python.txt 2>&1
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/esp32_audio_i2s_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/esp32/esp32_audio_i2s_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/audio-i2s-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/audio_preview_v10_test.cpp -o "$task_hal_test"
+  tests/media/audio_preview_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/audio-preview-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/audio_speech_v10_test.cpp -o "$task_hal_test"
+  tests/media/audio_speech_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/audio-speech-target-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/mp3_speech_v10_test.cpp -o "$task_hal_test"
+  tests/media/mp3_speech_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/mp3-speech-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  -Itests/esp32_stubs tests/ocr_audio_response_v10_test.cpp -o "$task_hal_test"
+  -Itests/stubs/esp32_stubs tests/app/ocr_audio_response_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/ocr-response-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/read_voice_v10_test.cpp -o "$task_hal_test"
+  tests/media/read_voice_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/read-voice-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/read_session_v10_test.cpp -o "$task_hal_test"
+  tests/media/read_session_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/read-session-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/read_aim_v10_test.cpp -o "$task_hal_test"
+  tests/media/read_aim_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/read-aim-test.txt
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer \
-  tests/haptic_cues_v10_test.cpp -o "$task_hal_test"
+  tests/media/haptic_cues_v10_test.cpp -o "$task_hal_test"
 ASAN_OPTIONS=detect_leaks=0 "$task_hal_test" > hardware/v10/electrical/reports/read-haptic-test.txt
 bash scripts/check_v10_mp3_host.sh
 "$task_cli" compile --config-file "$task_config" --fqbn "$task_fqbn" \
-  --warnings all --build-path .tools/build-v10 --output-dir release/firmware/v10 firmware/RehberV10 \
+  --warnings all --build-path .tools/build-v10 --output-dir release/firmware/v10 firmware/esp32/RehberV10 \
   > hardware/v10/electrical/reports/target-build.log 2>&1
 python3 scripts/check_v10_route_partition.py
 python3 - <<'PY'
 import hashlib,json,re
 from pathlib import Path
 root=Path('.')
-files=[p for p in Path('firmware/RehberV10').iterdir() if p.suffix in ('.h','.cpp','.ino','.csv')]
-files+=list(Path('firmware/RehberV10/read-notices').glob('*'))
+files=[p for p in Path('firmware/esp32/RehberV10').iterdir() if p.suffix in ('.h','.cpp','.ino','.csv')]
+files+=list(Path('firmware/esp32/RehberV10/read-notices').glob('*'))
 binaries=list(Path('release/firmware/v10').glob('*.bin'))
 assert binaries
-for clip in Path('firmware/RehberV10/read-notices').glob('*.mp3'):
+for clip in Path('firmware/esp32/RehberV10/read-notices').glob('*.mp3'):
  assert clip.read_bytes() in Path('release/firmware/v10/RehberV10.ino.bin').read_bytes(),clip
 linkmap=Path('release/firmware/v10/RehberV10.ino.map').read_text()
 assert 'sccb-ng.c.obj' not in linkmap and 'sccb.c.obj' not in linkmap
@@ -121,7 +121,7 @@ assert b'GNSS UTC epochMs=' in Path('release/firmware/v10/RehberV10.ino.bin').re
 assert 'Esp32ModemPowerIo' in linkmap and 'Esp32ModemUart' in linkmap
 assert 'adc_cali_create_scheme_curve_fitting' in linkmap and 'modemProbe' in linkmap and 'modemNetwork' in linkmap
 assert 'nvs_open_from_partition' in linkmap and 'Esp32RouteStorage' in linkmap
-assert Path('.tools/build-v10/partitions.csv').read_bytes()==Path('firmware/RehberV10/partitions.csv').read_bytes()
+assert Path('.tools/build-v10/partitions.csv').read_bytes()==Path('firmware/esp32/RehberV10/partitions.csv').read_bytes()
 assert 'RouteGuidance' in linkmap and 'Esp32HapticIo' in linkmap
 assert 'Esp32AudioI2s' in linkmap and 'i2s_channel_init_std_mode' in linkmap and 'i2s_channel_write' in linkmap
 assert 'MP3Decode' in linkmap and 'HelixSpeechDecoder' in linkmap and 'mp3Speech' in linkmap
@@ -139,8 +139,8 @@ d=dict(passed=True,scope='ESP32-S3 build/link only; no flashing or physical exec
  ocr_response_scope='bounded HTTP receiver and PSRAM ownership compiled; native modem TLS/JPEG commissioning upload linked; local w example separate; no physical TLS/OCR',
  read_session_scenarios=int(re.match(r'\d+',Path('hardware/v10/electrical/reports/read-session-test.txt').read_text()).group()),
  read_session_scope='two physical READ gestures with completed offline aim prompt and bounded aim wait before capture; clock headroom rechecked; camera/modem/PDP/TLS/speech controller and Turkish notices linked; simulated stages, no physical operation',
- offline_READ_notices=len(json.loads(Path('firmware/RehberV10/read-notices/manifest.json').read_text())['clips']),
- offline_READ_notice_bytes=sum(p.stat().st_size for p in Path('firmware/RehberV10/read-notices').glob('*.mp3')),notice_assets_validated_against_embedded_bytes=True,
+ offline_READ_notices=len(json.loads(Path('firmware/esp32/RehberV10/read-notices/manifest.json').read_text())['clips']),
+ offline_READ_notice_bytes=sum(p.stat().st_size for p in Path('firmware/esp32/RehberV10/read-notices').glob('*.mp3')),notice_assets_validated_against_embedded_bytes=True,
  read_voice_scenarios=int(re.match(r'\d+',Path('hardware/v10/electrical/reports/read-voice-test.txt').read_text()).group()),
  read_voice_Helix_and_FFmpeg_comparison=True,
  read_aim_scenarios=int(re.match(r"\d+",Path("hardware/v10/electrical/reports/read-aim-test.txt").read_text()).group()),
@@ -157,7 +157,7 @@ d=dict(passed=True,scope='ESP32-S3 build/link only; no flashing or physical exec
  modem_adc_scenarios=int(re.match(r'\d+',Path('hardware/v10/electrical/reports/modem-adc-test.txt').read_text()).group()),
  modem_uart_scenarios=int(re.match(r'\d+',Path('hardware/v10/electrical/reports/modem-uart-test.txt').read_text()).group()),
  modem_probe_scenarios=int(re.match(r'\d+',Path('hardware/v10/electrical/reports/modem-probe-test.txt').read_text()).group()),
- private_config_present=Path('firmware/RehberV10/ConfigPrivate.h').exists(),
+ private_config_present=Path('firmware/esp32/RehberV10/ConfigPrivate.h').exists(),
  camera_scope='async UXGA JPEG capture and bounded SCCB bridge compiled; physical capture not tested',complete_firmware=False,
  camera_SCCB_vendor_object_excluded=True,gnss_UART_adapter_linked=True,route_haptic_linked=True,
  gnss_scope='UART1 38400/NAV-PVT position/UTC, bounded session holdover, RTC write/readback before TLS compiled; no physical test',

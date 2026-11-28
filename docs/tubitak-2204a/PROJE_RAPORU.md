@@ -190,7 +190,7 @@ Projenin `v38` sürümünden `v82` sürümüne ve iki turlu hata giderme aşamas
 | **Python Sözdizimi (`py_compile`)** | Tüm `.py` dosyaları | **1.407** | **0** | 0 | Tam sözdizimi sağlamlığı |
 | **Python Servis ve Rota Testleri** | `route_upload_test` (8), `prepare_ocr_ca_test` (4), `service_test` (11) | **23** | **0** | 0 | `UnicodeDecodeError` → `503 engine` testi eklendi |
 | **Python Yerleşim Kural Testleri** | `tests/placement/*.py` | **12** | **0** | **1** (`fine_pitch_rules.py`) | `pcbnew` modülü `/tmp` temizliği sonrası eksik |
-| **Android Gradle Build, Test ve Lint** | `apps/apps/android/{app,u575-private}` (dondurulmuş `android*/` hariç) | **47** birim test (23 + 24) | **0** | 0 | Lint: her iki modülde **11 uyarı** (`9 × SetTextI18n` + `2 × GradleDependency`, `0` hata) |
+| **Android Gradle Build, Test ve Lint** | `apps/android/{app,u575-private}` (dondurulmuş `android*/` hariç) | **47** birim test (23 + 24) | **0** | 0 | Lint: her iki modülde **11 uyarı** (`9 × SetTextI18n` + `2 × GradleDependency`, `0` hata) |
 | **3B Mekanik STL & Dilimleme** | `mechanical/v82-poc-dilimlenmis/stl/*.stl` | **12** STL + **11+1** G-code | **0** | 0 | `poc82-deck.stl` kiralitesi (`0,0 mm` hata), `poc82-adasup.stl` taşıyıcısı ve `200×200` etek sığması (`X:14,77–185,23`) doğrulandı |
 | **BOM XLSX Formül ve PDF Bütünlüğü** | `REHBER-PoC-malzeme-listesi.xlsx` / `.pdf` | **126** formül / **59/59** URI | **0** | 0 | 23 Kasım 2026 canlı stok doğrulaması (0 formül hatası, 16 sayfa PDF) |
 | **Kanıt JSON SHA-256 Takibi** | Değişen 117 kaynak dosyanın etkilediği `hardware/` ve `release/` raporları | — | **136** güncelliğini yitirmiş JSON | ARM/ESP32/NCS SDK araçları eksik | **89 STM32** + **47 STM32-dışı** kanıt dosyası yeniden üretilmeyi bekliyor |
@@ -261,7 +261,7 @@ Gelecek geliştirme fazları için somut öncelikler Tablo 7'de sırasıyla plan
 | **1** | `arm-none-eabi`, ESP32, NCS SDK ve `pcbnew` ortamını kurup tüm `check_v11_*` / `check_u575_*` doğrulamalarıyla **136** kanıt JSON'unu yenilemek | `scripts/`, `release/firmware/` | Yamalı kaynak kod ile ELF/BIN/HEX kanıt izlenebilirliğinin yeniden sağlanması |
 | **2** | Düzeltilmiş STL'lerle deneme tablası (`poc82-fit-test.stl`) ve tek tabla baskısını almak, SG90'ı `5 V` mini step-up üzerinden yükte ölçmek | `mechanical/v82-poc-dilimlenmis/` | Kumpasla mekanik oturma, anahtar L-geçişi, FPC hareket payı ve 5 V tork teyidi |
 | **3** | `build_v64_host.py` içindeki `U2` pin 29 `VIO`, `U6` TMC2300, push-pull seviye marjı ve 247 neti tamamlamak | `scripts/build_v64_host.py` | Fab-hazır KiCad v64 PCB çıktısı (`pcbnew` DRC = 0) |
-| **4** | `RehberV11*` taslaklarındaki `K` yanıtını `RC_CA_MAX=3584` ile hizalamak (`MAX=4366` paket toplamı sınırını netleştirmek) | `firmware/RehberV11*/` | Cihaz ve Android dokümantasyonu arasında tam tutarlılık |
+| **4** | `RehberV11*` taslaklarındaki `K` yanıtını `RC_CA_MAX=3584` ile hizalamak (`MAX=4366` paket toplamı sınırını netleştirmek) | `firmware/esp32/RehberV11*/` | Cihaz ve Android dokümantasyonu arasında tam tutarlılık |
 | **5** | MEB (`arastirmaizinleri.meb.gov.tr`), veli/katılımcı onamı ve etik kurul izni ile pilot değerlendirme yapmak | İzin ve Etik Dosyası | Görme engelli kullanıcılarla ergonomik, sesli ve haptik kullanılabilirlik ölçümü |
 
 ---

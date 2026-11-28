@@ -30,7 +30,7 @@ for net in base.findall('./nets/net'):
   if node.get('ref')=='U201':base_nets[node.get('pin')]=(node.get('pinfunction'),net.get('name'))
 proposed={'H8':'PE7','J9':'PE8','K8':'PE9'}
 import re
-board=(R/'firmware/stm32/RehberU575PassiveHold/BoardPins.h').read_text()
+board=(R/'firmware/stm32u575/RehberU575PassiveHold/BoardPins.h').read_text()
 for ball,gpio in proposed.items():
  assert base_nets[ball][0]==gpio and 'unconnected-' in base_nets[ball][1]
  assert not re.search(r'GPIOE\s*,\s*GPIO_PIN_'+gpio[2:]+r'\b',board)

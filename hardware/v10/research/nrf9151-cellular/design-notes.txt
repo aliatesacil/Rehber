@@ -10,11 +10,11 @@ Fiziksel modem, TLS el sıkışması, eSIM hattı veya bulut OCR çalıştırıl
 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefleri değişmedi.
 
 Kaynak ve çıktılar
-firmware/nordic/RehberNrf91Cell: UART/GNSS ve ayrı hücresel işçi uygulaması.
+firmware/nrf91/RehberNrf91Cell: UART/GNSS ve ayrı hücresel işçi uygulaması.
 firmware/protocol/NrfCellWire.h: C/C++ ortak COBS + CRC32 çerçevesi.
 firmware/protocol/NrfCellPolicy.h: giriş, UTC ve modem yanıt kuralları.
-firmware/RehberV11Cellular/NrfCellClient.h: parçalara bölünmüş UART istemcisi.
-firmware/RehberV11Cellular/NrfOcrTransfer.h: JPEG POST ve HTTP/ses yanıtı denetimi.
+firmware/esp32/RehberV11Cellular/NrfCellClient.h: parçalara bölünmüş UART istemcisi.
+firmware/esp32/RehberV11Cellular/NrfOcrTransfer.h: JPEG POST ve HTTP/ses yanıtı denetimi.
 release/firmware/nrf9151-cellular/nordic: uygulama, TF-M, tam birleşik HEX.
 reports/esp32-client-compile-probe.o: yalnız derleme/ABI kanıtı; yüklenemez.
 Önceki KiCad, mekanik ve firmware kanıtları değiştirilmedi.

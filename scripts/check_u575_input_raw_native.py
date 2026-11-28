@@ -2,7 +2,7 @@
 """Independent ELF/HEX/BIN, actual native pin-net and source ownership checks."""
 from pathlib import Path
 import hashlib,json,re,struct,xml.etree.ElementTree as E
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32/RehberU575InputRaw';D=R/'release/firmware/stm32u575-input-raw';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32u575/RehberU575InputRaw';D=R/'release/firmware/stm32u575-input-raw';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 b=read(O/'target-build-check.json');t=read(O/'test-check.json')
 for proof in [b,t]:
  for rel,h in {**proof.get('source_sha256',{}),**proof.get('artifacts',{})}.items():assert sha(R/rel)==h,rel
@@ -51,7 +51,7 @@ main=(F/'main.cpp').read_text();dis=(O/'disassembly.txt').read_text()
 def section(symbol):
  m=re.search(r'^[0-9a-f]+ <'+re.escape(symbol)+r'>:\n(.*?)(?=^[0-9a-f]+ <|\Z)',dis,re.M|re.S);assert m,symbol;return m[1]
 
-parent=R/'firmware/stm32/RehberU575InputPark';same=[];changed=[]
+parent=R/'firmware/stm32u575/RehberU575InputPark';same=[];changed=[]
 for f in parent.iterdir():
  if f.is_file():(same if sha(f)==sha(F/f.name)else changed).append(f.name)
 assert len(same)==81 and set(changed)=={'main.cpp','TransportHardware.h','transport_hardware.cpp'}

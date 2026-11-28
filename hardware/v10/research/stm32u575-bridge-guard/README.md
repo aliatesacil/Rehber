@@ -1,6 +1,6 @@
 # STM32U575 köprü GPIO/ADC ve güç denetimi — 26 Ekim 2026
 
-Yeni hedef `firmware/stm32/RehberU575BridgeGuard`, önceki seri UART hedefinin devamıdır. **94 dosya:84 eski dosya aynı,6 dosya değişik,4 yeni dosya.** Önceki firmware/KiCad/mekanik incelemeler değiştirilmez. Batarya/servo/kapalı kamera ana gövdede,47 ×41 ×9,85 mm ve kordon/toka dahil≤60 g gereksinimleri korunur; fiziksel sığma veya güvenlik kanıtı yoktur.
+Yeni hedef `firmware/stm32u575/RehberU575BridgeGuard`, önceki seri UART hedefinin devamıdır. **94 dosya:84 eski dosya aynı,6 dosya değişik,4 yeni dosya.** Önceki firmware/KiCad/mekanik incelemeler değiştirilmez. Batarya/servo/kapalı kamera ana gövdede,47 ×41 ×9,85 mm ve kordon/toka dahil≤60 g gereksinimleri korunur; fiziksel sığma veya güvenlik kanıtı yoktur.
 
 ## Bağlanan donanım
 

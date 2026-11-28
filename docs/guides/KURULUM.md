@@ -25,15 +25,15 @@ Arduino IDE'de ek kart paketi adresi:
 https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 ```
 
-**Seeed nRF52 Boards 1.1.13** kur; **Seeed XIAO nRF52840** seç. mbed çekirdeği kullanılmaz. `firmware/RehberBileklik/RehberBileklik.ino` dosyasını aç, USB-C ile bağla ve Upload yap. Board/port görünmüyorsa XIAO reset düğmesine iki kez basarak önyükleyici modunu dene.
+**Seeed nRF52 Boards 1.1.13** kur; **Seeed XIAO nRF52840** seç. mbed çekirdeği kullanılmaz. `firmware/nrf52/RehberBileklik/RehberBileklik.ino` dosyasını aç, USB-C ile bağla ve Upload yap. Board/port görünmüyorsa XIAO reset düğmesine iki kez basarak önyükleyici modunu dene.
 
 CLI karşılığı:
 
 ```sh
 arduino-cli core update-index --additional-urls https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 arduino-cli core install Seeeduino:nrf52@1.1.13 --additional-urls https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
-arduino-cli compile --fqbn Seeeduino:nrf52:xiaonRF52840 --output-dir firmware/build firmware/RehberBileklik
-arduino-cli upload --fqbn Seeeduino:nrf52:xiaonRF52840 --port /dev/ttyACM0 --input-dir firmware/build firmware/RehberBileklik
+arduino-cli compile --fqbn Seeeduino:nrf52:xiaonRF52840 --output-dir firmware/build firmware/nrf52/RehberBileklik
+arduino-cli upload --fqbn Seeeduino:nrf52:xiaonRF52840 --port /dev/ttyACM0 --input-dir firmware/build firmware/nrf52/RehberBileklik
 ```
 
 Port örnektir; kendi portunu seç. Linux'ta paketleme aracı bulunamazsa bir Python sanal ortamında `pip install adafruit-nrfutil==0.5.3.post16` kur ve o ortamın `bin` klasörünü PATH'e ekle. Çekirdek ayrıca `python` komutunu bekleyebilir. `release/firmware/` altında derlenmiş HEX ve DFU ZIP vardır. HEX dosyası önyükleyici/SoftDevice'nin yerine yazılacak tam fabrika imajı değildir; ilk yükleme için IDE önerilir.

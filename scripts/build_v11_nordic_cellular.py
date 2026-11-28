@@ -15,8 +15,8 @@ modules=[S/'nrf']+[S/m['path'] for m in lock['modules']]
 assert all(f.is_dir() for f in modules)
 env=os.environ|{'PATH':str(Path(sys.executable).parent)+':'+os.environ['PATH'],
     'ZEPHYR_BASE':str(S/'zephyr'),'ZEPHYR_SDK_INSTALL_DIR':str(T),'ZEPHYR_TOOLCHAIN_VARIANT':'zephyr'}
-cmd=['cmake','-S',str(S/'zephyr/share/sysbuild'),'-DAPP_DIR='+str(R/'firmware/nordic/RehberNrf91Cell'),
-    '-DBOARD_ROOT='+str(R/'firmware/nordic'),'-B',str(B),'-GNinja','-DBOARD=rehber_nrf9151/nrf9151/ns',
+cmd=['cmake','-S',str(S/'zephyr/share/sysbuild'),'-DAPP_DIR='+str(R/'firmware/nrf91/RehberNrf91Cell'),
+    '-DBOARD_ROOT='+str(R/'firmware/nrf91'),'-B',str(B),'-GNinja','-DBOARD=rehber_nrf9151/nrf9151/ns',
     '-DZEPHYR_MODULES='+';'.join(map(str,modules)),'-DPython3_EXECUTABLE='+sys.executable]
 for label,command in [('configure',cmd),('build',['cmake','--build',str(B),'-j4'])]:
     with (P/(label+'.log')).open('w') as log:subprocess.run(command,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -45,7 +45,7 @@ assert addresses==set(merged.addresses())
 for name in ['main.c','protocol.c','cell.c']:assert name in (D/'rehber-nrf9151-app.map').read_text()
 # Record the compiler actually used and all application inputs and outputs.
 compiler=subprocess.run([str(T/'arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc'),'--version'],capture_output=True,text=True,check=True).stdout.splitlines()[0]
-files=[f for f in (R/'firmware/nordic').rglob('*') if f.is_file()]+list(D.iterdir())+[Path(__file__),R/'hardware/v10/research/nrf9151-application/sdk-lock.json',R/'firmware/protocol/NrfPositionWire.h',R/'firmware/protocol/NrfCellWire.h',R/'firmware/protocol/NrfCellPolicy.h']
+files=[f for f in (R/'firmware/nrf91').rglob('*') if f.is_file()]+list(D.iterdir())+[Path(__file__),R/'hardware/v10/research/nrf9151-application/sdk-lock.json',R/'firmware/protocol/NrfPositionWire.h',R/'firmware/protocol/NrfCellWire.h',R/'firmware/protocol/NrfCellPolicy.h']
 result=dict(status='PASS',board='rehber_nrf9151/nrf9151/ns',NCS='3.2.4',Zephyr_SDK='0.17.0',compiler=compiler,
     images=images,combined_hex_exact_union=True,secure_flash_start=0,application_flash_start=0x8000,
     Nordic_application_built=True,flashed=False,physical_test=False,ESP32_GNSS_integration=True,cellular_TLS_stream_RPC=True,complete_firmware=False,

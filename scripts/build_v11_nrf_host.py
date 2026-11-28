@@ -5,7 +5,7 @@ import hashlib,json,re,subprocess
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/nrf9151-host-firmware'
 P=O/'reports';P.mkdir(parents=True,exist_ok=True)
 OUT=R/'release/firmware/nrf9151-host-bringup';OUT.mkdir(parents=True,exist_ok=True)
-SKETCH=R/'firmware/RehberV11';BUILD=R/'.tools/build-nrf9151-host'
+SKETCH=R/'firmware/esp32/RehberV11';BUILD=R/'.tools/build-nrf9151-host'
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 protected=[f for d in ['v10','pico1-n8r2','pico1-wlp-audio6','pico1-wlp-ov3660-experimental'] for f in (R/'release/firmware'/d).iterdir() if f.is_file()]
 before={str(f.relative_to(R)):sha(f) for f in protected}

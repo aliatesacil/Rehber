@@ -4,7 +4,7 @@ import json,hashlib,subprocess,os,tempfile
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/camera-host-frame-store'
 assert not(O/'review-manifest.json').exists(),'Frozen: use another stage'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-files=[Path(__file__)]+[R/f for f in ['firmware/protocol/HostFrameStore.h','firmware/protocol/BridgePowerGuard.h','firmware/protocol/CameraTransfer.h','firmware/protocol/CameraSender.h','tests/host_frame_store_test.cpp','tests/bridge_power_guard_test.cpp','tests/camera_transfer_test.cpp','tests/camera_sender_test.cpp']]
+files=[Path(__file__)]+[R/f for f in ['firmware/protocol/HostFrameStore.h','firmware/protocol/BridgePowerGuard.h','firmware/protocol/CameraTransfer.h','firmware/protocol/CameraSender.h','tests/media/host_frame_store_test.cpp','tests/media/bridge_power_guard_test.cpp','tests/media/camera_transfer_test.cpp','tests/media/camera_sender_test.cpp']]
 initial={str(p.relative_to(R)):sha(p)for p in files}
 env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
 def run(cmd,name):
@@ -13,7 +13,7 @@ flags=['-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,u
 results={}
 with tempfile.TemporaryDirectory(prefix='rehber-host-frame-test-')as temp:
  for name,test in [('ownership','host_frame_store_test'),('power-guard','bridge_power_guard_test'),('receiver','camera_transfer_test'),('sender','camera_sender_test')]:
-  exe=str(Path(temp)/name);run(['g++',*flags,str(R/'tests'/(test+'.cpp')),'-o',exe],name+'-compile');results[name]=json.loads(run([exe],name+'-test'))
+  exe=str(Path(temp)/name);run(['g++',*flags,str(R/'tests/media'/(test+'.cpp')),'-o',exe],name+'-compile');results[name]=json.loads(run([exe],name+'-test'))
 assert results['ownership']['synthetic_cases']==83
 wrapper=O/'arm-wrapper.cpp';wrapper.write_text('''#include "HostFrameStore.h"
 #include "BridgePowerGuard.h"

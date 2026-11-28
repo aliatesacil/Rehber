@@ -18,7 +18,7 @@ for rel,v in test['source_sha256'].items():assert sha(R/rel)==v
 assert test['scenarios']==112 and test['passed'] and not test['physical_test']
 files=[f for f in O.rglob('*') if f.is_file() and f.name!='validation.json' and f.suffix!='.kicad_prl']
 files += [R/'scripts'/name for name in ['build_v11_nrf9151_sequenced.py','check_v11_nrf9151_sequenced.py','preview_v11_nrf9151_sequenced.py','validate_v11_nrf9151_sequenced.py']]
-files += [R/'firmware/RehberV11/NrfPowerSequence.h',R/'tests/nrf_power_sequence_test.cpp']
+files += [R/'firmware/esp32/RehberV11/NrfPowerSequence.h',R/'tests/nrf/nrf_power_sequence_test.cpp']
 result=dict(report,previous_hashes_verified=counts,firmware_host_scenarios=112,
     firmware_application_integrated=False,old_firmware_android_changed=False,
     source_sha256={str(f.relative_to(R)):sha(f) for f in sorted(files)})

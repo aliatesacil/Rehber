@@ -1,7 +1,7 @@
 """Freeze actual quiet raw diagnostic binding, with portable host fixtures."""
 from pathlib import Path
 import json,hashlib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32/RehberU575InputRaw';D=R/'release/firmware/stm32u575-input-raw';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32u575/RehberU575InputRaw';D=R/'release/firmware/stm32u575-input-raw';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not(O/'review-manifest.json').exists(),'Frozen stage: create a new revision'
 mutable={'README.md','hardware/current-requirements.json','release/v10/completion-audit.json'};parents=[]
 for name in ['stm32u575-input-park','tmag3001-pair-acquisition','input-feedback-fit','slider-feedback-circuit']:

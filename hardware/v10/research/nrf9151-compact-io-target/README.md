@@ -1,6 +1,6 @@
 # Küçük IOX adayının gerçek ESP32 hedef derlemesi
 
-[RehberV11CompactTarget](../../../../firmware/RehberV11CompactTarget/RehberV11CompactTarget.ino)
+[RehberV11CompactTarget](../../../../firmware/esp32/RehberV11CompactTarget/RehberV11CompactTarget.ino)
 ESP32-S3 / Arduino ESP32 **3.3.2**, IDF 5.5 için derlendi.
 Arduino raporu **732.867 bayt flash / 61.780 bayt statik RAM** gösterir;
 uygulama imajı başlıklarıyla 733.008 bayttır. Yeni dosyalar

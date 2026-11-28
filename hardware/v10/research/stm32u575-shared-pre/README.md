@@ -1,6 +1,6 @@
 # Ortak PRE_3V8 beslemesi için sağlık kullanım izni
 
-[Yeni STM32 kaynak hedefi](../../../../firmware/stm32/RehberU575SharedPre/NrfBoardController.h), sağlık LED devresinin modemden önceki PRE_3V8 kaynağını kullanmasına yönelik güç sahipliğini ekler. Önceki PassiveHold hedefi ve paketleri değiştirilmedi. Bu hedefte yalnız NrfBoardController.h ve NrfHostApplication.h değişti; servo/kamera/USB/donanım pin dosyaları korundu.
+[Yeni STM32 kaynak hedefi](../../../../firmware/stm32u575/RehberU575SharedPre/NrfBoardController.h), sağlık LED devresinin modemden önceki PRE_3V8 kaynağını kullanmasına yönelik güç sahipliğini ekler. Önceki PassiveHold hedefi ve paketleri değiştirilmedi. Bu hedefte yalnız NrfBoardController.h ve NrfHostApplication.h değişti; servo/kamera/USB/donanım pin dosyaları korundu.
 
 Controller `vitalsAcquire()` ile kaynağı ister. Modem kapalıyken dönüştürücüyü programlar, taze besleme örnekleri ve kayıt geri okumalarıyla doğrular ve AuxiliaryReady durumuna geçer; modem anahtarı/UART kapalı kalır. Kaynak istenirken kamera izni verilmez. Modem hazırken de sağlık isteği alınabilir; bu, eşzamanlı LED/LTE yükünün elektriksel yeterliliğini onaylamaz.
 

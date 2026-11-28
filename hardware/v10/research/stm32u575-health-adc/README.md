@@ -1,6 +1,6 @@
 # Sağlık beslemelerinin STM32 ADC bağlantısı
 
-[Yeni firmware hedefi](../../../../firmware/stm32/RehberU575HealthAdc/main.cpp), [iki ADC bölücüsü bulunan güncel KiCad devresini](../wrist-vitals/rail-sense/README.md) mevcut tek ADC1 sahibine bağlar. **Bu sürüm manuel DC tanılama sağlar; sağlık beslemelerini açmaz, kalibre edilmiş “rail hazır” kararı veya nabız/satürasyon üretmez.** Önceki MotionBus hedefi ve bütün KiCad/mekanik aşamalar korunur.
+[Yeni firmware hedefi](../../../../firmware/stm32u575/RehberU575HealthAdc/main.cpp), [iki ADC bölücüsü bulunan güncel KiCad devresini](../wrist-vitals/rail-sense/README.md) mevcut tek ADC1 sahibine bağlar. **Bu sürüm manuel DC tanılama sağlar; sağlık beslemelerini açmaz, kalibre edilmiş “rail hazır” kararı veya nabız/satürasyon üretmez.** Önceki MotionBus hedefi ve bütün KiCad/mekanik aşamalar korunur.
 
 PA5/H12/ADC1_IN10 logic beslemesini, PA7/K14/ADC1_IN12 LED beslemesini okur. Bu iki pin açılışta analog ve pullsuz ayarlanır; mod/pull/clock denetimi geçmeden ADC erişimi verilmez. Önceki56 GPIO ataması korunur; yeni toplam58 GPIO gerçek güncel netlist ile eşleşir.
 

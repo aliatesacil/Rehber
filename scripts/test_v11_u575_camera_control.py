@@ -2,7 +2,7 @@
 """Exercise actual new camera control/transport sources with simulated hardware."""
 from pathlib import Path
 import subprocess,hashlib,json,os
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-control';F=R/'firmware/stm32/RehberU575CameraControl';P=R/'tests/u575_camera_control_stubs';src=R/'tests/u575_camera_control_test.cpp';exe=R/'.tools/u575-camera-control-test'
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-control';F=R/'firmware/stm32u575/RehberU575CameraControl';P=R/'tests/stubs/u575_camera_control_stubs';src=R/'tests/stm32u575/u575_camera_control_test.cpp';exe=R/'.tools/u575-camera-control-test'
 subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-I'+str(P),str(src),'-o',str(exe)],check=True)
 p=subprocess.run([str(exe)],env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},capture_output=True,text=True);(O/'control-test.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 assert '88 actual transport + camera clock/control source scenarios' in p.stdout

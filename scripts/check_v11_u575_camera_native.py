@@ -2,7 +2,7 @@
 """Independent native ARM ELF/HEX/BIN and real-source host test checks."""
 from pathlib import Path
 import hashlib,json,struct,subprocess,os,re
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-dma';F=R/'firmware/stm32/RehberU575CameraDma';D=R/'release/firmware/stm32u575-camera-dma';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-dma';F=R/'firmware/stm32u575/RehberU575CameraDma';D=R/'release/firmware/stm32u575-camera-dma';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 b=read(O/'target-build-check.json');pins=read(R/'hardware/v10/research/stm32u575-usb-cdc/usb-register-check.json')
 for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
 assert pins['ordinary_GPIO_bindings']==39 and len(pins['pins'])==40 and pins['hardware_NRST_not_GPIO']
@@ -47,7 +47,7 @@ address=syms['USBD_CDC_DeviceDesc']
 start=(syms['_sidata']+address-syms['_sdata'] if 0x20000000<=address<0x20030000 else address)-0x08000000
 assert raw[start]==18 and struct.unpack_from('<HH',raw,start+8)==(0x1209,1)
 # All inherited hardware/application sources except main/linker/HAL switch are byte-identical.
-old=R/'firmware/stm32/RehberU575UsbCdc';changed={'main.cpp','STM32U575.ld','stm32u5xx_hal_conf.h'};unchanged=[]
+old=R/'firmware/stm32u575/RehberU575UsbCdc';changed={'main.cpp','STM32U575.ld','stm32u5xx_hal_conf.h'};unchanged=[]
 for f in old.iterdir():
  if f.is_file() and f.name not in changed:assert (F/f.name).read_bytes()==f.read_bytes(),f.name;unchanged.append(f.name)
 for name,irq in [('GPDMA1_Channel0_IRQHandler',29),('DCMI_PSSI_IRQHandler',119)]:

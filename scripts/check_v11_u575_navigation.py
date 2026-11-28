@@ -2,7 +2,7 @@
 """Independent native ARM ELF/HEX/BIN and real-source host test checks."""
 from pathlib import Path
 import hashlib,json,struct,subprocess,os,re
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-navigation';F=R/'firmware/stm32/RehberU575Navigation';D=R/'release/firmware/stm32u575-navigation';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-navigation';F=R/'firmware/stm32u575/RehberU575Navigation';D=R/'release/firmware/stm32u575-navigation';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 b=read(O/'target-build-check.json');pins=read(O/'pin-binding-check.json')
 for rel,h in {**b['source_sha256'],**b['artifacts'],**pins['source_sha256']}.items():assert sha(R/rel)==h,rel
 assert pins['normal_GPIO_bindings']==38 and len(pins['pins'])==39 and pins['hardware_NRST_not_GPIO']
@@ -41,10 +41,10 @@ assert syms['_sbrk']!=0 and '_sbrk' in (F/'syscalls.cpp').read_text()
 dis=(O/'disassembly.txt').read_text();startup=dis[dis.index('<Reset_Handler>:'):dis.index('<LoopForever>:')];assert startup.index('<__libc_init_array>')<startup.index('<main>')
 ctor=struct.unpack_from('<I',raw,syms['__init_array_start']-0x08000000)[0];constructors=[syms[k] for k in syms if k.startswith('_GLOBAL__sub_I_')];assert len(constructors)==1 and ctor==(constructors[0]|1)
 results={};env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0')
-assert (F/'HeapBounds.h').read_bytes()==(R/'firmware/stm32/RehberU575NrfHost/HeapBounds.h').read_bytes()
-for label,test,includes in [('navigation','u575_navigation_test.cpp',[R/'firmware/protocol']),('motor','u575_motor_test.cpp',[R/'tests/u575_motor_stubs']),('transport','u575_navigation_transport_test.cpp',[R/'tests/u575_transport_stubs']),('heap','u575_heap_test.cpp',[])]:
+assert (F/'HeapBounds.h').read_bytes()==(R/'firmware/stm32u575/RehberU575NrfHost/HeapBounds.h').read_bytes()
+for label,test,includes in [('navigation','u575_navigation_test.cpp',[R/'firmware/protocol']),('motor','u575_motor_test.cpp',[R/'tests/stubs/u575_motor_stubs']),('transport','u575_navigation_transport_test.cpp',[R/'tests/stubs/u575_transport_stubs']),('heap','u575_heap_test.cpp',[])]:
  executable='/tmp/rehber-u575-nav-'+label+'-checked'
- cmd=['g++','-std=c++17','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined',*['-I'+str(p) for p in includes],str(R/'tests'/test),'-o',executable]
+ cmd=['g++','-std=c++17','-Wall','-Wextra','-Werror','-g','-fsanitize=address,undefined',*['-I'+str(p) for p in includes],str(R/'tests/stm32u575'/test),'-o',executable]
  subprocess.run(cmd,check=True);r=subprocess.run([executable],env=env,capture_output=True,text=True);assert r.returncode==0,(r.stdout,r.stderr)
  assert r.stdout.startswith('PASS:') and not r.stderr,(r.stdout,r.stderr)
  (O/(label+'-host-tests.log')).write_text(r.stdout);results[label]=r.stdout.strip()
@@ -52,7 +52,7 @@ assert '19 navigation integration scenarios' in results['navigation'] and '35 re
 assert '56 real transport source scenarios' in results['transport'] and '38 heap bounds/overflow/shrink checks' in results['heap']
 registers=read(O/'motor-register-check.json');assert len(registers['constants'])==23
 for rel,h in registers['source_sha256'].items():assert sha(R/rel)==h,rel
-files=[Path(__file__),O/'target-build-check.json',O/'pin-binding-check.json',O/'motor-register-check.json',O/'navigation-host-tests.log',O/'motor-host-tests.log',O/'transport-host-tests.log',O/'heap-host-tests.log',O/'disassembly.txt',O/'symbols.txt',O/'elf.txt',R/'tests/u575_navigation_test.cpp',R/'tests/u575_nrf_host_fixture.h',R/'tests/u575_motor_test.cpp',R/'tests/u575_navigation_transport_test.cpp',R/'tests/u575_heap_test.cpp',R/'firmware/stm32/RehberU575NrfHost/HeapBounds.h',*sorted((R/'tests/u575_motor_stubs').iterdir()),*sorted((R/'tests/u575_transport_stubs').iterdir()),*sorted(F.iterdir()),*sorted(D.iterdir())]
+files=[Path(__file__),O/'target-build-check.json',O/'pin-binding-check.json',O/'motor-register-check.json',O/'navigation-host-tests.log',O/'motor-host-tests.log',O/'transport-host-tests.log',O/'heap-host-tests.log',O/'disassembly.txt',O/'symbols.txt',O/'elf.txt',R/'tests/stm32u575/u575_navigation_test.cpp',R/'tests/stm32u575/u575_nrf_host_fixture.h',R/'tests/stm32u575/u575_motor_test.cpp',R/'tests/stm32u575/u575_navigation_transport_test.cpp',R/'tests/stm32u575/u575_heap_test.cpp',R/'firmware/stm32u575/RehberU575NrfHost/HeapBounds.h',*sorted((R/'tests/stubs/u575_motor_stubs').iterdir()),*sorted((R/'tests/stubs/u575_transport_stubs').iterdir()),*sorted(F.iterdir()),*sorted(D.iterdir())]
 d=dict(status='NATIVE_ARM_GNSS_ROUTE_HAPTIC_AND_REAL_SOURCE_FAULT_TESTS_PASS',machine='EM_ARM',hard_float=True,entry=hex(entry),initial_stack_pointer=hex(sp),flash_binary_bytes=len(raw),ELF_HEX_BIN_flash_bytes_equal=True,
  initialized_data_bytes=syms['_edata']-syms['_sdata'],zeroed_BSS_bytes=syms['_ebss']-syms['_sbss'],linker_heap_stack_reserve_bytes=4096,SRAM1_budget_bytes=192*1024,CXX_static_constructor_entry_bytes=4,bounded_heap_bytes=1024,minimum_stack_reserve_bytes=3072,heap_boundary_checks=38,
  functional_pin_nets_matched=39,ordinary_GPIO_bindings=38,transport_source_scenarios=56,navigation_integration_scenarios=19,motor_source_scenarios=35,SDK_motor_constants_matched=23,host_test_results=results,RAM_route_entry_linked=True,default_route_loaded=False,USB_route_upload=False,route_persistence=False,physical_pulse_test=False,

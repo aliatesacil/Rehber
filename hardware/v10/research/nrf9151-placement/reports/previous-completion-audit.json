@@ -132,7 +132,7 @@
     },
     "host_headers_syntax_check": "g++ C++17 -Wall -Wextra -Werror -pedantic: PASS; not an ESP32/Nordic application build",
     "source_sha256": {
-      "firmware/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807",
+      "firmware/esp32/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807",
       "hardware/v10/research/nrf9151-mainboard/Connector.kicad_sym": "16095fcf2e03e5afbf72615811e814703c85062f2755afa28d20c86766303ea7",
       "hardware/v10/research/nrf9151-mainboard/Connector_Generic.kicad_sym": "7cf039d9022e2e7c3e8ac0585f3a683c07ac62106683231e50554ba5f60056fe",
       "hardware/v10/research/nrf9151-mainboard/Device.kicad_sym": "658b3fdb0c7d41b4cd2216041c389aa97d6ec61f91c55dcf2cf669d812577cd8",
@@ -246,7 +246,7 @@
     "hardware/v10/research/nrf9151-mainboard/validation.json",
     "hardware/v10/research/nrf9151-mainboard/design-notes.txt",
     "hardware/v10/research/nrf9151-mainboard/preview/overview.png",
-    "firmware/RehberV11/NrfBoardPins.h"
+    "firmware/esp32/RehberV11/NrfBoardPins.h"
   ],
   "blocked_streak": 0,
   "previous_turn_validation": {
@@ -360,16 +360,16 @@
       "physical_test": false,
       "complete_camera": false,
       "source_sha256": {
-        "firmware/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
-        "firmware/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
-        "firmware/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
-        "firmware/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
-        "firmware/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
-        "firmware/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
-        "tests/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
-        "tests/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
-        "tests/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
-        "tests/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3"
+        "firmware/esp32/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
+        "firmware/esp32/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
+        "firmware/esp32/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
+        "firmware/esp32/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
+        "firmware/esp32/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
+        "firmware/esp32/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
+        "tests/media/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
+        "tests/media/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
+        "tests/esp32/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
+        "tests/media/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3"
       }
     },
     "core": {
@@ -437,7 +437,7 @@
     "hardware/v10/research/nrf9151-mainboard/validation.json": "f30a50916a163c45393ab60ae64d2aab8dc54edd1b36b0532070badccb539a58",
     "hardware/v10/research/nrf9151-mainboard/design-notes.txt": "b3c9ea28b74a82e6f114f9ca51d0c1132c00a6c1901179d6be529bdf8abce0f8",
     "hardware/v10/research/nrf9151-mainboard/preview/overview.png": "eb2868e01b72d3406ced9535c4eca951cee2fc9685ee5a94c9a34df3257b8be3",
-    "firmware/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807"
+    "firmware/esp32/RehberV11/NrfBoardPins.h": "00135cf82a7eca8a6524ef9697652b3ffa07f8fb3aabbc57800a72181b0d7807"
   },
   "previous_evidence_this_turn": [
     "hardware/v10/research/nrf9151-radio/nrf9151-radio-review.kicad_pro",

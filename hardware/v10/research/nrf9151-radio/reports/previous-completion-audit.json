@@ -44,7 +44,7 @@
     {
       "requirement": "software for new hardware and Android",
       "status": "partial: Android USB persistent route and cellular APN/host/token/CA provisioning compiled. RCF1 commit/readback receipt, clear, bounded cancellation and fail-closed restore pass888C++/13interop/22Android tests. Four public firmware profiles source-matched; APKv0.4 built and signed. NVS remains unencrypted prototype. No physicalUSB/phone/route/OCR/powercut test; ESP32 BLE, eSIM activation/service deployment, field guidance and accessible user validation remain.",
-      "evidence": "hardware/v10/research/android-cellular-settings/reports/validation.json; hardware/v10/research/android-cellular-settings/README.md; firmware/RehberV10/READ_WORKFLOW.md"
+      "evidence": "hardware/v10/research/android-cellular-settings/reports/validation.json; hardware/v10/research/android-cellular-settings/README.md; firmware/esp32/RehberV10/READ_WORKFLOW.md"
     },
     {
       "requirement": "single asymmetric comfortable durable band and balanced weight",
@@ -134,7 +134,7 @@
     "old_firmware_android_changed": false
   },
   "evidence_this_turn": [
-    "firmware/RehberV11/NrfPowerSequence.h",
+    "firmware/esp32/RehberV11/NrfPowerSequence.h",
     "hardware/v10/research/nrf9151-sequenced/Device.kicad_sym",
     "hardware/v10/research/nrf9151-sequenced/RehberNordic.kicad_sym",
     "hardware/v10/research/nrf9151-sequenced/RehberSequence.kicad_sym",
@@ -190,7 +190,7 @@
     "scripts/check_v11_nrf9151_sequenced.py",
     "scripts/preview_v11_nrf9151_sequenced.py",
     "scripts/validate_v11_nrf9151_sequenced.py",
-    "tests/nrf_power_sequence_test.cpp",
+    "tests/nrf/nrf_power_sequence_test.cpp",
     "hardware/v10/research/nrf9151-sequenced/validation.json",
     "scripts/package_v10.py",
     "scripts/package_v11.py"
@@ -334,16 +334,16 @@
       "physical_test": false,
       "complete_camera": false,
       "source_sha256": {
-        "firmware/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
-        "firmware/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
-        "firmware/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
-        "firmware/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
-        "firmware/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
-        "firmware/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
-        "tests/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
-        "tests/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
-        "tests/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
-        "tests/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3"
+        "firmware/esp32/RehberV10/CameraBoardProfile.h": "c86df838b57ac187cd9553e16be6eaa84b3bb8262585926ed8591188d6403324",
+        "firmware/esp32/RehberV10/CameraPower.h": "7971f7b084b6bfef4cd452d6544b8bcfc392ff6bbb9e6d6ee4ce1f52ee8b4f4c",
+        "firmware/esp32/RehberV10/CameraSccb.cpp": "fe210155ef6e4ae4b315dc8e1999166ec2c4601c39c639e7232a695b7be71aed",
+        "firmware/esp32/RehberV10/CameraCapture.h": "a3e96b0ec1f43fc9d68175d322745b5ce9089337b662833f15ce1fe8c454c651",
+        "firmware/esp32/RehberV10/Esp32Bringup.h": "ec4c1f1d2ed07d3f160710bf054ff2f122e8332afa8b54d375f4feec0643e2f4",
+        "firmware/esp32/RehberV10/RehberV10.ino": "b706fdfab7a8f28d7507d02b6fc20f5713495e5828566b6b7ec5ee6559ffbbc2",
+        "tests/media/camera_power_v10_test.cpp": "7c225b2d6909232d9dfbc3a7a4b808d03364138e7347c90b0a9f464f2505f71d",
+        "tests/media/camera_capture_v10_test.cpp": "8e74ccf0fbf8797de5dd4d0c9238fbc061978c3fa3f4c060846ed19bb5abe76a",
+        "tests/esp32/esp32_bringup_hal_test.cpp": "c8682a92f8f6d0954f03c244b51b8b53d68defd7db585aba5150694bc7bbb069",
+        "tests/media/camera_profile_v10_test.cpp": "7917b8074bf4311da6b931d28a3d3712eb079cc544d5aedb841e9378001f27e3"
       }
     },
     "core": {
@@ -405,7 +405,7 @@
     "full_fit_proven": false
   },
   "evidence_sha256": {
-    "firmware/RehberV11/NrfPowerSequence.h": "fb0ea7fe08bb0826d19fe1a988f955d816c5b2e719637398f371b62bc92ec295",
+    "firmware/esp32/RehberV11/NrfPowerSequence.h": "fb0ea7fe08bb0826d19fe1a988f955d816c5b2e719637398f371b62bc92ec295",
     "hardware/v10/research/nrf9151-sequenced/Device.kicad_sym": "c0d9f226288081eb6ba1de7e5dfa4a7ba241bff524a08f3cb66f581b051bd10b",
     "hardware/v10/research/nrf9151-sequenced/RehberNordic.kicad_sym": "811eb476ec71e7da5d7773128556791cfbd7e862c709aef6c759d9ae96dc6c1e",
     "hardware/v10/research/nrf9151-sequenced/RehberSequence.kicad_sym": "7c162395df0cfa27125f606c0d3b4f74b2c2f7e0b03cf3d6dd11bbdc031b6bf1",
@@ -461,7 +461,7 @@
     "scripts/check_v11_nrf9151_sequenced.py": "708665610475799ca10ef596f311631ba64f600157d789d627f9105fe82b2d71",
     "scripts/preview_v11_nrf9151_sequenced.py": "fa185db7199050523f2c2d44e55f24a1397684141517340f6eb7b07ee1ffc77d",
     "scripts/validate_v11_nrf9151_sequenced.py": "97a6a838230210a9b40279c72cbe199a44120a7030f56c01492d5132bc28a2c2",
-    "tests/nrf_power_sequence_test.cpp": "02c094d26fe8e2c2c78ba6aa6568233533b6856033e72bdb0262109b8fd870c4",
+    "tests/nrf/nrf_power_sequence_test.cpp": "02c094d26fe8e2c2c78ba6aa6568233533b6856033e72bdb0262109b8fd870c4",
     "hardware/v10/research/nrf9151-sequenced/validation.json": "4cad2eae9c193a9cba8ad9e041ce944c0cf54099daae8b54ce604eb0b8b27f98",
     "scripts/package_v10.py": "906726af12e6c12b2dc949ed6133c14d5e394f4cba6151c0af6428b3b0a0a81f",
     "scripts/package_v11.py": "f46229ff744329bba7df370d7c15bcfa3b7179840577dd6f33b180a8077e3145"

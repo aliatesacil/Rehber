@@ -89,7 +89,7 @@ source = dict(date='2026-10-06', part=speaker['value'], url=URL,
 inputs = list(SOURCE.glob('*.kicad_sch')) + [SOURCE / n for n in
           ['design.json','bom.csv','rehber-pico1.kicad_pcb','rehber-pico1.kicad_pro','fp-lib-table','sym-lib-table']]
 inputs += [Path(__file__), ROOT / 'hardware/v10/research/compact-speaker/screen.json',
-           ROOT / 'firmware/RehberV10/AudioBoardProfile.h', ROOT / 'firmware/RehberV10/AudioSpeech.h']
+           ROOT / 'firmware/esp32/RehberV10/AudioBoardProfile.h', ROOT / 'firmware/esp32/RehberV10/AudioSpeech.h']
 manifest = dict(scope='Speaker metadata correction only; same native staged board, no new placement',
                 corrected_ref='LS401', previous_metadata=old,
                 source_sha256={str(f.relative_to(ROOT)): sha(f) for f in inputs},

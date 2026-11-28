@@ -8,7 +8,7 @@ for version,name in [('v11','rehber-v0.11-47x41x9p85-yerlesim.zip'),
     subprocess.run([sys.executable,str(R/'scripts'/('package_'+version+'.py'))],check=True)
     p=R/'release'/name
     with zipfile.ZipFile(p,'a',zipfile.ZIP_DEFLATED) as z:
-        for f in sorted((R/'firmware/RehberV11CompactIO').iterdir()):
+        for f in sorted((R/'firmware/esp32/RehberV11CompactIO').iterdir()):
             assert f.suffix in ['.h','.ino','.cpp','.csv'],f
             rel=f.relative_to(R).as_posix();assert rel not in z.namelist(),rel
             z.write(f,rel)

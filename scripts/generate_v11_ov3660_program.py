@@ -2,7 +2,7 @@
 """Compile selected original sensor routines to derive a fixed UXGA JPEG program."""
 from pathlib import Path
 import re,json,hashlib,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-config';S=O/'sources';F=R/'firmware/stm32/RehberU575CameraConfig';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-camera-config';S=O/'sources';F=R/'firmware/stm32u575/RehberU575CameraConfig';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 meta=json.loads((O/'source-download.json').read_text());assert sha(S/'commit.json')==meta['commit_metadata_sha256']
 for q in meta['files']:assert sha(R/q['file'])==q['sha256'],q['file']
 x=(S/'ov3660.c').read_text();h=(S/'sensor.h').read_text();c=(S/'sensor.c').read_text()

@@ -11,11 +11,11 @@ import json
 build_report=root/'hardware/v10/electrical/reports/target-build.json'
 assert build_report.exists(), 'Run target build before packaging'
 assert not json.loads(build_report.read_text()).get('private_config_present',True), 'Private-config firmware is not a public release'
-assert not (root/'firmware/RehberV10/ConfigPrivate.h').exists(), 'Exclude private-config builds from public packages'
+assert not (root/'firmware/esp32/RehberV10/ConfigPrivate.h').exists(), 'Exclude private-config builds from public packages'
 
 archive=root/'release/rehber-v0.11-47x41x9p85-yerlesim.zip'
-folders=['hardware','firmware/RehberBileklik','firmware/RehberBileklikV03','firmware/RehberKamera','firmware/RehberV10','archive/android-esp32-0.4','docs','mechanical','scripts','tests','release/v03','release/v04','release/v05','release/v06','release/v07','release/v08','release/v09','release/v10','release/licenses','release/firmware']
-folders.extend(['firmware/RehberV11','firmware/nordic','firmware/RehberV11Navigation','firmware/RehberV11Assistive','firmware/RehberV11Cellular','firmware/RehberV11Read','firmware/RehberV11Idle','firmware/protocol'])
+folders=['hardware','firmware/nrf52/RehberBileklik','firmware/nrf52/RehberBileklikV03','firmware/esp32/RehberKamera','firmware/esp32/RehberV10','archive/android-esp32-0.4','docs','mechanical','scripts','tests','release/v03','release/v04','release/v05','release/v06','release/v07','release/v08','release/v09','release/v10','release/licenses','release/firmware']
+folders.extend(['firmware/esp32/RehberV11','firmware/nrf91','firmware/esp32/RehberV11Navigation','firmware/esp32/RehberV11Assistive','firmware/esp32/RehberV11Cellular','firmware/esp32/RehberV11Read','firmware/esp32/RehberV11Idle','firmware/protocol'])
 files=[root/'README.md',root/'release/rehber-debug.apk']
 for folder in folders:files.extend((root/folder).rglob('*'))
 # Server files are explicitly allowed: .env and uploaded images must never enter the archive.
@@ -29,7 +29,7 @@ with zipfile.ZipFile(archive) as z:
  assert z.testzip() is None
  assert 'hardware/v05/rehber-v05.kicad_pcb' in z.namelist()
  assert 'services/ocr/app.py' in z.namelist()
- assert 'firmware/RehberV11/NrfPowerSequence.h' in z.namelist()
+ assert 'firmware/esp32/RehberV11/NrfPowerSequence.h' in z.namelist()
  assert 'hardware/v11/rehber-v11-fit.kicad_pcb' in z.namelist()
  assert 'mechanical/v11/reports/feasibility.json' in z.namelist()
  assert not any(n.endswith('/ConfigPrivate.h') or n.endswith('/.env') for n in z.namelist())

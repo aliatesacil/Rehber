@@ -1,7 +1,7 @@
 """Independent native vector/memory/BIN/HEX and explicit interface incompatibility."""
 from pathlib import Path
 import hashlib,json,struct,re,xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-capture-identity';F=R/'firmware/stm32/RehberU575CaptureIdentity';D=R/'release/firmware/stm32u575-capture-identity';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/stm32u575-capture-identity';F=R/'firmware/stm32u575/RehberU575CaptureIdentity';D=R/'release/firmware/stm32u575-capture-identity';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not(O/'review-manifest.json').exists(),'Frozen stage'
 b=json.loads((O/'target-build-check.json').read_text());t=json.loads((O/'test-check.json').read_text())
 for proof in [b,t]:

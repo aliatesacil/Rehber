@@ -20,7 +20,7 @@ base=read(R/'hardware/v10/electrical/reports/target-build.json');assert base['pa
 for path,sha in base['sha256'].items():assert digest(R/path)==sha,path
 for profile in ['v10','pico1-n8r2','pico1-wlp-audio6']:
  app=(R/'release/firmware'/profile/'RehberV10.ino.bin').read_bytes()
- for clip in (R/'firmware/RehberV10/read-notices').glob('*.mp3'):assert clip.read_bytes() in app,clip
+ for clip in (R/'firmware/esp32/RehberV10/read-notices').glob('*.mp3'):assert clip.read_bytes() in app,clip
 assert (R/'release/firmware/pico1-wlp-audio6/RehberV10.ino.bin').read_bytes()!=(R/'release/firmware/pico1-n8r2/RehberV10.ino.bin').read_bytes()
 search=read(O/'whole-board-cp/search-all-required-1um.json');assert search['problem_sha256']==digest(O/'whole-board-cp/problem.json') and search['minimum_optional_passives']==128 and not search['applied']
 files=[O/'design.json',O/'reports/candidate-check.json',O/'reports/coupon-check.json',O/'firmware/reports/profile-validation.json',O/'firmware/reports/target-build.json',R/'scripts/build_v11_pico1_firmware.py',R/'scripts/public_pico1_firmware.py',R/'hardware/v10/electrical/reports/target-build.json',R/'hardware/v10/electrical/reports/pdp-target-build.json',Path(__file__)]

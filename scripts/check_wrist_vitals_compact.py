@@ -64,7 +64,7 @@ for ref,pins in expected.items():
  assert f.GetPosition().x==p.FromMM(250),'New interfaces must remain visibly staged, not pretend to fit body'
 # The current56 GPIO firmware assignments also match the new physical U201 pad nets.
 import re
-fw=R/'firmware/stm32/RehberU575VitalsPins/BoardPins.h'
+fw=R/'firmware/stm32u575/RehberU575VitalsPins/BoardPins.h'
 bindings=re.findall(r'static const RehberPin (\w+) = \{GPIO([A-Z]),GPIO_PIN_(\d+),(\d+)\}; /\* ([A-Z]\d+)',fw.read_text());assert len(bindings)==56
 for role,port,bit,af,ball in bindings:
  assert functions['U201',ball]=='P'+port+bit

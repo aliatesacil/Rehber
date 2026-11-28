@@ -41,11 +41,11 @@ v52'de deri cebi servoya çarpmasın diye y ≥ 19,07'ye kaydırılmıştı. Oys
 
 ## Yazılım: STOP onayı
 
-[RehberU575KeyFeedback](../../firmware/stm32/RehberU575KeyFeedback):
+[RehberU575KeyFeedback](../../firmware/stm32u575/RehberU575KeyFeedback):
 - Bir işlem sürerken STOP'a basılınca `LidReadCue::Stopped` → tek, 400 ms'lik uzun titreşim. Bu desen navigasyon ve READ desenlerinden belirgin şekilde ayrılıyor.
 - Boştayken, bekletilen görüntü tutulurken veya kablo nedeniyle durdurmada titreşim yok.
 - Titreşim başarısız olsa bile STOP engellenmiyor.
-- Testler: [u575_key_feedback_test.cpp](../../tests/u575_key_feedback_test.cpp) 12 senaryo / 31 doğrulama. Eski 48 senaryoluk READ testi yeni başlıkla da geçiyor. ASan/UBSan açık.
+- Testler: [u575_key_feedback_test.cpp](../../tests/stm32u575/u575_key_feedback_test.cpp) 12 senaryo / 31 doğrulama. Eski 48 senaryoluk READ testi yeni başlıkla da geçiyor. ASan/UBSan açık.
 - ARM derlemesi: [build_u575_key_feedback.py](../../scripts/build_u575_key_feedback.py), Cortex-M33, kod bölümü 137 220 bayt.
 
 ## Erişilebilirlik gereksinimlerine göre değerlendirme (tasarım düzeyi)

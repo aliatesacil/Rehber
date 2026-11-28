@@ -1,6 +1,6 @@
 # ADC kontrollü logic güç sıralamasının STM32 bağlantısı
 
-[Yeni STM32 hedefi](../../../../firmware/stm32/RehberU575LogicPower/main.cpp), önceki güç sıralaması çekirdeğini gerçek uygulama döngüsüne, tek ADC1/PRE sahibine, GPIO kontrolüne ve hareket sensörü iznine bağlar. **Ölçülmüş bir donanım profili sağlanmadı; otomatik başlatma yoktur.** Varsayılan açılışta sağlık logic/OE/LED kapalı, hub reset isteği etkindir. Bu sürüm gerçek nabız/satürasyon ölçümü veya fiziksel doğrulama değildir.
+[Yeni STM32 hedefi](../../../../firmware/stm32u575/RehberU575LogicPower/main.cpp), önceki güç sıralaması çekirdeğini gerçek uygulama döngüsüne, tek ADC1/PRE sahibine, GPIO kontrolüne ve hareket sensörü iznine bağlar. **Ölçülmüş bir donanım profili sağlanmadı; otomatik başlatma yoktur.** Varsayılan açılışta sağlık logic/OE/LED kapalı, hub reset isteği etkindir. Bu sürüm gerçek nabız/satürasyon ölçümü veya fiziksel doğrulama değildir.
 
 ## Bağlanan yol
 

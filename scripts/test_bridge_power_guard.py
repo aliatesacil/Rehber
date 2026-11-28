@@ -4,13 +4,13 @@ import json,hashlib,subprocess,os
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/camera-power-guard'
 assert not(O/'review-manifest.json').exists(),'Frozen: use another stage'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-files=[Path(__file__),R/'firmware/protocol/BridgePowerGuard.h',R/'firmware/protocol/CameraTransfer.h',R/'tests/bridge_power_guard_test.cpp']
+files=[Path(__file__),R/'firmware/protocol/BridgePowerGuard.h',R/'firmware/protocol/CameraTransfer.h',R/'tests/media/bridge_power_guard_test.cpp']
 initial={str(p.relative_to(R)):sha(p)for p in files}
 env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
 def run(cmd,name):
  p=subprocess.run(cmd,text=True,capture_output=True,env=env);(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(cmd,p.returncode,p.stdout[-1000:],p.stderr[-2000:]);return p.stdout
 exe='/tmp/rehber-bridge-power-guard'
-run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-fno-pie','-no-pie',str(R/'tests/bridge_power_guard_test.cpp'),'-o',exe],'host-compile')
+run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-fno-pie','-no-pie',str(R/'tests/media/bridge_power_guard_test.cpp'),'-o',exe],'host-compile')
 host=json.loads(run([exe],'host-test'));assert host['synthetic_cases']==93
 wrapper=O/'arm-wrapper.cpp';wrapper.write_text('''#include "BridgePowerGuard.h"
 using namespace rehber::camera;

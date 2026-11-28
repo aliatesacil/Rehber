@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json
-R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-read-control';F=R/'firmware/stm32/RehberU575LidReadControl';D=R/'release/firmware/stm32u575-lid-read-control'
+R=Path(__file__).resolve().parents[1];B=R/'hardware/v10/research';O=B/'stm32u575-lid-read-control';F=R/'firmware/stm32u575/RehberU575LidReadControl';D=R/'release/firmware/stm32u575-lid-read-control'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text())
 parent=read(B/'servo-hinge-retention/validation.json');names=parent['prior_manifest_names']+['servo-hinge-retention'];prior={}
 for name in names:

@@ -3,13 +3,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ -x .tools/kicad/usr/bin/kicad-cli ]]; then source scripts/env.sh; fi
 mkdir -p release/reports
-for board_dir in hardware hardware/gnss; do
+for board_dir in hardware/v02 hardware/v02/gnss; do
  kicad-cli sch erc "$board_dir/rehber.kicad_sch" --exit-code-violations -o "$board_dir/erc.txt"
  kicad-cli pcb drc "$board_dir/rehber.kicad_pcb" --exit-code-violations -o "$board_dir/drc.txt"
  kicad-cli sch export netlist --format kicadxml "$board_dir/rehber.kicad_sch" -o "$board_dir/rehber.net.xml"
 done
-python3 scripts/verify_netlist.py
-python3 scripts/verify_netlist.py --gnss
+python3 scripts/hardware/verify_netlist.py
+python3 scripts/hardware/verify_netlist.py --gnss
 python3 tests/app/route_upload_test.py
 TEST_DIR="$(mktemp -d /tmp/rehber-tests.XXXXXX)"
 trap 'rm -rf "$TEST_DIR"' EXIT

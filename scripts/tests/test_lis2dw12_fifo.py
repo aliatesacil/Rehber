@@ -1,0 +1,16 @@
+import sys as _rehber_sys
+from pathlib import Path as _RehberPath
+_rehber_scripts = _RehberPath(__file__).resolve().parents[1]
+_rehber_sys.path[:0] = [str(_rehber_scripts)] + [str(_rehber_scripts / _n) for _n in ('common','hardware','mechanical','firmware','release','tests','android')]
+from script_paths import script_path as _script_path
+from pathlib import Path
+import hashlib,json,os,subprocess
+R=Path(__file__).resolve().parents[2];O=R/'hardware/v10/research/lis2dw12-fifo-driver';O.mkdir(exist_ok=True)
+files=[Path(__file__),R/'firmware/health/Lis2dw12Fifo.h',R/'tests/media/lis2dw12_fifo_test.cpp',R/'tests/media/lis2dw12_fifo_arm_probe.cpp'];sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();initial={str(p):sha(p)for p in files}
+exe=Path('/tmp/rehber-lis2dw12-fifo-test');r=subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(files[2]),'-o',str(exe)],capture_output=True,text=True);(O/'host-build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
+r=subprocess.run([str(exe)],env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},capture_output=True,text=True);(O/'host-test.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr;counts=json.loads(r.stdout);assert counts['scenarios']>200 and counts['assertions']>40000
+T=Path('/tmp/rehber-stm32-arm/bin');obj=O/'lis2dw12-fifo-cortex-m33.o';r=subprocess.run([str(T/'arm-none-eabi-g++'),'-std=c++17','-mcpu=cortex-m33','-mthumb','-mfpu=fpv5-sp-d16','-mfloat-abi=hard','-Os','-Wall','-Wextra','-Werror','-fno-exceptions','-fno-rtti','-ffunction-sections','-fdata-sections','-c',str(files[3]),'-o',str(obj)],capture_output=True,text=True);(O/'arm-build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
+syms=subprocess.check_output([str(T/'arm-none-eabi-nm'),'-C',str(obj)],text=True);(O/'arm-symbols.txt').write_text(syms)
+for name in ['Rehber_MotionProbeBegin','Rehber_MotionProbePoll','Rehber_MotionProbeTake','Rehber_MotionProbeStop']:assert name in syms
+assert all(sha(Path(p))==h for p,h in initial.items())
+report={'status':'PASS_COMPONENT_PROTOCOL_FAULT_TESTS_AND_ARM_COMPILE',**counts,'ASan':True,'UBSan':True,'LSan':False,'LSan_reason':'ptrace environment;detect_leaks=0','one_IO_operation_per_poll_checked':True,'I2C_effects_and_clock_power_grant_mocked':True,'reset_config_continuous_FIFO_BDU_auto_increment_executed':True,'first_FIFO_sample_discarded':True,'late_IO_grant_revocation_each_operation_injected':True,'mode_corruption_and_overrun_during_copy_rejected':True,'poll_and_scan_gap_unconsumed_stalled_wraparound_and_stop_failures_checked':True,'read_time_not_physical_sampling_timestamp':True,'ODR_nominal_Hz':100,'range_g':2,'resolution_bits':14,'ARM_CortexM33_object_compiled':True,'ARM_object_is_not_application_firmware':True,'STM32_HAL_bus_and_power_binding':False,'hub_host_feed_implemented':False,'flashed':False,'physical_test':False,'full_goal_complete':False,'sha256':{str(p.relative_to(R)):sha(p)for p in files},'ARM_object_sha256':sha(obj)};(O/'test-check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:report[k]for k in ['status','scenarios','assertions','fault_injection_operations','ARM_CortexM33_object_compiled']}))

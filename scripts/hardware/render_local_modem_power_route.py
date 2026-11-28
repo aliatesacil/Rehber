@@ -1,0 +1,17 @@
+import sys as _rehber_sys
+from pathlib import Path as _RehberPath
+_rehber_scripts = _RehberPath(__file__).resolve().parents[1]
+_rehber_sys.path[:0] = [str(_rehber_scripts)] + [str(_rehber_scripts / _n) for _n in ('common','hardware','mechanical','firmware','release','tests','android')]
+from script_paths import script_path as _script_path
+from pathlib import Path
+import os,json,hashlib,subprocess,xml.etree.ElementTree as E,copy
+import cairosvg
+R=Path(__file__).resolve().parents[2];O=R/'hardware/v10/research/local-modem-power-route';assert not(O/'review-manifest.json').exists();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();env={**os.environ,'LD_LIBRARY_PATH':'/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu','QT_QPA_PLATFORM':'offscreen','XDG_CONFIG_HOME':'/tmp/rehber-rear-svg-config','XDG_CACHE_HOME':'/tmp/rehber-rear-svg-cache','XDG_DATA_HOME':'/tmp/rehber-rear-svg-data'};out=O/'preview';out.mkdir(exist_ok=True);board=O/'rehber-v32-local-modem-power.kicad_pcb';artifacts={};geometry={}
+for face in ['F','In1']:
+ svg=out/(face+'-native-full.svg');p=subprocess.run(['/tmp/rehber-build-tools/kicad/usr/bin/kicad-cli','pcb','export','svg','--layers',(face+'.Cu,'+face+'.Fab,'+face+'.CrtYd,Edge.Cuts')if face=='F'else'In1.Cu,Edge.Cuts','--black-and-white','--exclude-drawing-sheet','--page-size-mode','1','-o',str(svg),str(board)],env=env,capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
+ root=E.parse(svg).getroot();root.set('viewBox','133 117 12 9');root.set('width','12mm');root.set('height','9mm')
+ for child in list(root):
+  if child.tag.rsplit('}',1)[-1]=='title':root.remove(child)
+ cropped=out/(face+'-native-body.svg');E.ElementTree(root).write(cropped,encoding='utf-8',xml_declaration=True);png=cropped.with_suffix('.png');cairosvg.svg2png(url=str(cropped),write_to=str(png),output_width=1100,background_color='white');geometry[face]=sha(cropped)
+ for f in [svg,cropped,png]:artifacts[str(f.relative_to(R))]=sha(f)
+report={'status':'NATIVE_F_In1_LOCAL_POWER_CROPS_RENDERED','view_is_top_XY_F_and_In1':True,'local_crop_not_whole_body_full_SVG_retained':True,'cut_window_NOT_drawn_into_native_board':True,'normalized_cropped_svg_geometry_hash':geometry,'source_sha256':{str(p.relative_to(R)):sha(p)for p in [Path(__file__),board,O/'native-check.json']},'artifacts':artifacts,'physical_test':False,'goal_complete':False};(O/'render-check.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'])

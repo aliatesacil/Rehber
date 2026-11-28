@@ -1,0 +1,70 @@
+eski_yol,yeni_yol,islem,kategori,not
+android/,archive/android-esp32-0.4/,ARSIV,uygulama,Eski Android 0.4 kopyasi; aktif degil
+android prototip/,apps/android/,TASI,uygulama,Aktif cok modullu Android agaci
+android-u575-private/,apps/android-u575-private-delivery/,TASI,uygulama,U575 teslim/paket kopyasi
+service/,services/ocr/,TASI,servis,OCR + MP3 servisi
+kicad/9.0/,-,SIL,yerel arac,Yerel KiCad config kopyasi
+docs/V03.md,docs/versions/V03.md,TASI,dokuman,
+docs/V05.md,docs/versions/V05.md,TASI,dokuman,
+docs/V06.md,docs/versions/V06.md,TASI,dokuman,
+docs/V07.md,docs/versions/V07.md,TASI,dokuman,
+docs/V08.md,docs/versions/V08.md,TASI,dokuman,
+docs/V09.md,docs/versions/V09.md,TASI,dokuman,
+docs/V10.md,docs/versions/V10.md,TASI,dokuman,
+docs/V11.md,docs/versions/V11.md,TASI,dokuman,
+docs/HATA_INCELEMESI_2026-11-23.md,docs/incidents/2026-11-23-hata-incelemesi.md,TASI,dokuman,
+docs/HATA_INCELEMESI_2026-11-24.md,docs/incidents/2026-11-24-hata-incelemesi.md,TASI,dokuman,
+docs/NORMAL_KASA_INCELEMESI_2026-11-28.md,docs/incidents/2026-11-28-normal-kasa-incelemesi.md,TASI,dokuman,
+docs/DOGRULAMA.md,docs/verification/DOGRULAMA.md,TASI,dokuman,
+docs/KURULUM.md,docs/guides/KURULUM.md,TASI,dokuman,
+docs/PROTOKOL.md,docs/architecture/PROTOKOL.md,TASI,dokuman,
+docs/ESIM.md,docs/architecture/ESIM.md,TASI,dokuman,
+docs/GPS.md,docs/architecture/GPS.md,TASI,dokuman,
+docs/KAYNAKLAR.md,docs/references/KAYNAKLAR.md,TASI,dokuman,
+docs/KASA_MONTAJ.md,docs/mechanical/KASA_MONTAJ.md,TASI,dokuman,
+docs/KASA_KORDON.md,docs/mechanical/KASA_KORDON.md,TASI,dokuman,
+docs/routes/,docs/examples/routes/,TASI,dokuman,
+firmware/RehberV10/,firmware/esp32/RehberV10/,TASI,firmware,
+firmware/RehberV11/,firmware/esp32/RehberV11/,TASI,firmware,
+firmware/RehberV11Assistive/,firmware/esp32/RehberV11Assistive/,TASI,firmware,
+firmware/RehberV11Cellular/,firmware/esp32/RehberV11Cellular/,TASI,firmware,
+firmware/RehberV11CompactIO/,firmware/esp32/RehberV11CompactIO/,TASI,firmware,
+firmware/RehberV11CompactTarget/,firmware/esp32/RehberV11CompactTarget/,TASI,firmware,
+firmware/RehberV11Idle/,firmware/esp32/RehberV11Idle/,TASI,firmware,
+firmware/RehberV11Navigation/,firmware/esp32/RehberV11Navigation/,TASI,firmware,
+firmware/RehberV11Read/,firmware/esp32/RehberV11Read/,TASI,firmware,
+firmware/RehberKamera/,firmware/esp32/RehberKamera/,TASI,firmware,
+firmware/RehberBileklik/,firmware/nrf52/RehberBileklik/,TASI,firmware,
+firmware/RehberBileklikV03/,firmware/nrf52/RehberBileklikV03/,TASI,firmware,
+firmware/nordic/,firmware/nrf91/,TASI,firmware,
+firmware/stm32/,firmware/stm32u575/,TASI,firmware,
+firmware/build/,artifacts/legacy/firmware-build/,TASI,firmware,
+tests/u575_*,tests/stm32u575/,TASI,test,U575 testleri ve fixture lar
+tests/nrf_* / tests/cell_*,tests/nrf/,TASI,test,nRF/nRF91 testleri
+tests/esp32_* / tests/esp_*,tests/esp32/,TASI,test,ESP32 testleri
+tests/v10_* / tests/v11_* / tests/*_v10_test.cpp / tests/*_v11_test.cpp,tests/app/,TASI,test,Uygulama testleri
+tests/camera_* / tests/audio_* / tests/read_* / tests/haptic_*,tests/media/,TASI,test,Kamera/ses/okuma
+tests/firmware_* / tests/gnss_*,tests/integration/,TASI,test,Butunlesik testler
+tests/poc_*,tests/poc/,TASI,test,PoC testleri
+tests/*_stubs/,tests/stubs/,TASI,test,Stub klasorleri; genel olanlar tests/stubs/generic/
+tests/placement/,tests/placement/,KALIR,test,Yerinde kaldi
+scripts/* (cikti hardware/),scripts/hardware/,TASI,script,~917 script
+scripts/* (cikti mechanical/),scripts/mechanical/,TASI,script,~101 script
+scripts/* (firmware derleme/denetim),scripts/firmware/,TASI,script,~62 script
+scripts/* (paket/release),scripts/release/,TASI,script,~150 script
+scripts/test_*.py,scripts/tests/,KALIR,script,~60 test calistirici
+scripts/* (Android denetimi),scripts/android/,TASI,script,2 script
+scripts/* (kalan),scripts/common/,TASI,script,~87 ortak cozucu
+scripts/env.sh / scripts/check.sh,scripts/env.sh / scripts/check.sh,KALIR,script,KOK - kokte kaldi
+scripts/script_paths.py,scripts/script_paths.py,KALIR,script,YENI - 1381 script icin tam esleme
+hardware/*.kicad_* + kok tasarim dosyalari,hardware/v02/,TASI,donanim,v0.2 kok tasarim
+hardware/gnss/,hardware/v02/gnss/,TASI,donanim,v0.2 GNSS karti
+"hardware/footprints/, libraries/, licenses/, preview/, gerbers/, Rehber.pretty/",hardware/v02/,TASI,donanim,v0.2 uretim/kutuphane dosyalari
+hardware/v03/ ... v11/,hardware/v03/ ... v11/,KALIR,donanim,Surum kimlikleri korundu
+hardware/v10/research/,hardware/v10/research/,KALIR,donanim,239 konu; INDEX.md eklendi
+hardware/current-requirements.json,hardware/current-requirements.json,KALIR,donanim,Canli gereksinim dosyasi
+mechanical/v04/ ... v82/,mechanical/v04/ ... v82/,KALIR,mekanik,71 surum klasoru yerinde; README indeksi eklendi
+mechanical/enclosure.scad + gps_pod.scad,mechanical/,KALIR,mekanik,v0.2 arsiv
+release/,release/,KALIR,release,Uretilmis cikti; README + INDEX eklendi
+.tools/,.tools/,KALIR,yerel arac,Git disi; build/log temizligi yapildi
+.tools/build-*,-,SIL,yerel arac,Yeniden uretilir

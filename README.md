@@ -75,4 +75,5 @@ Başvuru raporu, özet, poster/sunum ve uyumluluk kontrol listesi:
 - Yeni mekanik sürüm `mechanical/vXX-konu/` olarak açılır ve `mechanical/README.md` indeksine eklenir.
 - `release/` ve `.tools/` üretilmiş/yerel çıktıdır; commit edilmez.
 
-Ayrıntılı çalışma düzeni: [docs/CALISMA_DUZENI.md](docs/CALISMA_DUZENI.md).
+Ayrıntılı çalışma düzeni: [docs/CALISMA_DUZENI.md](docs/CALISMA_DUZENI.md).  
+Klasörlerin eski/yeni yolları: [docs/migration/README.md](docs/migration/README.md).

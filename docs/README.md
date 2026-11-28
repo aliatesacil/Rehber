@@ -14,6 +14,7 @@ Bu klasör konuya göre düzenlenmiştir. Tarihli inceleme raporları `incidents
 | `examples/routes/` | Rota dosyası şablonu | [template.json](examples/routes/template.json) |
 | `tubitak-2204a/` | 2204-A başvuru, rapor, poster ve etik kontrol listesi | [README.md](tubitak-2204a/README.md) |
 | `archive/` | Eski README ve dondurulmuş belgeler | [README-2026-11-28.md](archive/README-2026-11-28.md) |
+| `migration/` | Klasörlerin eski/yeni yolları | [README.md](migration/README.md) |
 
 ## Çalışma belgeleri
 

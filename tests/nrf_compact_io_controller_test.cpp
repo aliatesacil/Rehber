@@ -97,8 +97,8 @@ int main(){int cases=0;
   const int callCount=baseline.calls;
   for(int failure=1;failure<=callCount;++failure) {
     Fake f;f.failAt=failure;NrfBoardController c(f);c.begin();advance(f,c,80);
-    if(c.state()==NrfBoardState::Off)c.start();advance(f,c,160);
-    if(c.ready())c.stop();advance(f,c,60);
+    if(c.state()==NrfBoardState::Off){c.start();}advance(f,c,160);
+    if(c.ready()){c.stop();}advance(f,c,60);
     if(f.calls>=failure){assert(!c.ready());assert(c.fault()!=NrfBoardFault::None);assert(!c.start());}
     ++cases;
   }
@@ -120,7 +120,7 @@ int main(){int cases=0;
   {Fake f;NrfBoardController c(f);off(f,c);assert(c.start(NrfStartMode::Programming));advance(f,c,200);f.lowVoltage=true;
    advance(f,c,80);assert(c.state()==NrfBoardState::Fault&&!f.uartStarts);++cases;}
   for(int chunk=1;chunk<=8;++chunk){SerialFake f;f.limit=chunk;NrfModelProbe p(f);assert(p.begin());
-    for(int i=0;i<10;++i)p.poll();assert(f.tx=="AT+CGMM\r");
+    for(int i=0;i<10;++i){p.poll();}assert(f.tx=="AT+CGMM\r");
     for(char c:std::string("\r\nAT+CGMM\r\nnRF9151-LACA\r\nOK\r\n")){f.feed(std::string(1,c));p.poll();}
     assert(p.state()==NrfProbeState::Matched);p.cancel();assert(p.state()==NrfProbeState::Idle);++cases;}
   for(const std::string& reply:std::vector<std::string>{"\r\nOK\r\n","nRF9160-SICA\r\nOK\r\n","ERROR\r\n","+CME ERROR: 1\r\n","INIT ERROR\r\n",std::string(100,'x')}) {

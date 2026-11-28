@@ -30,7 +30,7 @@ int main(){
  for(int a=0;a<=45;a+=5)for(int b=0;b<=45;b+=5)travel(a,b);
  travel(0,45,0xfffffff0U);travel(45,0,0xfffffff0U);
  for(int k=0;k<4;k++) {++scenarios;Mock m;Controller c(m);auto cfg=qualified();
-  if(k==0)cfg.strokeCalibrated=false;if(k==1)cfg.guardQualified=false;if(k==2)cfg.clutchQualified=false;if(k==3)cfg.tripCurrentA=0;
+  if(k==0){cfg.strokeCalibrated=false;}if(k==1)cfg.guardQualified=false;if(k==2)cfg.clutchQualified=false;if(k==3)cfg.tripCurrentA=0;
   CHECK(!c.arm(cfg));CHECK(!m.on);CHECK(!c.request(10,0,good(0)));CHECK(m.moves.empty());
  }
  for(int k=0;k<12;k++){++scenarios;Mock m;Controller c(m);CHECK(c.arm(qualified()));CHECK(c.request(45,100,good(100)));
@@ -49,7 +49,7 @@ int main(){
   CHECK(!c.request(target,0,good(0)));CHECK(c.fault()==Fault::Input);CHECK(!m.on);
  }
  for(int k=0;k<3;k++){++scenarios;Mock m;Controller c(m);CHECK(c.arm(qualified()));
-  if(k==0)m.failOn=true;if(k==1)m.failStroke=true;
+  if(k==0){m.failOn=true;}if(k==1)m.failStroke=true;
   if(k<2)CHECK(!c.request(45,0,good(0)));
   else {CHECK(c.request(45,0,good(0)));m.failOff=true;c.stop();}
   CHECK(c.fault()==Fault::Output);CHECK(!c.imageAllowed(0));

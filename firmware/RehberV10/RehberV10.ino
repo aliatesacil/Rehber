@@ -85,11 +85,25 @@ uint32_t cameraRequestedAt=0;
 bool stopWasPressed=false,uploadDraining=false;
 uint32_t stopReleasedAt=0,uploadQuietAt=0;
 
-void message(const char *text) {
-  // Never wait for a USB host while sequencing rails. Lost diagnostics are OK.
-  const size_t length=strlen(text);
-  if (Serial && Serial.availableForWrite()>=static_cast<int>(length))
-    Serial.write(reinterpret_cast<const uint8_t *>(text),length);
+// Never waits for a USB host while sequencing rails. Protocol replies are queued whole and drained as the USB CDC buffer frees up. Never blocks the
+// control loop; a briefly full buffer delays a line instead of silently dropping it. Without a host,
+// or when the queue itself is full, the whole line is dropped (never sent partially).
+static uint8_t serialOut[512];static size_t serialHead=0,serialLen=0;
+void drainSerial(){
+ if(!Serial){serialHead=serialLen=0;return;}
+ while(serialLen){
+  const int room=Serial.availableForWrite();if(room<=0)return;
+  size_t n=serialLen;if(n>size_t(room))n=size_t(room);if(n>sizeof(serialOut)-serialHead)n=sizeof(serialOut)-serialHead;
+  const size_t w=Serial.write(serialOut+serialHead,n);if(!w)return;
+  serialHead=(serialHead+w)%sizeof(serialOut);serialLen-=w;
+ }
+}
+void message(const char *s){
+ drainSerial();
+ const size_t n=strlen(s);
+ if(!Serial||n>sizeof(serialOut)-serialLen)return;
+ for(size_t i=0;i<n;++i)serialOut[(serialHead+serialLen+i)%sizeof(serialOut)]=uint8_t(s[i]);
+ serialLen+=n;drainSerial();
 }
 bool audioActive(){return audioPreview.active() || ocrReply.active() || readVoice.busy();}
 bool modemActive(){return modem.state()!=ModemState::Off && modem.state()!=ModemState::Fault;}
@@ -230,6 +244,7 @@ void setup() {
   }
 }
 void loop() {
+  drainSerial();
   if (!enabled) { message("Board init failed; outputs held off.\n");delay(1000);return; }
   const uint32_t now=millis();
   utcClock.expire(now);

@@ -14,7 +14,7 @@ struct Serial:NrfSerialIo {
  bool clearRx()override{incoming.clear();return !bad;}
  void reply(rc_frame f){uint8_t b[RC_ENCODED];if(wrongSession)f.session++;size_t n=rc_pack(&f,b,sizeof(b));assert(n);if(badCRC)b[n-3]^=1;incoming.insert(incoming.end(),b,b+n);if(extra)incoming.push_back(1);}
  int transmit(const uint8_t*p,size_t n)override{
-  if(bad)return -1;n=std::min(n,size_t(chunk));
+  if(bad){return -1;}n=std::min(n,size_t(chunk));
   for(size_t i=0;i<n;i++){
    if(p[i])part.push_back(p[i]);else if(!part.empty()){
     rc_frame f{};assert(rc_unpack(part.data(),part.size(),&f));requests.push_back(f);part.clear();
@@ -26,7 +26,7 @@ struct Serial:NrfSerialIo {
   }return int(n);
  }
  int receive(uint8_t*p,size_t n)override{
-  if(bad)return -1;n=std::min(n,incoming.size());std::copy_n(incoming.begin(),n,p);incoming.erase(incoming.begin(),incoming.begin()+n);return int(n);
+  if(bad){return -1;}n=std::min(n,incoming.size());std::copy_n(incoming.begin(),n,p);incoming.erase(incoming.begin(),incoming.begin()+n);return int(n);
  }
 };
 static void run(Serial&s,NrfCellClient&c,unsigned n=100){for(unsigned i=0;i<n;i++){++s.now;c.poll();}}
@@ -35,7 +35,7 @@ int main(){
  CHECK(rc_crc((const uint8_t*)"123456789",9)==0xcbf43926);
  for(size_t size=0;size<=RC_PAYLOAD;size++){
   rc_frame a{},b{};a.session=0xabcde0123400ULL;a.id=0x80000001;a.op=RC_SEND;a.length=uint16_t(size);
-  for(size_t i=0;i<size;i++)a.data[i]=uint8_t(i);uint8_t encoded[RC_ENCODED];size_t n=rc_pack(&a,encoded,sizeof(encoded));
+  for(size_t i=0;i<size;i++){a.data[i]=uint8_t(i);}uint8_t encoded[RC_ENCODED];size_t n=rc_pack(&a,encoded,sizeof(encoded));
   CHECK(n>0&&n<=RC_ENCODED&&encoded[n-1]==0);CHECK(rc_unpack(encoded,n-1,&b)&&a.session==b.session&&a.id==b.id&&a.length==b.length&&!memcmp(a.data,b.data,size));
   if(size==RC_PAYLOAD)for(size_t i=0;i<n-1;i++){encoded[i]^=1;CHECK(!rc_unpack(encoded,n-1,&b));encoded[i]^=1;}
  }
@@ -50,7 +50,7 @@ int main(){
  }
  for(int scenario=0;scenario<4;scenario++){
   Serial s;NrfCellClient c(s);CHECK(c.begin(1,"internet","ocr.example.com",512,1791300000));
-  if(scenario==0)s.bad=true;if(scenario==1)s.badCRC=true;if(scenario==2)s.wrongSession=true;if(scenario==3)s.extra=true;
+  if(scenario==0){s.bad=true;}if(scenario==1)s.badCRC=true;if(scenario==2)s.wrongSession=true;if(scenario==3)s.extra=true;
   run(s,c);CHECK(c.state()==CellClientState::Fault&&!c.response()&&!c.active());
  }
  for(unsigned cut=0;cut<30;cut++){

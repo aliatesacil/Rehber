@@ -14,6 +14,8 @@ import java.util.zip.CRC32;
 /** RCF1 commissioning record. No logging, preferences, export or secret readback. */
 public final class CellularSettingsBinary {
   public static final int MAX_BYTES = 4366;
+  /** V11 bracelets (nRF9151 modem, RC_CA_MAX) store at most 3584 PEM bytes; V10 accepts 4096. */
+  public static final int MAX_PEM = 3584;
   public static String certificate(byte[] input) {
     if (input == null || input.length > 8192) throw new IllegalArgumentException("CA dosyası en fazla 8 KB olmalı.");
     try {
@@ -26,7 +28,7 @@ public final class CellularSettingsBinary {
       if (cert.getBasicConstraints() < 0 || (usage != null && (usage.length <= 5 || !usage[5]))) throw new IllegalArgumentException();
       String body = Base64.getMimeEncoder(64, new byte[] {'\n'}).encodeToString(cert.getEncoded());
       String pem = "-----BEGIN CERTIFICATE-----\n" + body + "\n-----END CERTIFICATE-----\n";
-      if (pem.length() > 4096) throw new IllegalArgumentException();
+      if (pem.length() > MAX_PEM) throw new IllegalArgumentException();
       return pem;
     } catch (Exception e) { throw new IllegalArgumentException("Tek, geçerli tarihli bir CA sertifikası seç. Hizmetin sağlayıcısından alınmalı."); }
   }
@@ -38,7 +40,7 @@ public final class CellularSettingsBinary {
       throw new IllegalArgumentException("Hizmet alan adını gir; https://, bağlantı yolu veya port ekleme.");
     if (token == null || !token.matches("[A-Za-z0-9._~+/=-]{32,128}"))
       throw new IllegalArgumentException("Hizmetin verdiği 32–128 karakterlik erişim anahtarını gir.");
-    if (pem == null || pem.length() < 128 || pem.length() > 4096 ||
+    if (pem == null || pem.length() < 128 || pem.length() > MAX_PEM ||
         !pem.matches("-----BEGIN CERTIFICATE-----\n(?:[A-Za-z0-9+/=]{1,64}\n)+-----END CERTIFICATE-----\n"))
       throw new IllegalArgumentException("CA sertifikasını seç.");
     byte[] a = apn.getBytes(StandardCharsets.US_ASCII), h = host.getBytes(StandardCharsets.US_ASCII),

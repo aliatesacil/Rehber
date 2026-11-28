@@ -185,7 +185,7 @@ public final class BleLink {
               () -> {
                 if (g != gatt) return;
                 if (status != 0) {
-                  fail("Şifreli bildirim kurulamadı: " + status);
+                  fail("Şifreli bildirim kurulamadı: " + status + "." + staleBondHint(status));
                   return;
                 }
                 h.removeCallbacks(timeout);
@@ -209,7 +209,7 @@ public final class BleLink {
                 h.removeCallbacks(timeout);
                 busy = false;
                 if (status != 0) {
-                  fail("Bilekliğe veri gönderilemedi: " + status);
+                  fail("Bilekliğe veri gönderilemedi: " + status + "." + staleBondHint(status));
                   return;
                 }
                 pump();
@@ -261,6 +261,16 @@ public final class BleLink {
     }
     h.removeCallbacks(timeout);
     h.postDelayed(timeout, 4000);
+  }
+
+  /**
+   * A bond kept on the phone after the bracelet was reset or re-flashed fails with an
+   * authentication / encryption status. Apps cannot remove bonds, so tell the user how.
+   */
+  static String staleBondHint(int status) {
+    return status == 5 || status == 15 || status == 137
+        ? " Eski eşleştirme geçersiz olabilir: telefonun Bluetooth ayarlarında bilekliği unut, sonra yeniden bağlan."
+        : "";
   }
 
   private void fail(String reason) {

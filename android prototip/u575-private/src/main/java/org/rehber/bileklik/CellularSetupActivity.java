@@ -57,7 +57,7 @@ public final class CellularSetupActivity extends Activity {
     LinearLayout service=ui.card(root);ui.cardTitle(service,R.drawable.ic_cellular,"Hizmet bilgileri",null);
     apn=field(service,"Operatör APN adı",false);host=field(service,"Okuma hizmetinin alan adı",false);token=field(service,"Hizmet erişim anahtarı",true);
     certStatus=text(service,"CA sertifikası seçilmedi.",17);certStatus.setTextColor(ui.color(R.color.text_muted));
-    button(service,"CA sertifikası dosyası seç",R.drawable.ic_file,Ui.Style.OUTLINE,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,CERTIFICATE);});
+    button(service,"CA sertifikası dosyası seç",R.drawable.ic_file,Ui.Style.OUTLINE,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);try{startActivityForResult(i,CERTIFICATE);}catch(android.content.ActivityNotFoundException e){certStatus.setText("Dosya seçici bulunamadı. Telefonda dosya yöneticisi olmalı.");}});
     LinearLayout transfer=ui.card(root);ui.cardTitle(transfer,R.drawable.ic_usb,"Bilekliğe aktar",null);
     ui.note(transfer,"Bilekliği USB veri bağlantısıyla bağla. Bileklikteki işlemleri STOP ile durdur, ardından STOP'u bırakıp READ'i aktarım bitene kadar basılı tut. Başarı mesajından sonra READ'i bırak.",R.drawable.ic_warning,Ui.Tone.WARN);
     status=text(transfer,"Bilgiler bu telefonda kalıcı kaydedilmez.",18);status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);

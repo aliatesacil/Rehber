@@ -87,9 +87,25 @@ rehber_v10::ReadNotice failureNotice(){
  }
 }
 
+// Protocol replies are queued whole and drained as the USB CDC buffer frees up. Never blocks the
+// control loop; a briefly full buffer delays a line instead of silently dropping it. Without a host,
+// or when the queue itself is full, the whole line is dropped (never sent partially).
+static uint8_t serialOut[512];static size_t serialHead=0,serialLen=0;
+void drainSerial(){
+ if(!Serial){serialHead=serialLen=0;return;}
+ while(serialLen){
+  const int room=Serial.availableForWrite();if(room<=0)return;
+  size_t n=serialLen;if(n>size_t(room))n=size_t(room);if(n>sizeof(serialOut)-serialHead)n=sizeof(serialOut)-serialHead;
+  const size_t w=Serial.write(serialOut+serialHead,n);if(!w)return;
+  serialHead=(serialHead+w)%sizeof(serialOut);serialLen-=w;
+ }
+}
 void message(const char *s){
- size_t n=strlen(s);
- if(Serial&&Serial.availableForWrite()>=int(n))Serial.write(reinterpret_cast<const uint8_t*>(s),n);
+ drainSerial();
+ const size_t n=strlen(s);
+ if(!Serial||n>sizeof(serialOut)-serialLen)return;
+ for(size_t i=0;i<n;++i)serialOut[(serialHead+serialLen+i)%sizeof(serialOut)]=uint8_t(s[i]);
+ serialLen+=n;drainSerial();
 }
 void readFeedback(rehber_v10::HapticCue cue){
  haptic.begin(millis());readHaptic=haptic.request(cue,millis());
@@ -135,6 +151,7 @@ void setup(){
  message("g GPS, v route, c JPEG diagnostic, a setup notice, x stop, d debug, r recover, ? status; H/F route, K/P settings; READ prepares, fresh second press captures\n");
 }
 void loop(){
+ drainSerial();
  // Frequency recovery failures latch here while all application domains are off.
  if(!idlePower.healthy()){motor.allOff();delay(10);return;}
  resetGuard.poll();

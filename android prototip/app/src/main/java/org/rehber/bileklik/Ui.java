@@ -10,6 +10,7 @@ import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -18,6 +19,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.function.IntConsumer;
 
 /**
  * Code-only design kit shared by the activities. Framework views keep the prototype lightweight;
@@ -53,11 +55,37 @@ final class Ui {
     return d;
   }
 
-  GradientDrawable gradient(int start, int end, float radiusDp) {
-    GradientDrawable d =
-        new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {start, end});
-    d.setCornerRadius(dp(radiusDp));
+  /** Shared corner radii: slightly squarer shapes read as buttons more clearly than pills. */
+  static final float R_CARD = 24, R_BUTTON = 100, R_SMALL = 16;
+  /** Hairline / outline widths for the flat style. */
+  static final float HAIRLINE = 1, OUTLINE = 1;
+
+  GradientDrawable outlined(int fill, int stroke, float widthDp, float radiusDp) {
+    GradientDrawable d = rounded(fill, 0, radiusDp);
+    d.setStroke(Math.max(1, Math.round(widthDp * a.getResources().getDisplayMetrics().density)), stroke);
     return d;
+  }
+
+  /** Vector icon at an explicit size, for compound drawables larger than their 24dp default. */
+  Drawable icon(int res, int sizeDp, int tint) {
+    Drawable d = androidx.core.content.ContextCompat.getDrawable(a, res).mutate();
+    d.setBounds(0, 0, dp(sizeDp), dp(sizeDp));
+    d.setTint(tint);
+    return d;
+  }
+
+  /** Every action confirms the touch with a short vibration as well as the ripple. */
+  static void onTap(View v, Runnable action) {
+    v.setOnClickListener(
+        x -> {
+          x.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+          action.run();
+        });
+  }
+
+  GradientDrawable gradient(int start, int end, float radiusDp) {
+    // Flat style: solid fill in the start colour; the end colour is kept for API compatibility.
+    return rounded(start, 0, radiusDp);
   }
 
   GradientDrawable oval(int fill) {
@@ -67,57 +95,26 @@ final class Ui {
     return d;
   }
 
-  /**
-   * Hero surface: diagonal gradient with two soft decorative circles. Only the bottom corners are
-   * rounded so the header blends into the status bar scrim above it.
-   */
+  /** Header surface: one flat tone with rounded bottom corners. */
   Drawable heroBackground(float bottomRadiusDp) {
     float r = dp(bottomRadiusDp);
-    float[] radii = {0, 0, 0, 0, r, r, r, r};
-    GradientDrawable base =
-        new GradientDrawable(
-            GradientDrawable.Orientation.TL_BR,
-            new int[] {color(R.color.hero_start), color(R.color.hero_end)});
-    base.setCornerRadii(radii);
-    GradientDrawable glowA = oval(0x14FFFFFF);
-    GradientDrawable glowB = oval(0x0FFFFFFF);
-    LayerDrawable layers = new LayerDrawable(new Drawable[] {base, glowA, glowB});
-    layers.setLayerGravity(1, Gravity.TOP | Gravity.END);
-    layers.setLayerSize(1, dp(240), dp(240));
-    layers.setLayerInsetEnd(1, -dp(90));
-    layers.setLayerInsetTop(1, -dp(110));
-    layers.setLayerGravity(2, Gravity.BOTTOM | Gravity.START);
-    layers.setLayerSize(2, dp(170), dp(170));
-    layers.setLayerInsetStart(2, -dp(70));
-    layers.setLayerInsetBottom(2, -dp(80));
-    return new ClippedDrawable(layers, radii);
+    GradientDrawable base = new GradientDrawable();
+    base.setColor(color(R.color.hero_start));
+    base.setCornerRadii(new float[] {0, 0, 0, 0, r, r, r, r});
+    return base;
   }
 
-  /** Clips decorative layers to the rounded hero outline. */
-  private static final class ClippedDrawable extends android.graphics.drawable.DrawableWrapper {
-    private final float[] radii;
-    private final android.graphics.Path path = new android.graphics.Path();
-
-    ClippedDrawable(Drawable d, float[] radii) {
-      super(d);
-      this.radii = radii;
-    }
-
-    @Override
-    public void draw(android.graphics.Canvas c) {
-      path.reset();
-      path.addRoundRect(
-          new android.graphics.RectF(getBounds()), radii, android.graphics.Path.Direction.CW);
-      int save = c.save();
-      c.clipPath(path);
-      super.draw(c);
-      c.restoreToCount(save);
-    }
-
-    @Override
-    public void getOutline(android.graphics.Outline outline) {
-      outline.setRoundRect(getBounds(), radii[4]);
-    }
+  /** Reading panel: soft surface with a short accent bar on the leading edge. */
+  Drawable readerBackground() {
+    GradientDrawable base = rounded(color(R.color.surface_variant), 0, 20);
+    GradientDrawable bar = rounded(color(R.color.accent), 0, 2);
+    LayerDrawable layers = new LayerDrawable(new Drawable[] {base, bar});
+    layers.setLayerGravity(1, Gravity.START | Gravity.FILL_VERTICAL);
+    layers.setLayerWidth(1, dp(3));
+    layers.setLayerInsetStart(1, dp(10));
+    layers.setLayerInsetTop(1, dp(18));
+    layers.setLayerInsetBottom(1, dp(18));
+    return layers;
   }
 
   Drawable pressable(Drawable content, float radiusDp) {
@@ -135,7 +132,7 @@ final class Ui {
     v.setText(value);
     v.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
     v.setTextColor(color(colorRes));
-    v.setLineSpacing(dp(1), 1.12f);
+    v.setLineSpacing(0, 1.2f);
     return v;
   }
 
@@ -148,7 +145,7 @@ final class Ui {
     TextView v = text(value, sp, R.color.text);
     v.setTypeface(bold);
     v.setIncludeFontPadding(false);
-    v.setLetterSpacing(-0.01f);
+    v.setLetterSpacing(0f);
     markHeading(v);
     return v;
   }
@@ -157,7 +154,7 @@ final class Ui {
   TextView label(String value) {
     TextView v = text(value, 12, R.color.text_muted);
     v.setTypeface(bold);
-    v.setLetterSpacing(0.12f);
+    v.setLetterSpacing(0.08f);
     return v;
   }
 
@@ -214,9 +211,9 @@ final class Ui {
   /** Elevated surface with soft tinted shadow and generous padding for large text. */
   LinearLayout card(ViewGroup parent) {
     LinearLayout c = column();
-    c.setBackground(rounded(color(R.color.surface), color(R.color.card_stroke), 28));
-    c.setPadding(dp(20), dp(20), dp(20), dp(20));
-    c.setElevation(dp(3));
+    c.setBackground(rounded(color(R.color.surface), color(R.color.outline), R_CARD));
+    c.setPadding(dp(18), dp(20), dp(18), dp(20));
+    c.setElevation(0);
     if (Build.VERSION.SDK_INT >= 28) {
       c.setOutlineSpotShadowColor(color(R.color.shadow));
       c.setOutlineAmbientShadowColor(color(R.color.shadow));
@@ -241,6 +238,8 @@ final class Ui {
   /** Card header with a decorative icon badge, an accessible title and optional description. */
   void cardTitle(LinearLayout card, int icon, String title, String subtitle) {
     LinearLayout row = row();
+    // Top-aligned so the badge stays beside the title when the description wraps.
+    row.setGravity(Gravity.TOP);
     row.addView(
         badge(
             icon,
@@ -267,21 +266,21 @@ final class Ui {
   Button button(ViewGroup parent, String title, int icon, Style style, Runnable action) {
     Button b = new Button(a);
     b.setText(title);
-    b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+    b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
     b.setAllCaps(false);
     b.setTypeface(medium);
-    b.setLetterSpacing(0f);
+    b.setLetterSpacing(0.01f);
     b.setMinWidth(0);
     b.setMinimumWidth(0);
-    b.setMinHeight(dp(58));
-    b.setMinimumHeight(dp(58));
+    b.setMinHeight(dp(64));
+    b.setMinimumHeight(dp(64));
     b.setStateListAnimator(null);
     b.setGravity(Gravity.CENTER);
     b.setPadding(dp(20), dp(13), dp(20), dp(13));
     b.setCompoundDrawablePadding(dp(12));
-    if (icon != 0) b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
+    if (icon != 0) b.setCompoundDrawablesRelative(icon(icon, 26, 0xFF000000), null, null, null);
     style(b, style);
-    b.setOnClickListener(v -> action.run());
+    onTap(b, action);
     if (parent != null) parent.addView(b, matchWrap(12));
     return b;
   }
@@ -295,7 +294,7 @@ final class Ui {
     b.setPadding(dp(14), dp(14), dp(14), dp(14));
     b.setBackground(pressable(rounded(color(R.color.surface_variant), 0, 18), 18));
     b.setStateListAnimator(null);
-    b.setOnClickListener(v -> action.run());
+    onTap(b, action);
     return b;
   }
 
@@ -313,27 +312,33 @@ final class Ui {
     Drawable fill;
     switch (style) {
       case PRIMARY:
-        fill = gradient(color(R.color.primary), color(R.color.primary_dark), 20);
-        fg = color(R.color.on_primary);
+        // Same tone as the page (white / black); a slightly darker hairline and bold text mark
+        // the main action without a heavy frame.
+        fill = outlined(color(R.color.surface), color(R.color.stroke_strong), OUTLINE, R_BUTTON);
+        fg = color(R.color.text);
+        b.setTypeface(bold);
         break;
       case DANGER:
-        fill = gradient(color(R.color.danger), color(R.color.danger_dark), 20);
-        fg = color(R.color.on_danger);
+        // STOP follows the page tone with the same soft hairline as other buttons; its red text
+        // and icon keep it recognisable.
+        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
+        fg = color(R.color.stop_text);
+        b.setTypeface(bold);
         break;
       case OUTLINE:
-        fill = rounded(color(R.color.surface), color(R.color.outline_strong), 20);
+        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
         fg = color(R.color.text);
         break;
       case DANGER_OUTLINE:
-        fill = rounded(color(R.color.surface), color(R.color.danger_outline), 20);
+        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
         fg = color(R.color.danger_text);
         break;
       default:
-        fill = rounded(color(R.color.primary_container), 0, 20);
-        fg = color(R.color.on_primary_container);
+        fill = outlined(color(R.color.surface), color(R.color.stroke), HAIRLINE, R_BUTTON);
+        fg = color(R.color.text);
         break;
     }
-    b.setBackground(pressable(fill, 20));
+    b.setBackground(pressable(fill, R_BUTTON));
     b.setTextColor(fg);
     tintDrawables(b, fg);
   }
@@ -345,8 +350,8 @@ final class Ui {
   LinearLayout listAction(
       ViewGroup parent, String title, String subtitle, int icon, Tone tone, Runnable action) {
     LinearLayout r = row();
-    r.setMinimumHeight(dp(68));
-    r.setPadding(dp(12), dp(10), dp(14), dp(10));
+    r.setMinimumHeight(dp(72));
+    r.setPadding(dp(12), dp(12), dp(14), dp(12));
     int fill, fg;
     switch (tone) {
       case BAD:
@@ -362,15 +367,16 @@ final class Ui {
         fg = color(R.color.on_primary_container);
         break;
     }
-    r.setBackground(pressable(rounded(color(R.color.surface_variant), 0, 20), 20));
-    r.addView(badge(icon, fill, fg, 44, 14));
+    r.setBackground(
+        pressable(rounded(color(R.color.surface), color(R.color.stroke), R_CARD), R_CARD));
+    r.addView(badge(icon, color(R.color.surface_variant), color(R.color.text), 44, 22));
 
     LinearLayout texts = column();
-    TextView t = text(title, 17, R.color.text);
-    t.setTypeface(medium);
+    TextView t = text(title, 18, R.color.text);
+    t.setTypeface(bold);
     texts.addView(t);
     if (subtitle != null) {
-      TextView s = text(subtitle, 14, R.color.text_muted);
+      TextView s = text(subtitle, 15, R.color.text_muted);
       texts.addView(s, matchWrap(2));
     }
     LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, -2, 1);
@@ -387,7 +393,7 @@ final class Ui {
     r.setClickable(true);
     r.setFocusable(true);
     announceAsButton(r);
-    r.setOnClickListener(v -> action.run());
+    onTap(r, action);
     if (parent != null) parent.addView(r, matchWrap(10));
     return r;
   }
@@ -435,7 +441,7 @@ final class Ui {
     t.setClickable(true);
     t.setFocusable(true);
     announceAsButton(t);
-    t.setOnClickListener(v -> action.run());
+    onTap(t, action);
     return t;
   }
 
@@ -475,17 +481,17 @@ final class Ui {
       case OK:
         bg = color(R.color.ok_container);
         fg = color(R.color.on_ok_container);
-        dotColor = 0xFF22A55B;
+        dotColor = color(R.color.dot_ok);
         break;
       case WARN:
         bg = color(R.color.warn_container);
         fg = color(R.color.on_warn_container);
-        dotColor = 0xFFE0A100;
+        dotColor = color(R.color.dot_warn);
         break;
       case BAD:
         bg = color(R.color.danger_container);
         fg = color(R.color.on_danger_container);
-        dotColor = 0xFFD93025;
+        dotColor = color(R.color.dot_bad);
         break;
       case INFO:
         bg = color(R.color.primary_container);
@@ -504,6 +510,299 @@ final class Ui {
     GradientDrawable dot = oval(dotColor);
     dot.setSize(dp(9), dp(9));
     c.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
+  }
+
+  /**
+   * The main call to action of a page: a tall row with a large round icon, a bold title and a short
+   * explanation. PRIMARY is filled, everything else is a surface with a 2dp primary outline.
+   */
+  LinearLayout bigAction(
+      ViewGroup parent, String title, String subtitle, int icon, Style style, Runnable action) {
+    LinearLayout r = row();
+    boolean filled = style == Style.PRIMARY;
+    r.setMinimumHeight(dp(filled ? 112 : 92));
+    r.setPadding(dp(18), dp(16), dp(18), dp(16));
+    int fg = color(R.color.text);
+    Drawable bg =
+        pressable(
+            outlined(
+                color(R.color.surface),
+                color(filled ? R.color.stroke_strong : R.color.stroke),
+                OUTLINE,
+                R_CARD),
+            R_CARD);
+    r.setBackground(bg);
+    ImageView badge = new ImageView(a);
+    badge.setImageResource(icon);
+    badge.setImageTintList(ColorStateList.valueOf(fg));
+    GradientDrawable ring = oval(color(R.color.surface_variant));
+    badge.setBackground(ring);
+    int size = filled ? 60 : 52;
+    int pad = Math.round(size * 0.25f);
+    badge.setPadding(dp(pad), dp(pad), dp(pad), dp(pad));
+    badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    r.addView(badge, new LinearLayout.LayoutParams(dp(size), dp(size)));
+
+    LinearLayout texts = column();
+    TextView t = text(title, filled ? 23 : 20, R.color.text);
+    t.setTextColor(fg);
+    t.setTypeface(filled ? bold : medium);
+    t.setLetterSpacing(0f);
+    texts.addView(t);
+    if (subtitle != null) {
+      TextView s = text(subtitle, 15, R.color.text_muted);
+      texts.addView(s, matchWrap(3));
+    }
+    LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, -2, 1);
+    tp.setMarginStart(dp(16));
+    r.addView(texts, tp);
+    r.setClickable(true);
+    r.setFocusable(true);
+    announceAsButton(r);
+    onTap(r, action);
+    if (parent != null) parent.addView(r, matchWrap(12));
+    return r;
+  }
+
+  /**
+   * Camera-first hero action (as in Seeing AI, Be My Eyes and Lookout): one very large target
+   * with a centred icon, so the page's main task is found without aiming.
+   */
+  LinearLayout heroAction(
+      ViewGroup parent, String title, String subtitle, int icon, Runnable action) {
+    LinearLayout b = column();
+    b.setGravity(Gravity.CENTER);
+    b.setMinimumHeight(dp(224));
+    b.setPadding(dp(20), dp(24), dp(20), dp(24));
+    b.setBackground(
+        pressable(
+            outlined(color(R.color.surface), color(R.color.stroke_strong), OUTLINE, R_CARD),
+            R_CARD));
+    ImageView i = new ImageView(a);
+    i.setImageResource(icon);
+    i.setImageTintList(ColorStateList.valueOf(color(R.color.text)));
+    i.setBackground(oval(color(R.color.surface_variant)));
+    i.setPadding(dp(24), dp(24), dp(24), dp(24));
+    i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    b.addView(i, new LinearLayout.LayoutParams(dp(96), dp(96)));
+    TextView t = text(title, 26, R.color.text);
+    t.setTypeface(bold);
+    t.setGravity(Gravity.CENTER);
+    b.addView(t, wrap(16));
+    if (subtitle != null) {
+      TextView s = text(subtitle, 16, R.color.text_muted);
+      s.setGravity(Gravity.CENTER);
+      b.addView(s, wrap(4));
+    }
+    b.setClickable(true);
+    b.setFocusable(true);
+    announceAsButton(b);
+    onTap(b, action);
+    if (parent != null) parent.addView(b, matchWrap(4));
+    return b;
+  }
+
+  /** Square outlined button with a large centred icon, used in pairs (left / right). */
+  LinearLayout squareButton(String title, int icon, Runnable action) {
+    return squareButton(title, icon, 128, 48, action);
+  }
+
+  /** Compact variant for quick actions in a row (Soundscape-style "tap to hear"). */
+  LinearLayout squareButton(String title, int icon, int heightDp, int iconDp, Runnable action) {
+    LinearLayout b = column();
+    b.setGravity(Gravity.CENTER);
+    b.setMinimumHeight(dp(heightDp));
+    b.setPadding(dp(12), dp(16), dp(12), dp(16));
+    b.setBackground(
+        pressable(
+            outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_CARD),
+            R_CARD));
+    ImageView i = new ImageView(a);
+    i.setImageResource(icon);
+    i.setImageTintList(ColorStateList.valueOf(color(R.color.on_primary_container)));
+    i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    b.addView(i, new LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)));
+    TextView t = text(title, iconDp >= 48 ? 21 : 18, R.color.on_primary_container);
+    t.setTypeface(bold);
+    t.setGravity(Gravity.CENTER);
+    b.addView(t, wrap(8));
+    b.setClickable(true);
+    b.setFocusable(true);
+    announceAsButton(b);
+    onTap(b, action);
+    return b;
+  }
+
+  /**
+   * Bottom navigation with large icon + label tabs. TalkBack announces each as a tab and reads the
+   * selected state; selection styling is applied with {@link #selectTab}.
+   */
+  LinearLayout tabBar(String[] titles, int[] icons, IntConsumer onSelect) {
+    LinearLayout bar = new LinearLayout(a);
+    bar.setOrientation(LinearLayout.HORIZONTAL);
+    final int count = titles.length;
+    bar.setAccessibilityDelegate(
+        new View.AccessibilityDelegate() {
+          @Override
+          public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            info.setCollectionInfo(AccessibilityNodeInfo.CollectionInfo.obtain(1, count, false));
+          }
+        });
+    for (int i = 0; i < titles.length; i++) {
+      final int index = i;
+      LinearLayout tab = column();
+      tab.setGravity(Gravity.CENTER);
+      tab.setMinimumHeight(dp(72));
+      tab.setPadding(dp(4), dp(8), dp(4), dp(8));
+      tab.setBackground(pressable(new GradientDrawable(), R_BUTTON));
+      ImageView pillIcon = new ImageView(a);
+      pillIcon.setImageResource(icons[i]);
+      pillIcon.setPadding(dp(20), dp(5), dp(20), dp(5));
+      pillIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      tab.addView(pillIcon, new LinearLayout.LayoutParams(dp(68), dp(36)));
+      TextView label = text(titles[i], 15, R.color.text_muted);
+      label.setGravity(Gravity.CENTER);
+      tab.addView(label, wrap(4));
+      tab.setClickable(true);
+      tab.setFocusable(true);
+      tab.setContentDescription(titles[i]);
+      tab.setAccessibilityDelegate(
+          new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+              super.onInitializeAccessibilityNodeInfo(host, info);
+              info.setClassName("android.app.ActionBar$Tab");
+              info.setCollectionItemInfo(
+                  AccessibilityNodeInfo.CollectionItemInfo.obtain(0, 1, index, 1, false,
+                      host.isSelected()));
+            }
+          });
+      onTap(tab, () -> onSelect.accept(index));
+      bar.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+    return bar;
+  }
+
+  void selectTab(LinearLayout bar, int selected) {
+    for (int i = 0; i < bar.getChildCount(); i++) {
+      LinearLayout tab = (LinearLayout) bar.getChildAt(i);
+      boolean on = i == selected;
+      tab.setSelected(on);
+      ImageView pillIcon = (ImageView) tab.getChildAt(0);
+      TextView label = (TextView) tab.getChildAt(1);
+      pillIcon.setBackground(
+          on ? rounded(color(R.color.surface_variant), 0, 100) : null);
+      pillIcon.setImageTintList(
+          ColorStateList.valueOf(color(on ? R.color.text : R.color.text_muted)));
+      label.setTextColor(color(on ? R.color.text : R.color.text_muted));
+      label.setTypeface(on ? bold : medium);
+    }
+  }
+
+  /**
+   * Grid of status tiles, two per row. Each tile shows a quiet label above its value and is read by
+   * TalkBack as one item ("Pil, 3,92 V"). Returns the value views in label order.
+   */
+  TextView[] statGrid(ViewGroup parent, String... labels) {
+    TextView[] values = new TextView[labels.length];
+    LinearLayout grid = column();
+    for (int i = 0; i < labels.length; i += 2) {
+      LinearLayout r = new LinearLayout(a);
+      r.setOrientation(LinearLayout.HORIZONTAL);
+      for (int j = i; j < Math.min(i + 2, labels.length); j++) {
+        LinearLayout tile = column();
+        tile.setPadding(dp(14), dp(12), dp(14), dp(14));
+        tile.setFocusable(true);
+        if (Build.VERSION.SDK_INT >= 28) tile.setScreenReaderFocusable(true);
+        TextView l = label(labels[j]);
+        l.setLetterSpacing(0.06f);
+        tile.addView(l);
+        TextView v = text("—", 16, R.color.text);
+        v.setTypeface(medium);
+        v.setCompoundDrawablePadding(dp(8));
+        tile.addView(v, matchWrap(6));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1);
+        if (j > i) p.setMarginStart(dp(10));
+        r.addView(tile, p);
+        values[j] = v;
+        stat(v, "Bekleniyor", Tone.NEUTRAL);
+      }
+      if (labels.length - i == 1) r.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1));
+      grid.addView(r, matchWrap(i == 0 ? 0 : 10));
+    }
+    parent.addView(grid, matchWrap(16));
+    return values;
+  }
+
+  /** Updates a status tile's value; the tile surface follows the tone. */
+  void stat(TextView value, String text, Tone tone) {
+    int bg, fg, dotColor;
+    switch (tone) {
+      case OK:
+        bg = color(R.color.ok_container);
+        fg = color(R.color.on_ok_container);
+        dotColor = color(R.color.dot_ok);
+        break;
+      case WARN:
+        bg = color(R.color.warn_container);
+        fg = color(R.color.on_warn_container);
+        dotColor = color(R.color.dot_warn);
+        break;
+      case BAD:
+        bg = color(R.color.danger_container);
+        fg = color(R.color.on_danger_container);
+        dotColor = color(R.color.dot_bad);
+        break;
+      case INFO:
+        bg = color(R.color.primary_container);
+        fg = color(R.color.on_primary_container);
+        dotColor = color(R.color.accent);
+        break;
+      default:
+        bg = color(R.color.surface_variant);
+        fg = color(R.color.text_muted);
+        dotColor = color(R.color.outline_strong);
+        break;
+    }
+    value.setText(text);
+    value.setTextColor(fg);
+    GradientDrawable dot = oval(dotColor);
+    dot.setSize(dp(9), dp(9));
+    value.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
+    View tile = (View) value.getParent();
+    tile.setBackground(rounded(bg, 0, 18));
+    TextView l = (TextView) ((ViewGroup) tile).getChildAt(0);
+    l.setTextColor(fg);
+    l.setAlpha(0.8f);
+  }
+
+  /**
+   * Numbered instructions. Each step is one TalkBack item; the number badge is decorative because
+   * the description already starts with the step number.
+   */
+  LinearLayout steps(ViewGroup parent, String... items) {
+    LinearLayout list = column();
+    for (int i = 0; i < items.length; i++) {
+      LinearLayout r = row();
+      r.setGravity(Gravity.TOP);
+      TextView n = text(String.valueOf(i + 1), 15, R.color.on_primary_container);
+      n.setTypeface(bold);
+      n.setGravity(Gravity.CENTER);
+      n.setIncludeFontPadding(false);
+      n.setBackground(oval(color(R.color.primary_container)));
+      n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      r.addView(n, new LinearLayout.LayoutParams(dp(30), dp(30)));
+      TextView t = text(items[i], 16, R.color.text);
+      t.setPadding(0, dp(4), 0, 0);
+      t.setContentDescription((i + 1) + ". " + items[i]);
+      LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, -2, 1);
+      tp.setMarginStart(dp(14));
+      r.addView(t, tp);
+      list.addView(r, matchWrap(i == 0 ? 0 : 14));
+    }
+    parent.addView(list, matchWrap(18));
+    return list;
   }
 
   /** Supporting note with tone-specific surface, icon and readable foreground colours. */
@@ -533,7 +832,8 @@ final class Ui {
         break;
     }
     n.setTextColor(fg);
-    n.setBackground(rounded(bg, 0, 18));
+    // Neutral notes get a hairline so they stay visible on the page background as well as in cards.
+    n.setBackground(rounded(bg, tone == Tone.NEUTRAL ? color(R.color.outline) : 0, 18));
     n.setPadding(dp(16), dp(14), dp(16), dp(14));
     n.setCompoundDrawablePadding(dp(12));
     n.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);

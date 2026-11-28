@@ -53,7 +53,10 @@ class Engine:
                 with wave.open(str(root / 'speech.wav'), 'rb') as wav:
                     if wav.getnframes() / wav.getframerate() > 60:
                         raise ValueError('text_too_long')
-                subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(root / 'speech.wav'),
+                # One thread each: the container caps PIDs at 64 and ffmpeg otherwise sizes its
+                # filter/codec pools from the host's CPU count, not the container's 2-CPU limit.
+                subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-filter_threads', '1',
+                                '-i', str(root / 'speech.wav'), '-threads', '1',
                                 '-ar', '16000', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '32k',
                                 '-af', 'volume=0.25', '-write_xing', '0', '-id3v2_version', '0', str(root / 'speech.mp3')],
                                check=True, timeout=10, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -61,7 +64,7 @@ class Engine:
                 if not 0 < len(audio) <= MAX_AUDIO:
                     raise ValueError('text_too_long')
                 return audio
-            except (subprocess.SubprocessError, OSError) as error:
+            except (subprocess.SubprocessError, OSError, UnicodeDecodeError) as error:
                 raise EngineError() from error
 
 
@@ -91,7 +94,8 @@ class App:
         request_id = env.get('HTTP_X_REQUEST_ID', '')
         if not re.fullmatch('[a-f0-9]{32}', request_id):
             return error('400 Bad Request', 'request_id')
-        if env.get('CONTENT_TYPE') != 'image/jpeg':
+        # Media type only; parameters such as "; charset=..." are allowed (RFC 9110 §8.3).
+        if env.get('CONTENT_TYPE', '').split(';', 1)[0].strip().lower() != 'image/jpeg':
             return error('415 Unsupported Media Type', 'jpeg_required')
         try:
             length = int(env.get('CONTENT_LENGTH', ''))
@@ -99,12 +103,14 @@ class App:
             return error('411 Length Required', 'length')
         if not 0 < length <= MAX_JPEG:
             return error('413 Payload Too Large', 'length')
+        # Read the body before taking the single OCR slot: a slow cellular upload must not make
+        # every other client see "busy" while no OCR is running.
+        jpeg = env['wsgi.input'].read(length)
+        if len(jpeg) != length:
+            return error('400 Bad Request', 'incomplete')
         if not self.slot.acquire(blocking=False):
             return error('503 Service Unavailable', 'busy')
         try:
-            jpeg = env['wsgi.input'].read(length)
-            if len(jpeg) != length:
-                return error('400 Bad Request', 'incomplete')
             try:
                 audio = self.engine.convert(jpeg)
             except ValueError as exc:

@@ -26,9 +26,25 @@ uint32_t readyAt=0,quietAt=0;
 NrfBoardState lastPower=NrfBoardState::Uninitialized;
 NrfProbeState lastProbe=NrfProbeState::Idle;
 
+// Protocol replies are queued whole and drained as the USB CDC buffer frees up. Never blocks the
+// control loop; a briefly full buffer delays a line instead of silently dropping it. Without a host,
+// or when the queue itself is full, the whole line is dropped (never sent partially).
+static uint8_t serialOut[512];static size_t serialHead=0,serialLen=0;
+void drainSerial(){
+ if(!Serial){serialHead=serialLen=0;return;}
+ while(serialLen){
+  const int room=Serial.availableForWrite();if(room<=0)return;
+  size_t n=serialLen;if(n>size_t(room))n=size_t(room);if(n>sizeof(serialOut)-serialHead)n=sizeof(serialOut)-serialHead;
+  const size_t w=Serial.write(serialOut+serialHead,n);if(!w)return;
+  serialHead=(serialHead+w)%sizeof(serialOut);serialLen-=w;
+ }
+}
 void message(const char *s){
- size_t n=strlen(s);
- if(Serial&&Serial.availableForWrite()>=int(n))Serial.write(reinterpret_cast<const uint8_t*>(s),n);
+ drainSerial();
+ const size_t n=strlen(s);
+ if(!Serial||n>sizeof(serialOut)-serialLen)return;
+ for(size_t i=0;i<n;++i)serialOut[(serialHead+serialLen+i)%sizeof(serialOut)]=uint8_t(s[i]);
+ serialLen+=n;drainSerial();
 }
 void stopAll(){
  route.stop();gps.cancel();probe.cancel();probePending=routePending=false;
@@ -52,6 +68,7 @@ void setup(){
  message("g GPS, v route, x stop, d debug, r recover, ? status; H/F Android route upload\n");
 }
 void loop(){
+ drainSerial();
  if(initialized)power.poll();
  bool readHigh=true,stopHigh=false;
  bool inputs=initialized&&board.input(9,readHigh)&&board.input(10,stopHigh);

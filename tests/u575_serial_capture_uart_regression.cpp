@@ -14,7 +14,7 @@ struct RCC_TypeDef {uint32_t AHB1ENR=0,APB2ENR=0;};static RCC_TypeDef rcc;static
 struct Flash {uint32_t OPTR=0;};static Flash fl;static Flash* FLASH=&fl;
 struct Cache {uint32_t CR=0;};static Cache cache;static Cache* DCACHE1=&cache;
 struct Dma {uint32_t CCR=0;};static Dma dma;static Dma* GPDMA1_Channel0=&dma;
-static uint32_t tick=100,pclk=160000000;uint32_t SystemCoreClock=160000000;static unsigned ipsr=0;static bool allow=true,configOK=true,pinHigh=false;static std::deque<uint8_t> incoming;static std::vector<uint8_t> sent;static bool irqEnabled=false;
+static uint32_t tick=100,pclk=160000000;uint32_t SystemCoreClock=160000000;static unsigned ipsr=0,irqPrio=99;static bool allow=true,configOK=true,pinHigh=false;static std::deque<uint8_t> incoming;static std::vector<uint8_t> sent;static bool irqEnabled=false;
 constexpr uint32_t USART_ISR_PE=1,USART_ISR_FE=2,USART_ISR_NE=4,USART_ISR_ORE=8,USART_ISR_RXNE_RXFNE=16,USART_ISR_TXE_TXFNF=32,USART_ISR_TEACK=64,USART_ISR_REACK=128;
 constexpr uint32_t USART_CR1_UE=1,USART_CR1_TE=2,USART_CR1_RE=4,USART_CR1_RXNEIE_RXFNEIE=8,USART_CR1_PEIE=16,USART_CR1_TXEIE_TXFNFIE=32;
 constexpr uint32_t USART_CR3_EIE=1,USART_CR3_DMAR=2,USART_CR3_DMAT=4;
@@ -28,11 +28,11 @@ constexpr uintptr_t SRAM3_BASE=0x20040000;constexpr uint32_t SRAM3_SIZE=524288,F
 constexpr unsigned USART1_IRQn=61,DCMI_PSSI_IRQn=2,GPDMA1_Channel0_IRQn=3,GPIO_PIN_6=64,GPIO_PIN_7=128,GPIO_MODE_OUTPUT_PP=1,GPIO_MODE_ANALOG=3,GPIO_MODE_AF_PP=2,GPIO_NOPULL=0,GPIO_SPEED_FREQ_LOW=0,GPIO_SPEED_FREQ_HIGH=1,GPIO_AF7_USART1=7,GPIO_PIN_RESET=0,GPIO_PIN_SET=1,HAL_OK=0;
 constexpr uint32_t RCC_PERIPHCLK_USART1=1,RCC_USART1CLKSOURCE_PCLK2=0;
 struct GPIO_InitTypeDef {uint32_t Pin=0,Mode=0,Pull=0,Speed=0,Alternate=0;};struct RCC_PeriphCLKInitTypeDef {uint32_t PeriphClockSelection=0,Usart1ClockSelection=0;};
-static unsigned __get_IPSR(){return ipsr;}static void __DSB(){}static uint32_t HAL_GetTick(){return tick;}static uint32_t HAL_RCC_GetPCLK2Freq(){return pclk;}
+static unsigned __get_IPSR(){return ipsr;}static void __DSB(){}static void __ISB(){}static uint32_t HAL_GetTick(){return tick;}static uint32_t HAL_RCC_GetPCLK2Freq(){return pclk;}
 static void HAL_GPIO_WritePin(GPIO_TypeDef* p,uint32_t mask,unsigned b){pinHigh=b;if(b)p->IDR|=mask;else p->IDR&=~mask;}
 static unsigned HAL_GPIO_ReadPin(GPIO_TypeDef*,uint32_t){return pinHigh?GPIO_PIN_SET:GPIO_PIN_RESET;}
 static void HAL_GPIO_Init(GPIO_TypeDef* p,const GPIO_InitTypeDef* c){for(unsigned i=0;i<16;++i)if(c->Pin&(1u<<i))p->MODER=(p->MODER&~(3u<<(i*2)))|((c->Mode&3)<<(i*2));}
-static void HAL_NVIC_DisableIRQ(unsigned n){if(n==USART1_IRQn)irqEnabled=false;}static void HAL_NVIC_EnableIRQ(unsigned n){if(n==USART1_IRQn)irqEnabled=true;}static void HAL_NVIC_ClearPendingIRQ(unsigned){}static void HAL_NVIC_SetPriority(unsigned,unsigned,unsigned){}
+static void HAL_NVIC_DisableIRQ(unsigned n){if(n==USART1_IRQn)irqEnabled=false;}static void HAL_NVIC_EnableIRQ(unsigned n){if(n==USART1_IRQn)irqEnabled=true;}static void HAL_NVIC_ClearPendingIRQ(unsigned){}static void HAL_NVIC_SetPriority(unsigned n,unsigned prio,unsigned){if(n==USART1_IRQn)irqPrio=prio;}
 static unsigned HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef*){return configOK?HAL_OK:1;}
 #define __HAL_RCC_GPIOB_CLK_ENABLE() ((void)0)
 #define __HAL_RCC_SRAM3_CLK_ENABLE() ((void)0)
@@ -56,9 +56,9 @@ static bool ctrl(void*,const uint8_t* b,size_t n,uint32_t){Control c;if(!decodeC
 static bool img(void*,const uint8_t* b,size_t n,uint32_t){Packet p;if(!decode(b,n,p))return false;++images;return true;}
 static void fault(void*){++faults;if(reentrantClose)Rehber_SerialUartClose();}
 static SerialUartQualification qualified(){return {true,true,true,true};}
-static void reset(){Rehber_SerialUartClose();callbacks={};initialized=false;active.store(0);clocked=closing=false;parser.resetQuiesced();store.cancelAll();receiver.cancel();controls=images=faults=0;allow=configOK=true;ipsr=0;fl.OPTR=cache.CR=dma.CCR=rcc.AHB1ENR=rcc.APB2ENR=0;SystemCoreClock=pclk=160000000;tick=100;sent.clear();incoming.clear();reentrantClose=false;}
+static void reset(){Rehber_SerialUartClose();callbacks={};initialized=false;active.store(0);clocked=closing=false;parser.resetQuiesced();store.cancelAll();receiver.cancel();controls=images=faults=0;allow=configOK=true;ipsr=0;irqPrio=99;fl.OPTR=cache.CR=dma.CCR=rcc.AHB1ENR=rcc.APB2ENR=0;SystemCoreClock=pclk=160000000;tick=100;sent.clear();incoming.clear();reentrantClose=false;}
 static void begin(){reset();assert(Rehber_CameraBegin());SerialCameraCallbacks c{nullptr,ctrl,img,fault};assert(Rehber_SerialUartRegister(&c));}
-static void open(){auto q=qualified();assert(Rehber_SerialUartOpen(&q)&&Rehber_SerialUartActive()&&irqEnabled&&USART1->BRR==80);}
+static void open(){auto q=qualified();assert(Rehber_SerialUartOpen(&q)&&Rehber_SerialUartActive()&&irqEnabled&&irqPrio==5&&USART1->BRR==80);}
 static std::vector<uint8_t> control(){std::vector<uint8_t> b(32);assert(encodeControl({ControlOp::Request,3,5,0,0},b.data(),b.size()));return b;}
 static void receive(const std::vector<uint8_t>& b){incoming.insert(incoming.end(),b.begin(),b.end());uart.ISR|=USART_ISR_RXNE_RXFNE;}
 int main(){
@@ -68,7 +68,9 @@ int main(){
  {begin();open();assert(!Rehber_CameraRequest(100,true)&&!Rehber_CameraRelease()&&!Rehber_CameraClockStart(20000000)&&!Rehber_CameraControlArm(true)&&!Rehber_CameraControlAuthorized());size_t n=22;assert(!Rehber_CameraData(&n)&&n==0&&!Rehber_CameraQuiescent());Rehber_SerialUartClose();assert(Rehber_CameraQuiescent()&&!irqEnabled&&!pinHigh);++cases;}
  // Exact native ISR consumes at most16 RX bytes/entry and retains actual bytes.
  {begin();open();receive(control());USART1_IRQHandler();assert(incoming.size()==16);USART1_IRQHandler();assert(incoming.empty());Rehber_SerialUartPoll(tick,false);assert(controls==1&&Rehber_SerialUartActive());++cases;}
- for(unsigned flag:{USART_ISR_PE,USART_ISR_FE,USART_ISR_NE,USART_ISR_ORE}){begin();open();uart.ISR|=flag;USART1_IRQHandler();assert(ingress.failed()&&!(uart.CR1&(USART_CR1_RXNEIE_RXFNEIE|USART_CR1_TXEIE_TXFNFIE)));Rehber_SerialUartPoll(tick,false);assert(faults==1&&!Rehber_SerialUartActive()&&!irqEnabled);++cases;}
+ for(unsigned flag:{USART_ISR_PE,USART_ISR_FE,USART_ISR_NE,USART_ISR_ORE}){begin();open();uart.ISR|=flag;USART1_IRQHandler();assert(ingress.failed()&&!(uart.ISR&(USART_ISR_PE|USART_ISR_FE|USART_ISR_NE|USART_ISR_ORE))&&!(uart.CR3&USART_CR3_EIE)&&!(uart.CR1&(USART_CR1_RXNEIE_RXFNEIE|USART_CR1_PEIE|USART_CR1_TXEIE_TXFNFIE)));Rehber_SerialUartPoll(tick,false);assert(faults==1&&!Rehber_SerialUartActive()&&!irqEnabled);++cases;}
+ {begin();open();for(unsigned k=0;k<4096&&ingress.pushFromIsr(0,tick);++k){}receive({'Z'});USART1_IRQHandler();assert(ingress.failed()&&!(uart.CR3&USART_CR3_EIE)&&!(uart.CR1&(USART_CR1_RXNEIE_RXFNEIE|USART_CR1_PEIE|USART_CR1_TXEIE_TXFNFIE)));Rehber_SerialUartPoll(tick,false);assert(faults==1&&!Rehber_SerialUartActive());++cases;}
+ {begin();open();auto c=Control{ControlOp::Request,3,5,0,0};assert(Rehber_SerialUartControl(&c));uart.CR3&=~USART_CR3_EIE;Rehber_SerialUartPoll(tick,false);assert(stage.busy()&&!(uart.CR1&USART_CR1_TXEIE_TXFNFIE));++cases;}
  for(unsigned mode=0;mode<5;++mode){begin();open();if(mode==0)tick+=3;if(mode==1)allow=false;if(mode==2)ingress.reportFault();if(mode==3)receive({'X'});if(mode==4)reentrantClose=true;if(mode==3)USART1_IRQHandler();Rehber_SerialUartPoll(tick,mode==4);assert(!Rehber_SerialUartActive()&&faults==1&&!irqEnabled);++cases;}
  // 2ms conservative ISR timestamp bias: a 2ms foreground delay is accepted,
  // whereas an old event cannot become fresh just because it is dequeued now.

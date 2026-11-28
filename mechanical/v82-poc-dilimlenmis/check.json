@@ -2,11 +2,59 @@
  "status": "V82_POC_SLICED_CHECK",
  "all_ok": true,
  "camera_cable": {
-  "path_mm": 47.4,
-  "rolling_slack_mm": 10.2,
-  "cable_mm": 64.0,
-  "note": "75 mm set length minus ~11 mm camera module (photo estimate); measure",
-  "spare_mm": 6.4,
+  "short_ov2640_tail": {
+   "taut_max_mm": 12.2,
+   "bend_allowance_mm": 2.0,
+   "required_mm": 14.2,
+   "estimated_tail_mm": 21.0,
+   "spare_mm": 6.8,
+   "ok": true,
+   "note": "Standard short TY-OV2640 ribbon (~21 mm est, 12.5 mm width); measure on arrival"
+  },
+  "ext_ffc": {
+   "path_mm": 63.6,
+   "cases": [
+    {
+     "cable_mm": 70.0,
+     "spare_mm": 6.4,
+     "loop_takes_mm": 47.5,
+     "ok": true
+    },
+    {
+     "cable_mm": 100.0,
+     "spare_mm": 36.4,
+     "loop_takes_mm": 47.5,
+     "ok": true
+    },
+    {
+     "cable_mm": 40.0,
+     "spare_mm": -23.6,
+     "loop_takes_mm": 47.5,
+     "ok": false
+    }
+   ],
+   "purchased_cable_limits": [
+    {
+     "cable_mm": 67.0,
+     "spare_mm": 3.4,
+     "loop_takes_mm": 47.5,
+     "ok": true
+    },
+    {
+     "cable_mm": 73.0,
+     "spare_mm": 9.4,
+     "loop_takes_mm": 47.5,
+     "ok": true
+    }
+   ],
+   "loop_takes_mm": 47.5,
+   "lid_clearance_mm": 1.1,
+   "stiff_4524_clearance_mm": 3.71,
+   "stiff_sock_clearance_mm": 3.3,
+   "socket_z_err_mm": 0.0,
+   "ok": true,
+   "note": "24-pin 0.5 mm A-type Connfly DS1057-03-5J24W4L8701A (70 mm, 8 mm stiffeners, 4 mm strips): flat out of 4524 (+Y), 180 deg loop over 4524, two 45 deg folds (+13.25 mm right, 4 flips = even -> pin 1 stays pin 1), flexible ramp down to exact SOCK[2]=25.50 mm, flat 8 mm stiffener into front-facing ESP32-CAM socket"
+  },
   "ok": true
  },
  "wire_network": {
@@ -30,8 +78,8 @@
    },
    {
     "part": "PAM8403",
-    "channel": "WSP2",
-    "gap_mm": 0.05,
+    "channel": "WADS",
+    "gap_mm": 0.2,
     "ok": true
    },
    {
@@ -66,14 +114,8 @@
    },
    {
     "part": "GPS module",
-    "channel": "WG1",
+    "channel": "WCAP",
     "gap_mm": 0.1,
-    "ok": true
-   },
-   {
-    "part": "2x6 connector",
-    "channel": "WSP2",
-    "gap_mm": 0.05,
     "ok": true
    },
    {
@@ -89,7 +131,31 @@
     "ok": true
    },
    {
+    "part": "TP4056",
+    "channel": "WCHG",
+    "gap_mm": 0.1,
+    "ok": true
+   },
+   {
+    "part": "ADS1115",
+    "channel": "WADS",
+    "gap_mm": 0.1,
+    "ok": true
+   },
+   {
+    "part": "5V boost 470uF cap",
+    "channel": "WCAP",
+    "gap_mm": 0.1,
+    "ok": true
+   },
+   {
     "part": "front regulator board",
+    "channel": "WR",
+    "gap_mm": 0,
+    "ok": true
+   },
+   {
+    "part": "5V servo boost",
     "channel": "WR",
     "gap_mm": 0,
     "ok": true
@@ -104,10 +170,15 @@
   "ok": true
  },
  "geometry": {
-  "outer_mm": [
+  "body_mm": [
    70.0,
    63.0,
    33.0
+  ],
+  "overall_mm": [
+   81.6,
+   63.0,
+   37.5
   ],
   "wall_mm": 1.8,
   "floor_mm": 1.6,
@@ -136,7 +207,7 @@
   },
   {
    "probe": 2,
-   "label": "modules vs case, shelf and both lids",
+   "label": "modules vs case, shelf, deck, adasup and both lids",
    "volume_mm3": 0.0,
    "bounds": [
     [
@@ -154,7 +225,7 @@
   },
   {
    "probe": 3,
-   "label": "drum -45..+45 vs modules, case and camera cable",
+   "label": "drum -45..+45 with moving camera cable vs modules, case and horn",
    "volume_mm3": 0.0,
    "bounds": [
     [
@@ -204,7 +275,7 @@
   },
   {
    "probe": 7,
-   "label": "USB-C plug + overmold to the MB (back wall)",
+   "label": "Micro-USB plug + overmold to the MB (back wall)",
    "volume_mm3": 0.0,
    "bounds": null,
    "ok": true
@@ -292,7 +363,7 @@
     [
      48.4,
      57.0,
-     10.2
+     18.9
     ]
    ],
    "ok": true
@@ -303,33 +374,117 @@
    "volume_mm3": 0.0,
    "bounds": null,
    "ok": true
+  },
+  {
+   "probe": 36,
+   "label": "camera FPC wide end (+/-0.35 mm lateral shift) inside drum slot",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 37,
+   "label": "moving camera cable (-45..+45) vs rotating drum, case, modules and wires",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 39,
+   "label": "drum sweep + horn with vertical shaft/gluing offset +/-0.65 mm vs modules, boss, lid finger and case",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 40,
+   "label": "all four M2 screw-post pilot holes unobstructed in base (full diameter & depth)",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 41,
+   "label": "Adafruit 4524 FFC coupler with unlocked ears (18.3 x 13.0 x 2.0 mm) vs GPSA, drum, case and wires",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 51,
+   "label": "battery cell at max hard-stop lift (+0.7 mm) clear of MB solder joints and all wire channels",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 53,
+   "label": "battery retainer through full vertical play vs MB solder joints and wire channels",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 52,
+   "label": "optional FASTEN=\"insert\": M2x8 screw (with lid/countersink) + insert pocket + 8.5 mm clearance bore unobstructed in all 4 posts",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
   }
  ],
  "assembly_order": [
   {
    "step": 1,
-   "part": "vibration motor",
+   "part": "battery cell",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
    "step": 2,
-   "part": "PPG sensor",
+   "part": "battery retainer (batret)",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
    "step": 3,
-   "part": "front regulator board",
+   "part": "ESP32-CAM-MB with its soldered board wires (no ESP32-CAM yet)",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
    "step": 4,
-   "part": "battery switch",
+   "part": "vibration motor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 5,
+   "part": "PPG sensor",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 6,
+   "part": "front regulator board",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 7,
+   "part": "5V servo boost (Robotistan mini, pins desoldered) on the front board",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 8,
+   "part": "battery switch (with lever: drop left, slide into wall slot)",
    "blocked_mm3": 0.0,
    "bounds": [
     [
@@ -340,54 +495,47 @@
     [
      68.2,
      10.05,
-     31.4
+     15.5
     ]
    ],
    "ok": true
   },
   {
-   "step": 5,
+   "step": 9,
    "part": "vibration driver",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "step": 6,
-   "part": "battery cell",
-   "blocked_mm3": 0.0,
-   "bounds": null,
-   "ok": true
-  },
-  {
-   "step": 7,
+   "step": 10,
    "part": "TP4056",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "step": 8,
+   "step": 11,
    "part": "MPU6050",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "step": 9,
+   "step": 12,
    "part": "perfboard",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "step": 10,
+   "step": 13,
    "part": "shelf",
    "blocked_mm3": 0.0,
    "bounds": [
     [
      2.3,
-     30.0,
+     19.9,
      9.0
     ],
     [
@@ -399,7 +547,7 @@
    "ok": true
   },
   {
-   "step": 11,
+   "step": 14,
    "part": "ADS1115",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -417,7 +565,7 @@
    "ok": true
   },
   {
-   "step": 12,
+   "step": 15,
    "part": "PAM8403",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -435,25 +583,7 @@
    "ok": true
   },
   {
-   "step": 13,
-   "part": "2x6 connector",
-   "blocked_mm3": 0.0,
-   "bounds": [
-    [
-     24.2,
-     41.2,
-     10.2
-    ],
-    [
-     35.2,
-     56.4,
-     10.2
-    ]
-   ],
-   "ok": true
-  },
-  {
-   "step": 14,
+   "step": 16,
    "part": "speaker",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -471,7 +601,7 @@
    "ok": true
   },
   {
-   "step": 15,
+   "step": 17,
    "part": "GPS deck",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -481,15 +611,15 @@
      10.2
     ],
     [
-     38.0,
-     56.4,
+     39.3,
+     56.5,
      16.0
     ]
    ],
    "ok": true
   },
   {
-   "step": 16,
+   "step": 18,
    "part": "GPS module + antenna",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -507,14 +637,39 @@
    "ok": true
   },
   {
-   "step": 17,
+   "step": 19,
+   "part": "5V boost 470uF cap (on GPSM front)",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "step": 20,
+   "part": "Adafruit 4524 carrier pedestal (adasup)",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     32.8,
+     20.0,
+     17.2
+    ],
+    [
+     39.0,
+     29.8,
+     17.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "step": 21,
    "part": "servo + horn + drum",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "step": 18,
+   "step": 22,
    "part": "key plate + switches",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -532,10 +687,21 @@
    "ok": true
   },
   {
-   "step": 19,
-   "part": "ESP32-CAM + MB",
+   "step": 23,
+   "part": "ESP32-CAM (plugs onto the MB)",
    "blocked_mm3": 0.0,
-   "bounds": null,
+   "bounds": [
+    [
+     40.5,
+     19.4,
+     20.5
+    ],
+    [
+     67.5,
+     59.9,
+     20.5
+    ]
+   ],
    "ok": true
   }
  ],
@@ -581,23 +747,6 @@
    "ok": true
   },
   {
-   "part": "2x6 connector",
-   "blocked_mm3": 0.0,
-   "bounds": [
-    [
-     24.2,
-     41.2,
-     10.2
-    ],
-    [
-     35.2,
-     56.4,
-     10.2
-    ]
-   ],
-   "ok": true
-  },
-  {
    "part": "GPS deck",
    "blocked_mm3": 0.0,
    "bounds": [
@@ -607,8 +756,8 @@
      10.2
     ],
     [
-     38.0,
-     56.4,
+     39.3,
+     56.5,
      10.2
     ]
    ],
@@ -632,15 +781,49 @@
    "ok": true
   },
   {
+   "part": "5V boost 470uF cap (on GPSM front)",
+   "blocked_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "Adafruit 4524 carrier pedestal (adasup)",
+   "blocked_mm3": 0.0,
+   "bounds": [
+    [
+     32.8,
+     20.0,
+     17.2
+    ],
+    [
+     39.0,
+     29.8,
+     17.2
+    ]
+   ],
+   "ok": true
+  },
+  {
    "part": "key plate + switches",
    "blocked_mm3": 0.0,
    "bounds": null,
    "ok": true
   },
   {
-   "part": "ESP32-CAM + MB",
+   "part": "ESP32-CAM (plugs onto the MB)",
    "blocked_mm3": 0.0,
-   "bounds": null,
+   "bounds": [
+    [
+     40.5,
+     19.4,
+     20.5
+    ],
+    [
+     67.5,
+     59.9,
+     20.5
+    ]
+   ],
    "ok": true
   }
  ],
@@ -653,14 +836,14 @@
   },
   {
    "probe": 22,
-   "label": "shelf on pillar 1",
-   "contact_mm3": 0.092,
+   "label": "shelf on pillar 1 (flared top)",
+   "contact_mm3": 0.277,
    "ok": true
   },
   {
    "probe": 23,
-   "label": "shelf on pillar 2",
-   "contact_mm3": 0.092,
+   "label": "shelf on pillar 2 (flared top)",
+   "contact_mm3": 0.277,
    "ok": true
   },
   {
@@ -727,6 +910,60 @@
    "probe": 34,
    "label": "front regulator board on the PPG module",
    "contact_mm3": 22.508,
+   "ok": true
+  },
+  {
+   "probe": 38,
+   "label": "5V servo boost on the front regulator board",
+   "contact_mm3": 11.623,
+   "ok": true
+  },
+  {
+   "probe": 42,
+   "label": "Adafruit 4524 carrier pedestal (adasup) on GPS deck",
+   "contact_mm3": 18.228,
+   "ok": true
+  },
+  {
+   "probe": 43,
+   "label": "5V boost 470uF cap on GPS module front",
+   "contact_mm3": 9.6,
+   "ok": true
+  },
+  {
+   "probe": 44,
+   "label": "Adafruit 4524 left overhang on carrier pedestal (adasup)",
+   "contact_mm3": 15.288,
+   "ok": true
+  },
+  {
+   "probe": 45,
+   "label": "Adafruit 4524 right half on ESP32-CAM",
+   "contact_mm3": 17.86,
+   "ok": true
+  },
+  {
+   "probe": 46,
+   "label": "shelf on pillar 5 (under GPS-deck leg 1)",
+   "contact_mm3": 0.941,
+   "ok": true
+  },
+  {
+   "probe": 47,
+   "label": "battery cell (+0.5 mm lift) stopped by printed battery retainer (batret)",
+   "contact_mm3": 84.0,
+   "ok": true
+  },
+  {
+   "probe": 48,
+   "label": "battery retainer (+0.6 mm lift) trapped by front rail slot ceiling",
+   "contact_mm3": 1.76,
+   "ok": true
+  },
+  {
+   "probe": 49,
+   "label": "battery retainer (+0.6 mm lift) trapped by rear ledge pocket ceiling",
+   "contact_mm3": 1.6,
    "ok": true
   }
  ],
@@ -800,24 +1037,6 @@
    "grown_mm": 0.3,
    "overlap_mm3": 0.0,
    "bounds": null,
-   "ok": true
-  },
-  {
-   "part": "2x6 connector",
-   "grown_mm": 0.3,
-   "overlap_mm3": 0.0,
-   "bounds": [
-    [
-     23.9,
-     40.9,
-     10.2
-    ],
-    [
-     35.5,
-     56.6,
-     10.2
-    ]
-   ],
    "ok": true
   },
   {
@@ -940,6 +1159,20 @@
    "overlap_mm3": 0.0,
    "bounds": null,
    "ok": true
+  },
+  {
+   "part": "5V servo boost (Robotistan mini, pins desoldered)",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "5V boost 470uF cap (on GPSM front)",
+   "grown_mm": 0.3,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
   }
  ],
  "printed_vs_printed": [
@@ -1035,7 +1268,7 @@
    "bounds": [
     [
      1.95,
-     29.4,
+     19.9,
      9.0
     ],
     [
@@ -1095,6 +1328,34 @@
     ]
    ],
    "ok": true
+  },
+  {
+   "probe": 75,
+   "label": "Adafruit 4524 pedestal (adasup) grown 0.3 mm vs case, deck, lid, GPS and board",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 76,
+   "label": "Adafruit 4524 pedestal (adasup) first layer (top) grown 0.35 mm vs case, deck, lid, GPSA and board",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 77,
+   "label": "battery retainer (batret) grown 0.3 mm vs base (rail slot and ledge pocket)",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "probe": 78,
+   "label": "battery retainer (batret) first layer grown 0.35 mm vs base",
+   "volume_mm3": 0.0,
+   "bounds": null,
+   "ok": true
   }
  ],
  "fit_margins": [
@@ -1139,12 +1400,6 @@
    "kind": "module in printed part",
    "margin_mm": 0.3,
    "more_than": false
-  },
-  {
-   "fit": "2x6 connector",
-   "kind": "module in printed part",
-   "margin_mm": 0.6,
-   "more_than": true
   },
   {
    "fit": "GPS module",
@@ -1213,6 +1468,18 @@
    "more_than": false
   },
   {
+   "fit": "5V servo boost (Robotistan mini, pins desoldered)",
+   "kind": "module in printed part",
+   "margin_mm": 0.6,
+   "more_than": true
+  },
+  {
+   "fit": "5V boost 470uF cap (on GPSM front)",
+   "kind": "module in printed part",
+   "margin_mm": 0.6,
+   "more_than": true
+  },
+  {
    "fit": "shelf",
    "kind": "printed in printed",
    "margin_mm": 0.3,
@@ -1240,6 +1507,18 @@
    "fit": "drum journal",
    "kind": "printed in printed",
    "margin_mm": 0.35,
+   "more_than": false
+  },
+  {
+   "fit": "Adafruit 4524 pedestal (adasup)",
+   "kind": "printed in printed",
+   "margin_mm": 0.5,
+   "more_than": false
+  },
+  {
+   "fit": "battery retainer (batret)",
+   "kind": "printed in printed",
+   "margin_mm": 0.4,
    "more_than": false
   }
  ],
@@ -1313,24 +1592,6 @@
    "grown_mm": 0.15,
    "overlap_mm3": 0.0,
    "bounds": null,
-   "ok": true
-  },
-  {
-   "part": "2x6 connector",
-   "grown_mm": 0.15,
-   "overlap_mm3": 0.0,
-   "bounds": [
-    [
-     24.08,
-     40.96,
-     10.2
-    ],
-    [
-     35.38,
-     56.46,
-     10.2
-    ]
-   ],
    "ok": true
   },
   {
@@ -1453,9 +1714,29 @@
    "overlap_mm3": 0.0,
    "bounds": null,
    "ok": true
+  },
+  {
+   "part": "5V servo boost (Robotistan mini, pins desoldered)",
+   "grown_mm": 0.15,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
+  },
+  {
+   "part": "5V boost 470uF cap (on GPSM front)",
+   "grown_mm": 0.15,
+   "overlap_mm3": 0.0,
+   "bounds": null,
+   "ok": true
   }
  ],
  "module_sizes": "ESTIMATES (poc82.scad header); measure and rerun",
+ "caliper_gates": [
+  "5V servo boost PCB (pins desoldered) <= 10.5 x 11.8 x 6.2 mm (shop photo scaled by its 2.54 mm pins: ~10.2 mm on the pin edge; its 20 mm label is wrong)",
+  "ESP32-CAM camera socket mouth faces the FRONT (microSD end), ~23.5 mm from the front edge (RNT drawing, shop photos)",
+  "MB Micro-USB socket centre within +/-0.40 mm of the board centre line (shop photo: ~0.2 mm off)",
+  "MB stack (board + female headers) ~10.1 mm, whole stack ~16 mm"
+ ],
  "local_walls": "front wall 1.2 mm behind the PPG sensor",
  "physical_test": false
 }

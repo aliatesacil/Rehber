@@ -70,7 +70,7 @@ extern "C" bool Rehber_SerialUartOpen(const SerialUartQualification* q){
  unsigned i=0;while(i<1000&&(USART1->ISR&(USART_ISR_TEACK|USART_ISR_REACK))!=(USART_ISR_TEACK|USART_ISR_REACK))++i;
  if(i==1000||USART1->BRR!=80||USART1->PRESC!=0||(USART1->CR3&(USART_CR3_DMAR|USART_CR3_DMAT))){Rehber_SerialUartClose();return false;}
  lastPoll=HAL_GetTick();active.store(1,std::memory_order_release);USART1->CR3=USART_CR3_EIE;USART1->CR1|=USART_CR1_RXNEIE_RXFNEIE|USART_CR1_PEIE;
- HAL_NVIC_ClearPendingIRQ(USART1_IRQn);HAL_NVIC_SetPriority(USART1_IRQn,6,0);HAL_NVIC_EnableIRQ(USART1_IRQn);return true;
+ HAL_NVIC_ClearPendingIRQ(USART1_IRQn);HAL_NVIC_SetPriority(USART1_IRQn,5,0);HAL_NVIC_EnableIRQ(USART1_IRQn);return true; // USART1 above OTG_FS (6): 2 Mbaud, FIFO off => ~5 us per byte
 }
 static void irqFault(){ingress.reportFault();USART1->CR1&=~(USART_CR1_RXNEIE_RXFNEIE|USART_CR1_PEIE|USART_CR1_TXEIE_TXFNFIE);USART1->CR3&=~USART_CR3_EIE;}
 extern "C" void USART1_IRQHandler(){
@@ -81,7 +81,7 @@ extern "C" void USART1_IRQHandler(){
   // Two-ms conservative bias requires separately qualified IRQ latency and
   // SysTick accuracy. Readout time alone is NOT hardware arrival evidence.
   if(!ingress.pushFromIsr(byte,HAL_GetTick()-2)){irqFault();return;}
-  if(USART1->ISR&errors){irqFault();return;}
+  if(USART1->ISR&errors){USART1->ICR=USART_ICR_PECF|USART_ICR_FECF|USART_ICR_NECF|USART_ICR_ORECF;irqFault();return;}
  }
  for(unsigned i=0;i<16&&(USART1->CR1&USART_CR1_TXEIE_TXFNFIE)&&(USART1->ISR&USART_ISR_TXE_TXFNF);++i){uint8_t b=0;if(!stage.nextFromIsr(b)){USART1->CR1&=~USART_CR1_TXEIE_TXFNFIE;break;}USART1->TDR=b;}
  if(!stage.busy())USART1->CR1&=~USART_CR1_TXEIE_TXFNFIE;
@@ -95,7 +95,8 @@ extern "C" void Rehber_SerialUartPoll(uint32_t now,bool stop){
  serviceCameraIngress(ingress,parser,now);
  if(tx.failed())parser.fault();
  if(parser.failed()||ingress.failed()||tx.failed()){Rehber_SerialUartClose();return;}
- if(!stage.busy()&&stage.fill(tx))USART1->CR1|=USART_CR1_TXEIE_TXFNFIE;
+ // CR1 read-modify-write must not race irqFault(): mask USART1 and never re-arm TX after a fault.
+ if(!stage.busy()&&stage.fill(tx)){HAL_NVIC_DisableIRQ(USART1_IRQn);__DSB();__ISB();if(USART1->CR3&USART_CR3_EIE)USART1->CR1|=USART_CR1_TXEIE_TXFNFIE;HAL_NVIC_EnableIRQ(USART1_IRQn);}
  if(tx.failed()){parser.fault();Rehber_SerialUartClose();}
 }
 extern "C" bool Rehber_SerialUartControl(const Control* c){return foreground()&&c&&Rehber_SerialUartActive()&&tx.sendControl(*c);}

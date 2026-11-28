@@ -210,6 +210,7 @@ void test_tim_reset(void);
 #define __HAL_RCC_TIM1_RELEASE_RESET() ((void)0)
 uint32_t __get_IPSR(void);
 #define __DSB() ((void)0)
+#define __ISB() ((void)0)
 uint32_t HAL_RCC_GetPCLK2Freq(void);
 HAL_StatusTypeDef HAL_TIM_PWM_Init(TIM_HandleTypeDef*);
 HAL_StatusTypeDef HAL_TIM_PWM_ConfigChannel(TIM_HandleTypeDef*,TIM_OC_InitTypeDef*,uint32_t);

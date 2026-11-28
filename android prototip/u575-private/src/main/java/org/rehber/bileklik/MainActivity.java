@@ -26,6 +26,9 @@ import org.json.*;
 
 public final class MainActivity extends Activity implements BleLink.Listener, LocationListener {
   private final Handler handler = new Handler(Looper.getMainLooper());
+  /** File decoding and parsing never run on the main thread. */
+  private final java.util.concurrent.ExecutorService io =
+      java.util.concurrent.Executors.newSingleThreadExecutor();
   private BleLink ble;
   private UsbRouteLink usbRoute;
   private TextToSpeech tts;
@@ -612,41 +615,57 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     else recognize(uri);
   }
 
+  /** Worker thread: reads and validates the route file; the result is applied on the main thread. */
   private void loadRoute(Uri uri) {
-    try (InputStream in = getContentResolver().openInputStream(uri)) {
-      if (in == null) throw new IOException("Dosya açılamadı");
-      ByteArrayOutputStream out = new ByteArrayOutputStream();
-      byte[] buffer = new byte[4096];
-      int count;
-      while ((count = in.read(buffer)) != -1) {
-        out.write(buffer, 0, count);
-        if (out.size() > 200000) throw new IOException("Dosya çok büyük");
-      }
-      byte[] bytes = out.toByteArray();
-      if (bytes.length > 200000) throw new IOException("Dosya çok büyük");
-      JSONObject json = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
-      if (json.getInt("version") != 1 || !json.getBoolean("walked_and_reviewed"))
-        throw new IllegalArgumentException("Rota yürünerek kontrol edilmiş olmalı");
-      JSONArray points = json.getJSONArray("points");
-      ArrayList<Navigation.Point> candidate = new ArrayList<>();
-      for (int j = 0; j < points.length(); j++) {
-        JSONObject v = points.getJSONObject(j);
-        candidate.add(
-            new Navigation.Point(
-                v.getDouble("lat"),
-                v.getDouble("lon"),
-                v.getString("instruction"),
-                v.getInt("cue")));
-      }
-      new Navigation(candidate);
-      route = candidate;
-      showRouteInfo(json.getString("name") + " • " + points.length() + " nokta", Ui.Tone.OK);
-      say("Rota yüklendi. Başlangıç noktasında, bir refakatçiyle dene.");
-    } catch (Exception e) {
-      route = null;
-      showRouteInfo("Geçerli rota yüklenmedi.", Ui.Tone.BAD);
-      say("Rota açılamadı: " + e.getMessage());
-    }
+    io.execute(
+        () -> {
+          ArrayList<Navigation.Point> candidate = new ArrayList<>();
+          String name = null, error = null;
+          try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("Dosya açılamadı");
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+              out.write(buffer, 0, count);
+              if (out.size() > 200000) throw new IOException("Dosya çok büyük");
+            }
+            byte[] bytes = out.toByteArray();
+            if (bytes.length > 200000) throw new IOException("Dosya çok büyük");
+            JSONObject json =
+                new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+            if (json.getInt("version") != 1 || !json.getBoolean("walked_and_reviewed"))
+              throw new IllegalArgumentException("Rota yürünerek kontrol edilmiş olmalı");
+            JSONArray points = json.getJSONArray("points");
+            for (int j = 0; j < points.length(); j++) {
+              JSONObject v = points.getJSONObject(j);
+              candidate.add(
+                  new Navigation.Point(
+                      v.getDouble("lat"),
+                      v.getDouble("lon"),
+                      v.getString("instruction"),
+                      v.getInt("cue")));
+            }
+            new Navigation(candidate);
+            name = json.getString("name");
+          } catch (Exception e) {
+            error = String.valueOf(e.getMessage());
+          }
+          final String routeName = name, failure = error;
+          runOnUiThread(
+              () -> {
+                if (isDestroyed()) return;
+                if (failure == null) {
+                  route = candidate;
+                  showRouteInfo(routeName + " • " + candidate.size() + " nokta", Ui.Tone.OK);
+                  say("Rota yüklendi. Başlangıç noktasında, bir refakatçiyle dene.");
+                } else {
+                  route = null;
+                  showRouteInfo("Geçerli rota yüklenmedi.", Ui.Tone.BAD);
+                  say("Rota açılamadı: " + failure);
+                }
+              });
+        });
   }
 
   private void recognize(Uri uri) {
@@ -654,28 +673,57 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     ocrBusy = true;
     status.setText("Yazı okunuyor…");
     ocrProgress.setVisibility(View.VISIBLE);
+    io.execute(
+        () -> {
+          Bitmap image = null;
+          int rotation = 0;
+          try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              BitmapFactory.decodeStream(in, null, options);
+            }
+            if (options.outWidth <= 0 || options.outHeight <= 0)
+              throw new IOException("Görüntü okunamadı");
+            int sample = 1;
+            while (Math.max(options.outWidth, options.outHeight) / sample > 2048) sample *= 2;
+            options.inSampleSize = sample;
+            options.inJustDecodeBounds = false;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              image = BitmapFactory.decodeStream(in, null, options);
+            }
+            if (image == null) throw new IOException("Görüntü açılamadı");
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              if (in != null) {
+                ExifInterface exif = new ExifInterface(in);
+                int v = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+                rotation = v == 6 ? 90 : v == 3 ? 180 : v == 8 ? 270 : 0;
+              }
+            }
+          } catch (IOException | RuntimeException e) {
+            if (image != null) image.recycle();
+            image = null;
+          }
+          final Bitmap decoded = image;
+          final int angle = rotation;
+          runOnUiThread(() -> runOcr(decoded, angle));
+        });
+  }
+
+  /** Main thread: ML Kit runs the recognition itself off the main thread. */
+  private void runOcr(Bitmap image, int rotation) {
+    if (isDestroyed()) {
+      if (image != null) image.recycle();
+      deletePhoto();
+      return;
+    }
+    if (image == null) {
+      finishOcr();
+      say("Fotoğraf işlenemedi. Yeniden dene.");
+      return;
+    }
+    ocrBitmap = image;
     try {
-      BitmapFactory.Options options = new BitmapFactory.Options();
-      options.inJustDecodeBounds = true;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        BitmapFactory.decodeStream(in, null, options);
-      }
-      if (options.outWidth <= 0 || options.outHeight <= 0)
-        throw new IOException("Görüntü okunamadı");
-      int sample = 1;
-      while (Math.max(options.outWidth, options.outHeight) / sample > 2048) sample *= 2;
-      options.inSampleSize = sample;
-      options.inJustDecodeBounds = false;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        ocrBitmap = BitmapFactory.decodeStream(in, null, options);
-      }
-      if (ocrBitmap == null) throw new IOException("Görüntü açılamadı");
-      int rotation = 0;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        ExifInterface exif = new ExifInterface(in);
-        int v = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-        rotation = v == 6 ? 90 : v == 3 ? 180 : v == 8 ? 270 : 0;
-      }
       recognizer
           .process(InputImage.fromBitmap(ocrBitmap, rotation))
           .addOnSuccessListener(
@@ -693,7 +741,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
                 if (visible) say("Yazı okunamadı. Fotoğrafı yeniden çek.");
               })
           .addOnCompleteListener(task -> finishOcr());
-    } catch (IOException | RuntimeException e) {
+    } catch (RuntimeException e) {
       finishOcr();
       say("Fotoğraf işlenemedi. Yeniden dene.");
     }
@@ -849,8 +897,13 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
       tts.stop();
       tts.shutdown();
     }
+    io.shutdownNow();
     if (recognizer != null) recognizer.close();
-    if (!ocrBusy && isFinishing()) deletePhoto();
+    if (ocrBitmap != null) {
+      ocrBitmap.recycle();
+      ocrBitmap = null;
+    }
+    if (isFinishing()) deletePhoto();
     super.onDestroy();
   }
 }

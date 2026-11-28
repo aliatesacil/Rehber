@@ -66,7 +66,7 @@ void cancelCamera(){cameraSession.cancel();digitalWrite(D9,LOW);}
 void tickCamera(uint32_t now){
  if(!cameraSession.active)return;
  if(usbPresent||lowBattery){cancelCamera();return;}
- if(uint32_t(now-lastCameraPoll)<100)return;lastCameraPoll=now;
+ if(uint32_t(now-lastCameraPoll)<100){return;}lastCameraPoll=now;
  uint8_t b[5]={};bool ok=powerBus.transfer(0x42,nullptr,0,b,5);
  uint8_t action=cameraSession.tick(now,ok?b:nullptr,ok?5:0);
  if(action==1){uint8_t cmd[4];cameraSession.command(cmd);if(powerBus.transfer(0x42,cmd,4,nullptr,0))cameraSession.sent=true;}

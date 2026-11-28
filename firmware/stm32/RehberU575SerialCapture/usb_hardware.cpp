@@ -12,7 +12,7 @@ USBD_HandleTypeDef device{};
 uint8_t rxPacket[64],txPacket[64],ring[1024];
 volatile uint16_t head=0,tail=0;volatile uint32_t epoch=0;volatile bool overflow=false;
 volatile bool attached=false,suspendPending=false;
-bool begun=false,fault=false,seen=false;uint32_t seenAt=0;
+bool begun=false,fault=false,teardownFault=false,seen=false;uint32_t seenAt=0;
 uint32_t lock(){uint32_t p=__get_PRIMASK();__disable_irq();return p;}
 void unlock(uint32_t p){__set_PRIMASK(p);}
 void resetRing(){head=tail=0;overflow=false;++epoch;}
@@ -26,7 +26,7 @@ bool clockOn(){
 void clockOff(){
  __HAL_RCC_CRS_CLK_DISABLE();HAL_PWREx_DisableVddUSB();
  RCC_OscInitTypeDef o{};o.OscillatorType=RCC_OSCILLATORTYPE_HSI48;o.HSI48State=RCC_HSI48_OFF;o.PLL.PLLState=RCC_PLL_NONE;
- if(HAL_RCC_OscConfig(&o)!=HAL_OK)fault=true;
+ if(HAL_RCC_OscConfig(&o)!=HAL_OK){fault=true;teardownFault=true;}
 }
 int8_t init(){resetRing();USBD_CDC_SetRxBuffer(&device,rxPacket);USBD_CDC_SetTxBuffer(&device,txPacket,0);return USBD_OK;}
 int8_t deinit(){resetRing();return USBD_OK;}
@@ -46,7 +46,7 @@ int8_t transmitted(uint8_t*,uint32_t*,uint8_t){return USBD_OK;}
 USBD_CDC_ItfTypeDef interface{init,deinit,control,receive,transmitted};
 void detach(){
  HAL_NVIC_DisableIRQ(OTG_FS_IRQn);HAL_NVIC_ClearPendingIRQ(OTG_FS_IRQn);
- if(attached){if(USBD_Stop(&device)!=USBD_OK)fault=true;if(USBD_DeInit(&device)!=USBD_OK)fault=true;}
+ if(attached){if(USBD_Stop(&device)!=USBD_OK){fault=true;teardownFault=true;}if(USBD_DeInit(&device)!=USBD_OK){fault=true;teardownFault=true;}}
  attached=false;clockOff();resetRing();
 }
 bool attach(){
@@ -62,8 +62,10 @@ extern "C" void OTG_FS_IRQHandler(){if(attached)HAL_PCD_IRQHandler(&hpcd_USB_OTG
 extern "C" bool Rehber_USBBegin(){if(begun)return false;begun=true;HAL_NVIC_DisableIRQ(OTG_FS_IRQn);GPIO_InitTypeDef c{};c.Pin=REHBER_USB_VBUS_N.mask;c.Mode=GPIO_MODE_INPUT;c.Pull=GPIO_NOPULL;HAL_GPIO_Init(REHBER_USB_VBUS_N.port,&c);return true;}
 extern "C" void Rehber_USBPoll(uint32_t now,bool present){
  if(!begun)return;
+ // Disconnect is immediate; only attach is debounced. Unplugging clears a recoverable
+ // attach or suspend-flush fault while preserving any detach/clockOff hardware teardown fault.
+ if(!present){seen=false;suspendPending=false;if(attached)detach();if(!teardownFault)fault=false;return;}
  if(fault){if(attached)detach();return;}
- if(!present){seen=false;suspendPending=false;if(attached)detach();return;} //disconnect is immediate; only attach is debounced
  if(suspendPending&&attached){
   const uint32_t saved=lock();
   if(!Rehber_USBFlushCdcTx())fault=true;

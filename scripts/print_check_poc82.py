@@ -11,7 +11,7 @@ no down-facing surface steeper than 45 deg off the bed, and every flat down-faci
 Writes mechanical/v82-poc-dilimlenmis/print-check.json and the STLs in stl/."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import json,os,subprocess
+import json,os,subprocess,sys
 import numpy as np,trimesh
 from shapely.geometry import Polygon,Point
 from shapely.ops import unary_union,nearest_points
@@ -22,7 +22,7 @@ ENV={**os.environ,'QT_QPA_PLATFORM':'offscreen','LD_LIBRARY_PATH':f"{_K}/lib:{_K
 BED=(220,220,250);BRIDGE_MAX=15.0;CONTACT_MIN=40.0
 PARTS={'base':(['-D','part="base"'],1),'lid-dev':(['-D','part="lid"','-D','lid_type="dev"'],1),
  'lid-closed':(['-D','part="lid"','-D','lid_type="closed"'],1),'hood':(['-D','part="hood"'],2),   # one hood per lid
- 'drum':(['-D','part="drum"'],1),'caps':(['-D','part="caps"'],1),'shelf':(['-D','part="shelf"'],1),'deck':(['-D','part="deck"'],1),'keyplate':(['-D','part="keyplate"'],1),
+ 'drum':(['-D','part="drum"'],1),'caps':(['-D','part="caps"'],1),'shelf':(['-D','part="shelf"'],1),'deck':(['-D','part="deck"'],1),'adasup':(['-D','part="adasup"'],1),'batret':(['-D','part="batret"'],1),'keyplate':(['-D','part="keyplate"'],1),
  'fit-test':(['-D','part="fit_test"'],1)}   # v82: samples to try every fit first (not on the build plate)
 def export(name):
     f=S/f'poc82-{name}.stl';f.unlink(missing_ok=True)
@@ -36,8 +36,10 @@ def loops(m,z):
     if(np.abs(d)<1e-7).any():d=v[:,2]-(z+2e-6)
     E=m.edges_unique;cross=(d[E[:,0]]>0)!=(d[E[:,1]]>0)
     if not cross.any():return[],0
-    with np.errstate(all='ignore'):t=d[E[:,0]]/(d[E[:,0]]-d[E[:,1]])
-    P=v[E[:,0]]+(v[E[:,1]]-v[E[:,0]])*np.nan_to_num(t)[:,None]
+    left,right=E[cross].T
+    t=d[left]/(d[left]-d[right])
+    P=np.empty((len(E),3))
+    P[cross]=v[left]+(v[right]-v[left])*t[:,None]
     fe=m.faces_unique_edges;fc=cross[fe];nb={}
     for f in np.where(fc.sum(1)==2)[0]:
         a_,b_=fe[f][fc[f]];nb.setdefault(a_,[]).append(b_);nb.setdefault(b_,[]).append(a_)
@@ -146,23 +148,49 @@ out={'status':'V82_POC_PRINT_CHECK','all_ok':all(r['ok']for r in res),'parts':re
  'note':'geometry check without a slicer; slice once and look at the preview before printing','physical_test':False}
 # v79: the one-plate file. v76..v78 made it with an OpenSCAD union of the re-imported STLs, which silently dropped the base
 # (CGAL rejects that mesh): their plate held 14 of 41 cm3. Here the part meshes are joined as they are and the result is checked.
-PLATE={'base':[(13,8)],'lid-dev':[(100,8)],'lid-closed':[(8,82)],'hood':[(100,99.4),(100,125.4)],'drum':[(152,88)],'caps':[(138,82)],
- 'shelf':[(165,130)],'deck':[(60,140)],'keyplate':[(87.8,101.8)]}
+PLATE={'base':[(0,0)],'lid-dev':[(88,0)],'lid-closed':[(0,70)],'shelf':[(77,70)],'deck':[(121,70)],
+ 'hood':[(77,114),(117,114)],'caps':[(0,140)],'keyplate':[(24,140)],'adasup':[(45,140)],'drum':[(60,140)],'batret':[(86,140)]}   # rev8: batret sits right of drum without growing plate
 PLATE_PARTS=[n for n in PARTS if n!='fit-test']
 assert all(len(PLATE[n])==PARTS[n][1]for n in PLATE_PARTS)
-ms=[];bx=[]
+EXPECTED_DECK_LEGS=[(12.0,20.9),(21.7,52.5),(38.3,55.5)]
+def check_deck_chirality(pts,origin_xy=(0.0,0.0)):
+    """Invert proper SO(3) flip rotate([180,0,0]) to confirm 3D handedness matches assembled deck()."""
+    pts=pts-np.array([origin_xy[0],origin_xy[1],0.0])
+    # In poc82.scad: part=="deck" applies rotate([180,0,0]) then translate([0,76.3,17.2]) -> x_s=x_a, y_s=76.3-y_a, z_s=17.2-z_a
+    leg_pts=pts[pts[:,2]>6.5]
+    clusters=[]
+    for p in leg_pts:
+        for c in clusters:
+            if np.hypot(p[0]-c[0][0],p[1]-c[0][1])<3.0:c.append(p);break
+        else:clusters.append([p])
+    assert len(clusters)==3,f'expected 3 deck leg clusters, got {len(clusters)}'
+    recovered=sorted((round(float(np.mean([q[0]for q in c])),2),round(76.3-float(np.mean([q[1]for q in c])),2))for c in clusters)
+    err=float(max(np.hypot(recovered[i][0]-EXPECTED_DECK_LEGS[i][0],recovered[i][1]-EXPECTED_DECK_LEGS[i][1])for i in range(3)))
+    return bool(err<0.05),recovered,round(err,4)
+ms=[];bx=[];deck_origin=None
 for n,f in files:
     if n not in PLATE:continue
     for x,y in PLATE[n]:
-        m=trimesh.load(f);m.apply_translation([x,y,0]);ms.append(m);bx.append((n,m.bounds[0][:2],m.bounds[1][:2]))
+        m=trimesh.load(f);tx=x-float(m.bounds[0][0]);ty=y-float(m.bounds[0][1]);m.apply_translation([tx,ty,0])
+        if n=='deck':deck_origin=(tx,ty)
+        ms.append(m);bx.append((n,m.bounds[0][:2],m.bounds[1][:2]))
 plate=trimesh.util.concatenate(ms);_t=plate.export(file_type='stl_ascii');(S/'poc82-build-plate.stl').write_bytes(_t.encode()if isinstance(_t,str)else _t)
 chk=trimesh.load(S/'poc82-build-plate.stl');want=sum(float(m.volume)for m in ms)
 gapmin=min(max(max(a[1][i]-b[2][i],b[1][i]-a[2][i])for i in(0,1))for i_,a in enumerate(bx)for b in bx[i_+1:])
+deck_m=trimesh.load(S/'poc82-deck.stl')
+chir_single,rec_single,err_single=check_deck_chirality(deck_m.vertices)
+# Extract deck region from concatenated build plate
+dx0,dy0=PLATE['deck'][0];bp_v=chk.vertices
+bp_deck_v=bp_v[(bp_v[:,0]>=dx0-0.1)&(bp_v[:,0]<=dx0+37.3)&(bp_v[:,1]>=dy0-0.1)&(bp_v[:,1]<=dy0+37.1)]
+chir_plate,rec_plate,err_plate=check_deck_chirality(bp_deck_v,deck_origin)
+deck_chirality_ok=chir_single and chir_plate
 pl={'file':'poc82-build-plate.stl','parts':len(ms),'volume_cm3':round(float(chk.volume)/1000,2),'sum_of_parts_cm3':round(want/1000,2),
- 'size_mm':[round(float(x),1)for x in chk.extents],'min_gap_between_parts_mm':round(float(gapmin),1)}
-pl['ok']=abs(float(chk.volume)-want)<0.001*want and len(ms)==sum(PARTS[n][1]for n in PLATE_PARTS)and gapmin>=2.0 and all(chk.bounds[0][i]>=-1e-3 and chk.bounds[1][i]<=BED[i]for i in range(3))
+ 'size_mm':[round(float(x),1)for x in chk.extents],'min_gap_between_parts_mm':round(float(gapmin),1),
+ 'deck_chirality_ok':deck_chirality_ok,'deck_single_err_mm':err_single,'deck_plate_err_mm':err_plate}
+pl['ok']=abs(float(chk.volume)-want)<0.001*want and len(ms)==sum(PARTS[n][1]for n in PLATE_PARTS)and gapmin>=2.0 and deck_chirality_ok and all(chk.bounds[0][i]>=-1e-3 and chk.bounds[1][i]<=BED[i]for i in range(3))
 out['build_plate']=pl;out['all_ok']=out['all_ok']and pl['ok']
 (M/'print-check.json').write_text(json.dumps(out,indent=1)+'\n')
 print('OK ' if pl['ok']else 'BAD','build plate',pl)
 for r in res:print('OK ' if r['ok']else 'BAD',f"{r['part']:11s} x{r['copies']} {r['size_mm']} {r['petg_g']} g contact {r['bed_contact_mm2']} steep {r['steep_overhang_mm2']} bridges {r['bridges']} widest {r['widest_bridge_mm']} thin {len(r['thin_features'])} support-bad {sum(x['bad']for x in r['layer_support'])} near {len(r['near_features'])} slices {r['slices_ok']} bodies {r['bodies']}/{r['bodies_expected']} watertight {r['watertight']} on_bed {r['on_bed']}")
 print('all_ok',out['all_ok'],'PETG total',tot,'g')
+sys.exit(0 if out['all_ok'] else 1)

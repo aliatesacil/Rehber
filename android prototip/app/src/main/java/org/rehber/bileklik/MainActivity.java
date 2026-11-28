@@ -26,6 +26,9 @@ import org.json.*;
 
 public final class MainActivity extends Activity implements BleLink.Listener, LocationListener {
   private final Handler handler = new Handler(Looper.getMainLooper());
+  /** File decoding and parsing never run on the main thread. */
+  private final java.util.concurrent.ExecutorService io =
+      java.util.concurrent.Executors.newSingleThreadExecutor();
   private BleLink ble;
   private UsbRouteLink usbRoute;
   private TextToSpeech tts;
@@ -34,7 +37,11 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   private Ui ui;
   private TextView status, link, batteryChip, modeChip, gpsChip, memoryChip, navChip, routeInfo,
       readText;
-  private LinearLayout devices, chips;
+  private LinearLayout devices, recentList;
+  private TextView deviceState;
+  private final ArrayList<String> recent = new ArrayList<>();
+  private String lastRead = "";
+  private double fixLat = Double.NaN, fixLon = Double.NaN;
   private ProgressBar ocrProgress;
   private boolean visible = false,
       ttsReady = false,
@@ -57,7 +64,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   @Override
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
-    buildUi();
+    buildUi(saved);
     ble = new BleLink(this, this);
     usbRoute = new UsbRouteLink(this, text -> { if (visible) say(text); else status.setText(text); });
     locations = getSystemService(LocationManager.class);
@@ -89,157 +96,270 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     return c;
   }
 
-  /** Gradient header: brand, live connection badge, headline, last status and safety notice. */
-  private View hero() {
+  /** Compact fixed header: brand, live connection badge and the last status (a live region). */
+  private View header() {
     LinearLayout hero = ui.column();
-    hero.setBackground(ui.heroBackground(36));
-    hero.setPadding(ui.dp(22), ui.dp(18), ui.dp(22), ui.dp(24));
+    hero.setBackground(ui.heroBackground(28));
 
     LinearLayout top = ui.row();
     ImageView mark = new ImageView(this);
     mark.setImageResource(R.drawable.ic_watch);
     mark.setImageTintList(ColorStateList.valueOf(ui.color(R.color.on_hero)));
-    mark.setBackground(ui.rounded(ui.color(R.color.glass), ui.color(R.color.glass_stroke), 16));
-    mark.setPadding(ui.dp(11), ui.dp(11), ui.dp(11), ui.dp(11));
+    mark.setBackground(ui.rounded(ui.color(R.color.glass), ui.color(R.color.glass_stroke), 14));
+    mark.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
     mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    top.addView(mark, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
+    top.addView(mark, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
 
-    LinearLayout identity = ui.column();
-    TextView name = ui.text("REHBER", 15, R.color.on_hero);
+    TextView name = ui.text("REHBER", 16, R.color.on_hero);
     name.setTypeface(ui.black);
-    name.setLetterSpacing(0.22f);
-    identity.addView(name);
-    TextView tag = ui.text("Akıllı bileklik asistanı", 13, R.color.on_hero_muted);
-    identity.addView(tag, ui.matchWrap(1));
+    name.setLetterSpacing(0.14f);
     LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(0, -2, 1);
     ip.setMarginStart(ui.dp(12));
-    top.addView(identity, ip);
+    top.addView(name, ip);
 
     link = ui.chip();
+    link.setTextSize(15);
     ui.chip(link, "Bağlı değil", Ui.Tone.NEUTRAL);
     top.addView(link, new LinearLayout.LayoutParams(-2, -2));
     hero.addView(top);
 
-    TextView title = ui.heading("Bileğinde yön,\nsesinde bilgi.", 31);
-    title.setTypeface(ui.black);
-    title.setTextColor(ui.color(R.color.on_hero));
-    title.setLineSpacing(ui.dp(3), 1.0f);
-    hero.addView(title, ui.matchWrap(26));
-
-    // Last status: glass panel with a live region so TalkBack announces updates.
     LinearLayout statusPanel = ui.column();
-    statusPanel.setBackground(
-        ui.rounded(ui.color(R.color.glass), ui.color(R.color.glass_stroke), 20));
-    statusPanel.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(15));
+    // Rounded rectangle, not a pill: status messages often wrap to two or three lines.
+    statusPanel.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(12));
+    if (Build.VERSION.SDK_INT >= 28) statusPanel.setScreenReaderFocusable(true);
     TextView statusLabel = ui.label("SON DURUM");
     statusLabel.setTextColor(ui.color(R.color.on_hero_muted));
     statusPanel.addView(statusLabel);
-    status = ui.text("Bilekliğine bağlanarak başla.", 18, R.color.on_hero);
+    status = ui.text("Bilekliğine bağlanarak başla.", 17, R.color.on_hero);
     status.setTypeface(ui.medium);
     status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-    statusPanel.addView(status, ui.matchWrap(6));
-    hero.addView(statusPanel, ui.matchWrap(20));
-
-    TextView safety =
-        ui.text(
-            "Deneysel yardımcı • Bastonunu kullanmaya devam et. Bu cihaz engel veya güvenli geçiş"
-                + " algılamaz.",
-            14,
-            R.color.on_hero_muted);
-    safety.setCompoundDrawablePadding(ui.dp(10));
-    safety.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_warning, 0, 0, 0);
-    Ui.tintDrawables(safety, ui.color(R.color.on_hero_muted));
-    hero.addView(safety, ui.matchWrap(14));
+    statusPanel.addView(status, ui.matchWrap(4));
+    // Tap to hear it again (like Soundscape's "My Location"): no separate repeat button needed.
+    statusPanel.setBackground(
+        ui.pressableLight(
+            ui.rounded(ui.color(R.color.glass), ui.color(R.color.glass_stroke), Ui.R_SMALL),
+            Ui.R_SMALL));
+    statusPanel.setClickable(true);
+    statusPanel.setFocusable(true);
+    statusPanel.setAccessibilityDelegate(
+        new View.AccessibilityDelegate() {
+          @Override
+          public void onInitializeAccessibilityNodeInfo(
+              View host, android.view.accessibility.AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            info.addAction(
+                new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                    android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,
+                    "yeniden dinle"));
+          }
+        });
+    Ui.onTap(statusPanel, () -> speak(status.getText().toString()));
+    TextView hint = ui.text("Dokun, yeniden dinle", 13, R.color.on_hero_muted);
+    hint.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    statusPanel.addView(hint, ui.matchWrap(4));
+    hero.addView(statusPanel, ui.matchWrap(12));
     return hero;
   }
 
-  private void buildUi() {
-    ui = new Ui(this);
-    LinearLayout screen = ui.column();
-    screen.setBackgroundColor(ui.color(R.color.bg));
+  private static final int TAB_READ = 0, TAB_BRACELET = 1, TAB_ROUTE = 2;
+  private final View[] pages = new View[3];
+  private LinearLayout tabs;
+  private int tab = TAB_READ;
 
-    // Status bar scrim matching the top of the hero gradient (edge-to-edge on API 35).
-    View scrim = new View(this);
-    scrim.setBackgroundColor(ui.color(R.color.hero_start));
-    screen.addView(scrim, new LinearLayout.LayoutParams(-1, 0));
+  private View headerView;
+  private final LinearLayout[] pageContent = new LinearLayout[3];
+  private int headerHeight, insetLeft, insetRight;
 
+  private void selectTab(int index) {
+    tab = index;
+    for (int i = 0; i < pages.length; i++)
+      pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+    ui.selectTab(tabs, index);
+    syncHeader();
+  }
+
+  /** The header slides up with the visible page's content and returns when scrolled back. */
+  private void syncHeader() {
+    if (headerView == null || pages[tab] == null) return;
+    headerView.setTranslationY(-Math.min(pages[tab].getScrollY(), headerHeight));
+  }
+
+  /** Pages start below the header; their top padding follows the header's measured height. */
+  private void applyPagePadding() {
+    for (LinearLayout p : pageContent)
+      if (p != null)
+        p.setPadding(
+            ui.dp(16) + insetLeft, headerHeight + ui.dp(12), ui.dp(16) + insetRight, ui.dp(24));
+  }
+
+  /** One scrolling page per tab; content padding follows the window insets. */
+  private LinearLayout page(FrameLayout host, int index) {
     ScrollView scroll = new ScrollView(this);
     scroll.setFillViewport(true);
     scroll.setClipToPadding(false);
     scroll.setVerticalScrollBarEnabled(false);
-    LinearLayout page = ui.column();
-    scroll.addView(page);
-    screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+    LinearLayout content = ui.column();
+    content.setClipChildren(false);
+    content.setClipToPadding(false);
+    content.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(24));
+    scroll.addView(content);
+    scroll.setOnScrollChangeListener(
+        (v, x, y, oldX, oldY) -> {
+          if (v == pages[tab]) syncHeader();
+        });
+    host.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+    pages[index] = scroll;
+    pageContent[index] = content;
+    return content;
+  }
 
-    View heroView = hero();
-    page.addView(heroView, new LinearLayout.LayoutParams(-1, -2));
-
-    LinearLayout root = ui.column();
-    root.setClipChildren(false);
-    root.setClipToPadding(false);
-    root.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(28));
-    page.addView(root, new LinearLayout.LayoutParams(-1, -2));
-
-    // Text reading: the most frequent task comes first with two large tiles.
-    ui.section(root, "YAZIYI DİNLE");
-    LinearLayout read = ui.card(root);
-    ui.cardTitle(
-        read,
-        R.drawable.ic_volume,
-        "Yazı okuma",
-        "Kamerayı kullan veya bir fotoğraf seç; bulunan metni sesli dinle.");
-    ui.tileRow(
-        read,
-        ui.tile("Kamerayla oku", "Fotoğraf çek", R.drawable.ic_camera, Ui.Style.PRIMARY,
-            this::capture),
-        ui.tile("Fotoğraftan oku", "Galeriden seç", R.drawable.ic_image, Ui.Style.TONAL,
-            () -> openDocument("image/*", IMAGE)));
+  /** Read tab: one dominant camera action, then the result and how to hear it again. */
+  private void buildReadPage(LinearLayout root) {
+    ui.heroAction(
+        root,
+        "Kamerayla oku",
+        "Fotoğraf çek, yazıyı sesli dinle",
+        R.drawable.ic_camera,
+        this::capture);
     ui.listAction(
-        read,
-        "Son söyleneni tekrar et",
-        null,
-        R.drawable.ic_replay,
-        Ui.Tone.INFO,
-        () -> speak(lastSpeech));
-    ui.listAction(
-        read,
-        "Telefonsuz yazı okumayı kur",
-        "eSIM ile bileklikten doğrudan okuma",
-        R.drawable.ic_cellular,
-        Ui.Tone.INFO,
-        () -> startActivity(new Intent(this, CellularSetupActivity.class)));
+        root,
+        "Fotoğraftan oku",
+        "Galeriden bir fotoğraf seç",
+        R.drawable.ic_image,
+        Ui.Tone.NEUTRAL,
+        () -> openDocument("image/*", IMAGE));
+
+    LinearLayout reader = ui.column();
+    reader.setBackground(ui.readerBackground());
+    reader.setPadding(ui.dp(24), ui.dp(16), ui.dp(18), ui.dp(18));
+    LinearLayout readerHead = ui.row();
+    ImageView readerIcon = new ImageView(this);
+    readerIcon.setImageResource(R.drawable.ic_volume);
+    readerIcon.setImageTintList(ColorStateList.valueOf(ui.color(R.color.primary_text)));
+    readerIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    readerHead.addView(readerIcon, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
     TextView resultLabel = ui.label("OKUNAN METİN");
-    read.addView(resultLabel, ui.matchWrap(20));
+    Ui.markHeading(resultLabel);
+    LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -2, 1);
+    rl.setMarginStart(ui.dp(8));
+    readerHead.addView(resultLabel, rl);
+    reader.addView(readerHead);
     ocrProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
     ocrProgress.setIndeterminate(true);
     ocrProgress.setIndeterminateTintList(ColorStateList.valueOf(ui.color(R.color.primary)));
     ocrProgress.setVisibility(View.GONE);
     ocrProgress.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    read.addView(ocrProgress, ui.matchWrap(8));
-    readText = ui.text("Okunan metin burada görünecek.", 19, R.color.text);
+    reader.addView(ocrProgress, ui.matchWrap(8));
+    readText = ui.text("Okunan metin burada görünecek.", 21, R.color.text_muted);
     readText.setTextIsSelectable(true);
-    readText.setBackground(ui.rounded(ui.color(R.color.surface_variant), 0, 20));
-    readText.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(16));
-    readText.setMinHeight(ui.dp(96));
-    read.addView(readText, ui.matchWrap(8));
+    readText.setMinHeight(ui.dp(64));
+    reader.addView(readText, ui.matchWrap(10));
+    root.addView(reader, ui.matchWrap(20));
 
-    // Bracelet connection and live status.
-    ui.section(root, "BİLEKLİK");
+    // Result actions under the text, as in Lookout / Envision result screens.
+    ui.tileRow(
+        root,
+        ui.squareButton("Tekrar dinle", R.drawable.ic_replay, 92, 32, this::replayRead),
+        ui.squareButton("Paylaş", R.drawable.ic_share, 92, 32, this::shareRead));
+
+    // Recent reads (Lookout "Recent"): kept in memory only, gone when the app closes.
+    ui.section(root, "SON OKUNANLAR");
+    recentList = ui.column();
+    root.addView(recentList, ui.matchWrap(0));
+    renderRecent();
+
+    ui.section(root, "DİĞER");
+    ui.listAction(
+        root,
+        "Telefonsuz yazı okumayı kur",
+        "eSIM ile bileklikten doğrudan okuma",
+        R.drawable.ic_cellular,
+        Ui.Tone.INFO,
+        () -> startActivity(new Intent(this, CellularSetupActivity.class)));
+    ui.note(
+        root,
+        "Fotoğraflar yalnız bu telefonda, geçici olarak işlenir.",
+        R.drawable.ic_info,
+        Ui.Tone.NEUTRAL);
+  }
+
+  private void replayRead() {
+    if (lastRead.isEmpty()) say("Henüz okunmuş metin yok. Önce kamerayla oku.");
+    else speak(lastRead);
+  }
+
+  /** Hands the read text to an app the user picks; nothing is sent without that choice. */
+  private void shareRead() {
+    if (lastRead.isEmpty()) {
+      say("Paylaşılacak metin yok. Önce kamerayla oku.");
+      return;
+    }
+    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+    send.putExtra(Intent.EXTRA_TEXT, lastRead);
+    try {
+      startActivity(Intent.createChooser(send, "Metni paylaş"));
+    } catch (ActivityNotFoundException e) {
+      say("Paylaşacak uygulama bulunamadı.");
+    }
+  }
+
+  private void addRecent(String text) {
+    recent.remove(text);
+    recent.add(0, text);
+    while (recent.size() > 3) recent.remove(recent.size() - 1);
+    renderRecent();
+  }
+
+  private void renderRecent() {
+    recentList.removeAllViews();
+    if (recent.isEmpty()) {
+      ui.note(
+          recentList,
+          "Okuduğun metinler burada listelenir. Uygulama kapanınca silinir.",
+          R.drawable.ic_info,
+          Ui.Tone.NEUTRAL);
+      return;
+    }
+    for (String text : recent) {
+      String one = text.replaceAll("\\s+", " ").trim();
+      String title = one.length() > 42 ? one.substring(0, 40).trim() + "…" : one;
+      View row =
+          ui.listAction(
+              recentList, title, "Dokun, yeniden dinle", R.drawable.ic_volume, Ui.Tone.NEUTRAL,
+              () -> {
+                lastRead = text;
+                readText.setText(text);
+                readText.setTextColor(ui.color(R.color.text));
+                speak(text);
+              });
+      row.setContentDescription(one + ". Yeniden dinle.");
+    }
+  }
+
+  /** Bracelet tab: status at a glance, connect, then feel the cues. */
+  private void buildBraceletPage(LinearLayout root) {
     LinearLayout bracelet = ui.card(root);
-    ui.cardTitle(
-        bracelet,
-        R.drawable.ic_bluetooth,
-        "Bağlantı",
-        "Bluetooth ile bilekliğini bul, durumunu buradan izle.");
-    chips = ui.column();
-    if (Build.VERSION.SDK_INT >= 28) chips.setScreenReaderFocusable(true);
-    bracelet.addView(chips, ui.matchWrap(8));
-    batteryChip = chipView(chips);
-    ui.chip(batteryChip, "Pil bilgisi bekleniyor", Ui.Tone.NEUTRAL);
-    batteryChip.setVisibility(View.VISIBLE);
-    modeChip = chipView(chips);
-    gpsChip = chipView(chips);
-    memoryChip = chipView(chips);
+    ((LinearLayout.LayoutParams) bracelet.getLayoutParams()).topMargin = ui.dp(4);
+    // Wearable companion style: the device itself first, its state right under it.
+    LinearLayout device = ui.column();
+    device.setGravity(Gravity.CENTER_HORIZONTAL);
+    ImageView watch =
+        ui.badge(R.drawable.ic_watch, ui.color(R.color.surface_variant), ui.color(R.color.text),
+            80, 40);
+    device.addView(watch);
+    TextView deviceName = ui.heading("Rehber bileklik", 22);
+    deviceName.setGravity(Gravity.CENTER);
+    device.addView(deviceName, ui.wrap(12));
+    deviceState = ui.chip();
+    deviceState.setTextSize(16);
+    ui.chip(deviceState, "Bağlı değil", Ui.Tone.NEUTRAL);
+    device.addView(deviceState, ui.wrap(8));
+    bracelet.addView(device, ui.matchWrap(4));
+    TextView[] stats = ui.statGrid(bracelet, "PİL", "MOD", "GPS", "ROTA HAFIZASI");
+    batteryChip = stats[0];
+    modeChip = stats[1];
+    gpsChip = stats[2];
+    memoryChip = stats[3];
     ui.button(
         bracelet,
         "Bilekliği bul ve bağlan",
@@ -255,110 +375,152 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     devices = ui.column();
     bracelet.addView(devices);
 
-    // Vibration tests.
     LinearLayout cues = ui.card(root);
     ui.cardTitle(
         cues, R.drawable.ic_vibration, "Titreşimi dene", "Yön işaretlerini bileğinde hisset.");
     ui.tileRow(
         cues,
-        ui.tile("Sol", "Sol titreşimi dene", R.drawable.ic_left, Ui.Style.TONAL,
-            () -> testCue(Protocol.LEFT)),
-        ui.tile("Sağ", "Sağ titreşimi dene", R.drawable.ic_right, Ui.Style.TONAL,
-            () -> testCue(Protocol.RIGHT)));
-    ui.listAction(
+        ui.squareButton("Sol", R.drawable.ic_left, () -> testCue(Protocol.LEFT)),
+        ui.squareButton("Sağ", R.drawable.ic_right, () -> testCue(Protocol.RIGHT)));
+    ui.button(
         cues,
         "Bilekliğimi titreştir",
-        "Bilekliği bulmana yardım eder",
         R.drawable.ic_vibration,
-        Ui.Tone.INFO,
+        Ui.Style.OUTLINE,
         () -> testCue(Protocol.FIND));
+  }
 
-    // Phone GPS route following.
-    ui.section(root, "ROTA");
-    LinearLayout routeCard = ui.card(root);
+  /** Route tab: safety first, then choose a route and follow it by phone or on the bracelet. */
+  private void buildRoutePage(LinearLayout root) {
+    ui.note(
+        root,
+        "Deneysel yardımcı. Bastonunu kullanmaya devam et; bu cihaz engel veya güvenli geçiş"
+            + " algılamaz.",
+        R.drawable.ic_warning,
+        Ui.Tone.WARN);
+
+    LinearLayout pick = ui.card(root);
     ui.cardTitle(
-        routeCard,
-        R.drawable.ic_navigation,
-        "Telefon GPS’iyle rota takibi",
-        "Kontrol ettiğin rotayı seç, bilekliğe kaydet veya telefonla takip et.");
+        pick, R.drawable.ic_folder, "1. Rotayı seç", "Önceden yürünerek kontrol edilmiş rota.");
     routeInfo =
         ui.note(
-            routeCard,
-            "Önceden yürünerek kontrol edilmiş bir rota dosyası yükle. GPS hassas yön veya güvenli"
-                + " yol garantisi vermez.",
+            pick,
+            "Henüz rota seçilmedi. GPS hassas yön veya güvenli yol garantisi vermez.",
             R.drawable.ic_file,
             Ui.Tone.NEUTRAL);
-    navChip = chipView(routeCard);
-    ui.chip(navChip, "Rota takibi açık • ekran açık kalmalı", Ui.Tone.OK);
-    ui.listAction(
-        routeCard,
-        "Rota dosyası seç",
-        "JSON rota dosyası",
-        R.drawable.ic_folder,
-        Ui.Tone.INFO,
+    ui.button(pick, "Rota dosyası seç", R.drawable.ic_folder, Ui.Style.OUTLINE,
         () -> openDocument("*/*", ROUTE));
-    ui.listAction(
-        routeCard,
-        "Rotayı kabloyla kaydet",
-        "USB ile bilekliğin hafızasına",
-        R.drawable.ic_usb,
-        Ui.Tone.INFO,
-        this::uploadUsbRoute);
-    ui.listAction(
-        routeCard,
-        "USB aktarımını iptal et",
-        null,
-        R.drawable.ic_close,
-        Ui.Tone.WARN,
-        () -> {
-          usbRoute.cancel();
-          say("Aktarım iptal istendi. READ düğmesini bırak; kayıt sonucu doğrulanmadan kullanma.");
-        });
+
+    LinearLayout phone = ui.card(root);
+    ui.cardTitle(
+        phone,
+        R.drawable.ic_navigation,
+        "2. Telefonla takip et",
+        "Telefon GPS’i yönü bilekliğe titreşimle bildirir.");
+    navChip = chipView(phone);
+    ui.chip(navChip, "Rota takibi açık • ekran açık kalmalı", Ui.Tone.OK);
     ui.button(
-        routeCard,
+        phone,
         "Rota takibini başlat",
         R.drawable.ic_navigation,
         Ui.Style.PRIMARY,
         () -> withPermissions(this::startNavigation));
+    // Soundscape-style "tap to hear" buttons: ask the route instead of waiting for it.
+    ui.tileRow(
+        phone,
+        ui.squareButton("Sıradaki adım", R.drawable.ic_navigation, 92, 32,
+            () -> say(nextStep())),
+        ui.squareButton("Kalan yol", R.drawable.ic_gps, 92, 32, () -> say(remaining())));
+    ui.note(
+        phone,
+        "Ekrandan ayrılınca veya kamera açılınca takip durur.",
+        R.drawable.ic_info,
+        Ui.Tone.NEUTRAL);
 
-    // Standalone GPS on the camera bracelet.
     LinearLayout standalone = ui.card(root);
     ui.cardTitle(
         standalone,
         R.drawable.ic_gps,
-        "Bilekliğin bağımsız GPS’i",
-        "Kameralı bağımsız modelde rotayı USB veri bağlantısıyla kaydet. Kabloyu çıkardıktan"
-            + " sonra READ düğmesini en az 3 saniye tutarak başlat; STOP durdurur."
-            + " İki kısa sol titreşim başlatma isteğinin kabulüdür; yön göstermez."
-            + " Konum ve hareket yönü hazır olmadan yön işareti verilmez."
-            + " Bluetooth düğmeleri telefon destekli önceki modele aittir.");
-
+        "Ya da bileklikle takip et",
+        "Kameralı bağımsız model; telefon kapalıyken de sürer.");
+    ui.button(standalone, "Rotayı kabloyla kaydet", R.drawable.ic_usb, Ui.Style.OUTLINE,
+        this::uploadUsbRoute);
+    ui.button(
+        standalone,
+        "USB aktarımını iptal et",
+        R.drawable.ic_close,
+        Ui.Style.DANGER_OUTLINE,
+        () -> {
+          usbRoute.cancel();
+          say("Aktarım iptal istendi. READ düğmesini bırak; kayıt sonucu doğrulanmadan kullanma.");
+        });
+    ui.steps(
+        standalone,
+        "Rotayı “Rotayı kabloyla kaydet” ile USB veri bağlantısı üzerinden kaydet.",
+        "Kabloyu çıkar, READ düğmesini en az 3 saniye basılı tut.",
+        "İki kısa sol titreşim, başlatma isteğinin alındığını bildirir; yön göstermez.",
+        "Durdurmak için STOP düğmesine bas.");
     ui.note(
-        root,
-        "Telefon GPS’iyle takip, ekrandan ayrılınca veya kamera açılınca durur. Bileklikteki"
-            + " GPS ile takip telefon kapalıyken de sürer. Fotoğraflar geçici olarak telefonda"
-            + " işlenir.",
+        standalone,
+        "Konum ve hareket yönü hazır olmadan yön işareti verilmez. Bluetooth düğmeleri telefon"
+            + " destekli önceki modele aittir.",
         R.drawable.ic_info,
         Ui.Tone.NEUTRAL);
+  }
 
-    // STOP stays pinned under the scrolling content so it is reachable at any time.
-    LinearLayout bar = ui.column();
-    GradientDrawable barBg = new GradientDrawable();
-    barBg.setColor(ui.color(R.color.surface));
-    float r = ui.dp(28);
-    barBg.setCornerRadii(new float[] {r, r, r, r, 0, 0, 0, 0});
-    bar.setBackground(barBg);
-    bar.setElevation(ui.dp(12));
-    if (Build.VERSION.SDK_INT >= 28) {
-      bar.setOutlineSpotShadowColor(ui.color(R.color.shadow));
-      bar.setOutlineAmbientShadowColor(ui.color(R.color.shadow));
-    }
-    LinearLayout barInner = ui.column();
-    bar.addView(barInner);
+  private void buildUi(Bundle saved) {
+    ui = new Ui(this);
+    LinearLayout screen = ui.column();
+    screen.setBackgroundColor(ui.color(R.color.bg));
+
+    // Status bar scrim matching the top of the header gradient (edge-to-edge on API 35).
+    View scrim = new View(this);
+    scrim.setBackgroundColor(ui.color(R.color.hero_start));
+    screen.addView(scrim, new LinearLayout.LayoutParams(-1, 0));
+    FrameLayout host = new FrameLayout(this);
+    screen.addView(host, new LinearLayout.LayoutParams(-1, 0, 1));
+    LinearLayout readPage = page(host, TAB_READ);
+    LinearLayout braceletPage = page(host, TAB_BRACELET);
+    LinearLayout routePage = page(host, TAB_ROUTE);
+    buildReadPage(readPage);
+    buildBraceletPage(braceletPage);
+    buildRoutePage(routePage);
+
+    // Header overlays the pages and scrolls away with them. It is the first child so TalkBack
+    // reaches it first; translationZ keeps it drawn (and touched) above the page content.
+    headerView = header();
+    headerView.setTranslationZ(ui.dp(2));
+    host.addView(headerView, 0, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+    headerView.addOnLayoutChangeListener(
+        (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+          int h = bottom - top;
+          if (h != headerHeight) {
+            headerHeight = h;
+            v.post(
+                () -> {
+                  applyPagePadding();
+                  syncHeader();
+                });
+          }
+        });
+
+    // Bottom dock: STOP is always one tap away, the tabs sit under it.
+    LinearLayout dock = ui.column();
+    // Flat dock separated from the content by a hairline instead of a shadow.
+    GradientDrawable dockFill = new GradientDrawable();
+    dockFill.setColor(ui.color(R.color.surface));
+    GradientDrawable dockLine = new GradientDrawable();
+    dockLine.setColor(ui.color(R.color.outline));
+    android.graphics.drawable.LayerDrawable dockBg =
+        new android.graphics.drawable.LayerDrawable(
+            new android.graphics.drawable.Drawable[] {dockFill, dockLine});
+    dockBg.setLayerGravity(1, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+    dockBg.setLayerHeight(1, Math.max(1, ui.dp(1)));
+    dock.setBackground(dockBg);
     Button stop =
         ui.button(
-            barInner,
-            "DURDUR • Sesi ve rotayı durdur",
+            dock,
+            "DURDUR",
             R.drawable.ic_stop,
             Ui.Style.DANGER,
             () -> {
@@ -367,22 +529,32 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
               if (tts != null) tts.stop();
               ble.send(Protocol.STOP_ALL);
             });
+    stop.setContentDescription("Durdur. Sesi, rotayı ve aktarımı durdurur.");
+    stop.setTextSize(20);
     stop.setTypeface(ui.bold);
-    stop.setMinHeight(ui.dp(62));
-    stop.setMinimumHeight(ui.dp(62));
+    stop.setLetterSpacing(0.04f);
     ((LinearLayout.LayoutParams) stop.getLayoutParams()).topMargin = 0;
-    screen.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+    tabs =
+        ui.tabBar(
+            new String[] {"Oku", "Bileklik", "Rota"},
+            new int[] {R.drawable.ic_volume, R.drawable.ic_watch, R.drawable.ic_navigation},
+            this::selectTab);
+    dock.addView(tabs, ui.matchWrap(8));
+    screen.addView(dock, new LinearLayout.LayoutParams(-1, -2));
+
+    selectTab(saved == null ? TAB_READ : saved.getInt("tab", TAB_READ));
 
     screen.setOnApplyWindowInsetsListener(
         (v, in) -> {
           int l = in.getSystemWindowInsetLeft(), rr = in.getSystemWindowInsetRight();
           scrim.getLayoutParams().height = in.getSystemWindowInsetTop();
           scrim.requestLayout();
-          heroView.setPadding(
-              ui.dp(22) + l, ui.dp(18), ui.dp(22) + rr, ui.dp(24));
-          root.setPadding(ui.dp(16) + l, ui.dp(4), ui.dp(16) + rr, ui.dp(28));
-          barInner.setPadding(
-              ui.dp(16) + l, ui.dp(14), ui.dp(16) + rr, ui.dp(14) + in.getSystemWindowInsetBottom());
+          headerView.setPadding(ui.dp(18) + l, ui.dp(10), ui.dp(18) + rr, ui.dp(14));
+          insetLeft = l;
+          insetRight = rr;
+          applyPagePadding();
+          dock.setPadding(
+              ui.dp(16) + l, ui.dp(12), ui.dp(16) + rr, ui.dp(2) + in.getSystemWindowInsetBottom());
           return in;
         });
     setContentView(screen);
@@ -392,15 +564,20 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   private void refreshLink(String message) {
     if (link == null) return;
     if (ble != null && ble.isReady()) {
-      if (armed && !usb && !low) ui.chip(link, "Hazır", Ui.Tone.OK);
-      else ui.chip(link, "Bağlı", Ui.Tone.INFO);
+      if (armed && !usb && !low) setLink("Hazır", Ui.Tone.OK);
+      else setLink("Bağlı", Ui.Tone.INFO);
     } else if (message != null && message.startsWith("Bileklik aranıyor")) {
-      ui.chip(link, "Aranıyor…", Ui.Tone.WARN);
+      setLink("Aranıyor…", Ui.Tone.WARN);
     } else if (message != null && message.startsWith("Bağlanıyor")) {
-      ui.chip(link, "Bağlanıyor…", Ui.Tone.WARN);
+      setLink("Bağlanıyor…", Ui.Tone.WARN);
     } else {
-      ui.chip(link, "Bağlı değil", Ui.Tone.NEUTRAL);
+      setLink("Bağlı değil", Ui.Tone.NEUTRAL);
     }
+  }
+
+  private void setLink(String text, Ui.Tone tone) {
+    ui.chip(link, text, tone);
+    if (deviceState != null) ui.chip(deviceState, text, tone);
   }
 
   private void showRouteInfo(String text, Ui.Tone tone) {
@@ -519,24 +696,21 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     low = (flags & 2) != 0;
     int mv = (p[3] & 255) | ((p[4] & 255) << 8);
     boolean standalone = (flags & 32) != 0;
-    ui.chip(
+    ui.stat(
         batteryChip,
-        String.format(Locale.forLanguageTag("tr-TR"), "Pil %.2f V", mv / 1000.0),
+        String.format(Locale.forLanguageTag("tr-TR"), "%.2f V", mv / 1000.0)
+            + (low ? " • düşük" : usb ? " • şarjda" : ""),
         low ? Ui.Tone.BAD : usb ? Ui.Tone.INFO : Ui.Tone.OK);
-    if (usb) ui.chip(modeChip, "USB bağlı; titreşim kapalı", Ui.Tone.WARN);
-    else if (low) ui.chip(modeChip, "Pil düşük; titreşim kapalı", Ui.Tone.BAD);
-    else if (standalone) ui.chip(modeChip, "Bağımsız mod açık", Ui.Tone.INFO);
-    else if (armed) ui.chip(modeChip, "Titreşim hazır", Ui.Tone.OK);
-    else ui.chip(modeChip, "Telefonlu mod için iki düğmeyi birlikte tut", Ui.Tone.WARN);
-    if (!standalone) ui.chip(gpsChip, "Bileklik GPS’i kapalı", Ui.Tone.NEUTRAL);
-    else if ((flags & 128) != 0)
-      ui.chip(gpsChip, "Bağımsız GPS: konum / rota bekleniyor", Ui.Tone.WARN);
-    else ui.chip(gpsChip, "Bağımsız GPS: rota takibi açık", Ui.Tone.OK);
-    if ((flags & 64) != 0) ui.chip(memoryChip, "Hafızada rota var", Ui.Tone.OK);
-    else ui.chip(memoryChip, "Hafızaya rota yükle", Ui.Tone.NEUTRAL);
-    modeChip.setVisibility(View.VISIBLE);
-    gpsChip.setVisibility(View.VISIBLE);
-    memoryChip.setVisibility(View.VISIBLE);
+    if (usb) ui.stat(modeChip, "USB bağlı; titreşim kapalı", Ui.Tone.WARN);
+    else if (low) ui.stat(modeChip, "Pil düşük; titreşim kapalı", Ui.Tone.BAD);
+    else if (standalone) ui.stat(modeChip, "Bağımsız mod açık", Ui.Tone.INFO);
+    else if (armed) ui.stat(modeChip, "Titreşim hazır", Ui.Tone.OK);
+    else ui.stat(modeChip, "Telefonlu mod için iki düğmeyi birlikte tut", Ui.Tone.WARN);
+    if (!standalone) ui.stat(gpsChip, "Bileklik GPS’i kapalı", Ui.Tone.NEUTRAL);
+    else if ((flags & 128) != 0) ui.stat(gpsChip, "Konum / rota bekleniyor", Ui.Tone.WARN);
+    else ui.stat(gpsChip, "Rota takibi açık", Ui.Tone.OK);
+    if ((flags & 64) != 0) ui.stat(memoryChip, "Rota kayıtlı", Ui.Tone.OK);
+    else ui.stat(memoryChip, "Rota yok; yükle", Ui.Tone.NEUTRAL);
     refreshLink(null);
     if (navigating && (!armed || usb || low))
       stopNavigation("Bileklik hazır değil. Yönlendirme durdu.", true);
@@ -612,6 +786,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
 
   private void capture() {
     if (!visible || ocrBusy) return;
+    selectTab(TAB_READ);
     stopNavigation("Yazı okumak için telefon GPS’iyle takip durduruldu.", false);
     try {
       File folder = new File(getCacheDir(), "ocr");
@@ -632,6 +807,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   protected void onSaveInstanceState(Bundle b) {
     super.onSaveInstanceState(b);
     if (photo != null) b.putString("photo", photo.getAbsolutePath());
+    b.putInt("tab", tab);
   }
 
   @Override
@@ -647,76 +823,128 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     else recognize(uri);
   }
 
+  /** Worker thread: reads and validates the route file; the result is applied on the main thread. */
   private void loadRoute(Uri uri) {
-    try (InputStream in = getContentResolver().openInputStream(uri)) {
-      if (in == null) throw new IOException("Dosya açılamadı");
-      ByteArrayOutputStream out = new ByteArrayOutputStream();
-      byte[] buffer = new byte[4096];
-      int count;
-      while ((count = in.read(buffer)) != -1) {
-        out.write(buffer, 0, count);
-        if (out.size() > 200000) throw new IOException("Dosya çok büyük");
-      }
-      byte[] bytes = out.toByteArray();
-      if (bytes.length > 200000) throw new IOException("Dosya çok büyük");
-      JSONObject json = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
-      if (json.getInt("version") != 1 || !json.getBoolean("walked_and_reviewed"))
-        throw new IllegalArgumentException("Rota yürünerek kontrol edilmiş olmalı");
-      JSONArray points = json.getJSONArray("points");
-      ArrayList<Navigation.Point> candidate = new ArrayList<>();
-      for (int j = 0; j < points.length(); j++) {
-        JSONObject v = points.getJSONObject(j);
-        candidate.add(
-            new Navigation.Point(
-                v.getDouble("lat"),
-                v.getDouble("lon"),
-                v.getString("instruction"),
-                v.getInt("cue")));
-      }
-      new Navigation(candidate);
-      route = candidate;
-      showRouteInfo(json.getString("name") + " • " + points.length() + " nokta", Ui.Tone.OK);
-      say("Rota yüklendi. Başlangıç noktasında, bir refakatçiyle dene.");
-    } catch (Exception e) {
-      route = null;
-      showRouteInfo("Geçerli rota yüklenmedi.", Ui.Tone.BAD);
-      say("Rota açılamadı: " + e.getMessage());
-    }
+    io.execute(
+        () -> {
+          ArrayList<Navigation.Point> candidate = new ArrayList<>();
+          String name = null, error = null;
+          try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("Dosya açılamadı");
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+              out.write(buffer, 0, count);
+              if (out.size() > 200000) throw new IOException("Dosya çok büyük");
+            }
+            byte[] bytes = out.toByteArray();
+            if (bytes.length > 200000) throw new IOException("Dosya çok büyük");
+            JSONObject json =
+                new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+            if (json.getInt("version") != 1 || !json.getBoolean("walked_and_reviewed"))
+              throw new IllegalArgumentException("Rota yürünerek kontrol edilmiş olmalı");
+            JSONArray points = json.getJSONArray("points");
+            for (int j = 0; j < points.length(); j++) {
+              JSONObject v = points.getJSONObject(j);
+              candidate.add(
+                  new Navigation.Point(
+                      v.getDouble("lat"),
+                      v.getDouble("lon"),
+                      v.getString("instruction"),
+                      v.getInt("cue")));
+            }
+            new Navigation(candidate);
+            name = json.getString("name");
+          } catch (Exception e) {
+            error = String.valueOf(e.getMessage());
+          }
+          final String routeName = name, failure = error;
+          runOnUiThread(
+              () -> {
+                if (isDestroyed()) return;
+                if (failure == null) {
+                  route = candidate;
+                  showRouteInfo(routeName + " • " + candidate.size() + " nokta", Ui.Tone.OK);
+                  say("Rota yüklendi. Başlangıç noktasında, bir refakatçiyle dene.");
+                } else {
+                  route = null;
+                  showRouteInfo("Geçerli rota yüklenmedi.", Ui.Tone.BAD);
+                  say("Rota açılamadı: " + failure);
+                }
+              });
+        });
   }
 
   private void recognize(Uri uri) {
     if (ocrBusy) return;
     ocrBusy = true;
+    selectTab(TAB_READ);
     status.setText("Yazı okunuyor…");
     ocrProgress.setVisibility(View.VISIBLE);
+    io.execute(
+        () -> {
+          Bitmap image = null;
+          int rotation = 0;
+          try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              BitmapFactory.decodeStream(in, null, options);
+            }
+            if (options.outWidth <= 0 || options.outHeight <= 0)
+              throw new IOException("Görüntü okunamadı");
+            int sample = 1;
+            while (Math.max(options.outWidth, options.outHeight) / sample > 2048) sample *= 2;
+            options.inSampleSize = sample;
+            options.inJustDecodeBounds = false;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              image = BitmapFactory.decodeStream(in, null, options);
+            }
+            if (image == null) throw new IOException("Görüntü açılamadı");
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              if (in != null) {
+                ExifInterface exif = new ExifInterface(in);
+                int v = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+                rotation = v == 6 ? 90 : v == 3 ? 180 : v == 8 ? 270 : 0;
+              }
+            }
+          } catch (IOException | RuntimeException e) {
+            if (image != null) image.recycle();
+            image = null;
+          }
+          final Bitmap decoded = image;
+          final int angle = rotation;
+          runOnUiThread(() -> runOcr(decoded, angle));
+        });
+  }
+
+  /** Main thread: ML Kit runs the recognition itself off the main thread. */
+  private void runOcr(Bitmap image, int rotation) {
+    if (isDestroyed()) {
+      if (image != null) image.recycle();
+      deletePhoto();
+      return;
+    }
+    if (image == null) {
+      finishOcr();
+      say("Fotoğraf işlenemedi. Yeniden dene.");
+      return;
+    }
+    ocrBitmap = image;
     try {
-      BitmapFactory.Options options = new BitmapFactory.Options();
-      options.inJustDecodeBounds = true;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        BitmapFactory.decodeStream(in, null, options);
-      }
-      if (options.outWidth <= 0 || options.outHeight <= 0)
-        throw new IOException("Görüntü okunamadı");
-      int sample = 1;
-      while (Math.max(options.outWidth, options.outHeight) / sample > 2048) sample *= 2;
-      options.inSampleSize = sample;
-      options.inJustDecodeBounds = false;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        ocrBitmap = BitmapFactory.decodeStream(in, null, options);
-      }
-      if (ocrBitmap == null) throw new IOException("Görüntü açılamadı");
-      int rotation = 0;
-      try (InputStream in = getContentResolver().openInputStream(uri)) {
-        ExifInterface exif = new ExifInterface(in);
-        int v = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-        rotation = v == 6 ? 90 : v == 3 ? 180 : v == 8 ? 270 : 0;
-      }
       recognizer
           .process(InputImage.fromBitmap(ocrBitmap, rotation))
           .addOnSuccessListener(
               result -> {
                 String text = result.getText().trim();
                 readText.setText(text.isEmpty() ? "Yazı bulunamadı." : text);
+                readText.setTextColor(
+                    ui.color(text.isEmpty() ? R.color.text_muted : R.color.text));
+                if (!text.isEmpty()) {
+                  lastRead = text;
+                  addRecent(text);
+                }
                 if (visible)
                   say(
                       text.isEmpty()
@@ -728,7 +956,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
                 if (visible) say("Yazı okunamadı. Fotoğrafı yeniden çek.");
               })
           .addOnCompleteListener(task -> finishOcr());
-    } catch (IOException | RuntimeException e) {
+    } catch (RuntimeException e) {
       finishOcr();
       say("Fotoğraf işlenemedi. Yeniden dene.");
     }
@@ -776,11 +1004,52 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     }
   }
 
+  private boolean hasFix() {
+    return navigating && !hold && !Double.isNaN(fixLat);
+  }
+
+  private static String meters(double m) {
+    return (Math.round(m / 5.0) * 5) + " metre";
+  }
+
+  /** The instruction waiting at the next waypoint, with an approximate distance while tracking. */
+  private String nextStep() {
+    if (route == null) return "Önce kontrol edilmiş rota dosyası seç.";
+    if (!navigating || navigation == null)
+      return "Rota takibi kapalı. İlk noktada: " + route.get(0).instruction;
+    int i = Math.min(navigation.index(), route.size() - 1);
+    Navigation.Point p = route.get(i);
+    String s = "Sıradaki noktada: " + p.instruction;
+    if (hasFix())
+      s += ". Yaklaşık " + meters(Navigation.distance(fixLat, fixLon, p.lat, p.lon)) + " ileride.";
+    return s;
+  }
+
+  /** Remaining distance along the reviewed waypoints (not a street route). */
+  private String remaining() {
+    if (route == null) return "Önce kontrol edilmiş rota dosyası seç.";
+    int i = navigating && navigation != null ? Math.min(navigation.index(), route.size() - 1) : 0;
+    double total = 0;
+    for (int j = i + 1; j < route.size(); j++)
+      total +=
+          Navigation.distance(
+              route.get(j - 1).lat, route.get(j - 1).lon, route.get(j).lat, route.get(j).lon);
+    int left = route.size() - i;
+    if (hasFix()) {
+      Navigation.Point p = route.get(i);
+      total += Navigation.distance(fixLat, fixLon, p.lat, p.lon);
+      return "Varışa yaklaşık " + meters(total) + ", " + left + " nokta kaldı.";
+    }
+    return (navigating ? "Konum bekleniyor. " : "Rota takibi kapalı. ")
+        + "Rota boyu yaklaşık " + meters(total) + ", " + left + " nokta.";
+  }
+
   private void stopNavigation(String reason, boolean announce) {
     boolean was = navigating;
     navigating = false;
     showNavigating();
     hold = false;
+    fixLat = fixLon = Double.NaN;
     if (locations != null) locations.removeUpdates(this);
     getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     if (ble != null) ble.send(Protocol.STOP);
@@ -804,7 +1073,11 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
             age,
             fix,
             l.hasSpeed() ? l.getSpeed() : 0);
-    if (!r.hold) lastGps = fix;
+    if (!r.hold) {
+      lastGps = fix;
+      fixLat = l.getLatitude();
+      fixLon = l.getLongitude();
+    }
     if (r.hold) {
       if (!hold) ble.send(Protocol.STOP);
       hold = true;
@@ -884,8 +1157,13 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
       tts.stop();
       tts.shutdown();
     }
+    io.shutdownNow();
     if (recognizer != null) recognizer.close();
-    if (!ocrBusy && isFinishing()) deletePhoto();
+    if (ocrBitmap != null) {
+      ocrBitmap.recycle();
+      ocrBitmap = null;
+    }
+    if (isFinishing()) deletePhoto();
     super.onDestroy();
   }
 }

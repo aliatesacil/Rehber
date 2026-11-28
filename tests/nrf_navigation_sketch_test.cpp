@@ -37,5 +37,13 @@ int main(){
  board.readHigh=false;Serial.input="F";run(2);CHECK(upload.active());board.stopHigh=false;Serial.input="vvvv";run(10);CHECK(!upload.active()&&draining);CHECK(power.starts==starts+2);run(310);
  board.readHigh=true;board.stopHigh=true;run(50);Serial.input="g";run(3000);CHECK(gps.active());board.inputOk=false;loop();CHECK(!gps.active()&&!levels[7]&&!levels[8]);
  Serial.room=0;unsigned before=ticks;run(100);CHECK(ticks==before+100);
+ // Verify non-blocking serialOut[512] wrap-around, whole-line overflow drop, and drain-before-enqueue.
+ {Serial.room=1000;serialHead=0;serialLen=0;const std::string adv(300,'p');message(adv.c_str());CHECK(serialHead==300&&serialLen==0);
+  Serial.room=0;const size_t base=Serial.output.size();const std::string wrapMsg=std::string(300,'W')+"\n";
+  message(wrapMsg.c_str());CHECK(serialLen==301&&Serial.output.size()==base);
+  const std::string tooBig=std::string(219,'X')+"\n";message(tooBig.c_str());CHECK(serialLen==301&&Serial.output.size()==base);
+  Serial.room=16;message("TAIL\n");
+  CHECK(serialLen==0&&Serial.output.substr(base)==wrapMsg+"TAIL\n");
+  CHECK(Serial.output.find('X',base)==std::string::npos);Serial.room=1000;++checks;}
  printf("PASS: %u sketch orchestration assertions (mock GPIO/power/NVS/UART); upload, held buttons, GPS/route, faults and STOP\n",checks);
 }

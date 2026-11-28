@@ -4,7 +4,7 @@
 void run(uint32_t ms){uint32_t start=millis();while(uint32_t(millis()-start)<ms)loop();}
 void shortRead(){inputPins[D2]=LOW;run(80);inputPins[D2]=HIGH;run(80);}
 int main(){
- for(int& v:inputPins)v=HIGH;setup();
+ for(int& v:inputPins){v=HIGH;}setup();
  assert(lowBattery&&batteryMv==0&&!outputPins[D9]); // missing MAX17048 fails closed
  shortRead();assert(!cameraSession.active&&!outputPins[D9]);
  lowBattery=false;batteryMv=4000;lastSample=millis();

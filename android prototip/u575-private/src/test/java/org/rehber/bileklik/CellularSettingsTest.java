@@ -34,6 +34,11 @@ public class CellularSettingsTest {
   }for(String value:new String[]{"https://read.example","read.example/path","read.example:443","127.0.0.1","-a.example","a..example"}){
     try{CellularSettingsBinary.encode("internet",value,"a".repeat(64),PEM);fail(value);}catch(IllegalArgumentException expected){}
   }}
+  static String pemOfLength(int n){String head="-----BEGIN CERTIFICATE-----\n",tail="-----END CERTIFICATE-----\n";int body=n-head.length()-tail.length();StringBuilder b=new StringBuilder(head);while(body>0){int line=Math.min(64,body-1);b.append("A".repeat(line)).append('\n');body-=line+1;}return b.append(tail).toString();}
+  /** V11 bracelets reject PEM above 3584 bytes, so the app must not accept a longer one. */
+  @Test public void pemLimitMatchesV11(){String ok=pemOfLength(CellularSettingsBinary.MAX_PEM),big=pemOfLength(CellularSettingsBinary.MAX_PEM+1);assertEquals(3584,ok.length());assertEquals(3585,big.length());
+    assertTrue(CellularSettingsBinary.encode("internet","read.example","a".repeat(64),ok).length<=CellularSettingsBinary.MAX_BYTES);
+    try{CellularSettingsBinary.encode("internet","read.example","a".repeat(64),big);fail();}catch(IllegalArgumentException expected){}}
   @Test public void tokenBounds(){for(String token:new String[]{"a".repeat(31),"a".repeat(129),"a".repeat(32)+"\r\n"}){try{CellularSettingsBinary.encode("internet","a.example",token,PEM);fail();}catch(IllegalArgumentException expected){}}}
   @Test public void syntheticEnvelopeIsNotAcceptedAsCertificate(){try{CellularSettingsBinary.certificate(PEM.getBytes(StandardCharsets.US_ASCII));fail();}catch(IllegalArgumentException expected){}}
   @Test public void realCaImport()throws Exception{try(InputStream in=getClass().getResourceAsStream("/settings-test-ca.pem")){assertNotNull(in);String pem=CellularSettingsBinary.certificate(in.readAllBytes());assertTrue(pem.startsWith("-----BEGIN CERTIFICATE-----\n"));assertTrue(CellularSettingsBinary.encode("internet","read.example","a".repeat(64),pem).length<=CellularSettingsBinary.MAX_BYTES);}}

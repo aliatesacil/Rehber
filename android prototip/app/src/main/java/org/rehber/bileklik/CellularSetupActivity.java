@@ -169,7 +169,11 @@ public final class CellularSetupActivity extends Activity {
               new Intent(Intent.ACTION_OPEN_DOCUMENT)
                   .setType("*/*")
                   .addCategory(Intent.CATEGORY_OPENABLE);
-          startActivityForResult(i, CERTIFICATE);
+          try {
+            startActivityForResult(i, CERTIFICATE);
+          } catch (android.content.ActivityNotFoundException e) {
+            certStatus.setText("Dosya seçici bulunamadı. Telefonda dosya yöneticisi olmalı.");
+          }
         });
 
     LinearLayout transfer = ui.card(root);

@@ -16,4 +16,4 @@ Hoparlör temaslarının gövdeye göre konumu/polaritesi, yay baskısı ve akus
 
 [Son bütün-parçalı arama](../charger-flexible-bootstrap/README.md) **65 çakışmalı** kalır; PCB'ye uygulanmadı. Önceki araştırma dosyaları, kaynak hash'lerini korumak için değiştirilmedi. Güncel hoparlör bilgileri için bu proje kullanılmalıdır; klasörün bağlı yerel kütüphanelerini içeren tüm dağıtım paketini birlikte taşıyın.
 
-Yeniden üretim: `source scripts/env.sh`, `python3 scripts/build_v11_speaker_metadata.py`, KiCad XML netlist ve JSON ERC dışa aktarımı, ardından `python3 scripts/check_v11_speaker_metadata.py`.
+Yeniden üretim: `source scripts/env.sh`, `python3 scripts/hardware/build_v11_speaker_metadata.py`, KiCad XML netlist ve JSON ERC dışa aktarımı, ardından `python3 scripts/hardware/check_v11_speaker_metadata.py`.

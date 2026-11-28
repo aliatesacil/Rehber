@@ -6,7 +6,7 @@ Tarih: 1 Kasım 2026
 
 ## Aday tarama
 
-[Tarama betiği](../../../../scripts/screen_host_button_relocation_v56.py), ana kart F yüzünde 0,25 mm ızgarada her düğme pozunu dener. Bir pozun geçmesi için:
+[Tarama betiği](../../../../scripts/hardware/screen_host_button_relocation_v56.py), ana kart F yüzünde 0,25 mm ızgarada her düğme pozunu dener. Bir pozun geçmesi için:
 
 - Native courtyard ana kart kenarının 0,3 mm içinde kalmalı.
 - Kalan ana kart parçalarıyla ve footprint yasak bölgeleriyle (kamera levhası, sol üst bölge) çakışmamalı. Güç kartına gidecek 30 parça hesaba katılmaz.
@@ -22,7 +22,7 @@ Kamera levhası ve sol üst yasak bölge dışında kalan F alanının neredeyse
 
 ## SW201 → (28,5 / 19,5): v56 ana kart adayı
 
-[Yerleşim betiği](../../../../scripts/place_host_button_v56.py) → [KiCad projesi](host/rehber-v56-read-button.kicad_pro), [host-check.json](host-check.json).
+[Yerleşim betiği](../../../../scripts/hardware/place_host_button_v56.py) → [KiCad projesi](host/rehber-v56-read-button.kicad_pro), [host-check.json](host-check.json).
 
 - Yalnız SW201 taşındı (20,0 / 36,25 → 28,5 / 19,5, aynı 90° yön). Pad UUID'leri ve ağları değişmedi; GND dolguları yenilendi.
 - READ ve STOP (SW202, 25,2 / 19,0) artık yan yana, merkezleri 3,3 mm aralıklı. ±0,6 mm itici kamera süpürmesine en az 1,78 mm uzakta.
@@ -31,7 +31,7 @@ Kamera levhası ve sol üst yasak bölge dışında kalan F alanının neredeyse
 
 ## SW1 güç kartında mı?
 
-[Planlayıcı](../../../../scripts/plan_elevated_power_card_v56.py): SW1 F yüzünde zorunlu, diğer parçalar isteğe bağlı. CHG_QON yalnız SW1–U1 arasında olduğundan kart içinde kalır; kartlar arası hat 14 → 13 olur. Kart üstündeki kasa tavanı Z 9,25 mm.
+[Planlayıcı](../../../../scripts/hardware/plan_elevated_power_card_v56.py): SW1 F yüzünde zorunlu, diğer parçalar isteğe bağlı. CHG_QON yalnız SW1–U1 arasında olduğundan kart içinde kalır; kartlar arası hat 14 → 13 olur. Kart üstündeki kasa tavanı Z 9,25 mm.
 
 | Senaryo | Yerleşen | Dışarıda | Çıktı |
 |---|---|---|---|

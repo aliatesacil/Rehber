@@ -6,7 +6,7 @@ Pil yan bölmeye alındı, kart L biçiminde ve 0,6 mm / 6 katman hedefindedir. 
 
 [Seçimler, kaynaklar ve açık işler](../../docs/versions/V10.md) · [Parça kayıtları](research/selected-candidates.json) · [Alternatifler](research/alternatives.json).
 
-Yeniden üretim: `source scripts/env.sh && python3 scripts/build_v10_fit.py` (proje kökünden). Gerçek devre geliştirmesi bu alan çalışmasının yerine geçmelidir.
+Yeniden üretim: `source scripts/env.sh && python3 scripts/hardware/build_v10_fit.py` (proje kökünden). Gerçek devre geliştirmesi bu alan çalışmasının yerine geçmelidir.
 
 **Yeni elektrik çalışması:** [Güç alt devresi](power/README.md) ve [KiCad şeması](power/rehber-v10-power.kicad_pro) eklendi. Mekanik PCB ile henüz birleştirilmedi.
 

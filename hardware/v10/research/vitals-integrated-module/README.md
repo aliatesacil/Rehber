@@ -26,6 +26,6 @@ Batarya, servo ve kapalı kamera tamamen ana gövdede;47×41×9,85mm ve kordon/t
 
 ## Tekrar üretme
 
-`python3 scripts/screen_vitals_integrated_module.py`
+`python3 scripts/hardware/screen_vitals_integrated_module.py`
 
 Yalnız standart Python ve paket içindeki S-ifade okuyucusu kullanılır. Gerçek v25 PCB, önceki44 avlu CSV'si ve alan/net-kesim raporları girdidir. Native44 avlu yeniden hesaplanır; yeni koordinat araması veya ERC/DRC çalıştırılması değildir. Üretici PDF'sinin yerel indirmesi DNS nedeniyle alınamadı; birincil PDF web üzerinden okundu. PDF pakette yeniden dağıtılmaz.

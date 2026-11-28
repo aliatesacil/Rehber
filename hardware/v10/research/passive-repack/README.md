@@ -14,8 +14,8 @@ Yeniden üretim:
 
 ```sh
 source scripts/env.sh
-python3 scripts/repack_v11_passives.py --trials 48
-python3 scripts/check_v11_joint.py --passive-repack
-python3 scripts/check_v11_passive_repair.py
-python3 scripts/preview_v11_joint.py --passive-repack
+python3 scripts/hardware/repack_v11_passives.py --trials 48
+python3 scripts/hardware/check_v11_joint.py --passive-repack
+python3 scripts/hardware/check_v11_passive_repair.py
+python3 scripts/hardware/preview_v11_joint.py --passive-repack
 ```

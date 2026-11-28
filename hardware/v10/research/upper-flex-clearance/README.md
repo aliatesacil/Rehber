@@ -49,9 +49,9 @@ Alt kanattaki 13 alan çatışması, işlevsel üst/alt kart ayrımı ve gerekli
 Tekrar çalıştırma:
 
 ```sh
-/tmp/rehber-python scripts/place_upper_flex_clearance_v53.py
-/tmp/rehber-python scripts/check_upper_flex_clearance_v53.py
-/tmp/rehber-python scripts/render_upper_flex_clearance_v53.py
+/tmp/rehber-python scripts/hardware/place_upper_flex_clearance_v53.py
+/tmp/rehber-python scripts/hardware/check_upper_flex_clearance_v53.py
+/tmp/rehber-python scripts/hardware/render_upper_flex_clearance_v53.py
 ```
 
 CAD: [upper_flex_clearance.scad](../../../../mechanical/v49-upper-flex-clearance/upper_flex_clearance.scad). Fiziksel test yapılmadı; goal tamamlanmadı.

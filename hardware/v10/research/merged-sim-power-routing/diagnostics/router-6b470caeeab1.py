@@ -137,7 +137,7 @@ def search(start,goal,net,width,allow_own=False):
  return None,'NO_PATH'
 # Core transitions are under the SIM package and need fabrication acceptance.
 if os.environ.get('MERGED_ROUTE_ANALYZE_ONLY'):
- exec((R/'scripts/analyze_merged_sim_power_escape.py').read_text(),globals());raise SystemExit(0)
+ exec((R/'scripts/hardware/analyze_merged_sim_power_escape.py').read_text(),globals());raise SystemExit(0)
 route_order=os.environ.get('MERGED_CARD_NET_ORDER','NRF_MAIN_CT,NRF_MAIN_QOD,NRF_MAIN_3V8,ESIM_RST,ESIM_IO,ESIM_CLK,SIM_1V8,NRF_MAIN_REQ,NRF_MAIN_PG,PRE_3V8').split(',')
 trees={}
 for phase in [0,1]:
@@ -201,5 +201,5 @@ for a,z,t in blocks(raw):
 for a,z,t in reversed(edits):raw=raw[:a]+t+raw[z:]
 target.write_text(raw)
 cli='/tmp/rehber-build-tools/kicad/usr/bin/kicad-cli';q=subprocess.run([cli,'pcb','drc','--format','json','--schematic-parity','-o',str(D/'drc.json'),str(target)],capture_output=True,text=True,timeout=120);(D/'drc.log').write_text(q.stdout+q.stderr);assert q.returncode==0
-report={'status':'MERGED_SIM_POWER_ROUTES_PENDING_INDEPENDENT_NATIVE_ACCEPTANCE','routes':records,'route_order':route_order,'track_via_count':i,'buried_core_under_outer_pad_projection_cases':via_in_pad,'filled_capped_via_process_qualified':False,'grid_mm':STEP,'through_and_buried_core_via_diameter_drill_mm':[.5,.3],'buried_core_layers':['In2.Cu','In3.Cu'],'copper_layers':6,'target_thickness_mm':.4,'HDI_core_lamination_and_double_sided_laser_process_NOT_approved':True,'signal_GND_power_width_mm':[.15,.2,.25],'microvia_OD_drill_mm':[.3,.1],'component_laser_escape_paste_cases':paste_cases,'core_transition_hubs':hubs,'all_filled_capped_and_under_package_holes_need_manufacturer_approval':True,'host_NOT_migrated':True,'native_clearance_mm':.2,'native_GND_planes':6,'U3_GND_return_stitch_body_mm':[8.375,2.1],'thermal_or_full_connection_process_qualification_required':True,'physical_test':False,'goal_complete':False,'source_sha256':{str(f.relative_to(R)):sha(f)for f in [Path(__file__),R/'scripts/kicad_sheet_writer.py',source]}}
+report={'status':'MERGED_SIM_POWER_ROUTES_PENDING_INDEPENDENT_NATIVE_ACCEPTANCE','routes':records,'route_order':route_order,'track_via_count':i,'buried_core_under_outer_pad_projection_cases':via_in_pad,'filled_capped_via_process_qualified':False,'grid_mm':STEP,'through_and_buried_core_via_diameter_drill_mm':[.5,.3],'buried_core_layers':['In2.Cu','In3.Cu'],'copper_layers':6,'target_thickness_mm':.4,'HDI_core_lamination_and_double_sided_laser_process_NOT_approved':True,'signal_GND_power_width_mm':[.15,.2,.25],'microvia_OD_drill_mm':[.3,.1],'component_laser_escape_paste_cases':paste_cases,'core_transition_hubs':hubs,'all_filled_capped_and_under_package_holes_need_manufacturer_approval':True,'host_NOT_migrated':True,'native_clearance_mm':.2,'native_GND_planes':6,'U3_GND_return_stitch_body_mm':[8.375,2.1],'thermal_or_full_connection_process_qualification_required':True,'physical_test':False,'goal_complete':False,'source_sha256':{str(f.relative_to(R)):sha(f)for f in [Path(__file__),R/'scripts/common/kicad_sheet_writer.py',source]}}
 (O/'route-check.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'])

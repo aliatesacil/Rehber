@@ -80,6 +80,6 @@ for sweep in range(20):
 violations=conflicts()
 from functional_placement import check_functional_solution
 pairs=check_functional_solution(d,dict(placements=list(state.values())))
-report=dict(solver='Exact free-space reinsertion, preserving every original reserved rectangle',status='FEASIBLE' if not violations else 'INVALID_HINT',problem_sha256=sha,placements=list(state.values()),unplaced=sorted(set(es)-set(state)),essential_only=True,full_fit_proven=False,applied=False,optimality_proven=False,initial_conflicts=len(start),violations=violations,functional_pairs=pairs,moves=history,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [O/args.hint,O/'problem.json',Path(__file__),R/'scripts/placement_origins.py']})
+report=dict(solver='Exact free-space reinsertion, preserving every original reserved rectangle',status='FEASIBLE' if not violations else 'INVALID_HINT',problem_sha256=sha,placements=list(state.values()),unplaced=sorted(set(es)-set(state)),essential_only=True,full_fit_proven=False,applied=False,optimality_proven=False,initial_conflicts=len(start),violations=violations,functional_pairs=pairs,moves=history,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [O/args.hint,O/'problem.json',Path(__file__),R/'scripts/common/placement_origins.py']})
 (O/args.output).write_text(json.dumps(report,indent=2)+'\n')
 print(report['status'],'conflicts',len(start),'->',len(violations),'accepted moves',len(history),'functional rules',len(pairs))

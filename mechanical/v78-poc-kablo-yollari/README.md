@@ -3,8 +3,8 @@
 > **Yeni sürüm: [v79](../v79-poc-servo-devre/README.md).** v79 servo kablosunun çıktığı ucu, servo yüksekliğini, küçük devrelerin yerini, tuş başlıklarını ve anahtar yarığını düzeltiyor. Ayrıca bu sürümün `poc78-build-plate.stl` dosyasında **taban yok**; tek tek STL'ler tam.
 
 Tarih: 14 Kasım 2026. Önceki: [v77](../v77-poc-duzeltme/README.md) (değiştirilmedi). CAD: [poc78.scad](poc78.scad).
-- Kontroller: [check_poc78.py](../../scripts/check_poc78.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc78.py](../../scripts/print_check_poc78.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc78.py](../../scripts/mechanical/check_poc78.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc78.py](../../scripts/mechanical/print_check_poc78.py) → [print-check.json](print-check.json)
 - Parça listesi: [REHBER-PoC-malzeme-listesi.xlsx](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx)
 
 ![v78, kablo kanalları (kırmızı)](preview/4-wires.png)

@@ -1,6 +1,6 @@
 # v69 — PoC kasası, gerçek modül ölçüleriyle düzeltildi
 
-Tarih: 5 Kasım 2026. Önceki: [v68](../v68-poc/README.md) (değiştirilmedi). CAD: [poc69.scad](poc69.scad). Kontrol: [check_poc69.py](../../scripts/check_poc69.py) → [check.json](check.json).
+Tarih: 5 Kasım 2026. Önceki: [v68](../v68-poc/README.md) (değiştirilmedi). CAD: [poc69.scad](poc69.scad). Kontrol: [check_poc69.py](../../scripts/mechanical/check_poc69.py) → [check.json](check.json).
 
 ![v69](preview/rehber-v69-poc-case.png)
 
@@ -82,4 +82,4 @@ Bunlar için yayımlanmış ölçü bulamadım; `poc69.scad`'in başında **(est
 - **Kamera başlığı:** 8,5 × 8,5 × 5,5 mm kabul edildi.
 - **TP4056 modülü, regülatör, hoparlör.**
 
-Ölçüp `python3 scripts/check_poc69.py` ile yeniden kontrol et.
+Ölçüp `python3 scripts/mechanical/check_poc69.py` ile yeniden kontrol et.

@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess,os,json,hashlib
 R=Path(__file__).resolve().parents[2];O=R/'hardware/v10/research/stm32u575-input-raw';F=R/'firmware/stm32u575/RehberU575InputRaw';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not(O/'review-manifest.json').exists(),'Frozen stage: create a new revision'
-files={p for p in F.iterdir()if p.is_file()}|{R/'firmware/sensors/Tmag3001Pair.h',Path(__file__),R/'tests/stm32u575/u575_input_raw_test.cpp',R/'tests/stm32u575/u575_input_raw_fixture.h',R/'tests/stm32u575/u575_input_raw_legacy_transport_test.cpp',R/'tests/media/tmag3001_pair_test.cpp'}|{p for p in(R/'tests/stubs/u575_input_park_stubs').rglob('*')if p.is_file()}
+files={p for p in F.iterdir()if p.is_file()}|{R/'firmware/sensors/Tmag3001Pair.h',Path(__file__),R/'tests/stm32u575/u575_input_raw_test.cpp',R/'tests/stm32u575/u575_input_raw_fixture.h',R/'tests/stm32u575/u575_input_raw_legacy_transport_test.cpp',R/'tests/stm32u575/tmag3001_pair_test.cpp'}|{p for p in(R/'tests/stubs/u575_input_park_stubs').rglob('*')if p.is_file()}
 initial={str(p.relative_to(R)):sha(p)for p in files};rows=[]
 for name in ['u575_input_raw_test','tmag3001_pair_test','u575_input_raw_legacy_transport_test']:
  out=Path('/tmp')/('rehber-raw-'+name)

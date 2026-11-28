@@ -39,11 +39,11 @@ Proje kökünden:
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v10_power.py
+python3 scripts/hardware/build_v10_power.py
 kicad-cli sch erc --format json --output hardware/v10/power/reports/erc.json hardware/v10/power/rehber-v10-power.kicad_sch
 kicad-cli sch export netlist --format kicadxml --output hardware/v10/power/reports/power.net.xml hardware/v10/power/rehber-v10-power.kicad_sch
-python3 scripts/check_v10_power.py
-python3 scripts/v10_power_limits.py
+python3 scripts/hardware/check_v10_power.py
+python3 scripts/hardware/v10_power_limits.py
 g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer tests/app/modem_power_v10_test.cpp -o /tmp/rehber-modem-power-test
 ASAN_OPTIONS=detect_leaks=0 /tmp/rehber-modem-power-test
 ```

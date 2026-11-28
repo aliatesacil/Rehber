@@ -1,6 +1,6 @@
 # v72 — Stoktaki parçalarla PoC prototipi
 
-Tarih: 6 Kasım 2026. Hesap: [v72_poc_stock_budget.py](../../../../scripts/v72_poc_stock_budget.py) → [budget.json](budget.json). Kasa: [mechanical/v72-poc-stok](../../../../mechanical/v72-poc-stok/README.md). Önceki: [v71](../v71-poc-3000/README.md).
+Tarih: 6 Kasım 2026. Hesap: [v72_poc_stock_budget.py](../../../../scripts/hardware/v72_poc_stock_budget.py) → [budget.json](budget.json). Kasa: [mechanical/v72-poc-stok](../../../../mechanical/v72-poc-stok/README.md). Önceki: [v71](../v71-poc-3000/README.md).
 
 **İstek:** Yalnız şu an Türkiye'de stokta olan parçalar kullanılsın; fiyat 3.000 TL'yi çok aşmasın.
 

@@ -30,4 +30,4 @@ Nötr çizginin sabit uzunluğu veya taşıyıcı portunun boş çıkması, ger�
 
 Aktif358referanslı KiCad, mevcut firmware ve önceki dondurulmuş mekanik kaynaklar değişmedi. Alan/kütle/pil ömrü kazancı yazılmadı.47×41×9,85mm,≤60g, batarya/servo/kapalı kamera gövdede, nabız/SpO₂ koşulları korunur; bütün hedef tamamlanmadı.
 
-Tekrar üretme: `scripts/build_camera_flex_leads.py`, `scripts/check_camera_flex_leads.py`, `scripts/screen_camera_flex_material.py`. Native sorgular OpenSCAD gerektirir; Python NumPy/trimesh kullanır. Dondurulmuş kaynaklar yalnız ayrı kopyada tekrar üretilir. Pozitif çakışmalar gizlenmez veya izin verilen temas sayılmaz.
+Tekrar üretme: `scripts/hardware/build_camera_flex_leads.py`, `scripts/mechanical/check_camera_flex_leads.py`, `scripts/hardware/screen_camera_flex_material.py`. Native sorgular OpenSCAD gerektirir; Python NumPy/trimesh kullanır. Dondurulmuş kaynaklar yalnız ayrı kopyada tekrar üretilir. Pozitif çakışmalar gizlenmez veya izin verilen temas sayılmaz.

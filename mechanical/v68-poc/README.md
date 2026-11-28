@@ -1,6 +1,6 @@
 # v68 — PoC kasası (3B baskı)
 
-Tarih: 5 Kasım 2026. Plan: [v68 kavram kanıtı](../../hardware/v10/research/v68-poc/README.md). CAD: [poc68.scad](poc68.scad). Kontrol: [check_poc68.py](../../scripts/check_poc68.py) → [check.json](check.json).
+Tarih: 5 Kasım 2026. Plan: [v68 kavram kanıtı](../../hardware/v10/research/v68-poc/README.md). CAD: [poc68.scad](poc68.scad). Kontrol: [check_poc68.py](../../scripts/mechanical/check_poc68.py) → [check.json](check.json).
 
 ![v68](preview/rehber-v68-poc-case.png)
 
@@ -71,7 +71,7 @@ Hepsi düzeltildi. Kapağın üstündeki dokunsal sırt da kaldırıldı, çünk
 
 Sonra kontrolleri yeniden çalıştır:
 ```
-python3 scripts/check_poc68.py
+python3 scripts/mechanical/check_poc68.py
 ```
 Bir kontrol "BAD" verirse, çakışmanın sınırları (`bounds`) hangi parçanın taşıdığını gösterir.
 

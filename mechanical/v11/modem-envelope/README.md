@@ -19,4 +19,4 @@ Modem zarfı gerçek dışa aktarılmış taban/kapak STL'leriyle kesişmez. Zar
 
 Azami modem yüksekliğiyle [LTE üstündeki pil paketi sınırı](../../../hardware/v10/research/battery-stack/README.md) 2,85 yerine 2,50 mm olur. [Bağlı boşluk hesabı](../acoustic-study/README.md) da yenilendi. Bu sonuçlar eski kaba modelin diğer konumlarına bağlıdır; tüm BOM yükseklikleri, antenler, kablolar, tutucular ve tolerans zinciri henüz birleştirilmedi. Gerçek ağırlık, batarya süresi ve tam cihaz sığması doğrulanmadı.
 
-Yeniden kontrol için proje kökünde OpenSCAD ve trimesh bulunan ortamda `python3 scripts/check_v11_modem_envelope.py` çalıştırılır. Geometri önce `scripts/build_v11_mechanical.py` ve `scripts/render_v11.sh` ile üretilir.
+Yeniden kontrol için proje kökünde OpenSCAD ve trimesh bulunan ortamda `python3 scripts/mechanical/check_v11_modem_envelope.py` çalıştırılır. Geometri önce `scripts/mechanical/build_v11_mechanical.py` ve `scripts/mechanical/render_v11.sh` ile üretilir.

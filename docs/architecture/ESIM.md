@@ -48,7 +48,7 @@ Başlangıç pil adayı korumalı 1S 1000 mAh veya üzeridir; kapasite tek baş�
 
 ## Pil ve veri hesabı
 
-`python3 scripts/cellular_budget.py` aşağıdaki **ölçülmemiş senaryoyu** yeniden hesaplar. Akımlar pil tarafına indirgenmiş toplam ek akımlardır; dönüştürücü kayıpları da ölçümde bu değerlere dahil edilecek.
+`python3 scripts/common/cellular_budget.py` aşağıdaki **ölçülmemiş senaryoyu** yeniden hesaplar. Akımlar pil tarafına indirgenmiş toplam ek akımlardır; dönüştürücü kayıpları da ölçümde bu değerlere dahil edilecek.
 
 - Pil: 1000 mAh, kullanılabilir pay %80; temel tüketim 3 mA.
 - GPS: günde 2 saat boyunca 18 mA ek tüketim.

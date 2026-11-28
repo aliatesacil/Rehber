@@ -4,7 +4,7 @@ Konumu SAM-M10Q-00B bulur; Android konumu veya internet gerekmez. Bilekliğin i�
 
 ## İki kartın montajı
 
-Ana kart `hardware/rehber.kicad_pro`, anten kartı `hardware/gnss/rehber.kicad_pro` ile açılır. İkisinin şeması, PCB’si, yerel kitaplıkları, BOM’u, Gerber’i ve delik dosyaları vardır. GPS kartının tek başına işlemcisi/pili yoktur; bilekliğin ana kartına bağlı bir parçasıdır. PCB 50 × 50 mm, 2 katman, 1 mm FR-4 önerisidir. U3 parça değeri **SAM-M10Q-00B**; KiCad’deki M8Q ile uyumlu pad geometrisi kullanılmıştır. U4 **AP2112K-3.3TRG1 / SOT-23-5**, pin 1 VIN, 2 GND, 3 EN, 4 NC, 5 OUT.
+Ana kart `hardware/v02/rehber.kicad_pro`, anten kartı `hardware/v02/gnss/rehber.kicad_pro` ile açılır. İkisinin şeması, PCB’si, yerel kitaplıkları, BOM’u, Gerber’i ve delik dosyaları vardır. GPS kartının tek başına işlemcisi/pili yoktur; bilekliğin ana kartına bağlı bir parçasıdır. PCB 50 × 50 mm, 2 katman, 1 mm FR-4 önerisidir. U3 parça değeri **SAM-M10Q-00B**; KiCad’deki M8Q ile uyumlu pad geometrisi kullanılmıştır. U4 **AP2112K-3.3TRG1 / SOT-23-5**, pin 1 VIN, 2 GND, 3 EN, 4 NC, 5 OUT.
 
 | Ana kart J5 | GPS kartı J6 | Hat | Ana işlemci |
 |---|---|---|---|
@@ -27,13 +27,13 @@ Anten seramiği gökyüzüne, alt GND düzlemi cilde bakar. GPS kartını ana ka
 5. READ düğmesini basılı tutarken aşağıdaki komutu çalıştır. `OK` / “Rota flash hafızaya kaydedildi” yanıtına kadar tut. Seri portu kendi cihazına göre değiştir.
 
 ```sh
-python3 scripts/route_upload.py kendi-rotam.json --port /dev/ttyACM0
+python3 scripts/common/route_upload.py kendi-rotam.json --port /dev/ttyACM0
 ```
 
 Dosyayı donanıma göndermeden doğrulamak için:
 
 ```sh
-python3 scripts/route_upload.py kendi-rotam.json --output /tmp/rotam.bin
+python3 scripts/common/route_upload.py kendi-rotam.json --output /tmp/rotam.bin
 ```
 
 Yükleyici rota doğrulaması ve CRC32 uygular. Firmware tekrar doğrular, geçici dosyayı flash’a yazar ve okuyarak kontrol eder; sonra LittleFS atomik yeniden adlandırmasıyla etkin rotayı değiştirir. Başarısız/yarım yüklemede önceki rota korunur. Gerçek güç kesintisi testi kabul planındadır. Bluetooth üzerinden rota yazılmaz. Fabrika sıfırlaması/flash silme rotayı silebilir; normal açma kapama silmez. Hazır firmware’de örnek yürüyüş rotası etkin değildir.
@@ -50,6 +50,6 @@ Yükleyici rota doğrulaması ve CRC32 uygular. Firmware tekrar doğrular, geçi
 
 ## Güç ve doğrulama
 
-500 mAh pil, %80 kullanılabilir kapasite, 3 mA taban, 18 mA ilave GPS/UART yükü ve 300 kısa titreşim/gün varsayımıyla: GPS günde 2 saat açıkken **yaklaşık 88 saat**, sürekli açıkken **yaklaşık 19 saat** hesaplanır. Akım/pil süresi henüz ölçülmedi. Uydu arama ve antenin bilekte gölgelenmesi sonucu değiştirebilir. `scripts/power_budget.py` parametreleri gerçek ölçümle değiştirilmelidir.
+500 mAh pil, %80 kullanılabilir kapasite, 3 mA taban, 18 mA ilave GPS/UART yükü ve 300 kısa titreşim/gün varsayımıyla: GPS günde 2 saat açıkken **yaklaşık 88 saat**, sürekli açıkken **yaklaşık 19 saat** hesaplanır. Akım/pil süresi henüz ölçülmedi. Uydu arama ve antenin bilekte gölgelenmesi sonucu değiştirebilir. `scripts/common/power_budget.py` parametreleri gerçek ölçümle değiştirilmelidir.
 
 Alıcı ilk açılışta 9600 baud, 8N1 kullanır. Firmware RAM’e UBX-CFG-VALSET gönderip NMEA çıkışını kapatır ve 1 Hz UBX-NAV-PVT açar. OTP yazılmaz. UART alıcısı uzunluk ve checksum denetimli, sınırlı tamponludur. Gerçek donanımda UART akışı, güç kapama akımı, ilk konum süresi, motor/BT paraziti ve saha doğruluğu henüz test edilmedi. DRC/ERC geçmesi RF performansını veya yürüyüş güvenliğini kanıtlamaz.

@@ -35,12 +35,12 @@ Tam 248 parçalı KiCad donanımı bu aşamada değişmedi: ERC0 / DRC262 / 499 
 ## Tekrar çalıştırma
 
 ```
-python3 scripts/build_v11_u575_persistence.py
-python3 scripts/check_v11_u575_flash_registers.py
-python3 scripts/check_v11_u575_persistence.py
-python3 scripts/validate_v11_u575_persistence.py
-python3 scripts/package_v11_u575_persistence.py
-python3 scripts/check_v11_u575_persistence_package.py
+python3 scripts/firmware/build_v11_u575_persistence.py
+python3 scripts/hardware/check_v11_u575_flash_registers.py
+python3 scripts/tests/check_v11_u575_persistence.py
+python3 scripts/hardware/validate_v11_u575_persistence.py
+python3 scripts/common/package_v11_u575_persistence.py
+python3 scripts/firmware/check_v11_u575_persistence_package.py
 ```
 
 ARM derleyici `/tmp/rehber-stm32-arm/bin`; sabitlenmiş araç arşivi ve ST kaynakları önceki baseline aşamasından kullanılır. Denetim derlemesi kullanıcının kartını flash etmez.

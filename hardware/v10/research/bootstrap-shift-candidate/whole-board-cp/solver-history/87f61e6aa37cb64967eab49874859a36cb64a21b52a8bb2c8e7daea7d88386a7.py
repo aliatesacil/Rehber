@@ -64,6 +64,6 @@ for e in d['entries']:
 for cut,terms_for_cut in zip(cuts,terms):model.add(sum(terms_for_cut)<=cut['capacity_um2'])
 solver=cp_model.CpSolver();solver.parameters.max_time_in_seconds=60;solver.parameters.num_search_workers=4;solver.parameters.random_seed=47
 start=time.monotonic();status=solver.solve(model)
-report=dict(scope='Necessary area lower bounds for every component; strip minima may use different positions. FEASIBLE/OPTIMAL is not full fit.',status=solver.status_name(status),entries=len(groups),cuts=cuts,choice_vectors=total,groups=groups,elapsed_seconds=time.monotonic()-start,full_fit_proven=False,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [O/'problem.json',R/'scripts/placement_origins.py',Path(__file__)]})
+report=dict(scope='Necessary area lower bounds for every component; strip minima may use different positions. FEASIBLE/OPTIMAL is not full fit.',status=solver.status_name(status),entries=len(groups),cuts=cuts,choice_vectors=total,groups=groups,elapsed_seconds=time.monotonic()-start,full_fit_proven=False,source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [O/'problem.json',R/'scripts/common/placement_origins.py',Path(__file__)]})
 (O/'spatial-capacity-screen.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Necessary spatial capacity:',report['status'],len(cuts),'cuts,',total,'choice vectors;',report['elapsed_seconds'],'seconds. NOT a placement.')

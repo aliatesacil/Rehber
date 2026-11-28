@@ -1,11 +1,11 @@
 {
   "source_sha256": {
-    "scripts/investigate_v11_rf26_side_proof.py": "20d277c44273c1dbdd852efb8de9312a4da2b13704466d89c4425ad8c100452f",
+    "scripts/hardware/investigate_v11_rf26_side_proof.py": "20d277c44273c1dbdd852efb8de9312a4da2b13704466d89c4425ad8c100452f",
     "hardware/v10/research/molex-camera-candidate/problem.json": "c31e3249aa8f07439dd2fef9ece7cec50c4d1e4af274de7a0929a3b1c74783ce",
     "hardware/v10/research/nrf9151-full-packing/reports/investigate-radio-full26.json": "499ef5bee420de2ddfc2f0c11e795f4e16a9fcbc6ccb62841df4032afb592fae",
-    "scripts/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
-    "scripts/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c",
-    "scripts/investigate_v11_radio_branches.py": "59c17bff1ec3034481dd5a27a89ad6ef1306a5f767588191a4146e86e1779f59"
+    "scripts/common/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
+    "scripts/common/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c",
+    "scripts/hardware/investigate_v11_radio_branches.py": "59c17bff1ec3034481dd5a27a89ad6ef1306a5f767588191a4146e86e1779f59"
   },
   "certificate_status": "PASS",
   "proof": "Same-face disjoint occupied rectangles imply at least one separating side. The module pin-to-boundary distance plus the smallest paired-pad margin is a lower bound on total L1 distance for that side. Every side excluded by the added constraint exceeds the unchanged limit, even before its nonnegative pad margin is included.",

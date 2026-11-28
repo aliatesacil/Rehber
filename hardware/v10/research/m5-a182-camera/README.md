@@ -22,4 +22,4 @@ Optik hesap, belirtilmeyen görüş açısı ekseni için iki varsayımı ayrı 
 
 Seeed OV5640 AF alternatifi de incelendi: [modül çizimi](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf) 70,5 mm düz uzunluk ve 100 cm–sonsuz odak aralığı gösteriyor. Ürünün AF etiketi yakın metin başarısını tek başına kanıtlamaz; katlama ve yakın odak açıklığa kavuşmadan geçiş yapılmadı. Bu, tüm OV5640 modüllerinin elendiği anlamına gelmez.
 
-Yeniden hesaplama: `python3 scripts/screen_v11_m5_camera.py`. Fiziksel numune testi yapılmadı; bütün ürünün 9,85 mm içine sığdığı veya 60 g altında olduğu hâlâ doğrulanmış değildir.
+Yeniden hesaplama: `python3 scripts/hardware/screen_v11_m5_camera.py`. Fiziksel numune testi yapılmadı; bütün ürünün 9,85 mm içine sığdığı veya 60 g altında olduğu hâlâ doğrulanmış değildir.

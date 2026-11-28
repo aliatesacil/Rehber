@@ -1,6 +1,6 @@
 # ADC geri bildirimli logic güç sıralaması çekirdeği
 
-[Gerçek C++ kaynak](../../../../firmware/health/LogicPowerSequence.h), [testler](../../../../tests/media/health_logic_power_test.cpp) ve [test raporu](test-check.json). Bu yeni bileşen, sağlık logic beslemesi için PRE edinme, kapalı başlangıç kontrolü, logic açma, arayüz etkinleştirme, sürekli denetim ve ADC ile kapanış koşullarını uygular. **Henüz mevcut STM32 uygulamasına/HAL/güç sahibine bağlanmadı.** ARM çıktısı yalnız derleme nesnesidir; yüklenebilir firmware veya çalışan donanım değildir. Güncel gerçek uygulama [RehberU575HealthIsolate](../stm32u575-health-isolate/README.md) olarak korunur.
+[Gerçek C++ kaynak](../../../../firmware/health/LogicPowerSequence.h), [testler](../../../../tests/stm32u575/health_logic_power_test.cpp) ve [test raporu](test-check.json). Bu yeni bileşen, sağlık logic beslemesi için PRE edinme, kapalı başlangıç kontrolü, logic açma, arayüz etkinleştirme, sürekli denetim ve ADC ile kapanış koşullarını uygular. **Henüz mevcut STM32 uygulamasına/HAL/güç sahibine bağlanmadı.** ARM çıktısı yalnız derleme nesnesidir; yüklenebilir firmware veya çalışan donanım değildir. Güncel gerçek uygulama [RehberU575HealthIsolate](../stm32u575-health-isolate/README.md) olarak korunur.
 
 ## İşleyiş
 
@@ -30,7 +30,7 @@ Her poll normalde bir dış işlem veya bir sonlu ADC örnek adımı yapar; hata
 
 1605 taklit senaryo/9820 denetim ASan/UBSan altında geçti; LSan ptrace ortamında kapalıdır. Referans tam çevrimin258 dış işlem noktasına hata, oturum/pin/PRE/lease kaybı ve gecikme enjekte edildi. Normal başlama/kapanma, fiziksel profile ait olmayan varsayılanın reddi, belirsiz acquire/release yan etkileri, kapalı gerilim/logic/VDDA aralık sınırları, hızlı örneklerin40ms yerine geçmemesi, eski/gelecek/tekrar sıra/zaman paketleri, saat sarımı, stale grant, Held'de işlem olmaması ve açık kapanış sonrası yeniden başlatma denetlendi. Beklenen GPIO oturum değişiklikleri hata sayılmadan yeni paket ister. Bunlar donanım testleri değildir.
 
-Cortex-M33/hardfloat nesne derlemesi ve beş probe sembolü denetlendi. Probe işlevleri yalnız bu bileşenin derlenebilirliğini gösterir. STM32 main/HAL veya tam firmware yeniden bağlanmadı; flash/pin/ADC/rail ölçümü yapılmadı. [İnceleme paketi](../../../../release/rehber-adc-logic-guc-siralamasi-cekirdegi-inceleme.zip), kaynak/test ve nesne derlemesini içerir; önceki hedefler, SDK/toolchain ve tam üretici PDF'leri ZIP'te yoktur. Yeniden çalıştırma: `python3 scripts/test_health_logic_power.py`.
+Cortex-M33/hardfloat nesne derlemesi ve beş probe sembolü denetlendi. Probe işlevleri yalnız bu bileşenin derlenebilirliğini gösterir. STM32 main/HAL veya tam firmware yeniden bağlanmadı; flash/pin/ADC/rail ölçümü yapılmadı. [İnceleme paketi](../../../../release/rehber-adc-logic-guc-siralamasi-cekirdegi-inceleme.zip), kaynak/test ve nesne derlemesini içerir; önceki hedefler, SDK/toolchain ve tam üretici PDF'leri ZIP'te yoktur. Yeniden çalıştırma: `python3 scripts/tests/test_health_logic_power.py`.
 
 ## Uygulamaya bağlamak için kalan işler
 

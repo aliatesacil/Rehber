@@ -24,4 +24,4 @@ Cortex-M33 ARM binary **118412 bayt**. Native kontrolde 56 GPIO'nun birleşik an
 
 **Açık işler:** sağlık sensörü/hub protokolü, logic ve LED rail izleme, MFIO boot zamanlaması, besleme sıralaması, gerçek optik LED/fotodiyot ve IMU/algoritma entegrasyonu, örnek kalitesi ve hareket/RF etkileşimi. Sağlık PCB ayak izleri ve tüm yerleşim henüz yoktur. 47 × 41 × 9,85 mm, kordon/toka dahil ≤60 g hedefi korunur; 57,4 g mekanik bütçe sağlık elektroniğini içermez. Servo aktarımı/tutma/sıkışma/dayanıklılık, ergonomi, tüm sığma, gerçek ağırlık ve pil süresi de tamamlanmadı.
 
-Yeniden üretim: proje çalışma alanında `python3 scripts/test_u575_vitals_pins.py`, `python3 scripts/build_u575_vitals_pins.py`, `python3 scripts/check_u575_vitals_pins_native.py`. Sabitlenmiş SDK/toolchain ve ana KiCad netlisti de girdidir. İnceleme ZIP'i SDK/toolchain'i içermez.
+Yeniden üretim: proje çalışma alanında `python3 scripts/tests/test_u575_vitals_pins.py`, `python3 scripts/hardware/build_u575_vitals_pins.py`, `python3 scripts/hardware/check_u575_vitals_pins_native.py`. Sabitlenmiş SDK/toolchain ve ana KiCad netlisti de girdidir. İnceleme ZIP'i SDK/toolchain'i içermez.

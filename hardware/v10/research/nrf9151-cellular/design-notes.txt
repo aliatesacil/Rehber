@@ -108,10 +108,10 @@ ve256000 bayt ses, kısmi I/O, bozuk çerçeve, erken STOP ve CLOSE hatası kaps
 assertion sayılır; bu sayı fiziksel senaryo sayısı veya ürün güvenilirliği değildir.
 
 Tekrar üretim (SDK indirme veya cihaz yükleme yapmaz)
-python3 scripts/build_v11_cellular_client.py --toolchain <esp-x32/2507>
-<NCS_Python> scripts/build_v11_nordic_cellular.py --sdk <NCS3.2.4> --toolchain <ZephyrSDK0.17.0>
-python3 scripts/check_v11_cellular.py --sdk <NCS3.2.4>
-python3 scripts/validate_v11_cellular.py
+python3 scripts/firmware/build_v11_cellular_client.py --toolchain <esp-x32/2507>
+<NCS_Python> scripts/firmware/build_v11_nordic_cellular.py --sdk <NCS3.2.4> --toolchain <ZephyrSDK0.17.0>
+python3 scripts/firmware/check_v11_cellular.py --sdk <NCS3.2.4>
+python3 scripts/tests/validate_v11_cellular.py
 
 Açık işler
 NrfOcrTransfer'i RehberV11Assistive'in iki basışlı READ, GNSS saati, kamera,

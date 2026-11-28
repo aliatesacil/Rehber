@@ -29,4 +29,4 @@ Sonraki geçerli deneme, flexe taşınabilecek düşük hızlı devreleri ve ger
 
 [Dört katalog satırının taraması](thin-cell-screen.json), mevcut pil bölmesi, güç hesabı ve kapasiteyi azaltmama hedefini birlikte karşılamadı. Tablo hücre boyutlarıdır; korumalı paket onayı değildir. Bu sınırlı tarama uygun bir pilin hiç bulunmadığını kanıtlamaz. [Padre üretici listesi](https://www.pdbattery.com/high-rate-rc-lipo-battery-cell-list.html)
 
-Yeniden üretim: `python3 scripts/screen_v11_under_battery_flex.py`. Kesit çizimi koddan üretilir; mevcut kasa dosyasının yerini almaz.
+Yeniden üretim: `python3 scripts/hardware/screen_v11_under_battery_flex.py`. Kesit çizimi koddan üretilir; mevcut kasa dosyasının yerini almaz.

@@ -16,7 +16,7 @@ U901 merkezini X yönünde +0,65 mm kaydırıp arka yüzünde yanına dik bir pa
 | C903 | 25,445; 11,84 | 22 µF/10 V 0603 önerisi |
 | C934 | 25,445; 14,95 | İkinci 22 µF/10 V 0603 önerisi |
 
-[Ölçekli XY çizimi](column.svg), [hesap](screen.json), [tekrar çalıştırma betiği](../../../../scripts/screen_bulk_column.py).
+[Ölçekli XY çizimi](column.svg), [hesap](screen.json), [tekrar çalıştırma betiği](../../../../scripts/hardware/screen_bulk_column.py).
 
 Beş courtyard arasında en az 0,10 mm aralık var; mevcut diğer B yüzü courtyard'larıyla alan kesişimi yok. Bu sonuç yalnızca XY rezerv kontrolüdür. Hat/via, RF anten, kesim kenarı, montaj erişimi veya bütün gövde için geçer sonucu değildir. U901 taşınırsa 36 termal via, ilgili GND alanları ve VDD yolu da yeniden düzenlenmelidir. Native kartta hiçbir şey taşınmadı.
 

@@ -16,4 +16,4 @@ Veri sayfasındaki 3,6 V / 200 mA / en çok 85°C direnç kontrol noktası, anah
 
 Servo, kamera ve batarya tamamen ana gövdede kalır. Kapalı 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefi korunur. 57,4 g mekanik bütçe sağlık elektroniğini içermez. Optik yerleşim, gerçek ayak izleri/tüm PCB, sürücüler, fiziksel sağlık ölçümü, ergonomi, sıkışma koruması ve dayanıklılık tamamlanmadı. Tıbbi doğruluk iddiası yoktur.
 
-Kontroller: çalışma alanında `python3 scripts/check_wrist_vitals_led.py` ve `python3 scripts/check_wrist_vitals_led_budget.py`. Mevcut ana kart XML'i, BoardPins.h ve sürücü kaynakları da kontrol girdileridir. İnceleme ZIP'i tam ana proje yerine geçmez; önceki aşamalar değiştirilmedi.
+Kontroller: çalışma alanında `python3 scripts/hardware/check_wrist_vitals_led.py` ve `python3 scripts/hardware/check_wrist_vitals_led_budget.py`. Mevcut ana kart XML'i, BoardPins.h ve sürücü kaynakları da kontrol girdileridir. İnceleme ZIP'i tam ana proje yerine geçmez; önceki aşamalar değiştirilmedi.

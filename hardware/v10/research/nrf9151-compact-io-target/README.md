@@ -49,9 +49,9 @@ adları ayrı tutuldu; önceki ikililer yeniden adlandırılmadı. Kart hâlâ
 doğrulanmış, 156 parça taslakta kalmıştır. Bu imaj mevcut tamamlanmamış
 PCB'yi çalışır veya üretime hazır yapmaz.
 
-Derleme: `python3 scripts/build_v11_compact_io_target.py`.
-Kontroller: `python3 scripts/check_v11_compact_io_native_contract.py` ve
-`python3 scripts/check_v11_compact_io_target.py`.
+Derleme: `python3 scripts/firmware/build_v11_compact_io_target.py`.
+Kontroller: `python3 scripts/hardware/check_v11_compact_io_native_contract.py` ve
+`python3 scripts/tests/check_v11_compact_io_target.py`.
 Araçların kurulu olması gerekir; [11 resmi arşivin SHA256 doğrulaması](reports/toolchain.json)
 kurulum sürümlerini kaydeder. Kurulum [Espressif'in resmi paket kaynağını](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
 kullandı ve yalnızca geçici /tmp kullanıcı dizininde yapıldı. Araç/SDK

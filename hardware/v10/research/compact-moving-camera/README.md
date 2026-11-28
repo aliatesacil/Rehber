@@ -37,7 +37,7 @@ Bunlar fiziksel temas veya bütün hareketin güvenliği için ölçüm değildi
 `place_compact_moving_camera.py`: ORTools ortamında native hazırlığı, XY aramasını ve ayrı native uygulamayı çalıştırır. `prepare_compact_moving_native.py` ve `apply_compact_moving_native.py` KiCad9.0.2 pcbnew ile sistemPython'unda çalışır. `check_compact_moving_camera.py` ve `check_compact_access.py` bağımsız native geri okumadır. `screen_compact_moving_height.py` OpenSCAD/trimesh ile8pilotu üretir. CLI/pcbnew/ORTools/OpenSCAD/trimesh dış bağımlılıklardır. Örnek yerel ortam:
 
 ```sh
-LD_LIBRARY_PATH=/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu PYTHONPATH=/tmp/rehber-build-tools/kicad/usr/lib/python3/dist-packages QT_QPA_PLATFORM=offscreen /usr/bin/python3 scripts/check_compact_moving_camera.py
+LD_LIBRARY_PATH=/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu PYTHONPATH=/tmp/rehber-build-tools/kicad/usr/lib/python3/dist-packages QT_QPA_PLATFORM=offscreen /usr/bin/python3 scripts/hardware/check_compact_moving_camera.py
 ```
 
 İnceleme paketi kaydedilmiş solver koordinatlarını ayrı kaynak ağacında veZIP'ten yeniden uygulayıp native/erişim/8mekanik pilot denetimini tekrarlar; aramanın aynı koordinatları yeniden bulacağı veya dosya UUID'lerinin byte eşitliği iddia edilmez. Eski dondurulmuş projeler korunur. Üretimlik PCB/stackup, yeni taşıyıcı/sabit kart boşluğu, tam FPC, kamera rail/reset firmware,READ/OCR/TTS ve sağlık entegrasyonu açık; hedef tamamlanmadı.

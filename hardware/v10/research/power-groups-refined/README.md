@@ -32,19 +32,19 @@ Bu sayısal yakınlık hedefleri tasarım tercihleridir; akım döngüsü, etkin
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_joint.py --compact-power --review-folder power-groups-refined
-python3 scripts/check_v11_power_cells.py --compact-power --review-folder power-groups-refined
-python3 scripts/check_v11_camera_cells.py --compact-power --review-folder power-groups-refined
-python3 scripts/check_v11_lte_bypass.py --compact-power --review-folder power-groups-refined
-python3 scripts/check_v11_refinement.py
-python3 scripts/export_v11_feasible_hint.py --review-folder power-groups-refined
+python3 scripts/hardware/check_v11_joint.py --compact-power --review-folder power-groups-refined
+python3 scripts/hardware/check_v11_power_cells.py --compact-power --review-folder power-groups-refined
+python3 scripts/hardware/check_v11_camera_cells.py --compact-power --review-folder power-groups-refined
+python3 scripts/hardware/check_v11_lte_bypass.py --compact-power --review-folder power-groups-refined
+python3 scripts/common/check_v11_refinement.py
+python3 scripts/common/export_v11_feasible_hint.py --review-folder power-groups-refined
 ```
 
 OR-Tools 9.14.6206 ile iki aşamalı arama:
 
 ```sh
-python scripts/solve_v11_power_groups.py hardware/v10/research/power-groups-compact/whole-board-cp/problem.json --seconds 180 --hint hardware/v10/research/power-groups-compact/whole-board-cp/current-feasible-hint.json --lock-hint-options --min-passives 98 --output solution-refinement.json
-python scripts/solve_v11_power_groups.py hardware/v10/research/power-groups-compact/whole-board-cp/problem.json --seconds 180 --hint hardware/v10/research/power-groups-compact/whole-board-cp/solution-refinement.json --min-passives 107 --output solution-refinement-free.json
+python scripts/common/solve_v11_power_groups.py hardware/v10/research/power-groups-compact/whole-board-cp/problem.json --seconds 180 --hint hardware/v10/research/power-groups-compact/whole-board-cp/current-feasible-hint.json --lock-hint-options --min-passives 98 --output solution-refinement.json
+python scripts/common/solve_v11_power_groups.py hardware/v10/research/power-groups-compact/whole-board-cp/problem.json --seconds 180 --hint hardware/v10/research/power-groups-compact/whole-board-cp/solution-refinement.json --min-passives 107 --output solution-refinement-free.json
 ```
 
 Dört işçili süre sınırlı arama aynı koordinatları yeniden üretme garantisi vermez; kaydedilen sonuçlar ve SHA-256 ile bağlı girdiler denetlenir. Başlangıç dosyası daha sonra `verified-feasible-hint.json` ile bağımsız eşleştirildi. Son yerleşim için de [161 eşleşmiş giriş](whole-board-cp/verified-feasible-hint.json) sonraki aramaya hazırdır. `--review-folder` yalnız ayrı çıktı/denetim klasörünü seçer; geometriyi değiştirmez.

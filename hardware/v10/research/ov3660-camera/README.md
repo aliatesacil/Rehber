@@ -37,10 +37,10 @@ Bu adayın yüksekliği daha elverişlidir, fakat yerleşim kazancı için okuya
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --ov3660-outline --trials 80
-python3 scripts/check_v11_joint.py --ov3660-outline
-python3 scripts/preview_v11_joint.py --ov3660-outline
-python3 scripts/screen_v11_ov3660.py
+python3 scripts/hardware/pack_v11_joint.py --ov3660-outline --trials 80
+python3 scripts/hardware/check_v11_joint.py --ov3660-outline
+python3 scripts/hardware/preview_v11_joint.py --ov3660-outline
+python3 scripts/hardware/screen_v11_ov3660.py
 ```
 
 Aktif kamera, firmware ve üretim seçimi aynı kaldı. Bu dosya çizime dayalı mekanik alternatifi ve geçişin gerektirdiği değişiklikleri birlikte tutar.

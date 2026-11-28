@@ -30,15 +30,15 @@ Aktif elektrik PCB'si, şema, firmware ve kasa bu tur değiştirilmedi. Kamera O
 
 ```sh
 source scripts/env.sh
-python3 scripts/prepare_v11_ldo_packing.py
-python3 scripts/build_v11_camera_cells.py --ldo-caps
-python3 scripts/pack_v11_joint.py --ldo-caps --trials 512
-python3 scripts/check_v11_joint.py --ldo-caps
-python3 scripts/check_v11_camera_cells.py --ldo-caps
-python3 scripts/check_v11_modem_tolerance.py --ldo-caps
-python3 scripts/prepare_v11_passive_solver.py
+python3 scripts/hardware/prepare_v11_ldo_packing.py
+python3 scripts/hardware/build_v11_camera_cells.py --ldo-caps
+python3 scripts/hardware/pack_v11_joint.py --ldo-caps --trials 512
+python3 scripts/hardware/check_v11_joint.py --ldo-caps
+python3 scripts/hardware/check_v11_camera_cells.py --ldo-caps
+python3 scripts/hardware/check_v11_modem_tolerance.py --ldo-caps
+python3 scripts/hardware/prepare_v11_passive_solver.py
 ```
 
-CP-SAT için ayrı Python ortamına [solver-requirements.txt](solver-requirements.txt) kurulmalıdır. `scripts/solve_v11_passives.py hardware/v10/research/camera-ldo-packing/cp-sat/problem.json --seconds 120` bu ortamda çalışır; KiCad modülüne ihtiyaç duymaz. Ardından KiCad ortamında `scripts/apply_v11_passive_solver.py` çalıştırılır. İyileşme uygulanırsa üç ortak kontrol yeniden çalıştırılır ve `scripts/check_v11_ldo_packing.py` sabit parçaları eski kartla karşılaştırır.
+CP-SAT için ayrı Python ortamına [solver-requirements.txt](solver-requirements.txt) kurulmalıdır. `scripts/common/solve_v11_passives.py hardware/v10/research/camera-ldo-packing/cp-sat/problem.json --seconds 120` bu ortamda çalışır; KiCad modülüne ihtiyaç duymaz. Ardından KiCad ortamında `scripts/hardware/apply_v11_passive_solver.py` çalıştırılır. İyileşme uygulanırsa üç ortak kontrol yeniden çalıştırılır ve `scripts/hardware/check_v11_ldo_packing.py` sabit parçaları eski kartla karşılaştırır.
 
 [Problem](cp-sat/problem.json), [çözücü sonucu](cp-sat/solver-result.json), [uygulama denetimi](cp-sat/apply-check.json) ve [önceki kart/rapor](cp-sat/baseline) saklanmıştır. `solver-result.json` içindeki `applied:false`, çözüm üreticisinin PCB yazmadığını belirtir; gerçek uygulama durumu `apply-check.json` dosyasındadır. Kaynak özetleri uyuşmadan sonuç başka karta uygulanmaz. Paket geçici çözücü ortamını içermez.

@@ -1,6 +1,6 @@
 # v66 — En ucuz tek bileklik (özellik kaybı yok)
 
-Tarih: 5 Kasım 2026. Hesap: [v66_cheap_build.py](../../../../scripts/v66_cheap_build.py) → [cheap-build.json](cheap-build.json). Çıkış noktası: v62 tam sürüm ([single-unit.json](../v62-cost-down/single-unit.json)). Fiyat kaynakları: [v65 tedarik listesi](../v65-tedarik-turkiye/README.md). Kur 49,94 TL/$.
+Tarih: 5 Kasım 2026. Hesap: [v66_cheap_build.py](../../../../scripts/hardware/v66_cheap_build.py) → [cheap-build.json](cheap-build.json). Çıkış noktası: v62 tam sürüm ([single-unit.json](../v62-cost-down/single-unit.json)). Fiyat kaynakları: [v65 tedarik listesi](../v65-tedarik-turkiye/README.md). Kur 49,94 TL/$.
 
 **Bu bir tahmin modelidir.** Satın alma ve fiziksel test yapılmadı. KiCad ve CAD henüz bu değişikliklere göre güncellenmedi (aşağıda "Yapılacaklar").
 

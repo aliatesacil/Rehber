@@ -26,4 +26,4 @@ Talep edilecek varyant: **DCM3M120M7, 21 mm FPC**, kesin lens kodu üretici ceva
 
 Yazılımda OV3660/1500 mV deneysel profil derlenmiş durumda; kaynakları önceki host raporunun SHA-256 değerleriyle tekrar eşleştirildi. Bu yeni modülle test yapılmadı. Aktif kart ve genel firmware hâlâ OV2640/1300 mV. Kesin kamera/soket, tam PCB yolları, antenler, 60 g ve çalışma süresi açık.
 
-Yeniden hesaplama: `python3 scripts/screen_v11_iadiy_camera.py`.
+Yeniden hesaplama: `python3 scripts/hardware/screen_v11_iadiy_camera.py`.

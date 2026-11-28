@@ -20,11 +20,11 @@ Tam kablo yolu, yalıtımlı dış çap, büküm yarıçapı, lehim yüksekliği
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --motor-egress --trials 160
-python3 scripts/check_v11_joint.py --motor-egress
-python3 scripts/check_v11_assembly_clearance.py --motor-egress
-python3 scripts/check_v11_motor_egress.py
-python3 scripts/preview_v11_joint.py --motor-egress
+python3 scripts/hardware/pack_v11_joint.py --motor-egress --trials 160
+python3 scripts/hardware/check_v11_joint.py --motor-egress
+python3 scripts/hardware/check_v11_assembly_clearance.py --motor-egress
+python3 scripts/hardware/check_v11_motor_egress.py
+python3 scripts/hardware/preview_v11_joint.py --motor-egress
 ```
 
 Arama bütün zorunlu entegre/düğme/bağlantıları yerleştiremezse artık mevcut geçerli inceleme dosyalarını değiştirmeden hata verir. Bir denemelik başarısız aramayla bu davranış kontrol edildi.

@@ -29,9 +29,9 @@ LeakSanitizer ptrace ortamı nedeniyle kapalıdır. Entegrasyon fixture'u STL he
 Kaynaklar ve derleyici hazırken yeniden üretim:
 
 ```
-python3 scripts/build_v11_u575_nrf_host.py
-python3 scripts/check_v11_u575_nrf_pins.py
-python3 scripts/check_v11_u575_nrf_host.py
+python3 scripts/firmware/build_v11_u575_nrf_host.py
+python3 scripts/firmware/check_v11_u575_nrf_pins.py
+python3 scripts/tests/check_v11_u575_nrf_host.py
 ```
 
 Derleyici yolu ve SDK geri yükleme [korunmuş başlangıç aşamasında](../stm32u575-firmware-baseline/README.md) açıklanır. Yeni sürüm önceki kaynak, test, KiCad ve ikilileri değiştirmez. Linker TZEN=0 / bootloader yok sözleşmesini ve ilk 192 KiB SRAM1 bütçesini kullanır; option byte'lar okunmadı/değiştirilmedi.

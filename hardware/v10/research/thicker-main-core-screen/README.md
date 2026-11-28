@@ -37,10 +37,10 @@ Sonraki tasarım adımı: üst ana kart ile alt bölgeyi ayrı kartlar ve sabit 
 Tekrar çalıştırma (yerel CAD araçları ve Python ortamıyla):
 
 ```sh
-/tmp/rehber-python scripts/screen_thicker_main_core_v51.py
-/tmp/rehber-python scripts/check_thicker_main_material_v51.py
-/tmp/rehber-python scripts/screen_main_bridge_outline_v51.py
-/tmp/rehber-python scripts/render_thicker_main_screen_v51.py
+/tmp/rehber-python scripts/hardware/screen_thicker_main_core_v51.py
+/tmp/rehber-python scripts/hardware/check_thicker_main_material_v51.py
+/tmp/rehber-python scripts/hardware/screen_main_bridge_outline_v51.py
+/tmp/rehber-python scripts/hardware/render_thicker_main_screen_v51.py
 ```
 
 Fiziksel numune, üretim stack'i, toplam ağırlık/denge, sıkışma kuvveti, kavrama ömrü, pil süresi, kalp atışı/SpO₂ ve tam ürün işlevleri doğrulanmadı. Goal tamamlanmadı.

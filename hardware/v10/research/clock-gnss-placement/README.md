@@ -44,12 +44,12 @@ Yeniden denetleme:
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_functional_placement.py
-python3 scripts/check_v11_joint.py --compact-power --review-folder clock-gnss-placement
-python3 scripts/check_v11_power_cells.py --compact-power --review-folder clock-gnss-placement
-python3 scripts/check_v11_camera_cells.py --compact-power --review-folder clock-gnss-placement
-python3 scripts/check_v11_lte_bypass.py --compact-power --review-folder clock-gnss-placement
-python3 scripts/check_v11_refinement.py --baseline power-groups-refined --review-folder clock-gnss-placement
+python3 scripts/hardware/check_v11_functional_placement.py
+python3 scripts/hardware/check_v11_joint.py --compact-power --review-folder clock-gnss-placement
+python3 scripts/hardware/check_v11_power_cells.py --compact-power --review-folder clock-gnss-placement
+python3 scripts/hardware/check_v11_camera_cells.py --compact-power --review-folder clock-gnss-placement
+python3 scripts/hardware/check_v11_lte_bypass.py --compact-power --review-folder clock-gnss-placement
+python3 scripts/common/check_v11_refinement.py --baseline power-groups-refined --review-folder clock-gnss-placement
 ```
 
 47 × 41 × 9,85 mm içinde tam devre, 60 g ve pil ömrü henüz doğrulanmış değildir.

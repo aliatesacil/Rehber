@@ -36,6 +36,6 @@ Süre dolması olanaksızlık ispatı değildir. Çözücü çıktısından ana 
 
 ![Sabit alanların karşılaştırması](preview/corridor.png)
 
-`reports/candidate-check.json` native 241 değişmez footprint'i, bütün pin/netleri, şema netlistini, kütüphaneleri, sabit alanları ve önceki işlevsel kuralları denetler. `manifest.json` ve problem dosyası kaynak SHA256 değerlerini kaydeder. Yeniden üretim: `source scripts/env.sh`; `python3 scripts/build_v11_flex_lap_candidate.py`; KiCad ile XML netlist ve ERC dışa aktarımı; `python3 scripts/check_v11_flex_lap_candidate.py`. Görsel: `python3 scripts/preview_v11_flex_lap_candidate.py`.
+`reports/candidate-check.json` native 241 değişmez footprint'i, bütün pin/netleri, şema netlistini, kütüphaneleri, sabit alanları ve önceki işlevsel kuralları denetler. `manifest.json` ve problem dosyası kaynak SHA256 değerlerini kaydeder. Yeniden üretim: `source scripts/env.sh`; `python3 scripts/hardware/build_v11_flex_lap_candidate.py`; KiCad ile XML netlist ve ERC dışa aktarımı; `python3 scripts/hardware/check_v11_flex_lap_candidate.py`. Görsel: `python3 scripts/hardware/preview_v11_flex_lap_candidate.py`.
 
 Pil, akım/ısıl dayanım, eSIM/IMEI, antenler, OCR, ağırlık ve çalışma süresi bu değişiklikle fiziksel olarak doğrulanmış değildir. Firmware pin dizilimi değişmemiştir; yeni firmware derlemesi gerektiren bir değişiklik yapılmadı.

@@ -1,6 +1,6 @@
 # v74 — PoC malzeme listesi (Excel ve PDF)
 
-Tarih: 26 Kasım 2026 (stok taraması 23 Kasım; ilk taslak: 7 Kasım 2026). Dosyalar: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx) · [REHBER-PoC-malzeme-listesi.pdf](REHBER-PoC-malzeme-listesi.pdf) (17 sayfa A4, 59 tıklanabilir bağlantı). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v82 kasa](../../../../mechanical/v82-poc-dilimlenmis/README.md) (önce v73–v81).
+Tarih: 26 Kasım 2026 (stok taraması 23 Kasım; ilk taslak: 7 Kasım 2026). Dosyalar: [REHBER-PoC-malzeme-listesi.xlsx](REHBER-PoC-malzeme-listesi.xlsx) · [REHBER-PoC-malzeme-listesi.pdf](REHBER-PoC-malzeme-listesi.pdf) (17 sayfa A4, 59 tıklanabilir bağlantı). Üretici: [v74_poc_bom_xlsx.py](../../../../scripts/hardware/v74_poc_bom_xlsx.py). Kaynak: [v72 bütçesi](../v72-poc-stok/README.md) ve [v82 kasa](../../../../mechanical/v82-poc-dilimlenmis/README.md) (önce v73–v81).
 
 **Satın alma dosyası.** Bir prototip için seçili 69 kalem, mağaza başına tahmini kargo ve ürün bağlantıları [PoC-Alinacaklar.xlsx](PoC-Alinacaklar.xlsx) dosyasındadır.
 

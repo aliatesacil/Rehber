@@ -3,8 +3,8 @@
 > **Yeni sürüm: [v78](../v78-poc-kablo-yollari/README.md).** Basılan parçalar aynı; v78 servo ve hoparlör kablolarının yolunu ve 2 × 6 konnektörün yerini düzeltiyor.
 
 Tarih: 14 Kasım 2026. Önceki: [v76](../v76-poc-son/README.md) (değiştirilmedi). CAD: [poc77.scad](poc77.scad).
-- Kontroller: [check_poc77.py](../../scripts/check_poc77.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc77.py](../../scripts/print_check_poc77.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc77.py](../../scripts/mechanical/check_poc77.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc77.py](../../scripts/mechanical/print_check_poc77.py) → [print-check.json](print-check.json)
 - Parça listesi: [REHBER-PoC-malzeme-listesi.xlsx](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx)
 
 ![v77, kesit](preview/2-cutaway.png)

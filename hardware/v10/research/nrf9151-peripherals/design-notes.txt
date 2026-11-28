@@ -82,10 +82,10 @@ REHBER_AUDIO_GAIN_DB=6, önceki WLP profilinin Q15=23197 sayısal telafisini kul
 Gerçek hoparlör düzeyi, anlaşılabilirlik, saat ve kesilme davranışı ölçülmedi.
 
 DOĞRULAMA / YENİDEN ÜRETİM
-python3 scripts/build_v11_peripherals.py
+python3 scripts/firmware/build_v11_peripherals.py
 source scripts/env.sh
-python3 scripts/check_v11_peripherals.py
-python3 scripts/validate_v11_peripherals.py
+python3 scripts/firmware/check_v11_peripherals.py
+python3 scripts/tests/validate_v11_peripherals.py
 
 602 önceki radyo/probe senaryosu yeni controller sınıfında yeniden çalıştırılır.
 397 yeni ortak güç/kamera oturumu denetimi; tüm 130 başlangıç iptal noktasında

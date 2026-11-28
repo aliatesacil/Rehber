@@ -1,0 +1,86 @@
+# Sürüm envanteri
+
+REHBER'de `vXX` farklı eksenlerde farklı anlamlara gelir. Bu dosya hangi sürümün ne olduğunu tek yerde toplar.
+
+## 1. Donanım sürümleri
+
+Kaynak: `hardware/`
+
+| Sürüm | Klasör | Kapsam | Durum |
+|---|---|---|---|
+| v0.2 | `hardware/v02/` | Ana kart + GNSS kartı, kök tasarım | Tarihsel |
+| v0.3 | `hardware/v03/` | Kamera, LTE/eSIM, ses | Tarihsel |
+| v0.4 | `hardware/v04/` | Kasa/kordon electronics | Tarihsel |
+| v0.5 / v0.5.1 | `hardware/v05/` | Küçültülmüş elektronik | Tarihsel |
+| v0.6 / v0.7 | — | Ayrı KiCad klasörü yok; doküman/karar kaydı | Tarihsel |
+| v0.8 | `hardware/v08/` | 41 × 35 × 10,7 mm hedefi | Tarihsel |
+| v0.9 | `hardware/v09/` | v0.9 yerleşim | Tarihsel |
+| v0.10 | `hardware/v10/` | Kontrol/elektrik/güç + araştırma | Araştırma hattı |
+| v0.11 | `hardware/v11/` | Fit PCB | Son fit adayı |
+
+- `hardware/current-requirements.json` canlı gereksinim dosyasıdır; sürüm klasörlerinden bağımsızdır.
+- `hardware/v10/research/INDEX.md` 239 araştırma konusunu listeler.
+- v0.2 kök dosyaları 28 Kasım 2026'da `hardware/v02/` altına taşındı.
+
+## 2. Mekanik sürümleri
+
+Kaynak: `mechanical/` — 71 sürüm klasörü.
+
+| Dönem | Sürümler | Durum |
+|---|---|---|
+| Erken gövde | v04–v11 | Tarihsel |
+| Servo / hareketli kamera / FPC | v12–v53 | Tarihsel; karar kayıtları |
+| Kavram / normal hedef | v58, v59, v61, v64, v66 | v64/v66 normal hat; açık hatalar var |
+| ESP32-CAM PoC | v68–v82 | v82 güncel PoC |
+
+- Mekanik sürüm numarası donanım sürümüyle eşit değildir.
+- `v24` iki klasördür: `v24-flex-leads` ve `v24-moving-pcb`.
+- `v54–v57`, `v60`, `v62–v63`, `v65`, `v67` için ayrı mekanik klasör yoktur.
+- Tam liste ve durum tablosu: `mechanical/README.md`.
+
+## 3. Firmware
+
+Kaynak: `firmware/`
+
+| Grup | Klasör | Hedefler | Durum |
+|---|---|---|---|
+| ESP32-S3 | `firmware/esp32/` | `RehberV10`, `RehberV11*`, `RehberKamera`, `RehberSerialBridge`, `RehberCameraBridge` | PoC ve gelişmiş hat |
+| nRF52840 | `firmware/nrf52/` | `RehberBileklik`, `RehberBileklikV03` | v0.1–v0.3 tarihsel |
+| nRF9151 | `firmware/nrf91/` | `RehberNrf91`, `RehberNrf91Cell`, `RehberNrf91Nav` | Modem/GNSS hedefleri |
+| STM32U575 | `firmware/stm32u575/` | 28 adet `RehberU575*` hedefi | Kart/bring-up deneyleri |
+| Ortak | `firmware/{health,haptics,mechanics,protocol,sensors,system,poc}/` | Kütüphaneler | Ortak kaynak |
+
+Hedef matrisi ve derleme komutları: `firmware/README.md`.
+
+## 4. Android
+
+Kaynak: `apps/`
+
+| Sürüm | Uygulama | Paket | Durum |
+|---|---|---|---|
+| 0.4 | `apps/android/app/` | `org.rehber.bileklik` | ESP32 BLE/rota/OCR uygulaması |
+| 0.5 | `apps/android/u575-private/` | `org.rehber.bileklik.u575private` | U575 USB CDC özel prototipi |
+| 0.5 teslim | `apps/android-u575-private-delivery/` | `org.rehber.bileklik.u575private` | Ayrı teslim/paket kopyası |
+| 0.4 arşiv | `archive/android-esp32-0.4/` | `org.rehber.bileklik` | Eski kopya |
+
+## 5. Servis ve release
+
+| Bileşen | Sürüm | Kaynak | Not |
+|---|---|---|---|
+| OCR + MP3 servisi | v1 | `services/ocr/` | Sürüm etiketi yok; HTTP sözleşmesi testli |
+| Release paketleri | v0.1–v0.11 + araştırma | `release/` | Git dışı; `release/INDEX.md` |
+
+## 6. Adlandırma kuralı
+
+Yeni dosya ve klasörlerde çıplak `vXX` kullanılmaz; eksen belirtilir:
+
+- `hw-v11`, `mech-v82`, `fw-V11Read`, `app-0.5`, `rel-2026-11-28`
+
+Mevcut sürüm klasörlerinin adları tarihsel kimlik olarak korunur.
+
+## 7. Güncel özet
+
+- **PoC:** mekanik v82, ESP32-CAM, Android 0.4/0.5.
+- **Normal hedef:** mekanik v64/v66, 47 × 41 × 9,85 mm; üretim öncesi açık hatalar var.
+- **Gelişmiş hat:** donanım v0.11 fit, v0.10 araştırma; firmware STM32U575/nRF9151.
+- **Fiziksel doğrulama:** yapılmadı.

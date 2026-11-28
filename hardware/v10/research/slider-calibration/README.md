@@ -20,7 +20,7 @@ Canlı sıcaklık/çevre ölçümü bu API'ye bağlı değildir; çalışma koş
 
 ## Doğrulama
 
-`python3 scripts/test_slider_calibration.py`
+`python3 scripts/tests/test_slider_calibration.py`
 
 **2119 sentetik senaryo**, ASan/UBSan: 2002 karışık sıralı konum örneği; iki monoton yön, sabit dalda ±2π kayması, 3/129 düğüm sınırları, uç örnekler, yapılandırma hataları, kimlik/adres/biçim, NaN/sonsuzluk, bozuk genlik, geçersiz ham çift, zaman taşması/yaş/skew, işaretli alan ve bilinen eksen dönüşümü. Sentetik doğruluk örneklerinin testi <0,001 mm interpolasyon farkı ister; bu gerçek cihaz hata sınırı değildir. Testteki `physicalVerified=true` profilleri yalnız matematik test fixture'larıdır; ürün tablosu değildir.
 

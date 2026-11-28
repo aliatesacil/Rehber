@@ -33,4 +33,4 @@ AnaSTM32'nin PB6/A13 ve PB7/B12 uçları güncel kartta kamera D5/VSYNC taşır.
 
 Hedef gövde ve kordon koşulları aynıdır. Az iletken, otomatik olarak dayanıklı bir kablo değildir; gerçek kablo/yarıçap/çevrim ve tutucu seçimi yine zorunludur. Gerçek kamera modülü ve PCB/kalibrasyon/kuvvet/60g/tüm sığma açık kalır.
 
-Hesap: `python3 scripts/screen_camera_serial_architecture.py`; girdiler güncel netlist ve dondurulmuş gerekli-alan modelidir. Tablo bir koordinat araması değildir.
+Hesap: `python3 scripts/hardware/screen_camera_serial_architecture.py`; girdiler güncel netlist ve dondurulmuş gerekli-alan modelidir. Tablo bir koordinat araması değildir.

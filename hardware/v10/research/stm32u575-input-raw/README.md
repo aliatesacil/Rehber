@@ -25,9 +25,9 @@ Uyuyan sensöre ilk erişimin NACK döndürüp cihazı uyandırabildiği ihtiyat
 ## Doğrulama ve sınırlar
 
 ```sh
-python3 scripts/test_u575_input_raw.py
-python3 scripts/build_u575_input_raw.py
-python3 scripts/check_u575_input_raw_native.py
+python3 scripts/tests/test_u575_input_raw.py
+python3 scripts/firmware/build_u575_input_raw.py
+python3 scripts/hardware/check_u575_input_raw_native.py
 ```
 
 - 23 yeni ortak transport/oturum grubu; gerçek transport CPP + adaptör + oturum + ham sürücü çalıştırılır. Karşılıklı izin reddi, reentrant çağrı, hata çıktısının korunması, kısmi çift, iptal/onarım, tek cihaz NACK, onarım bus timeout ve grant bırakılamaması kapsanır.

@@ -233,10 +233,10 @@
       "hardware/v10/research/nrf9151-mainboard/service_and_rf.kicad_sch": "712ec57d69caf653c8e7dc845c790a701928cfca76ce857e1c7de98d775ceca6",
       "hardware/v10/research/nrf9151-mainboard/sources/provenance.json": "746f5c69f42781ea0907e8456495c06f8085291de7df321389d18529fba8fcfe",
       "hardware/v10/research/nrf9151-mainboard/sym-lib-table": "f15c2d48af4d11eaa026fe3a0b74d5f0ce695efff29cf2e619282e7dec119cce",
-      "scripts/build_v11_nrf9151_mainboard.py": "12050e0a1a71104dc96a1b1c1e075a3e79508fe4190fd12176822f564664f55b",
-      "scripts/check_v11_nrf9151_mainboard.py": "b8353de24ed1957cc7e5c02cfec33d3b0d76a7b5d51b342a99747515b6dcbbfb",
-      "scripts/preview_v11_nrf9151_mainboard.py": "bb609510635712da928a8ba35bd99e6a1dbc913fa28eb5f3cfe3787b287d3f03",
-      "scripts/validate_v11_nrf9151_mainboard.py": "45f0eebfaadfc65f89f2534a2d3eb10ec7ae7dd209e3c36d433d2c00deb3777a"
+      "scripts/hardware/build_v11_nrf9151_mainboard.py": "12050e0a1a71104dc96a1b1c1e075a3e79508fe4190fd12176822f564664f55b",
+      "scripts/hardware/check_v11_nrf9151_mainboard.py": "b8353de24ed1957cc7e5c02cfec33d3b0d76a7b5d51b342a99747515b6dcbbfb",
+      "scripts/hardware/preview_v11_nrf9151_mainboard.py": "bb609510635712da928a8ba35bd99e6a1dbc913fa28eb5f3cfe3787b287d3f03",
+      "scripts/firmware/validate_v11_nrf9151_mainboard.py": "45f0eebfaadfc65f89f2534a2d3eb10ec7ae7dd209e3c36d433d2c00deb3777a"
     }
   },
   "evidence_this_turn": [
@@ -450,7 +450,7 @@
     "hardware/v10/research/direct-battery-screen/inputs.json": "497f950777dd35d50d2e762ff74f4c592fd4af40db22315b827b0d85396a2bcd",
     "hardware/v10/research/direct-battery-screen/report.json": "2e5c3e759858b8c23084f630bdcd3433d6faa74e0c5af4e05740f5ca6fdd4d62",
     "hardware/v10/research/direct-battery-screen/README.md": "e481bf8fbb354dc63531c8a0afc40839f54e6973a2329c721421a73f1de26a3b",
-    "scripts/check_v11_direct_battery.py": "ed730b016614efd24d9e30407f191a209a4e7aabb4ee92630d3faa9ed3b3b737"
+    "scripts/hardware/check_v11_direct_battery.py": "ed730b016614efd24d9e30407f191a209a4e7aabb4ee92630d3faa9ed3b3b737"
   },
   "previous_neighborhood_validation": {
     "runs": [
@@ -502,8 +502,8 @@
     "physical_test": false,
     "source_sha256": {
       "hardware/v10/research/charger-flexible-bootstrap/whole-board-cp/problem.json": "ba42f26a14802882d023771d8f46176f6a564a7c01c8311af8d00c8a01ac6e44",
-      "scripts/verify_v11_neighborhoods.py": "92dcfa9850c616127b8a449e1aed6eb5913a953a8c6c32f4b539534195c18884",
-      "scripts/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
+      "scripts/hardware/verify_v11_neighborhoods.py": "92dcfa9850c616127b8a449e1aed6eb5913a953a8c6c32f4b539534195c18884",
+      "scripts/common/audit_whole_placement.py": "e7bd03ea6d7a5907755aff05f42332bb9037a56f387883722db8c2d35844993a",
       "tests/placement/neighborhood_oracle.py": "93a8d812639ed74569b2f3ed8980a137b2877efac6fa9a7e288e5a96752f186a",
       "hardware/v10/research/neighborhood-repair/seed.json": "77c09b641d31001c2ccd84568218d7a4e8a0e26f61182c1419b0284dea311df7",
       "hardware/v10/research/neighborhood-repair/components.json": "633ac33fd1152d8a1eed1afee40772f906978f3b9e98dcf859c8c50315184737",
@@ -601,12 +601,12 @@
     "hardware/v10/research/resistor-array-candidate/sources/package-page4.png": "83ac7ad8409466edc18369e106ba87cab7e4581924502485c7a4d678f789e7bf",
     "hardware/v10/research/resistor-array-candidate/sym-lib-table": "de305c1976bb2f7e2c86daf29e1ce0269cbf4aded843afc37fa46b549f69523d",
     "hardware/v10/research/resistor-array-candidate/validation.json": "598abadbf5b95d68ec4097ae5dfb33fc9b0d2a072efdb55f789b84c287742c26",
-    "scripts/build_v11_resistor_arrays.py": "5f475817626f95efb46f0991768ae3b4354ae350076a5c69b4b7789ac37b61ed",
-    "scripts/check_v11_array_lands.py": "f79581c16bf52d19dc1b25cbea062ff9d7124c550553c5e4a25fdd2022bac672",
-    "scripts/check_v11_resistor_arrays.py": "614bc89bd357d5b8370f9aec1cff58e642ac442e9541632f2ca4b6d85646086a",
-    "scripts/preview_v11_resistor_arrays.py": "9db0f0e3e15590ef739954fbd072d6999af7415ac2629c193a77f2a91f8f051d",
-    "scripts/screen_v11_resistor_arrays.py": "4b706ad75f3a814bd9160ccecd53d6915bd6d9ff0b953640ee845b0dc092cdc9",
-    "scripts/solve_v11_resistor_arrays.py": "9ee19fa978887195c181307d5edc299ca24a2c8b2d22999c027865ee3d7e7242",
-    "scripts/validate_v11_resistor_arrays.py": "91611f642fe2777000f77761c7dc2e3d563112f7296c12d99f0b9ea6f8ff01cd"
+    "scripts/hardware/build_v11_resistor_arrays.py": "5f475817626f95efb46f0991768ae3b4354ae350076a5c69b4b7789ac37b61ed",
+    "scripts/hardware/check_v11_array_lands.py": "f79581c16bf52d19dc1b25cbea062ff9d7124c550553c5e4a25fdd2022bac672",
+    "scripts/hardware/check_v11_resistor_arrays.py": "614bc89bd357d5b8370f9aec1cff58e642ac442e9541632f2ca4b6d85646086a",
+    "scripts/hardware/preview_v11_resistor_arrays.py": "9db0f0e3e15590ef739954fbd072d6999af7415ac2629c193a77f2a91f8f051d",
+    "scripts/hardware/screen_v11_resistor_arrays.py": "4b706ad75f3a814bd9160ccecd53d6915bd6d9ff0b953640ee845b0dc092cdc9",
+    "scripts/hardware/solve_v11_resistor_arrays.py": "9ee19fa978887195c181307d5edc299ca24a2c8b2d22999c027865ee3d7e7242",
+    "scripts/hardware/validate_v11_resistor_arrays.py": "91611f642fe2777000f77761c7dc2e3d563112f7296c12d99f0b9ea6f8ff01cd"
   }
 }

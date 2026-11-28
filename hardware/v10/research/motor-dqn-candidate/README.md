@@ -54,13 +54,13 @@ Kamera/soket/kablo eşleşmesi, korumalı pil paketi, antenler, tam yerleşim ve
 Proje kökünde `source scripts/env.sh` ardından:
 
 ```sh
-python3 scripts/build_v11_motor_dqn_candidate.py
+python3 scripts/hardware/build_v11_motor_dqn_candidate.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/motor-dqn-candidate/candidate.net.xml hardware/v10/research/motor-dqn-candidate/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/motor-dqn-candidate/reports/erc.json hardware/v10/research/motor-dqn-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_motor_dqn_candidate.py
-python3 scripts/build_v11_motor_coupon.py
+python3 scripts/hardware/check_v11_motor_dqn_candidate.py
+python3 scripts/hardware/build_v11_motor_coupon.py
 kicad-cli pcb drc --format json -o hardware/v10/research/motor-dqn-candidate/reports/coupon-drc.json hardware/v10/research/motor-dqn-candidate/motor-bypass-coupon.kicad_pcb
-python3 scripts/check_v11_motor_coupon.py
+python3 scripts/hardware/check_v11_motor_coupon.py
 ```
 
-Kaynak PDF `sources/tps7a02.pdf` içinde bulunmalıdır. Native dosyalar yeniden üretildiğinde UUID ve hash değişebilir; eski arama kaydı yeni dosyaya kanıt sayılmaz. Tüm kart araması `scripts/solve_v11_power_groups.py` ile `--seconds 60 --min-passives 131 --grid-um 1` parametreleriyle çalıştırıldı; problem ve ipucu hash'leri sonuç dosyasında kayıtlıdır.
+Kaynak PDF `sources/tps7a02.pdf` içinde bulunmalıdır. Native dosyalar yeniden üretildiğinde UUID ve hash değişebilir; eski arama kaydı yeni dosyaya kanıt sayılmaz. Tüm kart araması `scripts/common/solve_v11_power_groups.py` ile `--seconds 60 --min-passives 131 --grid-um 1` parametreleriyle çalıştırıldı; problem ve ipucu hash'leri sonuç dosyasında kayıtlıdır.

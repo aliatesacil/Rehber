@@ -47,7 +47,7 @@ Sürücü `begin` ile asenkron yakalamayı başlatır, `poll` ile Pending/Ready/
 
 ## Doğrulama ve teslim kapsamı
 
-`python3 scripts/test_camera_capture_session.py` **340 yeni sentetik senaryo** çalıştırdı. Bunların 256'sı kontrol paketinin her bir bitini bozma denetimidir; 340 fiziksel çevrim değildir. Gerçek BridgePowerGuard, Receiver, Sender ve HostFrameStore sınıfları birlikte kullanıldı; güç örnekleri ms başına ilerletildi, paketler en çok yön başına ms'de bir iletildi. 4/513/524288 bayt, 0/2000/3900 ms çekim gecikmeleri ve saat taşması birlikte denendi. Geçersiz sürücü metadata'sı, kuyruk hatası, kaynak edinme/okuma hatası, kayıp REQUEST/READY/GO/DONE/END ACK, STOP/poz/güç kaybı ve yavaş ilerlemeyle tam 8000 ms toplam sınırı kapsanır.
+`python3 scripts/tests/test_camera_capture_session.py` **340 yeni sentetik senaryo** çalıştırdı. Bunların 256'sı kontrol paketinin her bir bitini bozma denetimidir; 340 fiziksel çevrim değildir. Gerçek BridgePowerGuard, Receiver, Sender ve HostFrameStore sınıfları birlikte kullanıldı; güç örnekleri ms başına ilerletildi, paketler en çok yön başına ms'de bir iletildi. 4/513/524288 bayt, 0/2000/3900 ms çekim gecikmeleri ve saat taşması birlikte denendi. Geçersiz sürücü metadata'sı, kuyruk hatası, kaynak edinme/okuma hatası, kayıp REQUEST/READY/GO/DONE/END ACK, STOP/poz/güç kaybı ve yavaş ilerlemeyle tam 8000 ms toplam sınırı kapsanır.
 
 Kontrol codec'i altı mesaj için bağımsız Python struct/zlib hesabıyla eşleşti. Eski 83 sahiplik, 93 güç, 7076 alıcı ve 1420 gönderici senaryosu tekrar geçti. ASan/UBSan açık; ptrace ortamında LSan kapalı.
 

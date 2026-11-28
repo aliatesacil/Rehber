@@ -16,4 +16,4 @@ Gerçek ARM ELF/HEX/BIN denetimi geçti: **99.980bayt flash**,2.064bayt data+8ba
 
 Native PCB **252parça/809pin-ağ/27sayfa/ERC0/DRC262/499açık bağlantı**,12/60,812507 çakışmalı geçersiz yerleşim ile değişmedi. JPEG sensör ayarları/READ→DMA→NordicTLS/OCR→ses ve tam uyku/pil portu, tam yollar/HDI/3D/sığma, gerçek ≤60g/pil süresi ve Türkiye eSIM/IMEI/operatör kabulü açık. USB1209:0001 yalnız özel kurum içi test kimliğidir. Hedef tamamlanmadı.
 
-Komutlar: `python3 scripts/build_v11_u575_camera_power.py`; `python3 scripts/test_v11_u575_camera_power.py`; `python3 scripts/check_v11_u575_camera_power_native.py`. Derleme bayrakları OV3660 ve1500mV profiline sabittir. Önceki ikili ve kaynaklar ayrı tutulur.
+Komutlar: `python3 scripts/hardware/build_v11_u575_camera_power.py`; `python3 scripts/tests/test_v11_u575_camera_power.py`; `python3 scripts/hardware/check_v11_u575_camera_power_native.py`. Derleme bayrakları OV3660 ve1500mV profiline sabittir. Önceki ikili ve kaynaklar ayrı tutulur.

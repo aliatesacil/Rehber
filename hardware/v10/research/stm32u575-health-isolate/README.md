@@ -26,7 +26,7 @@ Reset bırakma pininin LOW olması, filtrelenmiş hub RSTN pininin fiziksel olar
 
 [Native denetim](native-check.json):124600 bayt Cortex-M33 ARM binary; ELF/HEX/BIN aynı flash içeriği.58 GPIO, güncel KiCad netlistindeki görevleriyle eşleşir. Ortak OE/LED/reset/logic/MFIO ağları ve Stm32NrfBoard'dan gerçek GPIO izolasyon fonksiyonuna ARM çağrısı denetlenir. Önceki77 dosyanın73'ü byte olarak korunur; yalnız VitalsHardware.h/.cpp, NrfBoardController.h ve Stm32NrfBoard.h değişir. main.cpp, ADC edinimi, kamera/servo sürücüleri ve startup düzeltmeleri aynı kalır. Firmware karta yüklenmedi; main.cpp/gerçek HAL transport'u hostta çalıştırılmadı.
 
-[İnceleme paketi](../../../../release/rehber-saglik-gpio-izolasyonu-inceleme.zip), kaynak/test ve firmware çıktısını içerir; SDK/toolchain ve tam üretici PDF'leri dahil değildir. Yeniden üretim: `python3 scripts/test_u575_health_isolate.py`, `python3 scripts/build_u575_health_isolate.py`, `python3 scripts/check_u575_health_isolate_native.py`.
+[İnceleme paketi](../../../../release/rehber-saglik-gpio-izolasyonu-inceleme.zip), kaynak/test ve firmware çıktısını içerir; SDK/toolchain ve tam üretici PDF'leri dahil değildir. Yeniden üretim: `python3 scripts/tests/test_u575_health_isolate.py`, `python3 scripts/firmware/build_u575_health_isolate.py`, `python3 scripts/hardware/check_u575_health_isolate_native.py`.
 
 ## Tamamlanmayan işler
 

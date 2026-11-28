@@ -91,11 +91,11 @@ kart için çalışma kanıtı değildir. Türkiye eSIM/IMEI ve operatör kabul�
 fiziksel çalışma, pil ömrü, kordonla toplam ağırlık ve tam kasa uyumu açık.
 
 TEKRARLAMA
-scripts/build_v11_molex_camera.py: tam aday ve yerel soket kütüphanesi.
-scripts/check_v11_molex_camera.py: gerçek şema/ped/ağ ve ERC/DRC kontrolü.
-scripts/prepare_v11_molex_placement.py: yalnız J701 değişen tam model.
-scripts/solve_v11_molex_camera.py --mode core --seconds 30
-scripts/solve_v11_molex_camera.py --mode all --seconds 120
-scripts/build_v11_molex_core.py: ayrı yedi parçalık native tanı kartı.
-scripts/validate_v11_molex_camera.py: kaynak/model/sonuç bütünlüğü.
+scripts/hardware/build_v11_molex_camera.py: tam aday ve yerel soket kütüphanesi.
+scripts/hardware/check_v11_molex_camera.py: gerçek şema/ped/ağ ve ERC/DRC kontrolü.
+scripts/hardware/prepare_v11_molex_placement.py: yalnız J701 değişen tam model.
+scripts/hardware/solve_v11_molex_camera.py --mode core --seconds 30
+scripts/hardware/solve_v11_molex_camera.py --mode all --seconds 120
+scripts/hardware/build_v11_molex_core.py: ayrı yedi parçalık native tanı kartı.
+scripts/hardware/validate_v11_molex_camera.py: kaynak/model/sonuç bütünlüğü.
 KiCad pcbnew + OR-Tools gereklidir; scripts/env.sh KiCad çalışma yolunu kurar.

@@ -51,7 +51,7 @@ Quectel basılı sayfa 58, anakart bileşenlerine 3 mm boşluğu lehimleme ve ba
 Kontrol: 36 dikey durum bağımsız Decimal hesabıyla, 48 XY durumu ayrı analitik ayırma koşuluyla denetlendi; kaynak dosya SHA256'ları ve ana PCB'nin değişmediği kontrol edildi. Fiziksel sığma, ağırlık, pil ömrü ve üretim onayı yoktur.
 
 ```sh
-python3 scripts/screen_v11_raised_board.py
-python3 scripts/check_v11_raised_board.py
-python3 scripts/preview_v11_raised_board.py
+python3 scripts/hardware/screen_v11_raised_board.py
+python3 scripts/hardware/check_v11_raised_board.py
+python3 scripts/hardware/preview_v11_raised_board.py
 ```

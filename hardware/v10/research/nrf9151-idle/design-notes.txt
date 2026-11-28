@@ -69,13 +69,13 @@ The unchanged APK/settings serialization is hash-checked against its prior
 Android evidence. This does not prove an Android device or real USB works.
 
 Reproduction
-python3 scripts/build_v11_idle.py
-python3 scripts/check_v11_idle.py
-python3 scripts/validate_v11_idle.py
+python3 scripts/firmware/build_v11_idle.py
+python3 scripts/firmware/check_v11_idle.py
+python3 scripts/tests/validate_v11_idle.py
 source scripts/env.sh
-python3 scripts/package_v11.py
-python3 scripts/package_v10.py
-python3 scripts/check_v11_idle_package.py
+python3 scripts/release/package_v11.py
+python3 scripts/release/package_v10.py
+python3 scripts/release/check_v11_idle_package.py
 
 Still open for the requested complete device
 Full238-part native PCB placement/routing, antenna/FPC and component-height

@@ -30,7 +30,7 @@ OmniVision [Hardware Application Notes 1.04](https://w.electrodragon.com/w/image
 
 [Amphenol soket sayfası](https://www.amphenol-cs.com/product/f32r1a7h111024.html) alt kontak ve 2 mm yüksekliği doğrular. Üretici çizimi indirmesi HTTP403 verdiği için stock KiCad footprint'i çizimle görsel karşılaştırılmadı. Pin1 yönü, modül FFC temas yüzü, büküm yarıçapı ve kamera optik ekseni açık kalır. 2 mm soket alt yüzün 1,4 mm rezervine sığmaz; üst yüzde gerçek yerleşim gerekir.
 
-`scripts/check_v10_camera.py` dışa aktarılan pin/net eşleşmelerini, gerilim alanlarını, seri dirençleri, bazı land ölçülerini ve yerel/varsayılan açıklık kurallarını denetler. Bu kontrol geçer; taşınabilir güç sürücüsünün host testleri de gerçek hedef derlemesi, görüntü/OCR testi veya tam mekanik uyum anlamına gelmez.
+`scripts/hardware/check_v10_camera.py` dışa aktarılan pin/net eşleşmelerini, gerilim alanlarını, seri dirençleri, bazı land ölçülerini ve yerel/varsayılan açıklık kurallarını denetler. Bu kontrol geçer; taşınabilir güç sürücüsünün host testleri de gerçek hedef derlemesi, görüntü/OCR testi veya tam mekanik uyum anlamına gelmez.
 
 
 ## İnce soket ve yerleşim kararı — 3 Ekim 2026

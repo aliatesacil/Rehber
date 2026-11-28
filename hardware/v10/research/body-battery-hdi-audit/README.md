@@ -16,4 +16,4 @@ Native tanımdaki diğer kalınlıklar korunup yalnız çekirdek 0,30 mm yapıl�
 
 Bir sonraki PCB adımı uyumlu ince HDI stack bulmak veya daha kalın kartla yeni bir mekanik aday türetmek. Batarya gövdede tutulacak. Bütün ürünün sığması, 60 g, pil ömrü ve fiziksel işlevleri henüz doğrulanmadı.
 
-Hesap ve kaynak hash'leri: [audit.json](audit.json). Tekrar çalıştırma: `python3 scripts/audit_body_battery_hdi_v50.py`. v49 checkpoint'inin sekiz teslim/rapor dosyası hash ile kontrol edildi; bu adımda bütün arşivin yeniden üretimi iddia edilmiyor.
+Hesap ve kaynak hash'leri: [audit.json](audit.json). Tekrar çalıştırma: `python3 scripts/hardware/audit_body_battery_hdi_v50.py`. v49 checkpoint'inin sekiz teslim/rapor dosyası hash ile kontrol edildi; bu adımda bütün arşivin yeniden üretimi iddia edilmiyor.

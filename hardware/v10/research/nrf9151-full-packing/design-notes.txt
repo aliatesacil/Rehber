@@ -31,7 +31,7 @@ Dosyalar ve tekrar kontrol
 - preview/radio-bulk.png: aynı ölçekli iki yüz görünüşü; arka yüz üstten izdüşümdür.
 - validation.json: eski kanıtların korunması ve bu çalışmanın kaynak SHA256 kayıtları.
 
-KiCad kontrolleri: source scripts/env.sh; ardından pcbnew ve OR-Tools içeren Python ile scripts/build_v11_packing_diagnostic.py ve scripts/validate_v11_full_packing.py çalıştırılır. Yerel örnek ortam /tmp/rehber-packing-solver/bin/python kullanır (OR-Tools 9.14.6206). Önizleme aynı Python ile scripts/preview_v11_packing.py üzerinden CairoSVG kullanır. Solver raporları süre sınırına tabidir; UNKNOWN tekrarında aynı çalışma süresi veya davranış garanti edilmez.
+KiCad kontrolleri: source scripts/env.sh; ardından pcbnew ve OR-Tools içeren Python ile scripts/hardware/build_v11_packing_diagnostic.py ve scripts/hardware/validate_v11_full_packing.py çalıştırılır. Yerel örnek ortam /tmp/rehber-packing-solver/bin/python kullanır (OR-Tools 9.14.6206). Önizleme aynı Python ile scripts/hardware/preview_v11_packing.py üzerinden CairoSVG kullanır. Solver raporları süre sınırına tabidir; UNKNOWN tekrarında aynı çalışma süresi veya davranış garanti edilmez.
 
 Üretim durumu
 47×41×9,85 mm dış zarf, tek geniş asimetrik kordon ve toka dahil ≤60 g hedefi korunur. Tam PCB yerleşimi/yollar, bütün anten ve kablolar, hücre/pil paketi, düşme/sızdırmazlık, giyme dengesi, fiziksel kamera/GPS/eSIM/ses ve ölçülmüş pil ömrü açık. Bu tur firmware'i veya APK'yı değiştirmedi. Önceki derlenmiş iki MCU yazılımı ve 80/240 MHz bekleme politikası korundu; gerçek düşük güç uykusu veya fiziksel çalışma iddiası yoktur.

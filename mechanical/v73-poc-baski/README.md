@@ -1,8 +1,8 @@
 # v73 — Baskıya hazır PoC kasası
 
 Tarih: 6 Kasım 2026. Önceki: [v72](../v72-poc-stok/README.md) (değiştirilmedi). CAD: [poc73.scad](poc73.scad).
-- Kontroller: [check_poc73.py](../../scripts/check_poc73.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc73.py](../../scripts/print_check_poc73.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc73.py](../../scripts/mechanical/check_poc73.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc73.py](../../scripts/mechanical/print_check_poc73.py) → [print-check.json](print-check.json)
 - Parçalar ve bütçe: [v72-poc-stok](../../hardware/v10/research/v72-poc-stok/README.md)
 
 ![v73](preview/rehber-v73-poc-baski.png)

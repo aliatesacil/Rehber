@@ -22,8 +22,8 @@ Yeniden üretim:
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_txu_dtr_candidate.py
-python3 scripts/check_txu_dtr_candidate.py
+python3 scripts/hardware/build_txu_dtr_candidate.py
+python3 scripts/hardware/check_txu_dtr_candidate.py
 ```
 
 PDF'den yeni iz almak istenirse `pdftocairo -f 41 -l 41 -svg` ve 42. sayfa çıktılarıyla oluşturma betiğinin `--land-svg`, `--paste-svg`, `--source-pdf` seçenekleri kullanılır. Varsayılan oluşturma internete veya kaynak PDF'ye ihtiyaç duymaz.

@@ -3,8 +3,8 @@
 > **Yeni sürüm: [v82](../v82-poc-dilimlenmis/README.md).** v82'de parçalar PrusaSlicer'la dilimlendi. Dilimleyici yalnız tamburda bir köprü uyarısı verdi; tamburun tabladan uzak ucundaki duvarın altına pah eklenerek giderildi. Ayrıca bütün geçmeleri 37 dakikada denemek için bir deneme tablası eklendi. Öbür parçalar v81 ile aynı.
 
 Tarih: 15 Kasım 2026. Önceki: [v80](../v80-poc-baski-oncesi/README.md) (değiştirilmedi). CAD: [poc81.scad](poc81.scad).
-- Kontroller: [check_poc81.py](../../scripts/check_poc81.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc81.py](../../scripts/print_check_poc81.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc81.py](../../scripts/mechanical/check_poc81.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc81.py](../../scripts/mechanical/print_check_poc81.py) → [print-check.json](print-check.json)
 - Parça listesi: [REHBER-PoC-malzeme-listesi.xlsx](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx)
 
 ![v81 taban, arkadan: USB-C deliği, hoparlör ızgarası, güçlendirilmiş kayış kulağı](preview/1-base.png)

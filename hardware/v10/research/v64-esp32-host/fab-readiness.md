@@ -1,6 +1,6 @@
 # v64 ana kart — üretime hazırlık denetimi ve fiyat
 
-Tarih: 6 Kasım 2026. Kart: [rehber-v64-esp32-host.kicad_pcb](rehber-v64-esp32-host.kicad_pcb). Fiyat hesabı: [v64_fab_cost.py](../../../../scripts/v64_fab_cost.py) → [fab-cost.json](fab-cost.json).
+Tarih: 6 Kasım 2026. Kart: [rehber-v64-esp32-host.kicad_pcb](rehber-v64-esp32-host.kicad_pcb). Fiyat hesabı: [v64_fab_cost.py](../../../../scripts/hardware/v64_fab_cost.py) → [fab-cost.json](fab-cost.json).
 
 ## Sonuç: kart şu hâliyle üretime gönderilemez
 

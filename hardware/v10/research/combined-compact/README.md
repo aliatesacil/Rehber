@@ -34,10 +34,10 @@ Kontrolde bütün pin-net eşleşmeleri, 841 padin sınır kutusu köşeleri, DT
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --compact-camera-charge --trials 80
-python3 scripts/check_v11_joint.py --compact-camera-charge
-python3 scripts/preview_v11_joint.py --compact-camera-charge
-python3 scripts/summarize_v11_combined.py
+python3 scripts/hardware/pack_v11_joint.py --compact-camera-charge --trials 80
+python3 scripts/hardware/check_v11_joint.py --compact-camera-charge
+python3 scripts/hardware/preview_v11_joint.py --compact-camera-charge
+python3 scripts/hardware/summarize_v11_combined.py
 ```
 
 SVG kaynak çıktıdır; PNG önizleme SVG'den rasterleştirilir. Önceki küçük eSIM/RF/direnç ve başlangıç modellerinin tekrar okuma kontrolleri de geçti. Bu kontroller üretim DRC'si veya kasa uyumu testinin yerine geçmez.

@@ -1,6 +1,6 @@
 # v71 — PoC prototipi 3.000 TL sınırında
 
-Tarih: 6 Kasım 2026. Hesap: [v71_poc_budget.py](../../../../scripts/v71_poc_budget.py) → [budget.json](budget.json). Kasa: [mechanical/v71-poc-3000](../../../../mechanical/v71-poc-3000/README.md).
+Tarih: 6 Kasım 2026. Hesap: [v71_poc_budget.py](../../../../scripts/hardware/v71_poc_budget.py) → [budget.json](budget.json). Kasa: [mechanical/v71-poc-3000](../../../../mechanical/v71-poc-3000/README.md).
 
 **Sınır:** PoC prototipinin tamamı, bütün parçalarla ve KDV dahil, en çok 3.000 TL.
 

@@ -29,7 +29,7 @@ Etkin yönlendirme, GPS, modem, başka ses veya kamera işi sırasında reddedil
 
 ## Üretim ve test
 
-`read-notices/texts.json` metinlerin kaynağıdır. `python3 scripts/build_v10_read_notices.py --generate`, yerel eSpeak NG Türkçe sesi ve FFmpeg ile MP3 üretir. Araç yolu `REHBER_ESPEAK` ve `REHBER_FFMPEG` ile seçilebilir. Normal build komutu sesleri yeniden sentezlemez; manifest hash'leri ve MPEG2 Layer III / 16 kHz / 32 kbit/s / mono çerçevelerini denetleyip header'a gömer.
+`read-notices/texts.json` metinlerin kaynağıdır. `python3 scripts/firmware/build_v10_read_notices.py --generate`, yerel eSpeak NG Türkçe sesi ve FFmpeg ile MP3 üretir. Araç yolu `REHBER_ESPEAK` ve `REHBER_FFMPEG` ile seçilebilir. Normal build komutu sesleri yeniden sentezlemez; manifest hash'leri ve MPEG2 Layer III / 16 kHz / 32 kbit/s / mono çerçevelerini denetleyip header'a gömer.
 
 On kayıt toplam **212.256 bayt**, süreleri **4,21–6,80 saniye**. Yeni bir MP3 çözümleyicisi veya ikinci PCM tamponu ayrılmaz; mevcut oynatıcı sırayla paylaşılır. Esas ilave bellek flash'taki kayıtlardır. Kaynak kodunda yerel ayar token'ı veya görüntü bulunmaz.
 

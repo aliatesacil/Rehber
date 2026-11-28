@@ -1,6 +1,6 @@
 # v62 — Bileklik başına 10.000 TL'nin altı, özellik kaybı olmadan
 
-Tarih: 2 Kasım 2026. Hesap: [v62_cost_down.py](../../../../scripts/v62_cost_down.py) → [cost-down.json](cost-down.json). Kur: 49,94 TL/$.
+Tarih: 2 Kasım 2026. Hesap: [v62_cost_down.py](../../../../scripts/hardware/v62_cost_down.py) → [cost-down.json](cost-down.json). Kur: 49,94 TL/$.
 
 **Bu bir tahmin modelidir.** Satın alma veya fiziksel test yapılmadı. Kalemlerin küçük bir kısmı distribütör fiyatı (nRF9151, MAX30101, TMC2300, STM32U575 benzeri), geri kalanı tahmin.
 
@@ -50,7 +50,7 @@ Teknisyen işçiliği saati 9,5 $ ile dahildir.
 
 ## Tek bileklik (yalnız 1 adet) 10.000 TL'nin altında
 
-Hesap: [v62_single_unit.py](../../../../scripts/v62_single_unit.py) → [single-unit.json](single-unit.json).
+Hesap: [v62_single_unit.py](../../../../scripts/hardware/v62_single_unit.py) → [single-unit.json](single-unit.json).
 
 **Yukarıdaki parti tablosuna ek değişiklikler:**
 - **Ana işlemci STM32U575 yerine ESP32-S3FH4R2.** Bu çipte kamera arayüzü, JPEG için 2 MB PSRAM, I2S, BLE ve WiFi var. Projenin ESP32-S3 yazılımı hazır, host testleri geçiyor:

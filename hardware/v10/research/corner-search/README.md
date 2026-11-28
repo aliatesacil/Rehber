@@ -8,9 +8,9 @@ Arama dört köşeyi değerlendirir, yalnız üst yüze ayrılmış parçaları 
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --search-corners --trials 160
-python3 scripts/check_v11_joint.py --search-corners
-python3 scripts/check_v11_assembly_clearance.py --search-corners
-python3 scripts/compare_v11_corner_search.py
-python3 scripts/preview_v11_joint.py --search-corners
+python3 scripts/hardware/pack_v11_joint.py --search-corners --trials 160
+python3 scripts/hardware/check_v11_joint.py --search-corners
+python3 scripts/hardware/check_v11_assembly_clearance.py --search-corners
+python3 scripts/hardware/compare_v11_corner_search.py
+python3 scripts/hardware/preview_v11_joint.py --search-corners
 ```

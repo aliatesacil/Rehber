@@ -36,11 +36,11 @@ Proje kökünde, yerel KiCad ortamı kuruluysa:
 
 ```bash
 source scripts/env.sh
-python3 scripts/build_v11_compact_rf.py
-python3 scripts/pack_v11_joint.py --compact-rf --trials 80
-python3 scripts/check_v11_joint.py --compact-rf
-python3 scripts/check_v11_compact_rf.py
-python3 scripts/preview_v11_joint.py --compact-rf
+python3 scripts/hardware/build_v11_compact_rf.py
+python3 scripts/hardware/pack_v11_joint.py --compact-rf --trials 80
+python3 scripts/hardware/check_v11_joint.py --compact-rf
+python3 scripts/hardware/check_v11_compact_rf.py
+python3 scripts/hardware/preview_v11_joint.py --compact-rf
 ```
 
 Kaynak PDF'ler dağıtım paketine eklenmez. Üreteç mevcut kaynak manifestindeki SHA256 kayıtlarıyla çevrimdışı çalışabilir; bu işlem PDF'yi yeniden doğruladığını iddia etmez. İlk kaynak denetiminde URL'den indirilen PDF ve hash kaydı birlikte kontrol edilmelidir.

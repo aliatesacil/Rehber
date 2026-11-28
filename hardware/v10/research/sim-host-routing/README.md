@@ -20,7 +20,7 @@ Kamera hareket yasağı korunarak gerçek dolgu hesabı yapıldığında çizilm
 
 `attempts/` altındaki yerel yol aramaları ve ilk native denetimde reddedilen aday korunur. İlk aday 401 toplam ihlal, yeni besleme kısa devreleri/kenar sorunları içerir; kullanılmamalıdır. Bu geçmiş denemelerin bütün ara betik sürümleri korunmadı; tarihsel dosyalar için yeniden üretilebilirlik iddiası yoktur.
 
-`scripts/attempt_sim_host_routing.py` son denemenin ayrı betiğidir; varsayılan sırada ESIM_CLK için yerel `NO_PATH` ile durur. Bu, genel olarak çözüm olmadığı anlamına gelmez. Betik inceleme PCB'sini güncellemez. Yeni eSIM yolları, HDI katman yapısı, mikrovia/lap lehimi ve dönüş yolları **kabul edilmedi**.
+`scripts/hardware/attempt_sim_host_routing.py` son denemenin ayrı betiğidir; varsayılan sırada ESIM_CLK için yerel `NO_PATH` ile durur. Bu, genel olarak çözüm olmadığı anlamına gelmez. Betik inceleme PCB'sini güncellemez. Yeni eSIM yolları, HDI katman yapısı, mikrovia/lap lehimi ve dönüş yolları **kabul edilmedi**.
 
 ## Koşullu düşük profil parça araştırması
 

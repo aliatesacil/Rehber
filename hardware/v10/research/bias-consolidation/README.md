@@ -29,9 +29,9 @@ Yeniden oluşturma ve denetim:
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_bias_consolidation.py
+python3 scripts/hardware/build_v11_bias_consolidation.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/bias-consolidation/candidate.net.xml hardware/v10/research/bias-consolidation/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/bias-consolidation/reports/erc.json hardware/v10/research/bias-consolidation/rehber-pico1.kicad_sch
-python3 scripts/check_v11_bias_consolidation.py
-python3 scripts/screen_v11_gate_bias.py
+python3 scripts/hardware/check_v11_bias_consolidation.py
+python3 scripts/hardware/screen_v11_gate_bias.py
 ```

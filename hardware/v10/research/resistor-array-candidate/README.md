@@ -39,4 +39,4 @@ Native avlu dış sınırı 2,00 × 1,40 mm; yerleşim aramasında önceki parç
 
 47 × 41 × 9,85 mm tam sığma, ≤60 g ölçülmüş toplam kütle, uzun pil ömrü, anten/RF, kamera modülü/soketi, aktif operatör eSIM profili ve Türkiye IMEI uygunluğu halen doğrulanmış değildir. Şema denetiminin geçmesi, üretime hazır kart anlamına gelmez.
 
-Yeniden denetlemek için proje kökünde `source scripts/env.sh` ardından `python3 scripts/check_v11_resistor_arrays.py` çalıştırılır. `scripts/build_v11_resistor_arrays.py` native adayı kurar; `scripts/solve_v11_resistor_arrays.py` OR-Tools ortamı gerektirir. Kaynak veri sayfalarının indirme özetleri ve görsel inceleme sayfaları `sources/` ve `electrical-screen.json` içindedir.
+Yeniden denetlemek için proje kökünde `source scripts/env.sh` ardından `python3 scripts/hardware/check_v11_resistor_arrays.py` çalıştırılır. `scripts/hardware/build_v11_resistor_arrays.py` native adayı kurar; `scripts/hardware/solve_v11_resistor_arrays.py` OR-Tools ortamı gerektirir. Kaynak veri sayfalarının indirme özetleri ve görsel inceleme sayfaları `sources/` ve `electrical-screen.json` içindedir.

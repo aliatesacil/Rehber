@@ -21,9 +21,9 @@ Gerçek uygulama C kaynaklarına bağlı host testlerinde **6 saat/hata + 13 ba�
 Derleme komutları, kaynaklar pakette mevcutken:
 
 ```
-python3 scripts/prepare_v11_u575_baseline_pins.py
-python3 scripts/build_v11_u575_baseline.py
-python3 scripts/check_v11_u575_baseline.py
+python3 scripts/hardware/prepare_v11_u575_baseline_pins.py
+python3 scripts/firmware/build_v11_u575_baseline.py
+python3 scripts/tests/check_v11_u575_baseline.py
 ```
 
 Derleyici `/tmp/rehber-stm32-arm/bin/` yolunda beklenir. Resmi [Arm öğrenme sayfasındaki](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/mlek/build/) 13.3.Rel1 Linux x86_64 arm-none-eabi arşivi buraya ilk dizin çıkarılarak açılır; indirilen arşivin SHA256 değeri `target-build-check.json` içinde kayıtlıdır. Sistem paketi kurulmadı. `fetch_v11_u575_sdk.py` aynı sabit ST commit'lerini geri yükler; paket içindeki kaynaklar için tekrar indirme gerekmez.

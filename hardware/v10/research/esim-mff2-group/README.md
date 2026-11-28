@@ -33,12 +33,12 @@ Toplam **10 çözücü çalışması terminal durumda**: dört `UNKNOWN`, altı 
 
 ```bash
 source scripts/env.sh
-python3 scripts/prepare_v11_mff2_group.py
-python3 scripts/check_v11_mff2_group.py
-python3 scripts/seed_v11_mff2_group.py
-python3 scripts/screen_v11_mff2_pockets.py
-python3 scripts/seed_v11_mff2_rehome.py --steps 8
-python3 scripts/check_v11_mff2_seeds.py
+python3 scripts/hardware/prepare_v11_mff2_group.py
+python3 scripts/hardware/check_v11_mff2_group.py
+python3 scripts/hardware/seed_v11_mff2_group.py
+python3 scripts/hardware/screen_v11_mff2_pockets.py
+python3 scripts/hardware/seed_v11_mff2_rehome.py --steps 8
+python3 scripts/hardware/check_v11_mff2_seeds.py
 ```
 
 OR-Tools 9.14.6206 kullanan `solve_v11_power_groups.py` komutlarının süre, ızgara, başlangıç ve sabit konum hash'leri sonuçlarda kayıtlıdır. Yeni geçerli çözüm bulunursa PICO apply/check/preview betikleri `--review-folder esim-mff2-group` ile kullanılabilir. Şimdiki sonuç dosyaları uygulama için uygun değildir.

@@ -43,8 +43,8 @@ Tam358 parça sığma, hareketli kamera bağlantısı,60 g, kapak kuvveti/tutma/
 
 ## Tekrar üretme
 
-1. `python3 scripts/build_u575_serial_camera.py`
-2. `python3 scripts/test_u575_serial_camera.py`
-3. `python3 scripts/check_u575_serial_camera_native.py`
+1. `python3 scripts/firmware/build_u575_serial_camera.py`
+2. `python3 scripts/tests/test_u575_serial_camera.py`
+3. `python3 scripts/hardware/check_u575_serial_camera_native.py`
 
 Bu komutlar çalışma alanında yeni inceleme henüz freeze edilmeden çalışır. `release/rehber-stm32-seri-kamera-uart-hedefi-inceleme.zip` teslimi sabit kaynaklar, rapor, firmware çıktıları ve lisanslarıyla sabitlenmiş ST SDK kaynaklarını içerir. Harici Python3/g++/pthread ve `/tmp/rehber-stm32-arm/bin` araç zinciri gerekir; toolchain dahil değildir. İzole tekrar için manifest yalnız çıkarılmış geçici kopyada kaldırılır. Paket denetimi tam native build+host test+ELF denetimini tekrarlar; BIN ve native/test raporları eşleşir. Mutlak debug/MAP yolları nedeniyle ELF/MAP hash'lerinin izole kökte aynı olduğu iddia edilmez.

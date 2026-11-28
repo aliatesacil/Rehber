@@ -18,4 +18,4 @@ Cortex-M33 ARM hedefi **117980 bayt** binary olarak derlendi. Native kontrolde E
 
 LED devre adayı: [KiCad ve elektriksel açıklar](../wrist-vitals/led-power-pin-draft/README.md). Ana 310 parçalı PCB değişmedi. Sağlık optiği/algoritma/sürücü, LED açılış akımı ve transient, LTE ile eşzamanlı akım, ısı/RF, tüm parçaların gövdeye sığması, gerçek ağırlık/pil süresi, ergonomi/sıkışma/dayanıklılık açık. 47 × 41 × 9,85 mm / kordon-toka dahil ≤60 g hedefi korunur; 57,4 g mekanik bütçe sağlık donanımını içermez.
 
-Yeniden üretim: proje çalışma alanında `python3 scripts/test_u575_shared_pre.py`, `python3 scripts/build_u575_shared_pre.py`, ardından `python3 scripts/check_u575_shared_pre_native.py`. Derleme mevcut sabitlenmiş SDK girdileri ve ARM toolchain'i kullanır; inceleme ZIP'i tüm SDK'yı içermez.
+Yeniden üretim: proje çalışma alanında `python3 scripts/tests/test_u575_shared_pre.py`, `python3 scripts/hardware/build_u575_shared_pre.py`, ardından `python3 scripts/hardware/check_u575_shared_pre_native.py`. Derleme mevcut sabitlenmiş SDK girdileri ve ARM toolchain'i kullanır; inceleme ZIP'i tüm SDK'yı içermez.

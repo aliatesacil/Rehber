@@ -48,8 +48,8 @@ python3 tests/placement/fixed_union_oracle.py
 python3 tests/placement/face_encoding_regression.py --compact --fixed-intervals
 python3 tests/placement/neighborhood_oracle.py --compact --fixed-intervals
 python3 tests/placement/symmetry_oracle.py --compact --fixed-intervals
-python3 scripts/solve_v11_compact_intervals.py --seconds 180
-python3 scripts/solve_v11_compact_intervals.py --seconds 180 --fixed-intervals
+python3 scripts/hardware/solve_v11_compact_intervals.py --seconds 180
+python3 scripts/hardware/solve_v11_compact_intervals.py --seconds 180 --fixed-intervals
 ```
 
 Üretilebilirlik, çalışan fiziksel bileklik ve 60 g doğrulaması iddia edilmez. Değişmeyen firmware ve Android APK önceki derlemelerdir; bu turda yazılım işlevi eklenmedi.

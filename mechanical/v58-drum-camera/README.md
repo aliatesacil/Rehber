@@ -41,14 +41,14 @@ Not: Önceki önizlemelerde görünen dörtlü delik grupları hoparlör değil,
 
 ## Kontroller
 
-[check_drum_camera_v58.py](../../scripts/check_drum_camera_v58.py) → [check.json](../../hardware/v10/research/drum-camera-v58/check.json). **14/14:**
+[check_drum_camera_v58.py](../../scripts/hardware/check_drum_camera_v58.py) → [check.json](../../hardware/v10/research/drum-camera-v58/check.json). **14/14:**
 - Tambur −45…+45° boyunca iç gövdelere, kasaya ve ana kart düzlemine çarpmıyor.
 - Kamera zarfı tamburun içinde kalıyor.
 - Görüş gereksinimi açık: ±45°'de ±15°, ±30°'de ±25°, 0°'da ±30°. Kasa bu konilere göre V-oluk şeklinde açıldı.
 - Güç kartı, tuş iticileri, tuş tabakası, hoparlör kanalı ve vent temiz; basılı tuşlar kasaya değmiyor.
 - Silecekler tambura yalnız yüzeyden değiyor (gerçekte 0,1 mm sıkılık verilecek).
 
-Güç kartı ([planlayıcı](../../scripts/plan_power_card_v58.py)): 30 güç parçası + 2 anahtar, **32/32 OPTIMAL**. v54'ün anahtarlama blokları iç düzenini koruyarak +21 mm kaydırıldı.
+Güç kartı ([planlayıcı](../../scripts/hardware/plan_power_card_v58.py)): 30 güç parçası + 2 anahtar, **32/32 OPTIMAL**. v54'ün anahtarlama blokları iç düzenini koruyarak +21 mm kaydırıldı.
 
 ## Kamera modülü
 

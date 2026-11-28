@@ -38,13 +38,13 @@ Yakınlık hesabı iki yüzün XY izdüşümüdür. Via ve toprak dönüşü, be
 
 ```sh
 source scripts/env.sh
-python3 scripts/prepare_v11_ldo_packing.py --lte-bypass
-python3 scripts/pack_v11_joint.py --lte-bypass --trials 512
-python3 scripts/check_v11_joint.py --lte-bypass
-python3 scripts/check_v11_camera_cells.py --lte-bypass
-python3 scripts/check_v11_lte_bypass.py
-python3 scripts/preview_v11_joint.py --lte-bypass
-python3 scripts/preview_v11_lte_bypass.py
+python3 scripts/hardware/prepare_v11_ldo_packing.py --lte-bypass
+python3 scripts/hardware/pack_v11_joint.py --lte-bypass --trials 512
+python3 scripts/hardware/check_v11_joint.py --lte-bypass
+python3 scripts/hardware/check_v11_camera_cells.py --lte-bypass
+python3 scripts/hardware/check_v11_lte_bypass.py
+python3 scripts/hardware/preview_v11_joint.py --lte-bypass
+python3 scripts/hardware/preview_v11_lte_bypass.py
 ```
 
 Proje ve kütüphane ayarları komşu `camera-ldo-packing/joint-placement` çalışmasıyla aynı göreli dizin yapısını kullanır. Paket açıldığında bu kardeş dizinleri birlikte tutun.
@@ -52,13 +52,13 @@ Proje ve kütüphane ayarları komşu `camera-ldo-packing/joint-placement` çal�
 İsteğe bağlı ikinci adımda sabit koşulları koruyarak kalan R/C parçaları için süre sınırlı CP-SAT araması yapılabilir:
 
 ```sh
-python3 scripts/prepare_v11_passive_solver.py --lte-bypass
+python3 scripts/hardware/prepare_v11_passive_solver.py --lte-bypass
 # OR-Tools 9.14.6206 kurulmuş ayrı Python ortamıyla:
-python scripts/solve_v11_passives.py hardware/v10/research/lte-bypass-packing/cp-sat/problem.json --seconds 120
+python scripts/common/solve_v11_passives.py hardware/v10/research/lte-bypass-packing/cp-sat/problem.json --seconds 120
 # Tekrar KiCad Python ortamıyla:
-python3 scripts/apply_v11_passive_solver.py --lte-bypass
+python3 scripts/hardware/apply_v11_passive_solver.py --lte-bypass
 # İyileştirme uygulandıysa ayrıca:
-python3 scripts/check_v11_ldo_packing.py --lte-bypass
+python3 scripts/hardware/check_v11_ldo_packing.py --lte-bypass
 ```
 
 Yalnız daha çok R/C yerleşen doğrulanmış çözüm uygulanır; önceki dosyalar `cp-sat/baseline` altında korunur. Sonrasında yukarıdaki üç yerleşim kontrolü tekrarlanmalıdır. Çözücü durumunun FEASIBLE olması en iyi çözümün bulunduğunu göstermez. Bütün parçaların yerleşmesi bile tek başına tam yönlendirme veya kasa uyumu onayı değildir.

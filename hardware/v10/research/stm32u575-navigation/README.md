@@ -29,10 +29,10 @@ ASan/UBSan ile bilgisayarda gerçek kaynak testleri:
 Yeniden üretim, derleyici ve korunmuş SDK hazırken:
 
 ```
-python3 scripts/build_v11_u575_navigation.py
-python3 scripts/check_v11_u575_navigation_pins.py
-python3 scripts/check_v11_u575_motor_registers.py
-python3 scripts/check_v11_u575_navigation.py
+python3 scripts/firmware/build_v11_u575_navigation.py
+python3 scripts/firmware/check_v11_u575_navigation_pins.py
+python3 scripts/hardware/check_v11_u575_motor_registers.py
+python3 scripts/tests/check_v11_u575_navigation.py
 ```
 
 Derleyici/SDK yolları [ilk ARM aşamasında](../stm32u575-firmware-baseline/README.md) açıklanır. Önceki STM32 modem/GPS, ESP32/Nordic ve Android kaynak/ikili/testleri değişmeden korunur.

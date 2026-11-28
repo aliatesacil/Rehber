@@ -12,13 +12,13 @@ Kart üzerindeki M501/M502 alanları motor gövdesi değil, iki kablo lehim pedi
 **Bu, tamamlanmış kablo bağlantısı değildir.** Sol açıklığın içinde pil dönüş alanını sınırlar. Kablo yolları, kordonun kasaya tespiti, çekme yükünün lehimden alınması, esneme ömrü ve conta/kapama ayrıca tasarlanmalıdır. Açıklıkların kablo toleranslarını karşıladığı veya sızdırmaz olduğu iddia edilmez. Sonraki [PCB bağlantı konumu incelemesi](../../../hardware/v10/research/motor-egress/README.md) pedleri ilgili kenarlara taşır; açıklıkların ölçüsünü değiştirmez.
 
 ```bash
-python3 scripts/build_v11_mechanical.py
-source scripts/mechanical_env.sh
+python3 scripts/mechanical/build_v11_mechanical.py
+source scripts/mechanical/mechanical_env.sh
 openscad -o mechanical/v11/stl/base.stl -D 'part="base"' mechanical/v11/rehber_mini.scad
 # numpy ve trimesh içeren Python ortamında:
-python3 scripts/check_v11_motor_passages.py
-python3 scripts/check_v11.py
-python3 scripts/preview_v11_motor_passages.py
+python3 scripts/hardware/check_v11_motor_passages.py
+python3 scripts/mechanical/check_v11.py
+python3 scripts/mechanical/preview_v11_motor_passages.py
 ```
 
 Önceki taban STL'si karşılaştırma kaydıdır; üretim dosyası olarak kullanılmamalıdır. Fiziksel numune testi yapılmadı.

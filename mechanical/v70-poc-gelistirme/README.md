@@ -1,6 +1,6 @@
 # v70 — Yazılım geliştirme için PoC kasası
 
-Tarih: 6 Kasım 2026. Önceki: [v69](../v69-poc-gercekci/README.md) (değiştirilmedi). CAD: [poc70.scad](poc70.scad). Kontrol: [check_poc70.py](../../scripts/check_poc70.py) → [check.json](check.json).
+Tarih: 6 Kasım 2026. Önceki: [v69](../v69-poc-gercekci/README.md) (değiştirilmedi). CAD: [poc70.scad](poc70.scad). Kontrol: [check_poc70.py](../../scripts/mechanical/check_poc70.py) → [check.json](check.json).
 
 ![v70](preview/rehber-v70-poc-dev.png)
 
@@ -76,7 +76,7 @@ Hepsi düzeltildi.
 
 ## Hâlâ ölçülmesi gerekenler
 
-Bunlar **(est)** olarak işaretli; kart gelince ölç ve `python3 scripts/check_poc70.py` ile yeniden kontrol et:
+Bunlar **(est)** olarak işaretli; kart gelince ölç ve `python3 scripts/mechanical/check_poc70.py` ile yeniden kontrol et:
 - **ESP32-S3 CAM kartı:** kalınlığı (6 mm kabul edildi), USB-C'nin yüksekliği, alt yüzde raylara denk gelen parça var mı.
 - **BOOT/RESET tuşlarının yeri:** Geliştirme kapağında zaten açıkta. Kapalı kapakta bu tuşlara iğne deliği gerekirse yeri kart gelince eklenecek.
 - **Servo mili, kamera başlığı, 15 mm hoparlör, SK12D07 anahtarı.**

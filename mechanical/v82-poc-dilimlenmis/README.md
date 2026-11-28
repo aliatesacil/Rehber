@@ -1,9 +1,9 @@
 # v82 rev8 — PoC kasası ve ilk baskı kontrolleri
 
 Tarih: 26 Kasım 2026. Önceki: [v81](../v81-poc-baski-sonrasi/README.md) (değiştirilmedi). CAD: [poc82.scad](poc82.scad).
-- Dilimleme denetimi: [slice_check_poc82.py](../../scripts/slice_check_poc82.py) → [slice-check.json](slice-check.json); ayarlar [REHBER-PETG-0.4mm.ini](REHBER-PETG-0.4mm.ini)
-- Kontroller: [check_poc82.py](../../scripts/check_poc82.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc82.py](../../scripts/print_check_poc82.py) → [print-check.json](print-check.json)
+- Dilimleme denetimi: [slice_check_poc82.py](../../scripts/mechanical/slice_check_poc82.py) → [slice-check.json](slice-check.json); ayarlar [REHBER-PETG-0.4mm.ini](REHBER-PETG-0.4mm.ini)
+- Kontroller: [check_poc82.py](../../scripts/mechanical/check_poc82.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc82.py](../../scripts/mechanical/print_check_poc82.py) → [print-check.json](print-check.json)
 - [Alınacaklar (Excel)](../../hardware/v10/research/v74-poc-malzeme/PoC-Alinacaklar.xlsx) · [Tam malzeme ve montaj listesi](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx) · [Montaj PDF](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.pdf)
 
 ![Deneme tablası: kapak delikleri, vida direği, mil yuvası ve mil, pim ve raf deliği, kayış kulağı, Micro-USB deliği, tuş başlıkları, tuş plakası](preview/1-fit-test.png)
@@ -38,7 +38,7 @@ Debian'ın deposundaki **PrusaSlicer 2.9.2** indirildi; sisteme kurulmadan `/tmp
 
 ### Düzeltilen denetim bulguları (`v82 rev2`–`rev5`)
 (rev6'da değişen: 4. maddedeki 2 katlı FFC ve kilitli `2 × 5` demet yukarıdaki rev6 ile kaldırıldı.)
-1. **GPS rafı kiralitesi ([poc82.scad](poc82.scad)):** `mirror([0,0,1])` yerine doğru katı 180° X dönüşü (`rotate([180,0,0])`, `det = +1`) konuldu; [print_check_poc82.py](../../scripts/print_check_poc82.py) hem `poc82-deck.stl` hem `poc82-build-plate.stl` içindeki üç ayağın ters dönüşümle `0,0 mm` hatayla montaj konumuna oturduğunu doğruluyor.
+1. **GPS rafı kiralitesi ([poc82.scad](poc82.scad)):** `mirror([0,0,1])` yerine doğru katı 180° X dönüşü (`rotate([180,0,0])`, `det = +1`) konuldu; [print_check_poc82.py](../../scripts/mechanical/print_check_poc82.py) hem `poc82-deck.stl` hem `poc82-build-plate.stl` içindeki üç ayağın ters dönüşümle `0,0 mm` hatayla montaj konumuna oturduğunu doğruluyor.
 2. **Pil anahtarı kolu montajı:** `sw()` artık `IC206` sürgülü kolunu (`4,6 mm`) da modelliyor ve `sweep_n(4)` yuvanın `5 mm` solundan indirip sağ duvardaki yarığa `+X` yönünde kaydırma hareketini (`0,0 mm³` çakışma) denetliyor.
 3. **Kamera şerit kablo yarığı:** `DEND_BED = DEND_FAR = 0,8 mm` ile `13,30 mm` yarık `12,50 mm` kablo ucunu her iki kenarda **±0,40 mm** simetrik boşlukla karşılıyor; `probe 3`, `probe 36` (`±0,35 mm` yanal kayma) ve `probe 37` (`−45°..+45°` hareketli kablo) temiz geçiyor.
 4. **SG90 `23,1 mm`, `Adafruit 4524` taşıyıcı ayağı (`poc82-adasup.stl`), `2. 470 µF` (`BST_CAP`) & `v82 rev5` üretim denetim düzeltmeleri:**
@@ -47,7 +47,7 @@ Debian'ın deposundaki **PrusaSlicer 2.9.2** indirildi; sisteme kurulmadan `/tmp
    - **Kilitli `2 × 5` kart demeti (`CONN_S = [12,7, 15,4, 5,1]`):** Önceki `11 mm` pin ekseni `15,4 mm`'ye çıkarıldı (`15 mm` erkek `10,5 mm`'ye, dişi bacaklar `2,0 mm`'ye kesilerek eşleşmiş boy `14,5–15,0 mm`), Pin 2 kesik/tıkalı mekanik ters-takma kilidi ve 1–10 numaralı pin dizilimi BOM'a işlendi; `SLOT_A`, `GD_SLOT` ve `GD_LEG 2` (`[38,3, 55,5]`, Pillar 4 üstü) buna göre hizalandı.
    - **Tam ana-ağ kablo erişimi (`WCHG`, `WADS`, `WCAP`) & `TP4056` sırası:** `TP4056`, `ADS1115` ve `BST_CAP` modülleri `TERMS` listesine ve `main` kablo ağına (`gap = 0,10 mm ≤ 0,60 mm`) dahil edildi; yerel `WSP`/`WSP2` dışındaki tüm parçalar yalnız ana ağ üzerinden denetlendi. `TP4056 R_PROG` değişikliği (`10 kΩ ≈ 125 mA` güvenli varsayılan / hücre izniyle `4,7 kΩ`) ve şarj akımı doğrulaması ilk pilli USB testinden **önceye** alındı.
    - **M2 kılavuz deliği (`8,5 mm`) & çıkış kodları:** `PILOT = [1,7, 8,5]` ile `1,6 mm` kapak takılıyken `2,1 mm` alt pay (kapaksız bile `0,5 mm`) bırakıldı ve `Montaj 1` kapak/kupon üzerinden diş açmaya güncellendi; `check_poc82.py`, `print_check_poc82.py` ve `slice_check_poc82.py` artık başarısızlıkta sıfırdan farklı çıkış kodu (`1`) verir.
-5. **200 × 200 mm tabla ve etek taşması:** `poc82-build-plate.stl` yerleşimi **158,1 × 153,0 mm**'ye (`11` parça, min. aralık `6,4 mm`) sığdırıldı ve `REHBER-PETG-0.4mm.ini` içinde `elefant_foot_compensation = 0.1` ayarlandı; [slice_check_poc82.py](../../scripts/slice_check_poc82.py) `200 × 200 mm` tablada `6 mm` etek dahil G-code sınırlarını **`X: 14,77–185,23 mm`**, **`Y: 17,32–182,67 mm`** (`6 sa 22 dk`, `51,8 g`, 0 uyarı) olarak doğruladı.
+5. **200 × 200 mm tabla ve etek taşması:** `poc82-build-plate.stl` yerleşimi **158,1 × 153,0 mm**'ye (`11` parça, min. aralık `6,4 mm`) sığdırıldı ve `REHBER-PETG-0.4mm.ini` içinde `elefant_foot_compensation = 0.1` ayarlandı; [slice_check_poc82.py](../../scripts/mechanical/slice_check_poc82.py) `200 × 200 mm` tablada `6 mm` etek dahil G-code sınırlarını **`X: 14,77–185,23 mm`**, **`Y: 17,32–182,67 mm`** (`6 sa 22 dk`, `51,8 g`, 0 uyarı) olarak doğruladı.
 
 ## Rev8 baskı süreleri
 

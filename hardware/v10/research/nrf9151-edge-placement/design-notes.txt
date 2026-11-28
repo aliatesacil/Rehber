@@ -70,7 +70,7 @@ Yazılım bu yerleşim adımında değiştirilmedi:
 Tekrar üretme:
   scripts/env.sh ile KiCad ortamını yükle. KiCad 9.0.2, OpenSCAD 2021.01,
   Python 3.13.5 ve OR-Tools 9.14.6206 kullanıldı. Yerel araç önbelleği
-  varsa scripts/restore_v11_cad_tools.py /tmp CAD çalışma ortamını
+  varsa scripts/common/restore_v11_cad_tools.py /tmp CAD çalışma ortamını
   yeniden kurar. Önbellek/SDK paketlere dahil edilmez; --download ağ
   erişimi gerektirir ve o günkü Debian paket sürümlerini alır.
   test: tests/placement/copper_edge_oracle.py,

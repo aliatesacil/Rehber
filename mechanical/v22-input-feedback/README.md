@@ -32,10 +32,10 @@ Servo demiri ve v21 soğuk işlenmiş 11R51 çelik yay/çerçeve gerçek manyeti
 Proje kökünden, NumPy/trimesh/CairoSVG bulunan Python ve OpenSCAD ile:
 
 ```sh
-.tools/placement-python/bin/python scripts/build_input_feedback_fit.py
-.tools/placement-python/bin/python scripts/check_input_feedback_fit.py
-.tools/placement-python/bin/python scripts/audit_input_feedback_fit.py
-.tools/placement-python/bin/python scripts/render_input_feedback_fit.py
+.tools/placement-python/bin/python scripts/hardware/build_input_feedback_fit.py
+.tools/placement-python/bin/python scripts/mechanical/check_input_feedback_fit.py
+.tools/placement-python/bin/python scripts/hardware/audit_input_feedback_fit.py
+.tools/placement-python/bin/python scripts/mechanical/render_input_feedback_fit.py
 ```
 
 Betikler bu çalışma alanındaki `/tmp/rehber-build-tools/kicad` çalışma zamanını kullanır. Dondurulmuş inceleme klasöründe yeniden üretim için paketi ayrı bir dizine çıkarın ve o kopyadaki inceleme manifestini kaldırın; asıl dondurulmuş kaynakları değiştirmeyin. `angle=0..45` nominal bağlı hareketi, `drive_x=30.5..39.5` bağımsız giriş konumunu seçer. Kapak açıkken kamera kapalı gövde zarfını aşar.

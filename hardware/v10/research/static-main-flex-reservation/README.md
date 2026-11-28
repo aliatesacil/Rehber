@@ -43,8 +43,8 @@ Kaynak v49 KiCad, sağlık sensörleri, kasa ve menteşe desteği değiştirilme
 Tekrar çalıştırma:
 
 ```sh
-/tmp/rehber-python scripts/screen_static_main_flex_v52.py
-/tmp/rehber-python scripts/render_static_main_flex_v52.py
+/tmp/rehber-python scripts/hardware/screen_static_main_flex_v52.py
+/tmp/rehber-python scripts/hardware/render_static_main_flex_v52.py
 ```
 
 CAD: [static_main_flex.scad](../../../../mechanical/v48-static-main-flex-reservation/static_main_flex.scad). Goal aktif; ürün tamamlanmadı.

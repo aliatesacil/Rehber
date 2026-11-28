@@ -1,6 +1,6 @@
 # v67 — 10.000 TL bütçeyle en iyi tam sürüm
 
-Tarih: 5 Kasım 2026. Hesap: [v67_budget_10k.py](../../../../scripts/v67_budget_10k.py) → [budget-10k.json](budget-10k.json). Kur 49,94 TL/$.
+Tarih: 5 Kasım 2026. Hesap: [v67_budget_10k.py](../../../../scripts/hardware/v67_budget_10k.py) → [budget-10k.json](budget-10k.json). Kur 49,94 TL/$.
 
 **Bu bir tahmin modelidir.** Satın alma ve fiziksel test yapılmadı.
 

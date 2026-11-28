@@ -1,7 +1,7 @@
 // Discrete occupancy oracle for actual search projection; independent of its
 // rectangle-subtraction algorithm. Touching borders occupy no common cells.
 #define main anneal_application_main
-#include "../../scripts/anneal_v11_hard_clusters.cpp"
+#include "../../scripts/common/anneal_v11_hard_clusters.cpp"
 #undef main
 #include <set>
 #include <cassert>

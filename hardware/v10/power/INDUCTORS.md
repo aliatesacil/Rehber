@@ -16,8 +16,8 @@
 
 Footprint Fab sınırları nominal gövde yerine tolerans dahil azami gövdeyi temsil eder. Lehim kalınlığı ve montaj payı 1,2 mm gövde yüksekliğine ayrıca eklenmelidir. Kesin pasta/maske ve montaj prosesi onaylanmadı.
 
-`scripts/v10_power_limits.py` içindeki yeni hesaplar duyarlılık örnekleridir. L1 hesabı 5,25 V giriş, 3,3 V SYS, 1,35 MHz varsayımı ve %20 tolerans + %20 bias düşüşü kullanır. Harici giriş akım sınırından çıkarılan ortalama yük, geçici akımı veya OTG modunu sınırlayan bir garanti değildir; R5 şarj ARM hâlâ DNP'dir. L3'ün katalog akımı, TPS62840'ın 1,4 A azami belirtilen anahtar akım limitinden yüksektir; gecikme taşması ve sıcaklık etkisi doğrulanmadı. Modem hattının önceki düşük endüktans ve termal uyarıları korunur.
+`scripts/hardware/v10_power_limits.py` içindeki yeni hesaplar duyarlılık örnekleridir. L1 hesabı 5,25 V giriş, 3,3 V SYS, 1,35 MHz varsayımı ve %20 tolerans + %20 bias düşüşü kullanır. Harici giriş akım sınırından çıkarılan ortalama yük, geçici akımı veya OTG modunu sınırlayan bir garanti değildir; R5 şarj ARM hâlâ DNP'dir. L3'ün katalog akımı, TPS62840'ın 1,4 A azami belirtilen anahtar akım limitinden yüksektir; gecikme taşması ve sıcaklık etkisi doğrulanmadı. Modem hattının önceki düşük endüktans ve termal uyarıları korunur.
 
-`scripts/check_v10_inductors.py` üretici ölçü noktalarını, maksimum gövde rezervlerini, yasak alan ayarlarını ve altı pad-net bağlantısını kontrol eder. KiCad DRC, L3 yasak alanına kasıtlı eklenen deneme yolunu da reddetti; deneme yalnız geçici kartta yapıldı. Tam PCB hâlâ yönlendirilmemiştir.
+`scripts/hardware/check_v10_inductors.py` üretici ölçü noktalarını, maksimum gövde rezervlerini, yasak alan ayarlarını ve altı pad-net bağlantısını kontrol eder. KiCad DRC, L3 yasak alanına kasıtlı eklenen deneme yolunu da reddetti; deneme yalnız geçici kartta yapıldı. Tam PCB hâlâ yönlendirilmemiştir.
 
 İncelenen PDF kimlikleri [inductor-sources.json](inductor-sources.json), hesaplar [power-limits.json](reports/power-limits.json), bağlantı kontrolü [inductor-connectivity.json](../electrical/reports/inductor-connectivity.json) içindedir.

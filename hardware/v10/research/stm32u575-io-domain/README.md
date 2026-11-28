@@ -35,8 +35,8 @@ SRAM3 için 384 KiB JPEG + 128 KiB rezerv yalnız bellek bütçesidir. Gerçek l
 [Kaynak durumu](sources/provenance.json), [üretici DS13737 Rev10 belgesinin yerel dağıtıcı kopyası](sources/st-ds13737-rev10-mirror.pdf), [OV3660 ön sürüm veri sayfası](sources/ov3660.pdf). ST indirme uçları HTTP/2 hatası/zaman aşımı verdi; dağıtıcı kopyasının üretici belge kodu, Rev10, 346 sayfa ve kullanılan tabloları resmî ST web kaydıyla karşılaştırıldı. Resmî PDF ile bayt bazında eşitlik doğrulanmadı. Görsel kontrol sayfaları kaynak klasöründe korunur.
 
 ```sh
-python3 scripts/screen_v11_stm32u575_domain.py
+python3 scripts/hardware/screen_v11_stm32u575_domain.py
 source scripts/env.sh
-.tools/placement-python/bin/python scripts/build_v11_stm32u575_reference.py
-.tools/placement-python/bin/python scripts/check_v11_stm32u575_reference.py
+.tools/placement-python/bin/python scripts/hardware/build_v11_stm32u575_reference.py
+.tools/placement-python/bin/python scripts/hardware/check_v11_stm32u575_reference.py
 ```

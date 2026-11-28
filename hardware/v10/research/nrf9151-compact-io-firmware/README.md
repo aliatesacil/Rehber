@@ -44,11 +44,11 @@ ayrıdır. **Yeni ESP32 hedef derlemesi UNAVAILABLE:** sabit Arduino ESP32
 testidir; yeni yüklenebilir ikili, fiziksel çalışma veya canlı OCR doğrulaması
 iddia edilmez. Önceki derlenmiş Nordic profili ve eski ESP32 ikilileri korunur.
 
-`python3 scripts/check_v11_compact_io_firmware.py --sdk /tmp/rehber-compact-io-sdk-headers`
+`python3 scripts/tests/check_v11_compact_io_firmware.py --sdk /tmp/rehber-compact-io-sdk-headers`
 testleri çalıştırır. Altı resmi Nordic dosyasının sabit v3.2.4 URL ve SHA256
 değerleri [sdk-headers.json](sdk-headers.json) içindedir; beş dosya önceki
 kanıtla birebir aynı SHA256 taşır. Bu altküme tam SDK veya Nordic hedef
-derlemesi değildir. `scripts/build_v11_compact_io_firmware.py` gerçek ESP32
+derlemesi değildir. `scripts/firmware/build_v11_compact_io_firmware.py` gerçek ESP32
 hedef derlemesi içindir; eksik platformda açık hata döndürür.
 
 Temel kaynaklar: [NXP PCAL6416A Rev7.1, tablolar 6 ve 9–29](https://www.nxp.com/docs/en/data-sheet/PCAL6416A.pdf),

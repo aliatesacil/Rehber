@@ -30,9 +30,9 @@ Yeniden üretim:
 
 ```sh
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --trials 80
-python3 scripts/check_v11_joint.py
-python3 scripts/preview_v11_joint.py
+python3 scripts/hardware/pack_v11_joint.py --trials 80
+python3 scripts/hardware/check_v11_joint.py
+python3 scripts/hardware/preview_v11_joint.py
 ```
 
 Arama MaxRects tarzı dikdörtgen bölme ve kısa kenara en iyi uyum sezgisidir; rastgele sıralamalar sabit seed ile tekrar üretilebilir. Küresel en iyi çözümü kanıtlamaz. Bağımsız tekrar okuma, elde edilen geometriyi ve netlerin korunmasını denetler; üretim DRC'si değildir.

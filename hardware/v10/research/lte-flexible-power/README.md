@@ -39,10 +39,10 @@ Ayrı bir geometrik kontrol, başlangıçtaki diğer 182 girdiyi sabit tutarak 4
 
 ## Yeniden üretim
 
-1. KiCad ortamında `scripts/export_v11_flexible_power.py --group U2` çalıştırılır.
-2. OR-Tools ortamında `scripts/solve_v11_flexible_power.py local/problem.json --width W --height H --name shape-W-H --seconds 8` kullanılır. Kaydedilmiş sınırlar sırasıyla 5,5/9; 6/8,5; 6,5/8; 7/7,5; 8,5/6 mm'dir. Komutlarda nokta kullanılır; `local/problem.json` bu klasör altındadır.
-3. KiCad ortamında `scripts/build_v11_flexible_power.py`, ardından `scripts/check_v11_flexible_gallery.py` çalıştırılır. İkinci komut galeri kimliklerini ve etiketlerini düzenler, native geri okuma kontrolü yapar.
-4. `scripts/prepare_v11_flexible_power_search.py`; mevcut `scripts/anneal_v11_full.cpp` programına `full-input.txt` yönlendirilerek 50 saniye; ardından `scripts/check_v11_flexible_power_search.py` ve `scripts/preview_v11_flexible_power_search.py` çalıştırılır. Çıktılar `whole-board-cp/full-raw.txt` ve `full-run.txt` olarak tutulur.
-5. `scripts/fit_v11_flexible_power_local.py`; son olarak KiCad ortamında `scripts/verify_v11_flexible_power.py` çalıştırılır. Bu son denetim salt okunurdur; sonuç raporu yazar.
+1. KiCad ortamında `scripts/hardware/export_v11_flexible_power.py --group U2` çalıştırılır.
+2. OR-Tools ortamında `scripts/common/solve_v11_flexible_power.py local/problem.json --width W --height H --name shape-W-H --seconds 8` kullanılır. Kaydedilmiş sınırlar sırasıyla 5,5/9; 6/8,5; 6,5/8; 7/7,5; 8,5/6 mm'dir. Komutlarda nokta kullanılır; `local/problem.json` bu klasör altındadır.
+3. KiCad ortamında `scripts/hardware/build_v11_flexible_power.py`, ardından `scripts/hardware/check_v11_flexible_gallery.py` çalıştırılır. İkinci komut galeri kimliklerini ve etiketlerini düzenler, native geri okuma kontrolü yapar.
+4. `scripts/hardware/prepare_v11_flexible_power_search.py`; mevcut `scripts/common/anneal_v11_full.cpp` programına `full-input.txt` yönlendirilerek 50 saniye; ardından `scripts/hardware/check_v11_flexible_power_search.py` ve `scripts/hardware/preview_v11_flexible_power_search.py` çalıştırılır. Çıktılar `whole-board-cp/full-raw.txt` ve `full-run.txt` olarak tutulur.
+5. `scripts/hardware/fit_v11_flexible_power_local.py`; son olarak KiCad ortamında `scripts/hardware/verify_v11_flexible_power.py` çalıştırılır. Bu son denetim salt okunurdur; sonuç raporu yazar.
 
 Arama süreleri ve paralel çözücüler nedeniyle yeni koşular birebir aynı koordinatları üretmek zorunda değildir. Kaynak ve model hash'leri raporlardadır. Bobinin önceki güç sınırları, tam yerleşim/yol çizimi, RF, kamera, kasa toleransları ve gerçek ağırlık doğrulaması açık kalır.

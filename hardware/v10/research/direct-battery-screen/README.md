@@ -1,6 +1,6 @@
 # LTE dönüştürücüsü kaldırılabilir mi?
 
-**Şimdiki devrede hayır.** 47 × 41 × 9,85 mm hedefinde alan kazanmak için U2/L2 grubunu kaldırma seçeneği incelendi; mevcut devreye uygulanmadı. [Sayısal rapor](report.json) ve [kaynaklı girdiler](inputs.json) yeniden üretilebilir: `python3 scripts/check_v11_direct_battery.py`.
+**Şimdiki devrede hayır.** 47 × 41 × 9,85 mm hedefinde alan kazanmak için U2/L2 grubunu kaldırma seçeneği incelendi; mevcut devreye uygulanmadı. [Sayısal rapor](report.json) ve [kaynaklı girdiler](inputs.json) yeniden üretilebilir: `python3 scripts/hardware/check_v11_direct_battery.py`.
 
 Mevcut pil adayı 4,35 V'a ulaşırken EG800Q beslemesi 3,3–4,3 V aralığında kalmalı ve kaynak en az 2 A sağlayabilmeli. Düşük yükte anahtar üzerinde yeterli gerilim düşümü oluşacağı varsayılamaz. Modem tarafındaki etkin bypass kapasitesi de korunmalıdır. [Quectel, V1.1, s.27](https://quectel.com/content/uploads/2024/04/Quectel_EG800Q_Series_Hardware_Design_V1.1.pdf)
 

@@ -23,6 +23,9 @@ python3 -m unittest tests/app/route_upload_test.py
 python3 -m unittest tests/app/prepare_ocr_ca_test.py
 python3 -m unittest tests/service/service_test.py
 
+# Pillow gereken servis testi için proje sanal ortamı
+.tools/placement-python/bin/python tests/service/service_test.py
+
 # Eski bütünleşik testler ve Android build
 bash scripts/check.sh
 ```
@@ -30,9 +33,9 @@ bash scripts/check.sh
 C++ testleri hedef scriptleriyle çalışır; örneğin:
 
 ```sh
-python3 scripts/test_u575_input_park.py
-python3 scripts/test_u575_health_adc.py
-python3 scripts/test_camera_byte_link.py
+python3 scripts/tests/test_u575_input_park.py
+python3 scripts/tests/test_u575_health_adc.py
+python3 scripts/tests/test_camera_byte_link.py
 ```
 
 ## Notlar

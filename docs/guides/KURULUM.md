@@ -4,7 +4,7 @@
 
 ## 1. Parçalar ve mekanik montaj
 
-`hardware/bom.csv` ana kart parçalarını ve harici bileşenleri; `hardware/gnss/bom.csv` GPS kartının parçalarını içerir. Dirençler 0805, en az 0,125 W; kapasitörler belirtilen gerilimde veya daha yüksek ve seramik olmalı. Pil korumalı tek hücreli LiPo olmalı: aşırı şarj/deşarj ve aşırı akım koruması bulunan paket. Pilin üretici şarj sınırı en az 50 mA olmalı. Kullanılacak motorun 3 V çalışma ve başlangıç akımı ölçülmeli; tek motorun başlangıç akımı 200 mA altında kalmalı. MCP1700 250 mA sınıfında olduğundan daha güçlü motor doğrudan ikame edilmez.
+`hardware/v02/bom.csv` ana kart parçalarını ve harici bileşenleri; `hardware/v02/gnss/bom.csv` GPS kartının parçalarını içerir. Dirençler 0805, en az 0,125 W; kapasitörler belirtilen gerilimde veya daha yüksek ve seramik olmalı. Pil korumalı tek hücreli LiPo olmalı: aşırı şarj/deşarj ve aşırı akım koruması bulunan paket. Pilin üretici şarj sınırı en az 50 mA olmalı. Kullanılacak motorun 3 V çalışma ve başlangıç akımı ölçülmeli; tek motorun başlangıç akımı 200 mA altında kalmalı. MCP1700 250 mA sınıfında olduğundan daha güçlü motor doğrudan ikame edilmez.
 
 1. Kartın altına pil yerleştirmeden önce F1, R/C, U2, Q1/Q2 ve diyotları lehimle. U2 ve Q1/Q2 aynı SOT-23 şekline rağmen **farklı pin işlevlerine** sahip; birbirleri yerine takılmaz.
 2. SS14 diyotlarının çizgili katodu VMOTOR/pin 1'e bakar. AO3400A pin 1 gate, pin 2 source/GND, pin 3 drain'dir. MCP1700T-3002E/TT pin 1 GND, pin 2 OUT, pin 3 IN'dir.

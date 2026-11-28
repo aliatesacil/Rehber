@@ -207,9 +207,9 @@ Kendi GPS/GNSS alıcısıyla telefonsuz rota takip eden, iki ayrı titreşim mot
 
 **v0.4 mekanik çalışma:** [Su/toz korumalı kasa, kordon seçenekleri ve CAD görünüşü](docs/KASA_KORDON.md). Contalı kapak, kamera penceresi, diyafram düğmeler ve kablosuz şarj yerleşimi eklendi. Gerçek su/toz/cilt testi yapılmadı; büyük prototipin küçültülmesi gerekiyor.
 
-**Başlangıç:** [GPS kartı KiCad projesi](hardware/gnss/rehber.kicad_pro) · [Bağımsız GPS kurulumu](docs/GPS.md) · [KiCad projesi](hardware/rehber.kicad_pro) · [PCB](hardware/rehber.kicad_pcb) · [Şema](hardware/rehber.kicad_sch) · [Android APK](release/rehber-debug.apk) · [Montaj ve kullanım](docs/KURULUM.md)
+**Başlangıç:** [GPS kartı KiCad projesi](hardware/v02/gnss/rehber.kicad_pro) · [Bağımsız GPS kurulumu](docs/GPS.md) · [KiCad projesi](hardware/v02/rehber.kicad_pro) · [PCB](hardware/v02/rehber.kicad_pcb) · [Şema](hardware/v02/rehber.kicad_sch) · [Android APK](release/rehber-debug.apk) · [Montaj ve kullanım](docs/KURULUM.md)
 
-![Kartın gerçek KiCad çıktısı](hardware/preview/pcb.png)
+![Kartın gerçek KiCad çıktısı](hardware/v02/preview/pcb.png)
 
 ## Ne yapar?
 
@@ -252,18 +252,18 @@ Bu kart, XIAO modülünü taşıyan ve motor/güç devresini içeren özel PCB'd
 | 4 saat | 66 saat / 2,8 gün |
 | Sürekli | 19 saat |
 
-Bunlar **hesap örneğidir, ölçüm veya garanti değildir**. Gerçek MCU/UART tüketimi, uydu arama, pil yaşı ve motor kullanımı sonucu değiştirebilir. `python3 scripts/power_budget.py --base-ma 3 --gps-hours-day 2` ile hesaplanır. 72 saat için ölçülen toplam ortalama <5,56 mA gerekir. Mevcut yaklaşık 50 mA şarj seçimiyle ideal sabit akım süresi 10 saattir; son şarj evresiyle uzar.
+Bunlar **hesap örneğidir, ölçüm veya garanti değildir**. Gerçek MCU/UART tüketimi, uydu arama, pil yaşı ve motor kullanımı sonucu değiştirebilir. `python3 scripts/common/power_budget.py --base-ma 3 --gps-hours-day 2` ile hesaplanır. 72 saat için ölçülen toplam ortalama <5,56 mA gerekir. Mevcut yaklaşık 50 mA şarj seçimiyle ideal sabit akım süresi 10 saattir; son şarj evresiyle uzar.
 
 ## Dosyalar ve doğrulama
 
-- [Malzeme listesi](hardware/bom.csv), [şema önizlemesi](hardware/preview/schematic.png), [Gerber ve delikler](hardware/gerbers/).
+- [Malzeme listesi](hardware/v02/bom.csv), [şema önizlemesi](hardware/v02/preview/schematic.png), [Gerber ve delikler](hardware/v02/gerbers/).
 - [Firmware](firmware/nrf52/RehberBileklik/RehberBileklik.ino), [yüklenebilir dosyalar](release/firmware/).
 - [Android projesi](android/), [Bluetooth protokolü](docs/PROTOKOL.md), [rota şablonu](docs/routes/template.json).
 - [Doğrulama raporu ve fiziksel kabul planı](docs/DOGRULAMA.md), [teknik kaynaklar](docs/KAYNAKLAR.md).
 
 Her iki kartta gerçek KiCad 9.0.2 ile ERC **0 hata / 0 uyarı**, PCB DRC **0 ihlal / 0 bağlantısız bağlantı**. Şema–PCB karşılaştırmasında **ana kartta 73, GPS kartında 40 pin eşleşti**. Firmware gerçek nRF52840 hedefine derlendi; C++ motor/GPS/rota testleri, 5 Python rota yükleme testi ve Android’in 7 birim testi geçti. Android APK derlemesi ve lint hata kontrolü geçti; lint'in sürüm/yerelleştirme gibi uyarıları raporda korunmuştur. **Fiziksel kart, telefon, motor, şarj/pil süresi, BLE bağlantısı ve kullanıcı deneyimi test edilmedi.** Gerber bulunması üretime hazır/sertifikalı ürün onayı anlamına gelmez.
 
-KiCad'da ana kart için `hardware/rehber.kicad_pro`, GPS kartı için `hardware/gnss/rehber.kicad_pro` açılır; PCB Editor ile kart, Schematic Editor ile şema görüntülenir. Proje klasörünün tamamını taşı; `libraries/`, `footprints/` ve `Rehber.pretty/` yerinde kalmalı. Hazır dosyaları açmak için üretim scriptlerini çalıştırmak gerekmez.
+KiCad'da ana kart için `hardware/v02/rehber.kicad_pro`, GPS kartı için `hardware/v02/gnss/rehber.kicad_pro` açılır; PCB Editor ile kart, Schematic Editor ile şema görüntülenir. Proje klasörünün tamamını taşı; `libraries/`, `footprints/` ve `Rehber.pretty/` yerinde kalmalı. Hazır dosyaları açmak için üretim scriptlerini çalıştırmak gerekmez.
 
 **Sürüm uyumu:** v0.2 firmware, v0.2 ana kart ve v0.2 APK birlikte kullanılır. STOP düğmesi D6’dan D8’e taşındı; D6/D7 artık GPS UART bağlantısıdır. v0.1 kartına v0.2 firmware doğrudan yüklenmez.
 

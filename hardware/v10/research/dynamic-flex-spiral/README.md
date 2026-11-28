@@ -49,12 +49,12 @@ Tam358parça sığması,≤60g, sıkışma güvenliği, enerjisiz tutma, dayanı
 NumPy/trimesh/CairoSVG Python ile sırasıyla:
 
 ```sh
-.tools/placement-python/bin/python scripts/build_dynamic_flex_spiral.py
-.tools/placement-python/bin/python scripts/audit_dynamic_flex_spiral.py
-.tools/placement-python/bin/python scripts/render_dynamic_flex_spiral.py
-.tools/placement-python/bin/python scripts/check_dynamic_flex_spiral.py
+.tools/placement-python/bin/python scripts/hardware/build_dynamic_flex_spiral.py
+.tools/placement-python/bin/python scripts/hardware/audit_dynamic_flex_spiral.py
+.tools/placement-python/bin/python scripts/hardware/render_dynamic_flex_spiral.py
+.tools/placement-python/bin/python scripts/mechanical/check_dynamic_flex_spiral.py
 ```
 
 Native denetleyici OpenSCAD2021.01 kullanır; çalışma zamanı pakete dahil değildir. Dondurulmuş kaynağı değiştirmeyin; tekrar üretim ayrı paket kopyasında yapılır.
 
-Port mesh tekrar üretimi için OpenSCAD çalışma zamanı ve aynı kitaplık ortamıyla `mechanical/v23-dynamic-flex/carrier-port.scad` dosyasını `stl/carrier-ported.stl` olarak dışa aktarın. Sonra `scripts/clean_helical_carrier_stl.py` betiğine **bu yeni STL, yeni backup ve yeni report yollarını açıkça verin**; varsayılan yollar eski dondurulmuş aşamaya aittir. `scripts/check_dynamic_flex_port.py` beş native port sorgusunu ve topolojiyi denetler. Arşivdeki mesh ve native cleanup kaydı korunur.
+Port mesh tekrar üretimi için OpenSCAD çalışma zamanı ve aynı kitaplık ortamıyla `mechanical/v23-dynamic-flex/carrier-port.scad` dosyasını `stl/carrier-ported.stl` olarak dışa aktarın. Sonra `scripts/hardware/clean_helical_carrier_stl.py` betiğine **bu yeni STL, yeni backup ve yeni report yollarını açıkça verin**; varsayılan yollar eski dondurulmuş aşamaya aittir. `scripts/mechanical/check_dynamic_flex_port.py` beş native port sorgusunu ve topolojiyi denetler. Arşivdeki mesh ve native cleanup kaydı korunur.

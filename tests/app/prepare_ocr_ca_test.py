@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('prepare_ca', ROOT / 'scripts/prepare_v10_ocr_ca.py')
+spec = importlib.util.spec_from_file_location('prepare_ca', ROOT / 'scripts/common/prepare_v10_ocr_ca.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 

@@ -34,5 +34,5 @@ for one,two,g in product(slots,slots,list(product(['F','B'],range(2),range(2))))
  cells=[(one[0],one[1],one[2]),(two[0],two[1],two[2]),(g[0],g[1],g[2]),(g[0],g[1]+1,g[2])]
  if len(set(cells))!=4:continue
  assert all(sum(v[0]==side for v in cells)<=6 for side in ['F','B']);feasible+=1
-files=[Path(__file__),R/'scripts/placement_area_constraints.py',S/'fixture2mm/problem.json',S/'reports/edge-fixture-33.json',S/'reports/core-sw1-free-charger-mcu4-esim5.json']
+files=[Path(__file__),R/'scripts/common/placement_area_constraints.py',S/'fixture2mm/problem.json',S/'reports/edge-fixture-33.json',S/'reports/core-sw1-free-charger-mcu4-esim5.json']
 (O/'reports/area-oracle.json').write_text(json.dumps(dict(status='PASS',native_option_face_checks=n,witness_area_bounds=witness,overlapping_body_shadow_union_case=True,exhaustive_feasible_toy_placements=feasible,scope='Redundant occupied-area-cut soundness only; no full-fit proof.',source_sha256={str(f.relative_to(R)):sha(f) for f in files}),indent=2)+'\n');print('PASS:',n,'native option/face unions;',feasible,'toy layouts;79part witness retained.')

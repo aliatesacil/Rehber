@@ -1,6 +1,6 @@
 // v61 drum drive: speed targets, smoothness (no velocity/acceleration jumps), smooth STOP,
 // range and missed-step checks. Optional argv[1]: CSV of the -45 -> +45 sweep (t_us, microsteps)
-// for the wrist-vibration model (scripts/drum_vibration_v61.py).
+// for the wrist-vibration model (scripts/hardware/drum_vibration_v61.py).
 #include "../../firmware/mechanics/DrumMotion.h"
 #include <cassert>
 #include <cmath>

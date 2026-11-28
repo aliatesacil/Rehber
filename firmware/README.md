@@ -20,7 +20,7 @@ Bu klasör, ürün hattına göre gruplanmış firmware kaynaklarını tutar. Or
 
 ## Derleme
 
-- ESP32-S3 v10: `bash scripts/build_v10_firmware.sh`
+- ESP32-S3 v10: `bash scripts/hardware/build_v10_firmware.sh`
 - ESP32 V11 ailesi: ilgili `scripts/build_v11_*.py` veya `scripts/check_v11_*.py`
 - nRF91: Zephyr/CMake; `nrf91/<hedef>/CMakeLists.txt` ve `prj.conf`
 - nRF52: Arduino CLI, `Seeeduino:nrf52:xiaonRF52840`

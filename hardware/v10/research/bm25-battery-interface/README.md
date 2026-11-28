@@ -33,9 +33,9 @@ DRV pin numaraları DBV ile aynı değildir: RESET 1→6, GND 2→5, MR 3→4, C
 
 ```sh
 source scripts/env.sh
-python3 scripts/screen_v11_battery_flex_current.py
+python3 scripts/hardware/screen_v11_battery_flex_current.py
 # trimesh ve OpenSCAD bulunan ortamda:
-python3 scripts/check_v11_battery_flex_current.py
+python3 scripts/hardware/check_v11_battery_flex_current.py
 ```
 
 Tam devre yerleşimi, bağlantı yolları, pil paketi, FPC uçları, mekanik sabitleme, 60 g ve fiziksel pil süresi hâlâ açık.

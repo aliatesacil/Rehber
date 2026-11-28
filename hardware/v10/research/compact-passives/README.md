@@ -69,12 +69,12 @@ Murata GRM033R61A104KE15 için SimSurfing lisans kabulü yapılmadı; DC-bias de
 Yeniden üretim:
 
 ```sh
-python3 scripts/build_v11_compact_resistors.py
+python3 scripts/hardware/build_v11_compact_resistors.py
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --trials 80 --compact-resistors
-python3 scripts/check_v11_joint.py --compact-resistors
-python3 scripts/check_v11_compact_resistors.py
-python3 scripts/preview_v11_joint.py --compact-resistors
-python3 scripts/screen_v11_compact_capacitors.py
-python3 scripts/check_v11_compact_capacitors.py
+python3 scripts/hardware/pack_v11_joint.py --trials 80 --compact-resistors
+python3 scripts/hardware/check_v11_joint.py --compact-resistors
+python3 scripts/hardware/check_v11_compact_resistors.py
+python3 scripts/hardware/preview_v11_joint.py --compact-resistors
+python3 scripts/hardware/screen_v11_compact_capacitors.py
+python3 scripts/hardware/check_v11_compact_capacitors.py
 ```

@@ -6,10 +6,10 @@ Tarih: 1 Ekim 2026, v0.2 GPS güncellemesi. Bu rapor **tasarım ve derleme doğr
 
 | Kontrol | Sonuç / kanıt |
 |---|---|
-| KiCad 9.0.2 şema okuma/ERC | İki kartta 0 hata, 0 uyarı — `hardware/erc.txt`, `hardware/gnss/erc.txt` |
+| KiCad 9.0.2 şema okuma/ERC | İki kartta 0 hata, 0 uyarı — `hardware/v02/erc.txt`, `hardware/v02/gnss/erc.txt` |
 | KiCad PCB okuma/DRC | İki kartta 0 ihlal, 0 bağlantısız pad, 0 footprint hatası — ilgili klasörlerde `drc.txt` |
-| Şema netlisti ↔ PCB | Ana kart 73, GPS kartı 40 pin-net ataması eşleşti — `scripts/verify_netlist.py` |
-| Üretim çıktıları | Gerber ve PTH/NPTH Excellon üretildi, `hardware/gerbers/` ve `hardware/gnss/gerbers/` |
+| Şema netlisti ↔ PCB | Ana kart 73, GPS kartı 40 pin-net ataması eşleşti — `scripts/hardware/verify_netlist.py` |
+| Üretim çıktıları | Gerber ve PTH/NPTH Excellon üretildi, `hardware/v02/gerbers/` ve `hardware/v02/gnss/gerbers/` |
 | Görsel kontrol | Gerçek KiCad SVG çıktıları PNG'ye çevrilip şema ve PCB incelendi |
 | Firmware | Seeeduino:nrf52:xiaonRF52840, çekirdek 1.1.13; HEX/DFU ZIP üretildi |
 | Firmware bellek | 135.736 bayt flash (%16); 16.568 bayt global RAM (%6); son derleme raporu teslimattadır |

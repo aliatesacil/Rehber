@@ -6,7 +6,7 @@ from script_paths import script_path as _script_path
 from pathlib import Path
 import hashlib,json,os,subprocess
 R=Path(__file__).resolve().parents[2];O=R/'hardware/v10/research/lis2dw12-fifo-driver';O.mkdir(exist_ok=True)
-files=[Path(__file__),R/'firmware/health/Lis2dw12Fifo.h',R/'tests/media/lis2dw12_fifo_test.cpp',R/'tests/media/lis2dw12_fifo_arm_probe.cpp'];sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();initial={str(p):sha(p)for p in files}
+files=[Path(__file__),R/'firmware/health/Lis2dw12Fifo.h',R/'tests/stm32u575/lis2dw12_fifo_test.cpp',R/'tests/stm32u575/lis2dw12_fifo_arm_probe.cpp'];sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();initial={str(p):sha(p)for p in files}
 exe=Path('/tmp/rehber-lis2dw12-fifo-test');r=subprocess.run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(files[2]),'-o',str(exe)],capture_output=True,text=True);(O/'host-build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
 r=subprocess.run([str(exe)],env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},capture_output=True,text=True);(O/'host-test.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr;counts=json.loads(r.stdout);assert counts['scenarios']>200 and counts['assertions']>40000
 T=Path('/tmp/rehber-stm32-arm/bin');obj=O/'lis2dw12-fifo-cortex-m33.o';r=subprocess.run([str(T/'arm-none-eabi-g++'),'-std=c++17','-mcpu=cortex-m33','-mthumb','-mfpu=fpv5-sp-d16','-mfloat-abi=hard','-Os','-Wall','-Wextra','-Werror','-fno-exceptions','-fno-rtti','-ffunction-sections','-fdata-sections','-c',str(files[3]),'-o',str(obj)],capture_output=True,text=True);(O/'arm-build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr

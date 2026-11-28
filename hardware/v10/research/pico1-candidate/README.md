@@ -42,11 +42,11 @@ Proje kökünde, KiCad 9 ortamıyla:
 
 ```bash
 source scripts/env.sh
-python3 scripts/build_v11_pico1_candidate.py
+python3 scripts/hardware/build_v11_pico1_candidate.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/pico1-candidate/candidate.net.xml hardware/v10/research/pico1-candidate/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/pico1-candidate/reports/erc.json hardware/v10/research/pico1-candidate/rehber-pico1.kicad_sch
 kicad-cli sch export svg -o hardware/v10/research/pico1-candidate/preview/ hardware/v10/research/pico1-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_pico1_candidate.py
+python3 scripts/hardware/check_v11_pico1_candidate.py
 ```
 
 Yapıcı betik aday PCB'yi yeniden oluşturur; ileride elle yapılmış yerleşim değişikliklerinin üzerine çalıştırılmamalıdır. Yerleşim modeli ve bağımsız KiCad denetimi artık yukarıdaki ayrı dosyalarda hazırdır. Sonraki adım kalan 29 R/C ile üç gerçek arayüzü çözmek, besleme/RF/üretim gereksinimlerini ve bütün yükseklikleri doğrulamaktır.
@@ -55,11 +55,11 @@ Yerleşim sonucunu kayıtlı çözümden yeniden üretmek için:
 
 ```bash
 source scripts/env.sh
-python3 scripts/check_v11_pico1_model.py
-python3 scripts/apply_v11_pico1_placement.py --solution solution-passive-repack.json
-python3 scripts/check_v11_pico1_placement.py
-python3 scripts/preview_v11_pico1_placement.py
-python3 scripts/test_v11_pico1_readback.py
+python3 scripts/hardware/check_v11_pico1_model.py
+python3 scripts/hardware/apply_v11_pico1_placement.py --solution solution-passive-repack.json
+python3 scripts/hardware/check_v11_pico1_placement.py
+python3 scripts/hardware/preview_v11_pico1_placement.py
+python3 scripts/tests/test_v11_pico1_readback.py
 ```
 
 `prepare_v11_pico1_placement.py` modeli yeniden üretir; `solve_v11_power_groups.py` OR-Tools ortamında çalışır. Yeni aramalar için `whole-board-cp/verified-best-hint.json` mevcut doğrulanmış sonucu içerir. Sadece süreyi uzatmak yerine, arama bölgesi veya donanım gerekçesi belirlenerek ilerlenmelidir. `apply_v11_power_solver.py` eski 254 parçalı devreyi kullandığından bu varyanta uygulanmaz.

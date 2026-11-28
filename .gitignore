@@ -18,7 +18,9 @@ __pycache__/
 *.map
 
 # Üretilmiş paketler ve raporlar
-release/
+release/*
+!release/README.md
+!release/INDEX.md
 hardware/*-backups/
 mechanical/*/checks/
 *.log

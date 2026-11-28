@@ -1,6 +1,6 @@
 # v60 — Daha ucuz, daha hafif tasarım ve Türkiye'de üretim fiyatı
 
-Tarih: 1 Kasım 2026. Hesap: [v60_cost_mass_turkey.py](../../../../scripts/v60_cost_mass_turkey.py) → [v60-cost-mass-turkey.json](v60-cost-mass-turkey.json). Kur: 1 $ = 49,94 TL (1 Kasım 2026).
+Tarih: 1 Kasım 2026. Hesap: [v60_cost_mass_turkey.py](../../../../scripts/hardware/v60_cost_mass_turkey.py) → [v60-cost-mass-turkey.json](v60-cost-mass-turkey.json). Kur: 1 $ = 49,94 TL (1 Kasım 2026).
 
 **Bu bir tahmin modelidir.** Fiyatların bir kısmı tedarikçi listelerine dayanıyor, geri kalanı mühendislik tahmini. Satın alma için resmi teklifler alınmalı. Kararlar henüz KiCad, yazılım ve CAD'e işlenmedi.
 

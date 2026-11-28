@@ -1,6 +1,6 @@
 // Exhaustive integer-grid oracle validates the finite edge-candidate search.
 #define REHBER_POLISH_TEST
-#include "../../scripts/polish_v11_charger.cpp"
+#include "../../scripts/common/polish_v11_charger.cpp"
 #include <cassert>
 int main(){
     mt19937 rng0(10471985);long long oracle_points=0;

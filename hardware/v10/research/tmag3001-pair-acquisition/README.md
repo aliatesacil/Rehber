@@ -23,7 +23,7 @@ Her istek tam ayar/geri okuma akışını tekrarlar; örnek başarılı taklit a
 
 ## Doğrulama
 
-`python3 scripts/test_tmag3001_pair.py`
+`python3 scripts/tests/test_tmag3001_pair.py`
 
 163 senaryo ASan/UBSan altında gerçek sürücü kodunu, taklit cihaz/bus/saat ile çalıştırır. Başarılı paket sırası ayrı açık komut tablosuyla karşılaştırılır. Başarılı yolun her aktarımındaki tekil hata, tüm sayaç başlangıçları, işaretli değerler, saat taşması, ayar geri okuma hataları, kimlik/çerçeve uyuşmazlığı, her aşamada iptal, donmuş bus, yarım çift, reset/tanı/sayaç değişimi, doygunluk, zaman/skew sınırları ve uyku hata yolları denetlenir. Donanım ve HAL çalıştırılmaz.
 

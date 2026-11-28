@@ -40,9 +40,9 @@ Aday dış fikstür probu [INGUN GKS-050 291 050 A 1000 / GKS-050-0012](https://
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_service_candidate.py
-python3 scripts/check_v11_service_model.py
-python3 scripts/test_v11_service_candidate.py
+python3 scripts/hardware/check_v11_service_candidate.py
+python3 scripts/hardware/check_v11_service_model.py
+python3 scripts/tests/test_v11_service_candidate.py
 ```
 
-İlk oluşturma aracı `scripts/build_v11_service_candidate.py`, yerleşim model aracı `scripts/prepare_v11_service_placement.py`, görsel aracı `scripts/preview_v11_service_candidate.py` dosyalarındadır. Yeniden üretim sonrası netlist/ERC ve ilgili hash raporları yeniden alınmalıdır. Şema servis sayfası ve karşılaştırma görseli ekranda incelendi. Fiziksel numune, fikstür, USB aktarımı veya baskı kuvveti testi yapılmadı.
+İlk oluşturma aracı `scripts/hardware/build_v11_service_candidate.py`, yerleşim model aracı `scripts/hardware/prepare_v11_service_placement.py`, görsel aracı `scripts/hardware/preview_v11_service_candidate.py` dosyalarındadır. Yeniden üretim sonrası netlist/ERC ve ilgili hash raporları yeniden alınmalıdır. Şema servis sayfası ve karşılaştırma görseli ekranda incelendi. Fiziksel numune, fikstür, USB aktarımı veya baskı kuvveti testi yapılmadı.

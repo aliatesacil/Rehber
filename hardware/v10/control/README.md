@@ -16,7 +16,7 @@ RTW0024B footprint'i üretici çizimindeki 2,45 mm merkez pad ile üretildi; 2,7
 
 Kaynaklar: [TI TCA9539, SCPS202C](https://www.ti.com/lit/ds/symlink/tca9539.pdf), [Espressif ESP32-S3 veri sayfası](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf), [Arducam OV2640 bağlantı tablosu](https://blog.arducam.com/ov2640-vs-ov7670-detailed-comparisons-and-resources/). Kamera DVDD regülatör modu, gerçek FFC yönü ve konnektör yerleşimi açık konulardır.
 
-Yeniden üretim: `source scripts/env.sh`, ardından `python3 scripts/build_v10_control.py`. KiCad CLI ile ERC ve XML netlist dışa aktarımından sonra `python3 scripts/check_v10_control.py`. Sürücü testi: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined tests/app/control_expander_v10_test.cpp -o /tmp/control-expander-v10-test`; `ASAN_OPTIONS=detect_leaks=0 /tmp/control-expander-v10-test`. Test, gerçek zamanlama veya elektriksel performans ölçümü değildir.
+Yeniden üretim: `source scripts/env.sh`, ardından `python3 scripts/hardware/build_v10_control.py`. KiCad CLI ile ERC ve XML netlist dışa aktarımından sonra `python3 scripts/hardware/check_v10_control.py`. Sürücü testi: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined tests/app/control_expander_v10_test.cpp -o /tmp/control-expander-v10-test`; `ASAN_OPTIONS=detect_leaks=0 /tmp/control-expander-v10-test`. Test, gerçek zamanlama veya elektriksel performans ölçümü değildir.
 
 Birleşik işlemci devresi sırasında fiziksel pin eşlemesi düzeltildi: GPIO48 bacak36, GPIO47 bacak37. `pin-map.json` güncellendi; yazılım GPIO numaraları değişmedi.
 

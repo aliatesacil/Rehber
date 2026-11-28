@@ -3,7 +3,7 @@ import json,os,hashlib,subprocess
 from ortools.sat.python import cp_model
 R=Path(__file__).resolve().parents[1];O=R/'hardware/v10/research/compact-moving-camera';assert not(O/'review-manifest.json').exists(),'Frozen stage'
 env={**os.environ,'LD_LIBRARY_PATH':'/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu','PYTHONPATH':'/tmp/rehber-build-tools/kicad/usr/lib/python3/dist-packages','QT_QPA_PLATFORM':'offscreen'}
-subprocess.run(['/usr/bin/python3',str(R/'scripts/prepare_compact_moving_native.py')],env=env,check=True)
+subprocess.run(['/usr/bin/python3',str(R/'scripts/hardware/prepare_compact_moving_native.py')],env=env,check=True)
 geometry=json.loads((O/'geometry.json').read_text());entries=geometry['entries']
 W,H,edge=21700,13600,300;m=cp_model.CpModel();rectangles={'F':([],[]),'B':([],[])};choices={}
 for e in entries:
@@ -41,4 +41,4 @@ result['solver_placements']=[{'ref':ref,'x':solver.value(x),'y':solver.value(y),
 
 result['changed_capacitors']=['C'+str(i)for i in [703,706,709,*range(710,720)]];result['new_capacitor_MPN']='C0603X5R1A104K030BC';result['supplier_thickness_max_mm']=.33;result['source_sha256']=geometry['source_sha256']
 for f in ['place_compact_moving_camera.py','apply_compact_moving_native.py']:result['source_sha256']['scripts/'+f]=hashlib.sha256((R/'scripts'/f).read_bytes()).hexdigest()
-(O/'solver-check.json').write_text(json.dumps(result,indent=2)+'\n');subprocess.run(['/usr/bin/python3',str(R/'scripts/apply_compact_moving_native.py')],env=env,check=True)
+(O/'solver-check.json').write_text(json.dumps(result,indent=2)+'\n');subprocess.run(['/usr/bin/python3',str(R/'scripts/hardware/apply_compact_moving_native.py')],env=env,check=True)

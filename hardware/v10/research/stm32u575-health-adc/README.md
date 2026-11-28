@@ -30,7 +30,7 @@ VREFINT factory verisi tek sayılı bir adreste başlar. Doğrudan16bit derefere
 
 Hostta gerçek HealthRailMonitor, SingleHealthAdc, Stm32HealthRailIo, VitalsHardware.cpp ve board_init.c çalışır; HAL/ADC/GPIO/saat/güç etkileri taklittir. transport_hardware.cpp içindeki gerçek HAL çağrıları ve main.cpp hostta yürütülmedi. Bunlar Cortex-M33 hedefinde derlenip bağlandı. [Native denetim](native-check.json), ELF/HEX/BIN eşliğini, statik bellek/vector/flash sınırlarını,58 GPIO-net eşleşmesini, gerçek ADC HAL/byte-read çağrı yolunu ve başlangıcın iki kez çağrılmadığını denetler. Binary **124296 bayt**; flash edilmedi. Önceki hedefin66 dosyası byte olarak korunur;7 dosya değişti ve4 başlık eklendi.
 
-[İnceleme ZIP'i](../../../../release/rehber-saglik-adc-yazilimi-inceleme.zip) kaynak/test/derleme raporu ve firmware içerir. SDK/toolchain, tam üretici PDF'leri ve önceki bütün çalışma alanı bağımlılıkları ZIP'te yoktur. Yeniden üretim: `python3 scripts/test_u575_health_adc.py`, `python3 scripts/build_u575_health_adc.py`, `python3 scripts/check_u575_health_adc_native.py`.
+[İnceleme ZIP'i](../../../../release/rehber-saglik-adc-yazilimi-inceleme.zip) kaynak/test/derleme raporu ve firmware içerir. SDK/toolchain, tam üretici PDF'leri ve önceki bütün çalışma alanı bağımlılıkları ZIP'te yoktur. Yeniden üretim: `python3 scripts/tests/test_u575_health_adc.py`, `python3 scripts/firmware/build_u575_health_adc.py`, `python3 scripts/hardware/check_u575_health_adc_native.py`.
 
 ## Kalan işler
 

@@ -14,7 +14,7 @@ Uygulama kamera bileşenini başlatır ve poll eder; **çekim isteği vermez**. 
 
 PCB bu aşamada değiştirilmedi: **252 parça / ERC 0 / DRC 262 / 499 açık bağlantı**. Son yerleşim araştırması 13 çakışmalıdır ve geçersizdir; KiCad'e uygulanmadı. Üretime hazır kart veya çalışır bütün bileklik iddiası yoktur.
 
-Derleme: `python3 scripts/build_v11_u575_camera_dma.py`. Çekirdek testi: `.tools/placement-python/bin/python scripts/test_v11_u575_camera_dma.py`. Bağımsız kontroller: `python3 scripts/check_v11_u575_camera_native.py` ve `python3 scripts/check_v11_u575_camera_registers.py`.
+Derleme: `python3 scripts/hardware/build_v11_u575_camera_dma.py`. Çekirdek testi: `.tools/placement-python/bin/python scripts/tests/test_v11_u575_camera_dma.py`. Bağımsız kontroller: `python3 scripts/hardware/check_v11_u575_camera_native.py` ve `python3 scripts/hardware/check_v11_u575_camera_registers.py`.
 
 ST'nin [AN5593 DCMI aktarım açıklaması](https://www.st.com/content/st_com/en/technical-documents/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics_asset/chunk-003-topic-an5593-gpdma-config-analog-periphs.html), DCMI veri yazmacının 32 bit ve burst olmayan aktarımını tanımlar; burada kaynak burst uzunluğu 1 seçildi. [AN5020 mimari açıklaması](https://www.st.com/content/st_com/en/technical-documents/an5020-introduction-to-digital-camera-interface-dcmi-for-stm32-mcus-stmicroelectronics_asset/chunk-002-topic-an5020-dcmi-smart-archi.html) U575/585 için GPDMA1 ile bellek aktarımını gösterir. Bunlar seçilen OV3660 modülünün fiziksel uyumluluk kanıtı değildir.
 

@@ -3,7 +3,7 @@ from unittest.mock import patch
 from contextlib import redirect_stdout
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('u',root/'scripts/route_upload.py');u=importlib.util.module_from_spec(spec);spec.loader.exec_module(u)
+spec=importlib.util.spec_from_file_location('u',root/'scripts/common/route_upload.py');u=importlib.util.module_from_spec(spec);spec.loader.exec_module(u)
 class RouteTest(unittest.TestCase):
  def setUp(self):
   self.route=json.loads((root/'docs/examples/routes/template.json').read_text());self.route['walked_and_reviewed']=True

@@ -46,14 +46,14 @@ U202/C210 grubu **4,919 × 2,604 mm** rezerv kullanır. Dört alt yüz dönüş�
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_supervisor_candidate.py
+python3 scripts/hardware/build_v11_supervisor_candidate.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/supervisor-drv-candidate/candidate.net.xml hardware/v10/research/supervisor-drv-candidate/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/supervisor-drv-candidate/reports/erc.json hardware/v10/research/supervisor-drv-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_supervisor_candidate.py
-python3 scripts/prepare_v11_supervisor_placement.py
-python3 scripts/check_v11_supervisor_model.py
-python3 scripts/test_v11_supervisor_candidate.py
-python3 scripts/preview_v11_supervisor_candidate.py
+python3 scripts/hardware/check_v11_supervisor_candidate.py
+python3 scripts/hardware/prepare_v11_supervisor_placement.py
+python3 scripts/hardware/check_v11_supervisor_model.py
+python3 scripts/tests/test_v11_supervisor_candidate.py
+python3 scripts/hardware/preview_v11_supervisor_candidate.py
 ```
 
 Yeniden üretim, sonraki arama kayıtlarının hashlerini değiştirebilir. Tam uyum ve ≤60 g hedefi açık kalır.

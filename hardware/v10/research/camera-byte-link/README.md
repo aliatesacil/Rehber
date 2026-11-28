@@ -38,7 +38,7 @@ Güç kaybı/taşıma hatası kaynak sahipliğini iptal eder; önceden doğrulan
 
 ## Kanıt
 
-`python3 scripts/test_camera_byte_link.py` **719 yeni sentetik senaryo**: dört çerçeve boyunun bütün bölünme noktaları, birleştirilmiş kontrol/görüntü, gürültü ve sürüm/uzunluk/CRC hataları, tam 20 ms kısmi süre, 5 ms yaş, geriye/gelecek zaman, sayaç/saat taşması, kuyruk taşması ve donanım hatası yönlendirmesi. Bu sayının çoğu çerçeve bölünme noktası denetimidir; fiziksel çevrim sayısı değildir.
+`python3 scripts/tests/test_camera_byte_link.py` **719 yeni sentetik senaryo**: dört çerçeve boyunun bütün bölünme noktaları, birleştirilmiş kontrol/görüntü, gürültü ve sürüm/uzunluk/CRC hataları, tam 20 ms kısmi süre, 5 ms yaş, geriye/gelecek zaman, sayaç/saat taşması, kuyruk taşması ve donanım hatası yönlendirmesi. Bu sayının çoğu çerçeve bölünme noktası denetimidir; fiziksel çevrim sayısı değildir.
 
 Ayrı üretici/tüketici thread'leriyle **1.000.000 olay** boyunca FIFO/bayt/zaman eşleşmesi denetlendi. ASan/UBSan açık; TSan uygulanmadı ve test donanım ISR/DMA bellek/cache doğrulaması değildir. Ptrace ortamında LSan kapalıdır.
 

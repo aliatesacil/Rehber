@@ -24,7 +24,7 @@ Bu bir **yazılım kilidi**dir. İşlemci çalışmazsa, saat durursa veya GPIO/
 
 ## Kanıt ve sınır
 
-`python3 scripts/test_bridge_power_guard.py`
+`python3 scripts/tests/test_bridge_power_guard.py`
 
 **93 sentetik senaryo**, ASan/UBSan: normal açılış, her yeterliliğin eksikliği/iptali, yedi kapatma hata kombinasyonu, bütün aşamalarda iptal/güç kaybı, gerçek alıcıyla görüntü iptali, kapak/tampon izni, READY erken/yok/stuck durumu, pad geri okuma, gerilim sınırları, örnek kimliği/yaşı/sırası, yinelenen örnek, 1–5 ms gecikme, saat/ID taşması, toplam açık süre, sıcak başlangıç ve işlemci/saat durması sınırları. Bunlar cihaz veya geçerli JPEG/optik testleri değildir. LSan ptrace ortamında desteklenmediğinden kapalıdır.
 

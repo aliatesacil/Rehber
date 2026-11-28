@@ -85,9 +85,9 @@ eSIM/IMEI erişimi, ağırlık ve pil ömrü tamamlanmış değildir.
 
 Yeniden üretim
 source scripts/env.sh; OR-Tools 9.14.6206 içeren Python ortamıyla:
-scripts/refine_v11_nrf9151_placement.py --mode core
-scripts/build_v11_nrf_core_clearance.py
-scripts/preview_v11_nrf_core_clearance.py
-scripts/validate_v11_nrf_refinement.py
+scripts/hardware/refine_v11_nrf9151_placement.py --mode core
+scripts/common/build_v11_nrf_core_clearance.py
+scripts/hardware/preview_v11_nrf_core_clearance.py
+scripts/common/validate_v11_nrf_refinement.py
 Süreler iş parçacığı ve koşullara göre değişebilir. Keşif kaynakları reports
 altında tarihçe olarak saklanır; /tmp yolları kullananlar bağımsız CLI değildir.

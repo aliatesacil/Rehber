@@ -16,4 +16,4 @@ Güç sıralaması için tasarım şartı: reset etkin, arayüz çeviricileri ka
 
 Servo, hareketli kamera ve batarya tamamen ana gövdede kalır. Kapalı 47 × 41 × 9,85 mm ve kordon/toka dahil ≤60 g hedefi korunur. 57,4 g mekanik pilot bütçesi sağlık elektroniğini içermez; tam sığma, toplam ağırlık, pil ömrü, sıkışma koruması ve dayanıklılık kanıtlanmadı. Tıbbi doğruluk iddiası yoktur.
 
-Kontroller proje çalışma alanında `python3 scripts/check_wrist_vitals_power.py` ve `python3 scripts/check_wrist_vitals_power_limits.py` ile çalıştırılır. Native kontrol mevcut ana kart XML'i ve BoardPins.h'yi de kullanır; inceleme ZIP'i tam ana proje yerine geçmez. Önceki kontrol/hub/AFE paketleri değiştirilmedi.
+Kontroller proje çalışma alanında `python3 scripts/hardware/check_wrist_vitals_power.py` ve `python3 scripts/hardware/check_wrist_vitals_power_limits.py` ile çalıştırılır. Native kontrol mevcut ana kart XML'i ve BoardPins.h'yi de kullanır; inceleme ZIP'i tam ana proje yerine geçmez. Önceki kontrol/hub/AFE paketleri değiştirilmedi.

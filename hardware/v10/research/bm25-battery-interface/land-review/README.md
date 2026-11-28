@@ -25,6 +25,6 @@ Gerekli sonraki kanıt: seçilecek kesin51/53 SKU için kontrollü 2D çizim, fi
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_bm25_land_review.py
-python3 scripts/check_v11_bm25_land_review.py
+python3 scripts/hardware/build_v11_bm25_land_review.py
+python3 scripts/hardware/check_v11_bm25_land_review.py
 ```

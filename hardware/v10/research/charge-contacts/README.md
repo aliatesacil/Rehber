@@ -32,9 +32,9 @@ Selektif sert altın kaplama ve temizlenebilir temas yüzeyi değerlendirilmelid
 
 ```bash
 source scripts/env.sh
-python3 scripts/build_v11_charge_contacts.py
-python3 scripts/check_v11_charge_contacts.py
-python3 scripts/preview_v11_charge_contacts.py
+python3 scripts/hardware/build_v11_charge_contacts.py
+python3 scripts/hardware/check_v11_charge_contacts.py
+python3 scripts/hardware/preview_v11_charge_contacts.py
 ```
 
 Kontrol: 252 mevcut footprint'in konum/yön/net eşleşmesi, yeni iki padin boyutu/aralığı/katmanı, pasta yokluğu, temas erişimi ve tolerans hesabı. Fiziksel şarj, DRC kapanışı, tam gövde sığması veya ölçülmüş ağırlık sonucu değildir.

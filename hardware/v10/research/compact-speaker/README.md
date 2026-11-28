@@ -43,10 +43,10 @@ Nominal parça kütlesi farkı 0,7 g'dır; yeni hazne/tutucu ağırlığı bilin
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --compact-speaker --trials 80
-python3 scripts/check_v11_joint.py --compact-speaker
-python3 scripts/preview_v11_joint.py --compact-speaker
-python3 scripts/screen_v11_speaker.py
+python3 scripts/hardware/pack_v11_joint.py --compact-speaker --trials 80
+python3 scripts/hardware/check_v11_joint.py --compact-speaker
+python3 scripts/hardware/preview_v11_joint.py --compact-speaker
+python3 scripts/hardware/screen_v11_speaker.py
 ```
 
 Aktif elektrik kartı, fiziksel kasa ve firmware aynı kaldı. Akustik hazne, pad/gövde referansı, polarite, conta, ön yük, sınırlama ve konuşma anlaşılabilirliği çözülmeden bu aday nihai seçim değildir.

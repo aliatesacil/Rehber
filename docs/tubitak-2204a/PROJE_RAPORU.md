@@ -260,7 +260,7 @@ Gelecek geliştirme fazları için somut öncelikler Tablo 7'de sırasıyla plan
 | :--- | :--- | :--- | :--- |
 | **1** | `arm-none-eabi`, ESP32, NCS SDK ve `pcbnew` ortamını kurup tüm `check_v11_*` / `check_u575_*` doğrulamalarıyla **136** kanıt JSON'unu yenilemek | `scripts/`, `release/firmware/` | Yamalı kaynak kod ile ELF/BIN/HEX kanıt izlenebilirliğinin yeniden sağlanması |
 | **2** | Düzeltilmiş STL'lerle deneme tablası (`poc82-fit-test.stl`) ve tek tabla baskısını almak, SG90'ı `5 V` mini step-up üzerinden yükte ölçmek | `mechanical/v82-poc-dilimlenmis/` | Kumpasla mekanik oturma, anahtar L-geçişi, FPC hareket payı ve 5 V tork teyidi |
-| **3** | `build_v64_host.py` içindeki `U2` pin 29 `VIO`, `U6` TMC2300, push-pull seviye marjı ve 247 neti tamamlamak | `scripts/build_v64_host.py` | Fab-hazır KiCad v64 PCB çıktısı (`pcbnew` DRC = 0) |
+| **3** | `build_v64_host.py` içindeki `U2` pin 29 `VIO`, `U6` TMC2300, push-pull seviye marjı ve 247 neti tamamlamak | `scripts/hardware/build_v64_host.py` | Fab-hazır KiCad v64 PCB çıktısı (`pcbnew` DRC = 0) |
 | **4** | `RehberV11*` taslaklarındaki `K` yanıtını `RC_CA_MAX=3584` ile hizalamak (`MAX=4366` paket toplamı sınırını netleştirmek) | `firmware/esp32/RehberV11*/` | Cihaz ve Android dokümantasyonu arasında tam tutarlılık |
 | **5** | MEB (`arastirmaizinleri.meb.gov.tr`), veli/katılımcı onamı ve etik kurul izni ile pilot değerlendirme yapmak | İzin ve Etik Dosyası | Görme engelli kullanıcılarla ergonomik, sesli ve haptik kullanılabilirlik ölçümü |
 

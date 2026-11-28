@@ -38,12 +38,12 @@ Bu, bütün çıkış yollarının imkânsız olduğunun kanıtı değildir. Via
 Yeniden üretim:
 
 ```bash
-python3 scripts/screen_v11_compact_esim.py
+python3 scripts/hardware/screen_v11_compact_esim.py
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --esim-envelope --trials 80
-python3 scripts/check_v11_joint.py --esim-envelope
-python3 scripts/check_v11_compact_esim.py
-python3 scripts/preview_v11_joint.py --esim-envelope
+python3 scripts/hardware/pack_v11_joint.py --esim-envelope --trials 80
+python3 scripts/hardware/check_v11_joint.py --esim-envelope
+python3 scripts/hardware/check_v11_compact_esim.py
+python3 scripts/hardware/preview_v11_joint.py --esim-envelope
 ```
 
 SVG önizlemesi doğrudan raporun ölçülü kutularından üretilir. PNG, aynı SVG'nin CairoSVG çıktısıdır.

@@ -45,11 +45,11 @@ Proje kökünde:
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_bootstrap_shift.py
-python3 scripts/seed_v11_audio_layout.py
+python3 scripts/hardware/build_v11_bootstrap_shift.py
+python3 scripts/hardware/seed_v11_audio_layout.py
 kicad-cli sch erc --format json -o hardware/v10/research/bootstrap-shift-candidate/reports/erc.json hardware/v10/research/bootstrap-shift-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_bootstrap_shift.py
-python3 scripts/preview_v11_bootstrap_shift.py
+python3 scripts/hardware/check_v11_bootstrap_shift.py
+python3 scripts/hardware/preview_v11_bootstrap_shift.py
 ```
 
 Tam arama OR-Tools 9.14 ile `solve_v11_power_groups.py`, `--merge-touching-reserves --symmetry-passives --min-passives 128 --seconds 60` seçenekleriyle yapıldı. Yeni native dosya üretildiğinde hash değişebilir; eski arama kayıtları yeni dosyanın doğrulaması olarak kullanılmamalıdır. Kasa toleransları, yollar, RF, kamera kablosu, korumalı pil, eSIM/IMEI, gerçek ağırlık ve pil ömrü açık kalır.

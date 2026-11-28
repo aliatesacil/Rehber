@@ -41,7 +41,7 @@ Siparişi tamamlamadan, sepette KDV ve kargo dahil toplam okunur.
 
 ## Fiyatlar nasıl modele işlenir
 
-Her gerçek fiyat [v62_single_unit.py](../../../../scripts/v62_single_unit.py) içindeki ilgili satıra yazılır; satırın kaynak notu `est` yerine `quote: <site, tarih>` olur. Sonra `python3 scripts/v62_single_unit.py` çalıştırılır.
+Her gerçek fiyat [v62_single_unit.py](../../../../scripts/hardware/v62_single_unit.py) içindeki ilgili satıra yazılır; satırın kaynak notu `est` yerine `quote: <site, tarih>` olur. Sonra `python3 scripts/hardware/v62_single_unit.py` çalıştırılır.
 
 **Sonuç hesabı:**
 - Tek bileklik bugün 204,37 $ (KDV hariç).

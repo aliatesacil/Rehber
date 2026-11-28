@@ -26,9 +26,9 @@ Bu kart önceki incelemenin OV3660 mekanik adayını taşır; aktif 1,3 V devre 
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_ldo_caps.py
-python3 scripts/check_v11_ldo_caps.py
-python3 scripts/preview_v11_ldo_caps.py
+python3 scripts/hardware/build_v11_ldo_caps.py
+python3 scripts/hardware/check_v11_ldo_caps.py
+python3 scripts/hardware/preview_v11_ldo_caps.py
 ```
 
 Çeviricileri kaldırma ve sekiz kanallı seçenekler için [eleme notu](architecture-screen.md).

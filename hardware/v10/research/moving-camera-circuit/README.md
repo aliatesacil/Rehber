@@ -46,7 +46,7 @@ Gövde/PCB kalınlığı ve yeni hareketli kart kütlesi hesaplanıp doğrulanma
 KiCad9.0.2 CLI ve pcbnew runtime dış bağımlılıktır. Yerel örnek komut:
 
 ```sh
-LD_LIBRARY_PATH=/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu PYTHONPATH=/tmp/rehber-build-tools/kicad/usr/lib/python3/dist-packages QT_QPA_PLATFORM=offscreen /usr/bin/python3 scripts/build_moving_camera_circuit.py
+LD_LIBRARY_PATH=/tmp/rehber-build-tools/kicad/usr/lib:/tmp/rehber-build-tools/kicad/usr/lib/x86_64-linux-gnu PYTHONPATH=/tmp/rehber-build-tools/kicad/usr/lib/python3/dist-packages QT_QPA_PLATFORM=offscreen /usr/bin/python3 scripts/hardware/build_moving_camera_circuit.py
 ```
 
 Aynı ortamla `check_moving_camera_circuit.py` çalışır. PNG'ler için CairoSVG/Pillow ortamından `render_moving_camera_circuit.py` kullanılır. Builder/checker dondurulmuş aşamanın üzerine yazmaz. Paket ayrı kaynak ağacında ve ZIP'ten native build/check tekrarıyla sınanır; native dosya UUID/tarihleri için byte eşitliği iddia edilmez. Native şema ve staging PCB görünüşleri gözle incelenir; fiziksel numune,3D montaj veya üretim onayı yoktur. Ana kart routing/sığma, dinamik bağlantı ve gerçek optik/OCR/TTS/eSIM/sağlık ölçümleri tamamlanmadı; hedef tamamlanmış sayılmaz.

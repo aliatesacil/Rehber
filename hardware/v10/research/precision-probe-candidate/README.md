@@ -40,11 +40,11 @@ Proje kökünde:
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_service_pads.py
+python3 scripts/hardware/build_v11_service_pads.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/precision-probe-candidate/candidate.net.xml hardware/v10/research/precision-probe-candidate/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/precision-probe-candidate/reports/erc.json hardware/v10/research/precision-probe-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_service_pads.py
-python3 scripts/test_v11_insertion_geometry.py
+python3 scripts/hardware/check_v11_service_pads.py
+python3 scripts/tests/test_v11_insertion_geometry.py
 ```
 
 Kontroller `reports/`, arama ve geçersiz başlangıç kayıtları `whole-board-cp/` içindedir. Genel tam yerleşim araması `solve_v11_power_groups.py` ile `--fixed-origin-cells --strip-area-cuts --merge-touching-reserves --symmetry-passives --min-passives 128 --seconds 60` seçeneklerini kullandı. Yeni PCB üretiminde UUID/hash değişirse eski aramalar yeni dosyaya ait sayılmamalıdır.

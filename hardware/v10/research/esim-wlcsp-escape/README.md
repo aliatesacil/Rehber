@@ -33,12 +33,12 @@ Depo kökünde, KiCad 9 Python/CLI ortamıyla:
 
 ```bash
 source scripts/env.sh
-python3 scripts/build_v11_esim_escape.py
+python3 scripts/hardware/build_v11_esim_escape.py
 study=hardware/v10/research/esim-wlcsp-escape
 kicad-cli sch erc --format json -o "$study/reports/erc.json" "$study/esim-escape-review.kicad_sch"
 kicad-cli sch export netlist --format kicadxml -o "$study/reports/netlist.xml" "$study/esim-escape-review.kicad_sch"
 kicad-cli pcb drc --format json -o "$study/reports/drc.json" "$study/esim-escape-review.kicad_pcb"
-python3 scripts/check_v11_esim_escape.py
+python3 scripts/hardware/check_v11_esim_escape.py
 kicad-cli sch export svg -o "$study/preview/schematic" "$study/esim-escape-review.kicad_sch"
 ```
 

@@ -20,12 +20,12 @@ Grupların dış kutusu 2,174 × 4,609 mm; her parçanın kendi montaj kutusu ko
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_camera_cells.py
-python3 scripts/pack_v11_joint.py --camera-bypass --trials 512
-python3 scripts/check_v11_joint.py --camera-bypass
-python3 scripts/check_v11_camera_cells.py
-python3 scripts/preview_v11_joint.py --camera-bypass
-python3 scripts/preview_v11_camera_cells.py
+python3 scripts/hardware/build_v11_camera_cells.py
+python3 scripts/hardware/pack_v11_joint.py --camera-bypass --trials 512
+python3 scripts/hardware/check_v11_joint.py --camera-bypass
+python3 scripts/hardware/check_v11_camera_cells.py
+python3 scripts/hardware/preview_v11_joint.py --camera-bypass
+python3 scripts/hardware/preview_v11_camera_cells.py
 ```
 
 Proje ayarları ve footprint kütüphane tablosu passive-pool incelemesinden korunur. `cells.json` kaynak kartın SHA256 değerini içerir; şablonlar gerçek ayak izlerinden yeniden üretilir.

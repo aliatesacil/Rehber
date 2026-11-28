@@ -35,4 +35,4 @@ Aradaki **4,140116 mm² artış**, üreticinin zorunlu montaj alanı açıklamas
 - Kameradan alt yüzdeki J701'e kesintisiz kablo yolu, takviye bölgesinin düz kalması, bükülme yarıçapı, kilit erişimi ve montaj sırası. Mevcut 2,5 mm erişim kutusu bunların kanıtı değildir.
 - Güncel müşteri çizimi, gerçek parça ve üretici montaj onayı; bu katalog referansı üretime bırakılmadı.
 
-Yeniden üretim: `source scripts/env.sh`; `python3 scripts/build_v11_fh34_review.py`; `python3 scripts/check_v11_fh34_review.py`. Asıl devreyi veya firmware pinlerini değiştiren işlem yoktur.
+Yeniden üretim: `source scripts/env.sh`; `python3 scripts/hardware/build_v11_fh34_review.py`; `python3 scripts/hardware/check_v11_fh34_review.py`. Asıl devreyi veya firmware pinlerini değiştiren işlem yoktur.

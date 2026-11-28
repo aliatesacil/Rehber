@@ -1,6 +1,6 @@
 # ESP32-S3 kart devreye alma firmware'i
 
-**Ses donanımı eşleşmesi:** Varsayılan `v10` ve `pico1-n8r2` dosyaları 3 dB kazançlı TQFN devresi içindir. [Küçük WLP adayı](../../../hardware/v10/research/audio-wlp-candidate/README.md) için `python3 scripts/build_v11_pico1_firmware.py --audio-wlp`, ayrı `release/firmware/pico1-wlp-audio6` çıktısı üretir. Bu profil 6 dB donanıma sayısal 3 dB azaltma uygular; yalnız flash boyutunu seçmek ses profili seçimi yerine geçmez. Her iki ses profili için 9 senaryo ve tüm PCM16 örnekleri test edildi; fiziksel ses ölçülmedi.
+**Ses donanımı eşleşmesi:** Varsayılan `v10` ve `pico1-n8r2` dosyaları 3 dB kazançlı TQFN devresi içindir. [Küçük WLP adayı](../../../hardware/v10/research/audio-wlp-candidate/README.md) için `python3 scripts/firmware/build_v11_pico1_firmware.py --audio-wlp`, ayrı `release/firmware/pico1-wlp-audio6` çıktısı üretir. Bu profil 6 dB donanıma sayısal 3 dB azaltma uygular; yalnız flash boyutunu seçmek ses profili seçimi yerine geçmez. Her iki ses profili için 9 senaryo ve tüm PCM16 örnekleri test edildi; fiziksel ses ölçülmedi.
 
 **READ çekim onayı:** [İki basışlı okuma akışı](READ_WORKFLOW.md) artık GPS saatini hazırladıktan sonra Türkçe hazır açıklamasını tamamlar ve 30 saniye içinde yeni basış bekler. Kamera yalnız ikinci basışla açılır; bekleme sırasında basılı tutulan düğme çekim başlatmaz. 76 oturum, 62 ses ve 17 bütünleşik senaryo geçti; fiziksel kullanım henüz denenmedi.
 
@@ -11,7 +11,7 @@ PICO-1-N8R2 adayı için [ayrı 8 MB derleme profili](../../../hardware/v10/rese
 
 ## Derleme
 
-`bash scripts/build_v10_firmware.sh`
+`bash scripts/hardware/build_v10_firmware.sh`
 
 Espressif Arduino core **3.3.2** sabittir. ESP32-S3, 4 MB QIO flash, QSPI PSRAM, `no_fs` menü seçeneği üzerinde projeye ait `partitions.csv` bölüm tablosu, donanımsal USB CDC seçenekleri kullanılır. CLI/config yolu için `REHBER_ARDUINO_CLI` ve `REHBER_ARDUINO_CONFIG` değişkenleri kullanılabilir. SDK kurulum yolu pakete dahil edilmez; mevcut `.tools/esp32.yaml` yerel geliştirme ortamına özgüdür.
 
@@ -93,7 +93,7 @@ Fiziksel STOP ilk düşük okumada modemi acil keser, rota/titreşim ve GNSS'yi 
 USB servis bağlantısıyla, kamera ve modem kapalıyken READ düğmesini tutarak:
 
 ```sh
-python3 scripts/route_upload.py kendi_rotam.json --port /dev/ttyACM0 --v10-ram
+python3 scripts/common/route_upload.py kendi_rotam.json --port /dev/ttyACM0 --v10-ram
 ```
 
 JSON'da `walked_and_reviewed: true` yalnız gerçekten yürünerek kontrol edilmiş bir rota için kullanılmalıdır. Depodaki şablon gerçek rota değildir. Başarılı `OK-V10-RAM` yanıtından sonra READ bırakılır; sessiz USB hattında en az 1 saniye sonra `v` komutu verilebilir. `?` rota durumu, hedef nokta ve toplam nokta sayısını gösterir.
@@ -108,7 +108,7 @@ USB yükleyicinin eski flash protokolünü ve yeni RAM/flash protokollerini ayı
 ### Kalıcı rota kaydı
 
 ```sh
-python3 scripts/route_upload.py kendi_rotam.json --port /dev/ttyACM0 --v10-flash
+python3 scripts/common/route_upload.py kendi_rotam.json --port /dev/ttyACM0 --v10-flash
 ```
 
 Bu seçenek `U` / `READY-V10-FLASH` / `OK-V10-FLASH` protokolünü kullanır. RAM yüklemesindeki READ, STOP, kamera kapalı ve hat boşaltma şartları aynıdır. Motorlar ve GNSS önce durdurulur. En fazla 912 bayt veri CRC32, uzunluk, koordinat, nokta aralığı ve dönüş geometrisiyle doğrulanır; ardından NVS blob yazımı ve commit yapılır. Handle kapatılıp yeniden açılır; veri geri okunur, bayt bayt karşılaştırılır ve tekrar doğrulanır. Ancak bundan sonra başarı cevabı verilir ve RAM rotası değiştirilir. Başarısız yüklemede eski RAM rotası korunur ve oturum durmuş kalır.
@@ -173,7 +173,7 @@ IP doğrulandıktan sonra SIM/EPS yeniden sorgulanır. `freshContext=1` için g�
 
 `PDP`: 0 kapalı, 1 yapılandırılıyor, 2 etkinleştiriliyor, 3 IP denetleniyor, 4 son context sonucu etkin. `IPv4` son doğrulanan adrestir; tek başına güncel bağlantı kanıtı değildir. `freshContext` olumlu olsa da DNS, internet, TLS veya OCR sunucusuna erişildiği iddia edilmez. Kayıt/context kaybı veya hata normal modem kapanışını ister; otomatik yeniden aktivasyon yapılmaz. `q` modem üzerinden normal kapanış; `s`/STOP acil kesmedir. Ayrı QIDEACT yönetimi ve otomatik OCR görev sonu enerji politikası henüz eklenmedi.
 
-86 PDP/APN senaryosu ASan/UBSan ile geçti: yapılandırma/komut enjeksiyonunun reddi, adres ve context ayrıştırma, parçalı yanıt, uzun aktivasyonda komutların beklemesi, 150 saniye sınırı, hata yanıtları, deactivation mesajları, süre taşması ve 45 saniyelik simüle periyodik izleme. Önceki 67 SIM/EPS senaryosu da geçti. `bash scripts/check_v10_pdp_target.sh`, gerçek olmayan `test.invalid` APN'siyle ayrı geçici ESP32 derlemesi yapar. Sentetik APN/OCR ayarıyla güncel ayrı derleme 531.091 bayt flash / 43.260 bayt statik RAM kullanır; TLS/HTTP komutlarının binary içinde kaldığı denetlendi. Bu deneme binary'si pakete konulmaz ve silinir; varsayılan boş-APN derlemesi ayrı korunur.
+86 PDP/APN senaryosu ASan/UBSan ile geçti: yapılandırma/komut enjeksiyonunun reddi, adres ve context ayrıştırma, parçalı yanıt, uzun aktivasyonda komutların beklemesi, 150 saniye sınırı, hata yanıtları, deactivation mesajları, süre taşması ve 45 saniyelik simüle periyodik izleme. Önceki 67 SIM/EPS senaryosu da geçti. `bash scripts/hardware/check_v10_pdp_target.sh`, gerçek olmayan `test.invalid` APN'siyle ayrı geçici ESP32 derlemesi yapar. Sentetik APN/OCR ayarıyla güncel ayrı derleme 531.091 bayt flash / 43.260 bayt statik RAM kullanır; TLS/HTTP komutlarının binary içinde kaldığı denetlendi. Bu deneme binary'si pakete konulmaz ve silinir; varsayılan boş-APN derlemesi ayrı korunur.
 
 Özel yapılandırmayla derlenen binary de ayar içerir; yalnız başlık dosyasını dışlamak yeterli değildir. v10/v11 paketleyicileri `ConfigPrivate.h` mevcutsa veya hedef derleme kaydı özel yapılandırma gösteriyorsa genel paylaşım paketini oluşturmaz. Paylaşım için varsayılan boş-APN yapılandırmasıyla yeniden derleme gerekir. Hiçbir fiziksel APN/PDP, veri trafiği, TLS veya OCR deneyi yapılmadı.
 
@@ -211,7 +211,7 @@ Bağımsız FFmpeg çözümünde aynı örnek sayısı elde edildi; en büyük P
 
 Kaynaklar: [bileşen v1.0.3](https://github.com/chmorgan/esp-libhelix-mp3/tree/v1.0.3), [bağlı Helix kaynak sürümü](https://github.com/chmorgan/libhelix-mp3/tree/f4430799e70a4fff44513e71bd4459411802b819). Kaynak arşivi ve RPSL/RCSL bildirimleri [release/licenses](../../../release/licenses) içindedir; mevcut SDK `mp3dec.h` dosyası bu kaynak sürümüyle byte byte eşleşti. Host aritmetik uyarlaması `tests/media/helix_host_math.h` içindedir; hedefte SDK'nın Xtensa kodu kullanılır.
 
-Yeniden üretim: `python3 scripts/build_v10_speech_fixture.py`, `bash scripts/build_v10_firmware.sh`; bağımsız karşılaştırma için `python3 scripts/compare_v10_mp3.py --ffmpeg /path/to/ffmpeg`. Son komut, yeni üretilen `helix-reference.pcm` dosyasını kullanır. Hiçbir test cihazı flaşlamaz veya dış OCR servisine veri göndermez.
+Yeniden üretim: `python3 scripts/hardware/build_v10_speech_fixture.py`, `bash scripts/hardware/build_v10_firmware.sh`; bağımsız karşılaştırma için `python3 scripts/hardware/compare_v10_mp3.py --ffmpeg /path/to/ffmpeg`. Son komut, yeni üretilen `helix-reference.pcm` dosyasını kullanır. Hiçbir test cihazı flaşlamaz veya dış OCR servisine veri göndermez.
 
 
 ## OCR ses yanıtı alıcısı
@@ -226,7 +226,7 @@ Yeniden üretim: `python3 scripts/build_v10_speech_fixture.py`, `bash scripts/bu
 
 64 alıcı/depolama/ömür senaryosu ASan/UBSan ile geçti; 1–128 baytlık tüm parça büyüklükleri, bozuk/eksik/fazla yanıt, sınırlar, zaman aşımı ve sayaç taşması, bellek hatası, farklı istek kimliği, bozuk MP3, STOP ve tekrar başlatma denetlendi. Gerçek `services/ocr/app.py` başlıkları, önceden üretilmiş ses döndüren örnek motorla alıcıya ve gerçek Helix çözümleyicisine verildi: 110 kare, 63.360 mono örnek; doğrudan oynatmayla aynı PCM. Servis OCR motoru ve HTTP/TLS ağı bu deneyde çalıştırılmadı. [Alıcı raporu](../../../hardware/v10/electrical/reports/ocr-response-test.txt) · [Gerçek decoder raporu](../../../hardware/v10/electrical/reports/mp3-real-codec-test.txt).
 
-Derleme artık servis sözleşme örneği için Pillow bulunan Python gerektirir (`services/ocr/requirements.txt`). Farklı ortam için `REHBER_SERVICE_PYTHON=/yol/venv/bin/python bash scripts/build_v10_firmware.sh` kullanılabilir. Üretim cihazında fiziksel PSRAM, ses, modem ve durdurma gecikmesi henüz doğrulanmadı.
+Derleme artık servis sözleşme örneği için Pillow bulunan Python gerektirir (`services/ocr/requirements.txt`). Farklı ortam için `REHBER_SERVICE_PYTHON=/yol/venv/bin/python bash scripts/hardware/build_v10_firmware.sh` kullanılabilir. Üretim cihazında fiziksel PSRAM, ses, modem ve durdurma gecikmesi henüz doğrulanmadı.
 
 ## Hücresel JPEG yükleme
 

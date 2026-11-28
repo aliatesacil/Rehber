@@ -28,8 +28,8 @@ Düğmelerin üst yüze alınması, kasa basıcılarını tasarlamaz. Basıcı e
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --switch-clearance --trials 160
-python3 scripts/check_v11_joint.py --switch-clearance
-python3 scripts/check_v11_assembly_clearance.py --switch-clearance
-python3 scripts/preview_v11_joint.py --switch-clearance
+python3 scripts/hardware/pack_v11_joint.py --switch-clearance --trials 160
+python3 scripts/hardware/check_v11_joint.py --switch-clearance
+python3 scripts/hardware/check_v11_assembly_clearance.py --switch-clearance
+python3 scripts/hardware/preview_v11_joint.py --switch-clearance
 ```

@@ -23,7 +23,7 @@ CRC/JPEG işaretleri tam JPEG çözücü veya kötü niyetli eş kimlik doğrula
 
 ## Doğrulama
 
-`python3 scripts/test_host_frame_store.py`:
+`python3 scripts/tests/test_host_frame_store.py`:
 
 - 83 yeni sentetik senaryo; 4/511/512/513/4097/524288 bayt, 1/37/512 bayt tüketici okumaları, gerçek Receiver+BridgePowerGuard ile 512 KiB tam aktarım ve bayt karşılaştırması.
 - Normal kapatma/sonraki güç hatası, kaynak hatasının devir öncesi iptali, STOP ve eski sonuç, tekrar END/arm/BEGIN, kimlik/generation/süre taşması, 30/60 s sınırları, kısmi/yanlış CRC/işaretler, yanlış poz/güç ve örtüşen/geçersiz sınırlar.
@@ -34,4 +34,4 @@ CRC/JPEG işaretleri tam JPEG çözücü veya kötü niyetli eş kimlik doğrula
 
 ## Paket
 
-`release/rehber-kamera-host-goruntu-sahipligi-inceleme.zip` bu bileşenin kaynak, test, ARM nesne ve raporlarını içerir. `scripts/package_host_frame_store.py`, önceki sabitlenmiş dosya hash'lerini denetler ve arşivi ayrı dizinde çıkarıp host/ARM testlerini tekrar üretir. Python3, g++, harici ARM araç zinciri `/tmp/rehber-stm32-arm/bin` gereklidir; araç zinciri arşive alınmaz. `package-check.json` ve release yanındaki paket denetimi sonradan oluşan dış kanıtlardır; ZIP içinde kendi hash'lerini içermezler.
+`release/rehber-kamera-host-goruntu-sahipligi-inceleme.zip` bu bileşenin kaynak, test, ARM nesne ve raporlarını içerir. `scripts/release/package_host_frame_store.py`, önceki sabitlenmiş dosya hash'lerini denetler ve arşivi ayrı dizinde çıkarıp host/ARM testlerini tekrar üretir. Python3, g++, harici ARM araç zinciri `/tmp/rehber-stm32-arm/bin` gereklidir; araç zinciri arşive alınmaz. `package-check.json` ve release yanındaki paket denetimi sonradan oluşan dış kanıtlardır; ZIP içinde kendi hash'lerini içermezler.

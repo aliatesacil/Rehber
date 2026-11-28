@@ -42,7 +42,7 @@ Ayrı gerçek NrfHostApplication testinde, yeni dış sağlık sahibi flag'i ile
 
 [Native denetim](native-check.json): **128232 bayt Cortex-M33 firmware**. ELF/HEX/BIN aynı flash içeriği,58 gerçek GPIO-net eşleşmesi, tek I²C1/ADC1 sahibi, statik bellek/vector/flash sınırları ve gerçek ARM GPIO/ADC/power/motion çağrı yolu denetlenir. Otomatik LogicPowerBegin çağrısı yoktur. Firmware flash edilmedi. Önceki77 hedef dosyasından73'ü byte olarak korunur; VitalsHardware.cpp, NrfHostApplication.h, main.cpp ve linker değişti; üç başlık eklendi. KiCad ve mekanik aşamalar aynı kaldı.
 
-API'ler güvenilen foreground çağrılarıdır: `Rehber_LogicPowerConfigure`, `Begin`, `Stop`, `Ready`. Hazır bir fiziksel profil yüklenmez. [İnceleme ZIP'i](../../../../release/rehber-stm32-adc-logic-guc-baglantisi-inceleme.zip) SDK/toolchain ve tam üretici PDF'lerini içermez. Yeniden üretim: `python3 scripts/test_u575_logic_power.py`, `python3 scripts/build_u575_logic_power.py`, `python3 scripts/check_u575_logic_power_native.py`.
+API'ler güvenilen foreground çağrılarıdır: `Rehber_LogicPowerConfigure`, `Begin`, `Stop`, `Ready`. Hazır bir fiziksel profil yüklenmez. [İnceleme ZIP'i](../../../../release/rehber-stm32-adc-logic-guc-baglantisi-inceleme.zip) SDK/toolchain ve tam üretici PDF'lerini içermez. Yeniden üretim: `python3 scripts/tests/test_u575_logic_power.py`, `python3 scripts/firmware/build_u575_logic_power.py`, `python3 scripts/hardware/check_u575_logic_power_native.py`.
 
 ## Kalan işler
 

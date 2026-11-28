@@ -90,9 +90,9 @@ Saat/kimlik sarmalanması, ayar bozulması/kesilmesi, tekrar okuma, rota dönü�
 11 ayrı aşamada STOP, kamera/ses güç arızası, UTC yokluğu ve bozuk yanıt kapsanır.
 
 Tekrar üretim
-python3 scripts/build_v11_read.py
-python3 scripts/check_v11_read.py --sdk <NCS3.2.4>
-python3 scripts/validate_v11_read.py
+python3 scripts/firmware/build_v11_read.py
+python3 scripts/firmware/check_v11_read.py --sdk <NCS3.2.4>
+python3 scripts/tests/validate_v11_read.py
 Build mevcut yerel Arduino/NCS/JDK araçlarını kullanır; indirme veya cihaz
 programlama yapmaz. Gerekirse scripts/env.sh araç yollarını kurar.
 

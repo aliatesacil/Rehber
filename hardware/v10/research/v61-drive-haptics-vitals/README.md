@@ -26,7 +26,7 @@ Hareket profili minimum-sarsıntı (5. derece) eğrisidir. Hız gerektiğinde yu
 - −45° → +45°: **0,443 s**. 0 → 45°: **0,222 s**.
 - Tam hızdan STOP: 87 ms (en çok 16,4° ileri gider).
 
-Titreşim modeli: [drum_vibration_v61.py](../../../../scripts/drum_vibration_v61.py) → [drum-vibration-friction0.08mNm.json](drum-vibration-friction0.08mNm.json). Bileğe üç yol hesaplandı:
+Titreşim modeli: [drum_vibration_v61.py](../../../../scripts/hardware/drum_vibration_v61.py) → [drum-vibration-friction0.08mNm.json](drum-vibration-friction0.08mNm.json). Bileğe üç yol hesaplandı:
 - (A) hareketli kütlenin tepkisi,
 - (B) mikro-adım dalgalanması (takozlardan geçer),
 - (C) contaların sürtünme takılması (doğrudan kasaya geçer).
@@ -66,7 +66,7 @@ Test: [ppg_vitals_test.cpp](../../../../tests/media/ppg_vitals_test.cpp), 34 sen
 
 ## 4. CAD (v61)
 
-Model: [drive61.scad](../../../../mechanical/v61-isolated-drive/drive61.scad). Kontrol: [check_isolated_drive_v61.py](../../../../scripts/check_isolated_drive_v61.py) → [cad-check.json](cad-check.json). **25/25 sorgu beklendiği gibi.**
+Model: [drive61.scad](../../../../mechanical/v61-isolated-drive/drive61.scad). Kontrol: [check_isolated_drive_v61.py](../../../../scripts/firmware/check_isolated_drive_v61.py) → [cad-check.json](cad-check.json). **25/25 sorgu beklendiği gibi.**
 
 - **Tambur gövdesi:** Tambur 10,3 mm'ye kısaldı (pencere 8,5 mm; X yönündeki görüş alanı ~4,1 mm istiyor). Böylece helisel kam, eSIM modülü (X ≤ 23,4) ile tambur kutusu arasına sığdı.
 - **Kam:** Pim kanalda ±45° boyunca hiç çarpmıyor ve her açıda kavrıyor. Tambur uçları çerçevedeki burçlarda.
@@ -82,7 +82,7 @@ Model: [drive61.scad](../../../../mechanical/v61-isolated-drive/drive61.scad). K
 
 ## 5. Tek bileklik üretim fiyatı
 
-Hesap: [v61_single_unit_cost.py](../../../../scripts/v61_single_unit_cost.py) → [single-unit-cost.json](single-unit-cost.json). Kur: 49,94 TL/$.
+Hesap: [v61_single_unit_cost.py](../../../../scripts/hardware/v61_single_unit_cost.py) → [single-unit-cost.json](single-unit-cost.json). Kur: 49,94 TL/$.
 
 Bu, **bir adet** prototip bilekliğin Türkiye'de yapılma maliyetidir:
 - Parçalar tek adet fiyatıyla alınıyor.

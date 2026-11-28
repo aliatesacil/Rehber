@@ -33,7 +33,7 @@ v52'de deri cebi servoya çarpmasın diye y ≥ 19,07'ye kaydırılmıştı. Oys
 
 ## Kontroller
 
-[check_large_keys_v53.py](../../scripts/check_large_keys_v53.py) → [large-keys-check.json](../../hardware/v10/research/v57-decisions/large-keys-check.json). **14/14 sorgu beklendiği gibi:**
+[check_large_keys_v53.py](../../scripts/hardware/check_large_keys_v53.py) → [large-keys-check.json](../../hardware/v10/research/v57-decisions/large-keys-check.json). **14/14 sorgu beklendiği gibi:**
 - Tuşlar dinlenmede ve basılıyken kapak/körük süpürmesine (0–45°), kasaya, ayırıcıya ve birbirine çarpmıyor.
 - Basılı tuşun yay kolonu zarı yalnız ≈ 0,08 mm bastırıyor; eğim yüzünden uzak kenarda +0,02 mm.
 - İticiler iç gövdelerle, kapakla ve kasayla çakışmıyor.
@@ -46,7 +46,7 @@ v52'de deri cebi servoya çarpmasın diye y ≥ 19,07'ye kaydırılmıştı. Oys
 - Boştayken, bekletilen görüntü tutulurken veya kablo nedeniyle durdurmada titreşim yok.
 - Titreşim başarısız olsa bile STOP engellenmiyor.
 - Testler: [u575_key_feedback_test.cpp](../../tests/stm32u575/u575_key_feedback_test.cpp) 12 senaryo / 31 doğrulama. Eski 48 senaryoluk READ testi yeni başlıkla da geçiyor. ASan/UBSan açık.
-- ARM derlemesi: [build_u575_key_feedback.py](../../scripts/build_u575_key_feedback.py), Cortex-M33, kod bölümü 137 220 bayt.
+- ARM derlemesi: [build_u575_key_feedback.py](../../scripts/firmware/build_u575_key_feedback.py), Cortex-M33, kod bölümü 137 220 bayt.
 
 ## Erişilebilirlik gereksinimlerine göre değerlendirme (tasarım düzeyi)
 

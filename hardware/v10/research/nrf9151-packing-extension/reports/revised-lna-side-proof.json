@@ -1851,12 +1851,12 @@
     }
   ],
   "source_sha256": {
-    "scripts/extend_v11_lna_side_proof.py": "4b1d0af9cf5dc8b0a9d12562e668224d36c22cf4858a9a3d4a034caac4e685d4",
+    "scripts/hardware/extend_v11_lna_side_proof.py": "4b1d0af9cf5dc8b0a9d12562e668224d36c22cf4858a9a3d4a034caac4e685d4",
     "hardware/v10/research/nrf9151-packing-extension/spacing-candidate/problem.json": "81b354ff3743dfb2b9c5b478ad9d3bd8e746b86c9a028ad9b7c1c08cc4adfa0f",
-    "scripts/extend_v11_lna_sides.py": "230de7f95925723d102a0875da8ed4a7c0c82c332b961efb2448fd50e00518e1",
-    "scripts/extend_v11_radio_solver.py": "ad0ff6427497bc5e0ccab468289b0f933671d4ba59943c05332dff91847b36e7",
-    "scripts/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
-    "scripts/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c"
+    "scripts/common/extend_v11_lna_sides.py": "230de7f95925723d102a0875da8ed4a7c0c82c332b961efb2448fd50e00518e1",
+    "scripts/common/extend_v11_radio_solver.py": "ad0ff6427497bc5e0ccab468289b0f933671d4ba59943c05332dff91847b36e7",
+    "scripts/common/investigate_v11_radio_solver.py": "b697bf7aaaf51bdb348223c91f1a83341c7903c6928f4cb04bda002deb8f43bc",
+    "scripts/common/investigate_v11_radio_sides.py": "77016d64124974d5ac537b53e3ead32cfd1d55d01b2aea3a4ea336c7b7b6b21c"
   },
   "proof": "Same-face nonoverlap requires a separating rectangle side. Sides whose module-pin-to-boundary distance already exceeds the original limit remain impossible after adding the nonnegative paired-pad edge margin. These constraints are logically redundant and preserve all original options and geometry.",
   "implication_count": 56,

@@ -30,14 +30,14 @@ Yeniden denetleme:
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_neighborhood.py --name bottom
-python3 scripts/check_v11_neighborhood.py --name back-upper
-python3 scripts/check_v11_functional_placement.py --review-folder functional-neighborhood
-python3 scripts/check_v11_joint.py --compact-power --review-folder functional-neighborhood
-python3 scripts/check_v11_power_cells.py --compact-power --review-folder functional-neighborhood
-python3 scripts/check_v11_camera_cells.py --compact-power --review-folder functional-neighborhood
-python3 scripts/check_v11_lte_bypass.py --compact-power --review-folder functional-neighborhood
-python3 scripts/check_v11_refinement.py --baseline clock-gnss-placement --review-folder functional-neighborhood
+python3 scripts/hardware/check_v11_neighborhood.py --name bottom
+python3 scripts/hardware/check_v11_neighborhood.py --name back-upper
+python3 scripts/hardware/check_v11_functional_placement.py --review-folder functional-neighborhood
+python3 scripts/hardware/check_v11_joint.py --compact-power --review-folder functional-neighborhood
+python3 scripts/hardware/check_v11_power_cells.py --compact-power --review-folder functional-neighborhood
+python3 scripts/hardware/check_v11_camera_cells.py --compact-power --review-folder functional-neighborhood
+python3 scripts/hardware/check_v11_lte_bypass.py --compact-power --review-folder functional-neighborhood
+python3 scripts/common/check_v11_refinement.py --baseline clock-gnss-placement --review-folder functional-neighborhood
 ```
 
 Sonraki yerleşim çalışmaları için [doğrulanmış başlangıç çözümü](whole-board-cp/verified-feasible-hint.json) 57 zorunlu + 99 R/C girişi içerir. 46 R/C ve üç kesin arayüz footprint'i henüz dışarıdadır.

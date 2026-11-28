@@ -33,11 +33,11 @@ Yerleşim ve motor çizimleri görsel olarak incelendi. Aktif elektrik PCB’si 
 
 ```sh
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --passive-pool --trials 512
-python3 scripts/check_v11_joint.py --passive-pool
-python3 scripts/check_v11_passive_repair.py --pool
-python3 scripts/check_v11_motor_egress.py --passive-pool
-python3 scripts/preview_v11_joint.py --passive-pool
+python3 scripts/hardware/pack_v11_joint.py --passive-pool --trials 512
+python3 scripts/hardware/check_v11_joint.py --passive-pool
+python3 scripts/hardware/check_v11_passive_repair.py --pool
+python3 scripts/hardware/check_v11_motor_egress.py --passive-pool
+python3 scripts/hardware/preview_v11_joint.py --passive-pool
 ```
 
-KiCad proje ayarları ve fp-lib-table, motor-egress incelemesinden korunur. `scripts/passive_packing.py` salt tamsayı geometri yardımcısıdır; cihaz kurallarını çağıran paketleyici uygular, ayrı kontrol betiği gerçek KiCad dosyasını geri okur. Önceki çalışma karşılaştırma için tutulur.
+KiCad proje ayarları ve fp-lib-table, motor-egress incelemesinden korunur. `scripts/common/passive_packing.py` salt tamsayı geometri yardımcısıdır; cihaz kurallarını çağıran paketleyici uygular, ayrı kontrol betiği gerçek KiCad dosyasını geri okur. Önceki çalışma karşılaştırma için tutulur.

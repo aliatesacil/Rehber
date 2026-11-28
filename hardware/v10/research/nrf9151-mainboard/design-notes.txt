@@ -111,9 +111,9 @@ Denetim: reports/check.json ve reports/courtyard-area.json.
 
 Yeniden üretme (proje kökü, KiCad9 Python ortamı):
 source scripts/env.sh
-python3 scripts/build_v11_nrf9151_mainboard.py
-python3 scripts/check_v11_nrf9151_mainboard.py
-python3 scripts/preview_v11_nrf9151_mainboard.py
-python3 scripts/validate_v11_nrf9151_mainboard.py
+python3 scripts/hardware/build_v11_nrf9151_mainboard.py
+python3 scripts/hardware/check_v11_nrf9151_mainboard.py
+python3 scripts/hardware/preview_v11_nrf9151_mainboard.py
+python3 scripts/firmware/validate_v11_nrf9151_mainboard.py
 PNG için preview komutuna --raster-python /CairoSVG-yüklü/python ekleyin.
 Şema rasterları2800px genişliktedir; PNG yenilendiyse validate komutunu sonra çalıştırın.

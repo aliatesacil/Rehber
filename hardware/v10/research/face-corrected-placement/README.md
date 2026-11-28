@@ -36,7 +36,7 @@ Depo kökünde, OR-Tools 9.14.6206 içeren Python ile:
 python3 tests/placement/face_encoding_regression.py
 python3 tests/placement/neighborhood_oracle.py
 python3 tests/placement/symmetry_oracle.py
-python3 scripts/solve_v11_symmetric_layout.py --seconds 120
+python3 scripts/hardware/solve_v11_symmetric_layout.py --seconds 120
 ```
 
 Gerçek üretim, pil/anten/RF davranışı, mekanik sığma, 60 g ve sahada yardımcı kullanım hâlâ doğrulanmadı. Bu rapor üretime hazır kart veya çalışan fiziksel bileklik iddiası değildir.

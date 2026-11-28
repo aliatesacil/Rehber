@@ -20,7 +20,7 @@ Bu klasör taşınabilir **ModemPower.h**, **ControlExpander.h**, **GnssPower.h*
 
 [Şema ve kaynaklar](../../../hardware/v10/power/README.md) · [Test](../../../tests/app/modem_power_v10_test.cpp).
 
-Kontrol genişletici sürücüsü 79 host senaryosunda sınandı. Önce çıkış yazmaçlarını, sonra yönleri kurar; hatada GPIO48 üzerinden reset uygular. Her 50 ms ve her komuttan önce yazmaçları denetler. Kamera/modem güç sıralaması ayrı CameraPower/ModemLifecycle sürücülerindedir. **I²C/expander ve kamera saat/kimlik katmanı hedefte derlenmiştir; kamera yakalama derlenmiştir; fiziksel doğrulama ve tam cihaz HAL entegrasyonu eksiktir.** GPIO tabloları `scripts/v10_control_pins.py` ile üretilir. [Kontrol şeması ve sınırlamalar](../../../hardware/v10/control/README.md).
+Kontrol genişletici sürücüsü 79 host senaryosunda sınandı. Önce çıkış yazmaçlarını, sonra yönleri kurar; hatada GPIO48 üzerinden reset uygular. Her 50 ms ve her komuttan önce yazmaçları denetler. Kamera/modem güç sıralaması ayrı CameraPower/ModemLifecycle sürücülerindedir. **I²C/expander ve kamera saat/kimlik katmanı hedefte derlenmiştir; kamera yakalama derlenmiştir; fiziksel doğrulama ve tam cihaz HAL entegrasyonu eksiktir.** GPIO tabloları `scripts/hardware/v10_control_pins.py` ile üretilir. [Kontrol şeması ve sınırlamalar](../../../hardware/v10/control/README.md).
 
 GPS güç sıralaması 23 host senaryosunda doğrulandı. Önce ControlExpander hazır olmalı; `GnssPower::interfaceReady()` konum geçerliliği değildir. I²C hatasında tüm expander çıkışları fiziksel resetle kapanabilir; uygulama diğer alt sistemleri de kurtarmalıdır. P13/bit11 GNSS_IO_EN çıkışı, P17/bit15 GNSS_PG girişi oldu. `GnssPower.h` içindeki adaptör bu atamaları kullanır. [Devre ve sınırlar](../../../hardware/v10/electrical/GNSS.md).
 

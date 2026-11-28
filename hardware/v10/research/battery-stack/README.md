@@ -32,4 +32,4 @@ Ana kartı aşağı kaydırmak ayrıca kontrol edildi: 1,00 mm taban + 1,40 mm a
 
 Bu araştırma ilk yapıldığında RF incelemesi 156 içeride / 97 dışarıdaydı. Güncel [modem toleranslı inceleme](../modem-tolerance/README.md) 226/28 sonucundadır; bu kesit hesabı onun tam parça konumlarını temsil etmez. Daha fazla koordinat denemesi yerine, doğrulanmış daha küçük kamera/FPC geometrisi veya parça işlevlerini koruyan devre sadeleştirmesi gerekiyor. Fiziksel numune olmadan mevcut pencere açıklığı, pil şişmesi, ısıl davranış ve anten performansı onaylanamaz. Bu inceleme tek başına 60 g, pil ömrü veya tam sığma kanıtı değildir.
 
-Yeniden hesaplamak için proje kökünde `python3 scripts/screen_v11_battery_stack.py`, ardından `python3 scripts/check_v11_battery_stack.py` çalıştırılır. Kaynak HTML'leri yeniden dağıtılmaz; URL ve SHA256 denetim kaydı korunur.
+Yeniden hesaplamak için proje kökünde `python3 scripts/mechanical/screen_v11_battery_stack.py`, ardından `python3 scripts/mechanical/check_v11_battery_stack.py` çalıştırılır. Kaynak HTML'leri yeniden dağıtılmaz; URL ve SHA256 denetim kaydı korunur.

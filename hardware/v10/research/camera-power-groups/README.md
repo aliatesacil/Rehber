@@ -32,12 +32,12 @@ Kasa hedefi **47 × 41 × 9,85 mm**, kordon dahil ağırlık hedefi **≤60 g**.
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_camera_cells.py --power-control
-python3 scripts/pack_v11_joint.py --camera-power-groups --trials 512
-python3 scripts/check_v11_joint.py --camera-power-groups
-python3 scripts/check_v11_camera_cells.py --power-control
-python3 scripts/preview_v11_joint.py --camera-power-groups
-python3 scripts/preview_v11_camera_cells.py --power-control
+python3 scripts/hardware/build_v11_camera_cells.py --power-control
+python3 scripts/hardware/pack_v11_joint.py --camera-power-groups --trials 512
+python3 scripts/hardware/check_v11_joint.py --camera-power-groups
+python3 scripts/hardware/check_v11_camera_cells.py --power-control
+python3 scripts/hardware/preview_v11_joint.py --camera-power-groups
+python3 scripts/hardware/preview_v11_camera_cells.py --power-control
 ```
 
 Proje ayarları ve kütüphane tablosu camera-bypass incelemesinden korunur. `cells.json` kaynak PCB’nin SHA256 değerini ve kaynakları içerir.

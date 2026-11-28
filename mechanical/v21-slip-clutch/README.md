@@ -18,4 +18,4 @@ Firmware değiştirilmedi. `guardVerified`, `clutchVerified`, `adcVerified`, `pa
 
 **60 g toplam ağırlık, pil süresi ve tam elektronik sığma doğrulanmadı.** Eski 57,4 g bütçesi sağlık elektroniğini içermez; bu aday için tartım veya yeni toplam kütle iddiası yoktur. Kullanıcının fiziksel numune üretme imkânı olmadığı için sonuçlar dijital inceleme olarak kalır.
 
-Yeniden üretim: depo kökünde `.tools/placement-python/bin/python scripts/build_slip_clutch.py`, ardından `check_slip_clutch.py`, `audit_slip_clutch.py`, `render_slip_clutch.py` çalışır. İnceleme manifesti oluştuktan sonra aynı aşama yeniden yazılmaz; değişiklik yeni klasörde yapılır. Bağımlı v11/v16/v19/v20 kaynakları paket içinde korunur.
+Yeniden üretim: depo kökünde `.tools/placement-python/bin/python scripts/hardware/build_slip_clutch.py`, ardından `check_slip_clutch.py`, `audit_slip_clutch.py`, `render_slip_clutch.py` çalışır. İnceleme manifesti oluştuktan sonra aynı aşama yeniden yazılmaz; değişiklik yeni klasörde yapılır. Bağımlı v11/v16/v19/v20 kaynakları paket içinde korunur.

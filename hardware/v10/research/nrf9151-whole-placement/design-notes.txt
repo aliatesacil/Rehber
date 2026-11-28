@@ -75,15 +75,15 @@ Yeniden üretim:
   scripts/env.sh; .tools/placement-python/bin/python ile:
   tests/placement/geometry_symmetry_oracle.py
   tests/placement/area_constraints_oracle.py
-  scripts/solve_v11_whole_geometry.py --mode all --seconds 180 --label ...
-  scripts/analyze_v11_area_domains.py --mode all --freeze-radio
-  scripts/solve_v11_capacity_geometry.py --mode all --freeze-radio --seconds 180 --label ...
-  scripts/build_v11_ground_network.py
-  scripts/check_v11_ground_connectivity.py
-  scripts/integrate_v11_ground_network.py
-  scripts/check_v11_ground_transfer.py
-  scripts/preview_v11_ground_network.py
-  scripts/validate_v11_whole_placement.py
+  scripts/hardware/solve_v11_whole_geometry.py --mode all --seconds 180 --label ...
+  scripts/hardware/analyze_v11_area_domains.py --mode all --freeze-radio
+  scripts/hardware/solve_v11_capacity_geometry.py --mode all --freeze-radio --seconds 180 --label ...
+  scripts/hardware/build_v11_ground_network.py
+  scripts/hardware/check_v11_ground_connectivity.py
+  scripts/hardware/integrate_v11_ground_network.py
+  scripts/hardware/check_v11_ground_transfer.py
+  scripts/hardware/preview_v11_ground_network.py
+  scripts/hardware/validate_v11_whole_placement.py
   Sonuçlar ayrı aday klasörlerinde üretilmeli; donmuş kanıtlar değiştirilmemeli.
 
 Birincil yönergeler:

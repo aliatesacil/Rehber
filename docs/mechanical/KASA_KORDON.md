@@ -56,7 +56,7 @@ Kapaktaki READ ve STOP anahtarları ilgili GPIO/GND hatlarına kabloyla bağlan�
 
 ## Yapılan kontrol ve tamamlanma kapıları
 
-OpenSCAD katıları STL'ye üretildi; kapalı ağ, pozitif hacim, nominal PCB sığması, GPS üst boşluğu ve conta toleransları otomatik kontrol ediliyor. Komut: `python3 scripts/check_mechanical.py` (NumPy ve trimesh gerekir). Sayısal kontroller, tüm bileşenlerin üç boyutlu çarpışma analizi veya gerçek dayanım testi değildir.
+OpenSCAD katıları STL'ye üretildi; kapalı ağ, pozitif hacim, nominal PCB sığması, GPS üst boşluğu ve conta toleransları otomatik kontrol ediliyor. Komut: `python3 scripts/mechanical/check_mechanical.py` (NumPy ve trimesh gerekir). Sayısal kontroller, tüm bileşenlerin üç boyutlu çarpışma analizi veya gerçek dayanım testi değildir.
 
 | Kalan kapı | Tamamlandığını gösterecek kanıt |
 |---|---|

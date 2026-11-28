@@ -17,7 +17,7 @@ Kart bu iki düğmenin üzerini kapatıyor ve ikisine de basılamıyor. v54 plan
 
 ## Denenen düzen
 
-[Planlayıcı](../../../../scripts/plan_elevated_power_card_v55.py), v54 ile aynı 30 parçayı ve aynı yükseklik kurallarını kullanır. Değişenler:
+[Planlayıcı](../../../../scripts/hardware/plan_elevated_power_card_v55.py), v54 ile aynı 30 parçayı ve aynı yükseklik kurallarını kullanır. Değişenler:
 
 - SW201: Ø2,0 mm karttan geçen delik (Ø1,5 mm pim + 0,25 mm radyal boşluk, proje varsayımı) ve iki yüzde 0,5 mm kenar payı.
 - SW1: Kart kenarı x ≥ 19,477 ve y ≤ 34,127 aralığında çentiklendi. U2/L2 anahtarlama bloğu, iç düzeni korunarak 1,05 mm sola kaydırıldı.

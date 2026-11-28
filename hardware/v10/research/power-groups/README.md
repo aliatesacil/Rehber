@@ -45,25 +45,25 @@ Bir sonraki adım, özellikle U1'in farklı göreli parça düzenlerini ve C1 i�
 
 ```sh
 source scripts/env.sh
-python3 scripts/build_v11_power_cells.py
-python3 scripts/build_v11_power_gallery.py
-python3 scripts/check_v11_power_cells.py --gallery
-python3 scripts/preview_v11_power_cells.py
-python3 scripts/prepare_v11_ldo_packing.py --power-groups
-python3 scripts/export_v11_power_solver.py
+python3 scripts/hardware/build_v11_power_cells.py
+python3 scripts/hardware/build_v11_power_gallery.py
+python3 scripts/hardware/check_v11_power_cells.py --gallery
+python3 scripts/hardware/preview_v11_power_cells.py
+python3 scripts/hardware/prepare_v11_ldo_packing.py --power-groups
+python3 scripts/hardware/export_v11_power_solver.py
 # OR-Tools 9.14.6206 kurulu ayrı Python ortamıyla:
-python scripts/solve_v11_power_groups.py hardware/v10/research/power-groups/whole-board-cp/problem.json --seconds 180
+python scripts/common/solve_v11_power_groups.py hardware/v10/research/power-groups/whole-board-cp/problem.json --seconds 180
 # KiCad Python ortamıyla; çözüm yoksa mevcut dosyaları korur:
-python3 scripts/apply_v11_power_solver.py
+python3 scripts/hardware/apply_v11_power_solver.py
 ```
 
 Bir FEASIBLE/OPTIMAL çözüm gerçekten uygulanırsa şu bağımsız kontroller ayrıca gereklidir:
 
 ```sh
-python3 scripts/check_v11_joint.py --power-groups
-python3 scripts/check_v11_camera_cells.py --power-groups
-python3 scripts/check_v11_lte_bypass.py --power-groups
-python3 scripts/check_v11_power_cells.py
+python3 scripts/hardware/check_v11_joint.py --power-groups
+python3 scripts/hardware/check_v11_camera_cells.py --power-groups
+python3 scripts/hardware/check_v11_lte_bypass.py --power-groups
+python3 scripts/hardware/check_v11_power_cells.py
 ```
 
 Tam galeri bütün kartın yerini tutmaz; bütün kartın yalnız XY kontrolü de üretim onayı değildir.

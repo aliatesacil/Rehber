@@ -69,9 +69,9 @@ Kaynak: firmware/nrf91/RehberNrf91
 Kart: firmware/nrf91/boards/rehber/rehber_nrf9151
 Hedef: rehber_nrf9151/nrf9151/ns
 Resmi NCS v3.2.4 modülleri ve araç zinciri kurulu Python ortamından proje kökünde:
-  python scripts/build_v11_nordic.py --sdk <NCS kökü> --toolchain <Zephyr SDK0.17.0>
+  python scripts/firmware/build_v11_nordic.py --sdk <NCS kökü> --toolchain <Zephyr SDK0.17.0>
   source scripts/env.sh
-  <NCS Python> scripts/check_v11_nordic.py
+  <NCS Python> scripts/hardware/check_v11_nordic.py
 Script ağdan indirme yapmaz, kartı programlamaz. Python ortamında cmake (<4),
 ninja, west1.4.0, pyelftools, pyyaml, pykwalify, packaging, cbor2, intelhex,
 cryptography, jinja2 bulunmalıdır. Tam sürüm ve kaynak parmak izleri sdk-lock.json'da.

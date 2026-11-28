@@ -24,4 +24,4 @@ Uygulama duraklatıldığında veya iptal düğmesine basıldığında USB işi 
 
 [Doğrulama raporu](reports/validation.json): 14 Android birim testi, 21 Java→gerçek C++ kodlama/yükleme/geri okuma örneği ve 3.433 fiziksel başlatma davranışını taklit eden host senaryosu geçti. C++ testleri ASan/UBSan kullanır. Dört firmware hedefi ve APK derlendi; APK v2 imzası doğrulandı. Gerçek Android telefonu, USB kablosu, GNSS, motor veya görme engelli kullanıcı testi yapılmadı. Yerleşimdeki beş grup çakışması ve eksik 128 R/C çözülmedi.
 
-Yeniden üretim: Android’de `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug`, proje kökünde `source scripts/env.sh` ve `python3 scripts/check_v11_usb_route.py`. APK/hedef derlemeler ayrıca oluşturulur. [Android resmi USB host açıklaması](https://developer.android.com/develop/connectivity/usb/host).
+Yeniden üretim: Android’de `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug`, proje kökünde `source scripts/env.sh` ve `python3 scripts/android/check_v11_usb_route.py`. APK/hedef derlemeler ayrıca oluşturulur. [Android resmi USB host açıklaması](https://developer.android.com/develop/connectivity/usb/host).

@@ -34,4 +34,4 @@ Sağlık güç sıralaması ve fiziksel 1,8 V izleme; gerçek I²C adres/hat yü
 
 Servo, kamera ve batarya tamamen ana gövdede; kapalı sınır 47 × 41 × 9,85 mm ve tek asimetrik kordon/toka dahil ≤60 g korunur. Tam sığma, gerçek ağırlık, pil süresi, sıkışma güvenliği, tutma/aktarma, kamera FPC, dayanıklılık ve ergonomi doğrulanmadı. Android/OCR/ses ve Türkiye operatör/IMEI kabulü de tamamlanmış değildir. Hedef tamamlanmadı.
 
-Yeniden üretim: `python3 scripts/test_u575_motion_bus.py`, `python3 scripts/build_u575_motion_bus.py`, `python3 scripts/check_u575_motion_bus_native.py`. Sabitlenmiş SDK/toolchain yerel bağımlılıktır. [İnceleme ZIP'i](../../../../release/rehber-stm32-hareket-sensoru-baglantisi-inceleme.zip) SDK/toolchain içermez; kaynak ve testlerle birlikte inceleme içindir.
+Yeniden üretim: `python3 scripts/tests/test_u575_motion_bus.py`, `python3 scripts/firmware/build_u575_motion_bus.py`, `python3 scripts/hardware/check_u575_motion_bus_native.py`. Sabitlenmiş SDK/toolchain yerel bağımlılıktır. [İnceleme ZIP'i](../../../../release/rehber-stm32-hareket-sensoru-baglantisi-inceleme.zip) SDK/toolchain içermez; kaynak ve testlerle birlikte inceleme içindir.

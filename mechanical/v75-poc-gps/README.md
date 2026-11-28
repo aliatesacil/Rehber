@@ -3,8 +3,8 @@
 > **14 Kasım 2026:** Basılacak sürüm [v77](../v77-poc-duzeltme/README.md).
 
 Tarih: 13 Kasım 2026. Önceki: [v74](../v74-poc-gelistirme/README.md) (değiştirilmedi). CAD: [poc75.scad](poc75.scad).
-- Kontroller: [check_poc75.py](../../scripts/check_poc75.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc75.py](../../scripts/print_check_poc75.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc75.py](../../scripts/mechanical/check_poc75.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc75.py](../../scripts/mechanical/print_check_poc75.py) → [print-check.json](print-check.json)
 - Pin planı: [EspCamBoard.h](../../firmware/poc/EspCamBoard.h)
 - Parça listesi: [REHBER-PoC-malzeme-listesi.xlsx](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx)
 

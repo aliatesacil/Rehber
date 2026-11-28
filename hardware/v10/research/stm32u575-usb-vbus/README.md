@@ -28,13 +28,13 @@ Q1201 için **Toshiba SSM3K15AMFV** seçildi. R1201=33k VBUS–gate seri, R1202=
 
 ```
 source scripts/env.sh
-.tools/placement-python/bin/python scripts/build_v11_u575_usb_vbus.py
-.tools/placement-python/bin/python scripts/check_v11_u575_usb_vbus.py
-.tools/placement-python/bin/python scripts/build_v11_u575_usb_vbus_model.py
-.tools/placement-python/bin/python scripts/check_v11_u575_usb_vbus_model.py
-python3 scripts/validate_v11_u575_usb_vbus.py
-python3 scripts/package_v11_u575_usb_vbus.py
-python3 scripts/check_v11_u575_usb_vbus_package.py
+.tools/placement-python/bin/python scripts/hardware/build_v11_u575_usb_vbus.py
+.tools/placement-python/bin/python scripts/hardware/check_v11_u575_usb_vbus.py
+.tools/placement-python/bin/python scripts/hardware/build_v11_u575_usb_vbus_model.py
+.tools/placement-python/bin/python scripts/hardware/check_v11_u575_usb_vbus_model.py
+python3 scripts/hardware/validate_v11_u575_usb_vbus.py
+python3 scripts/common/package_v11_u575_usb_vbus.py
+python3 scripts/firmware/check_v11_u575_usb_vbus_package.py
 ```
 
-KiCad CLI, yerel extract edilmiş runtime'ı `bwrap` içinde kullanır; `/usr/share/kicad` ve wx kullanıcı veri yolu yalnız bu süreçte bağlanır, sistem kurulumu/HOME değiştirme yapılmaz. `python3 scripts/restore_v11_cad_tools.py` runtime'ı saklanan31 Debian paketiyle geri getirir. Önceki kaynaklar, test raporları ve adaylar yeniden yazılmaz.
+KiCad CLI, yerel extract edilmiş runtime'ı `bwrap` içinde kullanır; `/usr/share/kicad` ve wx kullanıcı veri yolu yalnız bu süreçte bağlanır, sistem kurulumu/HOME değiştirme yapılmaz. `python3 scripts/common/restore_v11_cad_tools.py` runtime'ı saklanan31 Debian paketiyle geri getirir. Önceki kaynaklar, test raporları ve adaylar yeniden yazılmaz.

@@ -2,8 +2,8 @@
 
 Tarih: 3 Kasım 2026.
 - Kart: [rehber-v64-esp32-host.kicad_pcb](rehber-v64-esp32-host.kicad_pcb)
-- Üretici betik: [build_v64_host.py](../../../../scripts/build_v64_host.py)
-- Mekanik CAD ve kontrol: [mechanical/v64-esp32-host](../../../../mechanical/v64-esp32-host/README.md) ([check_v64_host_mech.py](../../../../scripts/check_v64_host_mech.py) → [mechanical-check.json](../../../../mechanical/v64-esp32-host/mechanical-check.json))
+- Üretici betik: [build_v64_host.py](../../../../scripts/hardware/build_v64_host.py)
+- Mekanik CAD ve kontrol: [mechanical/v64-esp32-host](../../../../mechanical/v64-esp32-host/README.md) ([check_v64_host_mech.py](../../../../scripts/mechanical/check_v64_host_mech.py) → [mechanical-check.json](../../../../mechanical/v64-esp32-host/mechanical-check.json))
 - DRC: [drc.json](drc.json)
 
 ![v64](preview/rehber-v64-esp32-host.png)

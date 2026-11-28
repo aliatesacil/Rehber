@@ -1,6 +1,6 @@
 # v71 — 3.000 TL'lik PoC için kasa
 
-Tarih: 6 Kasım 2026. Önceki: [v70](../v70-poc-gelistirme/README.md) (değiştirilmedi). CAD: [poc71.scad](poc71.scad). Kontrol: [check_poc71.py](../../scripts/check_poc71.py) → [check.json](check.json). Bütçe: [v71-poc-3000](../../hardware/v10/research/v71-poc-3000/README.md).
+Tarih: 6 Kasım 2026. Önceki: [v70](../v70-poc-gelistirme/README.md) (değiştirilmedi). CAD: [poc71.scad](poc71.scad). Kontrol: [check_poc71.py](../../scripts/mechanical/check_poc71.py) → [check.json](check.json). Bütçe: [v71-poc-3000](../../hardware/v10/research/v71-poc-3000/README.md).
 
 ![v71](preview/rehber-v71-poc-3000.png)
 

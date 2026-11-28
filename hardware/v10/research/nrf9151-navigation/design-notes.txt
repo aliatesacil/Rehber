@@ -88,9 +88,9 @@ kaldırım/yaya geçidi güvenliğini ve fiziksel GNSS doğruluğunu kanıtlamaz
 Derleme / dosyalar
 Kaynak derleme komutları (proje kökü):
   source scripts/env.sh
-  python3 scripts/build_v11_navigation_esp32.py
-  <NCS Python> scripts/build_v11_nordic_navigation.py
-  <NCS Python> scripts/check_v11_navigation.py
+  python3 scripts/firmware/build_v11_navigation_esp32.py
+  <NCS Python> scripts/firmware/build_v11_nordic_navigation.py
+  <NCS Python> scripts/firmware/check_v11_navigation.py
 Nordic scripti önceki sdk-lock.json ile NCS3.2.4 ve Zephyr SDK0.17.0 kullanır;
 gerekirse --sdk ve --toolchain yolunu verin. ESP32 Arduino core3.3.2/IDF5.5,
 8 MB flash/Quad PSRAM ve USB CDC kullanır. Ortak başlıkların include yolları

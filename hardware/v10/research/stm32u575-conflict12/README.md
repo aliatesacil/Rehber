@@ -16,4 +16,4 @@ Bu deney, yalnız küçük grup kaydırmalarına ağırlık vermenin bu başlang
 
 İki arama işi terminalexit0 ile gözlendi; canlısolver bırakılmadı. Önceki4175 benzersiz kaynak hash'i aynen korunur. Native KiCad252parça/809pin-ağ/27sayfa/ERC0/DRC262/499açık bağlantı ve98.180bayt STM32 kamera kontrolü firmware değişmedi. Tam yollar/HDI/3D/yükseklik,≤60g,pilömrü, gerçekkamera/FPC/batarya, ısı/RF/GNSS, USB/flash, Türk eSIM/IMEI ve kamera besleme/JPEG/READ→OCR→ses/tam uyku portu açık; hedef tamamlanmadı.
 
-Kaynaklar scripts/solve_v11_u575_conflict12_subset.py, scripts/anneal_v11_u575_conflict12.cpp, scripts/prepare_v11_u575_conflict12.py. Denetim `.tools/placement-python/bin/python scripts/check_v11_u575_conflict12.py`.
+Kaynaklar scripts/hardware/solve_v11_u575_conflict12_subset.py, scripts/common/anneal_v11_u575_conflict12.cpp, scripts/hardware/prepare_v11_u575_conflict12.py. Denetim `.tools/placement-python/bin/python scripts/hardware/check_v11_u575_conflict12.py`.

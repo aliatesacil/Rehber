@@ -1,6 +1,6 @@
 # v63 — 12 bin TL seviyesinde en iyi parçalar ve en uygun birleşim
 
-Tarih: 3 Kasım 2026. Hesap: [v63_optimal_build.py](../../../../scripts/v63_optimal_build.py) → [optimal-build.json](optimal-build.json). Yazılım kuralı: [LoadArbiter.h](../../../../firmware/system/LoadArbiter.h), test: [load_arbiter_test.cpp](../../../../tests/media/load_arbiter_test.cpp).
+Tarih: 3 Kasım 2026. Hesap: [v63_optimal_build.py](../../../../scripts/hardware/v63_optimal_build.py) → [optimal-build.json](optimal-build.json). Yazılım kuralı: [LoadArbiter.h](../../../../firmware/system/LoadArbiter.h), test: [load_arbiter_test.cpp](../../../../tests/media/load_arbiter_test.cpp).
 
 **Bu bir tahmin ve tasarım modelidir.** Satın alma, teklif ve fiziksel test yapılmadı. KiCad ana kartı henüz çizilmedi.
 

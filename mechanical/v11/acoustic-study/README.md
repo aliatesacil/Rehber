@@ -30,12 +30,12 @@ Bu çalışma son birleşik KiCad yerleşimiyle aynı parça konumlarını kulla
 Python için NumPy ve trimesh gerekir; PNG dönüşümü için CairoSVG kullanılır.
 
 ```bash
-python3 scripts/analyze_v11_acoustic_space.py
-source scripts/mechanical_env.sh
+python3 scripts/mechanical/analyze_v11_acoustic_space.py
+source scripts/mechanical/mechanical_env.sh
 openscad -D clearance=0.25 -o mechanical/v11/acoustic-study/free-space-025.stl mechanical/v11/acoustic-study/space.scad
 openscad -D clearance=0.5 -o mechanical/v11/acoustic-study/free-space-050.stl mechanical/v11/acoustic-study/space.scad
-python3 scripts/check_v11_acoustic_space.py
-python3 scripts/preview_v11_acoustic_space.py
+python3 scripts/mechanical/check_v11_acoustic_space.py
+python3 scripts/mechanical/preview_v11_acoustic_space.py
 ```
 
 Sonraki mekanik karar için gerçek hoparlör arka menfezi, conta ve tutucu çizimi; bütün elektroniklerin konum/yüksekliği; gerçek kapalı hazne ve bağlantı kanalı gerekir. Ses yeterliliği numunede doğrulanmalıdır. Aktif elektrik PCB'si ve firmware bu incelemede değiştirilmedi.

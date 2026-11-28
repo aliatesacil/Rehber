@@ -30,13 +30,13 @@ MFF2’nin mevcut courtyard’ı 6,85 × 5,85 mm; kutu yuvarlama payıyla çöz�
 
 ```bash
 source scripts/env.sh
-python3 scripts/prepare_v11_mff2_placement.py
-python3 scripts/check_v11_mff2_model.py
-python3 scripts/screen_v11_mff2_anchors.py
-python3 scripts/seed_v11_mff2_neighborhood.py
+python3 scripts/hardware/prepare_v11_mff2_placement.py
+python3 scripts/hardware/check_v11_mff2_model.py
+python3 scripts/hardware/screen_v11_mff2_anchors.py
+python3 scripts/hardware/seed_v11_mff2_neighborhood.py
 ```
 
-Çözücü `scripts/solve_v11_power_groups.py` üzerinden OR-Tools 9.14.6206 ortamında çalışır. Başarılı çözümü uygulamak için PICO betiklerine `--review-folder esim-mff2-placement` verilir. Eski 254 parçalı applier bu 242 parçalı devreye uygulanmaz. Arama dosyaları ve süreleri sonuç kaydında tutulur.
+Çözücü `scripts/common/solve_v11_power_groups.py` üzerinden OR-Tools 9.14.6206 ortamında çalışır. Başarılı çözümü uygulamak için PICO betiklerine `--review-folder esim-mff2-placement` verilir. Eski 254 parçalı applier bu 242 parçalı devreye uygulanmaz. Arama dosyaları ve süreleri sonuç kaydında tutulur.
 
 Operatör profilli kesin eSIM sipariş kodu, aktivasyon altyapısı, Türkiye IMEI/şebeke uygunluğu, tam yerleşim, yollar, kamera/FPC, antenler, pil süresi ve kordon dahil 60 g henüz doğrulanmadı. Küçük paket alternatiflerinin [arayüz araştırması](../compact-esim/interface-research.json) ayrı tutulur.
 

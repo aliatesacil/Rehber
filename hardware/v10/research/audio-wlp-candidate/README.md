@@ -62,15 +62,15 @@ Tam kart yolları, küçük hoparlörün gerçek yükü ve akustiği, besleme ka
 Proje kökünde `source scripts/env.sh`, ardından:
 
 ```sh
-python3 scripts/build_v11_audio_wlp_candidate.py
+python3 scripts/hardware/build_v11_audio_wlp_candidate.py
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/audio-wlp-candidate/candidate.net.xml hardware/v10/research/audio-wlp-candidate/rehber-pico1.kicad_sch
 kicad-cli sch erc --format json -o hardware/v10/research/audio-wlp-candidate/reports/erc.json hardware/v10/research/audio-wlp-candidate/rehber-pico1.kicad_sch
-python3 scripts/check_v11_audio_wlp_candidate.py
-python3 scripts/build_v11_audio_coupon.py
+python3 scripts/hardware/check_v11_audio_wlp_candidate.py
+python3 scripts/hardware/build_v11_audio_coupon.py
 kicad-cli pcb drc --format json -o hardware/v10/research/audio-wlp-candidate/reports/coupon-drc.json hardware/v10/research/audio-wlp-candidate/audio-bypass-coupon.kicad_pcb
-python3 scripts/check_v11_audio_coupon.py
-python3 scripts/test_v11_audio_profile.py
-python3 scripts/build_v11_pico1_firmware.py --audio-wlp
+python3 scripts/hardware/check_v11_audio_coupon.py
+python3 scripts/tests/test_v11_audio_profile.py
+python3 scripts/firmware/build_v11_pico1_firmware.py --audio-wlp
 ```
 
 Kaynak PDF önceden `sources/max98357-reference.pdf` içinde olmalıdır. Native UUID'ler yeniden üretildiğinde eski arama hash'i geçerli sayılmaz. Tüm kart araması `solve_v11_power_groups.py` ile 60 saniye, 1 µm koordinat ve `--min-passives 128` kullanır. Doğrulama raporları `reports/` ve `firmware/reports/` altındadır.

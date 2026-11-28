@@ -1,6 +1,6 @@
 # LIS2DW12 FIFO sürücü çekirdeği
 
-[Gerçek C++ kaynak](../../../../firmware/health/Lis2dw12Fifo.h),[hata testleri](../../../../tests/media/lis2dw12_fifo_test.cpp),[rapor](test-check.json). Bu bileşen yeni LIS2DW12 şemasının yazılım yolunu ilerletir; **mevcut STM32 uygulamasına/HAL I²C sahibine henüz bağlanmadı.** Cortex-M33 çıktısı yalnız derleme uyumluluğu için nesne dosyasıdır; yüklenebilir veya uygulamaya bağlanmış firmware değildir. Önceki STM32 hedefi ve bütün KiCad aşamaları değiştirilmedi.
+[Gerçek C++ kaynak](../../../../firmware/health/Lis2dw12Fifo.h),[hata testleri](../../../../tests/stm32u575/lis2dw12_fifo_test.cpp),[rapor](test-check.json). Bu bileşen yeni LIS2DW12 şemasının yazılım yolunu ilerletir; **mevcut STM32 uygulamasına/HAL I²C sahibine henüz bağlanmadı.** Cortex-M33 çıktısı yalnız derleme uyumluluğu için nesne dosyasıdır; yüklenebilir veya uygulamaya bağlanmış firmware değildir. Önceki STM32 hedefi ve bütün KiCad aşamaları değiştirilmedi.
 
 [ST DS11811 Rev9](https://www.st.com/resource/en/datasheet/lis2dw12.pdf) bölüm5.3,6.1 ve8 tablolarına göre:7bit0x19,WHO_AM_I0x44,yazılımsal reset,BDU ve otomatik artış,100Hz/düşükgüç4/14bit/±2g,ODR/2 lowpass vecontinuousFIFO. Kesme çıkışları ve selftest kapalıdır.100Hz bir proje seçimidir; MAX32664C profili için doğrulanmış besleme hızı veya güç tüketimi iddiası değildir.
 
@@ -18,4 +18,4 @@ Testler gerçekbaşlığı derler; I²C,clock,powergrant ve sensör davranışı
 
 Eksikler: STM32tekI²C/güç/OEsahibine HALbağlantısı, gerçekrail/kimlik/FIFO ölçümü, adres/pullup/bushataanalizi, sağlık okuma kapısına invalidation, hubhostfeed/algoritma/optik kalibrasyon, ivmeölçer/kristal ayakizleri ve tam yerleşim. Servo/kamera/batarya ana gövdede47×41×9,85mm ve kordon/toka dahil≤60g hedefi korunur; mekanik sıkışma/tutma/dayanıklılık/ergonomi,ağırlık ve pil süresi tamamlanmadı. Sağlık ölçümü etkinleştirilmedi.
 
-Yeniden çalıştırma:`python3 scripts/test_lis2dw12_fifo.py`. Hostg++ ve mevcutARMtoolchain gerekir. Kaynak/testler ve derleme nesnesi incelemeZIP'inde; SDK/toolchain ve tamüreticiPDF yoktur.
+Yeniden çalıştırma:`python3 scripts/tests/test_lis2dw12_fifo.py`. Hostg++ ve mevcutARMtoolchain gerekir. Kaynak/testler ve derleme nesnesi incelemeZIP'inde; SDK/toolchain ve tamüreticiPDF yoktur.

@@ -40,4 +40,4 @@ Kam ve köprü için bu varsayımla yaklaşık0,1102g hesaplanır; taşıyıcıd
 
 ## Yeniden üretme
 
-Proje kökünde `.tools/placement-python/bin/python scripts/export_helical_drive.py --out /tmp/rehber-helical-yeni` komutu, henüz var olmayan bir klasörde üç STL'yi yeniden derler ve eşdoğrusal yüzey onarımını uygular. Var olan inceleme çıktıları üzerine yazmaz. Yeni bir klasördeki tekrar dışa aktarımın geometrisi ayrıca karşılaştırılır; üçgen/yazım sırası nedeniyle byte özdeşliği varsayılmaz. OpenSCAD yolu ve bağımlılıklar bu çalışma alanındaki yerel araç kurulumunu gerektirir.
+Proje kökünde `.tools/placement-python/bin/python scripts/mechanical/export_helical_drive.py --out /tmp/rehber-helical-yeni` komutu, henüz var olmayan bir klasörde üç STL'yi yeniden derler ve eşdoğrusal yüzey onarımını uygular. Var olan inceleme çıktıları üzerine yazmaz. Yeni bir klasördeki tekrar dışa aktarımın geometrisi ayrıca karşılaştırılır; üçgen/yazım sırası nedeniyle byte özdeşliği varsayılmaz. OpenSCAD yolu ve bağımlılıklar bu çalışma alanındaki yerel araç kurulumunu gerektirir.

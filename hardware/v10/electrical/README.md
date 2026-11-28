@@ -76,9 +76,9 @@ Kameranın gerçek güç rampaları/izolasyonu/FFC, GNSS anteni ve RF doğrulama
 
 Kaynaklar: [Espressif ESP32-S3 v2.2, IO MUX tablosu ve Şekil 7-2](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf), [Espressif donanım kontrol listesi](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html), [TI TPS3808](https://www.ti.com/lit/ds/symlink/tps3808.pdf), [Abracon ABM8](https://abracon.com/Resonators/abm8.pdf). Güç ve expander kaynakları önceki alt devre klasörlerinde kayıtlıdır.
 
-Yeniden üretim: proje kökünde `source scripts/env.sh`, `python3 scripts/build_v10_electrical.py`; KiCad CLI ile ERC/XML/SVG dışa aktarımı; `python3 scripts/build_v10_board.py`; KiCad DRC'yi `--schematic-parity` ile çalıştırma; ardından `python3 scripts/check_v10_electrical.py`. Bu sırayı izlemek şemadan eski netlistin karta aktarılmasını önler.
+Yeniden üretim: proje kökünde `source scripts/env.sh`, `python3 scripts/hardware/build_v10_electrical.py`; KiCad CLI ile ERC/XML/SVG dışa aktarımı; `python3 scripts/hardware/build_v10_board.py`; KiCad DRC'yi `--schematic-parity` ile çalıştırma; ardından `python3 scripts/hardware/check_v10_electrical.py`. Bu sırayı izlemek şemadan eski netlistin karta aktarılmasını önler.
 
-Tam elektrik doğrulama akışı `bash scripts/check_v10_all.sh` ile tekrar çalıştırılabilir. Yedi taşınabilir sürücü toplam 361 host senaryosunu geçer; gerçek cihaz doğrulaması değildir. GPS ayrıntıları, CT kondansatörlerinin 50 V düzeltmesi ve anten adaylarının neden elendiği [GNSS notundadır](GNSS.md).
+Tam elektrik doğrulama akışı `bash scripts/hardware/check_v10_all.sh` ile tekrar çalıştırılabilir. Yedi taşınabilir sürücü toplam 361 host senaryosunu geçer; gerçek cihaz doğrulaması değildir. GPS ayrıntıları, CT kondansatörlerinin 50 V düzeltmesi ve anten adaylarının neden elendiği [GNSS notundadır](GNSS.md).
 
 ## Ses devresi ve yazılımı
 

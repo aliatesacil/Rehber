@@ -15,9 +15,9 @@ PSRAM kapasitesi `esp_psram_get_size()` ile okunur. Arduino 3.3.2'nin `ESP.getPs
 Proje kökünden:
 
 ```bash
-python3 scripts/check_v11_memory_profiles.py
-bash scripts/build_v10_firmware.sh
-python3 scripts/build_v11_pico1_firmware.py
+python3 scripts/firmware/check_v11_memory_profiles.py
+bash scripts/hardware/build_v10_firmware.sh
+python3 scripts/firmware/build_v11_pico1_firmware.py
 ```
 
 Arduino CLI ve sabit `esp32:esp32@3.3.2` kurulumu gerekir. `REHBER_ARDUINO_CLI` ve `REHBER_ARDUINO_CONFIG` yerel araç yollarını seçer. Python ortamı mevcut Espressif araç bağımlılıklarını sağlamalıdır. Hiçbir komut cihaza yazma veya şebeke bağlantısı yapmaz.

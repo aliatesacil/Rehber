@@ -41,13 +41,13 @@ Tam 9,85 mm Z yığını ve mekanik model son konumlarla eşleşmez. U201 merkez
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_power_compaction.py
-python3 scripts/check_v11_joint.py --compact-power
-python3 scripts/check_v11_camera_cells.py --compact-power
-python3 scripts/check_v11_lte_bypass.py --compact-power
-python3 scripts/check_v11_power_cells.py --compact-power
-python3 scripts/check_v11_ldo_packing.py --compact-power --result heuristic-result.json
-python3 scripts/solve_v11_passive_heuristic.py hardware/v10/research/power-groups-compact/cp-sat/problem.json --output heuristic-reproduction.json
+python3 scripts/hardware/check_v11_power_compaction.py
+python3 scripts/hardware/check_v11_joint.py --compact-power
+python3 scripts/hardware/check_v11_camera_cells.py --compact-power
+python3 scripts/hardware/check_v11_lte_bypass.py --compact-power
+python3 scripts/hardware/check_v11_power_cells.py --compact-power
+python3 scripts/hardware/check_v11_ldo_packing.py --compact-power --result heuristic-result.json
+python3 scripts/common/solve_v11_passive_heuristic.py hardware/v10/research/power-groups-compact/cp-sat/problem.json --output heuristic-reproduction.json
 ```
 
 Yerel çözüm problemleri/sonuçları `../power-groups/charger-compaction` ve `u2-compaction`–`u4-compaction` klasörlerindedir. OR-Tools 9.14.6206 kullanıldı. İlk `repair_hint` denemesi OR-Tools içinde abort verdi; log saklandı, PCB yazılmadı ve bu seçenek kaldırıldı. Başarılı bütün-kart uygulamasında KiCad'ın oluşturduğu geçici `.kicad_pro` dosyası temizlemeyi engelledi; PCB/JSON zaten kaydedilmişti. Denetim dosyası yeniden oluşturulup bağımsız kontroller tamamlandı; olay [uygulama kaydında](whole-board-cp/apply-check.json) belirtilir.

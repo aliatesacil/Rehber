@@ -8,6 +8,6 @@ Diğer parça çiftlerinin çakışmaları yalnız araştırma amaçlı optimiza
 
 **İşlem henüz sona ermedi.** `fixed-options.log` içinde çözücünün son ara amaç değeri **16**; bu adayın konumları henüz işlem sonu raporuna yazılmadı ve bağımsız denetim tamamlanmadı. Bunu doğrulanmış 16 çakışmalı yerleşim veya tam sığma olarak kullanmayın. Yalnız 120 saniyelik istenen arama bütçesine rağmen oturum son durum vermedi; aynı canlı süreç bekleniyor, yeniden başlatılmadı.
 
-Çalıştırılan kaynak: `scripts/solve_v11_u575_soft_packing.py`. Sonuç sonrası bağımsız kontrol ve çizim kaynakları hazırlanmıştır: `check_v11_u575_soft_packing.py`, `render_v11_u575_soft_packing.py`. Bunların hazır olması kontrolün geçtiği anlamına gelmez. Bu aşama henüz dondurulmuş/teslim ZIP’ine alınmış değildir.
+Çalıştırılan kaynak: `scripts/hardware/solve_v11_u575_soft_packing.py`. Sonuç sonrası bağımsız kontrol ve çizim kaynakları hazırlanmıştır: `check_v11_u575_soft_packing.py`, `render_v11_u575_soft_packing.py`. Bunların hazır olması kontrolün geçtiği anlamına gelmez. Bu aşama henüz dondurulmuş/teslim ZIP’ine alınmış değildir.
 
 Tam yollar, STM32 uygulaması, HDI üretici kabulü, gerçek montaj/optik/anten uyumu, ağırlık/pil ömrü ve Türkiye IMEI/eSIM/operatör kabulü açık. Fiziksel test yapılmadı.

@@ -9,7 +9,7 @@
 Kök CA, dağıtılan hizmetin gerçek sertifika zincirine göre güvenilir kaynaktan seçilmelidir. Hazırlama komutu:
 
 ```sh
-python3 scripts/prepare_v10_ocr_ca.py /mutlak/yol/root.pem
+python3 scripts/common/prepare_v10_ocr_ca.py /mutlak/yol/root.pem
 ```
 
 Çıkan makro yerel `ConfigPrivate.h` içine eklenir. Araç tam bir PEM, CA:TRUE, sertifika imzalama yetkisi, kök öz imzası ve yerel bilgisayar saatine göre geçerlilik kontrolü yapar. PEM'i LF satırlarına dönüştürür. Bu denetim kaynağın güvenilirliğini, hizmet zincirini, iptal durumunu veya modemin algoritma uyumluluğunu onaylamaz. Giriş 16 KiB, kanonik firmware PEM'i 128–4096 baytla sınırlıdır. Firmware'in kendi başlangıç denetimi yalnız PEM/base64 sözdizimidir; X.509 doğrulaması modem TLS katmanında hâlâ gereklidir.

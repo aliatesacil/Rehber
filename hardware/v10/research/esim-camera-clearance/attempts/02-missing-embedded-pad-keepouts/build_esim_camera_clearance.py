@@ -45,7 +45,7 @@ for a,z,t in reversed(edits):raw=raw[:a]+t+raw[z:]
 target=O/(name+'.kicad_pcb');target.write_text(raw)
 for label,args in [('erc',['sch','erc','--format','json','-o',str(O/'erc.json'),str(O/(name+'.kicad_sch'))]),('netlist',['sch','export','netlist','--format','kicadxml','-o',str(O/'netlist.xml'),str(O/(name+'.kicad_sch'))]),('drc',['pcb','drc','--format','json','--schematic-parity','-o',str(O/'drc.json'),str(target)])]:
  q=subprocess.run(['/tmp/rehber-build-tools/kicad/usr/bin/kicad-cli',*args],capture_output=True,text=True,timeout=300);(O/(label+'.log')).write_text(q.stdout+q.stderr);assert q.returncode==0,(label,q.stdout,q.stderr)
-sources={Path(__file__),R/'scripts/kicad_sexpr.py',O/'placement.json',S/(old+'.kicad_pcb')}
+sources={Path(__file__),R/'scripts/common/kicad_sexpr.py',O/'placement.json',S/(old+'.kicad_pcb')}
 for f in S.rglob('*'):
  if f.is_file()and(f.suffix in ['.kicad_sch','.kicad_sym','.kicad_mod','.kicad_pro','.kicad_dru']or f.name in ['fp-lib-table','sym-lib-table']or 'project-libraries'in f.parts):sources.add(f)
 report={'status':'NATIVE14_JOINT_POSES_APPLIED_WITH_ALL_794_COPPER_ITEMS_RETAINED','project':str((O/(name+'.kicad_pro')).relative_to(R)),'changes':changes,'all14_moved_refs_had_no_incident_tracks':True,'all_other_PCB_objects_including_keepout_outline_and_fills_NOT_modified':True,'no_supplier_SKU_or_electrical_netlist_change':True,'saved_solution_replayed_NOT_new_optimization':True,'physical_test':False,'goal_complete':False,'source_sha256':{str(f.relative_to(R)):sha(f)for f in sorted(sources)}}

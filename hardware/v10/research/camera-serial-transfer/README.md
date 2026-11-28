@@ -55,7 +55,7 @@ Güncel `RehberU575InputRaw/camera_dma_hardware.cpp` zaten `.camera_dma` bölüm
 
 ## Doğrulama ve açık işler
 
-`python3 scripts/test_camera_serial_transfer.py`
+`python3 scripts/tests/test_camera_serial_transfer.py`
 
 **7076 sentetik senaryo**, ASan/UBSan: maksimum 512 KiB görüntü, tek bayt parçalar, chunk sınırları, bütün DATA paketinin her bitini bozma, geçerli CRC ile hatalı metadata, sıra/kısmi aktarım, depo hataları, tekrar paket, iptal/güç kaybı, süre/uint32 taşması, yarım akışın her prefix'i ve 2000 deterministik gürültü akışı. Python `struct` + `zlib` ile bağımsız üretilmiş **81 örnek** (37 geçerli codec, 44 geçersiz) endian/alan/CRC ve yeniden kodlama eşleşmesini doğrular. Codec örneği kabulü, alıcı durum makinesi kabulü anlamına gelmez. LSan ptrace ortamında desteklenmediğinden kapalıdır.
 

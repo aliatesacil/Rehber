@@ -32,6 +32,6 @@ Firmware’de XCLK **20 MHz** tanımlıdır; bu giriş saati sensörün çıkard
 
 ```sh
 source scripts/env.sh
-python3 scripts/screen_v11_series_resistors.py
-python3 scripts/check_v11_series_resistors.py
+python3 scripts/hardware/screen_v11_series_resistors.py
+python3 scripts/hardware/check_v11_series_resistors.py
 ```

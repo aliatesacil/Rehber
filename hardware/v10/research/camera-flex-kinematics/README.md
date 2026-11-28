@@ -38,4 +38,4 @@ Sonraki CAD için sabit soket ve hareketli uç datumları, gerçek boşluklu gü
 
 47×41×9,85mm, batarya/servo/kapalı kamera ana gövdede, tek asimetrik kordon ve≤60g korunur. Native PCB, firmware ve mekanik modeller değişmedi; sıkışma, fiziksel dayanıklılık, kütle, ergonomi ve sağlık ölçümü tamamlanmış değildir.
 
-Tekrar üretme: `python3 scripts/screen_camera_flex_kinematics.py`; çizim için CairoSVG bulunan Python ile `scripts/render_camera_flex_kinematics.py`. Sayısal paket tekrarı tam üretici PDF'sini gerektirmez; dosya yerelde varsa SHA ayrıca doğrulanır. PDF yeniden dağıtılmaz.
+Tekrar üretme: `python3 scripts/hardware/screen_camera_flex_kinematics.py`; çizim için CairoSVG bulunan Python ile `scripts/hardware/render_camera_flex_kinematics.py`. Sayısal paket tekrarı tam üretici PDF'sini gerektirmez; dosya yerelde varsa SHA ayrıca doğrulanır. PDF yeniden dağıtılmaz.

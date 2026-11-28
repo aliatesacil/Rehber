@@ -22,7 +22,7 @@ CRC aktarım bozulmasını denetler; kimlik doğrulama veya tam JPEG kod çözme
 
 ## Kanıt
 
-`python3 scripts/test_camera_serial_sender.py`
+`python3 scripts/tests/test_camera_serial_sender.py`
 
 - **1420 yeni sentetik senaryo:** iki uçla 512 KiB aktarım, veri/ACK kaybı, her pakette ACK kaybı, END-ACK ve ABORT kaybı, birebir tekrar, bozuk ACK'nin bütün bitleri, doğru CRC ile yanlış metadata, acquire/read/CRC hataları, kaynak değişimi, iptal/güç kaybı/destructor, sınırlı tekrar, geç poll, mutlak süre ve uint32 taşması, iki byte-stream ayrıştırıcısı, kısmi ACK ve 1000 gürültü akışı.
 - Önceki **7076 alıcı senaryosu** yeniden geçti. Python struct/zlib ile daha önce bağımsız üretilmiş **81 tel örneği** yeniden doğrulandı.

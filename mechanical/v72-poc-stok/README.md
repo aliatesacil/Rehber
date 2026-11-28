@@ -1,6 +1,6 @@
 # v72 — Stoktaki parçalarla PoC kasası
 
-Tarih: 6 Kasım 2026. Önceki: [v71](../v71-poc-3000/README.md) (değiştirilmedi). CAD: [poc72.scad](poc72.scad). Kontrol: [check_poc72.py](../../scripts/check_poc72.py) → [check.json](check.json). Bütçe: [v72-poc-stok](../../hardware/v10/research/v72-poc-stok/README.md).
+Tarih: 6 Kasım 2026. Önceki: [v71](../v71-poc-3000/README.md) (değiştirilmedi). CAD: [poc72.scad](poc72.scad). Kontrol: [check_poc72.py](../../scripts/mechanical/check_poc72.py) → [check.json](check.json). Bütçe: [v72-poc-stok](../../hardware/v10/research/v72-poc-stok/README.md).
 
 ![v72](preview/rehber-v72-poc-stok.png)
 

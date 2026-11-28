@@ -40,11 +40,11 @@ Yeniden denetleme:
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_mcu_model.py
-python3 scripts/check_v11_mcu_gallery.py
-python3 scripts/screen_v11_mcu_bypass.py
-python3 scripts/screen_v11_mcu_bypass.py --baseline front-middle-placement
-python3 scripts/preview_v11_mcu_bypass.py --gallery
+python3 scripts/hardware/check_v11_mcu_model.py
+python3 scripts/hardware/check_v11_mcu_gallery.py
+python3 scripts/hardware/screen_v11_mcu_bypass.py
+python3 scripts/hardware/screen_v11_mcu_bypass.py --baseline front-middle-placement
+python3 scripts/hardware/preview_v11_mcu_bypass.py --gallery
 ```
 
 `prepare_v11_mcu_bypass.py` tam problemi üretir; `seed_v11_mcu_bypass.py` dar/geniş komşulukları hazırlar. `prepare_v11_mcu_diagnostics.py essential|cluster|global` ek tanı girdilerini üretir veya kayıtlı baytlarla doğrular. `solve_v11_power_groups.py` aynı tam problemin farklı kapsamlarını çözmek için kullanılır. Süre sınırlı çok iş parçacıklı aramalar aynı sonucu yeniden üretmek zorunda değildir; kaydedilmiş çözüm ve SHA-256 değerleri denetim girdisidir.

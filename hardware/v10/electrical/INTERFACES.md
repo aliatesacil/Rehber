@@ -25,7 +25,7 @@ Bu pin dizilimi **projeye özeldir; standart SWD kablo eşlemesi değildir**. Pi
 
 Üretici, merkezdeki gölgeli bölgede yol/via istemez. Stock KiCad footprint'indeki izin verilen yol ayarı kapatıldı. Çevredeki bakır için `.kicad_dru` kuralı **0,508 mm** açıklık uygular. Üreticinin altı temas pad'i kendi grid'inde 0,4826 mm aralıklı olduğundan bu altı pad'in birbirleri arasındaki mesafe çizimdeki gibi korunur. Kural çevredeki farklı netli bakıra uygulanır; tam yönlendirme ve maskeli çıkış geometrisi incelemesi ayrıca gerekir.
 
-`scripts/check_v10_interfaces.py`, pinleri, pad/delik ölçülerini, pasta yokluğunu, seri dirençleri ve düşük giriş gerilimi hesabını kontrol eder. Geçici bir kartta yasak bölgeye ve pad'e fazla yakın iki yol ekleyerek hem keepout hem 0,508 mm kuralının hatayı yakaladığını sınar. Gerçek PCB'ye deneme yolu yazılmaz.
+`scripts/hardware/check_v10_interfaces.py`, pinleri, pad/delik ölçülerini, pasta yokluğunu, seri dirençleri ve düşük giriş gerilimi hesabını kontrol eder. Geçici bir kartta yasak bölgeye ve pad'e fazla yakın iki yol ekleyerek hem keepout hem 0,508 mm kuralının hatayı yakaladığını sınar. Gerçek PCB'ye deneme yolu yazılmaz.
 
 Pil J2, şarj J1 ve RF J202 fiziksel bağlantıları hâlâ eksiktir. Bu dört yeni footprint, bütün kasanın sığdığı veya cihazın üretime hazır olduğu anlamına gelmez. Kaynak kimlikleri [interface-sources.json](interface-sources.json) içindedir.
 

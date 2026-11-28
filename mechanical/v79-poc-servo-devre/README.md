@@ -3,8 +3,8 @@
 > **Yeni sürüm: [v80](../v80-poc-baski-oncesi/README.md).** v80, basılan parçaları birbirine karşı denetledi: kapağın iç dudağı vida direklerine basıyordu. Basmak için v80'i kullanın.
 
 Tarih: 14 Kasım 2026. Önceki: [v78](../v78-poc-kablo-yollari/README.md) (değiştirilmedi). CAD: [poc79.scad](poc79.scad).
-- Kontroller: [check_poc79.py](../../scripts/check_poc79.py) → [check.json](check.json)
-- Baskı denetimi: [print_check_poc79.py](../../scripts/print_check_poc79.py) → [print-check.json](print-check.json)
+- Kontroller: [check_poc79.py](../../scripts/mechanical/check_poc79.py) → [check.json](check.json)
+- Baskı denetimi: [print_check_poc79.py](../../scripts/mechanical/print_check_poc79.py) → [print-check.json](print-check.json)
 - Parça listesi: [REHBER-PoC-malzeme-listesi.xlsx](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx)
 
 ![v79, tambur ekseninden kesit, önden](preview/2-section.png)

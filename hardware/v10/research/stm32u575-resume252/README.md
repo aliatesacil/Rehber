@@ -20,6 +20,6 @@ C++ girişindeki **her native seçeneğin bütün parça/rezerv dikdörtgenleri*
 
 Tüm işler terminal durumuyla denetlendi; canlı solver bırakılmadı. Önceki4.108 benzersiz hash korunur. Tam yollar/HDI/3D/yükseklik, gerçek kamera/FPC/batarya seçimi, ısı/RF/GNSS, fiziksel USB/flash/cihaz, Türkiye eSIM/IMEI, ürün kimliği, ≤60 g ve pil ömrü doğrulanmadı. Hedef tamamlanmış değildir.
 
-Arama komutları ve parametreler solver-check.json kayıtlarında; kaynaklar scripts/search_v11_u575_resume252.py, scripts/solve_v11_u575_resume252_subset.py, scripts/prepare_v11_u575_resume252.py ve scripts/anneal_v11_u575_resume252.cpp'dedir. Denetim: `.tools/placement-python/bin/python scripts/check_v11_u575_resume252.py`; görünüş: `.tools/placement-python/bin/python scripts/render_v11_u575_resume252.py`.
+Arama komutları ve parametreler solver-check.json kayıtlarında; kaynaklar scripts/hardware/search_v11_u575_resume252.py, scripts/hardware/solve_v11_u575_resume252_subset.py, scripts/hardware/prepare_v11_u575_resume252.py ve scripts/common/anneal_v11_u575_resume252.cpp'dedir. Denetim: `.tools/placement-python/bin/python scripts/hardware/check_v11_u575_resume252.py`; görünüş: `.tools/placement-python/bin/python scripts/hardware/render_v11_u575_resume252.py`.
 
 [OR-Tools9.14 parametre kaynağı](https://github.com/google/or-tools/blob/v9.14/ortools/sat/sat_parameters.proto), use_lns_only seçeneğini deneysel olarak tanımlar. Burada search mode olarak kullanılması optimum veya fiziksel uygunluk iddiası sağlamaz.

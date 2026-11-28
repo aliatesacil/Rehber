@@ -9,11 +9,11 @@ import os,subprocess,json,hashlib
 R=Path(__file__).resolve().parents[2];O=R/'hardware/v10/research/tmag3001-pair-acquisition';O.mkdir(exist_ok=True)
 assert not(O/'review-manifest.json').exists(),'Frozen stage: create a new revision'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-files=[Path(__file__),R/'firmware/sensors/Tmag3001Pair.h',R/'tests/media/tmag3001_pair_test.cpp'];initial={str(p.relative_to(R)):sha(p)for p in files}
+files=[Path(__file__),R/'firmware/sensors/Tmag3001Pair.h',R/'tests/stm32u575/tmag3001_pair_test.cpp'];initial={str(p.relative_to(R)):sha(p)for p in files}
 exe=Path('/tmp/rehber-tmag3001-pair-sanitized')
 def run(cmd,name,env=None):
  p=subprocess.run(cmd,capture_output=True,text=True,env=env);(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,p.stdout,p.stderr);return p.stdout
-run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(R/'tests/media/tmag3001_pair_test.cpp'),'-o',str(exe)],'host-compile')
+run(['g++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(R/'tests/stm32u575/tmag3001_pair_test.cpp'),'-o',str(exe)],'host-compile')
 test=json.loads(run([str(exe)],'host-test',{**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}));assert test['scenarios']==163
 # Object only: this is deliberately not a firmware target or a HAL binding.
 source=O/'arm-wrapper.cpp';source.write_text('#include "Tmag3001Pair.h"\nusing namespace rehber::sensor;\nextern "C" bool rehber_pair_request(Tmag3001Pair& d){return d.begin();}\nextern "C" void rehber_pair_poll(Tmag3001Pair& d){d.poll();}\nextern "C" void rehber_pair_cancel(Tmag3001Pair& d){d.cancel();}\nextern "C" bool rehber_pair_raw_fresh(Tmag3001Pair& d,uint32_t t){return d.value().fresh(t);}\n')

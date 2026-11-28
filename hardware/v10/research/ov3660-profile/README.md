@@ -42,11 +42,11 @@ ESP32 core 3.3.2 ile [varsayılan hedef](../../electrical/reports/target-build.j
 ## Yeniden üretme
 
 ```sh
-python3 scripts/check_v11_camera_profiles.py
-python3 scripts/build_v11_camera_core.py
+python3 scripts/tests/check_v11_camera_profiles.py
+python3 scripts/hardware/build_v11_camera_core.py
 source scripts/env.sh
 kicad-cli sch export netlist --format kicadxml -o hardware/v10/research/ov3660-profile/core.net.xml hardware/v10/research/ov3660-profile/ov3660-core.kicad_sch
-python3 scripts/check_v11_camera_core.py
+python3 scripts/hardware/check_v11_camera_core.py
 ```
 
 Deneysel hedef derlemesinde Arduino CLI'ye `--build-property compiler.cpp.extra_flags='-DREHBER_CAMERA_MODEL=3660 -DREHBER_CAMERA_CORE_MV=1500'` verilir; ayrı build/output klasörü kullanılmalıdır. Genel firmware'in donanım varsayımlarını sessizce değiştirmeyin.

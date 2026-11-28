@@ -100,10 +100,10 @@ Nordic/ESP32 arasında GNSS, TLS/OCR ve Android kurulum entegrasyonu açık.
 Türkiye operatör eSIM profili, LTE-M kabulü, IMEI ve sahada bağlantı onaylı değil.
 
 DENETİM VE YENİDEN ÜRETME
-scripts/build_v11_nrf_host.py gerçek ESP32 imajını derler, link sembollerini,
+scripts/firmware/build_v11_nrf_host.py gerçek ESP32 imajını derler, link sembollerini,
 chip/flash başlıklarını, checksum/hash ve önceki binary'lerin korunduğunu denetler.
 source scripts/env.sh
-python3 scripts/check_v11_nrf_host.py
+python3 scripts/tests/check_v11_nrf_host.py
 Kontrol,11GPIO sözleşmesini gerçek KiCad sembolü/netleriyle,3 ekGPIO,
 5IOX rolü ve FB901 sonrası ADC bölücüsüyle karşılaştırır. ASan/UBSan testleri
 600+ controller/probe senaryosu,29 HAL senaryosu ve tarihsel saat regresyonudur.

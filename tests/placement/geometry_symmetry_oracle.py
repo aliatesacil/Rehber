@@ -69,6 +69,6 @@ for choices in product(list(product(range(2),range(2),range(2))),repeat=3):
  canon=canonical_hint(poses,tg,(0,0,2,2));assert physical(tiny,canon)==physical(tiny,poses)
  feasible+=1
 assert feasible==336
-files=[Path(__file__),R/'scripts/placement_geometry_symmetry.py',R/'scripts/placement_symmetry.py',R/'scripts/edge_placement_constraints.py',S/'fixture2mm/problem.json']
+files=[Path(__file__),R/'scripts/common/placement_geometry_symmetry.py',R/'scripts/common/placement_symmetry.py',R/'scripts/common/edge_placement_constraints.py',S/'fixture2mm/problem.json']
 (O/'reports/symmetry-oracle.json').write_text(json.dumps(dict(status='PASS',actual_classes=groups,actual_DVP_group_permutations=permutation_checks,guard_counterexamples=checks,exhaustive_feasible_toy_placements=feasible,scope='Permutation invariance of the exact geometric model only; no electrical equivalence or full board fit claim.',source_sha256={str(f.relative_to(R)):sha(f) for f in files}),indent=2)+'\n')
 print('PASS:',len(groups),'geometry classes;',permutation_checks,'actual group permutations;10 exclusions;336 independent feasible toy placements.')

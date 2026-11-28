@@ -28,9 +28,9 @@ Yeniden denetleme:
 
 ```sh
 source scripts/env.sh
-python3 scripts/check_v11_mcu_vdda2.py
-python3 scripts/check_v11_mcu_clock_gallery.py
-python3 scripts/preview_v11_mcu_clock.py --gallery
+python3 scripts/hardware/check_v11_mcu_vdda2.py
+python3 scripts/hardware/check_v11_mcu_clock_gallery.py
+python3 scripts/hardware/preview_v11_mcu_clock.py --gallery
 ```
 
 `prepare_v11_mcu_vdda2.py`, ilk tam MCU probleminden yalnız iki sayısal hedefi değiştirir ve ayrı dosya üretir. Özgün 1,5 mm problemi ve bütün başarısız/belirsiz aramalar korunur.

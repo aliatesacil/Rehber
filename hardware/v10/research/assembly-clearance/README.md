@@ -27,10 +27,10 @@ J201 artık üst yüzde, sol kolun iç ucundadır. Servis fikstürünün gövdes
 
 ```bash
 source scripts/env.sh
-python3 scripts/pack_v11_joint.py --assembly-clearance --trials 80
-python3 scripts/check_v11_joint.py --assembly-clearance
-python3 scripts/check_v11_assembly_clearance.py
-python3 scripts/preview_v11_joint.py --assembly-clearance
+python3 scripts/hardware/pack_v11_joint.py --assembly-clearance --trials 80
+python3 scripts/hardware/check_v11_joint.py --assembly-clearance
+python3 scripts/hardware/check_v11_assembly_clearance.py
+python3 scripts/hardware/preview_v11_joint.py --assembly-clearance
 ```
 
 Önce/sonra kontrolü önceki OV3660 inceleme dosyasını da okur. Eski sonuç karşılaştırma için tutulur; daha sonraki yerleşim çalışması yeni delik ve yükseklik kurallarını kullanmalıdır.

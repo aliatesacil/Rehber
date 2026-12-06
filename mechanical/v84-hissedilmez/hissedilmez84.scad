@@ -1,0 +1,371 @@
+// REHBER v84 — "Hissedilmez" normal bileklik gövdesi (v83'ün eğimli bant-gövde yeniden yerleşimi)
+//
+// Amaç: kullanıcı bilekliği kolunda hissetmesin. v83 ölçümleri (scripts/mechanical/wear_comfort_check.py):
+//   düz 41 mm taban yuvarlak bilekte yalnız ortadan (PPG kubbesinden) basıyor, kenarlar 10-13 mm havada,
+//   kenar yüksekliği ciltten 14-16 mm (yen takılır), 47 mm önkol boyu bilek çizgisini 3,5 mm aşıyor,
+//   eş eksenli step motoru (Z 4,3..10,3) 9,85 mm üst kabuğun dışına taşıyor.
+// v84 çözümleri:
+//   - Alt yüz bilek ekseni etrafında silindir, beş bedende: XS R 33, S R 38, M R 44, L R 47, XL R 54. Beden bilek
+//     çevresine değil, bilek sırtının eğriliğine göre seçilir (beden tarağı: beden_taragi84.scad).
+//     Uçlarda 0,4 mm karesel "kayak" kalkışı. Üst kapak, elektronik ve tuşlar bütün bedenlerde aynıdır
+//     (R_REF = 44 düzen ekseni); yalnız taban tepsisi ve yan pillerin açısı değişir.
+//     Üst yüz R_O = 41,5 mm yastık: merkez 9,5 mm, kenar ~7,3 mm (M).
+//   - Önkol boyu 35 mm (v83: 47); distal burun 40° eğik kamera yüzü (bilek bükümünde ele değmez).
+//   - Pil iki ince hücreye bölündü (2 x 451230-sınıfı, yanlarda, alt yüze teğet): ağırlık merkezi alçak ve ortada.
+//   - Motorlu tambur yerine sabit, 40° ileri bakan kamera + elle hissedilen sürgülü mahremiyet kapağı
+//     (Hall ile konum bilgisi): motor sesi/titreşimi yok, gövde çıkıntısı yok, sızdırmazlık kolay.
+//   - Yaylı (yüzer) PPG adası: 0,7 mm dışarıda, yayla sınırlı kuvvet; her bilekte temas, basınç noktası yok.
+//   - Tuşlar pillerin üstünde, iki yanda (STOP çubuk, READ nokta + çukur, ISO 24503 0,6 mm).
+//   - 22 mm standart yaylı pim (spring bar) yan yuvalarda, cilde 2,25 mm yükseklikte; kayış teğet çıkar.
+//   - Alt yüzde 2 boyuna nefes kanalı (±21°; ter buharı uçlardan çıkar). L/XL: ek yeri ve kayış yuvası yükselen
+//     yan alt yüz kadar yukarıda; XL: yastık tavana sığmak için 401230-sınıfı (4,0 mm) hücreler.
+//   - Vida yok: PSA conta + kademeli dudak (giyilebilirlerde yaygın kapalı gövde); pil kullanıcıca değişmez.
+//
+// Koordinatlar: X çevresel (merkez 0), Y önkol (proksimal 0 -> distal L), Z yukarı; cilt tepe noktası z = 0,
+// bilek (silindir) ekseni (x=0, z=-R_I) boyunca Y.
+
+$fn = 48;
+size = "M";          // 3XS | XXS | XS | S | M | L | XL  (alt tepsi bedeni; 3XS ve XXS çocuk bedenleri)
+part = "assembly";   // base | top | caps | window | shutter | island | island_flush | worn | assembly | cutaway | wrist | none
+probe = 0;
+shutter_closed = 0;  // 0: açık, 1: kapalı (mahremiyet)
+island_press = 0;    // 0: dinlenme (0,7 mm dışarıda), 1: tam basılı
+
+// ---- Gövde zarfı ----
+R_REF = 44.0;                // düzen ekseni: üst kapak, yan yüzler, tuşlar, kayış yuvası (bütün bedenlerde aynı)
+R_I = size == "3XS" ? 27.0 : size == "XXS" ? 29.5 : size == "XS" ? 33.0 : size == "S" ? 38.0 : size == "L" ? 47.0 : size == "XL" ? 54.0 : 44.0;   // alt yüz (cilt) yarıçapı
+XE = 23.0;                   // M bedeninde alt yüzde yarım kiriş
+PHI_E = asin(XE / R_REF);    // 31,51°: yan yüzler R_REF ekseninden ışınsal
+T_C = 9.5;                   // merkez radyal kalınlık
+R_O = 41.5;                  // üst yüz yastık yarıçapı (kenara doğru incelme)
+E_O = T_C - R_O + R_REF;     // üst yüz yay merkezinin düzen eksenine uzaklığı
+L = 35.0;                    // önkol boyu
+YM = L / 2;
+RC = 2.4;                    // çevresel kenar yuvarlatması
+RE = 3.0;                    // proksimal/distal üst kenar yuvarlatması
+SKI = 0.4; SKI_L = 2.5;      // alt yüz uç kalkışı (karesel): 0,9 x 4 mm temas boyunu %23 kısaltıyordu
+WALL = 1.0; FLOOR = 1.0;
+SEAM = 0.2;                  // ek yeri boşluğu (SPLIT aşağıda: bedene göre)
+FN_BIG = 144;
+
+function rho_o(phi) = E_O * cos(phi) + sqrt(R_O * R_O - E_O * E_O * sin(phi) * sin(phi));
+function pxz(phi, rho) = [rho * sin(phi), rho * cos(phi) - R_REF];
+// Yan yüzün (R_REF ışını) bedene göre alt yüzle kesiştiği yarıçap (R_REF ekseninden)
+D_SK = R_I - R_REF;
+R_FACE = -D_SK * cos(PHI_E) + sqrt(D_SK * D_SK * cos(PHI_E) * cos(PHI_E) - D_SK * D_SK + R_I * R_I);
+REC_SHIFT = max(0, R_FACE - R_REF);   // L/XL: basık alt yüz yanlarda yükselir; ek yeri o kadar yukarı (üst kapak 3XS..M aynı)
+STRAP_SHIFT = R_FACE - R_REF;         // Tüm 7 bedende kayış yuvası ve yaylı pim cilde tam 2,25 mm kalır (3XS..S dahil)
+SPLIT = 4.6 + REC_SHIFT;              // radyal ek yeri (taban tepsisi / üst kapak)
+
+module at_arc(phi, rho) translate([0, 0, -R_I]) rotate([0, phi, 0]) translate([0, 0, rho]) children();     // cilt ekseni
+module at_ref(phi, rho) translate([0, 0, -R_REF]) rotate([0, phi, 0]) translate([0, 0, rho]) children(); // düzen ekseni
+module axis_cyl(r, y0 = -10, y1 = L + 10, fn = FN_BIG)   // düzen ekseni (ek yeri, dudak)
+    translate([0, 0, -R_REF]) rotate([-90, 0, 0]) translate([0, 0, y0]) cylinder(r = r, h = y1 - y0, $fn = fn);
+
+module section2d(inset = 0) {
+    pts = concat([[0, -R_REF]], [for (i = [0:72]) let(ph = -PHI_E + 2 * PHI_E * i / 72) pxz(ph, rho_o(ph))]);
+    offset(r = RC) offset(delta = -RC - inset) polygon(pts);
+}
+module slice(y, inset) translate([0, y + 0.005, 0]) rotate([90, 0, 0]) linear_extrude(0.01) section2d(inset);
+module outer_hull(inset = 0, y0 = 0, y1 = L, re = RE) {
+    n = 6;
+    hull() for (k = [0:n]) {
+        th = 90 * k / n;
+        slice(y0 + re * (1 - sin(th)), inset + re * (1 - cos(th)));
+        slice(y1 - re * (1 - sin(th)), inset + re * (1 - cos(th)));
+    }
+}
+// Cilt gövdesi: R_I silindiri + uçlarda karesel kalkış (dönel profil). ski = 0: kalkışsız (iç taban).
+module skin_body(extra = 0, ski = SKI) {
+    translate([0, 0, -R_I]) rotate([-90, 0, 0]) {
+        translate([0, 0, -6]) cylinder(r = R_I + extra, h = L + 12, $fn = FN_BIG);
+        if (ski > 0) {
+            n = 10;
+            rotate_extrude($fn = FN_BIG) polygon(concat([[0, -6], [R_I + extra + ski, -6]],
+                [for (i = [0:n]) let(y = SKI_L * i / n) [R_I + extra + ski * pow(1 - y / SKI_L, 2), y]],
+                [[0, SKI_L]]));
+            rotate_extrude($fn = FN_BIG) polygon(concat([[0, L + 6], [R_I + extra + ski, L + 6]],
+                [for (i = [0:n]) let(y = L - SKI_L * i / n) [R_I + extra + ski * pow(1 - (L - y) / SKI_L, 2), y]],
+                [[0, L - SKI_L]]));
+        }
+    }
+}
+
+// ---- Kayış yuvası (22 mm yaylı pim) — her iki yan, tüm bedenlerde cilde 2,25 mm ----
+REC_D = 3.0; REC_R0 = 0.5 + STRAP_SHIFT; REC_R1 = 4.0 + STRAP_SHIFT; REC_HW = 11.3;
+BAR_T = -1.4; BAR_R = 2.25 + STRAP_SHIFT; TUBE_D = 3.0;
+module side_frame(s) mirror([s < 0 ? 1 : 0, 0, 0]) translate([0, 0, -R_REF]) rotate([0, PHI_E, 0]) children();
+module strap_recess() for (s = [-1, 1]) side_frame(s) {
+    translate([-REC_D, YM - REC_HW, R_REF + REC_R0]) cube([REC_D + 6, 2 * REC_HW, REC_R1 - REC_R0]);
+    // pim uçları için kör delikler (Ø1,1 x 1,6) — kulaklar içinde
+    translate([BAR_T, YM - REC_HW - 1.6, R_REF + BAR_R]) rotate([-90, 0, 0]) cylinder(d = 1.1, h = 2 * REC_HW + 3.2, $fn = 24);
+}
+module strap_guard() for (s = [-1, 1]) side_frame(s)
+    translate([-REC_D - 0.8, YM - REC_HW - 2.4, R_REF + STRAP_SHIFT - 1.0]) cube([REC_D + 7, 2 * REC_HW + 4.8, (REC_R1 - STRAP_SHIFT) + 1.8]);
+module strap_ends() for (s = [-1, 1]) side_frame(s) {   // kayış ucu zarfı (probe)
+    translate([BAR_T, YM - REC_HW + 0.15, R_REF + BAR_R]) rotate([-90, 0, 0]) cylinder(d = TUBE_D, h = 2 * REC_HW - 0.3, $fn = 32);
+    translate([BAR_T, YM - REC_HW + 0.15, R_REF + BAR_R - 1.0]) cube([8, 2 * REC_HW - 0.3, 2.0]);
+}
+module spring_bars() for (s = [-1, 1]) side_frame(s) {
+    translate([BAR_T, YM - REC_HW + 0.05, R_REF + BAR_R]) rotate([-90, 0, 0]) cylinder(d = 1.8, h = 2 * REC_HW - 0.1, $fn = 24);
+    translate([BAR_T, YM - REC_HW - 1.4, R_REF + BAR_R]) rotate([-90, 0, 0]) cylinder(d = 1.0, h = 2 * REC_HW + 2.8, $fn = 20);
+}
+
+// ---- Kamera: sabit, 40° ileri; burun yüzü, iç pencere, sürgülü mahremiyet kapağı ----
+CAM_TILT = 40;
+CAM_U = [0, sin(CAM_TILT), cos(CAM_TILT)];        // optik eksen
+CAM_S = [0, cos(CAM_TILT), -sin(CAM_TILT)];       // yüz düzleminde aşağı-distal
+CAM_O = [0, 32.11, 8.10];                         // burun yüzü düzlemi üzerindeki eksen noktası
+FACET_HX = 8.6;                                   // burun yüzü yarı genişliği
+module cam_frame(ax = 0) translate(CAM_O + ax * CAM_U) rotate([-CAM_TILT, 0, 0]) children();
+// cam_frame içinde: yerel z = optik eksen (dışa), yerel y = yüz düzleminde yukarı-proksimal (−CAM_S), x = X
+module facet_cut() cam_frame() translate([-FACET_HX, -30, 0]) cube([2 * FACET_HX, 60, 30]);
+module facet_cavity_limit() cam_frame(-1.6) translate([-FACET_HX - 2, -30, 0]) cube([2 * FACET_HX + 4, 60, 30]);
+module cam_opening() cam_frame() translate([-2.0, -2.0, -1.7]) cube([4.0, 4.0, 2.5]);
+SH_X = 5.4; SH_Y = 6.4; SH_T = 0.7; SH_TRAVEL = 5.4;
+module shutter_groove() cam_frame() translate([-SH_X / 2 - 0.15, -SH_Y / 2 - 0.15, -SH_T - 0.1]) cube([SH_X + SH_TRAVEL + 0.3, SH_Y + 0.3, 1]);
+module shutter_part(closed = shutter_closed) cam_frame() translate([closed ? 0 : SH_TRAVEL, 0, 0]) {
+    translate([-SH_X / 2, -SH_Y / 2, -SH_T - 0.05]) cube([SH_X, SH_Y, SH_T]);
+    // Yen takılmasını önleyen eğimli/yuvarlatılmış dokunsal tutamak (0,45 mm çıkıntı; Y uçları 45° rampalı)
+    hull() {
+        translate([-0.7, -SH_Y / 2 + 0.7, -0.08]) cube([1.4, SH_Y - 1.4, 0.08]);
+        translate([-0.32, -SH_Y / 2 + 1.45, 0.34]) cube([0.64, SH_Y - 2.9, 0.11]);
+    }
+}
+module window_part() cam_frame() translate([-2.5, -2.3, -2.3]) cube([5.0, 4.6, 0.7]);
+module ccm() cam_frame(-2.35) translate([-3, -3, -4.4]) cube([6, 6, 4.4]);
+module fov_cone(len = 18, half = 35) cam_frame(-2.35) cylinder(r1 = 0.01, r2 = len * tan(half), h = len, $fn = 48);
+
+// ---- Az ışık / görünürlük LED'i: parlama önleyici gömülü optik siper + buzlu difüzör ----
+// Kamera ekseninden 5,2 mm sola kayık (parlak ilaç kutularında doğrudan ayna parlamasını kırar),
+// 1,6 mm derin mat-siyah gömülü yuva + kamera penceresi/kapak oluğuyla arada >= 1,05 mm tam derinlikli opak perde.
+LED_X = -5.2;
+LED_AP_W = 2.6; LED_AP_H = 2.8;       // dış parlama önleyici gömülü açıklık (7,3 mm², 41° yarı-açı perdeleme)
+LED_DIF_W = 3.1; LED_DIF_H = 3.2;     // buzlu PC difüzör lensi (tavan iç eğrisinden tam serbest)
+module led_opening() cam_frame() translate([LED_X - LED_AP_W / 2, -LED_AP_H / 2, -1.7]) cube([LED_AP_W, LED_AP_H, 2.5]);
+module led_diffuser_part() cam_frame() translate([LED_X - LED_DIF_W / 2, -LED_DIF_H / 2, -2.3]) cube([LED_DIF_W, LED_DIF_H, 0.7]);
+module led_pkg() cam_frame(-2.35) translate([LED_X - 1.3, -1.4, -1.2]) cube([2.6, 2.8, 1.2]);  // 2835/3014 yüksek CRI sıcak-nötr SMD LED
+// Optik perde denetim hacmi: LED açıklığı (x=-3,90) ile kapak oluğu (x=-2,85) arasında 1,0 mm tam derinlikli opak duvar
+module optical_baffle_keepout() cam_frame() translate([-3.88, -1.35, -1.55]) cube([1.0, 2.7, 1.45]);
+
+// ---- Pil hücreleri (2 x 451230-sınıfı; +%10 şişme payı) ----
+CELL_RB = R_I + FLOOR + 0.2;
+CELL_XC = size == "M" ? 14.565 : size == "S" ? 14.2 : size == "XS" ? 13.9 : size == "XXS" ? 13.9 : size == "3XS" ? 13.5 : size == "XL" ? 14.2 : 14.60;   // L: 14,60 mm (0,000 mm³ çakışma)
+CELL_PHI = asin(CELL_XC / CELL_RB);
+// XL'de basık taban hücreyi yanlarda yükseltir, yastık tavana sığmak için 401230-sınıfı (4,0 mm) hücre
+CELL_SZ = [12.4, 30.4, size == "XL" ? 4.4 : 4.95];
+CELL_Y0 = (L - CELL_SZ[1]) / 2;
+module cells() for (s = [-1, 1]) at_arc(s * CELL_PHI, CELL_RB) translate([-CELL_SZ[0] / 2, CELL_Y0, 0]) cube(CELL_SZ);
+
+// ---- Ana kart (merkez rijit, 0,8 mm 6 katman, iki yüz) ----
+PCB_Z0 = 2.6; PCB_T = 0.8; PCB_Z1 = PCB_Z0 + PCB_T;
+PCB_X = 8.3; PCB_Y0 = 1.4; PCB_Y1 = 25.8;
+module pcb() translate([-PCB_X, PCB_Y0, PCB_Z0]) cube([2 * PCB_X, PCB_Y1 - PCB_Y0, PCB_T]);
+module top_ics() {
+    translate([-8.0, 1.7, PCB_Z1]) cube([7.5, 7.5, 0.9]);              // U1 ESP32-S3
+    translate([-5.55, 13.7, PCB_Z1]) cube([11.1, 12.1, 1.04]);          // U2 nRF9151 SiP
+    translate([2.6, 1.6, PCB_Z1]) cube([5.5, 12.0, 3.0]);               // LS1 hoparlör (yukarı ateşli)
+    translate([-1.5, 19.5, PCB_Z1 + 1.04]) cylinder(d = 7.0, h = 2.0);  // Z-LRA (SiP kalkanına yapışık)
+    translate([-8.3, 21.5, PCB_Z1]) cube([2.65, 3.5, 1.1]);             // MK1
+    translate([5.65, 15.0, PCB_Z1]) cube([2.65, 3.5, 1.1]);             // MK2
+    translate([5.65, 21.6, PCB_Z1]) cube([2.8, 2.9, 1.1]);              // U7 TMAG5273 (kapak mıknatısı)
+}
+module bottom_ics() {
+    translate([-3.45, 18.5, PCB_Z0 - 0.9]) cube([6.9, 5.9, 0.9]);       // U3 eSIM MFF2
+}
+module mic_boots() for (p = [[-6.975, 23.25], [6.975, 16.75]])
+    translate([p[0], p[1], PCB_Z1 + 1.12]) difference() { cylinder(d = 2.4, h = 3.05); translate([0, 0, -1]) cylinder(d = 0.9, h = 10); }
+
+// ---- Şarj: 3 pinli simetrik (GND / +5V / GND) + 2 pasif çelik disk; alt yüzde, proksimalde ----
+POGO_Y = 4.5; POGO_XS = [-5, 0, 5]; DISC_XS = [-8.0, 8.0]; DISC_Y = 5.6;
+function disc_phi(x) = asin(x / (R_I + 0.7));
+module pogo_holes() for (x = POGO_XS) translate([x, POGO_Y, -3]) cylinder(d = 2.2, h = 3 + PCB_Z0 - 0.01, $fn = 28);
+module pogo_receptacles() for (x = POGO_XS) translate([x, POGO_Y, -0.3]) cylinder(d = 2.1, h = PCB_Z0 - 0.31, $fn = 28);
+// Çelik disk cebi alt yüze teğet düz tabanlı: disk eğri tabana binmez, altında >= 0,38 mm PC kalır.
+module disc_pockets() for (x = DISC_XS) at_arc(disc_phi(x), R_I + 0.45) translate([0, DISC_Y, 0]) cylinder(d = 3.95, h = FLOOR - 0.44, $fn = 28);
+module discs() for (x = DISC_XS) at_arc(disc_phi(x), R_I + 0.47) translate([0, DISC_Y, 0]) cylinder(d = 3.8, h = 0.5, $fn = 28);
+
+// ---- Yaylı PPG adası (MAX30101, 0,7 mm dışarıda dinlenir, yayla sınırlı kuvvet) ----
+ISL_C = [0, 11.5]; ISL_D = 10.0; ISL_OPEN = 11.2; ISL_PROUD = 0.7;
+module island_open() translate([ISL_C[0], ISL_C[1], -3]) cylinder(d = ISL_OPEN, h = 3 + FLOOR + 0.6, $fn = 48);
+module island_part(press = island_press) translate([0, 0, press * ISL_PROUD]) {
+    translate([ISL_C[0], ISL_C[1], -ISL_PROUD]) cylinder(d = ISL_D, h = 0.8, $fn = 48);              // PC pencere diski
+    translate([ISL_C[0] - 2.8, ISL_C[1] - 1.65, 0.8 - ISL_PROUD]) cube([5.6, 3.3, 1.55]);             // MAX30101 (5,6 x 3,3 x 1,55)
+}
+module island_flush() difference() {   // konfor değerlendirmesi için alt yüzle aynı hizada temsil
+    translate([ISL_C[0], ISL_C[1], -2]) cylinder(d = ISL_D, h = 2.9, $fn = 48);
+    skin_body();
+}
+
+// ---- Tuşlar (pillerin üstünde, iki yanda) ----
+KEY_PHI = 14.5; KEY_W = 8.6; KEY_L = 10.0; KEY_Y0 = 10.0; KEY_CLR = 0.25;
+STACK_T = 0.6;      // paslanmaz destek 0,15 + metal kubbe esnek 0,45 (pil kesesine basmaz)
+CAP_DEPTH = 0.35;   // kapak tavan iç yüzünün bu kadar altına iner
+STACK_GAP = 0.05;   // kapak ile kubbe arası
+MARK_H = 0.6;
+module key_frame(s) at_ref(s * KEY_PHI, 0) children();
+module key_rrect(w, l, r) translate([r - w / 2, r, 0]) offset(r = r) square([w - 2 * r, l - 2 * r]);
+// Tuş yığını tavanın eğrisini izler: kapak tavan iç yüzünün 0,35 mm altına iner, tutma flanşı
+// tavanın altında (Y uçlarında), kubbe/destek yığını kapağın 0,05 mm altında, pil kesesine değmez.
+module band(a, b) difference() { outer_hull(inset = a); outer_hull(inset = b); }
+module key_prism(s, grow_x = 0, grow_y = 0) key_frame(s)
+    translate([0, KEY_Y0 - grow_y, R_REF]) linear_extrude(20) key_rrect(KEY_W + 2 * grow_x, KEY_L + 2 * grow_y, 2.2 + min(grow_x, grow_y));
+module key_openings() for (s = [-1, 1]) intersection() { key_prism(s, KEY_CLR, KEY_CLR); band(-2, WALL + 0.02); }
+module key_stacks() for (s = [-1, 1]) intersection() { key_prism(s, 0.15, 0.15); band(WALL + STACK_GAP + CAP_DEPTH, WALL + STACK_GAP + CAP_DEPTH + STACK_T); }
+module key_caps() for (s = [-1, 1]) {
+    intersection() { key_prism(s); band(-0.35, WALL + CAP_DEPTH); }
+    intersection() { key_prism(s, 0, 0.6); band(WALL + 0.05, WALL + CAP_DEPTH); }   // tutma flanşı (Y uçları)
+    key_frame(s) {
+        top = rho_o(KEY_PHI) + 0.30;
+        if (s < 0)   // STOP: 1,2 x 6,0 mm çubuk
+            translate([0, KEY_Y0 + KEY_L / 2, top]) linear_extrude(MARK_H) translate([-0.6, -3.0]) offset(r = 0.4) offset(delta = -0.4) square([1.2, 6.0]);
+        else         // READ: Ø2,0 nokta
+            translate([0, KEY_Y0 + KEY_L / 2, top - 0.1]) cylinder(d1 = 2.2, d2 = 1.6, h = MARK_H + 0.1, $fn = 32);
+    }
+}
+
+// ---- Gövde ----
+module pod_outer() difference() { outer_hull(); skin_body(); facet_cut(); }
+module cavity() difference() {
+    outer_hull(inset = WALL, y0 = WALL, y1 = L - WALL, re = RE - WALL);
+    skin_body(extra = FLOOR, ski = 0);    // iç taban düz: uçta taban >= 0,6 mm (dış kalkış 0,4 mm)
+    strap_guard();
+    facet_cavity_limit();
+}
+module shell() difference() { pod_outer(); cavity(); strap_recess(); }
+module lip_band(w) intersection() {
+    difference() {
+        outer_hull(inset = WALL - 0.01, y0 = WALL - 0.01, y1 = L - WALL + 0.01, re = RE - WALL);
+        outer_hull(inset = WALL + w, y0 = WALL + w, y1 = L - WALL - w, re = RE - WALL);
+        strap_guard();
+        facet_cavity_limit();
+    }
+    difference() { axis_cyl(R_REF + SPLIT + 0.7); axis_cyl(R_REF + SPLIT - 0.1); }
+}
+// Ter ve mikroiklim nefes kanalları: keskin 90° yerine cilde yumuşak geçişli yarı-eliptik kanal (1,52 x 0,35 mm)
+module vent_grooves() for (ph = [-21, 21]) translate([0, 0, -R_I]) rotate([0, ph, 0])
+    translate([0, -5, R_I - 0.10]) rotate([-90, 0, 0]) scale([0.78, 0.45, 1]) cylinder(r = 1.0, h = L + 10, $fn = 12);
+// Görme engelli ters-takma önleyici proksimal yön işareti (dirsek/beşik omzu tarafı):
+// Proksimal üst pahın üzerinde (y=0,5..1,6) 0,55 mm dışa kabartmalı, yene takılmayan pahlı dokunsal çubuk;
+// tepe noktası z = 9,25 mm (< 9,50 mm merkez kubbe), iç boşluğa ve şarj beşiği omzuna değmez.
+module proximal_orientation_cue() hull() {
+    translate([-2.5, 0.85, 8.30]) cube([5.0, 0.85, 0.55]);
+    translate([-1.9, 0.48, 8.85]) cube([3.8, 0.65, 0.40]);
+}
+module base_part() difference() {
+    union() {
+        intersection() { shell(); axis_cyl(R_REF + SPLIT); }
+        // Dudakta pil ve hoparlör köşesi için çentik (L/XL'de ek yeri yükselince dudak hoparlöre yaklaşır)
+        difference() { lip_band(0.5); cells(); translate([2.45, 1.45, PCB_Z1 - 0.1]) cube([5.8, 12.3, 3.3]); }
+    }
+    island_open();
+    pogo_holes();
+    disc_pockets_floor();
+    vent_grooves();
+    cam_opening();       // L/XL'de ek yeri yükselince burun yüzünün alt kısmı tabana düşer
+    led_opening();
+    shutter_groove();
+}
+module disc_pockets_floor() disc_pockets();
+module speaker_grille() for (i = [0:5]) translate([3.6, 2.6 + i * 1.7, 4]) cube([3.9, 0.75, 10]);
+module mic_ports() for (p = [[-6.975, 23.25], [6.975, 16.75]]) translate([p[0], p[1], 4]) cylinder(d = 0.9, h = 10, $fn = 20);
+module vent_port() translate([3.0, -1, 4.6]) rotate([-90, 0, 0]) cylinder(d = 1.2, h = 3, $fn = 20);  // Gore basınç dengeleme
+module top_part() difference() {
+    union() {
+        intersection() { shell(); difference() { axis_cyl(R_REF + 40); axis_cyl(R_REF + SPLIT + SEAM); } }
+        proximal_orientation_cue();
+    }
+    lip_band(0.6);
+    key_openings();
+    speaker_grille();
+    mic_ports();
+    vent_port();
+    cam_opening();
+    led_opening();
+    shutter_groove();
+}
+
+// ---- Montaj çakışma/işlev probları (hedef 0,000 mm³) ----
+module rigid_shell() union() { base_part(); top_part(); }
+module bodies_A() union() { pcb(); top_ics(); bottom_ics(); pogo_receptacles(); }
+if (probe == 1) intersection() { cells(); union() { rigid_shell(); bodies_A(); ccm(); key_stacks(); } }
+if (probe == 2) intersection() { pcb(); union() { rigid_shell(); cells(); ccm(); island_part(0); island_part(1); } }
+if (probe == 3) intersection() { top_ics(); union() { rigid_shell(); cells(); ccm(); key_stacks(); mic_boots(); } }
+if (probe == 4) intersection() { union() { bottom_ics(); pogo_receptacles(); } union() { rigid_shell(); island_part(0); island_part(1); cells(); } }
+if (probe == 5) for (pr = [0, 1]) intersection() { island_part(pr); union() { rigid_shell(); pcb(); bottom_ics(); pogo_receptacles(); cells(); } }
+if (probe == 6) intersection() { ccm(); union() { rigid_shell(); pcb(); top_ics(); cells(); window_part(); } }
+if (probe == 7) intersection() { fov_cone(); union() { rigid_shell(); shutter_part(0); key_caps(); } }
+if (probe == 8) difference() {   // kapalı kapak açıklığı tamamen örtmeli
+    intersection() { cam_frame() translate([-2.0, -2.0, -0.74]) cube([4.0, 4.0, 0.6]); cam_opening(); }
+    shutter_part(1);
+}
+if (probe == 9) intersection() { key_caps(); union() { top_part(); base_part(); } }
+if (probe == 10) intersection() { key_stacks(); union() { rigid_shell(); cells(); pcb(); top_ics(); } }
+if (probe == 11) intersection() { base_part(); top_part(); }
+if (probe == 12) intersection() { union() { strap_ends(); spring_bars(); } rigid_shell(); }
+if (probe == 13) intersection() { strap_recess(); cavity(); }
+if (probe == 14) intersection() { discs(); union() { rigid_shell(); cells(); pcb(); bottom_ics(); } }
+if (probe == 15) intersection() { mic_boots(); union() { rigid_shell(); pcb(); top_ics(); cells(); key_stacks(); } }
+if (probe == 16) intersection() { window_part(); union() { rigid_shell(); ccm(); led_diffuser_part(); } }
+if (probe == 17) for (c = [0, 1]) intersection() { shutter_part(c); union() { rigid_shell(); key_caps(); led_diffuser_part(); } }
+if (probe == 18) union() {
+    intersection() { led_pkg(); union() { rigid_shell(); pcb(); top_ics(); cells(); ccm(); window_part(); led_diffuser_part(); mic_boots(); } }
+    intersection() { led_diffuser_part(); union() { rigid_shell(); pcb(); top_ics(); cells(); ccm(); window_part(); shutter_part(0); shutter_part(1); } }
+}
+if (probe == 19) difference() {   // LED ile kamera arasında >= 1,0 mm katı opak optik perde boşluksuz olmalı
+    optical_baffle_keepout();
+    rigid_shell();
+}
+
+// ---- Dışa aktarım ----
+if (part == "base") base_part();
+if (part == "top") top_part();
+if (part == "caps") key_caps();
+if (part == "window") window_part();
+if (part == "diffuser") led_diffuser_part();
+if (part == "shutter") shutter_part();
+if (part == "island") island_part();
+if (part == "island_flush") island_flush();
+if (part == "worn") union() { base_part(); top_part(); key_caps(); shutter_part(0); island_flush(); }
+// Konfor maketi: elektroniksiz, gerçek dış biçimde dolu tek parça (tuşlar ve proksimal yön işareti gövdeye kaynak,
+// PPG adası alt yüzle aynı hizada). Kayış yuvası ve yaylı pim delikleri gerçek; standart 22 mm kayış takılır.
+module maket_body() difference() {
+    union() { pod_outer(); key_caps(); proximal_orientation_cue(); }
+    strap_recess();
+    vent_grooves();
+}
+if (part == "maket") maket_body();
+if (part == "assembly") {
+    color([0.20, 0.24, 0.30]) base_part();
+    color([0.26, 0.31, 0.38]) top_part();
+    color([0.96, 0.46, 0.10]) key_caps();
+    color([0.85, 0.85, 0.80]) shutter_part();
+    color([0.65, 0.88, 0.96, 0.8]) window_part();
+    color([0.98, 0.94, 0.82, 0.9]) led_diffuser_part();
+    color([0.10, 0.12, 0.14]) island_part();
+    color([0.85, 0.72, 0.25]) for (x = POGO_XS) translate([x, POGO_Y, -0.32]) cylinder(d = 2.1, h = 0.3, $fn = 28);
+    color([0.55, 0.55, 0.58]) spring_bars();
+}
+if (part == "cutaway") {
+    color([0.20, 0.24, 0.30, 0.35]) base_part();
+    color([0.85, 0.72, 0.18]) cells();
+    color([0.10, 0.50, 0.28]) pcb();
+    color([0.88, 0.88, 0.82]) top_ics();
+    color([0.70, 0.70, 0.66]) bottom_ics();
+    color([0.25, 0.65, 0.85]) island_part();
+    color([0.35, 0.35, 0.40]) ccm();
+    color([0.65, 0.88, 0.96, 0.8]) window_part();
+    color([0.98, 0.94, 0.82, 0.9]) led_diffuser_part();
+    color([0.98, 0.84, 0.30]) led_pkg();
+    color([0.96, 0.46, 0.10]) key_stacks();
+    color([0.15, 0.88, 0.78, 0.7]) mic_boots();
+}
+// Bilek üzerinde görünüm: 154 mm çevre (P50 kadın), derinlik/genişlik 0,70 elips önkol
+WR_A = 28.61; WR_B = 20.03;
+if (part == "wrist") {
+    color([0.94, 0.82, 0.72]) translate([0, -25, -WR_B]) rotate([-90, 0, 0]) scale([1, WR_B / WR_A, 1]) cylinder(r = WR_A, h = L + 50, $fn = 120);
+    color([0.26, 0.31, 0.38]) top_part();
+    color([0.20, 0.24, 0.30]) base_part();
+    color([0.96, 0.46, 0.10]) key_caps();
+    color([0.85, 0.85, 0.80]) shutter_part();
+}

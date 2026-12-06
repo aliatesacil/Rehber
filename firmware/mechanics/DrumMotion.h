@@ -12,7 +12,10 @@ struct DrumGeometry {
  uint16_t microsteps=16;
  float camMmPer45Deg=2.0f;   // helical cam: 4.0 mm stroke for -45..+45
  float minDeg=-45,maxDeg=45;
+ float parkDeg=0;
  float microstepsPerDeg()const{return camMmPer45Deg/45.f/leadMm*fullStepsPerRev*microsteps;}
+ // v83 ergonomic normal-case profile: -110 deg mechanical privacy park behind solid cup wall.
+ static constexpr DrumGeometry ergonomicV83(){return {.4f,20,16,1.20f,-110.f,45.f,-110.f};}
 };
 struct DrumLimits {
  float maxFullStepsPerS=850;    // micro stepper pull-out margin at 3.3 V; 90 deg still <= 0.45 s
@@ -20,6 +23,8 @@ struct DrumLimits {
  float maxStopFullStepsPerS2=24000; // STOP may brake harder (0.25 g moving mass: no felt reaction)
  float minStopMs=20;            // STOP: shortest blend; longer at speed so decel stays in limits
  float hallToleranceDeg=3;      // after a move, Hall angle must agree
+ // v83 ergonomic profile: higher pull-out torque margin (420 pps) for rigid low-drag drum seal.
+ static constexpr DrumLimits ergonomicV83(){return {420.f,6000.f,16000.f,20.f,3.f};}
 };
 enum class DrumFault:uint8_t {None,Range,MissedSteps};
 class DrumMotion {
@@ -47,6 +52,8 @@ class DrumMotion {
   if(moving_||deg<g_.minDeg||deg>g_.maxDeg){if(deg<g_.minDeg||deg>g_.maxDeg)fault_=DrumFault::Range;return false;}
   from_=pos_;to_=int32_t(std::lround(deg*g_.microstepsPerDeg()));t0_=nowUs;T_=durationFor(to_-from_);
   stopping_=false;moving_=to_!=from_;return true;}
+ bool park(uint32_t nowUs){return moveTo(g_.parkDeg,nowUs);}
+ bool isParked()const{return !moving_&&std::fabs(angleDeg()-g_.parkDeg)<=l_.hallToleranceDeg;}
  // Returns the target microstep position for now; the driver emits the difference.
  int32_t poll(uint32_t nowUs){
   if(!moving_)return pos_;

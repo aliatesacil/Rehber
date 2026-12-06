@@ -8,6 +8,7 @@
 #include <esp_heap_caps.h>
 #include <time.h>
 #include "Config.h"
+#include "PreFlightGate.h"
 
 // GPIO numbers, not connector pin numbers. No SD card or microphone use.
 constexpr int LTE_EN=1, KEY=2, MODEM_ON=3, AMP=4;
@@ -81,9 +82,12 @@ uint8_t performRead(){
  if(!credentialsValid)return CONFIG;
  if(!initCamera())return CAMERA;
  // Discard startup frames so auto exposure can settle before the user image.
- for(int n=0;n<3;n++){camera_fb_t* f=esp_camera_fb_get();if(f)esp_camera_fb_return(f);delay(100);}
+ for(int n=0;n<2;n++){camera_fb_t* f=esp_camera_fb_get();if(f)esp_camera_fb_return(f);delay(60);}
  camera_fb_t* photo=esp_camera_fb_get();
- if(!photo || photo->format!=PIXFORMAT_JPEG || photo->len==0 || photo->len>MAX_JPEG){if(photo)esp_camera_fb_return(photo);esp_camera_deinit();return CAMERA;}
+ // Local pre-flight gate (<1 ms): reject corrupt or covered-lens (<2500 B) frames BEFORE waking LTE!
+ const bool validPreFlight = photo && photo->format==PIXFORMAT_JPEG &&
+   rehber_kamera::acceptPreFlightJpeg(photo->buf, photo->len, MAX_JPEG);
+ if(!validPreFlight){if(photo)esp_camera_fb_return(photo);esp_camera_deinit();return CAMERA;}
  // Copy JPEG and release sensor buffers before powering the transmitter.
  size_t jpegSize=photo->len;uint8_t* jpeg=(uint8_t*)heap_caps_malloc(jpegSize,MALLOC_CAP_SPIRAM);
  if(jpeg)memcpy(jpeg,photo->buf,jpegSize);esp_camera_fb_return(photo);esp_camera_deinit();

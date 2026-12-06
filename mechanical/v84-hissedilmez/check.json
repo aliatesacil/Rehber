@@ -1,0 +1,672 @@
+{
+  "version": "mech-v84-hissedilmez",
+  "size": "M",
+  "ok": true,
+  "envelope_mm": {
+    "skin_radius": 44.0,
+    "layout_radius": 44.0,
+    "chord_at_skin": 46.0,
+    "cell_phi_deg": 18.798,
+    "along_forearm": 35.0,
+    "center_thickness": 9.5,
+    "edge_thickness": 7.25,
+    "bbox_x": 52.077,
+    "bbox_z": 16.617,
+    "strap": "22 mm standart yaylı pim, yan yuvalarda, tüm bedenlerde ciltten 2,25 mm",
+    "strap_pin_height_above_skin_mm": 2.25,
+    "strap_pin_xz": [
+      [
+        -22.983,
+        -3.84
+      ],
+      [
+        22.983,
+        -3.84
+      ]
+    ],
+    "strap_center_y": 17.5,
+    "camera": "sabit 6 x 6 x 4,4 mm modül, 40° ileri, ±35° görüş; eğimli yen-dostu mahremiyet kapağı + Hall",
+    "low_light_led": "40° burun solunda (-5,2 mm) gömülü parlama-önleyici yuva (2,6 x 2,8 mm, 1,6 mm derin) + buzlu PC difüzör (3,1 x 3,2 mm) + >=1,05 mm tam derinlikli opak kamera perdesi (okuma + VisibilityBeacon)",
+    "tactile_orientation": "distal 40° kamera/kapak/LED burnu + proksimal 0,55 mm yuvarlatılmış yön işareti + sol STOP çubuk / sağ READ nokta",
+    "sweat_channels": "alt yüzde 2 yarı-eliptik nefes kanalı (±21°, 1,52 x 0,35 mm, yumuşak cilt kenarı)",
+    "battery": "2 x 451230-sınıfı (4,5 x 12 x 30 mm, ≈2 x 120 mAh); tedarikçi değeri doğrulanmalı",
+    "ppg": "yaylı ada, 0,7 mm dışarıda, kuvvet yayla sınırlı (hedef ≈0,15 N)",
+    "closure": "PSA conta + kademeli dudak, vidasız",
+    "dock_arm_perimeter_mm": 125.2,
+    "dock_min_wrist_loop_mm": 142.3,
+    "dock_loop_clearance_mm": 17.1,
+    "dock_loop_ok": true
+  },
+  "parts": {
+    "base": {
+      "tag": "base",
+      "empty": false,
+      "volume_mm3": 2254.49778,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -25.399,
+          -0.005,
+          -6.499
+        ],
+        [
+          25.399,
+          35.005,
+          5.3
+        ]
+      ],
+      "extents_mm": [
+        50.798,
+        35.01,
+        11.799
+      ],
+      "center_mass_mm": [
+        -0.001,
+        17.871,
+        -1.422
+      ],
+      "ok": true
+    },
+    "top": {
+      "tag": "top",
+      "empty": false,
+      "volume_mm3": 2094.44951,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -26.039,
+          -0.005,
+          -2.407
+        ],
+        [
+          26.038,
+          35.005,
+          9.5
+        ]
+      ],
+      "extents_mm": [
+        52.077,
+        35.01,
+        11.907
+      ],
+      "center_mass_mm": [
+        -0.079,
+        17.613,
+        4.933
+      ],
+      "ok": true
+    },
+    "caps": {
+      "tag": "caps",
+      "empty": false,
+      "volume_mm3": 290.95495,
+      "watertight": true,
+      "bodies": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -17.389,
+          9.4,
+          4.392
+        ],
+        [
+          17.389,
+          20.6,
+          8.82
+        ]
+      ],
+      "extents_mm": [
+        34.778,
+        11.2,
+        4.428
+      ],
+      "center_mass_mm": [
+        -0.112,
+        15.0,
+        6.768
+      ],
+      "ok": true
+    },
+    "window": {
+      "tag": "window",
+      "empty": false,
+      "volume_mm3": 16.0992,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -2.5,
+          28.87,
+          4.86
+        ],
+        [
+          2.5,
+          32.843,
+          8.353
+        ]
+      ],
+      "extents_mm": [
+        5.0,
+        3.974,
+        3.493
+      ],
+      "center_mass_mm": [
+        0.0,
+        30.857,
+        6.606
+      ],
+      "ok": true
+    },
+    "diffuser": {
+      "tag": "diffuser",
+      "empty": false,
+      "volume_mm3": 6.944,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -6.75,
+          29.406,
+          5.31
+        ],
+        [
+          -3.65,
+          32.307,
+          7.903
+        ]
+      ],
+      "extents_mm": [
+        3.1,
+        2.901,
+        2.593
+      ],
+      "center_mass_mm": [
+        -5.2,
+        30.857,
+        6.606
+      ],
+      "ok": true
+    },
+    "shutter": {
+      "tag": "shutter",
+      "empty": false,
+      "volume_mm3": 26.53467,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          2.7,
+          29.177,
+          5.469
+        ],
+        [
+          8.1,
+          34.529,
+          10.119
+        ]
+      ],
+      "extents_mm": [
+        5.4,
+        5.353,
+        4.65
+      ],
+      "center_mass_mm": [
+        5.4,
+        31.884,
+        7.831
+      ],
+      "ok": true
+    },
+    "island": {
+      "tag": "island",
+      "empty": false,
+      "volume_mm3": 91.29646,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -5.0,
+          6.5,
+          -0.7
+        ],
+        [
+          5.0,
+          16.5,
+          1.65
+        ]
+      ],
+      "extents_mm": [
+        10.0,
+        10.0,
+        2.35
+      ],
+      "center_mass_mm": [
+        -0.0,
+        11.5,
+        0.069
+      ],
+      "ok": true
+    },
+    "worn": {
+      "tag": "worn",
+      "empty": false,
+      "volume_mm3": 4743.02259,
+      "watertight": true,
+      "bodies": 5,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -26.039,
+          -0.005,
+          -6.499
+        ],
+        [
+          26.038,
+          35.005,
+          10.119
+        ]
+      ],
+      "extents_mm": [
+        52.077,
+        35.01,
+        16.617
+      ],
+      "center_mass_mm": [
+        -0.012,
+        17.557,
+        1.968
+      ],
+      "ok": true
+    },
+    "dock": {
+      "tag": "dock",
+      "empty": false,
+      "volume_mm3": 151837.41008,
+      "watertight": true,
+      "bodies": 3,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -34.0,
+          -20.0,
+          -58.0
+        ],
+        [
+          34.0,
+          49.0,
+          7.0
+        ]
+      ],
+      "extents_mm": [
+        68.0,
+        69.0,
+        65.0
+      ],
+      "center_mass_mm": [
+        -0.0,
+        9.467,
+        -25.995
+      ],
+      "ok": true
+    }
+  },
+  "probes": [
+    {
+      "probe": 1,
+      "label": "İki pil hücresi (+%10 şişme) vs kabuk, kart, yongalar, kamera, tuş yığınları",
+      "tag": "probe_1",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "label": "Ana kart vs kabuk, piller, kamera, PPG adası (dinlenme ve basılı)",
+      "tag": "probe_2",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "label": "Üst yüz yongaları (ESP32-S3, nRF9151, hoparlör, LRA, MK1/MK2, Hall) vs kabuk, piller, kamera, tuş yığını, mikrofon botları",
+      "tag": "probe_3",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "label": "Alt yüz (eSIM, pogo yuvaları) vs kabuk, PPG adası, piller",
+      "tag": "probe_4",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 5,
+      "label": "Yaylı PPG adası (0 ve 0,7 mm basılı) vs kabuk, kart, alt yongalar, piller",
+      "tag": "probe_5",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "label": "Sabit kamera modülü (6 x 6 x 4,4 mm, 40°) vs kabuk, kart, yongalar, piller, pencere",
+      "tag": "probe_6",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 7,
+      "label": "Kamera görüş konisi (±35°, kapak açık) vs gövde dış yüzü, kapak, tuşlar",
+      "tag": "probe_7",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 8,
+      "label": "Kapalı mahremiyet kapağı açıklığı tamamen örtüyor (örtülmeyen hacim)",
+      "tag": "probe_8",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 9,
+      "label": "Tuş başlıkları vs gövde (0,25 mm boşluk)",
+      "tag": "probe_9",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 10,
+      "label": "Tuş kubbe/destek yığını vs kabuk, piller (keseye basmaz), kart, yongalar",
+      "tag": "probe_10",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 11,
+      "label": "Taban tepsisi vs üst kapak (0,20 mm ek yeri)",
+      "tag": "probe_11",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 12,
+      "label": "22 mm kayış ucu + yaylı pim vs gövde",
+      "tag": "probe_12",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 13,
+      "label": "Kayış yuvası vs iç boşluk (yuva gövdeyi delmez)",
+      "tag": "probe_13",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 14,
+      "label": "Pasif çelik şarj diskleri vs kabuk, piller, kart",
+      "tag": "probe_14",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 15,
+      "label": "Mikrofon akustik botları vs kabuk, kart, yongalar, piller",
+      "tag": "probe_15",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 16,
+      "label": "İç optik pencere vs kabuk, kamera, LED difüzörü",
+      "tag": "probe_16",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 17,
+      "label": "Mahremiyet kapağı (açık/kapalı) vs gövde, tuşlar, LED difüzörü",
+      "tag": "probe_17",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 18,
+      "label": "Az ışık / görünürlük SMD LED + buzlu difüzör vs kabuk, kart, yongalar, piller, kamera, pencere, kapak, mikrofon botları",
+      "tag": "probe_18",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 19,
+      "label": "Kamera–LED arası opak optik perde (>= 1,0 mm katı duvar, iç ışık sızması yok)",
+      "tag": "probe_19",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": "dock_1",
+      "label": "Bilek kolu beşiğine oturmuş bileklik (ada dinlenmede) vs beşik",
+      "tag": "dock_probe_1",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": "dock_2",
+      "label": "Sıkışmış 3 pogo pini vs oturmuş bileklik (pinler yuvalara girer, gövdeye değmez)",
+      "tag": "dock_probe_2",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": "dock_3",
+      "label": "Pin delikleri vs mıknatıs cepleri",
+      "tag": "dock_probe_3",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": "dock_4",
+      "label": "Kayış uçları vs beşik kolu (halka kolun altından serbest geçer)",
+      "tag": "dock_probe_4",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    }
+  ],
+  "renders": {
+    "iso.png": true,
+    "bottom.png": true,
+    "on_wrist.png": true,
+    "on_wrist_end.png": true,
+    "cutaway.png": true,
+    "privacy_closed.png": true,
+    "dock.png": true,
+    "dock_seated.png": true
+  },
+  "mass_and_cog_estimate": {
+    "body_mass_g": 16.8,
+    "items": [
+      {
+        "item": "PC taban tepsisi",
+        "g": 2.705,
+        "at_mm": [
+          -0.0,
+          17.87,
+          -1.42
+        ]
+      },
+      {
+        "item": "PC üst kapak",
+        "g": 2.513,
+        "at_mm": [
+          -0.08,
+          17.61,
+          4.93
+        ]
+      },
+      {
+        "item": "Pil hücresi sol",
+        "g": 2.6,
+        "at_mm": [
+          -15.36,
+          17.5,
+          1.13
+        ]
+      },
+      {
+        "item": "Pil hücresi sağ",
+        "g": 2.6,
+        "at_mm": [
+          15.36,
+          17.5,
+          1.13
+        ]
+      },
+      {
+        "item": "Ana kart 16,6 x 24,2 x 0,8 mm 6K",
+        "g": 0.75,
+        "at_mm": [
+          0.0,
+          13.5,
+          3.0
+        ]
+      },
+      {
+        "item": "Yongalar + pasifler (ESP32-S3, nRF9151, eSIM, PMIC)",
+        "g": 1.5,
+        "at_mm": [
+          -1.0,
+          15.0,
+          3.9
+        ]
+      },
+      {
+        "item": "Hoparlör LS1",
+        "g": 0.8,
+        "at_mm": [
+          5.55,
+          7.5,
+          4.9
+        ]
+      },
+      {
+        "item": "Z-LRA",
+        "g": 0.6,
+        "at_mm": [
+          -1.5,
+          19.5,
+          5.4
+        ]
+      },
+      {
+        "item": "Kamera modülü + pencere + kapak + mıknatıs",
+        "g": 0.7,
+        "at_mm": [
+          0.0,
+          29.0,
+          5.0
+        ]
+      },
+      {
+        "item": "Az ışık SMD LED + buzlu difüzör",
+        "g": 0.06,
+        "at_mm": [
+          -5.2,
+          30.2,
+          6.0
+        ]
+      },
+      {
+        "item": "Tuş başlıkları + kubbe/destek yığını",
+        "g": 0.5,
+        "at_mm": [
+          0.0,
+          15.0,
+          7.0
+        ]
+      },
+      {
+        "item": "Yaylı PPG adası (MAX30101 + PC disk + LSR zar)",
+        "g": 0.4,
+        "at_mm": [
+          0.0,
+          11.5,
+          0.4
+        ]
+      },
+      {
+        "item": "MK1+MK2 + botlar + ePTFE",
+        "g": 0.12,
+        "at_mm": [
+          0.0,
+          20.0,
+          5.0
+        ]
+      },
+      {
+        "item": "Pogo yuvaları + 2 çelik disk",
+        "g": 0.15,
+        "at_mm": [
+          0.0,
+          3.0,
+          0.8
+        ]
+      },
+      {
+        "item": "FPC, anten, PSA conta, havalandırma",
+        "g": 0.8,
+        "at_mm": [
+          0.0,
+          17.0,
+          4.0
+        ]
+      }
+    ],
+    "cog_mm": [
+      0.091,
+      16.942,
+      2.449
+    ],
+    "note": "Kayış hariç. Kabuk kütlesi STL hacmi x 1,20 g/cm³ (PC)."
+  }
+}

@@ -1,43 +1,48 @@
-# REHBER — Proje Günlüğü, Gelişim Tarihçesi ve İş-Zaman Çizelgesi
+# REHBER — Proje Günlüğü ve İş-Zaman Çizelgesi
 
-Bu belge, REHBER projesinin [ana sürüm tarihçesine](../../README.md) ve yapılan iki turlu doğrulama-giderme süreçlerine dayanan kronolojik proje günlüğü ile TÜBİTAK 2204-A Tablo 5 uyumlu İş-Zaman Çizelgesi'ni içerir.
+Bu belge iki şey içerir: (1) raporun Tablo 4'ü ile aynı **aylık iş-zaman çizelgesi**, (2) jüriye "bu kararı neden verdiniz?" sorusunda gösterilecek **karar günlüğü**. Eski ayrıntılı teknik günlük `docs/archive/tubitak-2204a-2026-11-28/` altında saklanıyor.
 
----
+> **Kâğıt günlük:** Bu dosyanın yanında elle yazılmış, tarihli ve fotoğraflı bir proje defteri tutun. Standda masada dursun. "Bunu siz mi yaptınız?" sorusunun en güçlü cevabı budur.
 
-## 1. Kronolojik Mühendislik Günlüğü (Sürüm Evrimi)
+## 1. İş-zaman çizelgesi
 
-| Evre / Sürüm | Odak Konu | Alınan Mühendislik Kararı ve Elde Edilen Çıktı | Doğrulama Durumu |
-| :--- | :--- | :--- | :--- |
-| **v38 – v45** | Ön konsept ve bileşen araştırması | Bilekte kamera, titreşim ve sesli okuma gereksinimleri; `RBR2` ve GNSS UBX ayrıştırıcı taslakları | Yazılım birim testleri temeli (`gnss_test.cpp`) |
-| **v46 – v59** | Kart yerleşimi, enerji ve akım yolları | RF/GNSS anten ayrımı, pil yerleşimi, flex kablo yönlendirme ve `TMAG3001`/`TMAG5273` açı etütleri | Yerleşim ve geometri kısıt testleri (`tests/placement/`) |
-| **v60 – v61** | Mekatronik sürüş, haptik ve nabız analizi | Doğrusal adım motor (`TMC2300`) ve ERM (`307-105`) titreşim analizi; tambur **−16,6 dB / 0,443 s**; tekil maliyet **923,39 $** (55.337 TL KDV dahil) | [v61 Simülasyon Kaydı](../../hardware/v10/research/v61-drive-haptics-vitals/README.md) (fiziksel ölçüm yok) |
-| **v63** | Kısıt programlama (CP-SAT) ile optimal mimari | 12.250 TL tavan altında **12.247 TL KDV dahil**, **522 puan** hedef mimari (`ESP32-S3FH4R2` + `nRF9151`); `LoadArbiter` **2.985.984** sekans | [v63 Optimal Yapı](../../hardware/v10/research/v63-optimal-build/README.md) |
-| **v64** | ESP32-S3 + STM32 + nRF9151 KiCad PCB etüdü | Yönlendirme öncesi taslak yerleşim üretimi | **Açık Denetim Bulgusu:** 247 yönlendirilmemiş net, `U2` pin `29` (`VIO`), `U6` (`TMC2300`), push-pull 3.0 V/2.8 V marjı (`R109`/`R110` I²C pull-up'ları geçerli) |
-| **v74 – v82 (PoC)** | Atölyede üretilebilir düşük maliyetli PoC | `ESP32-CAM` + `Adafruit 4524` (`poc82-adasup.stl` taşıyıcılı, 2 katlı `10 cm DÜZ FFC`) + `SG90` (`23,1 mm`, `±0,75 mm` dikey pay) + `5 V` mini step-up (kumpas kapısı `≤10,5×11,8×6,2 mm`, `GPSM` önünde 2. `470 µF` `BST_CAP`) + `PAM8403` + `ADS1115` + `TPS7333` (`IRLML6401`, `R13` sökümü, `Pil_SW` GPS/AIN1, `GPIO12 10 kΩ`, ilk pilli test öncesi `TP4056 10 kΩ/4,7 kΩ`) + `2 × 5` kilitli demet (`15,4 mm` zarf); cihaz **3.976,05 TL**; 10+2 PETG parça (`51,9 g` / `≈6 sa 26 dk` PrusaSlicer 2.9.2; `200 × 200` tek tablada `51,8 g` / `6 sa 22 dk`) | **154/154** CAD/özet kontrolü, **12/12** kapalı manifold STL (`poc82-deck` & `poc82-adasup`), **126/126** XLSX formülü, **59/59** stoklu bağlantı, `v82 rev3–rev5` *(fiziksel baskı/ölçüm bekleniyor)* |
-| **2. Tur Hata Testi** | Uçtan uca otomatik + derin statik denetim | 223 C/C++ dosyası (208 PASS), 1.407 `.py` compile, Android + OCR servisi + STM32/V11 derin kod incelemesi | Kritik/Yüksek/Orta öncelikli yazılım ve donanım hataları çıkarıldı |
-| **2. Tur Düzeltme & Doğrulama** | Yakalanan yazılım hatalarının giderilmesi ve doğrulama | STM32 UART (öncelik 5, `ICR`, `__DSB/__ISB`), Flash seçici `FLASH_FLAG_ECCC`, USB `teardownFault`, ESP32 8 taslakta 512 B ring kuyruk (`drainSerial` sırası), Servis (`ffmpeg` 1T, Caddy `2MiB`/`60s`, `UnicodeDecodeError`), Android (`MAX_PEM=3584`, `staleBondHint`, `ActivityNotFoundException`, arka plan I/O, EXIF `null` koruması, Lint `11` uyarı) | İlgili 19 C/C++ testi (`-Werror` + ASan/UBSan), Python **23/23**, Android **23 + 24 PASS** (`0` hata); değişen 117 dosya nedeniyle **136** kanıt JSON SHA'sı eskiye düştü |
+✓ tamamlandı · ● sürüyor/planlandı. Ay aralıklarını kendi kayıtlarınızla teyit edin.
 
----
+| İP | Faaliyet | Sorumlu | Başarı ölçütü | Tem | Ağu | Eyl | Eki | Kas | Ara | Oca | Şub | Mar | Nis |
+|:-:|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | Problem tanımı, literatür, rakip incelemesi | ⟦Ö3⟧ | Gereksinim tablosu (Rapor Tablo 1) | ✓ | ✓ | | | | ✓ | | | | |
+| 2 | Alternatifler, sistem ve bileşen seçimi | ⟦Ö1⟧ | Karar matrisi, malzeme listesi | | ✓ | ✓ | | | | | | | |
+| 3 | 1. prototip kasası, dilimleme, montaj rehberi | ⟦Ö3⟧ | Tek tablada basılabilir kasa, montaj adımları | | | ✓ | ✓ | ✓ | | | | | |
+| 4 | Okuma sunucusu, telefon uygulaması, cihaz yazılımı | ⟦Ö2⟧ | Otomatik testlerin hepsi geçer | | | ✓ | ✓ | ✓ | ✓ | | | | |
+| 5 | Çift okuyucu, kadraj koçu, titreşim sözlüğü | ⟦Ö2⟧ | H1, H2 hesaplamalı deneyleri | | | | | ✓ | ✓ | | | | |
+| 6 | 2. kuşak giyilebilir gövde, konfor modeli | ⟦Ö3⟧ | H3 modeli, 7 beden, beden tarağı | | | | | ✓ | ✓ | | | | |
+| 7 | Malzeme temini, baskı, montaj | ⟦Ö1⟧ | Çalışan 1. prototip | | | | | | ● | | | | |
+| 8 | Deney A, B, C (insan katılımcısız) | Hepsi | Ölçüm tabloları ve şekiller | | | | | | ● | | | | |
+| 9 | İzinler; ihtiyaç analizi görüşmeleri; Deney D, E | ⟦Ö3⟧ | İzin belgeleri; kullanıcı verisi | | | | | | ● | ● | ● | | |
+| 10 | Rapor ve başvuru (son tarih 4 Ocak) | Hepsi | Biçim denetimi 0 hata, ≤ 20 sayfa | | | | | | ● | ● | | | |
+| 11 | Bölge hazırlığı: poster, sunum, stant, prova | Hepsi | 3 tur sahte jüri | | | | | | | ● | ● | | |
+| 12 | Final hazırlığı: jüri geri bildirimi, genişletilmiş pilot | Hepsi | Yeni veri, güncel poster | | | | | | | | | ● | ● |
 
-## 2. İş-Zaman Çizelgesi (2204-A Tablo 5 Biçimi)
+⟦Ö1/Ö2/Ö3⟧: ekip üyelerinin rolleri (donanım / yazılım / mekanik-rapor). Raporda isim yazılmaz.
 
-| İş Paketi No | Yapılacak İşlerin Tanımı | Sorumlu Ekip Üyesi | Öngörülen Zaman Aralığı | Gerçekleşen Durum |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | Literatür taraması, WCAG/WHO erişilebilirlik ve sistem gereksinimi analizi | `[Öğrenci Adı 1]` (Danışman rehberliğinde `[Danışman Adı]`) | 1. – 3. Haftalar | **Tamamlandı** |
-| **2** | CP-SAT bileşen optimizasyonu (`v63`), titreşim/ERM/PPG sayısal modelleme (`v61`) | `[Öğrenci Adı 1]` | 4. – 6. Haftalar | **Tamamlandı** |
-| **3** | PoC v74–v82 mekanik CAD tasarımı, OpenSCAD geometrileri, PrusaSlicer dilimleme ve BOM XLSX hazırlığı | `[Öğrenci Adı 1]` | 7. – 10. Haftalar | **Tamamlandı** *(v82 rev2–rev5 CAD/elektrik/montaj bulguları giderildi; fiziksel baskı ve kumpas/yük ölçümü bekleniyor)* |
-| **4** | STM32/ESP32/nRF9151 gömülü yazılım, Android eşlikçi (`RBR2`/`RCF1`) ve Python OCR/TTS servisinin geliştirilmesi | `[Öğrenci Adı 1]` | 11. – 16. Haftalar | **Tamamlandı** |
-| **5** | 1. ve 2. Tur otomatik test süitleri (ASan/UBSan, Gradle, Python unittest, STL/BOM), derin kod denetimi ve yazılım yamaları | `[Öğrenci Adı 1]` | 17. – 20. Haftalar | **Tamamlandı** *(6 NCS SDK testi, `pcbnew` & 136 kanıt JSON araç zinciri bekliyor)* |
-| **6** | TÜBİTAK 2204-A raporu, özet, poster/sunum ve etik uyum belgelerinin güncellenmesi | `[Öğrenci Adı 1]` (Danışman kontrolünde `[Danışman Adı]`) | 21. – 22. Haftalar | **Tamamlandı** |
-| **7** | Hedef derleyicilerle kanıt JSON'larının yenilenmesi, `v64` PCB tamamlama, fiziksel 3B baskı ve **MEB/Etik izinli saha testleri** | `[Öğrenci Adı 1]` | Sonraki Faz (23.+ Haftalar) | **Planlanan / Beklemede** |
+## 2. Karar günlüğü (ne denedik → ne bulduk → ne karar verdik)
 
----
-
-## 3. Açık Doğrulama ve Donanım Takip Kaydı (Sonraki Faz Girdisi)
-
-Yazılım ve servis tarafındaki kritik hatalar yamalanıp host testlerinden geçirildikten sonra, fiziksel üretim veya kanıt yenilemesi öncesi kalan somut açık kalemler:
-1. **Hedef Derleyici Kanıtları (`136` JSON):** Değiştirilen `117` dosya (`STM32`, `ESP32`, `tests/`) nedeniyle `89` STM32 ve `47` STM32-dışı kanıt JSON dosyasındaki SHA-256 hash'leri güncelliğini yitirmiştir. `arm-none-eabi`, ESP32 Arduino çekirdeği ve `/tmp/rehber-ncs-sdk` kurularak `check_v11_*` ve `check_u575_*` betikleri yeniden çalıştırılmalıdır.
-2. **Mekanik Fiziksel Baskı & Kumpas/Yük Doğrulaması:** `poc82-deck.stl`, pil anahtarı, FPC yarığı, `poc82-adasup.stl` taşıyıcısı, `2. 470 µF` (`BST_CAP`), kilitli `2 × 5` demet (`15,4 mm`), `WCHG`/`WADS`/`WCAP` kanalları, `8,5 mm` vida deliği, `TP4056 R_PROG` montaj sırası ve `200 × 200 mm` tabla CAD/PrusaSlicer (`154/154`, `12/12` STL) düzeyinde giderilmiştir; üretim onayı için `5 V` boost kumpas kapısı (`≤ 10,5 × 11,8 × 6,2 mm`), `poc82-fit-test.stl` baskısı ve yük altında besleme/FFC hareket testi gereklidir.
-3. **PCB v64 (`scripts/hardware/build_v64_host.py`):** `U2` pin 29 `VIO`, `U6` (`TMC2300`), push-pull `CAM_XCLK`/`CAM_PWDN` seviye marjı ve 247 bağlı olmayan netin tamamlanması; `pcbnew` ile `fine_pitch_rules.py` ve `verify_netlist.py` çalıştırılarak DRC = 0 alınması (`R109`/`R110` I²C pull-up'larının `CAM_2V8`'e gitmesi hata değildir).
-4. **Protokol Hizalaması:** V11 taslaklarında `K` komutundaki `MAX=4366` paket sınırı ile `RC_CA_MAX=3584` CA sınırı arasındaki ayrımın dokümantasyon/yanıt metinlerinde netleştirilmesi (Android tarafı `MAX_PEM = 3584` ile sınırlandırılmıştır).
-5. **Dondurulmuş Android APK Ağacı:** `archive/android-esp32-0.4/` ve `apps/android-u575-private-delivery/` klasörleri sürüm APK izlenebilirliği için bilinçli olarak dondurulmuş bırakılmıştır; `apps/android/` üzerindeki yamalar bunlara ileride sürüm kesiminde aktarılabilir.
+| Tarih | Ne denedik | Ne bulduk | Karar |
+|---|---|---|---|
+| Yaz 2026 | Kamera nereye takılmalı: telefon, gözlük, boyun, bilek | Bilekte ürün aynı elde ve kameraya yakın; maliyet ve yapılabilirlik iyi | Bileklik (Rapor Tablo 2) |
+| Yaz–Sonbahar 2026 | Çok işlevli ileri mimari (hücresel bağlantı, nabız ölçümü, özel devre kartı) | Okul imkânlarıyla üretilemez; kapsam çok geniş | Hazır modüllerle çalışan bir prototip (PoC) yapmaya karar verdik; ileri mimari "gelecek çalışma" oldu |
+| 13–15 Kas | Prototip kasasını gerçek parça ölçülerine göre yeniden çizdik ve dilimledik | Kablo yolları ve parça yerleri baskı öncesi düzeltilmeli | Kasa her değişiklikten sonra otomatik çakışma testlerinden geçiyor |
+| 23–24 Kas | İki tur hata incelemesi | GPS rafının baskı yönü, pil anahtarı yolu, servo beslemesi, şarj devresinin montaj sırası | Hepsi baskıdan önce düzeltildi; ilk pilli denemeden önce şarj akımı düşürülecek |
+| 25–26 Kas | Malzeme fiyat ve stok taraması | Kamera kablosu uzatması ve demet gereksiz uzun | 40 mm kamera kablosu, kablolar doğrudan lehim; cihaz parça maliyeti 3.737,93 TL |
+| 28 Kas | Eski giyilebilir kasa incelemesi | Kasa kapanmıyor, sızdırmaz değil, üretilemez | Giyilebilir gövdeyi baştan tasarladık |
+| 29 Kas | Okuma hızını ölçtük | Büyük fotoğrafta OCR ön işleme 142 ms sürüyordu | Ön işlemeyi 22 ms'ye (6,5 kat) indirdik; karanlık kareyi OCR'a hiç göndermiyoruz |
+| 4 Ara | Konfor modeli: düz tabanlı ince gövde | Tepe basınç 13,6–15,0 kPa (eşik 4,3); kamera motoru kabukla 33,8 mm³ çakışıyor | Kavisli alt yüz, 7 beden, sabit kamera ve sürgülü mahremiyet kapağı (2. kuşak gövde) |
+| 4 Ara | Herkese tek beden | 45 bilekten 20'si eşik altında | Beden tarağı ile görmeden beden seçimi |
+| 5 Ara | Yapay zekâ asistanlarının yanlış sayı söyleme sorunu (literatür %22,2) | Tek okuyucu yanlış dozu emin bir sesle söyleyebilir | Çift okuyucu: iki okuyucu uyuşmadan kritik sayı söylenmez |
+| 5 Ara | Çift okuyucunun ilk ölçümü (geliştirme verisi) | 900 yanlış okumanın 54'ü sese ulaştı | Birim fiyatın fiyat sanılması gibi 5 hatayı düzelttik → 9.000'de 3 |
+| 5 Ara | Kadraj koçunun ilk ölçümü | Üst kenar kesiği %5, alt kenar kesiği %23 yakalanıyordu | Kenar şeridinde yarım harf izi kuralı → %96,2 |
+| 5 Ara | Titreşim sözlüğü algısal modeli | Eski sözlükte 55 karışabilir çift | Sözlüğü ritim temelli yeniden tasarladık → 0 |
+| 5 Ara | Mesafe algılayıcıyla engel uyarısı benzetimi | Zamanında uyarı %48,9; cam ve baş hizası yakalanmıyor | Engel uyarısı kapsam dışı; cihaz bastonun yerine geçmez |
+| 6 Ara | Görülmemiş tohumla yeniden üretim ve en kötü durum analizi | 0/22.500; en kötü durumda bile risk 12–141 kat azalıyor (e = %22–35) | Rapor bu analizle yeniden yazıldı |
+| ⟦tarih⟧ | ⟦Baskı ve montaj⟧ | ⟦…⟧ | ⟦…⟧ |
+| ⟦tarih⟧ | ⟦Deney A / B / C⟧ | ⟦…⟧ | ⟦…⟧ |

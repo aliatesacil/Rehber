@@ -1,6 +1,6 @@
 # Scriptler
 
-1.381 script, çıktı alanına göre yedi kategoriye ayrılmıştır. `script_paths.py` bütün adları ve yeni yollarını tutar; eski düz `scripts/<ad>` çağrıları bu modülle çözülür.
+1.387 script, çıktı alanına göre sekiz kategoriye ayrılmıştır. `script_paths.py` bütün adları ve yeni yollarını tutar; eski düz `scripts/<ad>` çağrıları bu modülle çözülür.
 
 | Klasör | Yaklaşık adet | Kapsam |
 |---|---:|---|
@@ -11,6 +11,7 @@
 | `firmware/` | 62 | ARM/ESP32/nRF derleme ve firmware denetimleri |
 | `tests/` | 60 | Test derleyip çalıştıran scriptler |
 | `android/` | 2 | Android kaynak/APK denetimleri |
+| `tubitak/` | 6 | TÜBİTAK 2204-A rapor şekilleri, DOCX/PDF üretimi, EK BELGELER PDF'i, biçim denetimi, Deney A yürütücüsü, deney analizi |
 | Kök | — | `env.sh`, `check.sh`, `script_paths.py` |
 
 ## Kullanım
@@ -45,6 +46,7 @@ str(R / 'scripts' / _script_path('check_poc82.py'))
 - **tests:** test derleyip çalıştıran giriş noktaları.
 - **common:** birden fazla kategori tarafından kullanılan çözücüler.
 - **android:** Android kaynağı/APK denetimleri.
+- **tubitak:** 2204-A raporu ve deney analizleri; ayrıntı `docs/tubitak-2204a/README.md`.
 
 ## Notlar
 

@@ -19,6 +19,18 @@ Her ikisi de BLE şifreli bağlantı ister. Android sistem eşleştirmesi/bondin
 Opcode 0 heartbeat; 1 sol; 2 sağ; 3 düz; 4 varış; 5 telefonlu yön titreşimini durdur; 6 bul; 7 STOP_ALL (iki modu kapat).
 Örnek sol komutu, sıra 7: `01 01 07 A2`.
 
+Genişletilmiş opcode'lar (`firmware/protocol/BleAssistProtocol.h`, Android `Protocol.java`). 5 Aralık 2026 itibarıyla PoC `RehberPoc` (`PocRuntime::onBleCommand`) hepsini işler; nRF52 `RehberBileklik` 9–22'yi kabul eder ama 15 ve 22 için yalnız bayrak kurar, okuyan kod yoktur:
+
+| Opcode | Ad | Bileklikte |
+|---|---|---|
+| 8 | WAIT_FIX | Yalnız yerel; BLE'den gelirse reddedilir |
+| 9 / 10 | WAIT_ACK / WAIT_TICK | Soru duyuldu vuruşu / bekleme tiki (`AnswerWait`) |
+| 11–14 | ALERT_SMOKE / SIREN / HORN / DOORBELL | Telefonun duyduğu ses uyarısı → alarm ailesi titreşimi |
+| 15 | HAPTIC_CLOCK | Sessiz dokunsal saat |
+| 16 / 17 | QUIET_ON / QUIET_OFF | Sessiz kip (alarmlar susmaz) |
+| 18–21 | PROFILE_CHILD / STANDARD / SENIOR / EXPERT | Kullanım profili |
+| 22 | LIGHT_CHECK | Işık durumunu ölç, `LIGHT_STATE` olayıyla bildir |
+
 STOP_ALL her zaman durdurur. Diğer komutlarda son görülen sırayla aynı sıra tekrar alınırsa işlenmez. Bu yalnızca hemen yinelenen paketi süzer; geniş pencereli güvenlik amaçlı replay koruması değildir. Geçersiz uzunluk/sürüm/opcode/checksum motor başlatmaz. Motora giden komutlar en az 2 saniye aralıklıdır. STOP bu kısıta tabi değildir. Android tek GATT yazımını uçuşta tutar, kuyruğu üç komutla sınırlar; STOP ve STOP_ALL bekleyen kuyruğu temizler.
 
 ## Olay
@@ -26,10 +38,10 @@ STOP_ALL her zaman durdurur. Diğer komutlarda son görülen sırayla aynı sır
 | Bayt | İçerik |
 |---|---|
 | 0 | Sürüm 1 |
-| 1 | 0 durum, 1 ACK, 2 oku, 3 tekrarla, 4 fiziksel durdur, 5 heartbeat kaybı, 6 düşük pil (ayrılmış) |
+| 1 | 0 durum, 1 ACK, 2 oku, 3 tekrarla, 4 fiziksel durdur, 5 heartbeat kaybı, 6 düşük pil (ayrılmış), 7 kamera sonucu, 8 sesli soru, 9 düşme şüphesi (sonuç = kalan sn), 10 düşme onaylandı, 11 düşme iptal, 12 SOS, 13 ışık durumu (0 karanlık … 3 parlama), 14 ısıl durum, 15 oturuş önerisi |
 | 2 | ACK için komut sırası; diğerleri için olay sayacı |
 | 3–4 | Pil mV, little endian |
-| 5 | bit0 USB, bit1 düşük pil, bit2 telefonlu mod etkin, bit3 GPS beslemesi açık, bit4 kullanılabilir GPS konumu, bit5 bağımsız mod, bit6 hafızada rota, bit7 bağımsız mod bekliyor |
+| 5 | bit0 USB, bit1 düşük pil, bit2 telefonlu mod etkin (titreşim hazır), bit3 GPS beslemesi açık, bit4 kullanılabilir GPS konumu, bit5 bağımsız mod, bit6 hafızada rota, bit7 bağımsız mod bekliyor. Tek tanım: `protocol::kFlag*` sabitleri. Uygulama yön komutunu yalnız bit2 varken yollar; bu yüzden bir hedef bu bitleri başka anlamla kullanamaz (5 Aralık 2026'da `WristbandAssistRuntime` bit2'yi "takılı", bit3'ü "sessiz kip" yazıyordu; düzeltildi ve testle kilitlendi). |
 | 6 | ACK sonucu: 0 kabul, 1 reddedildi; diğer olaylarda 0 |
 | 7 | `0xA5 XOR ilk yedi bayt` |
 

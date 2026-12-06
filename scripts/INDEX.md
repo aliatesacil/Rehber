@@ -1,6 +1,6 @@
 # Script indeksi
 
-Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.381 ad.
+Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.390 ad.
 
 ## hardware (917)
 
@@ -922,13 +922,14 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `verify_v11_hard_clusters.py`
 - `verify_v11_neighborhoods.py`
 
-## mechanical (101)
+## mechanical (105)
 
 - `analyze_v11_acoustic_space.py`
 - `audit_helical_drive.py`
 - `audit_slip_clutch.py`
 - `audit_v13_hinge_interfaces.py`
 - `build_collar_power_contour.py`
+- `guide_poc82/build_guide_poc82.py`
 - `build_v09_concept.py`
 - `build_v11_mechanical.py`
 - `build_v13_servo_hinge.py`
@@ -1025,6 +1026,9 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `slice_check_poc82.py`
 - `validate_v11_compact_io_review.py`
 - `validate_v12_servo_inside.py`
+- `check_hissedilmez84.py`
+- `wear_comfort_check.py`
+- `maket_hissedilmez84.py`
 
 ## release (150)
 
@@ -1406,3 +1410,12 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 
 - `check.sh`
 - `env.sh`
+
+## tubitak (6)
+
+- `deney_a_calistir.py`
+- `deney_analiz.py`
+- `ek_belgeler.py`
+- `rapor_denetle.py`
+- `rapor_docx.py`
+- `rapor_sekilleri.py`

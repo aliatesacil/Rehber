@@ -2,6 +2,7 @@
 
 Tarih: 26 Kasım 2026. Önceki: [v81](../v81-poc-baski-sonrasi/README.md) (değiştirilmedi). CAD: [poc82.scad](poc82.scad).
 - Dilimleme denetimi: [slice_check_poc82.py](../../scripts/mechanical/slice_check_poc82.py) → [slice-check.json](slice-check.json); ayarlar [REHBER-PETG-0.4mm.ini](REHBER-PETG-0.4mm.ini)
+- **Birleştirme rehberi:** [PDF](montaj-rehberi/REHBER-PoC-Birlestirme-Rehberi.pdf) · [sayfa ve açıklama](montaj-rehberi/README.md)
 - Kontroller: [check_poc82.py](../../scripts/mechanical/check_poc82.py) → [check.json](check.json)
 - Baskı denetimi: [print_check_poc82.py](../../scripts/mechanical/print_check_poc82.py) → [print-check.json](print-check.json)
 - [Alınacaklar (Excel)](../../hardware/v10/research/v74-poc-malzeme/PoC-Alinacaklar.xlsx) · [Tam malzeme ve montaj listesi](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.xlsx) · [Montaj PDF](../../hardware/v10/research/v74-poc-malzeme/REHBER-PoC-malzeme-listesi.pdf)

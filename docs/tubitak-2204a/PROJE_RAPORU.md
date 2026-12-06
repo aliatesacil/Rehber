@@ -1,299 +1,392 @@
-# REHBER: Görme Engelli Bireyler İçin Çok Modlu Giyilebilir Metin Okuma ve Navigasyon Bilekliği
+**Proje Ana Alanı:** Teknolojik Tasarım
 
-**Proje Alanı (Ana Alan):** Teknolojik Tasarım  
-**Tematik Alan:** Erişilebilir Yaşam Teknolojileri  
-**Proje Ekibi (Başvuru Anonimleştirme Alanı):** `[Öğrenci Adı 1]`, `[Okul Adı]`, Danışman: `[Danışman Adı]`
+**Proje Tematik Alanı:** Erişilebilir Yaşam Teknolojileri
 
----
+**Proje Adı (Başlığı):** REHBER: Görme Engelli Bireyler İçin Kritik Bilgiyi Doğrulayarak Okuyan Giyilebilir Bileklik
 
-## ÖZET
+## Yapay Zeka Araçları Kullanım Beyanı
 
-Görme engelli bireylerin bağımsız hareketliliği ve basılı metinlere erişimi, gündelik yaşamda en kritik engeller arasında yer almaktadır. Mevcut yardımcı teknolojiler yüksek maliyetleri, elleri meşgul eden tasarımları veya akıllı telefona bağımlı mimarileri nedeniyle yaygın erişilebilirlik sağlayamamaktadır. Bu projenin amacı, görme engelli bireyler için sesli metin okuma, dokunsal yönlendirme ve temel hareket-nabız izleme işlevlerini tek bir bileklikte birleştiren çok modlu, düşük maliyetli ve modüler bir giyilebilir sistem olan REHBER mimarisini tasarlamak, çok katmanlı hata testleriyle iyileştirmek ve yazılım-mekanik doğrulamasını gerçekleştirmektir. Yöntem olarak, kısıt programlama tabanlı bileşen optimizasyonu, dinamik titreşim ve dokunsal motor simülasyonu, bilgisayar destekli mekanik tasarım, çok katmanlı gömülü yazılım geliştirme, iki turlu hata giderme ve otomatik bellek güvenliği testleri uygulanmıştır. Sayısal bulgularda, CP-SAT optimizasyonu ile KDV dahil 12.247 TL bütçede 522 puanlık hedef mimari elde edilmiş, kamera tambur titreşimi algı eşiğinin 16,6 dB altında ve 0,443 s tarama süresinde kalmıştır. Kanıt prototipi v82 için KDV dahil 3.976,05 TL cihaz maliyeti ve 9 ana parça ile 51 g PETG baskı planı oluşturulmuş; 208 C/C++ gömülü test/eş ikilisi, 47 Android birim testi, 23 servis-rota Python testi ve 11 kapalı manifold STL geometrisi doğrulanmıştır. Sonuç olarak REHBER, ikinci tur hata düzeltmeleriyle güçlendirilmiş yazılım, protokol ve mekanik bir temel sunmakta; sonraki aşamada PCB tamamlama ve izinli fiziksel testler hedeflenmektedir.
+**Kullanılan araçlar:** Claude Code (Claude Opus 5.5 modeli), Kasım–Aralık 2026. ⟦DOLDUR: Başka araç kullandıysanız (ör. bir kod asistanı ya da sohbet aracı) adını, sürümünü ve tarihini ekleyin; kullanmadıysanız bu yer tutucuyu silin.⟧
 
-**Anahtar Kelimeler:** Görme engelli erişilebilirliği, giyilebilir yardımcı teknoloji, dokunsal navigasyon, optik karakter tanıma, gömülü sistem doğrulaması
+**Kullanım amacı:** Kodlama yardımı (cihaz yazılımı, telefon uygulaması ve okuma sunucusunun önemli bir bölümünün ilk taslağı ve hata ayıklaması), otomatik test, ölçüm ve şekil betiklerinin yazımı, kaynak künyelerinin doğrulanması, rapor metninin taslak yapılandırması ve dil düzenlemesi.
 
----
+**Kullanım kapsamı:** Yöntem bölümündeki yazılım bileşenleri ve ölçüm betikleri; Giriş bölümünde kaynakların künye ve içerik doğrulaması; raporun bütününde taslak ve dil düzenlemesi. Araştırma sorusu, hipotezler, kapsam ve tasarım kararları (çift okuyucunun susma kuralı, geliştirme ve değerlendirme verisinin ayrılması, beden tarağı, kamera konumu), prototip üretimi ve fiziksel ölçümler ekibimize aittir. Okuma sunucusundaki isteğe bağlı bulut görsel dil modeli bir yazım aracı değil, ürünün bileşenidir; işleyişi Yöntem bölümünde anlatılmıştır.
 
-## ABSTRACT
+**İnsan müdahalesi:** Üretilen her kod parçası otomatik testlerden geçirildi. Ölçümleri kendimiz çalıştırdık ve rapordaki sayıları ham sonuç dosyalarından otomatik olarak yeniden hesapladık. Bütün kaynakları DOI ve yayıncı sayfalarından tek tek doğruladık. Rapor metnini kendi cümlelerimizle yeniden düzenledik. ⟦DOLDUR: Yapay zekâ çıktısının yaklaşık ne kadarını değiştirdiğinizi ve hangi bölümleri tamamen kendiniz yazdığınızı dürüstçe belirtin.⟧ Hiçbir katılımcı verisi ya da kişisel veri yapay zekâ araçlarına girilmedi.
 
-Independent mobility and access to printed text remain among the most critical daily barriers for individuals with visual impairments. Existing assistive technologies fail to achieve widespread accessibility due to high costs, hand-occupying designs, or smartphone-dependent architectures. This project aims to design, refine through multilayer defect audits, and perform software and mechanical verification of REHBER, a multimodal, low-cost, modular wearable wristband integrating audible text reading, haptic navigation guidance, and basic motion and pulse monitoring for visually impaired users. As methodology, constraint-programming-based component optimization, dynamic vibration and haptic actuator simulation, computer-aided mechanical design, multilayer embedded software engineering, two-round defect remediation, and automated memory-safety testing were applied. Quantitative findings show that CP-SAT optimization yielded a 522-point target architecture within a 12,247 TRY VAT-inclusive budget, while camera-drum vibration remained 16.6 dB below the human perception threshold with a 0.443 s sweep duration. For the v82 proof-of-concept prototype, a 3,976.05 TRY VAT-inclusive device budget and a 9-primary-part, 51 g PETG print plan were established; 208 C/C++ embedded test and peer binaries, 47 Android unit tests, 23 Python service and route tests, and 11 watertight manifold STL geometries passed verification. Consequently, REHBER provides a software, protocol, and mechanical foundation hardened through second-round fixes, with PCB completion and approved physical testing targeted next.
+## Özet
 
-**Keywords:** Visual impairment accessibility, wearable assistive technology, haptic navigation, optical character recognition, embedded system verification
+Görme engelli bireyler ilaç kutusundaki doz ve son kullanma tarihi gibi kritik bilgileri okumak için çoğunlukla başkasına ya da telefona ihtiyaç duyar. Telefon bir eli meşgul eder; yapay zekâ asistanları ise sayıları yanlış okuyup emin bir sesle söyleyebilir. Bu projenin amacı, bileğe takılan düşük maliyetli bir kamerayla kritik bilgiyi elleri serbest bırakarak ve yanlış bilgi söylemeden okuyan REHBER bilekliğini tasarlamak ve sınamaktır. Mühendislik tasarım sürecini izledik: gereksinimleri belirledik, dört alternatifi karar matrisiyle karşılaştırdık, hazır modüllerle bir prototip ve bilek eğriliğine göre bedenlenen giyilebilir bir gövde tasarladık. Üç yenilik geliştirdik: iki bağımsız okuyucu aynı değeri okumadıkça kritik sayıyı söylemeyen çift okuyucu, yazının kesildiği yönü söyleyen kadraj koçu ve tek motorla ayırt edilebilen titreşim sözlüğü. Gerçek bir yazı tanıma motoruyla ve daha önce kullanılmamış sentetik etiket görüntüleriyle yaptığımız ölçümde 67.500 benzetilmiş yanlış okumanın yalnız 10'u kullanıcıya ulaştı; doğru değerlerin %98,4'ü söylenmeye devam etti. İki okuyucunun aynı hatayı yaptığı en kötü durumda bile bu risk, yazı tanıma motorunun kendi hata oranıyla (%0,24–1,07) sınırlı kalmaktadır. Kadraj koçu kesik yazıda %96,2 doğru yön verdi ve tam kadrajlı 600 görüntünün hiçbirinde gereksiz uyarı vermedi. Konfor modelinde bedenlendirme, basıncı eşiğin altında tutulan bilek sayısını 20/45'ten 45/45'e çıkardı. ⟦DOLDUR: Deney A ve B'nin tek cümlelik sonucu.⟧ Sonuç olarak REHBER, kritik bilgiyi telefonsuz ve doğrulayarak okumanın düşük maliyetle mümkün olduğunu göstermektedir.
 
-> **Rehber Uyum Notu:** Abstract bölümü Özet'in birebir İngilizce karşılığıdır; ayrı bir araştırma metni değildir.
+**Anahtar Kelimeler:** görme engelli, giyilebilir teknoloji, optik karakter tanıma, dokunsal geri bildirim, yapay zekâ güvenliği
 
----
+## Amaç
 
-## PROJE AMACI
+Bu projenin amacı, görme engelli bireylerin ilaç ve ürün etiketlerindeki kritik bilgiyi (doz, son kullanma tarihi, fiyat) **elleri serbestken**, **görmeden hedefleyerek** ve **yanlış bilgi duymadan** okuyabileceği, okul atölyesinde üretilebilen bir bileklik geliştirmek ve bunu ölçülebilir hedeflerle sınamaktır. Somut hedeflerimiz şunlardır:
 
-Bu projenin temel amacı; görme engelli bireylerin basılı metinleri sesli olarak dinleyebilmesi, çevrimdışı veya destekli rota takibini yalnızca iki dokunsal tuş ve ses-titreşim geri bildirimi ile yapabilmesi ve temel hareket/düşme ile ön-nabız verilerini izleyebilmesi için çok modlu, elleri serbest bırakan, düşük maliyetli bir giyilebilir bileklik mimarisi (**REHBER**) geliştirmek ve mühendislik doğrulamalarını gerçekleştirmektir.
+1. Yanlış kritik değerin kullanıcıya söylenme oranını, tek okuyuculu bir yapay zekâ sistemine göre **en az 100 kat** azaltırken doğru değerlerin **en az %90**'ını söylemeye devam etmek (H1).
+2. Görmeden çekilen fotoğrafta yazı kesildiğinde **en az %95** doğru yön ipucu vermek, yazı tam kadrajdayken gereksiz ipucu oranını **%5'in altında** tutmak (H2).
+3. Bileklik gövdesinin tepe temas basıncını rahat kayışta **4,3 kPa** (32 mmHg) eşiğinin altında tutmak ve bunu farklı bilek biçimlerinde sağlamak (H3).
+4. Bütün bunları ticari ürünlerin çok altında bir parça maliyetiyle, Türkçe ve gerektiğinde internetsiz çalışan bir prototipte gerçekleştirmek.
 
----
+Projenin Ar-Ge içeriği; çift okuyucu doğrulama algoritması, OCR kelime kutularından kadraj yönü çıkaran kadraj koçu, algısal mesafe modeliyle denetlenen titreşim sözlüğü, bilek sırt eğriliğine göre bedenleme ve bunların ölçüm düzenekleridir.
 
-## GİRİŞ
+## Giriş
 
-### 1. Problem Tanımı
+### 1. Problem
 
-Dünya Sağlık Örgütü verilerine göre küresel ölçekte yüz milyonlarca birey orta-ileri düzey görme bozukluğu veya körlük ile yaşamını sürdürmekte ve bu durum bağımsız hareketlilik ile yazılı bilgiye erişimde ciddi eşitsizlikler doğurmaktadır (WHO, 2019). Günlük yaşamda ilaç prospektüsü, fatura, kapı numarası, toplu taşıma tabelası gibi basılı içerikleri okumak ve tanıdık olmayan sokaklarda yön bulmak görme engelli bireyler için sürekli dış destek gerektirebilmektedir.
+Dünyada 2020 yılında tahminen 43,3 milyon kör ve 295 milyon orta-ağır görme bozukluğu olan birey yaşamaktadır (GBD 2019 Blindness and Vision Impairment Collaborators, 2021). Türkiye'de nüfusun %1,4'ü (yaklaşık 1.039.000 kişi) gözlükle bile görmekte çok zorlandığını ya da hiç görmediğini bildirmiştir (Aile ve Sosyal Hizmetler Bakanlığı [ASHB], 2023). Sağlık kurulu raporuyla kayıtlı görme engelli sayısı 209.180'dir (ASHB, 2026). Bu iki sayı farklı tanımlara dayandığı için ayrı verilmiştir.
 
-Mevcut çözümler üç temel kısıtla karşılaşmaktadır: (i) akıllı telefon uygulamaları kalabalık veya yağışlı ortamlarda en az bir eli sürekli meşgul etmekte ve dokunmatik ekran kullanımını zorlaştırmaktadır; (ii) gözlük tabanlı ticari okuma sistemleri yüksek birim maliyetleri nedeniyle dar gelirli kullanıcılar için erişilemez kalmaktadır; (iii) ultrasonik ya da tek işlevli elektronik seyahat yardımcıları metin okuma ve rota rehberliğini tek bir ergonomik gövdede birleştirememektedir (Dakopoulos & Bourbakis, 2010; Tapu vd., 2020).
+Basılı bilginin en kritik olduğu yer ilaçtır. Optik yardımcı kullanan görme engelli yaşlıların yalnızca %3'ü ilaç bilgisini net okuyabilmiş, %29'u ilaç yönetiminde yardıma ihtiyaç duymuştur (McCann vd., 2012). Türkiye'de görme engelli bireylerle yapılan nitel bir çalışmada en sık sorunun son kullanma tarihini yardımsız takip edememek olduğu bulunmuştur (Doğan ve Durmaz, 2024). İlaç ambalaj kılavuzu dış ambalajda yalnızca ürün adı ve yitiliğin Braille ile yazılmasını zorunlu tutar; son kullanma tarihi için Braille yalnızca önerilir (Türkiye İlaç ve Tıbbi Cihaz Kurumu [TİTCK], 2024). Kısacası son kullanma tarihi, doz ayrıntısı ve fiyat dokunarak erişilebilir değildir.
 
-### 2. Literatür Araştırması
+### 2. Literatür Taraması
 
-Görme engelli bireyler için giyilebilir ve taşınabilir yardımcı teknolojiler üzerine yapılan derleme çalışmaları, elektronik seyahat yardımcılarının (ETA) kullanıcı tarafından benimsenmesinde ağırlık, el serbestliği, bilişsel yük ve duyusal kanal aşırı yüklenmesinin belirleyici olduğunu göstermektedir (Dakopoulos & Bourbakis, 2010; Bhowmick & Hazarika, 2017). Çok modlu geri bildirim tasarımlarında, işitsel kanalın ortam farkındalığını kapatmaması için kısa yönlendirme işaretlerinin dokunsal (haptik) uyaranlarla desteklenmesi gerektiği belirtilmektedir (Jones & Sarter, 2008; Tapu vd., 2020).
+**Ticari cihazlar ve telefon uygulamaları.** Yirmi beş görme engelli katılımcıyla yapılan çapraz desenli bir çalışmada iki akıllı gözlük ve iki telefon uygulaması, günlük yaşama ait 14 görevde sınanmıştır. Cihazsız başlangıçta ilaç şişesi görevini 25 kişiden yalnızca 4'ü yapabilmiş; araçların doğruluğu görev başarısıyla her zaman örtüşmemiştir. Gözlüklerin fiyatı 2.499 $ ile 4.250 $ arasındadır (Seiple vd., 2025). Telefon uygulamaları ücretsiz olsa da bir eli sürekli meşgul eder; baston kullanan biri için bu, ya bastonu ya da ürünü bırakmak demektir. Elektronik yardımcı cihazların benimsenmesinde ağırlık, eller serbestliği ve bilişsel yük belirleyicidir (Dakopoulos ve Bourbakis, 2010; Bhowmick ve Hazarika, 2017). Yardımcı cihazların %29,3'ünün tamamen terk edildiği ve kullanıcının görüşünün alınmamasının terkin başlıca nedenlerinden olduğu bilinmektedir (Phillips ve Zhao, 1993).
 
-Optik karakter tanıma (OCR) tabanlı giyilebilir okuma çözümlerinde ise kamera yönlendirme açısının kararlılığı ile sesli çıkışın anlaşılırlığı ön plana çıkmaktadır. Dijital erişilebilirlik standartları, fiziksel ve yazılımsal arayüzlerde çoklu duyu kanallarının net ayrımını ve tek/iki tuşla hata toleranslı etkileşimi vurgulamaktadır (W3C, 2018; W3C, 2023). Sağlık ve nabız izleme tarafında fotopletismografi (PPG) yöntemleri bilekte kalp atım hızı tahmini için yaygın biçimde araştırılmakla birlikte (Allen, 2007), SpO₂ veya klinik oksimetre performansının uluslararası standartlar uyarınca kontrollü doğrulama gerektirdiği açıktır (ISO, 2017).
+**Yapay zekâ asistanları ve yanlış bilgi.** Büyük görsel dil modelleri fotoğraftaki yazıyı okuyup açıklayabilir, ancak hata yapar. İki hafta boyunca böyle bir uygulamayı kullanan 20 görme engelli katılımcının takip sorularına verilen 549 yanıtın 122'si (%22,2) yanlış bilgi içermiş, metin ve grafik okuma yanıtlarının %34,6'sında uydurma bilgi (halüsinasyon) görülmüştür; örnekler arasında 100 mg yerine 200 mg doz okunması vardır. Buna rağmen kullanıcılar uygulamayı güvenilir bulmuştur (ortalama 3,76/5) (Gonzalez Penuela vd., 2026). Benzer biçimde, görme engelli kullanıcıların halüsinasyonu ve bağlamın yanlış yorumlanmasını en temel sorun olarak gördüğü bildirilmiştir (Xie vd., 2025). Çok kipli modellerin özellikle anlamsız karakter ve rakam dizilerinde (lot numarası, tarih, doz gibi) zayıf olduğu gösterilmiştir (Liu vd., 2024). Bu bulgular, kritik bir sayının tek bir yapay zekâ okumasına dayanarak söylenmesinin riskli olduğunu göstermektedir.
 
-### 3. Araştırmanın Gerekliliği
+**Görmeden fotoğraf çekmek.** Görme engelli kişilerin sorduğu 31.173 görsel sorunun %28,63'ü yanıtlanamamıştır; başlıca nedenler bulanıklık, kötü ışık ve kötü kadrajdır (Gurari vd., 2018). Kalite kusuru olan görüntülerde en sık kusur uygunsuz kadrajdır (%55,6) (Chiu vd., 2020). Sesli kadraj yönlendirmesinin görme engelli kullanıcıların daha iyi fotoğraf çekmesini sağladığı gösterilmiştir (Jayant vd., 2011). Parmağa takılan bir kamerayla satır satır okuma yapan çalışmalar, kameranın ele yakın olmasının hedeflemeyi kolaylaştırdığını ancak satırı takip etmenin yorucu olduğunu göstermiştir (Shilkrot vd., 2015).
 
-Literatürdeki çok sayıda akademik çalışma ve ticari ürün, ya yalnızca engel/navigasyon algılamasına odaklanmakta ya da yalnızca yüksek maliyetli akıllı gözlük kamerası üzerinden metin okumaktadır (Bhowmick & Hazarika, 2017; Tapu vd., 2020). Bu durum, görme engelli bireyin farklı gündelik ihtiyaçlar için birden çok cihaz taşımasına yol açmaktadır. Dolayısıyla tek bir bileklik formunda:
+**Dokunsal (titreşimli) iletişim.** Bilekte üç titreştiriciyle oluşturulan 24 desen 40 dakikalık eğitimden sonra %99'a varan doğrulukla ayırt edilmiş, en kolay ayırt edilen özellik zamansal desen (ritim) olmuştur (Lee ve Starner, 2010). Görme engelli katılımcılarda dört motorlu bilek geri bildirimi sekiz motorlu düzenden daha hızlı ve doğru bulunmuştur (Hong vd., 2017). Gürültülü ortamda dokunsal yönlendirme sesli yönlendirmeye yetişmektedir (Bharadwaj vd., 2019; Flores vd., 2015). Dokunsal arayüz tasarımında uyaranların ayırt edilebilirliği ve kanal aşırı yükünden kaçınma temel ilkelerdir (Jones ve Sarter, 2008).
 
-1. **Çift kontrollü basit etkileşim** (`READ` ve `STOP` fiziksel tuşları, dokunmatik karmaşıklık olmadan net basma hissi),
-2. **Gizlilik ve ergonomi dostu mekanik kamera tamburu** (kullanılmadığında kameranın kapalı konuma park edilmesi, tarama sırasında titreşimin insan algı eşiği altında tutulması),
-3. **Kendi kendine doğrulanan ikili protokoller ve bellek güvenliği** (rota, hücresel ayar ve seri kamera aktarımında CRC-32 bütünlüğü ve kesintisiz durdurma garantisi)
+**Önceki öğrenci projeleri ve patentler.** Görme engelliler için daha önce kameralı gözlükle nesne tanıyan (Anadolu Ajansı, 2022) ve sesli yön tarifi veren (Millî Eğitim Bakanlığı, 2025) öğrenci projeleri geliştirilmiştir; bunlarda metin okuma ve kritik sayı doğrulaması yoktur. Yerli literatürde nesne tanıyan sesli asistanlar (Yalçınkaya vd., 2024) ve konuma göre uyarı veren uygulamalar (Ünal ve Yüce, 2017) bulunmaktadır. Yönelime göre titreşim deseni üreten bir bileklik patentlidir (Yoo, 2025); bizim katkımız titreşimli yönlendirmenin kendisi değil, Türkçe okumayla, kritik sayı doğrulamasıyla ve kadraj koçuyla birleşmesidir.
 
-sunan açık, test edilebilir ve maliyet optimizasyonlu bir mühendislik mimarisine ihtiyaç vardır.
+### 3. Araştırmanın Gerekliliği ve Araştırma Sorusu
 
-### 4. Araştırmanın Amacı
+Literatürde üç boşluk görüyoruz: (i) Mevcut okuma araçları ya pahalı gözlüklerdir ya da bir eli meşgul eden telefonlardır. (ii) Yapay zekâ asistanları kritik sayıları doğrulamadan söylemektedir; bu riski ölçen ve azaltan bir tasarım bulamadık. (iii) Görmeden hedeflemeye yönelik çalışmalar telefona odaklanmıştır, bileğe takılı bir kameranın kadraj sorunu çalışılmamıştır. Bu nedenle araştırma sorumuz şudur:
 
-Bu araştırma kapsamında:
-- Hedef seri/gelişmiş ürün (**v61–v64**) ve erişilebilir kanıt prototipi (**v74–v82 PoC**) olmak üzere iki aşamalı donanım-yazılım mimarisi oluşturmak,
-- Kısıt programlama (CP-SAT) ve mekanik-haptik sayısal modeller ile tasarım parametrelerini eniyilemek,
-- Gömülü yazılım, mobil eşlikçi uygulama, OCR web servisi ve 3B yazıcı kasa geometrisini çok katmanlı otomatik doğrulama ve hata testlerinden geçirerek yakalanan yazılımsal hataları gidermek
+> *Bileğe takılan düşük maliyetli bir kamera; kadraj yönlendirmesi ve iki bağımsız okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının ilaç ve ürün etiketlerindeki kritik bilgiyi elleri serbestken ve yanlış bilgi duymadan okumasını sağlayabilir mi?*
 
-amaçlanmaktadır.
+### 4. Hipotezler
 
-### 5. Hipotezler
+- **H1 (Güvenlik):** Kritik bir değer, bulut görsel dil modeli ve klasik yazı tanıma (OCR) aynı değeri okumadıkça seslendirilmezse, yanlış kritik değerin kullanıcıya ulaşma oranı tek okuyuculu sisteme göre en az 100 kat azalır; doğru değerlerin en az %90'ı seslendirilmeye devam eder.
+- **H2 (Kadraj):** OCR'ın bulduğu kelime kutularından üretilen yön ipucu, kesik kadrajlı görüntülerde en az %95 doğru yön verir; tam kadrajlı görüntülerde gereksiz ipucu oranı %5'in altında kalır. (Bu hedefler ölçüm betiğine ölçümden önce yazılmıştır.)
+- **H3 (Konfor):** Bilek sırt eğriliğine göre bedenlendirilmiş gövde, tek bedenli gövdeye göre rahat kayışta tepe temas basıncı 4,3 kPa eşiğinin altında kalan bilek oranını artırır (hedef: taranan yetişkin bilek biçimlerinin en az %95'i).
 
-- **H₁:** Kısıt programlama tabanlı bileşen seçimi (CP-SAT) kullanılarak hücresel iletişim, GNSS, sesli okuma, kamera ve dokunsal yönlendirme işlevlerini koruyan bir giyilebilir mimari KDV dahil 12.250 TL hedef maliyet sınırının altında tanımlanabilir.
-- **H₂:** Mikro adımlı veya servo kontrollü kamera tamburu ve doğrusal/ERM haptik geri bildirim mekaniği, insan derisinin titreşim algı eşiğinin altında (≥ 10 dB güvenli marj ile) çalışacak biçimde modellenebilir.
-- **H₃:** Üç katmanlı protokol doğrulaması (Android Java ↔ C++ gömülü bellek güvenli testleri ↔ Python servis testleri) ile manuel hata denetimi, fiziksel üretim öncesinde kritik zamanlama, bellek, kilitlenme ve arayüz hatalarının yakalanıp kapatılmasını sağlar.
+### 5. Özgün Değer
 
-### 6. Özgün Değer ve Çok Boyutlu Katkı
+1. **Çift okuyucu:** Kritik sayı, birbirinden farklı çalışan iki okuyucu uyuşmadan söylenmez; uyuşmazlıkta cihaz susar ve kullanıcıyı yeniden çekmeye yönlendirir. Yanlış söylemek yerine susmak bilinçli bir tasarım kararıdır.
+2. **Kadraj koçu:** Kamera görüntüsünde yazının hangi kenardan kesildiği, OCR'ın zaten ürettiği kelime kutularından çok küçük bir ek işlem maliyetiyle çıkarılır ve titreşim ya da sesle söylenir.
+3. **Titreşim sözlüğü:** Tek titreşim motoruyla ritim kodlu uyarılar kullanılır; sözlüğe eklenen her yeni uyarı algısal bir mesafe modeliyle sınanır, karışma riski varsa otomatik testler başarısız olur.
+4. **Görmeden bedenleme:** Gövdenin alt yüzü bilek çevresine değil bilek sırtının eğriliğine göre yedi bedene ayrılmıştır; kullanıcı dokunarak ayırt edilen bir "beden tarağı" ile bedenini kendisi seçer.
+5. **Mahremiyet:** Kamera kullanılmadığında fiziksel olarak kapalıdır (prototipte tambur kamerayı içeri çevirir, giyilebilir gövdede sürgülü kapak vardır); kullanıcı kameranın kapalı olduğunu parmağıyla doğrulayabilir.
 
-REHBER projesi Teknolojik Tasarım ana alanında şu özgün yönleri bir araya getirmektedir:
-- **Geri Çekilebilir/Döner Kamera Tamburu:** Bilekte kamerayı yalnızca `READ` komutuyla aktif konuma getiren mekanik kapak/tambur yapısı sayesinde hem lens koruması hem de gizlilik sağlanmaktadır.
-- **Mekatronik + Gömülü + Erişilebilirlik Bütünleşmesi:** OpenSCAD/PrusaSlicer 3B mekanik doğrulama, KiCad PCB kural denetimi, STM32U575/ESP32-S3/nRF9151 gömülü C/C++ kod tabanı, Android ikili aktarım katmanı ve WSGI/Tesseract/eSpeak/FFmpeg arka ucu tek bir test edilebilir mimaride birleştirilmiştir.
-- **Maliyet ve Erişilebilirlik Ölçeği:** Tekil ileri prototip maliyeti (`v61`: 55.337 TL KDV dahil) ile öğrenci/okul atölyesinde üretilebilecek PoC `v82` mimarisi (3.976,05 TL cihaz maliyeti) aynı yazılım-protokol ekosisteminde ölçeklenmiştir.
+## Yöntem
 
----
+### 1. Araştırma Deseni
 
-## KULLANILAN YÖNTEM VE İŞLEMLER
+Projede mühendislik tasarım süreci (problemi tanımlama, araştırma, gereksinim belirleme, alternatif üretme ve seçme, prototip, test ve yeniden tasarım) izlenmiştir. Hipotezler deneysel ve hesaplamalı yöntemle sınanmıştır. Tasarım kararları tek seferde verilmemiş; her test sonucu bir önceki adıma geri bildirim olarak dönmüştür (bkz. Tablo 3).
 
-### 1. Araştırma ve Mühendislik Tasarım Süreci
+### 2. Gereksinimler
 
-Araştırmada uygulamalı **Mühendislik Tasarım, Çok Katmanlı Doğrulama ve Yinelemeli Hata Giderme** yöntemi izlenmiştir. Tasarım aşamaları ve kullanılan araçlar Tablo 1'de özetlenmiştir.
+Literatürden ve rakip ürün incelemesinden çıkan ihtiyaçları ölçülebilir gereksinimlere dönüştürdük (Tablo 1).
 
-**Tablo 1.** REHBER Mühendislik Tasarım Süreci ve Doğrulama Yöntemleri
+**Tablo 1.** İhtiyaç, gereksinim ve doğrulama yöntemi eşlemesi
 
-| Aşama | Uygulanan İşlem | Kullanılan Araç / Yöntem | Çıktı / Ölçüt |
-| :--- | :--- | :--- | :--- |
-| **1. İhtiyaç Analizi ve Gereksinim** | Görme engelli kullanıcı gereksinimlerinin ikili ve ölçülebilir teknik kurallara dönüştürülmesi | Gereksinim matrisi (`hardware/current-requirements.json`), literatür taraması | El serbestliği, ≤2 fiziksel tuş, sessiz tambur, CRC-32 protokol |
-| **2. Çok Amaçlı Bileşen Seçimi** | Maliyet-puan ödünleşimi ve GPIO pin bütçesi optimizasyonu | OR-Tools CP-SAT kısıt programlama çözücüsü (`v63`), `LoadArbiter` güç sekans analizi | 12.247 TL KDV dahil optimal yapı, 522 puan, 2.985.984 güç sekansı |
-| **3. Mekanik ve Dinamik Modelleme** | Kasa STL geometrisi, dilimleme, tambur titreşim ve ERM ton tepkisi analizi | OpenSCAD, PrusaSlicer 2.9.2 (`v82`), analitik mekanik titreşim modeli (`v61`) | 12 kapalı manifold STL, 154/154 kasa/özet kontrolü, −16,6 dB marj |
-| **4. Çok Katmanlı Yazılım Geliştirme** | STM32U575, ESP32-S3, nRF9151 gömülü yazılımları, Android uygulaması ve OCR web servisi | C11/C++17, Java (Android Gradle), Python (WSGI/Caddy/Tesseract/eSpeak/FFmpeg/Helix) | Modüler protokoller (`RBR2`, `RCF1`, kamera/seri çerçeveler) |
-| **5. Otomatik Test ve Hata Giderme** | Sanitizer testleri, diller arası uyumluluk, Android Lint, iki turlu kod denetimi ve yama doğrulama | ASan/UBSan (`g++`/`gcc`), Gradle test/lint, `unittest`, STL/XLSX XML tarayıcı, statik kod okuma | Sayısal test sonuçları, kapatılan hata yamaları ve açık kalan donanım kalemleri |
-
-### 2. Değişkenler
-
-- **Bağımsız Değişkenler:** Seçilen donanım mimarisi profili (`v61` ileri seri hedefi, `v63` CP-SAT optimal mimarisi, `v82` PoC kanıt prototipi), kamera tambur tarama süresi ve tahrik türü (`TMC2300` mikro adım vs. `SG90` servo), protokol yük/kesme/hata enjeksiyon senaryoları.
-- **Bağımlı Değişkenler:** Toplam BOM maliyeti (TL/USD), ağırlık ve baskı süresi (g, dk), titreşim algı marjı (dB), ERM ton hatası (%), otomatik birim/entegrasyon test geçerlik oranları, Lint uyarı sayısı ve statik/dinamik hata bulgularının çözüm oranı.
-- **Kontrol Değişkenleri:** Hedef kamera çözünürlüğü sınıfları (UXGA/QXGA sınırları), CRC-32 polinomu ve ikili çerçeve formatları (`RBR2`, `RCF1`), ASan/UBSan derleyici bayrakları (`-Wall -Wextra -Werror`) ve Android hedeflenen SDK sürüm ayarları.
-
-### 3. Sistem Mimarisi
-
-REHBER genel sistem akışı, kullanıcıdan başlayarak sensör-denetleyici katmanlarını ve harici OCR servisini birbirine bağlar. Sistem mimarisinin blok şeması Şekil 1'de sunulmuştur.
-
-```text
-+-----------------------------------------------------------------------+
-|                    KULLANICI ETKİLEŞİM KATMANI                        |
-|   [READ Tuşu]   [STOP Tuşu]   [Titreşim / ERM]   [Hoparlör 1W/8Ω]      |
-+--------+--------------+--------------+------------------+-------------+
-         |              |              ^                  ^
-         v              v              |                  | (PWM/I2S+Amfi)
-+-----------------------------------------------------------------------+
-|                    GÖMÜLÜ DENETLEYİCİ KATMANI                          |
-|  PoC (v82): ESP32-CAM + ADS1115 (16-bit ADC) + TPS7333 (3,3V LDO)      |
-|  Hedef (v63): ESP32-S3FH4R2 + (Opsiyonel STM32U575 Alt Sistem)         |
-|  Eyleyici: SG90 Servo / TMC2300 Tambur  |  Sensörler: MPU6050/MAX30102 |
-|  Konum: GY-NEO6MV2 GNSS / nRF9151 LTE-M+GNSS SiP                      |
-+--------+-----------------------------------+--------------------------+
-         | (HTTPS JPEG / Wi-Fi veya LTE-M)   ^ (USB CDC / BLE RBR2-RCF1)
-         v                                   |
-+--------------------------+     +--------------------------------------+
-|  OCR & TTS WEB SERVİSİ   |     |       ANDROID EŞLİKÇİ UYGULAMA       |
-|  Caddy (2MiB/60s)-> WSGI |     |  Rota (RBR2) ve Hücresel Ayar (RCF1) |
-|  Tesseract OCR + eSpeak  |     |  USB CDC & BLE Aktarım Arayüzü       |
-|  FFmpeg (1T)-> MP3/Helix |     |  (apps/android/app & u575-priv)  |
-+--------------------------+     +--------------------------------------+
-```
-
-**Şekil 1.** REHBER donanım, gömülü yazılım, Android eşlikçi uygulama ve OCR/TTS servis mimarisi blok diyagramı.
-
-### 4. Donanım Profilleri ve Maliyet Modelleri
-
-Projede geliştirilen iki ana maliyet/donanım hattı karşılaştırmalı olarak ele alınmıştır:
-1. **Kanıt Prototipi (PoC v74–v82):** Öğrenci ve okul atölyesi koşullarında temin edilebilir modüllerle kurulan mimari; `ESP32-CAM (Micro-USB MB)` + `OV2640` (`Adafruit 4524` + `poc82-adasup.stl` taşıyıcılı `10 cm A-Tipi FFC` uzatmalı), `SG90` mikro servo (+ `5 V` mini step-up yükseltici, kumpas kapılı; `1200 mA` yedek masa/büyük kasa için), `PAM8403` amfi + 14×20 mm hoparlör, şaftsız titreşim motoru + `BC337-40`, `MAX30102`, `MPU6050`, `GY-NEO6MV2` GPS, `ADS1115` 16-bit ADC, `TPS7333` 500 mA LDO (`IRLML6401` USB ayırma MOSFET'li) ve `400 mAh Li-Po` pilden oluşur. `poc82` kasası `OpenSCAD` ve `PrusaSlicer 2.9.2` ile 10 ana parça + test plakası halinde dilimlenmiştir.
-2. **Hedef Ürün Mimarisi (v61–v64):** Küçültülmüş giyilebilir saat/bileklik gövdesi için `v63` CP-SAT modeli (`ESP32-S3FH4R2` 4 MB Flash / 2 MB PSRAM, `nRF9151` LTE-M/NB-IoT + GNSS + `ST4SIM-200M` eSIM, `TMC2300` StealthChop sürücü, `MAX30101`, `LIS2DW12`, `TMAG5273`, `MAX98357A`, `BQ25628`, `270 mAh` Li-Po) ile telefon bağımsız hedef yapı tanımlanmış, ayrıca `STM32U575` yardımcı/güç güvenlik alt sistemiyle seri kamera/USB/flash günlükleme doğrulaması geliştirilmiştir.
-
-### 5. İş Paketleri ve Zamanlama
-
-Projenin `v38` sürümünden `v82` sürümüne ve iki turlu hata giderme aşamasına kadar yürütülen 6 iş paketi Tablo 2'de gösterilmektedir.
-
-**Tablo 2.** REHBER Projesi İş Paketleri ve İş-Zaman Çizelgesi
-
-| İş Paketi (İP) | Faaliyet Kapsamı | Dönem 1 (Ön Araştırma) | Dönem 2 (Optimizasyon ve CAD) | Dönem 3 (Gömülü ve Mobil) | Dönem 4 (Doğrulama, Yama ve Rapor) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **İP 1** | Problem tanımı, literatür taraması ve erişilebilirlik gereksinimleri | **X** | | | |
-| **İP 2** | CP-SAT bileşen optimizasyonu (`v63`), güç/titreşim simülasyonu (`v61`) | | **X** | | |
-| **İP 3** | Mekanik CAD (`poc74`–`poc82`), STL kontrolü ve PrusaSlicer dilimleme | | **X** | **X** | |
-| **İP 4** | STM32U575, ESP32-S3, nRF9151 gömülü yazılım, Android & OCR servisi | | | **X** | |
-| **İP 5** | ASan/UBSan C/C++, Python, Gradle Lint, 2. tur hata denetimi ve hata yamaları | | | **X** | **X** |
-| **İP 6** | Son regresyon testleri ve 2204-A bilimsel raporlama | | | | **X** |
-
-### 6. Etik, Güvenlik ve Yasal İzin Çerçevesi
-
-- **İnsan Katılımı Olmaması:** Projenin mevcut aşamasında hiçbir görme engelli birey veya diğer insan denekler üzerinde fiziksel prototip ya da klinik test uygulanmamıştır.
-- **Gelecek Saha Çalışması İzinleri:** İleride kullanıcı değerlendirmesi yapılması hâlinde Millî Eğitim Bakanlığı (`arastirmaizinleri.meb.gov.tr`) üzerinden resmi araştırma izni, 18 yaş altı katılımcılar için veli onamı, katılımcılar için yazılı bilgilendirilmiş gönüllü onam formu (erişilebilir sesli/büyük puntolu biçimde) ve ilgili etik kurul onayı alınmadan hiçbir veri toplanmayacaktır.
-- **Tıbbi Cihaz Sorumluluk Sınırı:** Sistemdeki `MAX30101`/`MAX30102` PPG sensörü yalnızca teknik mühendislik ve hareket/nabız izleme deneyi kapsamındadır; tıbbi tanı veya klinik nabız oksimetresi (`ISO 80601-2-61:2017`) yerine geçmez ve klinik SpO₂ kalibrasyonu yapılmamıştır (ISO, 2017).
-- **Li-Po Pil ve Lehim Güvenliği:** PoC montaj planında 400 mAh Li-Po pil için `TP4056` şarj akımı direnci ilk pilli USB testinden **önce** `10 kΩ` (`≈125 mA ≈ 0,3 C` güvenli varsayılan; pil veri sayfası `≥ 0,7 C` izin veriyorsa `4,7 kΩ`) ile düşürülüp akımı ölçülmek üzere sıralanmış, kısa devre ve kutup testi zorunlu adım olarak tanımlanmıştır.
-
----
-
-## BULGULAR VE DEĞERLENDİRME
-
-### 1. Optimizasyon, Maliyet ve Fiziksel Model Bulguları
-
-Ön araştırma ve simülasyon katmanlarında elde edilen tasarım, bütçe ve mekanik performans sonuçları Tablo 3'te sunulmuştur.
-
-**Tablo 3.** REHBER Tasarım Profillerinin Sayısal Maliyet ve Simülasyon Özeti
-
-| Tasarım Hattı / Model | Temel Ölçüt / Bileşen | Sayısal Bulgu | Kanıt Türü / Kapsam |
-| :--- | :--- | :--- | :--- |
-| **v61 Tekil Ürün Bütçesi** | Tam özellikli özel PCB + gövde (tek adet) | 923,39 $ KDV hariç (46.114 TL) / 55.337 TL KDV dahil (seri üretim hedefi: 83,25 $) | Kalem bazlı maliyet modeli (fiziksel sipariş yok) |
-| **v63 CP-SAT Optimal** | Bütçe kısıtlı hedef donanım (`ESP32-S3FH4R2` + `nRF9151`) | 12.247 TL KDV dahil (3 TL bütçe payı), 522 puan; `GPIO43` boşta (37 pin atanmış) | OR-Tools CP-SAT matematiksel optimizasyon |
-| **v61 Tambur Titreşimi** | 0,08 mN·m sürtünmeli tarama | Algı eşiğinin **−16,6 dB** altında, tarama süresi **0,443 s** | Analitik dinamik model (fiziksel ölçüm yok) |
-| **v61 ERM ve PPG Modeli** | 307-105 ERM kalibrasyonu & MAX30101 sentetik testi | ERM **%0,6** ton hatası (100/150/210 Hz); sentetik PPG **1,97 bpm** / **%1,44 SpO₂** | Sayısal simülasyon / sentetik sinyal (klinik değil) |
-| **v63 Güç Sekans Analizi** | `LoadArbiter` güç geçiş analizi | **2.985.984** olası geçiş sekansı doğrulandı | Durum uzayı doğrulama |
-| **v82 PoC BOM Maliyeti** | `REHBER-PoC-malzeme-listesi.xlsx` / `.pdf` (126 formül hücresi, 59/59 canlı stok) | Elektronik 3.299,42 TL + Küçük Parça 326,63 TL + Kargo 350,00 TL = **3.976,05 TL cihaz** (Alet + Sarf dahil **7.439,53 TL**, fark **−976,05 TL**) | 23 Kasım 2026 canlı stok/fiyat taraması (59/59 stokta), `5 V` mini step-up (kumpas kapılı) + `Adafruit 4524` uzatma + `v82 rev3+rev5` elektriksel güvenlik yalıtımı ve XLSX/PDF doğrulaması |
-| **v82 PoC Mekanik Baskı** | 10 ana parça + `poc82-fit-test` + `poc82-build-plate` | **51,8 g** PETG tek tabla (`53,9 g` STL hacmi; `200 × 200` tek tablada `158,1 × 153,0 mm`, etek dahil `6 sa 22 dk`), **154/154** kasa/özet kontrolü, **12/12** kapalı manifold STL | OpenSCAD + PrusaSlicer 2.9.2 (`REHBER-PETG-0.4mm.ini`, 0 uyarı) + kiralite kontrolü |
-
-### 2. Çok Katmanlı Otomatik Doğrulama ve Hata Giderme Bulguları
-
-İlk denetimin ardından gerçekleştirilen kod düzeltmeleri sonrası çalıştırılan otomatik doğrulama matrisi Tablo 4'te verilmiştir.
-
-**Tablo 4.** Güncel Otomatik Doğrulama ve Regresyon Matrisi Sonuçları
-
-| Test / Denetim Katmanı | Kapsam | Geçen | Hata / Kırık | Engellenen / Ortam Dışı | Notlar |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **C/C++ Host Testleri (ASan/UBSan)** | `tests/` altındaki 223 dosya (217 `.cpp`, 6 `.c`); yamalanan 19 kritik birim/regresyon testi son değişiklikten sonra yeniden koşuldu | **208** (206 birim + 2 eş ikili) | **0** | **6** helper/probe + **6** eksik `/tmp/rehber-ncs-sdk` + **3** önceki tam süit koşumunda tarif yarım kalan test | `-Wall -Wextra -Werror` altında sıfır uyarı; `nrf_board_controller_test.cpp` range-loop uyarısı giderildi |
-| **Python Sözdizimi (`py_compile`)** | Tüm `.py` dosyaları | **1.407** | **0** | 0 | Tam sözdizimi sağlamlığı |
-| **Python Servis ve Rota Testleri** | `route_upload_test` (8), `prepare_ocr_ca_test` (4), `service_test` (11) | **23** | **0** | 0 | `UnicodeDecodeError` → `503 engine` testi eklendi |
-| **Python Yerleşim Kural Testleri** | `tests/placement/*.py` | **12** | **0** | **1** (`fine_pitch_rules.py`) | `pcbnew` modülü `/tmp` temizliği sonrası eksik |
-| **Android Gradle Build, Test ve Lint** | `apps/android/{app,u575-private}` (dondurulmuş `android*/` hariç) | **47** birim test (23 + 24) | **0** | 0 | Lint: her iki modülde **11 uyarı** (`9 × SetTextI18n` + `2 × GradleDependency`, `0` hata) |
-| **3B Mekanik STL & Dilimleme** | `mechanical/v82-poc-dilimlenmis/stl/*.stl` | **12** STL + **11+1** G-code | **0** | 0 | `poc82-deck.stl` kiralitesi (`0,0 mm` hata), `poc82-adasup.stl` taşıyıcısı ve `200×200` etek sığması (`X:14,77–185,23`) doğrulandı |
-| **BOM XLSX Formül ve PDF Bütünlüğü** | `REHBER-PoC-malzeme-listesi.xlsx` / `.pdf` | **126** formül / **59/59** URI | **0** | 0 | 23 Kasım 2026 canlı stok doğrulaması (0 formül hatası, 16 sayfa PDF) |
-| **Kanıt JSON SHA-256 Takibi** | Değişen 117 kaynak dosyanın etkilediği `hardware/` ve `release/` raporları | — | **136** güncelliğini yitirmiş JSON | ARM/ESP32/NCS SDK araçları eksik | **89 STM32** + **47 STM32-dışı** kanıt dosyası yeniden üretilmeyi bekliyor |
-
-### 3. İkinci Tur Hata Giderme Sonuçları ve Açık Kalan Donanım Maddeleri
-
-İkinci tur hata denetiminde tespit edilen yazılım hatalarının büyük bölümü düzeltilerek regresyon testleriyle doğrulanmış, donanım/CAD gerektiren kalemler ise açık kalmıştır. Tüm bulguların kapanma durumu Tablo 5'te ve kategori dağılımı Şekil 2'de gösterilmektedir.
-
-**Tablo 5.** Tespit Edilen Hataların Düzeltme ve Açık Kalma Durumu
-
-| Konum / Alt Sistem | Tespit Edilen Sorun | Uygulanan Çözüm / Güncel Durum |
+| İhtiyaç | Gereksinim (ölçüt) | Doğrulama |
 | :--- | :--- | :--- |
-| **STM32 `serial_uart_hardware.cpp` (5 klasör)** | `USART1` vs `OTG_FS` aynı NVIC önceliği `(6,0)`, `ICR` eksikliği, RMW `CR1 \|= TXEIE` yarışı ve Cortex-M33 bariyer eksikliği | **Giderildi ve Doğrulandı:** Öncelik **5**'e çekildi, hata bayrakları temizlendi, kritik bölgede `DisableIRQ` + `__DSB(); __ISB();` eklendi; 4 UART testi PASS |
-| **STM32 `flash_hardware.cpp` (25 klasör)** | Depolama dışı tek-bit `ECCC` hatasının kalıcı `IoError` kilitlemesi ve `clearEcc()`'in iki bayrağı birden silmesi | **Giderildi ve Doğrulandı:** `Rehber_FlashEccCorrectedElsewhere()` sayacı ile yalnız `FLASH_FLAG_ECCC` seçici temizleniyor; 2 Flash testi (37+47 senaryo) PASS |
-| **STM32 `usb_hardware.cpp` (24 klasör)** | Kablo sökülünce USB hatasının hiç temizlenmemesi; ardından düzeltme sırasında `detach()` donanım arızasının silinmesi | **Giderildi ve Doğrulandı:** `teardownFault` bayrağı eklendi; `attach`/suspend hataları kablo sökülünce temizlenirken `detach()`/`clockOff()` donanım hatası korunuyor; `u575_usb_hardware_test` PASS |
-| **ESP32 V10/V11 `.ino` (8 taslak)** | `availableForWrite()` yetersizse durum satırlarının düşmesi, `message()` içi kuyruk boşaltma sırası ve `RehberV11.ino` eksikleri | **Giderildi (Host Taklidi):** Tüm 8 taslakta 512 B ring kuyruk, `drainSerial()`-önce sırası ve tam satır atma uygulandı; `CompactIO/CompactTarget == Idle` korunuyor; gerçek ESP32 çekirdek derlemesi yapılmadı |
-| **OCR Web Servisi (`service/`)** | `ffmpeg` iş parçacığı patlaması, parametreli `Content-Type` reddi, erken `slot` kilidi, Caddy `2MB`/`30s`, `UnicodeDecodeError` | **Giderildi ve Doğrulandı:** Tek thread `ffmpeg`, RFC 9110 medya tipi ayrıştırma, gövde okuması sonrası kilit, Caddy `2MiB` + `60s`, `UnicodeDecodeError → 503 engine`; `service_test.py` 11/11 PASS |
-| **Android `apps/android/`** | `MAX_PEM` 4096/3584 farkı, `ActivityNotFoundException`, EXIF `null` akış NPE, UI thread dosya çözme, yedekleme/Lint (`24→11`), BLE `staleBondHint` | **Giderildi ve Doğrulandı:** `MAX_PEM = 3584`, `try/catch`, `if (in != null)`, `onDestroy()` bitmap/dosya temizliği, arka plan `ExecutorService`, `data_extraction_rules.xml`, her iki modülde 11 Lint uyarısı (`0` hata), 23 + 24 birim testi PASS *(BLE kasıtlı senkron `disconnect()+close()` bırakıldı)* |
-| **Hardware `v64` PCB (`build_v64_host.py`)** | `U2` pin 29 `VIO` boşta, `U6` (`TMC2300`) `0` pad bağlı, push-pull `CAM_XCLK`/`CAM_PWDN` 3.0 V vs 2.8 V marjı, 247 bağlı olmayan net | **Açık (Donanım / `pcbnew` Yok):** *Not:* `R109`/`R110` I²C açık-drenaj pull-up'larının `CAM_2V8`'e gitmesi hata değildir (bilinçli korundu); ancak diğer şematik/net eksikleri PCB üretimi öncesi tamamlanmalıdır |
-| **PoC v82 Mekanik / Elektrik / Tabla (rev2–rev5)** | GPS rafı, anahtar kolu, drum FPC, `5 V` step-up & 2. `470 µF`, USB ters akım/`R13`/`Pil_SW`/`GPIO12`; sol arka vida deliği (`8,5 mm`), `Adafruit 4524` taşıyıcı eksiği, 2 katlı FFC, `2 × 5` demet boyu/pin dizilimi, `TP4056`/`ADS1115` kablo kanalları, `TP4056 R_PROG` sırası ve denetleyici çıkış kodu | **CAD/Kılavuz Düzeyinde Giderildi (Fiziksel Baskı Bekler):** `poc82-deck` (`0,0 mm`), L-süpürmesi, `±0,40 mm` yarık, `poc82-adasup.stl` taşıyıcı ayak + 2 katlı (`≤3,0 mm`) FFC, `GPSM` önünde 2. `470 µF` (`BST_CAP`), kilitli `2 × 5` demet (`15,4 mm` zarf, Pin 1–10 sırası), `WCHG`/`WADS`/`WCAP`, `8,5 mm` kılavuz delik ve kumpas kapısı (`≤10,5×11,8×6,2 mm`), `TP4056 R_PROG` (`10 kΩ` / `4,7 kΩ`) ilk pilli test önüne çekildi, `sys.exit` sıfırdan farklı hata kodu eklendi (**154/154**, **12/12** STL, `51,8 g / 6 sa 22 dk`, `59/59` stok) |
-| **Hedef Derleyici Kanıt SHA (`136` JSON)** | Değişen 117 dosya sonrası `89` STM32 + `47` STM32-dışı kanıt JSON SHA-256 uyuşmazlığı | **Açık (Araç Zinciri Yok):** `arm-none-eabi`, ESP32, NCS SDK ve `pcbnew` kurularak ikili kanıt JSON'larının yeniden üretilmesi gerekir |
+| Yanlış doz ve tarih duymamak | Yanlış kritik değer riski tek okuyucuya göre ≥100 kat az; doğru değer söyleme ≥%90 | H1 hesaplamalı deney, Deney A |
+| Görmeden hedeflemek | Kesik yazıda doğru yön ≥%95; tam kadrajda gereksiz ipucu ≤%5 | H2 hesaplamalı deney |
+| Elleri serbest okumak | Tek tuşla okuma; tuşa basıştan ilk sese kadar geçen süre ölçülür | Deney B |
+| Gün boyu takabilmek | Rahat kayışta tepe basınç ≤4,3 kPa | H3 modeli, Deney C |
+| Mahremiyet | Kamera kullanılmadığında fiziksel olarak kapalı ve dokunarak doğrulanabilir | Tasarım incelemesi, Deney B |
+| Düşük maliyet ve yerel üretim | Okul atölyesinde temin edilebilen hazır modüller ve 3B baskı | Malzeme listesi |
+| Türkçe ve internetsiz kullanım | Türkçe tarih, doz ve fiyat biçimleri; internet yoksa telefonda çevrimdışı OCR | Otomatik testler |
+| Basit etkileşim | İki fiziksel tuş (OKU, DUR); dokunmatik ekran yok | Tasarım incelemesi |
 
-```text
-2. Tur Hata Denetimi ve Düzeltme Durumu (Toplam 8 Ana Kategori)
-------------------------------------------------------------------
-Tamamlandı / Doğrulandı (Host/Sim)  [################]  6 kategori (STM32 UART/Flash/USB, Servis, Android, C++ Uyarı)
-Kısmen Doğrulandı (Taklit Ortam)    [####            ]  1 kategori (ESP32 512B Kuyruk - ESP32 Çekirdek Derleyicisi Yok)
-Açık (Fiziksel / PCB / Araç Bekler) [####            ]  2 alt kalem (v64 PCB 247 net, 136 Kanıt JSON SHA)
-```
+### 3. Alternatiflerin Karşılaştırılması
 
-**Şekil 2.** İkinci tur hata denetimi bulgularının düzeltme sonrası doğrulama ve açık kalma durumu.
+Kamerayı nereye yerleştireceğimizi dört alternatif üzerinden karşılaştırdık (Tablo 2). Ağırlıklar ve puanlar ekibimizin literatüre dayalı değerlendirmesidir. Bileklik, okunacak nesnenin aynı elde tutulmasıyla kameranın nesneye kendiliğinden yakın durması (el ile bilek arasındaki doğal konum duygusu) nedeniyle öne çıkmıştır.
 
-### 4. Doğrulananlar ve Henüz Yapılmamış Fiziksel Testlerin Ayrımı
+**Tablo 2.** Kamera konumu alternatiflerinin karar matrisi (1 = kötü, 5 = iyi)
 
-Bilimsel dürüstlük ve tekrarlanabilirlik ilkesi gereği, projenin hâlihazırda kanıtlanmış sınırları ile fiziksel prototip sonrası gerçekleştirilecek doğrulamalar Tablo 6'da açık biçimde ayrılmıştır.
+| Ölçüt (ağırlık) | Telefon uygulaması | Kameralı gözlük | Boyuna asılı kamera | Bileklik |
+| :--- | :---: | :---: | :---: | :---: |
+| Eller serbest (3) | 1 | 5 | 5 | 4 |
+| Düşük maliyet (3) | 5 | 2 | 4 | 4 |
+| Hedefleme kolaylığı (2) | 3 | 5 | 2 | 4 |
+| Mahremiyet ve sosyal kabul (2) | 4 | 2 | 3 | 4 |
+| Konfor (2) | 5 | 3 | 4 | 4 |
+| Okulda yapılabilirlik (2) | 5 | 2 | 4 | 4 |
+| **Ağırlıklı toplam** | **52** | **45** | **53** | **56** |
 
-**Tablo 6.** Doğrulanan Yazılım/Model Katmanları ile Yapılmamış Fiziksel Doğrulamaların Karşılaştırması
+### 4. Sistem Tasarımı
 
-| Doğrulama Alanı | Mevcut Durum (Doğrulandı) | Eksik Aşama (Fiziksel Donanım / Araç Gerektirir) |
+Sistem dört parçadan oluşur (Şekil 1). Bileklik fotoğrafı çeker ve kablosuz ağ üzerinden şifreli bağlantıyla okuma sunucusuna gönderir. Sunucu önce görüntünün karanlık, bulanık ya da parmakla kapalı olup olmadığını denetler. Ardından açık kaynak bir OCR motoruyla (Tesseract 5.5, Türkçe ve İngilizce dil verisi) yazıyı okur. Okunan metinden son kullanma tarihi, doz ve fiyatı Türkçe biçim kurallarıyla ayıklayıp cevabın başına koyar, kadraj ipucunu hesaplar ve cevabı Türkçe ses dosyası olarak geri gönderir. Kullanıcı açıkça izin verirse açık uçlu sorular için bir bulut görsel dil modeli de kullanılır; bu durumda modelin söylediği kritik sayılar çift okuyucu denetiminden geçer. İnternet yoksa okuma eşlikçi telefon uygulamasındaki çevrimdışı OCR ile yapılır.
+
+![Şekil 1](sekiller/sekil_sistem.png)
+
+**Şekil 1.** REHBER sistem mimarisi (1. prototip).
+
+**Çift okuyucu algoritması.** Bulut modeli kritik değerleri (tür ve değer olarak) ayrı bir alanda döndürür ve bunları kendi konuşma metnine yazmaz. Her değer OCR'ın okuduğu metinle karşılaştırılır. Karşılaştırmadan önce iki değer de aynı biçime getirilir: "500mg", "500 mg" ve "500 miligram" aynı sayılır; tarih "03/2028", "03.2028" ya da "Mart 2028" biçiminde olabilir. Dozda modelin okuduğu doz, OCR metninde geçen dozlardan biriyle aynı olmalıdır. Son kullanma tarihi ve fiyatta yalnızca etiketli alan (SKT, FİYAT) kabul edilir; üretim tarihi ve birim fiyat doğrulama için kullanılamaz. Değer iki okuyucuda aynıysa söylenir. Farklıysa ya da OCR değeri bulamadıysa doz, son kullanma tarihi, fiyat ve banknot değeri hiçbir biçimde söylenmez. Kullanıcıya örneğin "Doz bilgisini doğrulayamadım, bu yüzden söylemiyorum." denir ve ardından bir yeniden çekim ipucu verilir (Şekil 2). Hat numarası ise "gibi görünüyor ama doğrulayamadım, şoföre de sor" çekincesiyle söylenir. Ayrıca "güvenle geçebilirsin" gibi kesin güvenlik ifadeleri kurallı bir süzgeçle silinir.
+
+![Şekil 2](sekiller/sekil_cift_okuyucu.png)
+
+**Şekil 2.** Çift okuyucu karar akışı.
+
+**Kadraj koçu.** OCR motoru her kelime için bir kutu (konum ve boyut) üretir. Kutuların görüntü kenarına %1,5'ten yakın olması o kenarda yazının kesildiğini gösterir. İki yandan kesilme "uzaklaş", ortanca kelime boyunun görüntünün %1,2'sinden küçük olması "yaklaş" anlamına gelir. Yarım kesilmiş harfleri OCR kelime saymadığı için kenar şeridinde koyu-açık geçiş sıklığına da bakılır. Sonuç "Yazının sağı kadraj dışında kalmış; bileğini biraz sağa çevir." gibi tek bir öneriye dönüştürülür.
+
+**Titreşim sözlüğü.** Prototipte tek bir titreşim motoru vardır. Uyarılar kısa (70 ms) ve uzun (260 ms) vuruşların ritimleriyle kodlanmıştır. Literatürde ritmin bilekte en iyi ayırt edilen özellik olduğu gösterildiği için (Lee ve Starner, 2010) şiddet farkı yerine ritim farkı kullanılmıştır. Sözlükteki her uyarı çifti için vuruş sayısı, süre ve aralık farklarından bir algısal mesafe hesaplanır; mesafe eşiğin altındaysa otomatik test başarısız olur.
+
+**Prototipler.** İki prototip hattı geliştirdik (Şekil 3). **1. prototip**, hazır modüllerle kurulan çalışan bir kanıt cihazıdır: kameralı mikrodenetleyici kartı, kamerayı kullanılmadığında içeri çeviren mikro servolu tambur, ses yükselteci ve hoparlör, titreşim motoru ve sürücü transistörü, ivmeölçer, uydu konum alıcısı, iki tuşlu analog giriş ve 400 mAh lityum polimer pil. Kasası PETG malzemeden 3B yazıcıda tek tablada basılacak biçimde tasarlanmıştır. **2. kuşak giyilebilir gövde** ise 16,8 g'lık, bilek eğriliğine oturan, yedi alt yüz bedenli bir tasarımdır; bu gövde için önce aynı kütle ve ağırlık merkezine sahip bir **konfor maketi** basılır.
+
+![Şekil 3](sekiller/sekil_prototipler.png)
+
+**Şekil 3.** Prototiplerin bilgisayar destekli tasarım görünümleri: (a) 1. prototip kasası, (b) 2. kuşak gövde, (c) beden tarağı, (d) dokunsal mahremiyet kapağı. ⟦DOLDUR: Basılan ve monte edilen 1. prototipin fotoğrafını bu şeklin yanına ya da yerine ekleyin.⟧
+
+**Yinelemeli tasarım.** Tasarımı kendi testlerimizin sonuçlarına göre değiştirdik (Tablo 3).
+
+**Tablo 3.** Testlerin tasarımı değiştirdiği başlıca yinelemeler
+
+| Ne bulduk | Nasıl bulduk | Ne değiştirdik |
 | :--- | :--- | :--- |
-| **Mekanik Gövde (v82)** | 12/12 STL kapalı manifold (`poc82-deck` kiralitesi, `poc82-adasup.stl`, `4/4` `8,5 mm` vida deliği ve `±0,75 mm` dikey mil yuvası), **154/154** CAD/özet kuralı, PrusaSlicer 2.9.2 (`51,8 g` tek tabla, `200×200` etek sığması dahil) | Gerçek PETG baskısı, `5 V` step-up kumpas ölçümü, kapalı kapakta `±45°` FFC ve yük altında besleme/şarj testi |
-| **Gömülü Yazılım ve Protokol** | Yamalanmış STM32 UART/Flash/USB ve ESP32 kuyruk kodları host ASan/UBSan testlerinde PASS; Java/C++ `RBR2`/`RCF1` ve Helix MP3 PASS | ARM `arm-none-eabi`, ESP32 Arduino çekirdeği ve NCS SDK araçlarıyla yeniden derleme; 136 kanıt JSON'unun güncellenmesi; donanım üzerinde kesme/güç/pil ömrü testi |
-| **Kamera, Ses ve Haptik** | `CameraSccb`, `Ov3660Config`, DMA ayrıştırıcı, v61 tambur (−16,6 dB) ve ERM (%0,6 hata) modelleri | Gerçek ışık altında OCR doğruluğu, ortam gürültüsünde dBA ses şiddeti, fiziksel ivmeölçer titreşim ölçümü |
-| **Nabız / PPG Sensörü** | I²C sürücü soyutlamaları ve sentetik 1,97 bpm / %1,44 SpO₂ algoritma doğrulaması | Bilekte hareket altında gerçek nabız kararlılığı (klinik SpO₂ tıbbi doğrulaması kapsam dışıdır) |
-| **Kullanıcı Deneyimi** | İki tuş mantığı, Türkçe arayüz (`9` bilinçli metin uyarılı) ve sesli geri bildirim akışları | MEB izni, etik kurul onayı ve gönüllü onamı sonrası görme engelli bireylerle gerçek saha kullanılabilirlik testi |
+| Giyilebilir gövdede kamera tamburunun motoru kabukla 33,8 mm³ çakışıyor ve 0,45 mm dışarı taşıyordu | Parça çakışma testi | Hareketli parçayı kaldırıp sabit kamera, sürgülü mahremiyet kapağı ve kapak algılayıcısına geçtik |
+| Düz tabanlı gövdede tepe basınç 13,6–15,0 kPa çıktı | Konfor modeli | Alt yüzü bilek eğriliğine göre kavisli yaptık ve 7 bedene ayırdık |
+| Herkese tek beden verildiğinde 45 bilekten yalnız 20'si eşik altında kaldı | Konfor modeli | Beden tarağıyla görmeden beden seçimi ekledik |
+| Çift okuyucunun ilk ölçümünde 900 yanlış okumanın 54'ü (%6) sese ulaştı | Geliştirme ölçümü | Birim fiyatın fiyat sanılması gibi 5 hatayı düzelttik; aynı koşulda 9.000'de 3'e indi |
+| Kadraj koçu üst kenar kesiklerini %5, alt kenar kesiklerini %23 yakalıyordu | Geliştirme ölçümü | Kenar şeridinde yarım harf izi aramayı ekledik |
+| Eski 27 uyarılık titreşim sözlüğünde 55 karışabilir çift vardı | Algısal mesafe modeli | Sözlüğü yeniden tasarladık; karışabilir çift 0'a indi |
+| Mesafe algılayıcıyla engel uyarısı hedefi tutmadı (%48,9) | Benzetim | Engel uyarısını kapsam dışına aldık; bastonun yerine geçmediğini açıkça belirttik |
 
----
+### 5. Deneyler ve Ölçümler
 
-## SONUÇ VE TARTIŞMA
+Hipotezleri iki tür deneyle sınadık: **hesaplamalı deneyler** (gerçek yazılım ve gerçek OCR motoru, sentetik görüntüler) ve **fiziksel deneyler** (prototip ve gerçek ürünlerle). Başvuru aşamasındaki deneylerin hiçbirinde insan katılımcı yoktur.
 
-Araştırma sürecinde kurulan üç hipotez elde edilen bulgular doğrultusunda değerlendirilmiştir:
-1. **H₁ (Maliyet ve Pin Bütçesi Optimizasyonu) Doğrulandı (Model Düzeyinde):** CP-SAT modeli KDV dahil 12.247 TL ile 12.250 TL sınırının altında kalarak 522 puanlık hedef mimariyi (`v63`) ve 37/38 GPIO yerleşimini çözmüş; eşzamanlı olarak PoC `v82` hattı `5 V` servo regülatörü (`1200 mA` yedekli) ve `IRLML6401` güç ayırma koruması dahil KDV dahil 3.976,05 TL cihaz maliyetine oturtulmuştur. Ticari gözlük çözümlerinin yüksek maliyet engeline kıyasla (Tapu vd., 2020) bileklik mimarisi çok daha erişilebilir bir maliyet bandı sunmaktadır.
-2. **H₂ (Sessiz Tambur ve Haptik Arayüz) Doğrulandı (Sayısal Simülasyon Düzeyinde):** Analitik titreşim modeli 0,443 s süpürme hızında −16,6 dB marj ile algı eşiğinin altında kalarak kullanıcıyı rahatsız etmeyen gizli/sessiz kamera konumlandırmasının fiziksel olabilirliğini desteklemiş, çok modlu haptik-işitsel yönlendirme literatür ilkeleriyle uyumlu bulunmuştur (Jones & Sarter, 2008).
-3. **H₃ (Çok Katmanlı Protokol Doğrulaması ve Yinelemeli Hata Giderme) Güçlü Biçimde Doğrulandı:** İkinci tur denetimde yakalanan STM32 UART bariyer/RMW yarışı, Flash seçici `ECCC` temizliği, USB teardown hata koruması, ESP32 kuyruk sırası, OCR servis `UnicodeDecodeError` / `Caddyfile` limitleri ve Android `MAX_PEM`/arka plan EXIF kenar durumları yamalanıp test senaryolarına bağlanmıştır.
+**Deney H1 (hesaplamalı, çift okuyucu).** Türkçe ilaç kutusu, raf fiyat etiketi ve gıda etiketi görüntüleri, doğru değerleri bilinerek bilgisayarda üretildi. Her etikette tuzak sayılar da vardı: üretim tarihi, lot numarası, birim fiyat ve adet. Görüntüler üç zorluk düzeyinde bozuldu: temiz; orta (hafif bulanıklık ve düşük kontrast); zor (loş, bulanık, eğik, gürültülü, küçük ve sıkıştırılmış). Bulut modelinin yanlış okuması benzetildi: rakam görsel olarak benzer bir rakamla değiştirildi (ör. 8→3), sıfır eklendi veya silindi, ondalık kaydırıldı ya da etiketteki başka bir sayı (ör. üretim tarihi) okundu. En kötü durumu sınamak için model, yanlış sayıyı cevabın içine de yazdı. Her görüntü sunucunun gerçek OCR ve doğrulama kodundan geçti. *Bağımsız değişken:* okuma yolu (tek okuyucu ya da çift okuyucu) ve görüntü zorluğu. *Bağımlı değişkenler:* yanlış değerin sese ulaşma oranı ve doğru değerin söylenme oranı. *Kontrol değişkenleri:* aynı görüntüler, aynı OCR sürümü ve ayarları, aynı doğrulama kodu.
 
-**Sınırlılıklar:** Çalışmanın temel sınırlılıkları şunlardır: (i) yerel araç zincirleri (`arm-none-eabi`, ESP32 derleyicisi, `/tmp/rehber-ncs-sdk`, `pcbnew`) bulunmadığı için son kod düzenlemelerinden sonra gerçek mikrodenetleyici ikilileri ve **136** etkilenmiş kanıt JSON dosyası henüz yeniden üretilememiştir; (ii) `v64` PCB şematik/net tamamlama beklemektedir (`poc82` CAD/STL/tabla düzeltmeleri tamamlanmış olsa da gerçek baskı/ölçüm yapılmamıştır); (iii) fiziksel prototip basımı ve insan katılımlı testler yapılmamıştır.
+**Tekrarlanabilirlik ve aşırı uyumdan kaçınma.** Ölçümler rastgele sayı üreteci "tohum" numarasıyla yeniden üretilebilir. Geliştirme sırasında kullandığımız tohumlarla (1–5) hata bulup düzelttik; raporlanan sonuçlar ise geliştirmede hiç kullanılmamış tohumlardan (6, 7, 8; toplam 4.500 görüntü) gelir. Sonucu ayrıca hiç görülmemiş bir tohumla (21; 1.500 yeni görüntü) yeniden ürettik.
 
----
+**İstatistik.** Oranlar için %95 Wilson güven aralığı verdik. "En az kaç kat azalma" sonucunu, daha tutucu olan Clopper-Pearson kesin üst sınırından hesapladık. Aynı etiket alanına yapılan 10 yanlış okuma denemesi aynı OCR okumasını paylaştığı için bağımsız değildir; bu yüzden sonucu etiket alanı düzeyinde de (küme önyüklemesi ve tutucu küme sınırı) hesapladık. İki okuyucunun hatalarının bağımsız olmayabileceğini hesaba katmak için ayrıca bir **duyarlılık analizi** yaptık. En kötü durumda iki okuyucu her seferinde aynı hatayı yapar. O zaman çift okuyucunun riski, OCR'ın o alandaki kendi hata oranıyla (o) sınırlıdır: risk ≤ e·p + min(e, o). Burada e modelin hata oranı, p ise ölçülen bağımsız sızma oranıdır. Model OCR'dan daha az hata yapıyorsa (e ≤ o) en kötü durumda çift okuyucunun kazancı kaybolur; bu yüzden sonucu bir kat sayısından önce mutlak risk üst sınırı olarak yorumluyoruz.
 
-## ÖNERİLER
+**Deney H2 (hesaplamalı, kadraj koçu).** Aynı türde etiket metinleri, yazı bloğunun konumu bilinerek büyük bir tuvale çizildi ve yedi senaryoda kırpıldı: sol, sağ, üst veya alt kenardan kesik; iki yandan kesik ("uzaklaş"); yazı çok küçük ("yaklaş"); tam kadraj. Her senaryoda tohum başına 300 deneme yapıldı (görülmemiş tohumlar 12 ve 13; yeniden üretim tohumu 22). *Bağımlı değişken:* önerilen yönün doğru olma oranı. Hedefler (≥%95 doğru yön, ≤%5 gereksiz ipucu) ölçüm betiğine ölçümden önce yazılmıştı.
 
-Gelecek geliştirme fazları için somut öncelikler Tablo 7'de sırasıyla planlanmıştır.
+**Deney H3 (model, konfor).** Gövdenin gerçek 3B modeli 0,25 mm'lik ızgarada bilek modeli üzerine oturtuldu. Bilek kesiti elips kabul edildi. Yetişkin bilek çevresi aralığını kapsayan 9 değer (142–191 mm) ile 5 kesit biçimi (derinlik/genişlik oranı 0,62–0,78) birleştirilerek 45 bilek biçimi tarandı; bu bir nüfus örneklemi değil, parametre ızgarasıdır. Yumuşak doku, birim çökmede basınç üreten yaylar olarak (Winkler modeli, 15 kPa/mm) modellendi. Kayış gerginliği 1,5 N kabul edildi. *Bağımsız değişken:* bedenlendirme (eğriliğe göre beden ya da herkese tek beden) ve gövde biçimi. *Bağımlı değişken:* tepe ve ortalama temas basıncı. Eşik olarak, basınç yarası literatüründe kılcal damar basıncının üst ucu diye yaygın kullanılan 32 mmHg (≈4,3 kPa) tasarım ölçütü olarak alındı (Kruger vd., 2013). Aynı kaynak kılcal damar basıncını 12–32 mmHg aralığında verdiği için aralığın alt ucu çok daha katı bir eşik olurdu; bu nedenle sonuçlarımızı karşılaştırma amaçlı yorumluyoruz. Doku sertliği ve kayış gerginliği varsayım olduğu için sonuçlar karşılaştırma amaçlıdır.
 
-**Tablo 7.** Fiziksel Üretim ve Saha Doğrulaması İçin Öncelikli Eylem Planı
+**Deney A (fiziksel, gerçek fotoğrafla çift okuyucu).** 30 gerçek ürün kullanılır: 15 boş ilaç kutusu, 10 gıda etiketi, 5 raf etiketi veya fiş. Her ürün sabit bir aparatta, üç ışık düzeyinde (yaklaşık 50, 300 ve 1000 lüks; telefon ışık ölçer uygulamasıyla) ve üç açıda (0°, 20°, 40°) prototipin kamerasıyla çekilir. Böylece 270 fotoğraf elde edilir. Doğru değerleri iki ekip üyesi birbirinden bağımsız yazar; uyuşmazlıkta üçüncü üye bakar. Aynı fotoğraflar üç yoldan geçirilir: yalnız OCR, yalnız model ve çift okuyucu (eşleştirilmiş tasarım). Yollar kesin McNemar testiyle karşılaştırılır. Deney A'nın amacı yaklaşık 600 kritik değerle 100 katlık azalmayı yeniden göstermek değildir; duyarlılık analizinin iki girdisini, modelin hata oranını (e) ve OCR'ın hata oranını (o), gerçek fotoğraflarda ölçmektir. Ayrıca 6–16 punto arası yazılar içeren bir test kartıyla 10, 15 ve 20 cm uzaklıkta okunabilen en küçük punto belirlenir. Bu deneyde insan katılımcı yoktur; bulut modeline yalnızca ürün fotoğrafı gönderilir.
 
-| Öncelik | Aksiyon | Hedef Bileşen / Doküman | Beklenen Kazanım |
-| :--- | :--- | :--- | :--- |
-| **1** | `arm-none-eabi`, ESP32, NCS SDK ve `pcbnew` ortamını kurup tüm `check_v11_*` / `check_u575_*` doğrulamalarıyla **136** kanıt JSON'unu yenilemek | `scripts/`, `release/firmware/` | Yamalı kaynak kod ile ELF/BIN/HEX kanıt izlenebilirliğinin yeniden sağlanması |
-| **2** | Düzeltilmiş STL'lerle deneme tablası (`poc82-fit-test.stl`) ve tek tabla baskısını almak, SG90'ı `5 V` mini step-up üzerinden yükte ölçmek | `mechanical/v82-poc-dilimlenmis/` | Kumpasla mekanik oturma, anahtar L-geçişi, FPC hareket payı ve 5 V tork teyidi |
-| **3** | `build_v64_host.py` içindeki `U2` pin 29 `VIO`, `U6` TMC2300, push-pull seviye marjı ve 247 neti tamamlamak | `scripts/hardware/build_v64_host.py` | Fab-hazır KiCad v64 PCB çıktısı (`pcbnew` DRC = 0) |
-| **4** | `RehberV11*` taslaklarındaki `K` yanıtını `RC_CA_MAX=3584` ile hizalamak (`MAX=4366` paket toplamı sınırını netleştirmek) | `firmware/esp32/RehberV11*/` | Cihaz ve Android dokümantasyonu arasında tam tutarlılık |
-| **5** | MEB (`arastirmaizinleri.meb.gov.tr`), veli/katılımcı onamı ve etik kurul izni ile pilot değerlendirme yapmak | İzin ve Etik Dosyası | Görme engelli kullanıcılarla ergonomik, sesli ve haptik kullanılabilirlik ölçümü |
+**Deney B (fiziksel, tezgâh ölçümleri).** 1. prototipin kütlesi (0,1 g duyarlıklı terazi) ve boyutları ölçülür. Okuma döngüsündeki akım USB akım ölçerle, tam dolu pilin boşalma süresi ise tekrarlı okuma döngüsüyle ölçülür. 30 dakikalık çalışmadan sonra kasa yüzey sıcaklığı kızılötesi termometreyle ölçülür. Tamburun açılma süresi, tamburun 30 cm'deki ses düzeyi (arka plan gürültüsü ayrı ölçülerek) ve tuşa basıştan ilk sese kadar geçen süre de kaydedilir. Zaman ölçümlerinde her koşul 20 kez tekrarlanır.
 
----
+**Deney C (fiziksel, konfor maketi basınç ölçümü).** İnsan bileği yerine silikon veya köpükten bir bilek benzeri (fantom) kullanılır. Üzerine bilinen ağırlıklarla kalibre edilmiş üç ince kuvvet algılayıcı direnç yerleştirilir. Kavisli konfor maketi ile aynı kütlede düz tabanlı bir maket, rahat ve sıkı kayışta karşılaştırılır. Ölçülen basınç modelin tahminiyle aynı grafikte gösterilir.
 
-## KAYNAKLAR
+**Yazılım güvencesi.** Okuma sunucusu, Android uygulaması ve gömülü yazılımın kararları otomatik testlerle denetlenmektedir. Bu testler bir araştırma bulgusu değil, ölçüm düzeneğimizin doğru çalıştığının güvencesidir.
 
-Allen, J. (2007). Photoplethysmography and its application in clinical physiological measurement. *Physiological Measurement*, 28(3), R1–R39. https://doi.org/10.1088/0967-3334/28/3/R01
+### 6. Araçlar
 
-Bhowmick, A., & Hazarika, S. M. (2017). An insight into assistive technology for the visually impaired and blind people: State-of-the-art and future trends. *Journal on Multimodal User Interfaces*, 11(2), 149–172. https://doi.org/10.1007/s12193-016-0235-6
+3B tasarım için açık kaynak OpenSCAD, dilimleme için PrusaSlicer 2.9.2, ölçüm ve analiz için Python kullanıldı. Gömülü yazılım C++ ile yazıldı; telefon uygulaması Android için Java ile geliştirildi. Kullanılan ölçüm aletleri: ⟦DOLDUR: Deney A–C'de kullandığınız terazi, akım ölçer, termometre, ışık ölçer ve ses ölçerin model adlarını, ölçüm aralıklarını ve duyarlılıklarını yazın.⟧
 
-Dakopoulos, D., & Bourbakis, N. G. (2010). Wearable obstacle avoidance electronic travel aids for blind: A survey. *IEEE Transactions on Systems, Man, and Cybernetics, Part C (Applications and Reviews)*, 40(1), 25–35. https://doi.org/10.1109/TSMCC.2009.2021255
+### 7. Etik ve Güvenlik
 
-International Organization for Standardization. (2017). *Medical electrical equipment — Part 2-61: Particular requirements for basic safety and essential performance of pulse oximeter equipment* (ISO Standard No. 80601-2-61:2017).
+Bu rapordaki deneylerin hiçbirinde insan katılımcı yoktur. Kullanıcılarla yapılacak görüşmeler ve kullanılabilirlik denemeleri yalnızca gerekli kurum izinleri, Millî Eğitim Bakanlığı araştırma izni (gerekirse), imzalı gönüllü katılım formları ve 18 yaş altı katılımcılar için veli onamı alındıktan sonra yapılacaktır. Onam formları sesli okunacak, büyük punto ve isteğe göre Braille biçimde verilecektir. Deneylerde gerçek ilaç değil boş kutular kullanılır. Lityum polimer pil için koruma devreli hücre kullanılır, şarj akımı ilk denemeden önce düşük bir değere ayarlanır ve pil yanmaz torbada saklanır. REHBER tıbbi bir cihaz değildir; doz bilgisi yalnızca doğrulandığında söylenir ve kullanıcıya ilacı bir eczacıya teyit ettirmesi hatırlatılır. Görüntüler sunucuda saklanmaz. Fotoğrafın konum ve kamera bilgileri (EXIF) silinir. Bulut modeli yalnızca her istekte açık izinle çağrılır.
 
-Jones, L. A., & Sarter, N. B. (2008). Tactile displays: Guidance for their design and application. *Human Factors*, 50(1), 90–111. https://doi.org/10.1518/001872008X250638
+## Proje İş-Zaman Çizelgesi
 
-Tapu, R., Mocanu, B., & Zaharia, T. (2020). Wearable assistive devices for visually impaired: A state of the art survey. *Pattern Recognition Letters*, 137, 37–52. https://doi.org/10.1016/j.patrec.2018.10.031
+Projenin iş paketleri, başarı ölçütleri ve zamanlaması Tablo 4'te verilmiştir.
 
-World Health Organization. (2019). *World report on vision*. ISBN 978-92-4-151657-0.
+**Tablo 4.** İş-zaman çizelgesi (✓ tamamlandı, ● sürüyor/planlandı)
 
-World Wide Web Consortium. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. https://www.w3.org/TR/WCAG21/
+| İş paketi | Başarı ölçütü | Tem | Ağu | Eyl | Eki | Kas | Ara | Oca |
+| :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1. Problem tanımı, literatür ve rakip incelemesi | Gereksinim tablosu | ✓ | ✓ | | | | ✓ | |
+| 2. Alternatifler, sistem ve bileşen seçimi | Karar matrisi ve malzeme listesi | | ✓ | ✓ | | | | |
+| 3. 1. prototip kasası tasarımı ve dilimleme | Tek tablada basılabilir kasa | | | ✓ | ✓ | ✓ | | |
+| 4. Okuma sunucusu, uygulama ve gömülü yazılım | Otomatik testlerin tamamı geçer | | | ✓ | ✓ | ✓ | ✓ | |
+| 5. Çift okuyucu, kadraj koçu, titreşim sözlüğü | H1 ve H2 hesaplamalı deneyleri | | | | | ✓ | ✓ | |
+| 6. 2. kuşak giyilebilir gövde ve konfor modeli | H3 modeli, 7 beden | | | | | ✓ | ✓ | |
+| 7. Malzeme temini, baskı, montaj | Çalışan 1. prototip | | | | | | ● | |
+| 8. Deney A, B, C | Ölçüm tabloları ve şekiller | | | | | | ● | |
+| 9. İzin başvuruları; görüşme ve kullanıcı denemesi hazırlığı | İzin belgeleri | | | | | | ● | ● |
+| 10. Rapor ve başvuru | Rapor yüklenir | | | | | | ● | ● |
 
-World Wide Web Consortium. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. https://www.w3.org/TR/WCAG22/
+⟦DOLDUR: Ay aralıklarını kendi çalışma kayıtlarınızla karşılaştırıp gerekirse düzeltin.⟧
 
----
+## Bulgular
 
-## EKLER
+### 1. Çift Okuyucu (H1, hesaplamalı deney)
 
-> **YBS Sayfa Sınırı ve Ek Belgeler Notu:** TÜBİTAK 2204-A raporu PDF olarak **en fazla 20 sayfa** ile sınırlandırılmıştır. Raporun 20 sayfayı aşmasını önlemek için uzun kaynak kodlar, tam pin listeleri ve detaylı BOM çizelgeleri YBS sistemindeki `EK BELGELER` bölümüne ayrı dosyalar olarak yüklenmelidir.
+Görülmemiş üç tohumda 4.500 görüntü üzerinde 67.500 benzetilmiş yanlış model okuması ve 20.250 doğru okuma denendi (Tablo 5).
 
-- **Ek 1.** [PoC v74–v82 Malzeme Listesi ve Devre Bağlantı Özeti](../../hardware/v10/research/v74-poc-malzeme/README.md) (`REHBER-PoC-malzeme-listesi.xlsx` / `.pdf`, 126 formül hücresi, 59/59 stoklu bağlantı, 16 sayfa PDF, 3.976,05 TL cihaz / 7.439,53 TL her şey dahil).
-- **Ek 2.** [3B Baskı ve PrusaSlicer 2.9.2 Dilimleme Raporu](../../mechanical/v82-poc-dilimlenmis/README.md) (12 adet kapalı manifold STL geometri ve baskı parametreleri).
-- **Ek 3.** [CP-SAT Sistem Optimizasyonu ve ESP32-S3 Pin Haritası](../../hardware/v10/research/v63-optimal-build/README.md) (522 puanlık optimal konfigürasyon ve GPIO kısıt çözümlemesi).
-- **Ek 4.** [Doğrulama Kaydı](../verification/DOGRULAMA.md) ve [Proje Günlüğü / İş-Zaman Çizelgesi](./PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md).
-- **Ek 5.** Gelecek Saha Çalışması İçin Planlanan Erişilebilir Bilgilendirilmiş Gönüllü Onam ve Veli İzin Şablonları (MEB `arastirmaizinleri.meb.gov.tr` başvurusu öncesinde hazırlanacak ekler).
+**Tablo 5.** Çift okuyucunun sonuçları (tohum 6–8)
+
+| Ölçü | Değer | %95 güven aralığı |
+| :--- | :--- | :--- |
+| Yanlış kritik değerin sese ulaşması (tümü) | 10 / 67.500 (%0,015) | üst sınır %0,027 |
+| — Doz / Son kullanma tarihi / Fiyat | 5 / 22.500 · 1 / 33.750 · 4 / 11.250 | — |
+| — Temiz ve orta görüntüler | 0 / 45.000 | — |
+| — Zor görüntüler | 10 / 22.500 | — |
+| Tek okuyucuya göre azalma (her denemeyi bağımsız sayan hesap) | en az 3.671 kat | Clopper-Pearson |
+| Sızan etiket alanı / küme düzeyinde azalma | 4 / 6.750 alan; en az ≈3.070 kat (önyükleme), en az ≈1.650 kat (tutucu küme sınırı) | — |
+| Doğru değerin söylenme oranı (bedel) | 19.935 / 20.250 (%98,4) | %98,3–98,6 |
+| Yalnız OCR'ın yanlış değer çıkarma oranı: doz / tarih / fiyat | 12/2.231 (%0,54) · 8/3.325 (%0,24) · 12/1.120 (%1,07) | — |
+| Yeniden üretim (tohum 21, 1.500 yeni görüntü): yanlış sese ulaşan / doğru söylenen | 0 / 22.500 · 6.675 / 6.750 (%98,9) | %98,6–99,1 |
+
+Sese ulaşan 10 yanlış değerin tamamında iki okuyucu aynı hatayı yapmıştı ve hepsi yalnızca 4 etiket alanından geliyordu. Üç etikette iki okuyucu aynı rakamı aynı biçimde karıştırdı (6 sızma; ör. 250 mg yerine 280 mg). Bir etikette ise ikisi de birim fiyatı fiyat sandı (4 sızma). Hepsi zor görüntülerdeydi. Doğru değerin söylenme oranı zor görüntülerde %97,0'a düştü (Şekil 4).
+
+![Şekil 4](sekiller/sekil_zorluk.png)
+
+**Şekil 4.** Görüntü zorluğuna göre doğru değerin söylenme oranı (Wilson %95 güven aralığıyla) ve sese ulaşan yanlış değer sayısı.
+
+Duyarlılık analizinde (Şekil 5, Tablo 6) iki okuyucunun her zaman aynı hatayı yaptığı en kötü durum varsayıldı. Bu durumda yanlış söyleme riski, OCR'ın o alandaki kendi hata oranını (%0,24–1,07) aşamaz. Literatürdeki %22,2'lik yanlış yanıt oranı varsayılırsa çift okuyucu riski doz için 41, tarih için 91, fiyat için 21 kat azaltır. OCR hata oranının %95 üst sınırı kullanıldığında bu değerler 24, 47 ve 12 kattır.
+
+![Şekil 5](sekiller/sekil_duyarlilik.png)
+
+**Şekil 5.** Modelin hata oranına göre yanlış kritik değerin söylenme riski: tek okuyucu, bağımsız hatalı çift okuyucu ve en kötü durumda çift okuyucu (logaritmik eksenler).
+
+**Tablo 6.** En kötü durumda (tam bağımlı hata) çift okuyucunun risk azaltması
+
+| Modelin hata oranı (e) | Doz | Son kullanma tarihi | Fiyat |
+| :--- | :---: | :---: | :---: |
+| %5 | 9 kat (5) | 21 kat (11) | 5 kat (3) |
+| %22,2 | 41 kat (24) | 91 kat (47) | 21 kat (12) |
+| %34,6 | 64 kat (37) | 141 kat (72) | 32 kat (19) |
+
+*Parantez içindeki değerler OCR hata oranının %95 üst sınırıyla hesaplanmıştır.*
+
+### 2. Kadraj Koçu (H2, hesaplamalı deney)
+
+Kesik yazı senaryolarında 3.000 denemenin 2.885'inde doğru yön önerildi (%96,2; %95 GA %95,4–96,8). Tam kadrajlı 600 görüntünün hiçbirinde gereksiz ipucu verilmedi (0/600; Wilson üst sınırı %0,64). Kesik senaryolardaki hataların neredeyse tamamı "ipucu yok" biçimindeydi; kullanıcıyı ters yöne gönderen öneri yalnızca "uzaklaş" senaryosunda görüldü. Yeniden üretimde (tohum 22) doğru yön oranı %96,7 (1.450/1.500), gereksiz ipucu 0/300 oldu. Tek tek bakıldığında "uzaklaş" senaryosu %89,0 (534/600) ile hedefin altında kaldı. Çok küçük yazıda "yaklaş" önerisi ise yalnız %13,8 (83/600) doğru çıktı (Şekil 6).
+
+![Şekil 6](sekiller/sekil_kadraj.png)
+
+**Şekil 6.** Kadraj koçunun senaryolara göre doğru öneri oranı (Wilson %95 güven aralığıyla).
+
+### 3. Konfor ve Bedenlendirme (H3, model)
+
+Eğriliğe göre beden seçildiğinde 45 yetişkin bileğinin 45'inde tepe basınç 4,3 kPa'nın altında kaldı (en kötü 4,27 kPa). Herkese tek beden verildiğinde bu sayı 20/45'e düştü (en kötü 10,2 kPa) (Şekil 7). Gövde biçimlerinin karşılaştırması Tablo 7'dedir. İki çocuk bedeni eklenince 115–140 mm'lik 30 çocuk bileğinde eşik altında kalan bilek sayısı 15'ten 26'ya çıktı.
+
+![Şekil 7](sekiller/sekil_konfor.png)
+
+**Şekil 7.** 45 model bileğinde tepe temas basıncı: eğriliğe göre beden ile herkese tek beden.
+
+**Tablo 7.** Gövde tasarımlarının konfor modeli sonuçları (rahat kayış; ilk üç satır 4 referans bilekte: küçük ve ortanca kadın, ortanca ve büyük erkek)
+
+| Gövde | Kütle | Tepe basınç | Sallanma güvenlik katsayısı (≥5 iyi) | Önkol boyunca uzunluk |
+| :--- | :---: | :---: | :---: | :---: |
+| 1. prototip (düz taban) | ≈120 g (tahmin) | 5,7–5,9 kPa | 0,2 | 63 mm |
+| Ara sürüm (düz taban, ince) | 19,9 g | 13,6–15,0 kPa | 3,6–4,0 | 47 mm |
+| 2. kuşak gövde, tek beden (M) | 16,8 g | 2,6–5,8 kPa | 19,5–28,4 | 35 mm |
+| 2. kuşak gövde, eğriliğe göre beden (45 bilek biçimi) | 16,1–17,5 g | 2,3–4,3 kPa | — | 35 mm |
+
+### 4. Titreşim Sözlüğü ve Engel Uyarısı (model)
+
+Algısal mesafe modelinde eski 27 uyarılık sözlükte karışabilir 55 uyarı çifti vardı; yeniden tasarlanan sözlükte bu sayı 0'dır. Bileğe takılan tek bölgeli mesafe algılayıcıyla yapılan engel uyarısı benzetiminde zamanında uyarı oranı %48,9 oldu ve %95 hedefi karşılanmadı. Duvarlar %96, göğüs hizasındaki kapı kanatları %88,5, direkler %42,7 oranında zamanında yakalandı. Baş hizasındaki kapı ve tabelalar %6,9–11,5, cam yüzeyler %0 oranında yakalanabildi. Benzetilen 12 saatlik yürüyüşte hiç yanlış acil uyarı görülmedi.
+
+### 5. Prototip Üretimi ve Fiziksel Ölçümler (Deney A, B, C)
+
+Birinci prototipin parça maliyeti 23–26 Kasım 2026 tarihli mağaza fiyatlarıyla 3.737,93 TL'dir (3.287,93 TL parça ve 450 TL kargo); alet ve sarf malzemesi dahil toplam 7.201,41 TL'dir. Kasa tek tablada 52,55 g PETG ile 6 saat 29 dakikada basılmaktadır. Cihaz yazılımı prototipteki karta uyarısız derlenmiş, program belleğinin %59'unu ve çalışma belleğinin %26'sını kullanmaktadır.
+
+Gerçek fotoğraflarla yapılan Deney A'nın sonuçları Tablo 8'de, tezgâh ölçümleri (Deney B) Tablo 9'da verilmiştir.
+
+**Tablo 8.** Deney A: gerçek fotoğraflarda okuma yollarının karşılaştırması
+
+| Okuma yolu | Yanlış kritik değerin söylenmesi | Doğru değerin söylenmesi | "Tekrar çek" oranı |
+| :--- | :---: | :---: | :---: |
+| Yalnız OCR | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ |
+| Yalnız model | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ |
+| Çift okuyucu | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ | ⟦DOLDUR⟧ |
+
+⟦DOLDUR: Işık × açı ısı haritası şekli, McNemar p değerleri ve 10/15/20 cm'de okunan en küçük punto.⟧
+
+**Tablo 9.** Deney B: 1. prototipin tezgâh ölçümleri (ortalama ± standart sapma, n = 20)
+
+| Ölçü | Sonuç |
+| :--- | :--- |
+| Kütle / boyut | ⟦DOLDUR⟧ |
+| Okuma döngüsünde ortalama ve tepe akım | ⟦DOLDUR⟧ |
+| Tam dolu pille okuma sayısı ve süre | ⟦DOLDUR⟧ |
+| 30 dakika sonra kasa yüzey sıcaklığı | ⟦DOLDUR⟧ |
+| Tambur açılma süresi ve 30 cm'de ses düzeyi | ⟦DOLDUR⟧ |
+| Tuşa basıştan ilk sese kadar geçen süre | ⟦DOLDUR⟧ |
+
+⟦DOLDUR: Deney C, konfor maketi ve bilek fantomunda ölçülen basınç ile modelin karşılaştırma grafiği.⟧
+
+## Sonuç ve Tartışma
+
+**H1 desteklendi (hesaplamalı deney düzeyinde).** Hedefimiz yanlış değer riskini en az 100 kat azaltmak ve doğru değerlerin en az %90'ını söylemekti. Benzetilen hatalarda risk her denemeyi bağımsız sayan hesapla en az 3.671 kat, aynı etiket alanındaki denemelerin bağımlılığını hesaba katan tutucu küme hesabıyla en az ≈1.650 kat azaldı; doğru değerlerin %98,4'ü söylendi. Sonuç, hiç görülmemiş bir tohumla yeniden üretildi. Ancak bu sayıları tek başına sunmak yanıltıcı olur, çünkü iki okuyucu aynı bulanık rakamda birlikte yanılabilir. Nitekim sese ulaşan 10 hatanın tamamı bu türdendi. En kötü durumda risk azalması modelin hata oranına ve alana bağlıdır: literatürdeki %22,2–34,6'lık hata oranlarında nokta tahminiyle 21–141 kat (OCR hata oranının %95 üst sınırıyla 12–72 kat), model daha az hata yapıyorsa (%5) 5–21 kattır (3–11 kat). Model OCR'dan daha az hata yaparsa en kötü durumda kazanç kaybolur; bu yüzden en sağlam sonucumuz bir kat sayısı değil, mutlak üst sınırdır: en kötü durumda bile yanlış söyleme riski OCR'ın kendi hata oranını aşamaz. Doğru değerler için %90 hedefi her durumda karşılanırken, 100 kat hedefi en kötü durumda yalnız son kullanma tarihinde ve modelin hata oranı yüksekken karşılanmaktadır. Bu nedenle H1'in en kötü durumda kısmen desteklendiğini söylüyoruz. Literatürde bir asistanın takip yanıtlarının %22,2'sinin yanlış olduğu düşünülürse (Gonzalez Penuela vd., 2026), en kötü durumda bile 100 kritik okumada yaklaşık 22 yanlış yerine 0,2–1,1 yanlış beklenir. Çift okuyucunun bedeli, zor görüntülerde doğru değerlerin %3'ünün söylenmemesidir; tasarımımızda bu durumda kullanıcıya "tekrar okut" dendiği için bilgi kaybolmaz, yalnızca gecikir. Görüntülerin sentetik olması ve modelin hatalarının benzetilmesi en önemli sınırlılıktır; Deney A, modelin ve OCR'ın gerçek fotoğraflardaki hata oranlarını ölçerek bu sınırlılığı azaltmak için tasarlanmıştır. Duyarlılık analizimizin bir yararı, gerçek fotoğraflarda yalnızca OCR'ın hata oranını ölçmenin bile en kötü durum riskine üst sınır koymaya yetmesidir.
+
+**H2 desteklendi (hesaplamalı deney düzeyinde).** Kesik yazıda doğru yön oranı %96,2 ile (güven aralığının alt sınırı %95,4) %95 hedefini, tam kadrajda gereksiz ipucu oranı 0/600 (üst sınır %0,64) ile %5 hedefini karşıladı. Ancak "uzaklaş" senaryosu tek başına %89,0'da kaldı. Görüntülerin temiz bir zemin üzerine üretilmesi ve kullanıcının ipucuna göre bileğini doğru çevirip çevirmediğinin ölçülmemesi bu sonucun sınırlarıdır; ikincisi Deney D'de ölçülecektir. Literatürde görme engelli kullanıcıların sorunlu fotoğraflarında en sık kusurun uygunsuz kadraj olduğu bildirildiği için (Chiu vd., 2020), bu özellik doğrudan gerçek bir soruna yöneliktir. Çok küçük yazıda "yaklaş" önerisinin yalnız %13,8 doğru çıkması önemli bir olumsuz sonuçtur. Bunun nedeni, OCR'ın çok küçük yazıda hiç kelime kutusu üretmemesidir. Bu durumda sistem "yazı görünmedi, ürünü 25 cm'de tut" yönlendirmesine geri döner. İleride metin yüksekliğini kenar yoğunluğundan tahmin eden bir ölçüt ya da bir mesafe algılayıcı ile bu durum iyileştirilebilir.
+
+**H3 desteklendi (model düzeyinde).** Bedenlendirme, eşiğin altında kalan bilek biçimi sayısını 20/45'ten 45/45'e çıkardı. En kötü bilek biçimi (4,27 kPa) 32 mmHg sınırının hemen yanındadır; bu nedenle sonucu "sınırda geçti" olarak değerlendiriyoruz. Kavisli 2. kuşak gövdenin tepe basıncı, aynı amaçla tasarladığımız düz tabanlı ara sürümün yaklaşık üçte biridir. Model; doku sertliği, kayış gerginliği ve elips bilek kesiti varsayımlarına dayandığı için mutlak bir konfor kanıtı değildir. Deney C bilek fantomuyla bu karşılaştırmayı fiziksel olarak sınar. İnsan bileğindeki ölçüm ise izinler alındıktan sonra yapılacaktır.
+
+**Olumsuz sonuçlardan çıkardıklarımız.** Tek bölgeli mesafe algılayıcıyla engel uyarısının hedefi tutmaması, cihazın bastonun yerine geçemeyeceğini sayısal olarak göstermiştir. Bu yüzden engel uyarısını kapsam dışına aldık. Kamera tamburunun giyilebilir gövdede çakışma yaratması da bizi daha az hareketli parçalı bir tasarıma yönlendirmiştir. Bu iki örnek, testlerin tasarımı nasıl değiştirdiğini göstermektedir.
+
+**Rakiplerle karşılaştırma.** Ticari giyilebilir okuyucuların satış fiyatı 2.499–4.250 $'dır (Seiple vd., 2025). Prototipimizin parça maliyeti 3.737,93 TL'dir. Parça maliyeti satış fiyatı değildir; montaj, kalite kontrol, destek ve kâr eklenmelidir. Yine de aradaki fark, düşük gelirli kullanıcılar için erişilebilir bir çözümün mümkün olduğunu göstermektedir. Taradığımız ticari ürünlerin hiçbirinde kritik sayıların ikinci bir okuyucuyla doğrulandığına dair yayımlanmış bir bilgi bulamadık.
+
+**Sınırlılıklar.** (i) H1 ve H2 sentetik görüntülerle, H3 modelle sınanmıştır. (ii) Bulut modelinin hataları benzetilmiş, gerçek model bu deneylerde çağrılmamıştır. (iii) Kullanıcılarla görüşme ve kullanılabilirlik denemesi henüz yapılmamıştır. (iv) 2. kuşak giyilebilir gövde henüz elektronikle üretilmemiştir; pil ömrü hedefi ölçülmemiştir. (v) Bulut modeli kapalıyken ya da internet yokken kritik sayılar yalnızca OCR'dan gelir; bu modda tek okuyucu vardır ve sentetik veride yanlış değer çıkarma oranı %0,24–1,07'dir. Bu modda iki ardışık karenin uyuşmasını şart koşmak bir sonraki adımımızdır. (vi) Dozda doğrulama, OCR metninde geçen herhangi bir dozla yapılır. Birden çok doz içeren ambalajlar (ör. "875 mg / 125 mg") sentetik veride yoktu; bu durum Deney A'da gerçek ürünlerle sınanmalıdır.
+
+## Öneriler
+
+1. **Kullanıcı denemesi:** İzinler alındıktan sonra görme engelli bireylerle ihtiyaç analizi görüşmeleri yapılmalıdır. Ardından gözü bağlı gören gönüllülerle ve görme engelli yetişkinlerle "telefon, koçsuz bileklik, koçlu bileklik" koşulları dengeli sırayla karşılaştırılmalıdır. Ölçüler ilk denemede başarı, süre, kullanılabilirlik ölçeği ve iş yükü olmalıdır.
+2. **Titreşim sözlüğünün insanla sınanması:** Uyarıların oturarak ve yürürken tanınma oranları ölçülmeli, karışıklık matrisi çıkarılmalıdır.
+3. **Gerçek ortak hata oranı:** Çift okuyucunun en kötü durum riski gerçek fotoğraflarda ölçülen OCR hata oranına bağlıdır. Daha büyük ve çeşitli bir gerçek ürün setiyle ölçüm yapılmalıdır.
+4. **Giyilebilir sürüm:** 2. kuşak gövde elektronikle üretilmeli; pil ömrü, cilt sıcaklığı ve kayış oturuşu ölçülmelidir.
+5. **Benzer çalışmalar yapacaklara:** Bir yapay zekâ çıktısının doğruluğunu ölçerken geliştirme ve test verisini ayırmak ve iki okuyucunun hatalarının bağımsız olmayabileceğini en kötü durum analiziyle göstermek, sonuçları çok daha güvenilir kılar.
+
+## Kaynaklar
+
+Aile ve Sosyal Hizmetler Bakanlığı Engelli ve Yaşlı Hizmetleri Genel Müdürlüğü. (2023). *Engelli ve yaşlı istatistik bülteni: Ekim 2023*. https://www.aile.gov.tr/media/151724/eyhgm_istatistik_bulteni_ekim_23.pdf
+
+Aile ve Sosyal Hizmetler Bakanlığı. (2026, 12 Ocak). *Bakanımız Göktaş: "Kamuda 13 bin 385 görme engelli vatandaşımız istihdam edildi"*. https://aile.gov.tr/haberler/bakanimiz-goktas-kamuda-13-bin-385-gorme-engelli-vatandasimiz-istihdam-edildi/
+
+Anadolu Ajansı. (2022, 22 Haziran). *Lise öğrencileri görme engelliler için akıllı gözlük tasarladı*. https://www.aa.com.tr/tr/bilim-teknoloji/lise-ogrencileri-gorme-engelliler-icin-akilli-gozluk-tasarladi-/2619795
+
+Bharadwaj, A., Shaw, S. B., & Goldreich, D. (2019). Comparing tactile to auditory guidance for blind individuals. *Frontiers in Human Neuroscience, 13*, Article 443. https://doi.org/10.3389/fnhum.2019.00443
+
+Bhowmick, A., & Hazarika, S. M. (2017). An insight into assistive technology for the visually impaired and blind people: State-of-the-art and future trends. *Journal on Multimodal User Interfaces, 11*(2), 149–172. https://doi.org/10.1007/s12193-016-0235-6
+
+Chiu, T.-Y., Zhao, Y., & Gurari, D. (2020). Assessing image quality issues for real-world problems. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition* (pp. 3643–3653). IEEE. https://doi.org/10.1109/CVPR42600.2020.00370
+
+Dakopoulos, D., & Bourbakis, N. G. (2010). Wearable obstacle avoidance electronic travel aids for blind: A survey. *IEEE Transactions on Systems, Man, and Cybernetics, Part C (Applications and Reviews), 40*(1), 25–35. https://doi.org/10.1109/TSMCC.2009.2021255
+
+Doğan, A., & Durmaz, N. (2024). Görme engelli bireylerin ilaç kullanımında karşılaştıkları sorunların değerlendirilmesi. *İstanbul Gelişim Üniversitesi Sağlık Bilimleri Dergisi*, (24), 1200–1212. https://doi.org/10.38079/igusabder.1437312
+
+Flores, G., Kurniawan, S., Manduchi, R., Martinson, E., Morales, L. M., & Sisbot, E. A. (2015). Vibrotactile guidance for wayfinding of blind walkers. *IEEE Transactions on Haptics, 8*(3), 306–317. https://doi.org/10.1109/TOH.2015.2409980
+
+GBD 2019 Blindness and Vision Impairment Collaborators, & Vision Loss Expert Group of the Global Burden of Disease Study. (2021). Trends in prevalence of blindness and distance and near vision impairment over 30 years: An analysis for the Global Burden of Disease Study. *The Lancet Global Health, 9*(2), e130–e143. https://doi.org/10.1016/S2214-109X(20)30425-3
+
+Gonzalez Penuela, R. E., Jung, C., Lin, S. Y., Hu, R., & Azenkot, S. (2026). How multimodal large language models support access to visual information: A diary study with blind and low vision people. In *Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems* (pp. 1–24). Association for Computing Machinery. https://doi.org/10.1145/3772318.3793266
+
+Gurari, D., Li, Q., Stangl, A. J., Guo, A., Lin, C., Grauman, K., Luo, J., & Bigham, J. P. (2018). VizWiz Grand Challenge: Answering visual questions from blind people. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition* (pp. 3608–3617). IEEE. https://doi.org/10.1109/CVPR.2018.00380
+
+Hong, J., Pradhan, A., Froehlich, J. E., & Findlater, L. (2017). Evaluating wrist-based haptic feedback for non-visual target finding and path tracing on a 2D surface. In *Proceedings of the 19th International ACM SIGACCESS Conference on Computers and Accessibility* (pp. 210–219). ACM. https://doi.org/10.1145/3132525.3132538
+
+Jayant, C., Ji, H., White, S., & Bigham, J. P. (2011). Supporting blind photography. In *Proceedings of the 13th International ACM SIGACCESS Conference on Computers and Accessibility* (pp. 203–210). ACM. https://doi.org/10.1145/2049536.2049573
+
+Jones, L. A., & Sarter, N. B. (2008). Tactile displays: Guidance for their design and application. *Human Factors, 50*(1), 90–111. https://doi.org/10.1518/001872008X250638
+
+Kruger, E. A., Pires, M., Ngann, Y., Sterling, M., & Rubayi, S. (2013). Comprehensive management of pressure ulcers in spinal cord injury: Current concepts and future trends. *The Journal of Spinal Cord Medicine, 36*(6), 572–585. https://doi.org/10.1179/2045772313Y.0000000093
+
+Lee, S. C., & Starner, T. (2010). BuzzWear: Alert perception in wearable tactile displays on the wrist. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 433–442). ACM. https://doi.org/10.1145/1753326.1753392
+
+Liu, Y., Li, Z., Huang, M., Yang, B., Yu, W., Li, C., Yin, X.-C., Liu, C.-L., Jin, L., & Bai, X. (2024). OCRBench: On the hidden mystery of OCR in large multimodal models. *Science China Information Sciences, 67*(12), Article 220102. https://doi.org/10.1007/s11432-024-4235-6
+
+McCann, R. M., Jackson, A. J., Stevenson, M., Dempster, M., McElnay, J. C., & Cupples, M. E. (2012). Help needed in medication self-management for people with visual impairment: Case–control study. *British Journal of General Practice, 62*(601), e530–e537. https://doi.org/10.3399/bjgp12X653570
+
+Millî Eğitim Bakanlığı. (2025, 8 Ocak). *Liselilerin geliştirdiği yazılım görme engellilerin "gören gözü" olacak*. https://www.meb.gov.tr/liselilerin-gelistirdigi-yazilim-gorme-engellilerin-goren-gozu-olacak/duyuru/35984/tr
+
+Phillips, B., & Zhao, H. (1993). Predictors of assistive technology abandonment. *Assistive Technology, 5*(1), 36–45. https://doi.org/10.1080/10400435.1993.10132205
+
+Seiple, W., van der Aa, H. P. A., Garcia-Piña, F., Greco, I., Roberts, C., & van Nispen, R. (2025). Performance on activities of daily living and user experience when using artificial intelligence by individuals with vision impairment. *Translational Vision Science & Technology, 14*(1), Article 3. https://doi.org/10.1167/tvst.14.1.3
+
+Shilkrot, R., Huber, J., Ee, W. M., Maes, P., & Nanayakkara, S. C. (2015). FingerReader: A wearable device to explore printed text on the go. In *Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems* (pp. 2363–2372). ACM. https://doi.org/10.1145/2702123.2702421
+
+Türkiye İlaç ve Tıbbi Cihaz Kurumu. (2024). *Beşeri tıbbi ürünlerin ambalaj bilgileri ve kullanma talimatına ilişkin kılavuz* (İRD-KLVZ-07, Rev. 11). https://titck.gov.tr/storage/Archive/2024/legislation/AMBALAJKILAVUZU260220241_e5082e63-49bc-4f58-836c-99fc87cc6e0e.pdf
+
+Ünal, E., & Yüce, H. (2017). Görme engelli bireyler için mobil uyarı ve yönlendirme sisteminin geliştirilmesi. *Marmara Fen Bilimleri Dergisi, 29*(3), 102–110. https://doi.org/10.7240/marufbd.298380
+
+Xie, J., Yu, R., Zhang, H., Billah, S. M., Lee, S., & Carroll, J. M. (2025). Beyond visual perception: Insights from smartphone interaction of visually impaired users with large multimodal models. In *Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems* (pp. 1–17). ACM. https://doi.org/10.1145/3706598.3714210
+
+Yalçınkaya, M. A., Işık, M., Kaşçıoğlu, E., & Kaya, H. N. (2024). Görme engelli bireylerin günlük yaşamda karşılaştıkları zorluklara yenilikçi bir çözüm: Derin öğrenme tabanlı akıllı asistan tasarımı ve geliştirilmesi. *Dicle Üniversitesi Mühendislik Fakültesi Mühendislik Dergisi, 15*(3), 595–606. https://doi.org/10.24012/dumf.1472285
+
+Yoo, K. (2025). *System and method for haptic navigation* (U.S. Patent No. 12,203,770 B1). U.S. Patent and Trademark Office. https://patents.google.com/patent/US12203770B1/en
+
+## Ekler
+
+Raporun 20 sayfa sınırını aşmamak için aşağıdaki belgeler başvuru sistemindeki EK BELGELER bölümüne tek bir PDF olarak yüklenmiştir:
+
+- **Ek 1.** 1. prototipin malzeme listesi (kalem, adet, fiyat, tarih).
+- **Ek 2.** 1. prototip kasasının montaj rehberi ve dilimleme özeti.
+- **Ek 3.** Hesaplamalı deneylerin ham sonuç tabloları (tohum bazında) ve ölçüm yöntemi ayrıntısı.
+- **Ek 4.** Deney A, B ve C ham veri tabloları.
+- **Ek 5.** Konfor modeli varsayımları ve 45 bilek sonuç tablosu.
+- **Ek 6.** Kullanıcı görüşmesi formu, gönüllü katılım ve veli onam formu şablonları; alınan izin belgeleri (varsa).
+- **Ek 7.** Proje günlüğünden seçilmiş tasarım kararları.

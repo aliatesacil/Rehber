@@ -1,0 +1,416 @@
+{
+  "version": "mech-v83-normal-ergo",
+  "ok": true,
+  "envelope_mm": {
+    "body_x_across_wrist": 41.0,
+    "body_y_along_forearm": 47.0,
+    "body_z_height": 9.85,
+    "lug_to_lug_x": 45.8,
+    "wall_min": 1.25,
+    "iso24503_tactile_mark_height": 0.6,
+    "ppg_wrist_center_offset": 0.0,
+    "privacy_park_deg": -110,
+    "charge_interface": "3-pin symmetric reversible (GND / +5V / GND) + passive 430-SS pull discs + one-hand funnel dock",
+    "mic_array": "Dual 69 dBA IP67 MEMS (MK1+MK2, 37.3 mm beamforming baseline) + sealed silicone boots + top wind-chamfered ePTFE ports"
+  },
+  "parts": {
+    "base": {
+      "tag": "base",
+      "empty": false,
+      "volume_mm3": 2030.71565,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          -0.6
+        ],
+        [
+          41.0,
+          47.0,
+          3.05
+        ]
+      ],
+      "extents_mm": [
+        41.0,
+        47.0,
+        3.65
+      ],
+      "center_mass_mm": [
+        20.349,
+        24.1,
+        0.754
+      ],
+      "ok": true
+    },
+    "top": {
+      "tag": "top",
+      "empty": false,
+      "volume_mm3": 3184.76875,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -2.75,
+          0.0,
+          0.85
+        ],
+        [
+          43.75,
+          47.0,
+          11.95
+        ]
+      ],
+      "extents_mm": [
+        46.5,
+        47.0,
+        11.1
+      ],
+      "center_mass_mm": [
+        20.162,
+        24.171,
+        7.142
+      ],
+      "ok": true
+    },
+    "drum": {
+      "tag": "drum",
+      "empty": false,
+      "volume_mm3": 221.34535,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          10.0,
+          36.3,
+          3.0
+        ],
+        [
+          28.4,
+          44.9,
+          11.6
+        ]
+      ],
+      "extents_mm": [
+        18.4,
+        8.6,
+        8.6
+      ],
+      "center_mass_mm": [
+        19.807,
+        40.6,
+        7.004
+      ],
+      "ok": true
+    },
+    "dock": {
+      "tag": "dock",
+      "empty": false,
+      "volume_mm3": 39841.61729,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          -7.5,
+          -7.5,
+          -13.0
+        ],
+        [
+          48.5,
+          55.5,
+          11.3
+        ]
+      ],
+      "extents_mm": [
+        56.0,
+        63.0,
+        24.3
+      ],
+      "center_mass_mm": [
+        20.5,
+        25.192,
+        -5.006
+      ],
+      "ok": true
+    },
+    "puck": {
+      "tag": "puck",
+      "empty": false,
+      "volume_mm3": 979.16996,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          6.5,
+          1.5,
+          -6.65
+        ],
+        [
+          34.5,
+          8.9,
+          -0.15
+        ]
+      ],
+      "extents_mm": [
+        28.0,
+        7.4,
+        6.5
+      ],
+      "center_mass_mm": [
+        20.253,
+        5.172,
+        -3.4
+      ],
+      "ok": true
+    }
+  },
+  "probes": [
+    {
+      "probe": 1,
+      "scope": "watch",
+      "label": "Swelled battery (+10% Z, +0.5 mm PORON) vs base, top, PCB, MAX30101, speaker",
+      "tag": "probe_1",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "scope": "watch",
+      "label": "0.8 mm 6L main PCB vs base, top, battery, MAX30101, speaker",
+      "tag": "probe_2",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "scope": "watch",
+      "label": "Thermally separated host ICs (U1/U2/U3/U6/U7/J4/AE1/LRA) vs base, top, battery, speaker, stepper",
+      "tag": "probe_3",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 4,
+      "scope": "watch",
+      "label": "Centered MAX30101 module vs base, top, battery, PCB, PPG window",
+      "tag": "probe_4",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 5,
+      "scope": "watch",
+      "label": "Real 12.0 x 5.5 x 3.0 mm LS1 speaker vs base, top, battery, PCB",
+      "tag": "probe_5",
+      "empty": false,
+      "volume_mm3": 0.0,
+      "watertight": false,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 2,
+      "bounds_mm": [
+        [
+          1.8,
+          6.8,
+          5.4
+        ],
+        [
+          7.3,
+          18.8,
+          8.4
+        ]
+      ],
+      "extents_mm": [
+        5.5,
+        12.0,
+        3.0
+      ],
+      "center_mass_mm": null,
+      "ok": true
+    },
+    {
+      "probe": 6,
+      "scope": "watch",
+      "label": "Flat-window drum at -110/-45/0/+45 deg vs base, top, PCB, host ICs",
+      "tag": "probe_6",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 7,
+      "scope": "watch",
+      "label": "6.0 x 6.0 x 4.4 mm CCM + illumination LED inside drum",
+      "tag": "probe_7",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 8,
+      "scope": "watch",
+      "label": "IP67 keypad membrane (>= 1.5 mm land) vs base, top, battery",
+      "tag": "probe_8",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 9,
+      "scope": "watch",
+      "label": "Base plate vs top shell (0.20 mm PSA seam clearance)",
+      "tag": "probe_9",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 10,
+      "scope": "watch",
+      "label": "Camera FOV above case at -110 deg privacy park (must be 0.000)",
+      "tag": "probe_10",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 11,
+      "scope": "watch",
+      "label": "Speaker seal duct overhang past LS1 footprint (must be 0.000)",
+      "tag": "probe_11",
+      "empty": false,
+      "volume_mm3": 0.0,
+      "watertight": false,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 1,
+      "bounds_mm": [
+        [
+          1.8,
+          6.8,
+          8.4
+        ],
+        [
+          7.3,
+          18.8,
+          9.0
+        ]
+      ],
+      "extents_mm": [
+        5.5,
+        12.0,
+        0.6
+      ],
+      "center_mass_mm": null,
+      "ok": true
+    },
+    {
+      "probe": 12,
+      "scope": "watch",
+      "label": "Passive 430-SS magnetic pull discs vs base, top, battery, PCB, MAX30101, speaker",
+      "tag": "probe_12",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 13,
+      "scope": "watch",
+      "label": "Dual IP67 MEMS beamforming mics (MK1+MK2) + sealed silicone acoustic boots vs shell, PCB, ICs, battery, speaker, keypad, drum",
+      "tag": "probe_13",
+      "empty": false,
+      "volume_mm3": 0.0,
+      "watertight": true,
+      "bodies": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "bounds_mm": [
+        [
+          2.6,
+          20.05,
+          3.05
+        ],
+        [
+          38.3,
+          40.15,
+          3.05
+        ]
+      ],
+      "extents_mm": [
+        35.7,
+        20.1,
+        0.0
+      ],
+      "center_mass_mm": null,
+      "ok": true
+    },
+    {
+      "probe": 1,
+      "scope": "dock",
+      "label": "Seated v83 wristband (at -110 deg park) vs one-hand funnel charge dock",
+      "tag": "dock_probe_1",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 2,
+      "scope": "dock",
+      "label": "3-pin symmetric pogo bores vs twin N52 magnet pockets inside dock",
+      "tag": "dock_probe_2",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "probe": 3,
+      "scope": "dock",
+      "label": "Seated v83 wristband vs reversible magnetic travel puck",
+      "tag": "dock_probe_3",
+      "empty": true,
+      "volume_mm3": 0.0,
+      "ok": true
+    }
+  ],
+  "renders": {
+    "iso.png": true,
+    "bottom_privacy.png": true,
+    "cutaway.png": true,
+    "dock_iso.png": true,
+    "dock_seated.png": true,
+    "dock_cutaway.png": true
+  },
+  "mass_and_cog_estimate": {
+    "body_mass_g": 19.95,
+    "geometric_center_mm": [
+      20.5,
+      23.5,
+      4.925
+    ],
+    "cog_mm": [
+      20.32,
+      23.72,
+      5.14
+    ],
+    "offset_mm": [
+      -0.18,
+      0.22,
+      0.21
+    ]
+  }
+}

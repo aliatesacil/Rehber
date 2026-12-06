@@ -24,13 +24,13 @@ Kaynak: `hardware/`
 
 ## 2. Mekanik sürümleri
 
-Kaynak: `mechanical/` — 71 sürüm klasörü.
+Kaynak: `mechanical/` — 72 sürüm klasörü.
 
 | Dönem | Sürümler | Durum |
 |---|---|---|
 | Erken gövde | v04–v11 | Tarihsel |
 | Servo / hareketli kamera / FPC | v12–v53 | Tarihsel; karar kayıtları |
-| Kavram / normal hedef | v58, v59, v61, v64, v66 | v64/v66 normal hat; açık hatalar var |
+| Kavram / normal hedef | v58, v59, v61, v64, v66, v83, v84 | `v84-hissedilmez` güncel normal hedef (bileğe oturan eğik gövde); `v83-normal-ergo` motorlu tamburlu önceki hedef; v64/v66 açık hatalı geçmiş |
 | ESP32-CAM PoC | v68–v82 | v82 güncel PoC |
 
 - Mekanik sürüm numarası donanım sürümüyle eşit değildir.
@@ -44,7 +44,8 @@ Kaynak: `firmware/`
 
 | Grup | Klasör | Hedefler | Durum |
 |---|---|---|---|
-| ESP32-S3 | `firmware/esp32/` | `RehberV10`, `RehberV11*`, `RehberKamera`, `RehberSerialBridge`, `RehberCameraBridge` | PoC ve gelişmiş hat |
+| ESP32-S3 | `firmware/esp32/` | `RehberV10`, `RehberV11*`, `RehberKamera`, `RehberSerialBridge`, `RehberCameraBridge` | Gelişmiş hat |
+| ESP32-CAM (PoC) | `firmware/esp32/RehberPoc/` | `RehberPoc` (`esp32:esp32:esp32cam`, çekirdek 3.3.2) | 5 Aralık 2026'da ilk cihaz yazılımı; derleniyor, donanımda denenmedi |
 | nRF52840 | `firmware/nrf52/` | `RehberBileklik`, `RehberBileklikV03` | v0.1–v0.3 tarihsel |
 | nRF9151 | `firmware/nrf91/` | `RehberNrf91`, `RehberNrf91Cell`, `RehberNrf91Nav` | Modem/GNSS hedefleri |
 | STM32U575 | `firmware/stm32u575/` | 28 adet `RehberU575*` hedefi | Kart/bring-up deneyleri |
@@ -81,6 +82,7 @@ Mevcut sürüm klasörlerinin adları tarihsel kimlik olarak korunur.
 ## 7. Güncel özet
 
 - **PoC:** mekanik v82, ESP32-CAM, Android 0.4/0.5.
-- **Normal hedef:** mekanik v64/v66, 47 × 41 × 9,85 mm; üretim öncesi açık hatalar var.
+- **Normal hedef:** mekanik `v84-hissedilmez`: bileğe oturan eğik gövde, 35 mm önkol boyu, ortada 9,5 mm, 16,1–17,3 g. Alt yüz 5 yetişkin bedeninde (XS–XL, R 33–54 mm) ve 2 çocuk bedeninde (3XS R 27, XXS R 29,5 mm; 5 Aralık 2026) ve beden tarağıyla seçiliyor. Sabit kamera + dokunsal mahremiyet kapağı, yaylı PPG adası, "bilek kolu" şarj beşiği. Her beden (7/7) 8/8 parça ve 21/21 sıfır çakışma probu geçti. `v83-normal-ergo` motorlu tamburlu önceki hedef (step motor kabuğu aşıyor); v64/v66 tarihsel referans.
 - **Gelişmiş hat:** donanım v0.11 fit, v0.10 araştırma; firmware STM32U575/nRF9151.
+- **Yapay zekâ:** OCR servisinde rızayla açık uçlu görüntü sorusu (`/v1/describe`, `claude-opus-5-5`, Anthropic SDK 1.17.0); gerçek API ile denenmedi.
 - **Fiziksel doğrulama:** yapılmadı.

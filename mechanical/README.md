@@ -1,6 +1,6 @@
 # Mekanik sürümler
 
-Bu klasördeki 71 sürüm klasörü dönem ve durum bilgisiyle listelenmiştir. Sürüm klasörleri tarihsel kimlik olarak yerinde tutulur; yeni çalışma yeni bir sürüm klasörü açar.
+Bu klasördeki 73 sürüm klasörü dönem ve durum bilgisiyle listelenmiştir. Sürüm klasörleri tarihsel kimlik olarak yerinde tutulur; yeni çalışma yeni bir sürüm klasörü açar.
 
 ## Erken gövde (v04–v11)
 
@@ -71,19 +71,21 @@ Servo/kamera taşıyıcı, esnek devre ve sıkışma denemeleri.
 | [v52-buttons-vents](v52-buttons-vents/) | tarihsel | — |
 | [v53-large-keys](v53-large-keys/) | tarihsel | [README](v53-large-keys/README.md) |
 
-## Kavram ve normal hedef (v58–v66)
+## Kavram ve normal hedef (v58–v66, v83–v84)
 
-Tambur kamera, izole sürüş ve normal 47 × 41 × 9,85 mm hedefi.
+Tambur kamera, izole sürüş, normal 47 × 41 × 9,85 mm hedefi ve bileğe oturan eğik v84.
 
-5 klasör.
+7 klasör.
 
 | Sürüm | Durum | README |
 |---|---|---|
 | [v58-drum-camera](v58-drum-camera/) | tarihsel | [README](v58-drum-camera/README.md) |
 | [v59-corner-camera](v59-corner-camera/) | tarihsel | [README](v59-corner-camera/README.md) |
 | [v61-isolated-drive](v61-isolated-drive/) | normal/geçmiş | [README](v61-isolated-drive/README.md) |
-| [v64-esp32-host](v64-esp32-host/) | normal hedef | [README](v64-esp32-host/README.md) |
-| [v66-ucuz-yapim](v66-ucuz-yapim/) | normal hedef | [README](v66-ucuz-yapim/README.md) |
+| [v64-esp32-host](v64-esp32-host/) | normal hedef (açık hatalı) | [README](v64-esp32-host/README.md) |
+| [v66-ucuz-yapim](v66-ucuz-yapim/) | normal hedef (açık hatalı) | [README](v66-ucuz-yapim/README.md) |
+| [v83-normal-ergo](v83-normal-ergo/) | ergonomik normal hedef (düz taban; step motor kabuğu aşıyor) | [README](v83-normal-ergo/README.md) |
+| [v84-hissedilmez](v84-hissedilmez/) | güncel normal hedef: bileğe oturan eğik gövde, 35 mm, 7 alt yüz bedeni (2 çocuk + 5 yetişkin) + beden tarağı | [README](v84-hissedilmez/README.md) |
 
 ## ESP32-CAM PoC hattı (v68–v82)
 

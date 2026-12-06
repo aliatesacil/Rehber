@@ -7,6 +7,7 @@ Bu klasör, ürün hattına göre gruplanmış firmware kaynaklarını tutar. Or
 | Klasör | MCU / ortam | Ana hedefler | Durum |
 |---|---|---|---|
 | `esp32/` | ESP32-S3, Arduino | `RehberV10`, `RehberV11*`, `RehberKamera`, `RehberSerialBridge`, `RehberCameraBridge` | PoC ve gelişmiş hat hedefleri |
+| `esp32/RehberPoc/` | ESP32 (AI-Thinker ESP32-CAM), Arduino core 3.3.2 | `RehberPoc` | v82 PoC cihaz yazılımı; derleniyor, donanımda denenmedi |
 | `nrf52/` | nRF52840, Arduino | `RehberBileklik`, `RehberBileklikV03` | v0.1–v0.3 tarihsel hat |
 | `nrf91/` | nRF9151, Zephyr | `RehberNrf91`, `RehberNrf91Cell`, `RehberNrf91Nav` | Modem/GNSS hedefleri |
 | `stm32u575/` | STM32U575, ARM GCC | 28 adet `RehberU575*` hedefi | Kart/bring-up deneyleri |
@@ -14,13 +15,14 @@ Bu klasör, ürün hattına göre gruplanmış firmware kaynaklarını tutar. Or
 | `haptics/` | Ortak C++ | ERM tonları ve tek motor | Ortak kütüphane |
 | `mechanics/` | Ortak C++ | Kapak hareketi, servo/kamera mekaniği | Ortak kütüphane |
 | `protocol/` | Ortak C++ | Kamera, nRF, rota ve çekim protokolleri | Ortak kütüphane |
-| `sensors/` | Ortak C++ | TMAG3001, slider kalibrasyonu | Ortak kütüphane |
+| `sensors/` | Ortak C++ | TMAG3001, slider kalibrasyonu, ToF engel uyarısı (`ObstacleRanger.h`) | Ortak kütüphane |
 | `system/` | Ortak C++ | Yük hakemi | Ortak kütüphane |
-| `poc/` | PoC başlıkları | ESP32-CAM, tuş merdiveni, servo tambur | v68–v82 PoC |
+| `poc/` | PoC başlıkları | ESP32-CAM, tuş merdiveni ve READ+STOP akoru, servo tambur, GPS saati, PoC yürütücüsü (`PocRuntime.h`) | v68–v82 PoC |
 
 ## Derleme
 
 - ESP32-S3 v10: `bash scripts/hardware/build_v10_firmware.sh`
+- ESP32-CAM PoC: `.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam firmware/esp32/RehberPoc` (çekirdek: `.tools/arduino-cli core install esp32:esp32@3.3.2 --config-file .tools/esp32.yaml`; veri klasörü `/tmp` altında, yeniden başlatmada silinir)
 - ESP32 V11 ailesi: ilgili `scripts/build_v11_*.py` veya `scripts/check_v11_*.py`
 - nRF91: Zephyr/CMake; `nrf91/<hedef>/CMakeLists.txt` ve `prj.conf`
 - nRF52: Arduino CLI, `Seeeduino:nrf52:xiaonRF52840`

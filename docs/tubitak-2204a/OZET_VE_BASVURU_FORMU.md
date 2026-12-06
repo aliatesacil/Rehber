@@ -1,60 +1,54 @@
-# YBS Başvuru Formu ve Özet Kopyalama Kılavuzu
+# REHBER — TYBS Başvuru Alanları (kopyala-yapıştır)
 
-Bu dosya, TÜBİTAK 2204-A Yönetim Bilgi Sistemi (YBS) çevrimiçi başvuru ekranlarındaki alanlara doğrudan yapıştırılmak üzere [PROJE_RAPORU.md](./PROJE_RAPORU.md) ile **birebir uyumlu** hazırlanmış metinleri içerir.
+Bu sayfadaki metinler TÜBİTAK Yönetim Bilgi Sistemi (TYBS) başvuru ekranına girilir. **Özet, rapordaki Özet ile birebir aynı olmalıdır.** Rapor değişirse bu sayfayı da güncelleyin.
 
-> **Uyarı:** YBS başvuru formundaki Proje Adı, Özet, Abstract ve Anahtar Kelimeler alanları; yüklenen PDF raporundaki başlık, Özet, Abstract ve Anahtar Kelimeler ile birebir aynı olmalıdır.
-
----
-
-## 1. YBS Kimlik ve Alan Seçimi
-
-| YBS Alanı | Girilecek Değer |
-| :--- | :--- |
-| **Proje Adı** *(13 kelime; sınır: ≤ 15 kelime)* | `REHBER: Görme Engelli Bireyler İçin Çok Modlu Giyilebilir Metin Okuma ve Navigasyon Bilekliği` |
-| **Ana Alan** | `Teknolojik Tasarım` |
-| **Tematik Alan** | `Erişilebilir Yaşam Teknolojileri` |
-| **İkincil Uyumlu Tematik Alan (Opsiyonel Bilgi)** | `Giyilebilir Teknolojiler` (Yalnızca tek tematik alan seçimi istenen ekranda **Erişilebilir Yaşam Teknolojileri** seçilmelidir.) |
-
-### Alan Seçimi Gerekçesi
-- **Teknolojik Tasarım (Ana Alan):** Proje; donanım bileşen optimizasyonu (CP-SAT), 3B mekanik kasa/kamera tamburu tasarımı, çok katmanlı gömülü yazılım (`STM32U575`, `ESP32-S3`, `nRF9151`), mobil Android yazılımı ve bulut/yerel OCR sesli okuma servisini tek bir mühendislik ürününde birleştiren çok boyutlu teknolojik tasarım çalışmasıdır.
-- **Erişilebilir Yaşam Teknolojileri (Tematik Alan):** Hedef kitle doğrudan görme engelli bireyler olup, bağımsız hareketlilik, basılı metinlere erişim ve tek/iki tuşla ergonomik kontrol sunmaktadır.
+Son başvuru **4 Ocak 2027, saat 17:30**'dur. Biz 3 Ocak'ta yükleyeceğiz. Başvuru, kapanıştan sonraki 3 iş günü içinde geri çekilebilir.
 
 ---
 
-## 2. ÖZET *(205 kelime — Sınır: 150–250 kelime)*
+## 1. Proje kimliği
 
-Görme engelli bireylerin bağımsız hareketliliği ve basılı metinlere erişimi, gündelik yaşamda en kritik engeller arasında yer almaktadır. Mevcut yardımcı teknolojiler yüksek maliyetleri, elleri meşgul eden tasarımları veya akıllı telefona bağımlı mimarileri nedeniyle yaygın erişilebilirlik sağlayamamaktadır. Bu projenin amacı, görme engelli bireyler için sesli metin okuma, dokunsal yönlendirme ve temel hareket-nabız izleme işlevlerini tek bir bileklikte birleştiren çok modlu, düşük maliyetli ve modüler bir giyilebilir sistem olan REHBER mimarisini tasarlamak, çok katmanlı hata testleriyle iyileştirmek ve yazılım-mekanik doğrulamasını gerçekleştirmektir. Yöntem olarak, kısıt programlama tabanlı bileşen optimizasyonu, dinamik titreşim ve dokunsal motor simülasyonu, bilgisayar destekli mekanik tasarım, çok katmanlı gömülü yazılım geliştirme, iki turlu hata giderme ve otomatik bellek güvenliği testleri uygulanmıştır. Sayısal bulgularda, CP-SAT optimizasyonu ile KDV dahil 12.247 TL bütçede 522 puanlık hedef mimari elde edilmiş, kamera tambur titreşimi algı eşiğinin 16,6 dB altında ve 0,443 s tarama süresinde kalmıştır. Kanıt prototipi v82 için KDV dahil 3.976,05 TL cihaz maliyeti ve 9 ana parça ile 51 g PETG baskı planı oluşturulmuş; 208 C/C++ gömülü test/eş ikilisi, 47 Android birim testi, 23 servis-rota Python testi ve 11 kapalı manifold STL geometrisi doğrulanmıştır. Sonuç olarak REHBER, ikinci tur hata düzeltmeleriyle güçlendirilmiş yazılım, protokol ve mekanik bir temel sunmakta; sonraki aşamada PCB tamamlama ve izinli fiziksel testler hedeflenmektedir.
+| Alan | Girilecek değer |
+|---|---|
+| **Proje Ana Alanı** | Teknolojik Tasarım |
+| **Proje Tematik Alanı** | Erişilebilir Yaşam Teknolojileri |
+| **Proje Adı** (TYBS'ye BÜYÜK HARFLE; başvurudan sonra **değiştirilemez**) | REHBER: GÖRME ENGELLİ BİREYLER İÇİN KRİTİK BİLGİYİ DOĞRULAYARAK OKUYAN GİYİLEBİLİR BİLEKLİK |
+| Kelime sayısı | 11 (sınır 15) |
 
-### Anahtar Kelimeler *(Tam 5 adet)*
-`Görme engelli erişilebilirliği, giyilebilir yardımcı teknoloji, dokunsal navigasyon, optik karakter tanıma, gömülü sistem doğrulaması`
+**Alan gerekçesi.** Projenin nihai amacı görme engelli bireylerin günlük yaşamını kolaylaştıran giyilebilir bir cihazdır. Yazılım bileşenleri bu amaca hizmet ettiği için ana alan *Yazılım* değil *Teknolojik Tasarım*'dır. Rehber, tematik alan *Erişilebilir Yaşam Teknolojileri* için görme engelliler için teknolojileri açıkça örnek verir. Alan seçimi başvuru kapanınca değiştirilemez.
 
----
+## 2. Özet (TYBS özet alanı; formül yazılamaz; 150–250 kelime)
 
-## 3. ABSTRACT *(206 kelime — Sınır: 150–250 kelime)*
+> Görme engelli bireyler ilaç kutusundaki doz ve son kullanma tarihi gibi kritik bilgileri okumak için çoğunlukla başkasına ya da telefona ihtiyaç duyar. Telefon bir eli meşgul eder; yapay zekâ asistanları ise sayıları yanlış okuyup emin bir sesle söyleyebilir. Bu projenin amacı, bileğe takılan düşük maliyetli bir kamerayla kritik bilgiyi elleri serbest bırakarak ve yanlış bilgi söylemeden okuyan REHBER bilekliğini tasarlamak ve sınamaktır. Mühendislik tasarım sürecini izledik: gereksinimleri belirledik, dört alternatifi karar matrisiyle karşılaştırdık, hazır modüllerle bir prototip ve bilek eğriliğine göre bedenlenen giyilebilir bir gövde tasarladık. Üç yenilik geliştirdik: iki bağımsız okuyucu aynı değeri okumadıkça kritik sayıyı söylemeyen çift okuyucu, yazının kesildiği yönü söyleyen kadraj koçu ve tek motorla ayırt edilebilen titreşim sözlüğü. Gerçek bir yazı tanıma motoruyla ve daha önce kullanılmamış sentetik etiket görüntüleriyle yaptığımız ölçümde 67.500 benzetilmiş yanlış okumanın yalnız 10'u kullanıcıya ulaştı; doğru değerlerin %98,4'ü söylenmeye devam etti. İki okuyucunun aynı hatayı yaptığı en kötü durumda bile bu risk, yazı tanıma motorunun kendi hata oranıyla (%0,24–1,07) sınırlı kalmaktadır. Kadraj koçu kesik yazıda %96,2 doğru yön verdi ve tam kadrajlı 600 görüntünün hiçbirinde gereksiz uyarı vermedi. Konfor modelinde bedenlendirme, basıncı eşiğin altında tutulan bilek sayısını 20/45'ten 45/45'e çıkardı. ⟦DOLDUR: Deney A ve B'nin tek cümlelik sonucu.⟧ Sonuç olarak REHBER, kritik bilgiyi telefonsuz ve doğrulayarak okumanın düşük maliyetle mümkün olduğunu göstermektedir.
 
-Independent mobility and access to printed text remain among the most critical daily barriers for individuals with visual impairments. Existing assistive technologies fail to achieve widespread accessibility due to high costs, hand-occupying designs, or smartphone-dependent architectures. This project aims to design, refine through multilayer defect audits, and perform software and mechanical verification of REHBER, a multimodal, low-cost, modular wearable wristband integrating audible text reading, haptic navigation guidance, and basic motion and pulse monitoring for visually impaired users. As methodology, constraint-programming-based component optimization, dynamic vibration and haptic actuator simulation, computer-aided mechanical design, multilayer embedded software engineering, two-round defect remediation, and automated memory-safety testing were applied. Quantitative findings show that CP-SAT optimization yielded a 522-point target architecture within a 12,247 TRY VAT-inclusive budget, while camera-drum vibration remained 16.6 dB below the human perception threshold with a 0.443 s sweep duration. For the v82 proof-of-concept prototype, a 3,976.05 TRY VAT-inclusive device budget and a 9-primary-part, 51 g PETG print plan were established; 208 C/C++ embedded test and peer binaries, 47 Android unit tests, 23 Python service and route tests, and 11 watertight manifold STL geometries passed verification. Consequently, REHBER provides a software, protocol, and mechanical foundation hardened through second-round fixes, with PCB completion and approved physical testing targeted next.
+Şu anki uzunluk: 204 kelime (yer tutucu hariç). Deney cümlesi en fazla 40 kelime olabilir. Uzunluğu `python3 scripts/tubitak/rapor_denetle.py` ile denetleyin.
 
-### Keywords *(Tam 5 adet)*
-`Visual impairment accessibility, wearable assistive technology, haptic navigation, optical character recognition, embedded system verification`
+Deney cümlesi için örnek kalıp (sayılar ölçülünce yazılır): *"Prototiple 30 gerçek üründen çekilen 270 fotoğrafta çift okuyucu yanlış kritik değeri ⟦a⟧/⟦n⟧ oranında söyledi; prototip ⟦m⟧ g ağırlığında ve tam pille ⟦k⟧ okuma yaptı."*
 
----
+## 3. Anahtar kelimeler (en çok 5)
 
-## 4. YBS "Proje Amacı" ve "Giriş" Kutuları İçin Kısa Metinler
+görme engelli; giyilebilir teknoloji; optik karakter tanıma; dokunsal geri bildirim; yapay zekâ güvenliği
 
-### Proje Amacı *(YBS kutusu için özlü sürüm)*
-REHBER projesiyle görme engelli bireylerin basılı metinleri sesli olarak dinleyebilmesi, yalnızca iki fiziksel tuş (`READ`/`STOP`) ve dokunsal-işitsel işaretler aracılığıyla çevrimdışı/destekli rota takibi yapabilmesi ve temel hareket ile ön-nabız takibi gerçekleştirebilmesi için modüler, elleri serbest bırakan, düşük maliyetli bir giyilebilir bileklik mimarisi tasarlamak; gömülü yazılım, Android eşlikçi uygulaması, OCR web servisi ve 3B yazıcı kasa geometrisi düzeylerinde otomatik bellek güvenliği ve iki turlu hata giderme doğrulamasını tamamlamak amaçlanmıştır.
+## 4. Yapay zekâ kullanım beyanı
 
-### Giriş Özeti *(YBS kutusu için)*
-Mevcut yardımcı teknolojiler yüksek maliyetli ticari gözlükler veya el meşgul eden telefon uygulamaları arasında sıkışmıştır. REHBER, geri çekilebilir kamera tamburu, sessiz tarama/titreşim mekaniği ve CRC-32 bütünlüklü ikili protokolleriyle bu boşluğu doldurmaktadır. Araştırma bütçe-pin optimizasyonu, mekanik CAD/STL, dinamik titreşim simülasyonu ve iki turlu hata düzeltmeleri ardından 208 C/C++, 47 Android ve 23 Python testiyle doğrulanmış; fiziksel baskı, araç zinciri tabanlı ikili kanıt yenileme ve insan deneyleri ise gerekli izinler sonrası faza bırakılmıştır.
+Raporun başındaki beyanla aynı olmalıdır. TYBS'de ayrıca "Destek Süreçlerinde Üretken Yapay Zekânın Sorumlu ve Güvenilir Kullanımı Rehberi'ni Okudum, Onayladım" kutusu işaretlenir. Önce rehberi gerçekten okuyun: https://tubitak.gov.tr/sites/default/files/2026-01/UYZ_Rehberi_v04_TR.pdf
 
----
+Beyanı yazarken şunlara dikkat edin:
+- Kodlama yardımı ve analiz kodu üretimi, beyan edilmesi gereken "önemli ölçüde kullanım" sayılır.
+- Kişisel veri ve yayımlanmamış katılımcı verisi yapay zekâ araçlarına **girilmez**.
+- Beyan doğru ve eksiksiz olmalıdır. Standda "Bu kodu kim yazdı, nasıl çalışıyor?" sorusuna her öğrenci cevap verebilmelidir.
 
-## 5. YBS Dosya Yükleme Kontrol Listesi
+## 5. Yüklenecek dosyalar
 
-1. **Proje Raporu (PDF, ≤ 20 sayfa):** [PROJE_RAPORU.md](./PROJE_RAPORU.md) dışa aktarımı; kapak/metin içinde öğrenci, danışman ve okul isimlerinin bulunmadığından (anonimlik) emin olunmalıdır.
-2. **Proje Özeti (PDF veya YBS formu):** Bu dosyadaki Özet + Abstract alanları birebir kopyalanır.
-3. **EK BELGELER (YBS Ek Dosya Yüklemesi):**
-   - [PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md](./PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md)
-   - PoC Malzeme Tablosu (`REHBER-PoC-malzeme-listesi.xlsx` / `.pdf`) ve devre şeması özetleri ([v74-poc-malzeme](../../hardware/v10/research/v74-poc-malzeme/README.md))
-   - Doğrulama kayıtları ([DOGRULAMA.md](../verification/DOGRULAMA.md))
-4. **Varsa Proje Videosu (Opsiyonel):** Yalnızca yazılım simülasyonu veya 3B CAD dönme animasyonu gösterilecekse öğrencinin/okulun kimliğini açığa çıkaran forma, okul tabelası veya isim yer almamalıdır.
+| Dosya | Kural | Durum |
+|---|---|---|
+| Proje raporu (PDF) | Şablona uygun; 2–20 sayfa, ekler dahil; Times New Roman 12; 2,5 cm kenar boşluğu; tek satır aralığı; iki yana yaslı | `scripts/tubitak/rapor_docx.py` ile üretilir |
+| EK BELGELER (tek PDF) | En çok 10 MB; dosya adı en çok 25 karakter ve kişisel bilgi içermez (ör. `REHBER_ekler.pdf`) | Malzeme listesi, montaj özeti, ham veriler, konfor tablosu, form şablonları |
+| İzin belgeleri (PDF) | MEB araştırma izni ve kurum izni (varsa) | Bkz. [etik/README.md](etik/README.md) |
+| Tanıtım videosu (isteğe bağlı) | mp4, en çok 3 dakika, en çok 10 MB | Senaryo: [POSTER_VE_SUNUM_TASLAGI.md](POSTER_VE_SUNUM_TASLAGI.md) |
+
+## 6. Rapor bölümleri (şablon sırası)
+
+Proje Ana Alanı / Tematik Alanı / Adı → Yapay Zeka Araçları Kullanım Beyanı → Özet + Anahtar Kelimeler → Amaç → Giriş → Yöntem → Proje İş-Zaman Çizelgesi → Bulgular → Sonuç ve Tartışma → Öneriler → Kaynaklar → Ekler.
+
+Abstract şablonda yoktur ve rapor Türkçe yazılır. İngilizce özet finalde, uluslararası seçim için ayrıca hazırlanır.

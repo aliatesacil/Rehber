@@ -1,5 +1,6 @@
 package org.rehber.bileklik;
 
+import android.annotation.SuppressLint;
 import android.app.*;
 import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
@@ -15,6 +16,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 /** Local USB commissioning; credentials are never saved by the Android app. */
+@SuppressLint("SetTextI18n")
 public final class CellularSetupActivity extends Activity {
   private static final int CERTIFICATE = 30;
   private UsbRouteLink link;
@@ -138,11 +140,20 @@ public final class CellularSetupActivity extends Activity {
           return in;
         });
 
+    UserProfile activeProfile =
+        UserProfile.fromName(
+            getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+                .getString("user_profile", UserProfile.STANDARD.name()));
     ui.note(
         root,
         "Operatörden APN adını, okuma hizmetinin sağlayıcısından adres, erişim anahtarı ve CA"
-            + " sertifikasını al. Bu işlem eSIM hattını etkinleştirmez. Kullanıcı adı/parola"
-            + " isteyen APN henüz desteklenmiyor.",
+            + " sertifikasını al. Bu işlem eSIM hattını etkinleştirmez. Hizmet uçları: "
+            + OcrServiceContract.ENDPOINT_ASK_STREAM
+            + " ve "
+            + OcrServiceContract.ENDPOINT_PREFLIGHT
+            + " (profil: "
+            + activeProfile.apiCode
+            + "). Kullanıcı adı/parola isteyen APN henüz desteklenmiyor.",
         R.drawable.ic_info,
         Ui.Tone.NEUTRAL);
 

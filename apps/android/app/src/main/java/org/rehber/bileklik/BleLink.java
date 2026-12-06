@@ -26,8 +26,15 @@ public final class BleLink {
   private BluetoothGatt gatt;
   private BluetoothGattCharacteristic cmd, evt;
   private BluetoothLeScanner scanner;
-  private boolean ready = false, busy = false, scanning = false, configuring = false;
+  private boolean ready = false,
+      busy = false,
+      scanning = false,
+      configuring = false,
+      receiverRegistered = false;
   private int sequence = 0;
+  private int lastSentOpcode = -1;
+  /** elapsedRealtime of the last STOP/STOP_ALL written to the bracelet; MIN_VALUE when none. */
+  private long lastStopWrittenAt = Long.MIN_VALUE;
   private long lastReceive = 0;
   private final ArrayDeque<byte[]> queue = new ArrayDeque<>();
   private final Runnable timeout =
@@ -49,6 +56,7 @@ public final class BleLink {
     IntentFilter f = new IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
     if (Build.VERSION.SDK_INT >= 33) c.registerReceiver(bonds, f, Context.RECEIVER_EXPORTED);
     else c.registerReceiver(bonds, f);
+    receiverRegistered = true;
   }
 
   public boolean isReady() {
@@ -127,6 +135,28 @@ public final class BleLink {
     h.postDelayed(timeout, 30000);
   }
 
+  /** Fast 1-tap reconnect to a previously paired wristband MAC address without a 15 s BLE scan. */
+  public boolean connectAddress(String address) {
+    if (address == null || address.trim().isEmpty()) return false;
+    BluetoothManager manager = context.getSystemService(BluetoothManager.class);
+    BluetoothAdapter a = manager == null ? null : manager.getAdapter();
+    if (a == null || !a.isEnabled()) {
+      listener.status("Telefonun Bluetooth özelliğini aç.");
+      return false;
+    }
+    try {
+      connect(a.getRemoteDevice(address.trim()));
+      return true;
+    } catch (IllegalArgumentException e) {
+      listener.status("Kayıtlı bileklik adresi geçersiz. Yeniden tara.");
+      return false;
+    }
+  }
+
+  public String connectedAddress() {
+    return gatt != null && gatt.getDevice() != null ? gatt.getDevice().getAddress() : null;
+  }
+
   private void configure() {
     if (gatt == null || configuring) return;
     BluetoothGattService s = gatt.getService(Protocol.SERVICE);
@@ -191,6 +221,8 @@ public final class BleLink {
                 h.removeCallbacks(timeout);
                 configuring = false;
                 ready = true;
+                // Request minimum BLE connection interval (11.25-15 ms) for instant haptic cues.
+                g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
                 lastReceive = SystemClock.elapsedRealtime();
                 listener.ready(true);
                 listener.status(
@@ -239,12 +271,33 @@ public final class BleLink {
         });
   }
 
+  public int lastSentOpcode() {
+    return lastSentOpcode;
+  }
+
+  /**
+   * Milliseconds since this phone last wrote STOP/STOP_ALL, or Long.MAX_VALUE if it never did.
+   * The PoC firmware answers those with a STOPPED event that must not be mistaken for the
+   * wearer pressing the physical STOP button.
+   */
+  public long msSinceStopWritten(long nowElapsedMs) {
+    return lastStopWrittenAt == Long.MIN_VALUE ? Long.MAX_VALUE : nowElapsedMs - lastStopWrittenAt;
+  }
+
   public void send(int opcode) {
     if (!ready) return;
-    if (opcode == Protocol.STOP || opcode == Protocol.STOP_ALL) queue.clear();
-    if (queue.size() >= 3) {
-      fail("Bluetooth komut kuyruğu doldu. Yönlendirme durdu.");
+    // Coalesce low-priority heartbeats and waiting ticks so they never overflow or starve cues.
+    if ((opcode == Protocol.HEARTBEAT || opcode == Protocol.WAIT_TICK)
+        && (busy || !queue.isEmpty())) {
       return;
+    }
+    if (opcode == Protocol.STOP || opcode == Protocol.STOP_ALL) {
+      queue.clear();
+    } else if (Protocol.isUrgentCommand(opcode) && queue.size() >= 3) {
+      queue.clear();
+    } else if (queue.size() >= 4) {
+      // Drop stale non-urgent command instead of nuking the BLE connection.
+      queue.pollFirst();
     }
     queue.add(Protocol.command(opcode, sequence++ & 255));
     pump();
@@ -252,7 +305,12 @@ public final class BleLink {
 
   private void pump() {
     if (!ready || busy || queue.isEmpty()) return;
-    cmd.setValue(queue.removeFirst());
+    byte[] packet = queue.removeFirst();
+    lastSentOpcode = packet.length >= 2 ? (packet[1] & 255) : -1;
+    if (lastSentOpcode == Protocol.STOP || lastSentOpcode == Protocol.STOP_ALL) {
+      lastStopWrittenAt = SystemClock.elapsedRealtime();
+    }
+    cmd.setValue(packet);
     cmd.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
     busy = true;
     if (!gatt.writeCharacteristic(cmd)) {
@@ -298,6 +356,12 @@ public final class BleLink {
 
   public void close() {
     disconnect();
-    context.unregisterReceiver(bonds);
+    if (receiverRegistered) {
+      receiverRegistered = false;
+      try {
+        context.unregisterReceiver(bonds);
+      } catch (IllegalArgumentException ignored) {
+      }
+    }
   }
 }

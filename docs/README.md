@@ -7,6 +7,7 @@ Bu klasör konuya göre düzenlenmiştir. Tarihli inceleme raporları `incidents
 | `guides/` | Kurulum, derleme ve ilk kullanım | [KURULUM.md](guides/KURULUM.md) |
 | `architecture/` | BLE protokolü, GPS ve eSIM mimarisi | [PROTOKOL.md](architecture/PROTOKOL.md), [GPS.md](architecture/GPS.md), [ESIM.md](architecture/ESIM.md) |
 | `verification/` | Doğrulama matrisi ve kabul planı | [DOGRULAMA.md](verification/DOGRULAMA.md) |
+| `competition/` | Rakip analizi, pazardaki boşluklar ve ölçülebilir üstünlük hedefleri | [RAKIP_ANALIZI.md](competition/RAKIP_ANALIZI.md) |
 | `references/` | Teknik kaynaklar ve sürüm kayıtları | [KAYNAKLAR.md](references/KAYNAKLAR.md) |
 | `mechanical/` | Kasa, kordon ve montaj belgeleri | [KASA_MONTAJ.md](mechanical/KASA_MONTAJ.md), [KASA_KORDON.md](mechanical/KASA_KORDON.md) |
 | `incidents/` | Tarihli hata/denetim raporları | [2026-11-28 normal kasa](incidents/2026-11-28-normal-kasa-incelemesi.md) |

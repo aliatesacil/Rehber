@@ -3,6 +3,12 @@ services:
     build: .
     environment:
       REHBER_TOKEN: ${REHBER_TOKEN:?Set a random device token}
+      REHBER_TTS_ENGINE: ${REHBER_TTS_ENGINE:-espeak}
+      REHBER_PIPER_MODEL: ${REHBER_PIPER_MODEL:-}
+      REHBER_AUDIO_GAIN: ${REHBER_AUDIO_GAIN:-0.85}
+      # Cloud scene tier (/v1/describe): off unless enabled; key comes only from the host env.
+      REHBER_SCENE_ENABLED: ${REHBER_SCENE_ENABLED:-0}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     read_only: true
     tmpfs:
       - /tmp:size=96m,mode=1777

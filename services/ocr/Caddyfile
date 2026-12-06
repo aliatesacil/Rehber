@@ -8,6 +8,8 @@
         max_size 2MiB
     }
     reverse_proxy ocr:8000 {
+        # Disable proxy buffering for /v1/read/stream (MP3) and /v1/ask/stream (NDJSON/SSE).
+        flush_interval -1
         transport http {
             read_timeout 60s
             write_timeout 60s

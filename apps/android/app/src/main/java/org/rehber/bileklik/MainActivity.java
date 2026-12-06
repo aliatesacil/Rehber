@@ -1,6 +1,7 @@
 package org.rehber.bileklik;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.*;
 import android.bluetooth.*;
 import android.content.*;
@@ -8,22 +9,36 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Icon;
 import android.location.*;
 import android.net.Uri;
 import android.os.*;
 import android.provider.MediaStore;
+import android.provider.Settings;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.telephony.SmsManager;
+import android.telephony.TelephonyManager;
+import android.text.InputType;
 import android.view.*;
+import android.view.accessibility.AccessibilityManager;
 import android.widget.*;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.exifinterface.media.ExifInterface;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.*;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import java.io.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 import org.json.*;
 
+@SuppressLint("SetTextI18n")
 public final class MainActivity extends Activity implements BleLink.Listener, LocationListener {
   private final Handler handler = new Handler(Looper.getMainLooper());
   /** File decoding and parsing never run on the main thread. */
@@ -36,21 +51,72 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   private LocationManager locations;
   private Ui ui;
   private TextView status, link, batteryChip, modeChip, gpsChip, memoryChip, navChip, routeInfo,
-      readText;
+      readText, recorderInfo;
+  private Button speedButton, smartModeButton, quickConnectButton, recordToggleButton;
+  private LinearLayout soundMonitorTile, quietModeTile;
+  private TextView soundMonitorLabel, quietModeLabel;
+  private SoundAlertMonitor soundMonitor;
+  private SpeechRecognizer speechRecognizer;
+  private AudioCuePlayer audioCue;
+  private int pendingAudioAction = 0; // 0 = voice command, 1 = sound monitor
+  private boolean soundMonitorDesired = false;
+  private boolean resumeSoundAfterVoice = false;
+  private boolean voiceDispatched = false;
+  private boolean quietMode = false;
+  private boolean temporarySlowSpeech = false;
   private LinearLayout devices, recentList;
   private TextView deviceState;
   private final ArrayList<String> recent = new ArrayList<>();
   private String lastRead = "";
+  private String lastRawRead = "";
+  private String lastBleAddress = "";
+  private String pendingInstantMode = InstantReadActivity.MODE_TEXT;
+  private SmartTextAnalyzer.QuestionIntent pendingInstantIntent =
+      SmartTextAnalyzer.QuestionIntent.FULL;
+  private LightSeeker.Level cachedLightLevel = null;
+  private long cachedLightAtMs = 0L;
+  private int lastWearFitCode = Protocol.FIT_UNKNOWN;
   private double fixLat = Double.NaN, fixLon = Double.NaN;
+  private double recLat = Double.NaN, recLon = Double.NaN;
+  private float recAcc = Float.NaN;
   private ProgressBar ocrProgress;
   private boolean visible = false,
       ttsReady = false,
       armed = false,
       usb = false,
+      seenTelemetry = false,
       low = true,
       navigating = false,
+      recording = false,
+      smartMode = true,
       ocrBusy = false,
       hold = false;
+  private UserProfile profile = UserProfile.STANDARD;
+  private Button profileButton;
+  private int lastBatteryMv = 0;
+  private WaitCoach waitCoach = new WaitCoach();
+  private WaitCoach.Task waitTask = WaitCoach.Task.ANSWER;
+  private int whereRequest = 0;
+  private final Runnable waitPoll =
+      new Runnable() {
+        @Override
+        public void run() {
+          if (!waitCoach.isActive()) return;
+          WaitCoach.Cue cue = waitCoach.poll(SystemClock.elapsedRealtime());
+          if (cue == WaitCoach.Cue.TICK) waitTick();
+          else if (WaitCoach.isSpoken(cue)) say(WaitCoach.phrase(cue, waitTask, profile));
+          if (cue == WaitCoach.Cue.TIMEOUT) {
+            whereRequest++;
+            return;
+          }
+          handler.postDelayed(this, 100);
+        }
+      };
+  private static final float[] SPEECH_RATES = {0.85f, 1.0f, 1.35f, 1.75f};
+  private static final String[] SPEECH_RATE_LABELS = {"Yavaş", "Normal", "Hızlı", "Çok hızlı"};
+  private int speechRateIndex = 1;
+  private final RouteRecorder recorder = new RouteRecorder();
+  private final WearGuide wearGuide = new WearGuide();
   private String lastSpeech = "Henüz okunmuş metin yok.", lastHold = "";
   private long lastGps = 0, lastHoldTime = 0;
   private List<Navigation.Point> route;
@@ -59,16 +125,108 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   private File photo;
   private Uri photoUri;
   private Bitmap ocrBitmap;
-  private static final int PERMS = 10, CAPTURE = 11, IMAGE = 12, ROUTE = 13;
+  private static final int PERMS = 10,
+      CAPTURE = 11,
+      IMAGE = 12,
+      ROUTE = 13,
+      LIGHT = 14,
+      INSTANT_READ = 15,
+      CAMERA_PERM = 16,
+      COLOR_CAPTURE = 17,
+      AUDIO_PERM = 18,
+      SMS_PERM = 19;
+
+  // Emergency SMS flow: decisions in EmergencyPlan, Android plumbing below.
+  private static final String ACTION_SOS_SENT = "org.rehber.bileklik.SOS_SMS_SENT";
+  private static final String SOS_CHANNEL_ID = "rehber_emergency";
+  private static final int SOS_NOTIFICATION_ID = 112;
+  private EmergencyContactStore emergencyContacts;
+  /** Persisted in {@link EmergencyContactStore}, so recreating the activity does not reset it. */
+  private EmergencyPlan.Gate sosGate;
+  /** Token of the provisional gate record for the SMS batch in {@link #sosDelivery}. */
+  private long sosGateToken = Long.MIN_VALUE;
+  private EmergencyPlan.Reason pendingSosReason = EmergencyPlan.Reason.MANUAL_SOS;
+  private EmergencyPlan.Session sosSession;
+  private AlertDialog sosDialog, contactsDialog;
+  private TextView sosMessageView;
+  private EmergencyPlan.Fix sosFix;
+  private LocationListener sosLocationListener;
+  private EmergencyPlan.Delivery sosDelivery;
+  private BroadcastReceiver smsSentReceiver;
+  private int sosBatch = 0;
+  private String lastSosMessage = "";
+  private String pendingSosMessage;
+  private boolean captureContactByVoice = false;
+  private boolean offlineSpeechHintGiven = false;
+  private final Runnable sosTick =
+      new Runnable() {
+        @Override
+        public void run() {
+          EmergencyPlan.Session s = sosSession;
+          if (s == null || !s.isActive()) return;
+          long now = SystemClock.elapsedRealtime();
+          if (s.due(now)) {
+            dispatchEmergency();
+            return;
+          }
+          if (sosMessageView != null) sosMessageView.setText(sosCountdownText(s.secondsLeft(now)));
+          if (audioCue != null) audioCue.vibrateTap(60L, profile);
+          handler.postDelayed(this, 1000);
+        }
+      };
+  private final Runnable sosReportTimeout = () -> reportDelivery(true);
 
   @Override
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
+    SharedPreferences prefs = getSharedPreferences("rehber_prefs", MODE_PRIVATE);
+    speechRateIndex = Math.max(0, Math.min(SPEECH_RATES.length - 1, prefs.getInt("speech_rate_idx", 1)));
+    smartMode = prefs.getBoolean("smart_read_mode", true);
+    quietMode = prefs.getBoolean("quiet_mode", false);
+    profile = UserProfile.fromName(prefs.getString("user_profile", UserProfile.STANDARD.name()));
+    waitCoach = new WaitCoach(profile.waitTiming());
+    wearGuide.setProfile(profile);
+    lastBleAddress = prefs.getString("last_ble_address", "");
+    audioCue = new AudioCuePlayer(this);
+    emergencyContacts = new EmergencyContactStore(this);
+    sosGate = emergencyContacts.loadGate(bootId(), SystemClock.elapsedRealtime());
     buildUi(saved);
     ble = new BleLink(this, this);
     usbRoute = new UsbRouteLink(this, text -> { if (visible) say(text); else status.setText(text); });
+    soundMonitor =
+        new SoundAlertMonitor(
+            new SoundAlertMonitor.Callback() {
+              @Override
+              public boolean isTtsSpeaking() {
+                return tts != null && tts.isSpeaking();
+              }
+
+              @Override
+              public void onSoundAlert(SoundAlertDetector.Alert alert) {
+                if (!visible || isDestroyed()) return;
+                if (ble != null && ble.isReady() && armed && !usb && !low && alert.bleCue >= 0) {
+                  ble.send(alert.bleCue);
+                }
+                if (alert == SoundAlertDetector.Alert.DOORBELL) say(alert.turkishMessage);
+                else sayUrgent(alert.turkishMessage);
+              }
+            });
     locations = getSystemService(LocationManager.class);
     recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+    // Pre-warm ML Kit model asynchronously so the very first scan avoids cold-load lag (~400-800 ms).
+    io.execute(
+        () -> {
+          Bitmap warm = null;
+          try {
+            warm = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888);
+            final Bitmap ref = warm;
+            recognizer
+                .process(InputImage.fromBitmap(ref, 0))
+                .addOnCompleteListener(t -> ref.recycle());
+          } catch (RuntimeException ignored) {
+            if (warm != null) warm.recycle();
+          }
+        });
     tts =
         new TextToSpeech(
             this,
@@ -78,6 +236,41 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
                 ttsReady =
                     lang != TextToSpeech.LANG_MISSING_DATA
                         && lang != TextToSpeech.LANG_NOT_SUPPORTED;
+                if (ttsReady) {
+                  tts.setSpeechRate(SPEECH_RATES[speechRateIndex]);
+                  tts.setOnUtteranceProgressListener(
+                      new UtteranceProgressListener() {
+                        @Override
+                        public void onStart(String utteranceId) {}
+
+                        @Override
+                        public void onDone(String utteranceId) {
+                          if (utteranceId != null && utteranceId.endsWith("-last")) {
+                            if (audioCue != null) audioCue.abandonSpeechDuckFocus();
+                            if (temporarySlowSpeech) {
+                              temporarySlowSpeech = false;
+                              runOnUiThread(
+                                  () -> {
+                                    if (tts != null && ttsReady)
+                                      tts.setSpeechRate(SPEECH_RATES[speechRateIndex]);
+                                  });
+                            }
+                          }
+                        }
+
+                        @Override
+                        public void onError(String utteranceId) {
+                          if (audioCue != null) audioCue.abandonSpeechDuckFocus();
+                          restoreSpeechRateIfSlow();
+                        }
+
+                        @Override
+                        public void onStop(String utteranceId, boolean interrupted) {
+                          if (audioCue != null) audioCue.abandonSpeechDuckFocus();
+                          restoreSpeechRateIfSlow();
+                        }
+                      });
+                }
                 if (!ttsReady)
                   status.setText(
                       "Türkçe ses paketi bulunamadı. Telefonun metin okuma ayarlarından yükle.");
@@ -153,8 +346,16 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
                     "yeniden dinle"));
           }
         });
-    Ui.onTap(statusPanel, () -> speak(status.getText().toString()));
-    TextView hint = ui.text("Dokun, yeniden dinle", 13, R.color.on_hero_muted);
+    Ui.onTap(
+        statusPanel,
+        () -> {
+          if (tts != null && tts.isSpeaking()) {
+            bargeInStopSpeechAndWait();
+          } else {
+            speak(status.getText().toString(), false);
+          }
+        });
+    TextView hint = ui.text("Dokun: dinle veya sustur", 13, R.color.on_hero_muted);
     hint.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     statusPanel.addView(hint, ui.matchWrap(4));
     hero.addView(statusPanel, ui.matchWrap(12));
@@ -213,13 +414,83 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     return content;
   }
 
-  /** Read tab: one dominant camera action, then the result and how to hear it again. */
+  /** Read tab: instant live camera reader first, quick color/light tools, then text and replay. */
   private void buildReadPage(LinearLayout root) {
     ui.heroAction(
         root,
-        "Kamerayla oku",
-        "Fotoğraf çek, yazıyı sesli dinle",
+        "Hızlı oku (Canlı)",
+        "Kamera hemen açılır, yazıyı görünce otomatik okur",
         R.drawable.ic_camera,
+        () -> launchInstant(InstantReadActivity.MODE_TEXT));
+    ui.tileRow(
+        root,
+        ui.squareButton(
+            "Renk tanı", R.drawable.ic_image, 88, 30, () -> launchInstant(InstantReadActivity.MODE_COLOR)),
+        ui.squareButton(
+            "Işık ölç", R.drawable.ic_camera, 88, 30, () -> launchInstant(InstantReadActivity.MODE_LIGHT)));
+    soundMonitorTile =
+        ui.squareButton(
+            "Çevre sesi: Kapalı", R.drawable.ic_warning, 88, 28, this::toggleSoundMonitor);
+    soundMonitorLabel = (TextView) soundMonitorTile.getChildAt(1);
+    updateSoundMonitorUi(false);
+    ui.tileRow(
+        root,
+        ui.squareButton("Sesli komut", R.drawable.ic_volume, 88, 28, this::requestVoiceCommand),
+        soundMonitorTile);
+    ui.tileRow(
+        root,
+        ui.squareButton("Saat ve pil", R.drawable.ic_info, 88, 28, this::speakStatusNow),
+        ui.squareButton(
+            "Işığı bul", R.drawable.ic_image, 88, 28,
+            () -> launchInstant(InstantReadActivity.MODE_LIGHT_SEEK)));
+    quietModeTile =
+        ui.squareButton(
+            quietMode ? "Sessiz mod: Açık" : "Sessiz mod: Kapalı",
+            R.drawable.ic_vibration,
+            88,
+            28,
+            this::toggleQuietMode);
+    quietModeLabel = (TextView) quietModeTile.getChildAt(1);
+    updateQuietModeUi();
+    ui.tileRow(
+        root,
+        ui.squareButton("Sessiz saat", R.drawable.ic_watch, 88, 28, this::triggerSilentClock),
+        quietModeTile);
+    ui.tileRow(
+        root,
+        ui.squareButton(
+            "Para tanı", R.drawable.ic_camera, 88, 28,
+            () -> launchInstant(InstantReadActivity.MODE_MONEY)),
+        ui.squareButton(
+            "Karekod oku", R.drawable.ic_image, 88, 28,
+            () -> launchInstant(InstantReadActivity.MODE_QR)));
+    ui.listAction(
+        root,
+        "Acil yardım",
+        "Acil kişilere konumunla SMS; kişi yoksa paylaşım ekranı (yaşlı/çocukta onaylı)",
+        R.drawable.ic_warning,
+        Ui.Tone.WARN,
+        this::requestCaregiverSos);
+    ui.listAction(
+        root,
+        "Acil kişiler",
+        "En fazla 3 cep numarası: ekle, sil, sesli dinle",
+        R.drawable.ic_share,
+        Ui.Tone.NEUTRAL,
+        this::showEmergencyContactsDialog);
+    ui.listAction(
+        root,
+        "112'yi ara",
+        "Numara tuşlanır; aramayı sen başlatırsın",
+        R.drawable.ic_warning,
+        Ui.Tone.BAD,
+        this::dialEmergency);
+    ui.listAction(
+        root,
+        "Fotoğraf çek (Klasik)",
+        "Sistem kamerasıyla tek kare çek ve oku",
+        R.drawable.ic_camera,
+        Ui.Tone.NEUTRAL,
         this::capture);
     ui.listAction(
         root,
@@ -261,6 +532,25 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
         root,
         ui.squareButton("Tekrar dinle", R.drawable.ic_replay, 92, 32, this::replayRead),
         ui.squareButton("Paylaş", R.drawable.ic_share, 92, 32, this::shareRead));
+    speedButton =
+        ui.button(
+            root,
+            speechRateLabel(),
+            R.drawable.ic_volume,
+            Ui.Style.OUTLINE,
+            this::cycleSpeechRate);
+    speedButton.setContentDescription("Konuşma hızını değiştir. " + speechRateLabel());
+    smartModeButton =
+        ui.button(
+            root,
+            smartModeLabel(),
+            R.drawable.ic_info,
+            Ui.Style.OUTLINE,
+            this::toggleSmartMode);
+    smartModeButton.setContentDescription("Akıllı özet okuma modunu değiştir. " + smartModeLabel());
+    profileButton =
+        ui.button(root, profileLabel(), R.drawable.ic_info, Ui.Style.OUTLINE, this::cycleProfile);
+    profileButton.setContentDescription("Kullanım profilini değiştir. " + profileLabel());
 
     // Recent reads (Lookout "Recent"): kept in memory only, gone when the app closes.
     ui.section(root, "SON OKUNANLAR");
@@ -327,10 +617,11 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
           ui.listAction(
               recentList, title, "Dokun, yeniden dinle", R.drawable.ic_volume, Ui.Tone.NEUTRAL,
               () -> {
+                lastRawRead = text;
                 lastRead = text;
                 readText.setText(text);
                 readText.setTextColor(ui.color(R.color.text));
-                speak(text);
+                speak(text, false);
               });
       row.setContentDescription(one + ". Yeniden dinle.");
     }
@@ -360,11 +651,24 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     modeChip = stats[1];
     gpsChip = stats[2];
     memoryChip = stats[3];
+    quickConnectButton =
+        ui.button(
+            bracelet,
+            "Son bilekliğe hızlı bağlan",
+            R.drawable.ic_watch,
+            Ui.Style.PRIMARY,
+            () ->
+                withPermissions(
+                    () -> {
+                      if (lastBleAddress.isEmpty()) say("Kayıtlı bileklik yok. Önce bul ve bağlan.");
+                      else ble.connectAddress(lastBleAddress);
+                    }));
+    quickConnectButton.setVisibility(lastBleAddress.isEmpty() ? View.GONE : View.VISIBLE);
     ui.button(
         bracelet,
         "Bilekliği bul ve bağlan",
         R.drawable.ic_bluetooth,
-        Ui.Style.PRIMARY,
+        Ui.Style.OUTLINE,
         () ->
             withPermissions(
                 () -> {
@@ -377,17 +681,33 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
 
     LinearLayout cues = ui.card(root);
     ui.cardTitle(
-        cues, R.drawable.ic_vibration, "Titreşimi dene", "Yön işaretlerini bileğinde hisset.");
+        cues, R.drawable.ic_vibration, "Titreşimi dene", "Tüm yön işaretlerini yürüyüş öncesi tanı.");
     ui.tileRow(
         cues,
         ui.squareButton("Sol", R.drawable.ic_left, () -> testCue(Protocol.LEFT)),
         ui.squareButton("Sağ", R.drawable.ic_right, () -> testCue(Protocol.RIGHT)));
+    ui.tileRow(
+        cues,
+        ui.squareButton("Düz", R.drawable.ic_navigation, () -> testCue(Protocol.STRAIGHT)),
+        ui.squareButton("Varış", R.drawable.ic_gps, () -> testCue(Protocol.ARRIVED)));
     ui.button(
         cues,
         "Bilekliğimi titreştir",
         R.drawable.ic_vibration,
         Ui.Style.OUTLINE,
         () -> testCue(Protocol.FIND));
+
+    // Eyes-free wear guide: the right spot and tightness is what makes the band "not felt".
+    LinearLayout comfort = ui.card(root);
+    ui.cardTitle(
+        comfort,
+        R.drawable.ic_watch,
+        "Takma ve konfor",
+        "Doğru yer ve sıkılıkta bileklik kolda hissedilmez. Adım adım dinle.");
+    ui.tileRow(
+        comfort,
+        ui.squareButton("Sonraki adım", R.drawable.ic_chevron, () -> say(wearGuide.next())),
+        ui.squareButton("Tekrarla", R.drawable.ic_replay, () -> say(wearGuide.repeat())));
   }
 
   /** Route tab: safety first, then choose a route and follow it by phone or on the bracelet. */
@@ -431,6 +751,12 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
         ui.squareButton("Sıradaki adım", R.drawable.ic_navigation, 92, 32,
             () -> say(nextStep())),
         ui.squareButton("Kalan yol", R.drawable.ic_gps, 92, 32, () -> say(remaining())));
+    ui.button(
+        phone,
+        "Neredeyim? / Konumu paylaş",
+        R.drawable.ic_share,
+        Ui.Style.OUTLINE,
+        () -> withPermissions(this::shareCurrentLocation));
     ui.note(
         phone,
         "Ekrandan ayrılınca veya kamera açılınca takip durur.",
@@ -466,10 +792,51 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
             + " destekli önceki modele aittir.",
         R.drawable.ic_info,
         Ui.Tone.NEUTRAL);
+
+    LinearLayout recCard = ui.card(root);
+    ui.cardTitle(
+        recCard,
+        R.drawable.ic_save,
+        "Yeni rota kaydet (Refakatçiyle)",
+        "Yürürken 25–200 metre aralıkla nokta ekle, hemen kullan veya paylaş.");
+    recorderInfo =
+        ui.note(
+            recCard,
+            "Kayıt kapalı. Kayıtlı nokta: 0.",
+            R.drawable.ic_gps,
+            Ui.Tone.NEUTRAL);
+    recordToggleButton =
+        ui.button(
+            recCard,
+            "Rota kaydını başlat",
+            R.drawable.ic_gps,
+            Ui.Style.PRIMARY,
+            this::toggleRecording);
+    ui.tileRow(
+        recCard,
+        ui.squareButton("Nokta: Sol", R.drawable.ic_left, 88, 28, () -> recordPoint(Protocol.LEFT)),
+        ui.squareButton("Nokta: Sağ", R.drawable.ic_right, 88, 28, () -> recordPoint(Protocol.RIGHT)));
+    ui.tileRow(
+        recCard,
+        ui.squareButton(
+            "Nokta: Düz", R.drawable.ic_navigation, 88, 28, () -> recordPoint(Protocol.STRAIGHT)),
+        ui.squareButton(
+            "Nokta: Varış", R.drawable.ic_gps, 88, 28, () -> recordPoint(Protocol.ARRIVED)));
+    ui.tileRow(
+        recCard,
+        ui.squareButton("Sonu geri al", R.drawable.ic_delete, 88, 28, this::undoRecordedPoint),
+        ui.squareButton("Rotayı uygula", R.drawable.ic_save, 88, 28, this::applyRecordedRoute));
+    ui.button(
+        recCard,
+        "Kaydedilen rotayı JSON paylaş",
+        R.drawable.ic_share,
+        Ui.Style.OUTLINE,
+        this::shareRecordedRoute);
   }
 
   private void buildUi(Bundle saved) {
-    ui = new Ui(this);
+    ui = new Ui(this, profile.highContrastLargeUi);
+    ui.setTremorGuardMs(profile.tremorGuardMs);
     LinearLayout screen = ui.column();
     screen.setBackgroundColor(ui.color(R.color.bg));
 
@@ -524,10 +891,14 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
             R.drawable.ic_stop,
             Ui.Style.DANGER,
             () -> {
+              boolean sosCancelled = cancelEmergency();
               stopNavigation("Durduruldu.", false);
-              usbRoute.cancel();
-              if (tts != null) tts.stop();
-              ble.send(Protocol.STOP_ALL);
+              stopRecording(false);
+              stopSoundMonitor(false, true);
+              bargeInStopSpeechAndWait();
+              if (usbRoute != null) usbRoute.cancel();
+              if (ble != null) ble.send(Protocol.STOP_ALL);
+              if (sosCancelled) sayUrgent("Acil mesaj iptal edildi.");
             });
     stop.setContentDescription("Durdur. Sesi, rotayı ve aktarımı durdurur.");
     stop.setTextSize(20);
@@ -558,6 +929,47 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
           return in;
         });
     setContentView(screen);
+  }
+
+  @Override
+  public boolean onKeyDown(int keyCode, KeyEvent event) {
+    if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+      // Single-action hardware barge-in: silences TTS, cancels waiting & wristband immediately.
+      bargeInStopSpeechAndWait();
+      if (ble != null) ble.send(Protocol.STOP_ALL);
+      status.setText("Durduruldu.");
+      return true;
+    }
+    if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+      if ((tts != null && tts.isSpeaking()) || waitCoach.isActive()) {
+        bargeInStopSpeechAndWait();
+      } else {
+        requestVoiceCommand();
+      }
+      return true;
+    }
+    return super.onKeyDown(keyCode, event);
+  }
+
+  private void restoreSpeechRateIfSlow() {
+    if (!temporarySlowSpeech) return;
+    temporarySlowSpeech = false;
+    runOnUiThread(
+        () -> {
+          if (tts != null && ttsReady) tts.setSpeechRate(SPEECH_RATES[speechRateIndex]);
+        });
+  }
+
+  private void bargeInStopSpeechAndWait() {
+    endWait();
+    whereRequest++;
+    if (speechRecognizer != null) speechRecognizer.cancel();
+    if (tts != null) tts.stop();
+    restoreSpeechRateIfSlow();
+    if (audioCue != null) {
+      audioCue.abandonSpeechDuckFocus();
+      audioCue.cancelVibration();
+    }
   }
 
   /** Connection badge in the bracelet card, derived from link state and the last status text. */
@@ -644,6 +1056,58 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   @Override
   public void onRequestPermissionsResult(int request, String[] p, int[] grants) {
     super.onRequestPermissionsResult(request, p, grants);
+    if (request == AUDIO_PERM) {
+      boolean granted = grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED;
+      if (!granted) {
+        captureContactByVoice = false;
+        say("Mikrofon izni gerekli. İzin vermeden düğmelerle kullanmaya devam edebilirsin.");
+      } else if (pendingAudioAction == 1) {
+        startSoundMonitorNow();
+      } else {
+        startVoiceCommandNow();
+      }
+      return;
+    }
+    if (request == SMS_PERM) {
+      boolean smsAsked = Arrays.asList(p).contains(Manifest.permission.SEND_SMS);
+      boolean granted = has(Manifest.permission.SEND_SMS);
+      String message = pendingSosMessage;
+      pendingSosMessage = null;
+      if (message != null) {
+        if (granted) sendEmergencySms(pendingSosReason, emergencyContacts.load(), message);
+        else {
+          sayUrgent("SMS izni verilmedi; paylaşım ekranı açılıyor.");
+          escalateToShare(pendingSosReason, message, true, null);
+        }
+      } else if (smsAsked) {
+        say(
+            granted
+                ? "SMS izni verildi. Acil durumda kayıtlı kişilere otomatik SMS gider."
+                : "SMS izni verilmedi. Acil durumda paylaşım ekranı açılır; telefon kilitliyken"
+                    + " mesaj gönderilemeyebilir.");
+      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+          && !has(Manifest.permission.POST_NOTIFICATIONS)) {
+        say(
+            "Bildirim izni verilmedi. Uygulama arka plandayken acil mesaj gönderilemezse uyarı"
+                + " gösterilemez.");
+      }
+      return;
+    }
+    if (request == CAMERA_PERM) {
+      boolean granted = grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED;
+      if (granted) {
+        startInstantActivity(pendingInstantMode);
+      } else if (InstantReadActivity.MODE_QR.equals(pendingInstantMode)) {
+        say("Karekod okumak için kamera izni gerekli.");
+      } else {
+        // Graceful fallback to external system camera intent (needs no CAMERA permission).
+        if (InstantReadActivity.MODE_LIGHT.equals(pendingInstantMode)) captureFor(LIGHT);
+        else if (InstantReadActivity.MODE_COLOR.equals(pendingInstantMode))
+          captureFor(COLOR_CAPTURE);
+        else captureFor(CAPTURE);
+      }
+      return;
+    }
     if (request != PERMS) return;
     boolean ok = grants.length > 0;
     for (int g : grants) ok &= g == PackageManager.PERMISSION_GRANTED;
@@ -660,12 +1124,25 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   public void status(String message) {
     status.setText(message);
     refreshLink(message);
-    if (visible && message.contains("kesildi")) speak(message);
+    if (visible && message.contains("kesildi") && !isTalkBackActive()) speak(message, true);
   }
 
   @Override
   public void ready(boolean ready) {
-    if (!ready) {
+    if (ready) {
+      String addr = ble.connectedAddress();
+      if (addr != null && !addr.isEmpty()) {
+        lastBleAddress = addr;
+        getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+            .edit()
+            .putString("last_ble_address", addr)
+            .apply();
+        if (quickConnectButton != null) quickConnectButton.setVisibility(View.VISIBLE);
+      }
+      // Sync user profile and quiet/school mode to firmware using BLE v1 extensions.
+      ble.send(Protocol.commandForProfile(profile));
+      ble.send(quietMode ? Protocol.QUIET_ON : Protocol.QUIET_OFF);
+    } else {
       armed = false;
       if (navigating) stopNavigation("Bağlantı yok. Yönlendirme durdu.", true);
     }
@@ -690,15 +1167,18 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   @Override
   public void event(byte[] p) {
     boolean wasArmed = armed;
+    boolean wasUsb = usb;
     int flags = p[5] & 255;
     armed = (flags & 4) != 0;
     usb = (flags & 1) != 0;
     low = (flags & 2) != 0;
     int mv = (p[3] & 255) | ((p[4] & 255) << 8);
+    lastBatteryMv = mv;
     boolean standalone = (flags & 32) != 0;
     ui.stat(
         batteryChip,
-        String.format(Locale.forLanguageTag("tr-TR"), "%.2f V", mv / 1000.0)
+        "%" + QuickAnswer.spokenPercent(QuickAnswer.lipoPercent(mv))
+            + String.format(Locale.forLanguageTag("tr-TR"), " • %.2f V", mv / 1000.0)
             + (low ? " • düşük" : usb ? " • şarjda" : ""),
         low ? Ui.Tone.BAD : usb ? Ui.Tone.INFO : Ui.Tone.OK);
     if (usb) ui.stat(modeChip, "USB bağlı; titreşim kapalı", Ui.Tone.WARN);
@@ -714,53 +1194,228 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     refreshLink(null);
     if (navigating && (!armed || usb || low))
       stopNavigation("Bileklik hazır değil. Yönlendirme durdu.", true);
+    if (seenTelemetry && visible && usb != wasUsb) {
+      say(usb ? "Bileklik şarja oturdu." : "Bileklik şarjdan çıkarıldı. Kullanıma hazır.");
+    }
+    seenTelemetry = true;
     if (armed && !wasArmed && visible) say("Bileklik etkinleştirildi.");
+    int eventId = p[1] & 255;
+    // Safety events are acted on even when the app is in the background.
+    if (eventId == Protocol.EVT_FALL_CONFIRMED || eventId == Protocol.EVT_SOS_TRIGGERED) {
+      if (audioCue != null) audioCue.vibrateTap(250L, profile);
+      startEmergency(
+          eventId == Protocol.EVT_FALL_CONFIRMED
+              ? EmergencyPlan.Reason.FALL_CONFIRMED
+              : EmergencyPlan.Reason.BRACELET_SOS);
+      return;
+    }
+    // FALL_CANCELLED, or the wearer's physical STOP (event 4): after FALL_CONFIRMED the
+    // bracelet reports a STOP press only as STOPPED. A STOPPED that merely echoes the phone's own
+    // STOP/STOP_ALL (PoC firmware, e.g. the STOP sent by onPause) must not cancel a fall alert.
+    long sincePhoneStop =
+        ble == null ? Long.MAX_VALUE : ble.msSinceStopWritten(SystemClock.elapsedRealtime());
+    if (EmergencyPlan.braceletEventCancels(eventId, sincePhoneStop) && cancelEmergency()) {
+      sayUrgent("Acil mesaj iptal edildi.");
+    }
     if (!visible) return;
-    switch (p[1] & 255) {
-      case 1:
-        if (p[6] != 0)
-          status.setText(
-              "Titreşim komutu reddedildi. Etkinleştirme, pil ve USB durumunu kontrol et; iki"
-                  + " saniye arayla dene.");
+    int resultCode = p[6] & 255;
+    switch (eventId) {
+      case Protocol.EVT_ACK:
+        if (resultCode != 0) {
+          // Gracefully ignore extended-opcode rejections from legacy v03 bracelets (<= STOP_ALL).
+          int lastOp = ble != null ? ble.lastSentOpcode() : -1;
+          if (!Protocol.isExtendedCommand(lastOp)) {
+            status.setText(
+                "Titreşim komutu reddedildi. Etkinleştirme, pil ve USB durumunu kontrol et; iki"
+                    + " saniye arayla dene.");
+          }
+        }
         break;
-      case 2:
-        capture();
+      case Protocol.EVT_READ:
+        launchInstant(InstantReadActivity.MODE_TEXT);
         break;
-      case 3:
-        speak(lastSpeech);
+      case Protocol.EVT_REPEAT:
+        speak(lastSpeech, false);
         break;
-      case 4:
+      case Protocol.EVT_STOPPED:
         stopNavigation("Bileklikten durduruldu. Devam etmek için iki düğmeyi birlikte tut.", false);
-        tts.stop();
+        bargeInStopSpeechAndWait();
         break;
-      case 5:
+      case Protocol.EVT_LINK_LOST:
         stopNavigation("Telefon iletişimi durdu. Bilekliği yeniden etkinleştir.", true);
         break;
+      case Protocol.EVT_ASK_VOICE:
+        // Wristband push-to-talk Q&A trigger: start hands-free voice immediately.
+        requestVoiceCommand();
+        break;
+      case Protocol.EVT_FALL_SUSPECTED: {
+        String msg = Protocol.describeExtendedEvent(eventId, resultCode);
+        if (audioCue != null) audioCue.vibrateTap(180L, profile);
+        sayUrgent(msg);
+        break;
+      }
+      case Protocol.EVT_FALL_CANCELLED:
+        say(Protocol.describeExtendedEvent(eventId, resultCode));
+        break;
+      case Protocol.EVT_LIGHT_STATE: {
+        cachedLightAtMs = SystemClock.elapsedRealtime();
+        cachedLightLevel =
+            resultCode == Protocol.LIGHT_DARK
+                ? LightSeeker.Level.DARK
+                : resultCode == Protocol.LIGHT_DIM
+                    ? LightSeeker.Level.DIM
+                    : resultCode == Protocol.LIGHT_GLARE
+                        ? LightSeeker.Level.VERY_BRIGHT
+                        : LightSeeker.Level.BRIGHT;
+        String msg = Protocol.describeExtendedEvent(eventId, resultCode);
+        if (!msg.isEmpty()) say(msg);
+        break;
+      }
+      case Protocol.EVT_THERMAL_STATE: {
+        String msg = Protocol.describeExtendedEvent(eventId, resultCode);
+        if (!msg.isEmpty()) {
+          if (resultCode >= Protocol.THERMAL_CRITICAL) sayUrgent(msg);
+          else say(msg);
+        }
+        break;
+      }
+      case Protocol.EVT_FIT_ADVICE: {
+        lastWearFitCode = resultCode;
+        String msg = Protocol.describeExtendedEvent(eventId, resultCode);
+        if (!msg.isEmpty() && resultCode != Protocol.FIT_GOOD) say(msg);
+        break;
+      }
       default:
         break;
     }
   }
 
+  private boolean isTalkBackActive() {
+    AccessibilityManager am = getSystemService(AccessibilityManager.class);
+    return am != null && am.isEnabled() && am.isTouchExplorationEnabled();
+  }
+
+  private String speechRateLabel() {
+    return String.format(
+        Locale.forLanguageTag("tr-TR"),
+        "Konuşma hızı: %s (%.2fx)",
+        SPEECH_RATE_LABELS[speechRateIndex],
+        SPEECH_RATES[speechRateIndex]);
+  }
+
+  private void cycleSpeechRate() {
+    speechRateIndex = (speechRateIndex + 1) % SPEECH_RATES.length;
+    getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+        .edit()
+        .putInt("speech_rate_idx", speechRateIndex)
+        .apply();
+    if (ttsReady && tts != null) tts.setSpeechRate(SPEECH_RATES[speechRateIndex]);
+    String label = speechRateLabel();
+    if (speedButton != null) {
+      speedButton.setText(label);
+      speedButton.setContentDescription("Konuşma hızını değiştir. " + label);
+    }
+    say("Konuşma hızı " + SPEECH_RATE_LABELS[speechRateIndex].toLowerCase(Locale.forLanguageTag("tr-TR")) + " olarak ayarlandı.");
+  }
+
   private void say(String s) {
+    sayInternal(s, false);
+  }
+
+  /** Urgent safety speech (smoke alarm, siren, car horn, fall/SOS): bypasses quiet/school mode. */
+  private void sayUrgent(String s) {
+    sayInternal(s, true);
+  }
+
+  private void sayInternal(String s, boolean urgent) {
+    if (s == null || s.trim().isEmpty()) return;
+    lastSpeech = s;
+    // Life-safety alerts use ASSERTIVE live region so TalkBack interrupts immediately; routine
+    // updates use POLITE to avoid cutting off user navigation or double-speaking.
+    // A live region in a background window is never announced, so urgent speech (SOS, fall,
+    // failed emergency message) goes straight to TTS while the app is not on screen.
+    if (isTalkBackActive() && (visible || !urgent)) {
+      status.setAccessibilityLiveRegion(
+          urgent
+              ? View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE
+              : View.ACCESSIBILITY_LIVE_REGION_POLITE);
+      if (s.contentEquals(status.getText())) {
+        status.setText("");
+        status.post(() -> status.setText(s));
+      } else {
+        status.setText(s);
+      }
+      return;
+    }
+    status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     status.setText(s);
-    speak(s);
+    if (!quietMode || urgent) speak(s, urgent);
+    else if (audioCue != null) audioCue.vibrateTap(30L, profile);
+  }
+
+  private String smartModeLabel() {
+    return smartMode ? "Okuma modu: Akıllı (SKT/Fiyat/Dozaj önce)" : "Okuma modu: Tam metin";
+  }
+
+  private void toggleSmartMode() {
+    smartMode = !smartMode;
+    getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+        .edit()
+        .putBoolean("smart_read_mode", smartMode)
+        .apply();
+    String label = smartModeLabel();
+    if (smartModeButton != null) {
+      smartModeButton.setText(label);
+      smartModeButton.setContentDescription("Akıllı özet okuma modunu değiştir. " + label);
+    }
+    say(
+        smartMode
+            ? "Akıllı okuma açık. Tarihi geçmiş SKT uyarısı, dozaj, tutar ve telefon önce okunur."
+            : "Tam metin okuma seçildi.");
   }
 
   private void speak(String s) {
+    speak(s, false);
+  }
+
+  private void speak(String s, boolean urgent) {
     if (s == null || s.trim().isEmpty()) return;
     lastSpeech = s;
-    if (!ttsReady) return;
+    if (!ttsReady || tts == null) return;
+    if (quietMode && !urgent) return;
+    if (audioCue != null) audioCue.requestSpeechDuckFocus();
+    Bundle params = new Bundle();
+    params.putFloat(
+        TextToSpeech.Engine.KEY_PARAM_VOLUME, urgent ? 1.0f : profile.ttsVolumeFraction());
     int max = Math.min(3000, TextToSpeech.getMaxSpeechInputLength());
-    for (int start = 0; start < s.length(); start += max)
+    List<String> chunks = SpeechChunker.splitForLowLatency(s, max);
+    for (int i = 0; i < chunks.size(); i++) {
+      String id = i == chunks.size() - 1 ? "speech-" + i + "-last" : "speech-" + i;
       tts.speak(
-          s.substring(start, Math.min(s.length(), start + max)),
-          start == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD,
-          null,
-          "speech-" + start);
+          chunks.get(i),
+          i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD,
+          params,
+          id);
+    }
+  }
+
+  /** Replays the last text slowly (0.85x) once, then restores the user's preferred speech rate. */
+  private void replaySlow() {
+    if (lastRead.isEmpty()) {
+      say("Henüz okunmuş metin yok. Önce kamerayla oku.");
+      return;
+    }
+    if (ttsReady && tts != null && !isTalkBackActive()) {
+      temporarySlowSpeech = true;
+      tts.setSpeechRate(SPEECH_RATES[0]);
+      speak(lastRead, true);
+    } else {
+      say(lastRead);
+    }
   }
 
   private boolean braceletReady() {
-    if (!ble.isReady() || !armed || usb || low) {
+    if (ble == null || !ble.isReady() || !armed || usb || low) {
       say(
           "Önce bilekliği bağla. USB kablosunu çıkar ve iki düğmeyi birlikte bir buçuk saniye tut."
               + " Pilin yeterli olduğundan emin ol.");
@@ -784,10 +1439,1259 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     }
   }
 
-  private void capture() {
+  private void toggleSoundMonitor() {
+    if ((soundMonitor != null && soundMonitor.isRunning()) || soundMonitorDesired) {
+      stopSoundMonitor(true, true);
+      return;
+    }
+    pendingAudioAction = 1;
+    if (has(Manifest.permission.RECORD_AUDIO)) startSoundMonitorNow();
+    else requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, AUDIO_PERM);
+  }
+
+  private void updateSoundMonitorUi(boolean active) {
+    if (soundMonitorLabel != null) {
+      soundMonitorLabel.setText(active ? "Çevre sesi: Açık" : "Çevre sesi: Kapalı");
+    }
+    if (soundMonitorTile != null) {
+      soundMonitorTile.setContentDescription(
+          active
+              ? "Çevre sesi tanıma açık. Kapatmak için dokun."
+              : "Çevre sesi tanıma kapalı. Yangın alarmı, siren, korna ve kapı zilini dinlemek için aç.");
+    }
+  }
+
+  private void startSoundMonitorNow() {
+    if (soundMonitor != null && soundMonitor.start()) {
+      soundMonitorDesired = true;
+      updateSoundMonitorUi(true);
+      say("Çevre sesi tanıma açıldı. Yangın alarmı, siren, korna ve kapı zili kamera açıkken bile dinlenecek.");
+    } else {
+      soundMonitorDesired = false;
+      updateSoundMonitorUi(false);
+      say("Mikrofon başlatılamadı.");
+    }
+  }
+
+  private void stopSoundMonitor(boolean announce, boolean clearDesired) {
+    boolean was = (soundMonitor != null && soundMonitor.isRunning()) || soundMonitorDesired;
+    if (clearDesired) soundMonitorDesired = false;
+    if (soundMonitor != null) soundMonitor.stop();
+    updateSoundMonitorUi(false);
+    if (was && announce) say("Çevre sesi tanıma kapatıldı.");
+  }
+
+  private void requestVoiceCommand() {
+    pendingAudioAction = 0;
+    if (has(Manifest.permission.RECORD_AUDIO)) startVoiceCommandNow();
+    else requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, AUDIO_PERM);
+  }
+
+  private void startVoiceCommandNow() {
+    if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+      captureContactByVoice = false;
+      say("Bu telefonda sesli komut servisi bulunamadı.");
+      return;
+    }
+    resumeSoundAfterVoice = soundMonitor != null && soundMonitor.isRunning();
+    if (resumeSoundAfterVoice) soundMonitor.stop();
+    if (tts != null) tts.stop();
+    voiceDispatched = false;
+    // "Heard you": an immediate tap + click instead of a spoken prompt that would delay the question.
+    waitTick();
+    if (speechRecognizer == null) {
+      speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+      speechRecognizer.setRecognitionListener(
+          new RecognitionListener() {
+            @Override
+            public void onReadyForSpeech(Bundle params) {
+              status.setText(
+                  captureContactByVoice
+                      ? "Dinliyorum… Acil kişinin cep numarasını söyle."
+                      : "Dinliyorum… (Saat kaç, Pil, Bu kaç lira, Oku, Renk, Işık, Yardım, Durdur)");
+            }
+
+            @Override
+            public void onBeginningOfSpeech() {}
+
+            @Override
+            public void onRmsChanged(float rmsdB) {}
+
+            @Override
+            public void onBufferReceived(byte[] buffer) {}
+
+            @Override
+            public void onEndOfSpeech() {}
+
+            @Override
+            public void onError(int error) {
+              restoreSoundAfterVoice();
+              boolean capturing = captureContactByVoice;
+              captureContactByVoice = false;
+              if (voiceDispatched || !visible || SpeechErrorHint.isSilent(error)) return;
+              String hint = SpeechErrorHint.forError(error, !offlineSpeechHintGiven);
+              if (SpeechErrorHint.needsOfflinePack(error)) offlineSpeechHintGiven = true;
+              else if (capturing)
+                hint = "Numara anlaşılamadı. Rakamları tek tek söyle ya da Acil kişiler ekranından yaz.";
+              say(hint);
+            }
+
+            @Override
+            public void onPartialResults(Bundle partialResults) {
+              if (voiceDispatched || captureContactByVoice || partialResults == null) return;
+              ArrayList<String> list =
+                  partialResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+              if (list == null || list.isEmpty()) return;
+              VoiceCommandParser.Command cmd = VoiceCommandParser.parsePartial(list.get(0));
+              if (cmd != VoiceCommandParser.Command.UNKNOWN) {
+                voiceDispatched = true;
+                if (speechRecognizer != null) speechRecognizer.cancel();
+                restoreSoundAfterVoice();
+                dispatchVoiceCommand(cmd, list.get(0));
+              }
+            }
+
+            @Override
+            public void onResults(Bundle results) {
+              restoreSoundAfterVoice();
+              if (voiceDispatched) return;
+              ArrayList<String> list =
+                  results == null
+                      ? null
+                      : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+              if (list == null || list.isEmpty()) {
+                captureContactByVoice = false;
+                say("Sesli komut algılanamadı.");
+                return;
+              }
+              voiceDispatched = true;
+              if (captureContactByVoice) {
+                captureContactByVoice = false;
+                handleSpokenContact(list.get(0));
+                return;
+              }
+              dispatchVoiceCommand(VoiceCommandParser.parse(list.get(0)), list.get(0));
+            }
+
+            @Override
+            public void onEvent(int eventType, Bundle params) {}
+          });
+    }
+    Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+    intent.putExtra(
+        RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+    intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR");
+    // Keep recognition on the phone when the Turkish offline model exists (privacy, no network
+    // wait); onError explains how to download it when it is missing.
+    intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+    intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+    intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+    intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 600L);
+    intent.putExtra(
+        RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 450L);
+    speechRecognizer.startListening(intent);
+  }
+
+  private void restoreSoundAfterVoice() {
+    if (resumeSoundAfterVoice) {
+      resumeSoundAfterVoice = false;
+      boolean restarted = soundMonitor != null && visible && soundMonitor.start();
+      updateSoundMonitorUi(restarted);
+    }
+  }
+
+  private void dispatchVoiceCommand(VoiceCommandParser.Command cmd, String spoken) {
+    switch (cmd) {
+      case INSTANT_READ:
+        launchInstant(InstantReadActivity.MODE_TEXT, SmartTextAnalyzer.QuestionIntent.FULL);
+        break;
+      case ASK_EXPIRY:
+        answerTargetedOrScan(SmartTextAnalyzer.QuestionIntent.EXPIRY);
+        break;
+      case ASK_PRICE:
+        answerTargetedOrScan(SmartTextAnalyzer.QuestionIntent.PRICE);
+        break;
+      case ASK_DOSAGE:
+        answerTargetedOrScan(SmartTextAnalyzer.QuestionIntent.DOSAGE);
+        break;
+      case ASK_ALLERGEN:
+        answerTargetedOrScan(SmartTextAnalyzer.QuestionIntent.ALLERGEN);
+        break;
+      case DETECT_COLOR:
+        launchInstant(InstantReadActivity.MODE_COLOR);
+        break;
+      case CHECK_LIGHT:
+        answerRoomLightFastOrScan();
+        break;
+      case REPEAT:
+        replayRead();
+        break;
+      case REPEAT_SLOW:
+        replaySlow();
+        break;
+      case SUMMARY_LAST:
+        say(QuickAnswer.summarizeLastRead(lastRawRead.isEmpty() ? lastRead : lastRawRead, profile));
+        break;
+      case STOP: {
+        boolean sosCancelled = cancelEmergency();
+        stopNavigation("Sesli komutla durduruldu.", false);
+        stopRecording(false);
+        stopSoundMonitor(false, true);
+        bargeInStopSpeechAndWait();
+        if (ble != null) ble.send(Protocol.STOP_ALL);
+        say(sosCancelled ? "Acil mesaj iptal edildi." : "Durduruldu.");
+        break;
+      }
+      case IDENTIFY_MONEY:
+        launchInstant(InstantReadActivity.MODE_MONEY);
+        break;
+      case READ_QR:
+        launchInstant(InstantReadActivity.MODE_QR);
+        break;
+      case EMERGENCY_CONTACTS:
+        showEmergencyContactsDialog();
+        say(EmergencyPlan.listSpeech(emergencyContacts.load()));
+        break;
+      case ADD_EMERGENCY_CONTACT:
+        startContactVoiceCapture();
+        break;
+      case DIAL_EMERGENCY:
+        dialEmergency();
+        break;
+      case LOCATION:
+        withPermissions(this::answerWhereAmI);
+        break;
+      case SHARE_LOCATION:
+        withPermissions(this::shareCurrentLocation);
+        break;
+      case SOS_CAREGIVER:
+        requestCaregiverSos();
+        break;
+      case TIME:
+        say(currentTimeAnswer());
+        break;
+      case DATE:
+        say(currentDateAnswer());
+        break;
+      case BATTERY:
+        say(currentBatteryAnswer());
+        break;
+      case SILENT_CLOCK:
+        triggerSilentClock();
+        break;
+      case TOGGLE_QUIET_MODE:
+        toggleQuietMode();
+        break;
+      case WEAR_GUIDE:
+        say(
+            lastWearFitCode != Protocol.FIT_UNKNOWN
+                ? QuickAnswer.wearFitStatus(lastWearFitCode) + " " + wearGuide.next()
+                : wearGuide.next());
+        break;
+      case HELP:
+        say(QuickAnswer.help(profile));
+        break;
+      case FIND_BRACELET:
+        if (braceletReady()) {
+          ble.send(Protocol.FIND);
+          say("Bileklik titriyor. Titreşimi takip et.");
+        }
+        break;
+      case FIND_LIGHT:
+        launchInstant(InstantReadActivity.MODE_LIGHT_SEEK);
+        break;
+      case NEXT_STEP:
+        say(nextStep());
+        break;
+      case REMAINING:
+        say(remaining());
+        break;
+      case TOGGLE_SOUND_MONITOR:
+        toggleSoundMonitor();
+        break;
+      default:
+        say(QuickAnswer.unknown(spoken));
+        break;
+    }
+  }
+
+  /**
+   * Answers SKT/price/dosage/allergen in <10 ms from the last scanned label when already present,
+   * otherwise opens live camera targeted directly at that question intent.
+   */
+  private void answerTargetedOrScan(SmartTextAnalyzer.QuestionIntent intent) {
+    if (!lastRawRead.isEmpty()) {
+      SmartTextAnalyzer.Analysis a = SmartTextAnalyzer.analyze(lastRawRead, LocalDate.now());
+      boolean hasHit =
+          (intent == SmartTextAnalyzer.QuestionIntent.EXPIRY && a.expiry != null)
+              || (intent == SmartTextAnalyzer.QuestionIntent.PRICE
+                  && (a.price != null || a.banknote != null))
+              || (intent == SmartTextAnalyzer.QuestionIntent.DOSAGE && a.dosage != null)
+              || (intent == SmartTextAnalyzer.QuestionIntent.ALLERGEN && a.allergens != null);
+      if (hasHit) {
+        say(SmartTextAnalyzer.answerQuestion(lastRawRead, intent, profile, LocalDate.now()));
+        return;
+      }
+    }
+    launchInstant(InstantReadActivity.MODE_TEXT, intent);
+  }
+
+  /** Instant (<10 ms) cached room light answer if measured recently, otherwise live light check. */
+  private void answerRoomLightFastOrScan() {
+    long age = SystemClock.elapsedRealtime() - cachedLightAtMs;
+    String cached = QuickAnswer.cachedRoomLight(cachedLightLevel, age, 20000L);
+    if (cached != null) {
+      say(cached);
+      return;
+    }
+    if (ble != null && ble.isReady() && armed && !usb && !low) {
+      ble.send(Protocol.LIGHT_CHECK);
+    }
+    launchInstant(InstantReadActivity.MODE_LIGHT);
+  }
+
+  /** Silent haptic time: taps time on wristband (BLE HAPTIC_CLOCK) and phone vibration motor. */
+  private void triggerSilentClock() {
+    LocalTime now = LocalTime.now();
+    HapticClock.Pattern pat =
+        HapticClock.encodeTime(
+            now.getHour(), now.getMinute(), HapticClock.Timing.forProfile(profile));
+    if (ble != null && ble.isReady() && armed && !usb && !low) {
+      ble.send(Protocol.HAPTIC_CLOCK);
+    }
+    boolean vibrated = audioCue != null && audioCue.vibrateClock(pat, profile);
+    String label = "Sessiz saat titreşimle bildiriliyor: " + QuickAnswer.time(now.getHour(), now.getMinute());
+    status.setText(label);
+    if (!vibrated && !quietMode) say(QuickAnswer.time(now.getHour(), now.getMinute()));
+  }
+
+  private void updateQuietModeUi() {
+    if (quietModeLabel != null) {
+      quietModeLabel.setText(quietMode ? "Sessiz mod: Açık" : "Sessiz mod: Kapalı");
+    }
+    if (quietModeTile != null) {
+      quietModeTile.setContentDescription(
+          quietMode
+              ? "Sessiz okul veya toplantı modu açık. Kapatmak için dokun."
+              : "Sessiz okul veya toplantı modu kapalı. Yalnız titreşimle kullanmak için aç.");
+    }
+  }
+
+  private void toggleQuietMode() {
+    quietMode = !quietMode;
+    getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+        .edit()
+        .putBoolean("quiet_mode", quietMode)
+        .apply();
+    updateQuietModeUi();
+    if (ble != null && ble.isReady()) {
+      ble.send(quietMode ? Protocol.QUIET_ON : Protocol.QUIET_OFF);
+    }
+    if (audioCue != null) audioCue.vibrateTap(45L, profile);
+    String msg = QuickAnswer.quietModeState(quietMode, profile);
+    status.setText(msg);
+    if (!quietMode) say(msg);
+    else if (isTalkBackActive()) say(msg);
+  }
+
+  /** SOS button and voice command: the emergency plan (with Senior/Child confirmation). */
+  private void requestCaregiverSos() {
+    startEmergency(EmergencyPlan.Reason.MANUAL_SOS);
+  }
+
+  // ---- Emergency: countdown, SMS escalation, share-sheet fallback, 112 dial ---------------
+
+  /** Entry point for the SOS button/voice command and bracelet SOS / confirmed-fall events. */
+  private void startEmergency(EmergencyPlan.Reason reason) {
+    long now = SystemClock.elapsedRealtime();
+    EmergencyPlan.Session running = sosSession;
+    if (running != null && running.isActive()) {
+      // A fall during a manual countdown upgrades the message; it never restarts the wait.
+      if (running.upgrade(reason, now, EmergencyPlan.countdownSeconds(profile, reason)))
+        sayUrgent(sosCountdownText(running.secondsLeft(now)));
+      return;
+    }
+    EmergencyPlan.Decision decision = sosGate.check(reason, now);
+    if (decision == EmergencyPlan.Decision.DUPLICATE) {
+      sayUrgent(EmergencyPlan.Gate.speech(decision));
+      return;
+    }
+    if (decision == EmergencyPlan.Decision.RATE_LIMITED) {
+      if (appOnScreen()) sayUrgent(EmergencyPlan.Gate.speech(decision));
+      escalateToShare(
+          reason,
+          composeEmergencyMessage(reason),
+          false,
+          EmergencyPlan.backgroundRateLimitedSpeech());
+      return;
+    }
+    if (EmergencyPlan.requiresConfirmation(profile, reason) && !isFinishing() && !isDestroyed()) {
+      String msg =
+          emergencyContacts.load().isEmpty()
+              ? "Acil konum paylaşımı başlatılsın mı?"
+              : "Acil kişilere konumunla SMS gönderilsin mi?";
+      say(msg);
+      new AlertDialog.Builder(this)
+          .setTitle("Acil yardım onayı")
+          .setMessage(msg)
+          .setPositiveButton("Gönder", (d, w) -> beginCountdown(reason))
+          .setNegativeButton("Vazgeç", (d, w) -> say("İptal edildi."))
+          .show();
+      return;
+    }
+    beginCountdown(reason);
+  }
+
+  private void beginCountdown(EmergencyPlan.Reason reason) {
+    long now = SystemClock.elapsedRealtime();
+    int seconds = EmergencyPlan.countdownSeconds(profile, reason);
+    sosSession = new EmergencyPlan.Session(reason, now, seconds);
+    sosFix = currentFix();
+    startSosLocationUpdates();
+    String text = sosCountdownText(seconds);
+    sayUrgent(text);
+    if (seconds <= 0) {
+      dispatchEmergency();
+      return;
+    }
+    showSosDialog(text);
+    handler.removeCallbacks(sosTick);
+    handler.postDelayed(sosTick, 1000);
+  }
+
+  private String sosCountdownText(int secondsLeft) {
+    EmergencyPlan.Session s = sosSession;
+    EmergencyPlan.Reason reason = s == null ? EmergencyPlan.Reason.MANUAL_SOS : s.reason();
+    int contacts = emergencyContacts.load().size();
+    EmergencyPlan.Channel channel =
+        EmergencyPlan.channel(contacts, has(Manifest.permission.SEND_SMS), canSendSms());
+    return EmergencyPlan.countdownSpeech(secondsLeft, channel, contacts, reason);
+  }
+
+  /** Large, TalkBack-labelled countdown with Cancel first; back also cancels. */
+  private void showSosDialog(String text) {
+    dismissSosDialog();
+    if (isFinishing() || isDestroyed()) return;
+    LinearLayout box = ui.column();
+    box.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(12));
+    sosMessageView = ui.text(text, 20, R.color.text);
+    box.addView(sosMessageView, ui.matchWrap(0));
+    ui.button(
+        box,
+        "İptal",
+        R.drawable.ic_close,
+        Ui.Style.DANGER,
+        () -> {
+          if (cancelEmergency()) sayUrgent("Acil mesaj iptal edildi.");
+        });
+    ui.button(
+        box,
+        "Şimdi gönder",
+        R.drawable.ic_warning,
+        Ui.Style.PRIMARY,
+        () -> {
+          EmergencyPlan.Session s = sosSession;
+          if (s != null) s.sendNow(SystemClock.elapsedRealtime());
+          dispatchEmergency();
+        });
+    ui.button(box, "112'yi ara", R.drawable.ic_warning, Ui.Style.OUTLINE, this::dialEmergency);
+    ScrollView scroll = new ScrollView(this);
+    scroll.addView(box);
+    sosDialog =
+        new AlertDialog.Builder(this)
+            .setTitle("Acil yardım")
+            .setView(scroll)
+            .setOnCancelListener(
+                d -> {
+                  if (cancelEmergency()) sayUrgent("Acil mesaj iptal edildi.");
+                })
+            .create();
+    sosDialog.setCanceledOnTouchOutside(false);
+    sosDialog.show();
+  }
+
+  private void dismissSosDialog() {
+    if (sosDialog != null) {
+      try {
+        sosDialog.dismiss();
+      } catch (IllegalArgumentException ignored) {
+      }
+    }
+    sosDialog = null;
+    sosMessageView = null;
+  }
+
+  /** Stops a running countdown; true when there was one to stop. */
+  private boolean cancelEmergency() {
+    EmergencyPlan.Session s = sosSession;
+    boolean cancelled = s != null && s.cancel();
+    handler.removeCallbacks(sosTick);
+    if (cancelled) {
+      dismissSosDialog();
+      stopSosLocationUpdates();
+    }
+    return cancelled;
+  }
+
+  private void dispatchEmergency() {
+    EmergencyPlan.Session s = sosSession;
+    if (s == null || !s.isActive()) return;
+    s.markDispatched();
+    handler.removeCallbacks(sosTick);
+    dismissSosDialog();
+    EmergencyPlan.Reason reason = s.reason();
+    // The gate records a send only when SMS starts (kept if a part succeeds) or the share sheet
+    // really opens, so a failed attempt never blocks a retry.
+    String message = composeEmergencyMessage(reason);
+    stopSosLocationUpdates();
+    lastSosMessage = message;
+    List<String> contacts = emergencyContacts.load();
+    boolean permission = has(Manifest.permission.SEND_SMS);
+    boolean telephony = canSendSms();
+    if (EmergencyPlan.channel(contacts.size(), permission, telephony) == EmergencyPlan.Channel.SMS) {
+      sendEmergencySms(reason, contacts, message);
+      return;
+    }
+    if (!contacts.isEmpty() && telephony && !permission
+        && reason == EmergencyPlan.Reason.MANUAL_SOS && visible) {
+      // The user is conscious and holding the phone: ask once, then send or fall back.
+      pendingSosMessage = message;
+      pendingSosReason = reason;
+      sayUrgent("SMS izni gerekiyor. İzin verirsen mesaj hemen gönderilir.");
+      requestPermissions(new String[] {Manifest.permission.SEND_SMS}, SMS_PERM);
+      return;
+    }
+    if (appOnScreen()) {
+      sayUrgent(EmergencyPlan.fallbackSpeech(contacts.size(), permission, telephony));
+    }
+    escalateToShare(reason, message, true, null);
+  }
+
+  private String composeEmergencyMessage(EmergencyPlan.Reason reason) {
+    EmergencyPlan.Fix fix = EmergencyPlan.Fix.better(sosFix, currentFix());
+    LocalTime now = LocalTime.now();
+    return EmergencyPlan.compose(reason, fix, phoneBatteryPercent(), now.getHour(), now.getMinute());
+  }
+
+  private int phoneBatteryPercent() {
+    BatteryManager bm = getSystemService(BatteryManager.class);
+    int pct = bm == null ? -1 : bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+    return pct < 0 || pct > 100 ? -1 : pct;
+  }
+
+  private static EmergencyPlan.Fix fixFrom(Location l) {
+    long age = (SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1_000_000L;
+    return new EmergencyPlan.Fix(
+        l.getLatitude(), l.getLongitude(), l.hasAccuracy() ? l.getAccuracy() : Float.NaN, Math.max(0L, age));
+  }
+
+  /** Best known position without waiting: navigation fix, recorder fix, last known fixes. */
+  @SuppressLint("MissingPermission")
+  private EmergencyPlan.Fix currentFix() {
+    long now = SystemClock.elapsedRealtime();
+    EmergencyPlan.Fix best = null;
+    if (!Double.isNaN(fixLat))
+      best = new EmergencyPlan.Fix(fixLat, fixLon, Float.NaN, lastGps > 0 ? now - lastGps : -1L);
+    if (!Double.isNaN(recLat))
+      best = EmergencyPlan.Fix.better(best, new EmergencyPlan.Fix(recLat, recLon, recAcc, -1L));
+    if (locations != null
+        && (has(Manifest.permission.ACCESS_FINE_LOCATION)
+            || has(Manifest.permission.ACCESS_COARSE_LOCATION))) {
+      for (String provider : new String[] {LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+        try {
+          Location l = locations.getLastKnownLocation(provider);
+          if (l != null) best = EmergencyPlan.Fix.better(best, fixFrom(l));
+        } catch (SecurityException | IllegalArgumentException ignored) {
+        }
+      }
+    }
+    return best;
+  }
+
+  /** Fresh fixes during the countdown improve the link; never blocks or delays sending. */
+  @SuppressLint("MissingPermission")
+  private void startSosLocationUpdates() {
+    if (locations == null || sosLocationListener != null) return;
+    if (!has(Manifest.permission.ACCESS_FINE_LOCATION)
+        && !has(Manifest.permission.ACCESS_COARSE_LOCATION)) return;
+    // Anonymous class, not a lambda: before API 30 the framework calls every listener method.
+    sosLocationListener =
+        new LocationListener() {
+          @Override
+          public void onLocationChanged(Location l) {
+            sosFix = EmergencyPlan.Fix.better(sosFix, fixFrom(l));
+          }
+
+          @Override
+          public void onProviderEnabled(String p) {}
+
+          @Override
+          public void onProviderDisabled(String p) {}
+
+          @Override
+          public void onStatusChanged(String p, int s, Bundle extras) {}
+        };
+    for (String provider : new String[] {LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+      try {
+        if (locations.isProviderEnabled(provider))
+          locations.requestLocationUpdates(provider, 1000L, 0f, sosLocationListener, Looper.getMainLooper());
+      } catch (SecurityException | IllegalArgumentException ignored) {
+      }
+    }
+  }
+
+  private void stopSosLocationUpdates() {
+    if (locations != null && sosLocationListener != null) {
+      try {
+        locations.removeUpdates(sosLocationListener);
+      } catch (RuntimeException ignored) {
+      }
+    }
+    sosLocationListener = null;
+  }
+
+  /** SMS needs a telephony radio and a ready SIM; tablets and SIM-less phones fall back. */
+  /** The device can send SMS at all (SIM state aside). */
+  private boolean hasSmsFeature() {
+    PackageManager pm = getPackageManager();
+    return Build.VERSION.SDK_INT >= 33
+        ? pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_MESSAGING)
+        : pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY);
+  }
+
+  private boolean canSendSms() {
+    if (!hasSmsFeature()) return false;
+    try {
+      TelephonyManager tm = getSystemService(TelephonyManager.class);
+      return tm == null || tm.getSimState() == TelephonyManager.SIM_STATE_READY;
+    } catch (RuntimeException e) {
+      return true;
+    }
+  }
+
+  private void sendEmergencySms(
+      EmergencyPlan.Reason reason, List<String> contacts, String message) {
+    lastSosMessage = message;
+    pendingSosReason = reason;
+    if (contacts.isEmpty()
+        || checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+      if (appOnScreen()) sayUrgent(EmergencyPlan.fallbackSpeech(contacts.size(), false, true));
+      escalateToShare(reason, message, true, null);
+      return;
+    }
+    SmsManager sms;
+    try {
+      sms = Build.VERSION.SDK_INT >= 31 ? getSystemService(SmsManager.class) : SmsManager.getDefault();
+    } catch (RuntimeException e) {
+      sms = null;
+    }
+    if (sms == null) {
+      if (appOnScreen()) sayUrgent(EmergencyPlan.fallbackSpeech(contacts.size(), true, false));
+      escalateToShare(reason, message, true, null);
+      return;
+    }
+    ensureSmsReceiver();
+    ArrayList<String> parts = sms.divideMessage(message);
+    int batch = ++sosBatch;
+    EmergencyPlan.Delivery delivery = new EmergencyPlan.Delivery(contacts, parts.size());
+    sosDelivery = delivery;
+    // Provisional: merges a repeated trigger while in flight; dropped if no part succeeds.
+    sosGateToken = sosGate.begin(reason, SystemClock.elapsedRealtime());
+    saveSosGate();
+    for (int i = 0; i < contacts.size(); i++) {
+      ArrayList<PendingIntent> sent = new ArrayList<>();
+      for (int j = 0; j < parts.size(); j++) {
+        Intent result =
+            new Intent(ACTION_SOS_SENT)
+                .setPackage(getPackageName())
+                .putExtra("batch", batch)
+                .putExtra("contact", i);
+        sent.add(
+            PendingIntent.getBroadcast(
+                this,
+                (batch % 1000) * 1000 + i * 100 + j,
+                result,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_ONE_SHOT));
+      }
+      try {
+        sms.sendMultipartTextMessage(contacts.get(i), null, parts, sent, null);
+      } catch (RuntimeException e) {
+        delivery.markFailed(i);
+      }
+    }
+    handler.removeCallbacks(sosReportTimeout);
+    if (delivery.isComplete()) reportDelivery(false);
+    else handler.postDelayed(sosReportTimeout, 30_000L);
+  }
+
+  private void ensureSmsReceiver() {
+    if (smsSentReceiver != null) return;
+    smsSentReceiver =
+        new BroadcastReceiver() {
+          @Override
+          public void onReceive(Context context, Intent intent) {
+            EmergencyPlan.Delivery d = sosDelivery;
+            if (d == null || intent.getIntExtra("batch", -1) != sosBatch) return;
+            d.onPart(intent.getIntExtra("contact", -1), getResultCode() == Activity.RESULT_OK);
+            if (d.isComplete()) reportDelivery(false);
+          }
+        };
+    ContextCompat.registerReceiver(
+        this, smsSentReceiver, new IntentFilter(ACTION_SOS_SENT), ContextCompat.RECEIVER_NOT_EXPORTED);
+  }
+
+  private void reportDelivery(boolean timedOut) {
+    handler.removeCallbacks(sosReportTimeout);
+    EmergencyPlan.Delivery d = sosDelivery;
+    if (d == null) return;
+    sosDelivery = null;
+    // Keep the gate record only when at least one SMS part really went out.
+    sosGate.settle(sosGateToken, !d.noneSent());
+    sosGateToken = Long.MIN_VALUE;
+    saveSosGate();
+    boolean shareNeeded = d.noneSent() && d.unknownCount() == 0;
+    if (!shareNeeded || appOnScreen()) sayUrgent(d.summary(timedOut));
+    if (shareNeeded) escalateToShare(pendingSosReason, lastSosMessage, true, null);
+  }
+
+  /**
+   * Share-sheet fallback. On screen the chooser opens, and with {@code record} the gate counts
+   * it only when it really opened. Off screen Android 10+ silently blocks activity starts, so
+   * the reason is spoken ({@code backgroundSpeech}, or why SMS is impossible) and a
+   * high-priority notification carries the chooser and a 112 dial action instead.
+   */
+  private void escalateToShare(
+      EmergencyPlan.Reason reason, String message, boolean record, String backgroundSpeech) {
+    boolean onScreen = appOnScreen();
+    boolean canOpenUi = onScreen || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q;
+    if (!onScreen) {
+      String why =
+          backgroundSpeech != null
+              ? backgroundSpeech
+              : EmergencyPlan.backgroundFailureSpeech(
+                  emergencyContacts.load().size(), has(Manifest.permission.SEND_SMS), canSendSms());
+      postEmergencyNotification(message, why);
+      sayUrgent(why);
+    }
+    if (canOpenUi && shareEmergencyText(message) && record) {
+      sosGate.recordSent(reason, SystemClock.elapsedRealtime());
+      saveSosGate();
+    }
+  }
+
+  /**
+   * The user can see and use this app right now (this screen or the camera reader in front,
+   * display on and unlocked); otherwise Android 10+ blocks starting the share sheet.
+   */
+  private boolean appOnScreen() {
+    boolean foreground = visible;
+    if (!foreground) {
+      ActivityManager.RunningAppProcessInfo info = new ActivityManager.RunningAppProcessInfo();
+      ActivityManager.getMyMemoryState(info);
+      foreground =
+          info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
+    }
+    if (!foreground) return false;
+    PowerManager power = getSystemService(PowerManager.class);
+    KeyguardManager keyguard = getSystemService(KeyguardManager.class);
+    return (power == null || power.isInteractive())
+        && (keyguard == null || !keyguard.isKeyguardLocked());
+  }
+
+  /** True when the chooser was started. */
+  private boolean shareEmergencyText(String message) {
+    try {
+      startActivity(emergencyShareIntent(message));
+      return true;
+    } catch (ActivityNotFoundException e) {
+      sayUrgent("Paylaşacak uygulama bulunamadı. 112'yi aramak için 112'yi ara de.");
+      return false;
+    }
+  }
+
+  private static Intent emergencyShareIntent(String message) {
+    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+    send.putExtra(Intent.EXTRA_TEXT, message);
+    return Intent.createChooser(send, "Acil mesajı paylaş");
+  }
+
+  /**
+   * Heads-up notification when the emergency message could not go out while the app was off
+   * screen: tapping it opens the share sheet with the message, the action dials 112 (the user
+   * still presses call). The text holds no location; that stays inside the share intent.
+   */
+  private void postEmergencyNotification(String message, String why) {
+    NotificationManager nm = getSystemService(NotificationManager.class);
+    if (nm == null) return;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        && !has(Manifest.permission.POST_NOTIFICATIONS)) {
+      return;
+    }
+    if (nm.getNotificationChannel(SOS_CHANNEL_ID) == null) {
+      NotificationChannel channel =
+          new NotificationChannel(
+              SOS_CHANNEL_ID, "Acil durum", NotificationManager.IMPORTANCE_HIGH);
+      channel.setDescription("Acil mesaj otomatik gönderilemediğinde uyarır.");
+      channel.enableVibration(true);
+      channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+      nm.createNotificationChannel(channel);
+    }
+    PendingIntent share =
+        PendingIntent.getActivity(
+            this,
+            SOS_NOTIFICATION_ID,
+            emergencyShareIntent(message),
+            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    PendingIntent dial =
+        PendingIntent.getActivity(
+            this,
+            SOS_NOTIFICATION_ID + 1,
+            new Intent(Intent.ACTION_DIAL, Uri.parse("tel:112")),
+            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    Notification n =
+        new Notification.Builder(this, SOS_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_warning)
+            .setContentTitle("Acil mesaj gönderilemedi")
+            .setContentText("Dokun: acil mesajı paylaş")
+            .setStyle(new Notification.BigTextStyle().bigText(why))
+            // Alarm category: heard under the default Do Not Disturb rules.
+            .setCategory(Notification.CATEGORY_ALARM)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setContentIntent(share)
+            .addAction(
+                new Notification.Action.Builder(
+                        Icon.createWithResource(this, R.drawable.ic_share), "Mesajı paylaş", share)
+                    .build())
+            .addAction(
+                new Notification.Action.Builder(
+                        Icon.createWithResource(this, R.drawable.ic_warning), "112'yi ara", dial)
+                    .build())
+            .setAutoCancel(true)
+            .build();
+    try {
+      nm.notify(SOS_NOTIFICATION_ID, n);
+    } catch (SecurityException ignored) {
+      // Permission revoked between the check and the call: the spoken message still went out.
+    }
+  }
+
+  private void saveSosGate() {
+    emergencyContacts.saveGate(sosGate, bootId());
+  }
+
+  /** Boot counter for the persisted gate's elapsed-realtime stamps (-1 when unavailable). */
+  private long bootId() {
+    try {
+      return Settings.Global.getInt(getContentResolver(), Settings.Global.BOOT_COUNT, -1);
+    } catch (RuntimeException e) {
+      return -1L;
+    }
+  }
+
+  /** Opens the dialer with 112 filled in; the user presses call. Never places the call itself. */
+  private void dialEmergency() {
+    sayUrgent("112 tuşlandı. Aramak için yeşil arama tuşuna bas.");
+    try {
+      startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:112")));
+    } catch (ActivityNotFoundException | SecurityException e) {
+      sayUrgent("Arama ekranı açılamadı. 112'yi telefonun tuş takımından ara.");
+    }
+  }
+
+  // ---- Emergency contacts: accessible dialog + voice capture -------------------------------
+
+  private LinearLayout contactsBox;
+
+  private void showEmergencyContactsDialog() {
+    if (isFinishing() || isDestroyed()) return;
+    if (contactsDialog != null && contactsDialog.isShowing()) {
+      fillContactsBox();
+      return;
+    }
+    contactsBox = ui.column();
+    contactsBox.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
+    fillContactsBox();
+    ScrollView scroll = new ScrollView(this);
+    scroll.addView(contactsBox);
+    contactsDialog =
+        new AlertDialog.Builder(this)
+            .setTitle("Acil kişiler")
+            .setView(scroll)
+            .setNegativeButton("Kapat", null)
+            .create();
+    contactsDialog.show();
+  }
+
+  private void fillContactsBox() {
+    LinearLayout box = contactsBox;
+    if (box == null) return;
+    box.removeAllViews();
+    List<String> list = emergencyContacts.load();
+    box.addView(
+        ui.text(
+            "Acil yardımda bu kişilere konumunla SMS gider. En fazla "
+                + EmergencyPlan.MAX_CONTACTS
+                + " cep numarası.",
+            16,
+            R.color.text_muted),
+        ui.matchWrap(0));
+    if (list.isEmpty()) box.addView(ui.text("Kayıtlı acil kişi yok.", 18, R.color.text), ui.matchWrap(8));
+    for (String number : list) {
+      Button remove =
+          ui.button(
+              box,
+              "Sil: " + EmergencyPlan.display(number),
+              R.drawable.ic_delete,
+              Ui.Style.DANGER_OUTLINE,
+              () -> {
+                announce(emergencyContacts.remove(number).message);
+                fillContactsBox();
+              });
+      remove.setContentDescription("Acil kişiyi sil: " + EmergencyPlan.spoken(number));
+    }
+    if (list.size() < EmergencyPlan.MAX_CONTACTS) {
+      TextView label = ui.label("YENİ CEP NUMARASI");
+      box.addView(label, ui.matchWrap(16));
+      EditText input = new EditText(this);
+      input.setId(View.generateViewId());
+      input.setInputType(InputType.TYPE_CLASS_PHONE);
+      input.setHint("Örnek: 0532 123 45 67");
+      input.setTextSize(20);
+      input.setMinHeight(ui.dp(56));
+      label.setLabelFor(input.getId());
+      box.addView(input, ui.matchWrap(4));
+      ui.button(
+          box,
+          "Numarayı ekle",
+          R.drawable.ic_save,
+          Ui.Style.PRIMARY,
+          () -> {
+            EmergencyPlan.Change c = emergencyContacts.add(input.getText().toString());
+            if (!c.ok) input.setError(c.message);
+            announce(c.message);
+            if (c.ok) {
+              fillContactsBox();
+              requestSmsPermissionIfNeeded();
+            }
+          });
+      ui.button(
+          box, "Numarayı sesle söyle", R.drawable.ic_volume, Ui.Style.OUTLINE,
+          this::startContactVoiceCapture);
+    }
+    ui.button(
+        box,
+        "Kayıtlı numaraları dinle",
+        R.drawable.ic_replay,
+        Ui.Style.OUTLINE,
+        () -> announce(EmergencyPlan.listSpeech(emergencyContacts.load())));
+  }
+
+  /** Speaks feedback; inside the contacts dialog TalkBack hears it from the dialog itself. */
+  private void announce(String msg) {
+    if (isTalkBackActive() && contactsDialog != null && contactsDialog.isShowing() && contactsBox != null) {
+      lastSpeech = msg;
+      status.setText(msg);
+      contactsBox.announceForAccessibility(msg);
+    } else {
+      say(msg);
+    }
+  }
+
+  /**
+   * Called right after an emergency contact is saved, while the user is on screen: SMS (and,
+   * on Android 13+, notification) permission must already be granted when an emergency comes,
+   * because a fallen user cannot answer a prompt and a background app cannot show one.
+   */
+  private void requestSmsPermissionIfNeeded() {
+    ArrayList<String> missing = new ArrayList<>();
+    if (!has(Manifest.permission.SEND_SMS) && hasSmsFeature()) {
+      missing.add(Manifest.permission.SEND_SMS);
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        && !has(Manifest.permission.POST_NOTIFICATIONS)) {
+      missing.add(Manifest.permission.POST_NOTIFICATIONS);
+    }
+    if (!missing.isEmpty()) {
+      pendingSosMessage = null;
+      requestPermissions(missing.toArray(new String[0]), SMS_PERM);
+    }
+  }
+
+  private void startContactVoiceCapture() {
+    if (emergencyContacts.load().size() >= EmergencyPlan.MAX_CONTACTS) {
+      say("En fazla 3 acil kişi kaydedilebilir. Önce birini sil.");
+      showEmergencyContactsDialog();
+      return;
+    }
+    if (contactsDialog != null && contactsDialog.isShowing()) contactsDialog.dismiss();
+    captureContactByVoice = true;
+    requestVoiceCommand();
+  }
+
+  private void handleSpokenContact(String text) {
+    if (VoiceCommandParser.parse(text) == VoiceCommandParser.Command.STOP) {
+      say("Numara ekleme iptal edildi.");
+      return;
+    }
+    String digits = EmergencyPlan.digitsFromSpeech(text);
+    if (digits == null) {
+      say(
+          "Numara anlaşılamadı: " + text
+              + ". Rakamları tek tek söyle ya da Acil kişiler ekranından yaz.");
+      return;
+    }
+    EmergencyPlan.Change c = emergencyContacts.add(digits);
+    say(c.message);
+    if (c.ok) requestSmsPermissionIfNeeded();
+  }
+
+  /** Centre half of a photo on a ~32x32 grid for the banknote colour cue. */
+  private static int[] centerSamples(Bitmap bmp) {
+    int w = bmp.getWidth(), h = bmp.getHeight();
+    if (w <= 0 || h <= 0) return new int[0];
+    int x0 = w / 4, x1 = Math.max(x0 + 1, w * 3 / 4), y0 = h / 4, y1 = Math.max(y0 + 1, h * 3 / 4);
+    int stepX = Math.max(1, (x1 - x0) / 32), stepY = Math.max(1, (y1 - y0) / 32);
+    int[] out = new int[((x1 - x0) / stepX + 1) * ((y1 - y0) / stepY + 1)];
+    int n = 0;
+    for (int y = y0; y < y1; y += stepY)
+      for (int x = x0; x < x1 && n < out.length; x += stepX) out[n++] = bmp.getPixel(x, y) & 0x00FFFFFF;
+    return Arrays.copyOf(out, n);
+  }
+
+  private String currentTimeAnswer() {
+    java.time.LocalTime now = java.time.LocalTime.now();
+    return QuickAnswer.time(now.getHour(), now.getMinute());
+  }
+
+  private String currentDateAnswer() {
+    java.time.LocalDate d = java.time.LocalDate.now();
+    return QuickAnswer.date(
+        d.getYear(), d.getMonthValue(), d.getDayOfMonth(), d.getDayOfWeek().getValue());
+  }
+
+  private String currentBatteryAnswer() {
+    int phone = -1;
+    BatteryManager bm = getSystemService(BatteryManager.class);
+    if (bm != null) phone = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+    boolean connected = ble != null && ble.isReady() && seenTelemetry;
+    return QuickAnswer.battery(connected, lastBatteryMv, low, usb, phone);
+  }
+
+  /** Time, date and battery in one tap: all local, spoken without any wait. */
+  private void speakStatusNow() {
+    say(QuickAnswer.status(currentTimeAnswer(), currentDateAnswer(), currentBatteryAnswer()));
+  }
+
+  private String profileLabel() {
+    return "Kullanım profili: " + profile.label;
+  }
+
+  private void cycleProfile() {
+    boolean wasLarge = profile.highContrastLargeUi;
+    profile = profile.next();
+    speechRateIndex = profile.speechRateIndex;
+    waitCoach = new WaitCoach(profile.waitTiming());
+    wearGuide.setProfile(profile);
+    if (ui != null) ui.setTremorGuardMs(profile.tremorGuardMs);
+    getSharedPreferences("rehber_prefs", MODE_PRIVATE)
+        .edit()
+        .putString("user_profile", profile.name())
+        .putInt("speech_rate_idx", speechRateIndex)
+        .apply();
+    if (ttsReady && tts != null) tts.setSpeechRate(SPEECH_RATES[speechRateIndex]);
+    if (ble != null && ble.isReady()) ble.send(Protocol.commandForProfile(profile));
+    if (profileButton != null) {
+      profileButton.setText(profileLabel());
+      profileButton.setContentDescription("Kullanım profilini değiştir. " + profileLabel());
+    }
+    if (speedButton != null) {
+      speedButton.setText(speechRateLabel());
+      speedButton.setContentDescription("Konuşma hızını değiştir. " + speechRateLabel());
+    }
+    say(profile.spokenDescription);
+    if (wasLarge != profile.highContrastLargeUi) {
+      // Rebuild layout to apply Senior high-contrast large targets or restore standard scale.
+      handler.postDelayed(
+          () -> {
+            if (!isFinishing() && !isDestroyed()) recreate();
+          },
+          1800);
+    }
+  }
+
+  /** Starts the staged waiting feedback: immediate tap + ACK earcon now, ticks if it drags on. */
+  private void beginWait(WaitCoach.Task task) {
+    waitTask = task;
+    handler.removeCallbacks(waitPoll);
+    if (waitCoach.start(SystemClock.elapsedRealtime()) == WaitCoach.Cue.ACK) {
+      if (status != null) status.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+      if (audioCue != null) {
+        audioCue.vibrateTap(25L, profile);
+        audioCue.playEarcon(AudioCuePlayer.Earcon.ACK, profile, quietMode);
+      }
+      if (ble != null && ble.isReady() && armed && !usb && !low) ble.send(Protocol.WAIT_ACK);
+    }
+    handler.postDelayed(waitPoll, 100);
+  }
+
+  /** The answer is here (or the user gave up): every waiting cue stops at once. */
+  private void endWait() {
+    waitCoach.finish(SystemClock.elapsedRealtime());
+    handler.removeCallbacks(waitPoll);
+  }
+
+  /** The spinner replacement: scaled phone tap, wristband heartbeat, and presbycusis-safe earcon. */
+  private void waitTick() {
+    if (status != null) status.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+    if (audioCue != null) audioCue.vibrateTap(18L, profile);
+    if (ble != null && ble.isReady() && armed && !usb && !low) ble.send(Protocol.WAIT_TICK);
+    if (tts != null && tts.isSpeaking()) return;
+    if (audioCue != null) audioCue.playEarcon(AudioCuePlayer.Earcon.TICK, profile, quietMode);
+  }
+
+  /**
+   * "Neredeyim?": says what is already known at once (nearest route point), then the street
+   * address when the system geocoder returns. The user never waits in silence for the network.
+   */
+  private void answerWhereAmI() {
+    double lat = !Double.isNaN(fixLat) ? fixLat : recLat;
+    double lon = !Double.isNaN(fixLon) ? fixLon : recLon;
+    if (Double.isNaN(lat) && locations != null) {
+      try {
+        Location last = locations.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+        if (last == null) last = locations.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+        if (last != null) {
+          lat = last.getLatitude();
+          lon = last.getLongitude();
+        }
+      } catch (SecurityException ignored) {
+      }
+    }
+    if (Double.isNaN(lat)) {
+      say("Henüz konum alınmadı. Açık alanda Rota takibini başlatıp tekrar sor.");
+      return;
+    }
+    String near = nearestRoutePoint(lat, lon);
+    if (!near.isEmpty()) say(near);
+    if (!Geocoder.isPresent()) {
+      if (near.isEmpty()) say("Adres servisi bu telefonda yok. Konumunu paylaşmak için Konumumu paylaş de.");
+      return;
+    }
+    final int request = ++whereRequest;
+    final double qLat = lat, qLon = lon;
+    final boolean spokeNear = !near.isEmpty();
+    beginWait(WaitCoach.Task.LOCATION);
+    io.execute(
+        () -> {
+          String address = "";
+          try {
+            @SuppressWarnings("deprecation")
+            List<Address> found =
+                new Geocoder(this, Locale.forLanguageTag("tr-TR")).getFromLocation(qLat, qLon, 1);
+            if (found != null && !found.isEmpty()) address = spokenAddress(found.get(0));
+          } catch (IOException | RuntimeException ignored) {
+          }
+          final String result = address;
+          runOnUiThread(
+              () -> {
+                if (request != whereRequest || isDestroyed()) return;
+                endWait();
+                if (!visible) return;
+                if (!result.isEmpty()) {
+                  if (spokeNear) speakAfterCurrent(result);
+                  else say(result);
+                } else if (!spokeNear) {
+                  say(WaitCoach.phrase(WaitCoach.Cue.TIMEOUT, WaitCoach.Task.LOCATION, profile));
+                }
+              });
+        });
+  }
+
+  private String nearestRoutePoint(double lat, double lon) {
+    if (route == null || route.isEmpty()) return "";
+    double bestD = Double.MAX_VALUE;
+    Navigation.Point bestP = route.get(0);
+    for (Navigation.Point p : route) {
+      double d = Navigation.distance(lat, lon, p.lat, p.lon);
+      if (d < bestD) {
+        bestD = d;
+        bestP = p;
+      }
+    }
+    return "En yakın rota noktasına yaklaşık " + meters(bestD) + " (" + bestP.instruction + ").";
+  }
+
+  /** Street first, then neighbourhood and district: the part a passer-by would say. */
+  private static String spokenAddress(Address a) {
+    StringBuilder sb = new StringBuilder();
+    String street = a.getThoroughfare();
+    if (street != null && !street.isEmpty()) {
+      sb.append(street);
+      String no = a.getSubThoroughfare();
+      if (no != null && !no.isEmpty()) sb.append(" numara ").append(no);
+    }
+    for (String part : new String[] {a.getSubLocality(), a.getSubAdminArea(), a.getAdminArea()}) {
+      if (part == null || part.isEmpty() || sb.indexOf(part) >= 0) continue;
+      if (sb.length() > 0) sb.append(", ");
+      sb.append(part);
+    }
+    return sb.length() == 0 ? "" : sb.append('.').toString();
+  }
+
+  /** Adds a sentence after the one being spoken instead of cutting it off. */
+  private void speakAfterCurrent(String s) {
+    lastSpeech = s;
+    status.setText(s);
+    if (quietMode || isTalkBackActive() || !ttsReady || tts == null) return;
+    if (audioCue != null) audioCue.requestSpeechDuckFocus();
+    Bundle params = new Bundle();
+    params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, profile.ttsVolumeFraction());
+    tts.speak(s, TextToSpeech.QUEUE_ADD, params, "speech-more-last");
+  }
+
+  private void launchInstant(String mode) {
+    launchInstant(mode, SmartTextAnalyzer.QuestionIntent.FULL);
+  }
+
+  private void launchInstant(String mode, SmartTextAnalyzer.QuestionIntent intent) {
     if (!visible || ocrBusy) return;
     selectTab(TAB_READ);
-    stopNavigation("Yazı okumak için telefon GPS’iyle takip durduruldu.", false);
+    stopNavigation("Hızlı okuma için telefon GPS’iyle takip durduruldu.", false);
+    stopRecording(false);
+    pendingInstantMode = mode;
+    pendingInstantIntent = intent == null ? SmartTextAnalyzer.QuestionIntent.FULL : intent;
+    if (has(Manifest.permission.CAMERA)) {
+      startInstantActivity(mode);
+    } else {
+      requestPermissions(new String[] {Manifest.permission.CAMERA}, CAMERA_PERM);
+    }
+  }
+
+  private void startInstantActivity(String mode) {
+    // Pause MainActivity's AudioRecord cleanly so InstantReadActivity runs concurrent audio+camera.
+    if (soundMonitor != null && soundMonitor.isRunning()) soundMonitor.stop();
+    Intent i = new Intent(this, InstantReadActivity.class);
+    i.putExtra(InstantReadActivity.EXTRA_MODE, mode);
+    i.putExtra(InstantReadActivity.EXTRA_SMART_MODE, smartMode);
+    i.putExtra(InstantReadActivity.EXTRA_SOUND_MONITOR, soundMonitorDesired);
+    i.putExtra(InstantReadActivity.EXTRA_QUIET_MODE, quietMode);
+    i.putExtra(InstantReadActivity.EXTRA_INTENT, pendingInstantIntent.apiName);
+    try {
+      startActivityForResult(i, INSTANT_READ);
+    } catch (ActivityNotFoundException | SecurityException e) {
+      captureFor(CAPTURE);
+    }
+  }
+
+  private void capture() {
+    captureFor(CAPTURE);
+  }
+
+  private void captureFor(int request) {
+    if (!visible || ocrBusy) return;
+    selectTab(TAB_READ);
+    stopNavigation("Kamera için telefon GPS’iyle takip durduruldu.", false);
+    stopRecording(false);
     try {
       File folder = new File(getCacheDir(), "ocr");
       if (!folder.exists() && !folder.mkdirs()) throw new IOException("Klasör açılamadı");
@@ -797,7 +2701,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
       i.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
       i.setClipData(ClipData.newRawUri("photo", photoUri));
       i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-      startActivityForResult(i, CAPTURE);
+      startActivityForResult(i, request);
     } catch (IOException | ActivityNotFoundException | SecurityException e) {
       say("Kamera açılamadı. Fotoğraftan yazı okumayı deneyebilirsin.");
     }
@@ -813,13 +2717,62 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   @Override
   protected void onActivityResult(int request, int result, Intent data) {
     super.onActivityResult(request, result, data);
-    if (result != RESULT_OK) {
-      if (request == CAPTURE) deletePhoto();
+    if (request == INSTANT_READ) {
+      if (result == RESULT_OK && data != null) {
+        String kind = data.getStringExtra(InstantReadActivity.EXTRA_RESULT_KIND);
+        String text = data.getStringExtra(InstantReadActivity.EXTRA_RESULT_TEXT);
+        String speech = data.getStringExtra(InstantReadActivity.EXTRA_RESULT_SPEECH);
+        String lightName = data.getStringExtra(InstantReadActivity.EXTRA_RESULT_LIGHT_LEVEL);
+        if (lightName != null) {
+          try {
+            cachedLightLevel = LightSeeker.Level.valueOf(lightName);
+            cachedLightAtMs = SystemClock.elapsedRealtime();
+          } catch (IllegalArgumentException ignored) {
+          }
+        }
+        if (InstantReadActivity.MODE_ALERT.equals(kind)) {
+          int cue = data.getIntExtra(InstantReadActivity.EXTRA_RESULT_ALERT_CUE, -1);
+          if (ble != null && ble.isReady() && armed && !usb && !low && cue >= 0) {
+            ble.send(cue);
+          }
+          if (speech != null && !speech.trim().isEmpty()) sayUrgent(speech);
+          return;
+        }
+        // The scanner already sends the redacted QR payload; redact again so a Wi-Fi password or
+        // 2FA seed can never reach the screen, TalkBack, the recent list, repeat or a summary.
+        if (InstantReadActivity.MODE_QR.equals(kind)) text = QrContent.redact(text);
+        if (text != null && !text.trim().isEmpty()) {
+          if (InstantReadActivity.MODE_TEXT.equals(kind)
+              || InstantReadActivity.MODE_QR.equals(kind)) {
+            // Redacted QR text stays visible and selectable so a sighted helper can copy it.
+            readText.setText(text);
+            readText.setTextColor(ui.color(R.color.text));
+            lastRawRead = text;
+            lastRead = speech != null && !speech.isEmpty() ? speech : text;
+            addRecent(text);
+          } else if (InstantReadActivity.MODE_MONEY.equals(kind)) {
+            readText.setText(text);
+            readText.setTextColor(ui.color(R.color.text));
+            lastRead = text;
+            addRecent(text);
+          }
+          say(speech != null && !speech.isEmpty() ? speech : text);
+        }
+      }
       return;
     }
-    Uri uri = request == CAPTURE ? photoUri : data == null ? null : data.getData();
+    if (result != RESULT_OK) {
+      if (request == CAPTURE || request == LIGHT || request == COLOR_CAPTURE) deletePhoto();
+      return;
+    }
+    Uri uri =
+        (request == CAPTURE || request == LIGHT || request == COLOR_CAPTURE)
+            ? photoUri
+            : data == null ? null : data.getData();
     if (uri == null) return;
     if (request == ROUTE) loadRoute(uri);
+    else if (request == LIGHT) checkLight(uri);
+    else if (request == COLOR_CAPTURE) checkColor(uri);
     else recognize(uri);
   }
 
@@ -882,6 +2835,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     selectTab(TAB_READ);
     status.setText("Yazı okunuyor…");
     ocrProgress.setVisibility(View.VISIBLE);
+    beginWait(WaitCoach.Task.READ_TEXT);
     io.execute(
         () -> {
           Bitmap image = null;
@@ -919,6 +2873,132 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
         });
   }
 
+  /** Fast grid-sampled luminance (0..255) for actionable dark/glare feedback and light check. */
+  private static float meanLuma(Bitmap bmp) {
+    int w = bmp.getWidth(), h = bmp.getHeight();
+    if (w <= 0 || h <= 0) return 0f;
+    int stepX = Math.max(1, w / 48), stepY = Math.max(1, h / 48);
+    long sum = 0;
+    int count = 0;
+    for (int y = 0; y < h; y += stepY) {
+      for (int x = 0; x < w; x += stepX) {
+        int c = bmp.getPixel(x, y);
+        sum += (77 * Color.red(c) + 150 * Color.green(c) + 29 * Color.blue(c)) >> 8;
+        count++;
+      }
+    }
+    return count == 0 ? 0f : (float) sum / count;
+  }
+
+  /** Ambient light check: speaks dark / dim / bright and discards the temporary photo. */
+  private void checkLight(Uri uri) {
+    if (ocrBusy) return;
+    ocrBusy = true;
+    status.setText("Işık ölçülüyor…");
+    ocrProgress.setVisibility(View.VISIBLE);
+    io.execute(
+        () -> {
+          float luma = -1f;
+          Bitmap sample = null;
+          try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = 8;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              sample = BitmapFactory.decodeStream(in, null, options);
+            }
+            if (sample != null) luma = meanLuma(sample);
+          } catch (IOException | RuntimeException ignored) {
+          } finally {
+            if (sample != null) sample.recycle();
+          }
+          final float measured = luma;
+          runOnUiThread(
+              () -> {
+                finishOcr();
+                if (isDestroyed() || !visible) return;
+                if (measured < 0) say("Işık ölçülemedi. Yeniden dene.");
+                else if (measured < 45f) say("Ortam karanlık. Işık kapalı olabilir.");
+                else if (measured < 110f) say("Ortam loş. Okuma için ek ışık gerekebilir.");
+                else say("Ortam aydınlık. Işık açık.");
+              });
+        });
+  }
+
+  /** Fallback color classification when CAMERA permission is denied (uses system camera photo). */
+  private void checkColor(Uri uri) {
+    if (ocrBusy) return;
+    ocrBusy = true;
+    status.setText("Renk belirleniyor…");
+    ocrProgress.setVisibility(View.VISIBLE);
+    io.execute(
+        () -> {
+          ColorClassifier.Result res = null;
+          Bitmap sample = null;
+          try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = 4;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+              sample = BitmapFactory.decodeStream(in, null, options);
+            }
+            if (sample != null) res = ColorClassifier.classifyBitmap(sample);
+          } catch (IOException | RuntimeException ignored) {
+          } finally {
+            if (sample != null) sample.recycle();
+          }
+          final String msg = res == null ? "Renk algılanamadı. Yeniden dene." : res.message;
+          runOnUiThread(
+              () -> {
+                finishOcr();
+                if (!isDestroyed() && visible) say(msg);
+              });
+        });
+  }
+
+  /** Speaks current position / nearest waypoint and shares a coordinate link on demand. */
+  @SuppressWarnings("MissingPermission")
+  private void shareCurrentLocation() {
+    double lat = !Double.isNaN(fixLat) ? fixLat : recLat;
+    double lon = !Double.isNaN(fixLon) ? fixLon : recLon;
+    if (Double.isNaN(lat) && locations != null) {
+      try {
+        Location last = locations.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+        if (last == null) last = locations.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+        if (last != null) {
+          lat = last.getLatitude();
+          lon = last.getLongitude();
+        }
+      } catch (SecurityException ignored) {
+      }
+    }
+    if (Double.isNaN(lat)) {
+      say("Henüz konum alınmadı. Açık alanda Rota takibini veya Rota kaydını başlatıp tekrar dene.");
+      return;
+    }
+    String coords = String.format(Locale.US, "%.6f, %.6f", lat, lon);
+    String url = String.format(Locale.US, "https://maps.google.com/?q=%.6f,%.6f", lat, lon);
+    String near = "";
+    if (route != null && !route.isEmpty()) {
+      double bestD = Double.MAX_VALUE;
+      Navigation.Point bestP = route.get(0);
+      for (Navigation.Point p : route) {
+        double d = Navigation.distance(lat, lon, p.lat, p.lon);
+        if (d < bestD) {
+          bestD = d;
+          bestP = p;
+        }
+      }
+      near = " En yakın rota noktasına yaklaşık " + meters(bestD) + " (" + bestP.instruction + ").";
+    }
+    say("Konum paylaşılıyor." + near);
+    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain");
+    send.putExtra(Intent.EXTRA_TEXT, "REHBER konum paylaşımı: " + coords + "\n" + url);
+    try {
+      startActivity(Intent.createChooser(send, "Konumumu paylaş"));
+    } catch (ActivityNotFoundException e) {
+      say("Konum paylaşacak uygulama bulunamadı.");
+    }
+  }
+
   /** Main thread: ML Kit runs the recognition itself off the main thread. */
   private void runOcr(Bitmap image, int rotation) {
     if (isDestroyed()) {
@@ -932,6 +3012,8 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
       return;
     }
     ocrBitmap = image;
+    final Bitmap source = image;
+    final float luma = meanLuma(ocrBitmap);
     try {
       recognizer
           .process(InputImage.fromBitmap(ocrBitmap, rotation))
@@ -941,15 +3023,33 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
                 readText.setText(text.isEmpty() ? "Yazı bulunamadı." : text);
                 readText.setTextColor(
                     ui.color(text.isEmpty() ? R.color.text_muted : R.color.text));
+                String spoken =
+                    text.isEmpty() ? "" : SmartTextAnalyzer.formatForSpeech(text, smartMode);
+                if (!text.isEmpty()
+                    && !source.isRecycled()
+                    && BanknoteRecognizer.looksLikeBanknote(text)) {
+                  // A photographed banknote: name the value only when text and colour agree.
+                  spoken =
+                      BanknoteRecognizer.recognize(
+                              text, BanknoteRecognizer.HueSignature.fromRgb(centerSamples(source)))
+                          .speechFor(profile);
+                }
                 if (!text.isEmpty()) {
-                  lastRead = text;
+                  lastRawRead = text;
+                  lastRead = spoken.isEmpty() ? text : spoken;
                   addRecent(text);
                 }
-                if (visible)
-                  say(
-                      text.isEmpty()
-                          ? "Yazı bulunamadı. Kamerayı sabit tut, ışığı ve mesafeyi değiştir."
-                          : text);
+                if (visible) {
+                  if (!text.isEmpty()) say(spoken.isEmpty() ? text : spoken);
+                  else if (luma < 35f)
+                    say("Ortam çok karanlık. Işığı aç veya ışığa dön, sonra tekrar dene.");
+                  else if (luma > 240f)
+                    say("Görüntü çok parlak veya parlıyor. Açıyı hafifçe değiştir.");
+                  else
+                    say(
+                        "Yazı bulunamadı. Kamerayı sabit tut, metinden 20–30 santimetre"
+                            + " uzaklaş.");
+                }
               })
           .addOnFailureListener(
               e -> {
@@ -963,6 +3063,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   }
 
   private void finishOcr() {
+    endWait();
     ocrBusy = false;
     if (ocrProgress != null) ocrProgress.setVisibility(View.GONE);
     if (ocrBitmap != null) {
@@ -985,11 +3086,12 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
       return;
     }
     if (!braceletReady()) return;
-    if (!locations.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+    if (locations == null || !locations.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
       say("Telefonun konum özelliğini aç.");
       return;
     }
     stopNavigation("", false);
+    stopRecording(false);
     navigation = new Navigation(route);
     navigating = true;
     hold = false;
@@ -1059,9 +3161,133 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     }
   }
 
+  private void toggleRecording() {
+    if (recording) {
+      stopRecording(true);
+      return;
+    }
+    withPermissions(
+        () -> {
+          if (locations == null || !locations.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            say("Rota kaydı için telefonun konum özelliğini aç.");
+            return;
+          }
+          stopNavigation("Rota kaydı için takip durduruldu.", false);
+          recording = true;
+          recLat = recLon = Double.NaN;
+          recAcc = Float.NaN;
+          getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+          try {
+            locations.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, this);
+            if (recordToggleButton != null) recordToggleButton.setText("Kaydı durdur");
+            updateRecorderStatus();
+            say(
+                "Rota kaydı başladı. GPS doğruluğu 12 metre altına inince başlangıç noktasını"
+                    + " ekle.");
+          } catch (SecurityException e) {
+            stopRecording(false);
+            say("Hassas konum izni gerekli.");
+          }
+        });
+  }
+
+  private void stopRecording(boolean announce) {
+    boolean was = recording;
+    recording = false;
+    recLat = recLon = Double.NaN;
+    recAcc = Float.NaN;
+    if (!navigating) {
+      if (locations != null) locations.removeUpdates(this);
+      getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+    if (recordToggleButton != null) recordToggleButton.setText("Rota kaydını başlat");
+    updateRecorderStatus();
+    if (was && announce) say("Rota kaydı durduruldu. Kayıtlı " + recorder.size() + " nokta.");
+  }
+
+  private void recordPoint(int cue) {
+    if (!recording) {
+      say("Önce Rota kaydını başlat düğmesine bas.");
+      return;
+    }
+    if (Double.isNaN(recLat)) {
+      say("Henüz GPS konumu alınmadı. Açık alanda birkaç saniye bekle.");
+      return;
+    }
+    try {
+      Navigation.Point added = recorder.addWaypoint(recLat, recLon, recAcc, cue, null);
+      updateRecorderStatus();
+      say(
+          recorder.size()
+              + ". nokta eklendi: "
+              + added.instruction
+              + (cue == Protocol.ARRIVED ? " Şimdi Rotayı uygula diyebilirsin." : ""));
+    } catch (IllegalArgumentException e) {
+      say(e.getMessage());
+    }
+  }
+
+  private void undoRecordedPoint() {
+    Navigation.Point removed = recorder.undoLast();
+    updateRecorderStatus();
+    if (removed == null) say("Geri alınacak kayıtlı nokta yok.");
+    else say("Son nokta silindi. Kalan nokta: " + recorder.size() + ".");
+  }
+
+  private void applyRecordedRoute() {
+    try {
+      List<Navigation.Point> ready = recorder.finish();
+      route = ready;
+      stopRecording(false);
+      showRouteInfo("Kaydedilen rota • " + ready.size() + " nokta", Ui.Tone.OK);
+      say("Kaydedilen rota etkinleştirildi. " + ready.size() + " nokta hazır.");
+    } catch (IllegalArgumentException e) {
+      say(e.getMessage());
+    }
+  }
+
+  private void shareRecordedRoute() {
+    try {
+      String json = recorder.toJson("Rehber kaydı");
+      Intent send = new Intent(Intent.ACTION_SEND).setType("application/json");
+      send.putExtra(Intent.EXTRA_SUBJECT, "rehber-rota.json");
+      send.putExtra(Intent.EXTRA_TEXT, json);
+      startActivity(Intent.createChooser(send, "Rota JSON dosyasını paylaş"));
+    } catch (IllegalArgumentException e) {
+      say(e.getMessage());
+    } catch (ActivityNotFoundException e) {
+      say("Paylaşacak uygulama bulunamadı.");
+    }
+  }
+
+  private void updateRecorderStatus() {
+    if (recorderInfo == null) return;
+    StringBuilder sb = new StringBuilder();
+    sb.append(recording ? "Kayıt açık" : "Kayıt kapalı");
+    sb.append(" • Nokta: ").append(recorder.size());
+    if (recording) {
+      if (Double.isNaN(recLat)) sb.append(" • GPS bekleniyor");
+      else {
+        sb.append(" • GPS ±").append(Math.round(recAcc)).append(" m");
+        double d = recorder.distanceFromLast(recLat, recLon);
+        if (d >= 0) sb.append(" • Son noktadan ").append(Math.round(d)).append(" m");
+      }
+    }
+    if (recorder.isComplete()) sb.append(" • Uygulanmaya hazır");
+    recorderInfo.setText(sb.toString());
+  }
+
   @Override
   public void onLocationChanged(Location l) {
-    if (!navigating || !visible) return;
+    if (!visible) return;
+    if (recording) {
+      recLat = l.getLatitude();
+      recLon = l.getLongitude();
+      recAcc = l.hasAccuracy() ? l.getAccuracy() : Float.NaN;
+      updateRecorderStatus();
+      return;
+    }
+    if (!navigating) return;
     long now = SystemClock.elapsedRealtime();
     long fix = l.getElapsedRealtimeNanos() / 1000000;
     long age = now - fix;
@@ -1092,6 +3318,8 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     if (r.cue >= 0) {
       ble.send(r.cue);
       say(r.speech);
+    } else if (!r.speech.isEmpty()) {
+      say(r.speech);
     }
     if (r.finished) {
       navigating = false;
@@ -1104,6 +3332,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
   @Override
   public void onProviderDisabled(String p) {
     if (navigating) stopNavigation("Konum kapatıldı. Yönlendirme durdu.", true);
+    if (recording) stopRecording(true);
   }
 
   @Override
@@ -1135,6 +3364,10 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     visible = true;
     handler.removeCallbacks(pulse);
     handler.post(pulse);
+    if (soundMonitorDesired && soundMonitor != null && !soundMonitor.isRunning()
+        && has(Manifest.permission.RECORD_AUDIO)) {
+      updateSoundMonitorUi(soundMonitor.start());
+    }
   }
 
   @Override
@@ -1144,13 +3377,40 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     if (ble != null) ble.stopScan();
     if (usbRoute != null) usbRoute.cancel();
     stopNavigation("Uygulama arka planda. Telefon GPS’iyle takip durdu.", false);
+    stopRecording(false);
+    stopSoundMonitor(false, false);
+    if (speechRecognizer != null) speechRecognizer.cancel();
+    captureContactByVoice = false;
+    endWait();
+    whereRequest++;
     if (tts != null) tts.stop();
+    restoreSpeechRateIfSlow();
+    if (audioCue != null) audioCue.abandonSpeechDuckFocus();
     super.onPause();
   }
 
   @Override
   protected void onDestroy() {
+    cancelEmergency();
+    stopSosLocationUpdates();
+    if (smsSentReceiver != null) {
+      try {
+        unregisterReceiver(smsSentReceiver);
+      } catch (IllegalArgumentException ignored) {
+      }
+      smsSentReceiver = null;
+    }
+    if (contactsDialog != null) contactsDialog.dismiss();
     handler.removeCallbacksAndMessages(null);
+    if (audioCue != null) {
+      audioCue.close();
+      audioCue = null;
+    }
+    if (soundMonitor != null) soundMonitor.stop();
+    if (speechRecognizer != null) {
+      speechRecognizer.destroy();
+      speechRecognizer = null;
+    }
     if (ble != null) ble.close();
     if (usbRoute != null) usbRoute.close();
     if (tts != null) {

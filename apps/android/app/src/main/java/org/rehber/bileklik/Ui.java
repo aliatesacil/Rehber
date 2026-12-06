@@ -31,12 +31,36 @@ final class Ui {
   enum Tone { NEUTRAL, INFO, OK, WARN, BAD }
 
   private final Activity a;
+  private final boolean highContrastLarge;
+  private long tremorGuardMs = 0L;
   final Typeface medium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
   final Typeface bold = Typeface.create("sans-serif", Typeface.BOLD);
   final Typeface black = Typeface.create("sans-serif-black", Typeface.NORMAL);
 
   Ui(Activity activity) {
-    a = activity;
+    this(activity, false);
+  }
+
+  Ui(Activity activity, boolean highContrastLarge) {
+    this.a = activity;
+    this.highContrastLarge = highContrastLarge;
+  }
+
+  void setTremorGuardMs(long ms) {
+    this.tremorGuardMs = Math.max(0L, ms);
+  }
+
+  private float scaledSp(float sp) {
+    return highContrastLarge ? sp + 3f : sp;
+  }
+
+  private float borderWidth() {
+    return highContrastLarge ? 2.2f : OUTLINE;
+  }
+
+  private int borderColor(boolean strong) {
+    if (highContrastLarge) return color(strong ? R.color.text : R.color.outline_strong);
+    return color(strong ? R.color.stroke_strong : R.color.stroke);
   }
 
   int dp(float n) {
@@ -78,6 +102,19 @@ final class Ui {
   static void onTap(View v, Runnable action) {
     v.setOnClickListener(
         x -> {
+          x.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+          action.run();
+        });
+  }
+
+  /** Tremor-guarded tap: suppresses accidental rapid double-taps within {@code guardMs}. */
+  void onTapGuarded(View v, Runnable action) {
+    final long[] lastTap = {0L};
+    v.setOnClickListener(
+        x -> {
+          long now = android.os.SystemClock.elapsedRealtime();
+          if (tremorGuardMs > 0 && now - lastTap[0] < tremorGuardMs) return;
+          lastTap[0] = now;
           x.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
           action.run();
         });
@@ -130,7 +167,7 @@ final class Ui {
   TextView text(String value, float sp, int colorRes) {
     TextView v = new TextView(a);
     v.setText(value);
-    v.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+    v.setTextSize(TypedValue.COMPLEX_UNIT_SP, scaledSp(sp));
     v.setTextColor(color(colorRes));
     v.setLineSpacing(0, 1.2f);
     return v;
@@ -266,21 +303,23 @@ final class Ui {
   Button button(ViewGroup parent, String title, int icon, Style style, Runnable action) {
     Button b = new Button(a);
     b.setText(title);
-    b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+    b.setTextSize(TypedValue.COMPLEX_UNIT_SP, scaledSp(18));
     b.setAllCaps(false);
     b.setTypeface(medium);
     b.setLetterSpacing(0.01f);
     b.setMinWidth(0);
     b.setMinimumWidth(0);
-    b.setMinHeight(dp(64));
-    b.setMinimumHeight(dp(64));
+    int minH = dp(highContrastLarge ? 74 : 64);
+    b.setMinHeight(minH);
+    b.setMinimumHeight(minH);
     b.setStateListAnimator(null);
     b.setGravity(Gravity.CENTER);
-    b.setPadding(dp(20), dp(13), dp(20), dp(13));
+    b.setPadding(dp(20), dp(14), dp(20), dp(14));
     b.setCompoundDrawablePadding(dp(12));
-    if (icon != 0) b.setCompoundDrawablesRelative(icon(icon, 26, 0xFF000000), null, null, null);
+    if (icon != 0) b.setCompoundDrawablesRelative(icon(icon, highContrastLarge ? 30 : 26, 0xFF000000), null, null, null);
     style(b, style);
-    onTap(b, action);
+    if (style == Style.DANGER) onTap(b, action);
+    else onTapGuarded(b, action);
     if (parent != null) parent.addView(b, matchWrap(12));
     return b;
   }
@@ -314,27 +353,27 @@ final class Ui {
       case PRIMARY:
         // Same tone as the page (white / black); a slightly darker hairline and bold text mark
         // the main action without a heavy frame.
-        fill = outlined(color(R.color.surface), color(R.color.stroke_strong), OUTLINE, R_BUTTON);
+        fill = outlined(color(R.color.surface), borderColor(true), borderWidth(), R_BUTTON);
         fg = color(R.color.text);
         b.setTypeface(bold);
         break;
       case DANGER:
         // STOP follows the page tone with the same soft hairline as other buttons; its red text
         // and icon keep it recognisable.
-        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
+        fill = outlined(color(R.color.surface), borderColor(highContrastLarge), borderWidth(), R_BUTTON);
         fg = color(R.color.stop_text);
         b.setTypeface(bold);
         break;
       case OUTLINE:
-        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
+        fill = outlined(color(R.color.surface), borderColor(false), borderWidth(), R_BUTTON);
         fg = color(R.color.text);
         break;
       case DANGER_OUTLINE:
-        fill = outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_BUTTON);
+        fill = outlined(color(R.color.surface), borderColor(false), borderWidth(), R_BUTTON);
         fg = color(R.color.danger_text);
         break;
       default:
-        fill = outlined(color(R.color.surface), color(R.color.stroke), HAIRLINE, R_BUTTON);
+        fill = outlined(color(R.color.surface), borderColor(false), highContrastLarge ? borderWidth() : HAIRLINE, R_BUTTON);
         fg = color(R.color.text);
         break;
     }
@@ -393,7 +432,7 @@ final class Ui {
     r.setClickable(true);
     r.setFocusable(true);
     announceAsButton(r);
-    onTap(r, action);
+    onTapGuarded(r, action);
     if (parent != null) parent.addView(r, matchWrap(10));
     return r;
   }
@@ -597,7 +636,7 @@ final class Ui {
     b.setClickable(true);
     b.setFocusable(true);
     announceAsButton(b);
-    onTap(b, action);
+    onTapGuarded(b, action);
     if (parent != null) parent.addView(b, matchWrap(4));
     return b;
   }
@@ -611,11 +650,11 @@ final class Ui {
   LinearLayout squareButton(String title, int icon, int heightDp, int iconDp, Runnable action) {
     LinearLayout b = column();
     b.setGravity(Gravity.CENTER);
-    b.setMinimumHeight(dp(heightDp));
+    b.setMinimumHeight(dp(highContrastLarge ? heightDp + 16 : heightDp));
     b.setPadding(dp(12), dp(16), dp(12), dp(16));
     b.setBackground(
         pressable(
-            outlined(color(R.color.surface), color(R.color.stroke), OUTLINE, R_CARD),
+            outlined(color(R.color.surface), borderColor(false), borderWidth(), R_CARD),
             R_CARD));
     ImageView i = new ImageView(a);
     i.setImageResource(icon);
@@ -629,7 +668,7 @@ final class Ui {
     b.setClickable(true);
     b.setFocusable(true);
     announceAsButton(b);
-    onTap(b, action);
+    onTapGuarded(b, action);
     return b;
   }
 

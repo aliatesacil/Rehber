@@ -6,14 +6,26 @@
  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+ <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <!-- Emergency SMS to up to 3 user-chosen contacts (SOS / confirmed fall). Requested at runtime;
+      without it, or without telephony, the app falls back to the share sheet. No network. -->
+ <uses-permission android:name="android.permission.SEND_SMS"/>
+ <!-- Android 13+: requested with SEND_SMS when an emergency contact is added. Used only for the
+      high-priority alert when the emergency message could not go out while the app was in the
+      background (Android 10+ blocks the share sheet there). -->
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
  <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
  <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
- <queries><intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+ <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+ <queries><intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent><intent><action android:name="android.speech.RecognitionService"/></intent></queries>
  <!-- Portrait is locked on purpose: rotation moves every control and disorients blind users.
       Before Android 12, allowBackup="false" already blocks backup, so no fullBackupContent is needed. -->
  <application android:label="Rehber Bileklik" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/AppTheme" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" tools:targetApi="31" tools:ignore="DataExtractionRules" android:supportsRtl="true" android:usesCleartextTraffic="false">
   <activity android:name=".CellularSetupActivity" android:exported="false" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <activity android:name=".InstantReadActivity" android:exported="false" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
   <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

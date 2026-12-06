@@ -1,6 +1,6 @@
 #pragma once
 #include "ErmTone.h"
-#include "../stm32/RehberU575UsbCdc/HapticCues.h"
+#include "../stm32u575/RehberU575UsbCdc/HapticCues.h"
 // v61: one user motor inside the body (307-105, bonded to the host PCB, rigid to the case)
 // replaces the two strap-root motors. The existing HapticCues rhythms stay; the side becomes
 // a tone: left = low (100 Hz), right = high (210 Hz), so Straight is low-high, ReadFailed high x3.

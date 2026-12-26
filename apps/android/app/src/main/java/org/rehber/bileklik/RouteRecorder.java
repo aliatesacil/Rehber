@@ -33,6 +33,22 @@ public final class RouteRecorder {
   }
 
   /**
+   * The spoken instruction for a waypoint with the companion's optional note: "Sola dön. Fırının
+   * önündeki yaya geçidi." The note is phone-side only (the wristband's RBR2 route carries cues,
+   * not text); the phone speaks it when the walker reaches the point. At most 250 characters.
+   */
+  public static String instructionWithNote(int cue, String note) {
+    String base = defaultInstruction(cue);
+    String clean = note == null ? "" : note.replaceAll("[\\s\\u00A0]+", " ").trim();
+    if (clean.isEmpty()) return base;
+    char last = clean.charAt(clean.length() - 1);
+    if (last != '.' && last != '!' && last != '?') clean += ".";
+    clean = clean.substring(0, 1).toUpperCase(Locale.forLanguageTag("tr-TR")) + clean.substring(1);
+    String out = base + " " + clean;
+    return out.length() <= 250 ? out : out.substring(0, 249).trim() + "…";
+  }
+
+  /**
    * Appends one walked waypoint. Throws {@link IllegalArgumentException} with a spoken Turkish
    * explanation when GPS accuracy, waypoint spacing, or arrival order is invalid.
    */

@@ -1,0 +1,167 @@
+{
+ "kart_sha256": "55911f4581efa71790db7352bbabd373f2a283fe1c23a49a073e9e76fe31c21b",
+ "durum": "Çizimden hesap; kart üretilmedi.",
+ "kopuk_hatlar": {},
+ "en_dar_bosluk_mm": 0.133,
+ "en_dar_bosluk_yeri": "GND ile MIC_DATA, F.Cu",
+ "iz_mm": {
+  "B.Cu": 752,
+  "F.Cu": 621,
+  "In2.Cu": 243
+ },
+ "gecis": 442,
+ "besleme": [
+  {
+   "yol": "pil teli → ters pil anahtarı",
+   "hat": "BAT_RAW",
+   "miliohm": 2.7,
+   "akim_a": 1.1,
+   "dusum_mv": 3.0
+  },
+  {
+   "yol": "anahtar → şarj yongası",
+   "hat": "VBAT",
+   "miliohm": 18.4,
+   "akim_a": 1.1,
+   "dusum_mv": 20.2
+  },
+  {
+   "yol": "şarj yongası → 3,3 V çevirici",
+   "hat": "VSYS",
+   "miliohm": 25.2,
+   "akim_a": 0.8,
+   "dusum_mv": 20.1
+  },
+  {
+   "yol": "şarj yongası → ses yükselteci",
+   "hat": "VSYS",
+   "miliohm": 65.7,
+   "akim_a": 0.5,
+   "dusum_mv": 32.9
+  },
+  {
+   "yol": "şarj girişi → şarj yongası",
+   "hat": "CHARGE_5V",
+   "miliohm": 13.2,
+   "akim_a": 0.5,
+   "dusum_mv": 6.6
+  },
+  {
+   "yol": "çevirici → bobin",
+   "hat": "LX1",
+   "miliohm": 0.9,
+   "akim_a": 0.8,
+   "dusum_mv": 0.7
+  },
+  {
+   "yol": "bobin → çevirici",
+   "hat": "LX2",
+   "miliohm": 1.2,
+   "akim_a": 0.8,
+   "dusum_mv": 1.0
+  },
+  {
+   "yol": "çevirici → işlemci",
+   "hat": "3V3",
+   "miliohm": 12.5,
+   "akim_a": 0.36,
+   "dusum_mv": 4.5
+  },
+  {
+   "yol": "çevirici → kamera beslemesi",
+   "hat": "3V3",
+   "miliohm": 19.5,
+   "akim_a": 0.28,
+   "dusum_mv": 5.5
+  },
+  {
+   "yol": "işlemci → pil eksisi",
+   "hat": "GND",
+   "miliohm": 3.4,
+   "akim_a": 0.36,
+   "dusum_mv": 1.2
+  },
+  {
+   "yol": "çevirici → pil eksisi",
+   "hat": "GND",
+   "miliohm": 3.7,
+   "akim_a": 0.8,
+   "dusum_mv": 3.0
+  },
+  {
+   "yol": "yükselteç → pil eksisi",
+   "hat": "GND",
+   "miliohm": 2.7,
+   "akim_a": 0.5,
+   "dusum_mv": 1.3
+  }
+ ],
+ "pilden_ceviriciye_dusum_mv": 46.3,
+ "kisa_yollar_mm": {
+  "C4.1–U3.10": 1.69,
+  "C4.2–U3.8": 3.85,
+  "C5.1–U3.6": 1.74,
+  "C5.2–U3.8": 3.1,
+  "L1.1–U3.9": 1.86,
+  "L1.2–U3.7": 1.97,
+  "R6.2–U3.4": 1.0,
+  "R7.1–U3.4": 2.09,
+  "C1.1–U2.13": 1.58,
+  "C2.1–U2.2": 2.3,
+  "C3.1–U2.10": 1.6,
+  "C8.1–U4.4": 1.38,
+  "C20.1–U5.4": 1.5,
+  "C21.1–U5.1": 1.37,
+  "C29.1–U6.4": 1.34,
+  "C22.1–U6.1": 1.29,
+  "C25.1–J4.4": 1.96,
+  "C26.1–J4.10": 1.39,
+  "C27.1–J4.11": 1.49,
+  "C40.1–U7.7": 3.49,
+  "C41.1–U7.8": 1.13,
+  "C42.1–U8.1": 1.11,
+  "C43.1–U8.10": 1.48,
+  "C44.1–U9.8": 1.66,
+  "C45.1–U9.5": 1.38,
+  "C47.1–MK1.1": 2.48,
+  "C50.1–U11.A2": 0.81,
+  "C53.1–U10.8": 5.71,
+  "C52.1–U10.8": 6.65,
+  "C51.1–U10.7": 2.9,
+  "J8.1–R53.1": 3.15,
+  "R53.2–FL1.1": 1.84,
+  "L2.1–R53.2": 0.99,
+  "FL1.4–U10.11": 2.39
+ },
+ "sinirini_asan": {
+  "C4.2–U3.8": {
+   "mm": 3.85,
+   "sinir": 3.0
+  },
+  "C5.2–U3.8": {
+   "mm": 3.1,
+   "sinir": 3.0
+  },
+  "C53.1–U10.8": {
+   "mm": 5.71,
+   "sinir": 5.0
+  },
+  "C52.1–U10.8": {
+   "mm": 6.65,
+   "sinir": 6.0
+  }
+ },
+ "hizli_hatlar_mm": {
+  "CAM_XCLK": 11.3,
+  "CAM_XCLK_M": 1.7,
+  "CAM_PCLK": 1.4,
+  "CAM_PCLK_M": 13.2,
+  "MIC_CLK": 5.9,
+  "MIC_CLK_M": 8.1,
+  "USB_DP": 5.9,
+  "USB_DM": 2.7,
+  "LX1": 0.7,
+  "LX2": 0.8,
+  "FB_3V3": 1.1
+ }
+}

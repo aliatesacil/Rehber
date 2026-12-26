@@ -7,7 +7,7 @@ Hedef kitle MEB'e bağlı kurumların paydaşlarıysa (öğrenci, veli, öğretm
 ## 1. Hazırlanacak belgeler
 
 - [ ] Araştırma özeti (3. bölümdeki hazır metin)
-- [ ] Uygulama protokolü: Deney D, Deney E ve görüşme adımları ⟦DOLDUR: deney protokolleri belgesinden ilgili bölümler⟧
+- [ ] Uygulama protokolü: Deney D, Deney E ve görüşme adımları ([DENEY_PROTOKOLLERI.md](../DENEY_PROTOKOLLERI.md), D, E ve F bölümleri; çıktısı eklenir)
 - [ ] Veri toplama araçları (2. bölümdeki liste), her biri ayrı sayfa
 - [ ] [Gönüllü Katılım Formu](GONULLU_KATILIM_FORMU.md) ve [Veli Onam Formu](VELI_ONAM_FORMU.md) (öğrenci rızası dahil)
 - [ ] [Veri yönetimi ve KVKK özeti](VERI_YONETIMI_VE_KVKK.md)
@@ -19,7 +19,7 @@ Hedef kitle MEB'e bağlı kurumların paydaşlarıysa (öğrenci, veli, öğretm
 
 **Araştırmanın adı:** REHBER: Görme Engelli Bireyler İçin Kritik Bilgiyi Doğrulayarak Okuyan Giyilebilir Bileklik
 
-**Amacı:** Bileğe takılan düşük maliyetli bir kameranın; kadraj yönlendirmesi ve iki bağımsız okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının ilaç ve ürün etiketlerindeki kritik bilgiyi (doz, son kullanma tarihi, fiyat) elleri serbestken ve yanlış bilgi duymadan okumasını sağlayıp sağlayamayacağını araştırmak. Bu başvuru, projenin insan katılımlı kullanılabilirlik ve ihtiyaç analizi bölümleri içindir.
+**Amacı:** Bileğe takılan düşük maliyetli bir kameranın; kadraj yönlendirmesi ve iki ayrı okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının ilaç ve ürün etiketlerindeki kritik bilgiyi (doz, son kullanma tarihi, fiyat) elleri serbestken ve yanlış bilgi duymadan okumasını sağlayıp sağlayamayacağını araştırmak. Bu başvuru, projenin insan katılımlı kullanılabilirlik ve ihtiyaç analizi bölümleri içindir.
 
 **Yöntemi:**
 - *Deney D — Kadraj ve eller serbest pilotu:* Her katılımcı üç koşulu dener: telefon, bileklik (yön ipucu yok), bileklik (yön ipucu var). Koşul sırası Latin kare ile dengelenir. Katılımcı masada oturur, bir elinde baston ya da çubuk tutar, boş ilaç kutularındaki ve ürün etiketlerindeki bilgiyi okumaya çalışır. Gören gönüllüler göz bandı takar. Göz bandıyla yürünmez.
@@ -35,8 +35,8 @@ Hedef kitle MEB'e bağlı kurumların paydaşlarıysa (öğrenci, veli, öğretm
 
 **Veri toplama araçları:**
 1. Deney D görev kayıt formu (ekip doldurur): koşul, ürün, ilk denemede başarı, süre, deneme sayısı
-2. Sistem Kullanılabilirlik Ölçeği (SUS), 10 madde, sesli uygulanır. Türkçe sürüm kaynağı: ⟦DOLDUR⟧
-3. NASA Görev Yükü İndeksi, ham puanlama (6 boyut), sesli uygulanır. Türkçe sürüm kaynağı: ⟦DOLDUR⟧
+2. Sistem Kullanılabilirlik Ölçeği (SUS), 10 madde, sesli uygulanır. Türkçe sürüm kaynağı: SUS-TR (Demirkol ve Şeneler, 2018, *Uşak Üniversitesi Sosyal Bilimler Dergisi*, 11(3), 237–253). Yazar izni: ⟦DOLDUR⟧
+3. NASA Görev Yükü İndeksi, ham puanlama (6 boyut), sesli uygulanır. Türkçe sürüm kaynağı: ⟦DOLDUR⟧ (geçerliği sınanmış bir sürüm bulamadık; ekip çevirisiyse öyle yazın ya da ölçeği çıkarın)
 4. Deney E titreşim tanıma kayıt formu: çalınan desen ve katılımcının söylediği desen
 5. [Görüşme formu](GORUSME_FORMU.md)
 6. Katılımcı bilgi satırı: yaş aralığı, görme durumu grubu (kendi beyanı), baskın el, baston ve ekran okuyucu kullanımı. Ad yazılmaz, katılımcı kodu kullanılır.
@@ -53,9 +53,9 @@ Hedef kitle MEB'e bağlı kurumların paydaşlarıysa (öğrenci, veli, öğretm
 >
 > **Problem.** Görme engelli bireyler ilaç ve ürün ambalajlarındaki doz, son kullanma tarihi ve fiyat gibi kritik bilgileri okumakta zorlanır. 65 yaş üstü görme engelli bireylerle yapılan bir çalışmada, optik yardımcı kullansalar bile ilaç bilgisini net okuyabilenler yalnız %3'tür (McCann vd., 2012). Türkiye'de yapılan nitel bir çalışmada en sık sorun son kullanma tarihinin yardımsız takip edilememesidir (Doğan & Durmaz, 2024). Telefon uygulamaları çoğu zaman iki el ister. Kör kullanıcıların sorduğu görsel soruların %28,63'ü görüntüden yanıtlanamaz (Gurari vd., 2018); kusurlu görüntülerde en sık sorun uygunsuz kadrajdır (Chiu vd., 2020). Yapay zekâ tabanlı okuyucular ise yanlış bilgi üretebilir; bir çalışmada takip yanıtlarının %22,2'si yanlıştır (Gonzalez Penuela vd., 2026). Yanlış bir doz ya da tarih, bilginin hiç okunmamasından daha tehlikelidir.
 >
-> **Amaç ve araştırma sorusu.** Bileğe takılan düşük maliyetli bir kamera; kadraj yönlendirmesi ve iki bağımsız okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının ilaç ve ürün etiketlerindeki kritik bilgiyi elleri serbestken ve yanlış bilgi duymadan okumasını sağlayabilir mi?
+> **Amaç ve araştırma sorusu.** Bileğe takılan düşük maliyetli bir kamera; kadraj yönlendirmesi ve iki ayrı okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının ilaç ve ürün etiketlerindeki kritik bilgiyi elleri serbestken ve yanlış bilgi duymadan okumasını sağlayabilir mi?
 >
-> **Cihaz.** Bileklik, etiketin fotoğrafını çeker. Kritik değeri iki ayrı okuyucu okur. Değer yalnız iki okuyucu aynı sonucu bulursa sesle söylenir; aksi hâlde cihaz "emin değilim" der. Yazı kadrajdan taşarsa cihaz sesle ve titreşimle yön verir. Görüntüler cihazda işlenir ve saklanmaz.
+> **Cihaz.** Bileklik, etiketin fotoğrafını çeker. Kritik değeri iki ayrı okuyucu okur. Değer yalnız iki okuyucu aynı sonucu bulursa sesle söylenir; aksi hâlde cihaz "emin değilim" der. Yazı kadrajdan taşarsa cihaz sesle yön söyler. Fotoğraf kablosuz ağ ile ekibin kendi bilgisayarına gider ve orada okunur; internete gönderilmez, saklanmaz.
 >
 > **İnsan katılımı olmayan bölümler.** Gerçek ürün fotoğraflarıyla okuma doğruluğu, tezgâh ölçümleri (kütle, pil süresi, yüzey sıcaklığı) ve bilek modeliyle konfor ölçümü insan katılımı olmadan yapılır.
 >

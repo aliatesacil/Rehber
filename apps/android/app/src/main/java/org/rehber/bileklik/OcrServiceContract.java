@@ -13,11 +13,14 @@ import java.util.Map;
  * Pure-Java wire contract, request builder, telemetry parser, and NDJSON/SSE stream event parser
  * aligned 1:1 with {@code services/ocr/app.py}.
  *
- * <p>Privacy note: the Android app intentionally removes {@code android.permission.INTERNET} so
- * phone camera frames never leave the device; this class keeps the Android client, companion
- * commissioning, and standalone cellular wristband aligned on exact endpoint paths, query/header
- * names, profile codes, intent strings, lighting telemetry headers, and live {@link WaitCoach}
- * stage transitions without adding any network permission.
+ * <p>Privacy note: phone camera frames never leave the device; OCR stays on the phone and nothing
+ * in the app sends this class's image endpoints a frame. The app's only network use (since 16
+ * December 2026) is the "Asistan ve hesaplar" screen talking to the user's own REHBER server for
+ * management ({@link ManageApi}, {@code /v1/manage/*}, HTTPS only, the server address the user
+ * stored; docs/architecture/TELEFONSUZ_AJAN.md §4.15), and those requests carry no image. This
+ * class keeps the Android client, companion commissioning, and standalone cellular wristband
+ * aligned on exact endpoint paths, query/header names, profile codes, intent strings, lighting
+ * telemetry headers, and live {@link WaitCoach} stage transitions.
  */
 public final class OcrServiceContract {
   // Endpoints (preserving legacy /v1/read, /v1/read/stream, /v1/light, /v1/color).

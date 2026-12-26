@@ -1,3 +1,17 @@
 Pillow==12.3.0
 gunicorn==26.2.0
-anthropic==1.17.0
+# No Anthropic SDK: since 11 Dec 2026 the scene, agent and glass tiers run only on local Gemma via
+# Ollama (local_vlm.py, plain urllib); the Claude code path was deleted at the user's request.
+# Optional at runtime: without it /v1/agent answers 503 stt_unavailable for audio; tests run without it.
+faster-whisper==1.1.1
+# faster-whisper 1.1.1 imports `requests` without declaring it, and current huggingface_hub no longer
+# pulls it in: without this pin the Whisper import fails and every spoken question gets 503
+# (found by scripts/tests/e2e_telefonsuz.py, 7 Dec 2026; tested with huggingface_hub 2.6.0, ctranslate2 4.9.2).
+requests==2.34.2
+# Draws the phone-setup QR code in the terminal (setup_qr.py); pure Python, no dependencies.
+segno==1.6.6
+# QR, GS1 DataMatrix (İTS medicine code), EAN/UPC and Code 128 for the agent's look turn and the
+# code-first expiry answer (gs1.py). 3.2.2 ships an abi3 wheel for CPython >= 3.12 (manylinux_2_28),
+# so the slim image needs no compiler (checked 11 Dec 2026). Without it the wristband hears
+# "Karekod okuyucu sunucuda kurulu değil." and expiry questions fall back to OCR.
+zxing-cpp==3.2.2

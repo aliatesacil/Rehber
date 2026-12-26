@@ -6,6 +6,8 @@ Girdi (hepsi bu depoda üretilmiş ölçüm çıktılarıdır, elle yazılmış 
 - release/reports/dual-reader-benchmark-seed21.json       (yeniden üretim, varsa)
 - release/reports/framing-benchmark-seed{12,13}.json      (kadraj koçu, görülmemiş tohumlar)
 - release/reports/framing-benchmark-seed22.json           (yeniden üretim, varsa)
+- release/reports/dual-reader-offline-seed{43,45}.json     (modelsiz yolda ikinci OCR kanalı, varsa)
+- release/reports/framing-benchmark-seed44{-before,}.json  (kelime kutusu yokken "yaklaş" kuralı, varsa)
 - mechanical/v84-hissedilmez/wear-comfort.json            (konfor modeli)
 - mechanical/v82-poc-dilimlenmis/montaj-rehberi/img/*.webp, mechanical/v84-hissedilmez/preview/*.png (CAD)
 
@@ -180,7 +182,7 @@ def fig_sensitivity(tot, ocr, lines):
                 bbox=dict(fc='white', ec='none', pad=0.5))
     ax.set_xscale('log')
     ax.set_yscale('log')
-    ax.set_xlabel('Bulut modelinin kritik değeri yanlış okuma oranı, e (%)')
+    ax.set_xlabel('Görsel dil modelinin kritik değeri yanlış okuma oranı, e (%)')
     ax.set_ylabel('Yanlış kritik değerin kullanıcıya söylenme riski (%)')
     ax.set_title('Çift okuyucunun riski azaltması: bağımsız ve en kötü (tam bağımlı hata) durum')
     ax.set_xticks([0.5, 1, 2, 5, 10, 20, 40])
@@ -268,9 +270,11 @@ def fig_framing(tot, used, lines):
         col = C['kirmizi'] if k == 'closer' else (C['mavi'] if k != 'ok' else C['yesil'])
         ax.bar(x, r * 100, color=col, width=0.62)
         ax.errorbar(x, r * 100, yerr=[[max(0.0, r - lo) * 100], [max(0.0, hi - r) * 100]], color=C['koyu'], capsize=3, lw=1)
-        ax.text(x, r * 100 + 2, f'%{tr(r * 100)}', ha='center', va='bottom', fontsize=8)
+        inside = 80 < r * 100 < 95   # üstüne yazılırsa hedef çizgisiyle çakışır
+        ax.text(x, r * 100 + (-9 if inside else 2), f'%{tr(r * 100)}', ha='center', va='bottom', fontsize=8,
+                color='white' if inside else 'black')
     ax.axhline(95, color=C['gri'], ls='--', lw=0.9)
-    ax.text(len(order) - 0.6, 96, 'H2 hedefi %95', fontsize=7.5, color=C['gri'], ha='right')
+    ax.text([k for k, _ in order].index('closer'), 96, 'H2 hedefi %95', fontsize=7.5, color=C['gri'], ha='center')
     ax.set_xticks(list(xs))
     ax.set_xticklabels([l for _, l in order], fontsize=8)
     ax.set_ylim(0, 112)
@@ -305,8 +309,7 @@ def fig_comfort(lines):
     ax.scatter(xs, matched, s=24, color=C['mavi'], marker='s', label=f'Eğriliğe göre beden: {sum(p <= 4.3 for p in matched)}/{len(rows)} bilek eşik altında')
     for x, a, b in zip(xs, single, matched):
         ax.plot([x, x], [a, b], color='#cccccc', lw=0.8, zorder=0)
-    ax.axhline(4.3, color=C['kirmizi'], ls='--', lw=1.2)
-    ax.text(len(rows), 4.45, 'Rahat kayış eşiği 4,3 kPa (32 mmHg)', color=C['kirmizi'], fontsize=8, ha='right')
+    ax.axhline(4.3, color=C['kirmizi'], ls='--', lw=1.2, label='Rahat kayış eşiği 4,3 kPa (32 mmHg)')
     ax.set_xlabel('Model bilek no (9 bilek çevresi × 5 kesit biçimi; çevreye göre sıralı)')
     ax.set_ylabel('Tepe temas basıncı (kPa)')
     ax.set_title('Konfor modeli: bilek eğriliğine göre beden, tepe basıncını düşürüyor (model)')
@@ -351,7 +354,7 @@ def fig_system():
     box(ax, 3.6, 3.9, 3.0, 2.1, 'Bileklik (1. prototip)\nkamera + mikrodenetleyici\ndönen kamera tamburu\nivmeölçer, titreşim motoru\nhoparlör, 400 mAh pil', '#d7e9f7')
     box(ax, 7.4, 4.6, 2.4, 1.3, 'Eşlikçi telefon uygulaması\nçevrimdışı OCR\nayar, acil kişi', '#e5f3e0')
     box(ax, 3.3, 0.35, 3.6, 2.4, 'Okuma sunucusu\n1) ön kontrol (karanlık, bulanık, parmak)\n2) açık kaynak OCR (Türkçe)\n3) akıllı öncelik: doz, SKT, fiyat\n4) kadraj koçu (yön ipucu)\n5) Türkçe ses (MP3)', '#f1f1f1')
-    box(ax, 7.5, 0.6, 2.3, 1.9, 'İsteğe bağlı bulut\ngörsel dil modeli\n(istek başına rıza)\n→ ÇİFT OKUYUCU\ndoğrulaması', '#f6dde9')
+    box(ax, 7.5, 0.6, 2.3, 1.9, 'Yerel görsel\ndil modeli\n(aynı bilgisayarda)\n→ ÇİFT OKUYUCU\ndoğrulaması', '#f6dde9')
     arrow(ax, 2.8, 5.25, 3.6, 5.25, 'basış', tx=3.2, ty=5.5)
     arrow(ax, 3.6, 4.55, 2.8, 4.85, 'titreşim / ses', tx=3.0, ty=4.35)
     arrow(ax, 6.6, 5.25, 7.4, 5.25, 'BLE', tx=7.0, ty=5.5)
@@ -373,18 +376,18 @@ def fig_dual_flow():
     ax.set_ylim(0, 4)
     ax.axis('off')
     box(ax, 0.1, 1.4, 1.7, 1.2, 'Fotoğraf\n(ilaç kutusu)', '#fde9c7')
-    box(ax, 2.4, 2.5, 2.3, 1.1, 'Okuyucu 1:\nbulut görsel dil modeli\n"Doz: 200 mg"', '#f6dde9', fs=7.8)
+    box(ax, 2.4, 2.5, 2.3, 1.1, 'Okuyucu 1:\ngörsel dil modeli (yerel)\n"Doz: 200 mg"', '#f6dde9', fs=7.8)
     box(ax, 2.4, 0.4, 2.3, 1.1, 'Okuyucu 2:\nklasik OCR (yerel)\n"Doz: 500 mg"', '#d7e9f7', fs=7.8)
     box(ax, 5.3, 1.4, 1.8, 1.2, 'Karşılaştır\n(birim ve biçim\nnormalize)', '#f1f1f1', fs=8)
     box(ax, 7.6, 2.55, 2.3, 1.05, 'AYNI → söyle\n"Doz 500 miligram."', '#dff0d8', fs=8)
-    box(ax, 7.6, 0.4, 2.3, 1.05, 'FARKLI / yok → SUS\n"Doz bilgisini doğrulayamadım,\nbu yüzden söylemiyorum."\n+ yeniden çekim ipucu', '#f8d7d0', fs=7.4)
+    box(ax, 7.6, 0.4, 2.3, 1.05, 'FARKLI / yok → SUS\n"Doz bilgisini doğrulayamadım,\nbu yüzden söylemiyorum."\n+ yeniden çekim ipucu', '#f8d7d0', fs=6.9)
     arrow(ax, 1.8, 2.2, 2.4, 3.0)
     arrow(ax, 1.8, 1.8, 2.4, 1.0)
     arrow(ax, 4.7, 3.0, 5.3, 2.3)
     arrow(ax, 4.7, 1.0, 5.3, 1.7)
     arrow(ax, 7.1, 2.3, 7.6, 3.0)
     arrow(ax, 7.1, 1.7, 7.6, 1.0)
-    ax.text(5.0, 3.85, 'Çift okuyucu: kritik sayı iki bağımsız okuyucu uyuşmadan söylenmez', ha='center',
+    ax.text(5.0, 3.85, 'Çift okuyucu: iki ayrı okuma uyuşmadan kritik sayı söylenmez', ha='center',
             fontsize=10, fontweight='bold')
     fig.tight_layout()
     fig.savefig(OUT / 'sekil_cift_okuyucu.png')
@@ -414,6 +417,42 @@ def fig_prototypes():
     fig.tight_layout()
     fig.savefig(OUT / 'sekil_prototipler.png')
     plt.close(fig)
+
+
+def later_improvements(lines):
+    """Asıl H1/H2 ölçümünden sonra eklenen iki kuralın, kendi görülmemiş tohumlarındaki sonuçları (ayrı raporlanır)."""
+    runs = [(s, load(f'dual-reader-offline-seed{s}.json')) for s in (43, 45, 47, 48, 49, 50)]
+    runs = [(s, d) for s, d in runs if d]
+    if runs:
+        lines.append('\n## Modelsiz yolda ikinci OCR okuması (asıl ölçümden sonra; her tohum bir kez, o günkü donmuş kodla)\n')
+    later = [0, 0, 0, 0]
+    for s, d in runs:
+        o = d['ocr_only'].values()
+        wrong, leaked = sum(k['wrong'] for k in o), sum(k['wrong_spoken_offline'] for k in o)
+        right, held = sum(k['extracted'] - k['wrong'] for k in o), sum(k['right_withheld_offline'] for k in o)
+        lines.append(f'- Tohum {s} ({tr(d["images"], 0)} görüntü): tek okumanın {wrong} yanlış değerinden {leaked} tanesi '
+                     f'denetimi geçti; söylenmeyen doğru değer {held}/{tr(right, 0)} = %{tr(100 * held / right, 2)}')
+        later = [a + b for a, b in zip(later, (wrong, leaked, right, held))]
+    if len(runs) > 1:
+        wrong, leaked, right, held = later
+        lines.append(f'- Hepsi birlikte ({len(runs)} tohum; kod tohumlar arasında değişti): {leaked}/{wrong} yanlış geçti; '
+                     f'söylenmeyen doğru değer {held}/{tr(right, 0)} = %{tr(100 * held / right, 2)}')
+    if runs:   # the same runs' other path: the simulated vision-language model checked against OCR
+        both = [d['buckets']['all'] for _, d in runs]
+        lines.append(f'- Aynı koşularda görsel modelli (benzetilmiş) çift okuyucu: {sum(b["wrong_spoken"] for b in both)}/'
+                     f'{tr(sum(b["wrong"] for b in both), 0)} yanlış geçti; doğru söylenen '
+                     f'%{tr(100 * sum(b["right_spoken"] for b in both) / sum(b["right"] for b in both))}')
+    before, after = load('framing-benchmark-seed44-before.json'), load('framing-benchmark-seed44.json')
+    if before and after:
+        lines.append('\n## Kelime kutusu yokken "yaklaş" kuralı (asıl ölçümden sonra; görülmemiş tohum 44, aynı kareler)\n')
+        for name, d in (('Kuralsız', before), ('Kurallı', after)):
+            sc = d['scenarios']
+            cut = [sc[k] for k in ('left', 'right', 'up', 'down', 'farther')]
+            kc, nc = sum(c['correct'] for c in cut), sum(c['n'] for c in cut)
+            false_closer = round(d['notext_false_closer_rate'] * sc['notext']['n'])
+            lines.append(f'- {name}: yaklaş {sc["closer"]["correct"]}/{sc["closer"]["n"]} = '
+                         f'%{tr(100 * sc["closer"]["correct"] / sc["closer"]["n"])}; yazısız karede yanlış yaklaş '
+                         f'{false_closer}/{sc["notext"]["n"]}; kesik yazıda doğru yön {kc}/{nc} = %{tr(100 * kc / nc)}')
 
 
 def main():
@@ -462,6 +501,7 @@ def main():
         lines.append(f'- Kesik yazıda doğru yön: {kc}/{nc} = %{tr(100 * kc / nc)}; tam kadrajda gereksiz ipucu '
                      f'{rtot["ok"]["n"] - rtot["ok"]["correct"]}/{rtot["ok"]["n"]}; yaklaş '
                      f'{rtot["closer"]["correct"]}/{rtot["closer"]["n"]}')
+    later_improvements(lines)
     fig_comfort(lines)
     fig_system()
     fig_dual_flow()

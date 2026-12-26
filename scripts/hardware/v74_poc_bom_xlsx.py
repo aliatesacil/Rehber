@@ -144,7 +144,7 @@ SOFT = [
  ('Dilimleyici: PrusaSlicer, OrcaSlicer ya da Cura', 'STL\'den yazıcı dosyası (G-code) üretmek', 'Üreticilerin siteleri', 'Ücretsiz', 'PrusaSlicer 2.9.2 ile doğrulandı; kendi yazıcınızda önizlemeye bakın'),
  ('OpenSCAD', 'Ölçüler değişirse kasayı yeniden üretmek (poc82.scad)', 'openscad.org', 'Ücretsiz', 'İsteğe bağlı'),
  ('Python 3', 'Kasa kontrollerini yeniden çalıştırmak (check_poc82.py, print_check_poc82.py)', 'python.org', 'Ücretsiz', 'İsteğe bağlı; ölçü değişince'),
- ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı telefon / bulut okur', '—', '—', 'Yazılacak'),
+ ('Telefon tarafı (OCR ve konuşma)', 'Cihaz yalnız fotoğraf çekip gönderir; yazıyı kendi sunucumuz okur', '—', '—', 'Yazılacak'),
 ]
 
 PRINT = [

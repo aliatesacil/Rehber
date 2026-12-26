@@ -29,7 +29,7 @@ Deneme iki aşamalıdır:
 
 Maket notları:
 - FDM katman çizgileri cildi tahriş edebilir. Alt yüz ve kenarlar 400–600 kum zımparayla düzeltilir; boya ve kaplama sürülmez.
-- Maketin kütlesi (±0,1 g) ve ağırlık merkezi (±0,06 mm) gerçek bileklikle aynıdır ([maket.json](../../mechanical/v84-hissedilmez/maket.json)). Basınç, sallanma ve farkındalık ölçümleri bu yüzden doğrudan gerçek bilekliği temsil eder.
+- Maketin kütlesi (±0,2 g) ve ağırlık merkezi (±0,2 mm) hesapta gerçek bileklikle eşittir ([maket.json](../../mechanical/v84-hissedilmez/maket.json)). Basınç, sallanma ve farkındalık ölçümleri bu yüzden doğrudan gerçek bilekliği temsil eder.
 
 ## 2. Beden seçimi
 

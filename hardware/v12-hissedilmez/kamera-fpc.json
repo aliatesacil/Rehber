@@ -1,0 +1,170 @@
+{
+ "durum": "ÇİZİM HESABI; FPC üretilmedi, hiçbir değer ölçülmedi. Temas yüzü ve bacak sırası sipariş şartıdır, satıcı onayı değildir",
+ "kaynaklar": {
+  "govde": "mechanical/v84-hissedilmez/hissedilmez84.scad",
+  "yerlesim": "placement-revA.json",
+  "konnektor": "Molex SD-503480-001 rev J: hardware/v10/research/molex-camera-candidate/sources/molex-series-mirror.pdf",
+  "modul_ornegi": "hardware/v10/research/nrf9151-placement-refinement/sources/ov3660-module.pdf (Seeed OV3660, 24 bacak; bizim modülümüz değil)",
+  "kivrim_kurali": "Minco Flex Circuits Design Guide (2019) s. 26: tek katman, sabit kıvrım en az 6 × kalınlık (IPC önerisi olarak verilir). FPC üreticisinin kendi sınırı yok",
+  "kalinlik": "varsayım: tek katman 0,12 mm; satıcı vermedi",
+  "cikis_duz": "varsayım: modül kenarında 0,5 mm kıvrılmayan bölge"
+ },
+ "siparis_sarti": {
+  "cikis_kenari": "modülün tavana bakan kenarı",
+  "acik_temaslar": "lensin arkasındaki yüzde",
+  "bacak_1": "temas yüzüne bakılıp uç aşağı tutulunca sağda",
+  "katman": "tek"
+ },
+ "yol": {
+  "kalinlik_mm": 0.12,
+  "ic_yaricap_mm": 0.72,
+  "adimlar": [
+   [
+    "duz",
+    0.5
+   ],
+   [
+    "kivrim",
+    204.0,
+    0.78
+   ],
+   [
+    "duz",
+    1.969
+   ],
+   [
+    "kay",
+    0.995
+   ],
+   [
+    "kivrim",
+    -164.0,
+    0.78
+   ],
+   [
+    "duz",
+    3.568
+   ]
+  ],
+  "kenardan_uca_boy_mm": 11.05,
+  "boyun_genisligi_mm": 6.0,
+  "uc_genisligi_mm": 12.5,
+  "ucun_yana_kaymasi_mm": 0.995,
+  "takviye_mm": 3.0,
+  "takviye_ile_kivrim_arasi_mm": 0.57,
+  "araliklar_mm": {
+   "modül": 0.2,
+   "kart": 0.29,
+   "taban": 0.97,
+   "M1": 0.98,
+   "U9": 1.13,
+   "C405-C406#1": 1.13
+  },
+  "en_dar_aralik_mm": 0.204,
+  "sonuc": "SIĞIYOR"
+ },
+ "j4": {
+  "temas": "karttan_uzaga",
+  "ped_kamera": {
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 6,
+   "7": 7,
+   "8": 8,
+   "9": 9,
+   "10": 10,
+   "11": 11,
+   "12": 12,
+   "13": 13,
+   "14": 14,
+   "15": 15,
+   "16": 16,
+   "17": 17,
+   "18": 18,
+   "19": 19,
+   "20": 20,
+   "21": 21,
+   "22": 22,
+   "23": 23,
+   "24": 24
+  },
+  "bacak1_x": -4.755,
+  "bacak1": "ped 1, x = -4.75 mm (STOP tuşu tarafı)"
+ },
+ "yollar": [
+  {
+   "cikis": "ust",
+   "agiz": "+y",
+   "sigar": true,
+   "neden": ""
+  },
+  {
+   "cikis": "alt",
+   "agiz": "+y",
+   "sigar": false,
+   "eksik_mm": -1.36,
+   "neden": "modülün alt kenarı tabana değiyor; kıvrım tabanın içine iner"
+  },
+  {
+   "cikis": "ust",
+   "agiz": "-y",
+   "sigar": false,
+   "eksik_mm": -0.48,
+   "neden": "FPC J4’ün altından geçip 180° dönmeli; kart altı ile taban arası 1,6 mm, dönüş ise iki yarıçap ister"
+  },
+  {
+   "cikis": "alt",
+   "agiz": "-y",
+   "sigar": false,
+   "eksik_mm": -0.48,
+   "neden": "FPC J4’ün altından geçip 180° dönmeli; kart altı ile taban arası 1,6 mm, dönüş ise iki yarıçap ister"
+  }
+ ],
+ "sinirlar": {
+  "en_buyuk_ic_yaricap_mm": 0.82,
+  "kurala_uyan_en_buyuk_kalinlik_mm": 0.14,
+  "rev_b_nrf9151_ile_aralik_mm": -0.46,
+  "rev_b_nrf9151_geri_cekilmeli_mm": 2.0
+ },
+ "cakisma": {
+  "yontem": "OpenSCAD kesişimi; aralıkla: FPC her yandan 0,2 mm kalınlaştırıldı (modül hariç)",
+  "girdi_sha256": "979f5c6debde86db392064252a1327f10a6e7112ae055d9e32fa876de8413887",
+  "bedenler": {
+   "3XS": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "XXS": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "XS": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "S": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "M": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "L": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   },
+   "XL": {
+    "cakisma_mm3": 0.0,
+    "aralikla_cakisma_mm3": 0.0
+   }
+  },
+  "denetim": {
+   "eski_yerlesim_mm3": 0.507,
+   "alt_kenardan_cikis_mm3": 0.884
+  }
+ }
+}

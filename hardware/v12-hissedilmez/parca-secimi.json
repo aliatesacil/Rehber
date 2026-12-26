@@ -1,0 +1,871 @@
+{
+ "durum": "Üretici belgelerinden okunan değerler. Parça alınmadı, denenmedi, hiçbir şey ölçülmedi. Belgelerin kopyası depoda yok; stok ve fiyat bakılmadı",
+ "sicaklik_payi_x5r": 0.15,
+ "parcalar": {
+  "DMN2300UFB4-7B": {
+   "ref": [
+    "Q1",
+    "Q2"
+   ],
+   "adres": "https://www.diodes.com/assets/Datasheets/DMN2300UFB4.pdf",
+   "belge": "Diodes DS35269 Rev. 5-2 (Temmuz 2019), s. 1 özet ve bacaklar, elektriksel tablo, Şekil 11, önerilen ped çizimi",
+   "vds_en_cok_v": 20,
+   "vgs_en_cok_v": 8,
+   "rds_en_cok_ohm": {
+    "1.8": 0.36,
+    "2.5": 0.24,
+    "4.5": 0.175
+   },
+   "idss_en_cok_ua_25c": 1.0,
+   "idss_tipik_ua_85c": 0.035,
+   "yukseklik_en_cok_mm": 0.4
+  },
+  "BAT54LP-7": {
+   "ref": [
+    "D2"
+   ],
+   "adres": "https://diodes.com/datasheet/download/BAT54LP.pdf",
+   "belge": "Diodes DS30504 Rev. 17-2 (Haziran 2023), elektriksel tablo, Şekil 1-2, önerilen ped çizimi",
+   "vf_en_cok_v": {
+    "0.1": 0.24,
+    "1": 0.32
+   },
+   "vf_0c_ek_tipik_v": 0.04,
+   "ters_sizinti_tipik_ua_5v": {
+    "25": 0.06,
+    "75": 3.0,
+    "85": 7.0
+   },
+   "ters_sizinti_en_cok_ua_25v_25c": 2.0,
+   "yukseklik_en_cok_mm": 0.53
+  },
+  "TPD1E10B06DPYR": {
+   "ref": [
+    "D1"
+   ],
+   "adres": "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf",
+   "belge": "TI SLLSEB1G (Ağustos 2024) §5.6 ve DPY0002A çizimi",
+   "calisma_v": 5.5,
+   "delinme_en_az_v": 6.0,
+   "kiskac_v": {
+    "1": 10.0,
+    "5": 14.0
+   },
+   "sizinti_en_cok_ua_5v": 0.1,
+   "yukseklik_en_cok_mm": 0.45
+  },
+  "ECS-400-10-37B2-CKY-TR": {
+   "ref": [
+    "Y1"
+   ],
+   "adres": "https://ecsxtal.com/store/pdf/ECX-1637B2.pdf",
+   "belge": "ECS ECX-1637B2 (Rev. 2026), elektriksel tablo ve parça numarası anahtarı",
+   "yuk_kapasitesi_pf": 10.0,
+   "sapma_ppm_25c": 10,
+   "sapma_ppm_sicaklik": 10,
+   "yaslanma_ppm_yil": 2,
+   "esr_en_cok_ohm": 40,
+   "govde_mm": [
+    2.0,
+    1.6
+   ]
+  },
+  "BLM03AX241SN1D": {
+   "ref": [
+    "FB400"
+   ],
+   "adres": "https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA0020_PDF_FERRITEBEADINDUCTORTYPEFILTER",
+   "belge": "Murata JENF243A_0020AL-01, s. 1 anma tablosu",
+   "ohm_100mhz": 240,
+   "dc_direnci_en_cok_ohm": 0.43,
+   "akim_ma": 350
+  },
+  "20449-001E-03": {
+   "ref": [
+    "J5"
+   ],
+   "adres": "https://www.i-pex.com/sites/default/files/downloads/pdf/2D_MHF_4_RECEPTACLE_20449C21.pdf",
+   "belge": "I-PEX çizim 20449 Rev. 21 (13.07.2023), s. 5 ped çizimi, takılı yükseklik tablosu",
+   "takili_yukseklik_mm": {
+    "20611-001R": 1.2,
+    "20565": 1.4,
+    "20632": 1.7
+   }
+  },
+  "VC0720B001F": {
+   "ref": [
+    "M1"
+   ],
+   "adres": "https://www.vybronics.com/wp-content/uploads/datasheet-files/Vybronics-VC0720B001F-datasheet.pdf",
+   "belge": "Vybronics VC0720B001F Rev A/2 (01.09.2026), s. 4-6 ve 13",
+   "tur": "ERM (fırçalı)",
+   "cap_en_cok_mm": 7.1,
+   "yukseklik_en_cok_mm": 2.1,
+   "gerilim_v": [
+    2.5,
+    3.7
+   ],
+   "anma_akimi_ma": 85,
+   "kalkis_akimi_ma": 120,
+   "direnc_en_az_ohm": 20
+  },
+  "JB2016BWT-L-U40EA0000-N0000001": {
+   "ref": [
+    "LED1"
+   ],
+   "adres": "https://downloads.cree-led.com/files/ds/j/JSeries-2016.Gen2.pdf",
+   "belge": "Cree LED CLJ-DS44 Rev 3B, s. 1, 4-6",
+   "govde_mm": [
+    2.0,
+    1.6,
+    0.5
+   ],
+   "vf_v": {
+    "20": 2.69,
+    "40": 2.78,
+    "60": 2.85
+   },
+   "vf_en_az_v": 2.7,
+   "akim_en_cok_ma": 120,
+   "renk": "4000 K, 90 CRI"
+  },
+  "CRCW040222R0FKEDHP": {
+   "ref": [
+    "R800"
+   ],
+   "adres": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+   "belge": "Vishay 20043 (17-Mar-2026), s. 1 anma gücü, s. 2-3 parça numarası, s. 9 boyut",
+   "ohm": 22.0,
+   "guc_w_70c": 0.2,
+   "yukseklik_en_cok_mm": 0.4
+  },
+  "CL10A106MA8NRN": {
+   "ref": [
+    "C100",
+    "C200",
+    "C203",
+    "C600"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL10A106MA8NRN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 10,
+   "tolerans": 0.2,
+   "anma_v": 25,
+   "yukseklik_en_cok_mm": 1.0,
+   "dc_kaybi_yuzde": {
+    "1.5": 9.2,
+    "1.83": 13.3,
+    "2.8": 27,
+    "3.2": 32.6,
+    "3.7": 39.1,
+    "4.2": 44.9,
+    "5": 52.8
+   }
+  },
+  "CL10A226MP8NUN": {
+   "ref": [
+    "C201",
+    "C202",
+    "C210"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL10A226MP8NUN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 22,
+   "tolerans": 0.2,
+   "anma_v": 10,
+   "yukseklik_en_cok_mm": 1.05,
+   "dc_kaybi_yuzde": {
+    "3.2": 51,
+    "3.7": 57.3,
+    "4.2": 62.3,
+    "5": 68.7
+   }
+  },
+  "CL05A106MQ5NUN": {
+   "ref": [
+    "C113"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL05A106MQ5NUN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 10,
+   "tolerans": 0.2,
+   "anma_v": 6.3,
+   "yukseklik_en_cok_mm": 0.7,
+   "dc_kaybi_yuzde": {
+    "3.2": 61.2
+   }
+  },
+  "CL05A475MO5NUN": {
+   "ref": [
+    "C205",
+    "C211"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL05A475MO5NUN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 4.7,
+   "tolerans": 0.2,
+   "anma_v": 16,
+   "yukseklik_en_cok_mm": 0.7,
+   "dc_kaybi_yuzde": {
+    "3.7": 48.4,
+    "4.2": 53.9,
+    "4.4": 56,
+    "5": 61.3
+   }
+  },
+  "CL05A105KA5NQN": {
+   "ref": [
+    "C101",
+    "C102",
+    "C103",
+    "C114",
+    "C115",
+    "C204",
+    "C400",
+    "C401",
+    "C402",
+    "C403",
+    "C405",
+    "C406",
+    "C700",
+    "C701"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL05A105KA5NQN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 1,
+   "tolerans": 0.1,
+   "anma_v": 25,
+   "yukseklik_en_cok_mm": 0.6,
+   "dc_kaybi_yuzde": {
+    "1.5": 6.9,
+    "1.83": 10.1,
+    "2.8": 21.2,
+    "3.2": 26,
+    "3.7": 31.7,
+    "4.2": 37,
+    "5": 44.8
+   }
+  },
+  "CL03A104KA3NNN": {
+   "ref": [
+    "C104",
+    "C105",
+    "C106",
+    "C107",
+    "C112",
+    "C116",
+    "C207",
+    "C404",
+    "C601",
+    "C610",
+    "C611",
+    "C800",
+    "C801",
+    "C802"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL03A104KA3NNN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 0.1,
+   "tolerans": 0.1,
+   "anma_v": 25,
+   "yukseklik_en_cok_mm": 0.33,
+   "dc_kaybi_yuzde": {
+    "1.5": 10.7,
+    "1.83": 15,
+    "2.8": 28.5,
+    "3.2": 33.9,
+    "3.7": 40.2,
+    "4.2": 45.7,
+    "5": 53.3
+   }
+  },
+  "CL03A473KP3NNN": {
+   "ref": [
+    "C206"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL03A473KP3NNN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 0.047,
+   "tolerans": 0.1,
+   "anma_v": 10,
+   "yukseklik_en_cok_mm": 0.33,
+   "dc_kaybi_yuzde": {
+    "5": 50.5
+   }
+  },
+  "CL03B102KA3NNN": {
+   "ref": [
+    "C117"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL03B102KA3NNN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 0.001,
+   "tolerans": 0.1,
+   "anma_v": 25,
+   "yukseklik_en_cok_mm": 0.33,
+   "dc_kaybi_yuzde": {},
+   "not": "X7R; bu kapasitede öngerilim kaybı hesaba katılmadı"
+  },
+  "CL03C150JA3NNN": {
+   "ref": [
+    "C108",
+    "C109"
+   ],
+   "adres": "https://product.samsungsem.com/mlcc/CL03C150JA3NNN.do",
+   "belge": "Samsung ürün sayfası, \"DC Bias Characteristics\" grafiğinin verisi (tipik, 0,12 kHz 0,5 Vrms), 22.12.2026",
+   "uF": 1.5e-05,
+   "tolerans": 0.05,
+   "anma_v": 25,
+   "yukseklik_en_cok_mm": 0.33,
+   "dc_kaybi_yuzde": {},
+   "not": "C0G: öngerilimde değişmez"
+  },
+  "CRCW020110K0FKED": {
+   "ref": [
+    "R100",
+    "R103",
+    "R104",
+    "R105",
+    "R113"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 10000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW02014K70FKED": {
+   "ref": [
+    "R101",
+    "R102",
+    "R400",
+    "R401"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 4700,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW0201100KFKED": {
+   "ref": [
+    "R106",
+    "R107",
+    "R108",
+    "R203",
+    "R206",
+    "R404",
+    "R603",
+    "R604"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 100000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW0201499RFKED": {
+   "ref": [
+    "R110"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 499,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW0201360KFKED": {
+   "ref": [
+    "R111"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 360000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW020159K0FKED": {
+   "ref": [
+    "R112"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 59000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW02014K99FKED": {
+   "ref": [
+    "R200"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 4990,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW02015K23FKED": {
+   "ref": [
+    "R201"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 5230,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW020130K1FKED": {
+   "ref": [
+    "R202"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 30100,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW0201102KFKED": {
+   "ref": [
+    "R210"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 102000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW0201100RFKED": {
+   "ref": [
+    "R205",
+    "R801"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 100,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW020168K0FKED": {
+   "ref": [
+    "R403"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 68000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW02012K00FKED": {
+   "ref": [
+    "R600"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 2000,
+   "tolerans": 0.01,
+   "tcr_ppm": 100,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW020122R0FNED": {
+   "ref": [
+    "R402"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 22,
+   "tolerans": 0.01,
+   "tcr_ppm": 200,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW020133R0FNED": {
+   "ref": [
+    "R601",
+    "R602"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 33,
+   "tolerans": 0.01,
+   "tcr_ppm": 200,
+   "guc_w_70c": 0.05,
+   "gerilim_en_cok_v": 30,
+   "yukseklik_en_cok_mm": 0.26
+  },
+  "CRCW02010000Z0ED": {
+   "ref": [
+    "R109",
+    "R204"
+   ],
+   "adres": "https://www.vishay.com/docs/20052/crcw0201e3.pdf",
+   "belge": "Vishay 20052 (21-Sep-2022), s. 1 sınırlar, s. 2 sipariş kodu ve ölçü",
+   "ohm": 0,
+   "direnc_en_cok_ohm": 0.05,
+   "akim_en_cok_a": 1.0,
+   "yukseklik_en_cok_mm": 0.26
+  }
+ },
+ "elenenler": {
+  "CL05A105KP5NNN": {
+   "neden": "1 µF 10 V 0402: 2,8 V öngerilimde en kötü 0,41 µF; TPS7A02 en az 0,5 µF ister",
+   "adres": "https://product.samsungsem.com/mlcc/CL05A105KP5NNN.do",
+   "uF": 1,
+   "tolerans": 0.1,
+   "anma_v": 10,
+   "dc_kaybi_yuzde": {
+    "1.5": 21.2,
+    "2.8": 46.6,
+    "3.2": 53.1,
+    "4.2": 64.4
+   }
+  },
+  "CL05A475KP5NRN": {
+   "neden": "4,7 µF 10 V 0402: 4,2 V öngerilimde en kötü 1,00 µF; TPS62840 girişi en az 1 µF ister, pay yok",
+   "adres": "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do",
+   "uF": 4.7,
+   "tolerans": 0.1,
+   "anma_v": 10,
+   "dc_kaybi_yuzde": {
+    "4.2": 72.1
+   }
+  },
+  "VG0415001W-240H": {
+   "neden": "Ø4 × 1,5 mm LRA; yuvaya girer ama 10 g düzenekte yalnız 0,12 Grms verir",
+   "belge": "Vybronics VG0415001W-240H, s. 5"
+  },
+  "VG0832012": {
+   "neden": "Ø8 × 3,2 mm LRA; Ø7 × 2,0 yuvaya girmez"
+  }
+ },
+ "okunamadi": [
+  "Murata, TDK ve Taiyo Yuden kondansatörlerinin öngerilim eğrileri (koşul onayı istiyor ya da erişim reddi)",
+  "Nexperia belgeleri (erişim reddi)",
+  "Vybronics VC0720B015F (telli tür) veri sayfası (dosya çok büyük)",
+  "Yageo RC0201 veri sayfası (404); bu yüzden Vishay CRCW0201 seçildi",
+  "Same Sky CPG-65-SMTB ve CPG-11-SMT-B pogo veri sayfaları (erişim reddi); dağıtıcı sayfasına göre CPG-65 1,78–2,39 mm çalışır, yanlara uyabilir, ortaya uymaz",
+  "Snaptron’un kendi sitesi (erişim reddi); F06300 ve F07320 dağıtıcıdaki kayıttan okundu, F06300’ün stroku yazmıyor",
+  "HYP 836-000S-260 kubbesi (0,40 mm, 260 gf): veri sayfası okunamadı, dağıtıcı sayfasında kuvvet payı yok",
+  "K&J Magnetics ve supermagnete sayfaları (erişim reddi)"
+ ],
+ "govdeyle_secilecek": {
+  "J1": {
+   "durum": "UYMUYOR: okunan hiçbir yay, bugünkü çizimde hem orta hem yan temasa uymaz",
+   "aciklama": "Boşluk = kart altı ile gömülü ped gövdesinin iç ucu arası; SCAD ölçülerinden hesap, [orta, yan]. Kart düz, taban eğri olduğu için yanlar daha derin. L ve XL’deki ek yeri kayması bu boyu değiştirmez.",
+   "bosluk_mm": {
+    "3XS": [
+     1.6,
+     2.08
+    ],
+    "XXS": [
+     1.6,
+     2.04
+    ],
+    "XS": [
+     1.6,
+     1.99
+    ],
+    "S": [
+     1.6,
+     1.94
+    ],
+    "M": [
+     1.6,
+     1.89
+    ],
+    "L": [
+     1.6,
+     1.87
+    ],
+    "XL": [
+     1.6,
+     1.84
+    ]
+   },
+   "adaylar": {
+    "S7271-45R": {
+     "adres": "https://www.harwin.com/products/S7271-45R",
+     "belge": "Harwin ürün sayfası ve çizimi (yayın 3, 10.04.20)",
+     "serbest_mm": 2.0,
+     "calisma_mm": [
+      1.4,
+      1.7
+     ],
+     "kuvvet": "en az 0,39 N @ 1,70 mm",
+     "akim_a": 1.0,
+     "cevrim": 10000,
+     "ped_mm": [
+      2.95,
+      1.5
+     ],
+     "orta_uyar": true,
+     "yan_uyar": [],
+     "bugunku_yere_sigar": true,
+     "kaplama": "altın",
+     "govde_mm": [
+      3.5,
+      1.5
+     ],
+     "degme_uctan_mm": 0.92,
+     "ped_uctan_mm": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.85,
+       2.95
+      ]
+     ],
+     "adres_cizim": "https://content.harwin.com/asset/17a5c629-154a-4038-a593-720b79776989/DRG-02339-Technical-Drawing-Datasheet-S7271-45R-pdf.pdf"
+    },
+    "S7141-45R": {
+     "adres": "https://www.harwin.com/products/S7141-45R",
+     "belge": "Harwin ürün sayfası ve çizimi DRG-02328 (yayın 5, 01.05.24)",
+     "serbest_mm": 2.5,
+     "calisma_mm": [
+      1.4,
+      1.9
+     ],
+     "kuvvet": "çalışma boyunda en az 0,49 N",
+     "akim_a": 1.0,
+     "cevrim": 10000,
+     "ped_mm": [
+      3.3,
+      2.8
+     ],
+     "orta_uyar": true,
+     "yan_uyar": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "bugunku_yere_sigar": false,
+     "kaplama": "altın",
+     "not": "-20…+70 °C"
+    },
+    "S7071-46R": {
+     "adres": "https://www.harwin.com/products/S7071-46R",
+     "belge": "Harwin ürün sayfası ve çizimi DRG-02321 (yayın 9, 11.01.22)",
+     "serbest_mm": 2.5,
+     "calisma_mm": [
+      1.8,
+      2.1
+     ],
+     "kuvvet": "en az 1,2 N @ 2,10 mm",
+     "akim_a": 5.0,
+     "cevrim": 3500,
+     "ped_mm": [
+      3.9,
+      2.4
+     ],
+     "orta_uyar": false,
+     "yan_uyar": [
+      "3XS",
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "bugunku_yere_sigar": false,
+     "kaplama": "kalay"
+    },
+    "S7081-42R": {
+     "adres": "https://www.harwin.com/products/S7081-42R",
+     "belge": "Harwin ürün sayfası ve çizimi DRG-02322 (yayın 7, 18.01.22)",
+     "serbest_mm": 2.3,
+     "calisma_mm": [
+      1.7,
+      2.1
+     ],
+     "kuvvet": "en az 1,2 N @ 2,10 mm",
+     "akim_a": 4.0,
+     "cevrim": 1000,
+     "ped_mm": [
+      6.65,
+      3.6
+     ],
+     "orta_uyar": false,
+     "yan_uyar": [
+      "3XS",
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "bugunku_yere_sigar": false,
+     "kaplama": "temas altın, ayak kalay"
+    },
+    "P70-5000045R": {
+     "adres": "https://www.harwin.com/products/P70-5000045R",
+     "belge": "Harwin ürün sayfası ve çizimi (yayın 3, 02.07.21)",
+     "serbest_mm": 2.4,
+     "calisma_mm": [
+      1.85,
+      2.0
+     ],
+     "kuvvet": "0,68 ± 0,19 N @ 1,90 mm",
+     "akim_a": 1.0,
+     "cevrim": 10000,
+     "ped_mm": [
+      1.7,
+      1.7
+     ],
+     "orta_uyar": false,
+     "yan_uyar": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ],
+     "bugunku_yere_sigar": true,
+     "kaplama": "altın",
+     "not": "tek yuvarlak pogo; ortada 0,25 mm fazla uzun"
+    }
+   },
+   "oneri": {
+    "parca": "S7271-45R",
+    "tek_bosluk_mm": 1.55,
+    "ped_ucu_z_mm": 1.05,
+    "ped_govdesi_uzar_mm": [
+     0.05,
+     0.53
+    ],
+    "not": "Üç ped gövdesinin iç ucu her bedende aynı düz yüksekliğe getirilirse tek parça yeter ve taban incelmez. Kartta yeri ayrıldı (23 Aralık, yerlesim-denemesi): gövde 3,50 × 1,50 mm, yan değme noktaları x = ±5,20, üçü de 0,15 mm dirsek tarafında. Gövdedeki kesim ana çizime işlenmedi (denemesi mechanical/v84-hissedilmez/ped-ucu-denemesi); kesilmeden yan yaylar yeterli kuvvetle basmaz."
+   }
+  },
+  "SW1 SW2": {
+   "durum": "UYMUYOR: ≥ 2,5 N veren kubbeler 0,6 mm’lik yığından 0,10–0,13 mm kalın",
+   "destek_mm": 0.15,
+   "esnek_varsayim_mm": 0.12,
+   "aciklama": "Yığın = paslanmaz destek (SCAD) + esnek devre (varsayım, kamera FPC’sindeki kalınlık) + kubbe yüksekliği. Destek tavanla birlikte eğri; kubbe altına oturunca biraz alçalır ama aynı kadar strok kaybeder, bu yüzden kazanç sayılmadı.",
+   "adaylar": {
+    "F06300": {
+     "adres": "https://orwintech.com/static/pdf/F06180.pdf",
+     "belge": "Snaptron F serisi ürün sayfasının dağıtıcıdaki kaydı (© 2024); üreticinin kendi sitesi okunamadı",
+     "kuvvet_g": 300,
+     "kuvvet_pay_g": 30,
+     "cap_mm": 6.0,
+     "yukseklik_mm": 0.43,
+     "strok_mm": null,
+     "cevrim": 10000,
+     "eksik_mm": 0.1
+    },
+    "F07320": {
+     "adres": "https://orwintech.com/static/pdf/F07200.pdf",
+     "belge": "Aynı kayıt; strok DigiKey ürün sayfasından",
+     "kuvvet_g": 320,
+     "kuvvet_pay_g": 30,
+     "cap_mm": 7.0,
+     "yukseklik_mm": 0.46,
+     "strok_mm": 0.38,
+     "cevrim": 5000000,
+     "eksik_mm": 0.13
+    }
+   },
+   "oneri": "F07320",
+   "oneri_yigin_mm": 0.75,
+   "hucreye_bosluk_mm": {
+    "3XS": 0.99,
+    "XXS": 0.92,
+    "XS": 0.83,
+    "S": 0.73,
+    "M": 0.44,
+    "L": 0.28,
+    "XL": 0.49
+   }
+  },
+  "MAG1": {
+   "durum": "Hesap; mıknatıs alınmadı, kapakta denenmedi. SCAD’de mıknatıs cebi çizili değil",
+   "aciklama": "Alan, TMAG5273’ün Y ekseninde (kartın Y’si), mT. Mıknatıs kapağın iç yüzünde, üst kenardan 0,2 mm içeride; Br en az 1,43 T. En kötü Hall yeri. Hoparlör ve titreşim motorunun mıknatısı hesapta yok.",
+   "algilayici_belgesi": "TI SLYS045C (Nisan 2026) s. 8 §5.7 ve s. 13 Şekil 6-2; depoda",
+   "boylar": {
+    "Ø3 × 0,5": {
+     "cap_mm": 3.0,
+     "kalinlik_mm": 0.5,
+     "br_t": [
+      1.43,
+      1.48
+     ],
+     "alan_mt": [
+      1.0,
+      0.3
+     ],
+     "ayirt_edilir": false
+    },
+    "Ø4 × 0,5": {
+     "cap_mm": 4.0,
+     "kalinlik_mm": 0.5,
+     "br_t": [
+      1.43,
+      1.48
+     ],
+     "alan_mt": [
+      1.7,
+      0.5
+     ],
+     "ayirt_edilir": false
+    },
+    "Ø5 × 0,5": {
+     "cap_mm": 5.0,
+     "kalinlik_mm": 0.5,
+     "br_t": [
+      1.43,
+      1.48
+     ],
+     "alan_mt": [
+      2.4,
+      0.8
+     ],
+     "ayirt_edilir": true,
+     "ornek": "JCN52-DSC5-05",
+     "adres": "https://www.jc-magnetics.com/Magnet-N52-5mm-05mm-Discs",
+     "belge": "JC Magnetics ürün sayfası: N52, Br 1,43–1,48 T, ±0,05 mm, eksenel, en çok 80 °C"
+    }
+   },
+   "oneri": "Ø5 × 0,5"
+  }
+ }
+}

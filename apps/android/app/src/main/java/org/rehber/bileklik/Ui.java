@@ -1,12 +1,15 @@
 package org.rehber.bileklik;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -15,7 +18,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,6 +27,7 @@ import java.util.function.IntConsumer;
  * Code-only design kit shared by the activities. Framework views keep the prototype lightweight;
  * dimensions use dp/sp and every colour comes from the light or night resource palette.
  */
+@SuppressLint("SetTextI18n")
 final class Ui {
   enum Style { PRIMARY, TONAL, OUTLINE, DANGER, DANGER_OUTLINE }
 
@@ -69,6 +72,12 @@ final class Ui {
 
   int color(int res) {
     return a.getColor(res);
+  }
+
+  /** The letters are so large for this phone that two things side by side would break a word in two. */
+  private boolean stacked() {
+    android.content.res.Configuration c = a.getResources().getConfiguration();
+    return c.smallestScreenWidthDp / c.fontScale < 340;
   }
 
   GradientDrawable rounded(int fill, int stroke, float radiusDp) {
@@ -120,11 +129,6 @@ final class Ui {
         });
   }
 
-  GradientDrawable gradient(int start, int end, float radiusDp) {
-    // Flat style: solid fill in the start colour; the end colour is kept for API compatibility.
-    return rounded(start, 0, radiusDp);
-  }
-
   GradientDrawable oval(int fill) {
     GradientDrawable d = new GradientDrawable();
     d.setShape(GradientDrawable.OVAL);
@@ -155,13 +159,38 @@ final class Ui {
   }
 
   Drawable pressable(Drawable content, float radiusDp) {
-    GradientDrawable mask = rounded(0xFFFFFFFF, 0, radiusDp);
-    return new RippleDrawable(ColorStateList.valueOf(color(R.color.ripple)), content, mask);
+    return pressable(content, radiusDp, color(R.color.ripple), color(R.color.text));
   }
 
+  /** On the dark header. */
   Drawable pressableLight(Drawable content, float radiusDp) {
+    return pressable(content, radiusDp, 0x33FFFFFF, color(R.color.on_hero));
+  }
+
+  private Drawable pressable(Drawable content, float radiusDp, int ripple, int ring) {
     GradientDrawable mask = rounded(0xFFFFFFFF, 0, radiusDp);
-    return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), content, mask);
+    LayerDrawable face = new LayerDrawable(new Drawable[] {content, focusRing(ring, radiusDp)});
+    return new RippleDrawable(ColorStateList.valueOf(ripple), face, mask);
+  }
+
+  /**
+   * A thick line around what a keyboard or a switch is on (WCAG 2.2 SC 2.4.7, 1.4.11): the ripple's
+   * own focus tint is too faint to find. A finger never sees it: touch gives no input focus.
+   */
+  private Drawable focusRing(int colour, float radiusDp) {
+    StateListDrawable ring = new StateListDrawable();
+    ring.addState(new int[] {android.R.attr.state_focused}, outlined(0, colour, 4, radiusDp));
+    ring.addState(new int[] {}, new ColorDrawable(0));
+    return ring;
+  }
+
+  /** The same ring on something without a background of ours: a heading, a tick box, a tile. */
+  void showFocus(View v) {
+    showFocus(v, color(R.color.text));
+  }
+
+  private void showFocus(View v, int colour) {
+    v.setForeground(focusRing(colour, 12));
   }
 
   TextView text(String value, float sp, int colorRes) {
@@ -206,6 +235,83 @@ final class Ui {
 
   static void markHeading(View v) {
     if (Build.VERSION.SDK_INT >= 28) v.setAccessibilityHeading(true);
+  }
+
+  /**
+   * "Remove animations" (Settings › Accessibility) sets the animator scale to 0: scrolling and
+   * other movement then jump instead of gliding.
+   */
+  static boolean reducedMotion(android.content.Context c) {
+    try {
+      return android.provider.Settings.Global.getFloat(
+              c.getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+          == 0f;
+    } catch (RuntimeException e) {
+      return false;
+    }
+  }
+
+  /** Scrolls {@code child} (anywhere inside {@code scroll}) into view; no glide with reduced motion. */
+  static void scrollIntoView(android.widget.ScrollView scroll, View child) {
+    if (scroll == null || child == null) return;
+    int top = 0;
+    View v = child;
+    while (v != null && v != scroll) {
+      top += v.getTop();
+      if (!(v.getParent() instanceof View)) return;
+      v = (View) v.getParent();
+    }
+    int y = Math.max(0, top + child.getHeight() - scroll.getHeight() + scroll.getPaddingBottom());
+    if (y <= scroll.getScrollY() && top >= scroll.getScrollY()) return; // already fully visible
+    if (top < scroll.getScrollY()) y = top;
+    if (reducedMotion(scroll.getContext())) scroll.scrollTo(0, y);
+    else scroll.smoothScrollTo(0, y);
+  }
+
+  /**
+   * One TalkBack item for a row with several actions: the double tap runs {@code onClick} and is
+   * read as {@code clickLabel} ("sil", "işlemleri aç"); each other action is a TalkBack custom
+   * action (actions menu). A list is then one swipe per row instead of one per button. {@code
+   * onClick} is offered to accessibility only; a touch on the row does nothing by itself.
+   */
+  static void rowActions(
+      View row, String clickLabel, Runnable onClick, String[] labels, Runnable[] actions) {
+    final int[] ids = new int[labels.length];
+    for (int i = 0; i < ids.length; i++) ids[i] = View.generateViewId();
+    row.setAccessibilityDelegate(
+        new View.AccessibilityDelegate() {
+          @Override
+          public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            if (onClick != null) {
+              info.setClickable(true);
+              info.addAction(
+                  new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, clickLabel));
+            }
+            for (int i = 0; i < ids.length; i++)
+              info.addAction(new AccessibilityNodeInfo.AccessibilityAction(ids[i], labels[i]));
+          }
+
+          @Override
+          public boolean performAccessibilityAction(View host, int action, android.os.Bundle args) {
+            if (action == AccessibilityNodeInfo.ACTION_CLICK && onClick != null) {
+              onClick.run();
+              return true;
+            }
+            for (int i = 0; i < ids.length; i++) {
+              if (action == ids[i]) {
+                actions[i].run();
+                return true;
+              }
+            }
+            return super.performAccessibilityAction(host, action, args);
+          }
+        });
+  }
+
+  /** A region whose content changes as a whole: TalkBack names it when it appears (API 28+). */
+  static void paneTitle(View v, String title) {
+    if (Build.VERSION.SDK_INT >= 28) v.setAccessibilityPaneTitle(title);
   }
 
   /** Lets TalkBack announce custom clickable containers as buttons. */
@@ -324,28 +430,6 @@ final class Ui {
     return b;
   }
 
-  /** Icon-only actions always receive an explicit accessibility description. */
-  ImageButton iconButton(String description, int icon, Runnable action) {
-    ImageButton b = new ImageButton(a);
-    b.setImageResource(icon);
-    b.setImageTintList(ColorStateList.valueOf(color(R.color.text)));
-    b.setContentDescription(description);
-    b.setPadding(dp(14), dp(14), dp(14), dp(14));
-    b.setBackground(pressable(rounded(color(R.color.surface_variant), 0, 18), 18));
-    b.setStateListAnimator(null);
-    onTap(b, action);
-    return b;
-  }
-
-  /** Icon button for dark hero headers. */
-  ImageButton glassIconButton(String description, int icon, Runnable action) {
-    ImageButton b = iconButton(description, icon, action);
-    b.setImageTintList(ColorStateList.valueOf(color(R.color.on_hero)));
-    b.setBackground(
-        pressableLight(rounded(color(R.color.glass), color(R.color.glass_stroke), 18), 18));
-    return b;
-  }
-
   void style(Button b, Style style) {
     int fg;
     Drawable fill;
@@ -387,25 +471,10 @@ final class Ui {
    * whole row is one touch target announced as a button.
    */
   LinearLayout listAction(
-      ViewGroup parent, String title, String subtitle, int icon, Tone tone, Runnable action) {
+      ViewGroup parent, String title, String subtitle, int icon, Runnable action) {
     LinearLayout r = row();
     r.setMinimumHeight(dp(72));
     r.setPadding(dp(12), dp(12), dp(14), dp(12));
-    int fill, fg;
-    switch (tone) {
-      case BAD:
-        fill = color(R.color.danger_container);
-        fg = color(R.color.on_danger_container);
-        break;
-      case WARN:
-        fill = color(R.color.warn_container);
-        fg = color(R.color.on_warn_container);
-        break;
-      default:
-        fill = color(R.color.primary_container);
-        fg = color(R.color.on_primary_container);
-        break;
-    }
     r.setBackground(
         pressable(rounded(color(R.color.surface), color(R.color.stroke), R_CARD), R_CARD));
     r.addView(badge(icon, color(R.color.surface_variant), color(R.color.text), 44, 22));
@@ -437,51 +506,213 @@ final class Ui {
     return r;
   }
 
-  /** Large square-ish tile used for the most important actions. */
-  LinearLayout tile(String title, String subtitle, int icon, Style style, Runnable action) {
-    LinearLayout t = column();
-    t.setPadding(dp(16), dp(16), dp(16), dp(18));
-    t.setMinimumHeight(dp(144));
-    int fg, badgeFill, sub;
-    Drawable bg;
-    if (style == Style.PRIMARY) {
-      bg = pressableLight(gradient(color(R.color.primary), color(R.color.primary_dark), 24), 24);
-      fg = color(R.color.on_primary);
-      sub = fg;
-      badgeFill = 0x29FFFFFF;
-      t.setElevation(dp(4));
-      if (Build.VERSION.SDK_INT >= 28) {
-        t.setOutlineSpotShadowColor(color(R.color.shadow));
-        t.setOutlineAmbientShadowColor(color(R.color.shadow));
+  /**
+   * One choice of a page (AppMap.Item): the whole width is the target, so a finger sliding down
+   * anywhere meets every row; the title comes first and is all one has to hear. A switch is
+   * announced with its state, a value row with its value.
+   */
+  final class Row {
+    final AppMap.Item item;
+    final LinearLayout view = row();
+    private final TextView value;
+    private boolean on;
+
+    Row(AppMap.Item item, Runnable action) {
+      this.item = item;
+      view.setMinimumHeight(dp(highContrastLarge ? 76 : 62));
+      android.content.res.Configuration c = a.getResources().getConfiguration();
+      // The home page of a short phone: all eight rows must stand above the two fixed buttons.
+      boolean tight = item.page == AppMap.Page.HOME && Math.max(c.screenHeightDp, c.screenWidthDp) < 800;
+      int edge = dp(tight ? 5 : 8);
+      view.setPadding(dp(12), edge, dp(14), edge);
+      view.setBackground(
+          pressable(outlined(color(R.color.surface), borderColor(false), borderWidth(), R_CARD), R_CARD));
+      view.addView(badge(item.icon, color(R.color.surface_variant), color(R.color.text), 40, 20));
+      LinearLayout texts = column();
+      TextView t = text(item.title, 19, R.color.text);
+      t.setTypeface(bold);
+      texts.addView(t);
+      // With large letters the rows would run off the screen: the hint is then only spoken.
+      boolean large = highContrastLarge || tight || c.fontScale >= 1.2f;
+      if (!item.hint.isEmpty() && !large) texts.addView(text(item.hint, 14, R.color.text_muted));
+      else if (!item.hint.isEmpty()) view.setContentDescription(item.title + ", " + item.hint);
+      LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, -2, 1);
+      tp.setMarginStart(dp(14));
+      tp.setMarginEnd(dp(8));
+      view.addView(texts, tp);
+      value = text("", 16, R.color.text);
+      value.setTypeface(bold);
+      value.setVisibility(item.kind == AppMap.Kind.ACTION ? View.GONE : View.VISIBLE);
+      // A switch says its state itself; the word is for the eye.
+      if (item.kind == AppMap.Kind.SWITCH) value.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      if (stacked()) texts.addView(value);
+      else view.addView(value, new LinearLayout.LayoutParams(-2, -2));
+      if (item.opens != null) {
+        ImageView chevron = new ImageView(a);
+        chevron.setImageResource(R.drawable.ic_chevron);
+        chevron.setImageTintList(ColorStateList.valueOf(color(R.color.text_muted)));
+        chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        view.addView(chevron, new LinearLayout.LayoutParams(dp(22), dp(22)));
       }
-    } else {
-      bg = pressable(rounded(color(R.color.primary_container), 0, 24), 24);
-      fg = color(R.color.on_primary_container);
-      sub = fg;
-      badgeFill = color(R.color.surface);
+      view.setClickable(true);
+      view.setFocusable(true);
+      view.setAccessibilityDelegate(
+          new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+              super.onInitializeAccessibilityNodeInfo(host, info);
+              switch (item.kind) {
+                case SWITCH:
+                  info.setClassName("android.widget.Switch");
+                  info.setCheckable(true);
+                  info.setChecked(on);
+                  break;
+                case VALUE:
+                  info.setClassName("android.widget.Spinner");
+                  break;
+                default:
+                  info.setClassName(Button.class.getName());
+                  break;
+              }
+            }
+          });
+      onTapGuarded(view, action);
     }
-    t.setBackground(bg);
-    ImageView b = badge(icon, badgeFill, style == Style.PRIMARY ? fg : color(R.color.primary), 46, 23);
-    t.addView(b);
 
-    View spacer = new View(a);
-    t.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1));
-
-    TextView title1 = text(title, 17, R.color.text);
-    title1.setTextColor(fg);
-    title1.setTypeface(bold);
-    t.addView(title1, matchWrap(16));
-    if (subtitle != null) {
-      TextView s = text(subtitle, 13, R.color.text);
-      s.setTextColor(sub);
-      s.setAlpha(0.82f);
-      t.addView(s, matchWrap(3));
+    void set(boolean isOn) {
+      on = isOn;
+      value.setText(isOn ? "Açık" : "Kapalı");
     }
-    t.setClickable(true);
-    t.setFocusable(true);
-    announceAsButton(t);
-    onTap(t, action);
-    return t;
+
+    void set(String v) {
+      value.setText(v);
+    }
+  }
+
+  /** "Geri": the same words, size and corner on every screen. */
+  Button backButton(Runnable action) {
+    Button b = new Button(a);
+    b.setText("Geri");
+    b.setAllCaps(false);
+    b.setTextSize(18);
+    b.setTypeface(bold);
+    b.setTextColor(color(R.color.on_hero));
+    b.setCompoundDrawablesRelative(icon(R.drawable.ic_back, 24, color(R.color.on_hero)), null, null, null);
+    b.setCompoundDrawablePadding(dp(6));
+    b.setPadding(dp(12), 0, dp(16), 0);
+    b.setMinHeight(dp(56));
+    b.setMinimumHeight(dp(56));
+    b.setMinimumWidth(dp(96));
+    b.setStateListAnimator(null);
+    b.setBackground(pressableLight(rounded(color(R.color.glass), color(R.color.glass_stroke), R_SMALL), R_SMALL));
+    onTap(b, action);
+    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+    p.setMarginEnd(dp(10));
+    b.setLayoutParams(p);
+    return b;
+  }
+
+  /** The fixed top of a screen of its own: "Geri", then the screen's name. Pad with headerEdges. */
+  LinearLayout screenHeader(LinearLayout screen, Button back, String title) {
+    LinearLayout h = row();
+    h.setBaselineAligned(false);
+    h.setGravity(Gravity.TOP); // a long name may wrap; "Geri" does not move for it
+    h.setBackground(heroBackground(20));
+    h.addView(back);
+    TextView t = heading(title, 23);
+    t.setTypeface(black);
+    t.setTextColor(color(R.color.on_hero));
+    t.setMinHeight(dp(56));
+    t.setGravity(Gravity.CENTER_VERTICAL);
+    h.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+    screen.addView(h, new LinearLayout.LayoutParams(-1, -2));
+    return h;
+  }
+
+  void headerEdges(View header, Edges e) {
+    header.setPadding(dp(16) + e.left, dp(6), dp(16) + e.right, dp(12));
+  }
+
+  /** The fixed bottom of a screen: "Konuş" on the left, "Durdur" on the right, under each thumb. */
+  LinearLayout dock(LinearLayout screen) {
+    LinearLayout dock = row();
+    GradientDrawable fill = new GradientDrawable(), line = new GradientDrawable();
+    fill.setColor(color(R.color.surface));
+    line.setColor(color(R.color.outline));
+    android.graphics.drawable.LayerDrawable bg =
+        new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {fill, line});
+    bg.setLayerGravity(1, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+    bg.setLayerHeight(1, Math.max(1, dp(1)));
+    dock.setBackground(bg);
+    screen.addView(dock, new LinearLayout.LayoutParams(-1, -2));
+    return dock;
+  }
+
+  void dockEdges(View dock, Edges e) {
+    dock.setPadding(dp(16) + e.left, dp(10), dp(16) + e.right, dp(10) + e.bottom);
+  }
+
+  /** Rarely needed controls behind one named row: closed, they are one stop instead of twenty. */
+  LinearLayout fold(LinearLayout parent, String title, String subtitle) {
+    LinearLayout inside = column();
+    Button head = button(parent, title, R.drawable.ic_chevron, Style.OUTLINE, null);
+    onTapGuarded(head, () -> setFold(inside, inside.getVisibility() != View.VISIBLE));
+    inside.setTag(R.id.fold_head, head);
+    head.setTag(R.id.fold_head, title + (subtitle == null ? "" : ". " + subtitle));
+    parent.addView(inside, matchWrap(0));
+    setFold(inside, false);
+    return inside;
+  }
+
+  private static void setFold(View inside, boolean open) {
+    View head = (View) inside.getTag(R.id.fold_head);
+    inside.setVisibility(open ? View.VISIBLE : View.GONE);
+    head.setContentDescription(head.getTag(R.id.fold_head) + (open ? ". Açık, kapatmak için dokun." : ". Kapalı, açmak için dokun."));
+  }
+
+  /** Opens every closed fold around a control that needs attention. */
+  static void reveal(View v) {
+    for (Object p = v; p instanceof View; p = ((View) p).getParent())
+      if (((View) p).getTag(R.id.fold_head) instanceof View && ((View) p).getVisibility() != View.VISIBLE) setFold((View) p, true);
+  }
+
+  /** One of the two buttons that stay at the bottom of every page: a corner found without looking. */
+  Button dockButton(LinearLayout dock, String title, String spoken, int icon, Style style, Runnable action) {
+    Button b = button(null, title, icon, style, action);
+    b.setContentDescription(spoken);
+    b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+    b.setTypeface(bold);
+    int minH = dp(highContrastLarge ? 92 : 80);
+    b.setMinHeight(minH);
+    b.setMinimumHeight(minH);
+    if (stacked()) {
+      // The icon goes above the word: beside it "Durdur" broke in two.
+      b.setCompoundDrawablesRelative(null, b.getCompoundDrawablesRelative()[0], null, null);
+      tintDrawables(b, b.getCurrentTextColor());
+      b.setCompoundDrawablePadding(dp(2));
+      b.setPadding(dp(6), dp(8), dp(6), dp(8));
+    }
+    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1);
+    if (dock.getChildCount() > 0) p.setMarginStart(dp(10));
+    dock.addView(b, p);
+    return b;
+  }
+
+  /**
+   * Scrolls inside itself once its text is taller than {@code maxDp}, or than a quarter of a low
+   * window (the phone turned sideways): a long message stays whole and leaves room for the page.
+   */
+  android.widget.ScrollView limitedHeight(View child, int maxDp) {
+    android.widget.ScrollView s =
+        new android.widget.ScrollView(a) {
+          @Override
+          protected void onMeasure(int w, int h) {
+            int max = Math.min(dp(maxDp), dp(getResources().getConfiguration().screenHeightDp / 4f));
+            super.onMeasure(w, android.view.View.MeasureSpec.makeMeasureSpec(max, android.view.View.MeasureSpec.AT_MOST));
+          }
+        };
+    s.addView(child);
+    return s;
   }
 
   /** Two equal-width tiles side by side. */
@@ -551,96 +782,6 @@ final class Ui {
     c.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
   }
 
-  /**
-   * The main call to action of a page: a tall row with a large round icon, a bold title and a short
-   * explanation. PRIMARY is filled, everything else is a surface with a 2dp primary outline.
-   */
-  LinearLayout bigAction(
-      ViewGroup parent, String title, String subtitle, int icon, Style style, Runnable action) {
-    LinearLayout r = row();
-    boolean filled = style == Style.PRIMARY;
-    r.setMinimumHeight(dp(filled ? 112 : 92));
-    r.setPadding(dp(18), dp(16), dp(18), dp(16));
-    int fg = color(R.color.text);
-    Drawable bg =
-        pressable(
-            outlined(
-                color(R.color.surface),
-                color(filled ? R.color.stroke_strong : R.color.stroke),
-                OUTLINE,
-                R_CARD),
-            R_CARD);
-    r.setBackground(bg);
-    ImageView badge = new ImageView(a);
-    badge.setImageResource(icon);
-    badge.setImageTintList(ColorStateList.valueOf(fg));
-    GradientDrawable ring = oval(color(R.color.surface_variant));
-    badge.setBackground(ring);
-    int size = filled ? 60 : 52;
-    int pad = Math.round(size * 0.25f);
-    badge.setPadding(dp(pad), dp(pad), dp(pad), dp(pad));
-    badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    r.addView(badge, new LinearLayout.LayoutParams(dp(size), dp(size)));
-
-    LinearLayout texts = column();
-    TextView t = text(title, filled ? 23 : 20, R.color.text);
-    t.setTextColor(fg);
-    t.setTypeface(filled ? bold : medium);
-    t.setLetterSpacing(0f);
-    texts.addView(t);
-    if (subtitle != null) {
-      TextView s = text(subtitle, 15, R.color.text_muted);
-      texts.addView(s, matchWrap(3));
-    }
-    LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, -2, 1);
-    tp.setMarginStart(dp(16));
-    r.addView(texts, tp);
-    r.setClickable(true);
-    r.setFocusable(true);
-    announceAsButton(r);
-    onTap(r, action);
-    if (parent != null) parent.addView(r, matchWrap(12));
-    return r;
-  }
-
-  /**
-   * Camera-first hero action (as in Seeing AI, Be My Eyes and Lookout): one very large target
-   * with a centred icon, so the page's main task is found without aiming.
-   */
-  LinearLayout heroAction(
-      ViewGroup parent, String title, String subtitle, int icon, Runnable action) {
-    LinearLayout b = column();
-    b.setGravity(Gravity.CENTER);
-    b.setMinimumHeight(dp(224));
-    b.setPadding(dp(20), dp(24), dp(20), dp(24));
-    b.setBackground(
-        pressable(
-            outlined(color(R.color.surface), color(R.color.stroke_strong), OUTLINE, R_CARD),
-            R_CARD));
-    ImageView i = new ImageView(a);
-    i.setImageResource(icon);
-    i.setImageTintList(ColorStateList.valueOf(color(R.color.text)));
-    i.setBackground(oval(color(R.color.surface_variant)));
-    i.setPadding(dp(24), dp(24), dp(24), dp(24));
-    i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    b.addView(i, new LinearLayout.LayoutParams(dp(96), dp(96)));
-    TextView t = text(title, 26, R.color.text);
-    t.setTypeface(bold);
-    t.setGravity(Gravity.CENTER);
-    b.addView(t, wrap(16));
-    if (subtitle != null) {
-      TextView s = text(subtitle, 16, R.color.text_muted);
-      s.setGravity(Gravity.CENTER);
-      b.addView(s, wrap(4));
-    }
-    b.setClickable(true);
-    b.setFocusable(true);
-    announceAsButton(b);
-    onTapGuarded(b, action);
-    if (parent != null) parent.addView(b, matchWrap(4));
-    return b;
-  }
-
   /** Square outlined button with a large centred icon, used in pairs (left / right). */
   LinearLayout squareButton(String title, int icon, Runnable action) {
     return squareButton(title, icon, 128, 48, action);
@@ -673,83 +814,17 @@ final class Ui {
   }
 
   /**
-   * Bottom navigation with large icon + label tabs. TalkBack announces each as a tab and reads the
-   * selected state; selection styling is applied with {@link #selectTab}.
-   */
-  LinearLayout tabBar(String[] titles, int[] icons, IntConsumer onSelect) {
-    LinearLayout bar = new LinearLayout(a);
-    bar.setOrientation(LinearLayout.HORIZONTAL);
-    final int count = titles.length;
-    bar.setAccessibilityDelegate(
-        new View.AccessibilityDelegate() {
-          @Override
-          public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-            super.onInitializeAccessibilityNodeInfo(host, info);
-            info.setCollectionInfo(AccessibilityNodeInfo.CollectionInfo.obtain(1, count, false));
-          }
-        });
-    for (int i = 0; i < titles.length; i++) {
-      final int index = i;
-      LinearLayout tab = column();
-      tab.setGravity(Gravity.CENTER);
-      tab.setMinimumHeight(dp(72));
-      tab.setPadding(dp(4), dp(8), dp(4), dp(8));
-      tab.setBackground(pressable(new GradientDrawable(), R_BUTTON));
-      ImageView pillIcon = new ImageView(a);
-      pillIcon.setImageResource(icons[i]);
-      pillIcon.setPadding(dp(20), dp(5), dp(20), dp(5));
-      pillIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-      tab.addView(pillIcon, new LinearLayout.LayoutParams(dp(68), dp(36)));
-      TextView label = text(titles[i], 15, R.color.text_muted);
-      label.setGravity(Gravity.CENTER);
-      tab.addView(label, wrap(4));
-      tab.setClickable(true);
-      tab.setFocusable(true);
-      tab.setContentDescription(titles[i]);
-      tab.setAccessibilityDelegate(
-          new View.AccessibilityDelegate() {
-            @Override
-            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-              super.onInitializeAccessibilityNodeInfo(host, info);
-              info.setClassName("android.app.ActionBar$Tab");
-              info.setCollectionItemInfo(
-                  AccessibilityNodeInfo.CollectionItemInfo.obtain(0, 1, index, 1, false,
-                      host.isSelected()));
-            }
-          });
-      onTap(tab, () -> onSelect.accept(index));
-      bar.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
-    }
-    return bar;
-  }
-
-  void selectTab(LinearLayout bar, int selected) {
-    for (int i = 0; i < bar.getChildCount(); i++) {
-      LinearLayout tab = (LinearLayout) bar.getChildAt(i);
-      boolean on = i == selected;
-      tab.setSelected(on);
-      ImageView pillIcon = (ImageView) tab.getChildAt(0);
-      TextView label = (TextView) tab.getChildAt(1);
-      pillIcon.setBackground(
-          on ? rounded(color(R.color.surface_variant), 0, 100) : null);
-      pillIcon.setImageTintList(
-          ColorStateList.valueOf(color(on ? R.color.text : R.color.text_muted)));
-      label.setTextColor(color(on ? R.color.text : R.color.text_muted));
-      label.setTypeface(on ? bold : medium);
-    }
-  }
-
-  /**
-   * Grid of status tiles, two per row. Each tile shows a quiet label above its value and is read by
+   * Grid of status tiles, two per row (one with large letters). Each tile shows a quiet label above its value and is read by
    * TalkBack as one item ("Pil, 3,92 V"). Returns the value views in label order.
    */
   TextView[] statGrid(ViewGroup parent, String... labels) {
     TextView[] values = new TextView[labels.length];
     LinearLayout grid = column();
-    for (int i = 0; i < labels.length; i += 2) {
+    int across = stacked() ? 1 : 2;
+    for (int i = 0; i < labels.length; i += across) {
       LinearLayout r = new LinearLayout(a);
       r.setOrientation(LinearLayout.HORIZONTAL);
-      for (int j = i; j < Math.min(i + 2, labels.length); j++) {
+      for (int j = i; j < Math.min(i + across, labels.length); j++) {
         LinearLayout tile = column();
         tile.setPadding(dp(14), dp(12), dp(14), dp(14));
         tile.setFocusable(true);
@@ -767,7 +842,7 @@ final class Ui {
         values[j] = v;
         stat(v, "Bekleniyor", Tone.NEUTRAL);
       }
-      if (labels.length - i == 1) r.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1));
+      if (labels.length - i < across) r.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1));
       grid.addView(r, matchWrap(i == 0 ? 0 : 10));
     }
     parent.addView(grid, matchWrap(16));
@@ -811,9 +886,9 @@ final class Ui {
     value.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
     View tile = (View) value.getParent();
     tile.setBackground(rounded(bg, 0, 18));
+    showFocus(tile, fg);
     TextView l = (TextView) ((ViewGroup) tile).getChildAt(0);
     l.setTextColor(fg);
-    l.setAlpha(0.8f);
   }
 
   /**
@@ -879,5 +954,135 @@ final class Ui {
     tintDrawables(n, fg);
     parent.addView(n, matchWrap(14));
     return n;
+  }
+
+  // ---- Edge to edge and back ------------------------------------------------------------------
+
+  /** Widest content column on a large window (tablet, foldable, landscape): lines stay readable. */
+  static final int MAX_CONTENT_DP = 720;
+
+  /**
+   * What a screen keeps clear, in pixels: the status and navigation bars and the display cutout,
+   * the keyboard at the bottom where the window resizes for it, and on a wide window side gutters
+   * that keep the content column at most {@link #MAX_CONTENT_DP} wide. Pure Java, unit-tested.
+   */
+  static final class Edges {
+    final int left, top, right, bottom;
+
+    Edges(int left, int top, int right, int bottom) {
+      this.left = Math.max(0, left);
+      this.top = Math.max(0, top);
+      this.right = Math.max(0, right);
+      this.bottom = Math.max(0, bottom);
+    }
+
+    /** Per side the larger: bars and cutout overlap (a notch inside the status bar), never add up. */
+    Edges union(Edges o) {
+      return new Edges(
+          Math.max(left, o.left), Math.max(top, o.top), Math.max(right, o.right), Math.max(bottom, o.bottom));
+    }
+
+    /** The keyboard is measured from the screen edge, navigation bar included: the larger counts. */
+    Edges withKeyboard(int imeBottom) {
+      return new Edges(left, top, right, Math.max(bottom, imeBottom));
+    }
+
+    /**
+     * Side gutters that centre a column at most {@code maxContent} wide in a window {@code
+     * windowWidth} wide; a larger inset (landscape navigation bar, cutout) still wins on its side.
+     */
+    Edges readable(int windowWidth, int maxContent) {
+      if (windowWidth <= 0 || maxContent <= 0 || windowWidth <= maxContent) return this;
+      int gutter = (windowWidth - maxContent) / 2;
+      return new Edges(Math.max(left, gutter), top, Math.max(right, gutter), bottom);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (!(o instanceof Edges)) return false;
+      Edges e = (Edges) o;
+      return left == e.left && top == e.top && right == e.right && bottom == e.bottom;
+    }
+
+    @Override
+    public int hashCode() {
+      return ((left * 31 + top) * 31 + right) * 31 + bottom;
+    }
+
+    @Override
+    public String toString() {
+      return "Edges(" + left + ", " + top + ", " + right + ", " + bottom + ")";
+    }
+  }
+
+  interface EdgesListener {
+    void apply(Edges edges);
+  }
+
+  /**
+   * The one place a full-screen window learns its edges; {@code listener} pads the first row (the
+   * status bar scrim), the last row and both sides with them. Targeting Android 15+ every window
+   * draws behind the bars and the cutout, and Android 16 (target 36) no longer honours
+   * {@code windowOptOutEdgeToEdgeEnforcement}; before Android 15 the decor view keeps the content
+   * off the bars and the edges arrive as 0 (only gutters remain). Called again when the insets or
+   * the root's width change: rotation and split screen on large screens, the keyboard.
+   */
+  void onEdges(View root, EdgesListener listener) {
+    root.setOnApplyWindowInsetsListener(
+        (v, in) -> {
+          int width = v.getWidth() > 0 ? v.getWidth() : a.getResources().getDisplayMetrics().widthPixels;
+          listener.apply(edges(in).readable(width, dp(MAX_CONTENT_DP)));
+          return in;
+        });
+    root.addOnLayoutChangeListener(
+        (v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+          if (r - l != oldR - oldL) v.requestApplyInsets();
+        });
+  }
+
+  @SuppressWarnings("deprecation") // API 26–29 path: the system window insets of that time
+  private Edges edges(android.view.WindowInsets in) {
+    if (Build.VERSION.SDK_INT >= 30) {
+      android.graphics.Insets s =
+          in.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+      Edges e = new Edges(s.left, s.top, s.right, s.bottom);
+      int adjust = a.getWindow().getAttributes().softInputMode & android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST;
+      return adjust == android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+          ? e.withKeyboard(in.getInsets(android.view.WindowInsets.Type.ime()).bottom)
+          : e;
+    }
+    // Here the keyboard of an adjustResize window is already part of the system window insets.
+    Edges e =
+        new Edges(
+            in.getSystemWindowInsetLeft(),
+            in.getSystemWindowInsetTop(),
+            in.getSystemWindowInsetRight(),
+            in.getSystemWindowInsetBottom());
+    if (Build.VERSION.SDK_INT >= 28 && in.getDisplayCutout() != null) {
+      android.view.DisplayCutout c = in.getDisplayCutout();
+      e = e.union(new Edges(c.getSafeInsetLeft(), c.getSafeInsetTop(), c.getSafeInsetRight(), c.getSafeInsetBottom()));
+    }
+    return e;
+  }
+
+  /**
+   * Back that must not close a window by accident (the emergency countdown): {@code onBack} runs
+   * instead. Targeting Android 16 on Android 16+ back arrives only as an OnBackInvokedCallback
+   * (predictive back: onBackPressed and KEYCODE_BACK no longer reach the app); on older dispatch
+   * the caller's onBackPressed / key listener covers it. Returns the handle for {@link
+   * #releaseBack}; null below API 33.
+   */
+  static Object holdBack(android.view.Window window, Runnable onBack) {
+    if (Build.VERSION.SDK_INT < 33 || window == null) return null;
+    android.window.OnBackInvokedCallback callback = onBack::run;
+    window
+        .getOnBackInvokedDispatcher()
+        .registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
+    return callback;
+  }
+
+  static void releaseBack(android.view.Window window, Object handle) {
+    if (Build.VERSION.SDK_INT < 33 || window == null || handle == null) return;
+    window.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) handle);
   }
 }

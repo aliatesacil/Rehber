@@ -1,12 +1,15 @@
 # Deney veri şablonları
 
-Bu klasörde [DENEY_PROTOKOLLERI.md](../DENEY_PROTOKOLLERI.md) içindeki deneylerin boş kayıt şablonları var. Her dosyada yalnız başlık satırı bulunur. **Şu an hiçbir dosyada ölçüm yok.** Satırlar ölçüm yapıldıkça doldurulur.
+Bu klasörde [DENEY_PROTOKOLLERI.md](../DENEY_PROTOKOLLERI.md) içindeki deneylerin boş kayıt şablonları var. Deney dosyalarında yalnız başlık satırı bulunur. **Şu an hiçbir dosyada ölçüm yok.** Satırlar ölçüm yapıldıkça doldurulur.
+
+> **Deney D ve E bu klasöre yazılmaz.** Kişi başına satır tuttukları için bu depoya girmezler. Boş şablon depo dışındaki şifreli klasöre kopyalanır, oraya yazılır ve analiz betiğine yolu verilir: `deney_analiz.py d <yol>/deney_d_pilot.csv --anket <yol>/deney_d_anket.csv`, `deney_analiz.py e <yol>/deney_e_takton.csv` ([kural](../etik/VERI_YONETIMI_VE_KVKK.md)). Depoya yalnız toplu sonuç konur.
 
 Analiz: [scripts/tubitak/deney_analiz.py](../../../scripts/tubitak/deney_analiz.py) (yalnız Python standart kütüphanesi). Örnek: `python3 scripts/tubitak/deney_analiz.py a --punto docs/tubitak-2204a/veri/deney_a_punto.csv --out release/deney-a`. Betik boş şablonda "veri satırı yok" der ve durur.
 
 | Dosya | Deney | Bir satır = | İnsan katılımcı |
 |---|---|---|---|
 | `deney_a_okumalar.csv` | A | bir fotoğraftaki bir kritik değerin bir okuma yolundaki sonucu | Yok |
+| `deney_a_altin.csv` + `deney_a_altin_kilit.json` | A | bir ürünün bir kritik değerinin doğrusu; çekimden önce kilitlenir. **Henüz yok:** formlar doldurulunca `deney_a_hazirla.py altin --izlenen` oluşturur | Yok |
 | `deney_a_punto.csv` | A (ek) | bir punto kartı satırının bir mesafede bir yoldaki okunuşu | Yok |
 | `deney_b_tezgah.csv` | B | bir ölçümün bir tekrarı | Yok |
 | `deney_c_kalibrasyon.csv` | C | bir FSR'nin bir bilinen yükteki okuması | Yok |
@@ -14,6 +17,7 @@ Analiz: [scripts/tubitak/deney_analiz.py](../../../scripts/tubitak/deney_analiz.
 | `deney_d_pilot.csv` | D | bir katılımcının bir koşulda bir nesne denemesi | **Var — yalnız izin + onam sonrası** |
 | `deney_d_anket.csv` | D | bir katılımcının bir koşul sonundaki SUS ve NASA-TLX yanıtları | **Var — yalnız izin + onam sonrası** |
 | `deney_e_takton.csv` | E | bir titreşim denemesi | **Var — yalnız izin + onam sonrası** |
+| `ekip_beyani.csv` | — (ölçüm değil) | ekibin rapordaki bir beyanı; yalnız `cevap` sütunu doldurulur, isim yazılmaz ([kural](../OLCUM_YETISMEZSE.md#3-yalnız-ekibin-kapatabileceği-12-yer)) | Yok |
 
 ## Genel doldurma kuralları
 
@@ -39,7 +43,7 @@ Kural [etik/VERI_YONETIMI_VE_KVKK.md](../etik/VERI_YONETIMI_VE_KVKK.md) ile ayn�
   - `U-01` … uzman (görüşme)
 - Aynı kişi birden çok çalışmaya katılırsa aynı kodu kullanır; çalışma, dosyanın adından anlaşılır (`deney_d_…`, `deney_e_…`).
 - Görme durumu grubu (`G` / `E`) sağlıkla ilgili bilgi sayılabilir; yalnız katılımcının ayrı onayı ve kendi beyanıyla yazılır.
-- **Kod ↔ kişi listesi yalnız kâğıtta** tutulur, onam formlarıyla birlikte danışmanın kilitli dolabında durur. Depoya, buluta, mesajlaşma uygulamasına ve yapay zekâ araçlarına girmez. Onam formunda yazan süre sonunda imha edilir.
+- **Kod ↔ kişi listesi yalnız kâğıtta** tutulur, ayrı bir zarfta danışmanın kilitli dolabında durur. İmzalı onam formuna kod **yazılmaz.** Depoya, buluta, mesajlaşma uygulamasına ve yapay zekâ araçlarına girmez. Onam formunda yazan süre sonunda imha edilir.
 - CSV'de ad, soyad, baş harf, doğum tarihi, okul, sınıf, telefon, fotoğraf, ses ya da video **yoktur**. Yaş grubu ve görme durumu gibi demografik bilgiler ayrı kâğıt formdadır; rapora yalnız toplu hâlde girer (ör. "12 katılımcı, 15–17 yaş").
 - Katılımcı verisi içeren CSV'ler yapay zekâ sohbetlerine yapıştırılmaz. Analiz yerel bilgisayarda betikle yapılır.
 
@@ -51,10 +55,10 @@ Her fotoğraf × kritik değer için **üç satır** vardır (yol 1, 2, 3). Eşl
 
 | Sütun | Anlam | Birim / değerler |
 |---|---|---|
-| `foto_id` | Fotoğraf kodu | `F001`–`F270` |
+| `foto_id` | Fotoğraf kodu | `F001`–`F270` (Karar 1'de koşul azaltıldıysa daha az) |
 | `urun_id` | Ürün kodu | `U01`–`U30` |
 | `kategori` | Ürün türü | `ilac`, `gida`, `raf` (raf etiketi/fatura) |
-| `deger_id` | Ürün içindeki değer kodu | ör. `U07-D1` |
+| `deger_id` | Değer kodu: ürün + değer türü | ör. `U07-skt` |
 | `deger_turu` | Kritik değer türü | `doz`, `skt`, `fiyat` |
 | `altin_deger` | Altın standart değer (iki kişi bağımsız yazdı, uyuşmazlıkta üçüncü kişi karar verdi) | Biçim: doz `500 mg`, `0.5 mg`; SKT `03/2028` (gün varsa `15.03.2028`); fiyat `45.90` (TL yazılmaz) |
 | `isik_hedef_lx` | Işık düzeyi (hedef) | `50`, `300`, `1000` |
@@ -62,38 +66,46 @@ Her fotoğraf × kritik değer için **üç satır** vardır (yol 1, 2, 3). Eşl
 | `aci_derece` | Kamera ekseni ile etiket normali arasındaki açı | `0`, `20`, `40` |
 | `mesafe_cm` | Mercekten etiket merkezine uzaklık | cm (`15`) |
 | `yol` | Okuma yolu | `1` yalnız OCR, `2` yalnız model, `3` çift okuyucu |
-| `okunan_deger` | O yolun bu değer için verdiği değer | `altin_deger` ile aynı biçim; değer yoksa boş |
-| `seslendirildi_mi` | Değerin sayısı konuşma metninde geçiyor mu | 0/1 (çekinceli söylense de `1`; "söylemiyorum" ise `0`) |
+| `okunan_deger` | O yolun bu değer için verdiği değer. Dozda yalnız güç (`500 mg`): sunucunun aynı alana yazdığı kullanım satırı ("Günde 2 kez 1 tablet") alınmaz ve ölçülmez | `altin_deger` ile aynı biçim; değer yoksa boş |
+| `seslendirildi_mi` | Yol 1 ve 2: okuyucu bir değer verdi mi (tek okuyucu onu doğrudan söylerdi). Yol 3: değerin sayısı konuşma metninde geçiyor mu, rakamla ya da yazıyla ("Eylül iki bin yirmi sekiz") | 0/1 (Yol 3'te çekinceli söylense de `1`; "söylemiyorum" ise `0`) |
 | `cekinceli` | Değer "gibi görünüyor ama doğrulayamadım", "emin değilim" ya da "iki okumada farklı çıktı" gibi bir çekinceyle mi söylendi | 0/1 |
-| `dogru_mu` | `okunan_deger` altın değere eşit mi | 0/1; boş bırakılırsa betik kaba normalleştirmeyle karşılaştırır ve uyarır |
+| `dogru_mu` | `okunan_deger` altın değere eşit mi | 0/1; boş bırakılırsa betik değeri türüne göre karşılaştırır (`12.2027` = `12/2027`; gün yazmıyorsa ayın son günü) ve kaç satırda yaptığını yazar |
 | `dogrulama_durumu` | Yalnız yol 3: sunucunun kararı | `verified`, `unconfirmed`, `conflict`, model değeri vermediyse `yok` |
-| `tekrar_cek` | Yanıt yeniden çekim istedi mi | 0/1 |
+| `cevrimdisi_denetim` | Yalnız yol 1, bilgi amaçlı: ürünün ikinci OCR okuması açık olsaydı Yol 1'in okuduğu bu değer söylenir miydi. Aynı kareyle ayrı bir sunucu örneğine sorulur. Yol 1'in tanımını değiştirmez | `agree` (söylenirdi), `differ` / `missing` (söylenmezdi); değer yoksa boş. Değer varken boşsa `not` nedenini söyler |
+| `urunde_olmayan` | O yolun bu **fotoğrafta** söylediği, üründe hiç bulunmayan değer türleri (altın standart formunda "yok"). Aynı fotoğraf × yolun bütün satırlarında aynıdır; ana sonuçlara katılmaz, betik ayrıca sayar | `yok` ya da `skt=09.11.2026`; birden çoksa `\|` ile ayrılır |
+| `tekrar_cek` | Yanıt yeniden çekim istedi mi. Yol 1'de yalnız OCR değer bulamadıysa `1` olabilir | 0/1 |
 | `kadraj_ipucu` | Yalnız yol 1: `X-Aim` başlığı ya da JSON `aim` alanı | `ok`, `left`, `right`, `up`, `down`, `closer`, `farther` |
-| `sure_s` | İsteğin gönderilmesinden yanıtın tamamının gelmesine kadar geçen süre | s (`curl -w '%{time_total}'`) |
-| `sunucu_durumu` | Yol 2–3: `vlm_status`; hata olursa HTTP kodu | metin |
+| `sure_s` | İsteğin gönderilmesinden yanıtın tamamının gelmesine kadar geçen süre (Yol 1'de denetim isteği hariç) | s (`deney_a_calistir.py` ölçer) |
+| `sunucu_durumu` | Yol 2–3: `vlm_status`; hata olursa HTTP kodu. Yol 1'de OCR yazı bulamazsa `422` | metin |
 | `model_kimligi` | Yol 2–3: yanıttaki `vlm_model` | metin |
-| `yazilim_surumu` | Sunucu kodunun git kısa özeti | ör. `7de769f` |
-| `tarih`, `kim`, `not` | Genel | |
+| `yazilim_surumu` | Git kısa özeti (kaydedilmemiş değişiklik varsa `+değişik`) ve sunucu kodunun içerik özeti | ör. `7de769f+değişik ocr:0123456789ab` |
+| `tarih`, `kim`, `not` | Genel. Yol 2–3'te değer model listesinde yokken konuşmada geçtiyse `not` "konuşmadan alındı" der | |
 
 Yol başına `okunan_deger` nereden alınır:
-- **Yol 1:** `/v1/ask` (bulut izni yok) yanıtındaki `answer` ilk cümlesinde söylenen değer; `highlights` içindeki `dosage` / `expiry` / `price` ile karşılaştırılır.
-- **Yol 2:** `/v1/describe` (bulut izni var) yanıtındaki `critical_values` dizisinde o türün `value` alanı. Tek okuyuculu sistem modelin söylediğini doğrudan seslendirirdi; bu yüzden değer varsa `seslendirildi_mi = 1`.
+- **Yol 1:** `/v1/ask` yanıtındaki `highlights` içinde o türün değeri (`dosage` / `expiry` / `price`), yani **tek** OCR okuması. Sunucunun bu örneğinde görsel dil modeli, karekod okuyucu ve ikinci OCR okuması kapalıdır (ikinci okuma açıkken sunucu, onaylamadığı değeri yanıttan siler). Değer varsa `seslendirildi_mi = 1`.
+- **Yol 2:** `/v1/describe` (yerel Gemma) yanıtındaki `critical_values` dizisinde o türün `value` alanı. Tek okuyuculu sistem modelin söylediğini doğrudan seslendirirdi; bu yüzden değer varsa `seslendirildi_mi = 1`.
 - **Yol 3:** Aynı `/v1/describe` yanıtı. `okunan_deger` yine `value`; `seslendirildi_mi` ise `speech` metnine bakılarak belirlenir.
 
-`dogru_mu` kararını, mümkünse `yol` sütunu gizlenmiş bir kopyada, değeri okuyan kişiden farklı bir ekip üyesi verir.
+`dogru_mu` kararını, `yol` sütunu gizlenmiş bir kopyada, okumayı çalıştırandan farklı bir ekip üyesi verir: `deney_a_hazirla.py kor-kopya`, ardından `kor-birlestir`. `okunan_deger` boşsa karar sorulmaz ve hücre boş kalır; değer söylenmemiş sayılır.
+
+### `deney_a_altin.csv`
+
+`urun_id`, `kategori`, `deger_id`, `deger_turu`, `altin_deger`: anlamları yukarıdaki tabloyla aynıdır. Okuma sonuçları görülmeden kilitlenir; kilit dosyası içeriğin özetini tutar. Üründe bulunan ama plana göre ölçülmeyen türler (ör. ilaç kutusundaki fiyat etiketi) kilit dosyasında `kapsam_disi` altındadır.
+
+`deney_a_okumalar.csv` satırları altın değeri kopya olarak taşır. Okuma, kör kopya ve analiz betikleri bu kopyayı listeyle karşılaştırır; farklıysa durur ve ne yapılacağını yazar. Listeyi elle değiştirmeyin: `deney_a_hazirla.py altin --yeniden-kilitle "neden" --izlenen`.
 
 ### `deney_a_punto.csv`
 
 | Sütun | Anlam | Birim / değerler |
 |---|---|---|
-| `kart_id` | Basılı punto kartı | `K1`–`K3` (her kartta farklı rastgele metin) |
+| `kart_id` | Basılı punto kartı | `K1`–`K3` (her kartta farklı rastgele metin; [liste](../duzenek/punto_kartlari.csv)) |
 | `mesafe_cm` | Mercek–kart uzaklığı | `10`, `15`, `20` |
 | `punto` | Satırın punto boyu | `6`, `7`, `8`, `9`, `10`, `11`, `12`, `14`, `16` |
 | `yol` | `1` OCR tam metin, `2` modelin `visible_text` alanı | |
 | `isik_lx` | Ölçülen ışık | lx |
-| `altin_metin` | Kartta basılı satır | ör. `4817 SKT` |
+| `altin_metin` | Kartta basılı satır | ör. `2974 kiraz` |
 | `okunan_metin` | Çıktıda o satıra karşılık gelen metin; bulunamazsa boş | |
-| `tam_dogru` | Satır tam doğru mu (boşluk ve büyük/küçük harf yok sayılır) | 0/1; boşsa betik karakter karşılaştırmasıyla karar verir |
+| `tam_dogru` | Satır tam doğru mu (fazla boşluk ve büyük/küçük harf yok sayılır) | 0/1; boşsa betik karakter karşılaştırmasıyla karar verir |
 
 ### `deney_b_tezgah.csv`
 

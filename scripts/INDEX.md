@@ -1,8 +1,8 @@
 # Script indeksi
 
-Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.390 ad.
+Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.485 ad.
 
-## hardware (917)
+## hardware (939)
 
 - `analyze_merged_sim_power_escape.py`
 - `analyze_v10_modem_protection.py`
@@ -42,6 +42,8 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `audit_wrist_vitals_sensor_pcb.py`
 - `audit_wrist_vitals_supply_caps.py`
 - `bellows_vent_v57.py`
+- `ble_setup_board_test.py`
+- `bridge_tools.py`
 - `build_bank_pocket_clearance.py`
 - `build_camera_bridge_power.py`
 - `build_camera_carrier_deck.py`
@@ -51,6 +53,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `build_camera_voltage_interlock.py`
 - `build_camera_window_interlock.py`
 - `build_carrier_microcoax.py`
+- `build_drug_db.py`
 - `build_dynamic_flex_spiral.py`
 - `build_elevated_power_card_v54.py`
 - `build_esim_camera_clearance.py`
@@ -69,6 +72,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `build_parallel_bulk_candidate.py`
 - `build_power_blade_prototype.py`
 - `build_power_host_routing.py`
+- `build_product_db.py`
 - `build_rear_rf_main.py`
 - `build_serial_bridge_host_circuit.py`
 - `build_short_camera_profile.py`
@@ -199,6 +203,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `build_wrist_vitals_resistor_pcb.py`
 - `build_wrist_vitals_sensor_pcb.py`
 - `build_wrist_vitals_supply_caps.py`
+- `chatterbox_voice.py`
 - `check_bank_pocket_clearance.py`
 - `check_buttons_vents_v52.py`
 - `check_camera_bridge_power.py`
@@ -242,6 +247,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_merged_sim_power_v44_native.py`
 - `check_moving_camera_circuit.py`
 - `check_parallel_bulk_candidate.py`
+- `check_poc_voice_fit.py`
 - `check_power_blade_mechanics.py`
 - `check_power_blade_native.py`
 - `check_power_host_upper_branches.py`
@@ -481,6 +487,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `clean_power_host_dangling.py`
 - `compare_v10_mp3.py`
 - `compare_v11_corner_search.py`
+- `connect_accounts.py`
 - `cost_model_v57.py`
 - `derive_v11_compact_ground_model.py`
 - `diagnose_merged_sim_power_v44.py`
@@ -519,6 +526,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `extend_v11_rf_coupon.py`
 - `extend_v11_rotation_options.py`
 - `extend_v11_spacing_candidate.py`
+- `face_registry.py`
 - `fetch_v11_u575_sdk.py`
 - `fetch_v11_u575_usb_sdk.py`
 - `fetch_v12_servo_datasheets.py`
@@ -526,6 +534,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `finish_merged_sim_power_v44.py`
 - `fit_v11_flexible_power_local.py`
 - `generate_v11_ov3660_program.py`
+- `gimbal_bench_loop.py`
 - `group_v11_u575_power_cell.py`
 - `hint_v11_power_solver.py`
 - `import_v11_nrf9151_dk_reference.py`
@@ -543,11 +552,13 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `investigate_v11_rf26.py`
 - `investigate_v11_rf26_side_proof.py`
 - `ldo_caps_geometry.py`
+- `link_check_board_test.py`
 - `localize_v12_servo_libraries.py`
 - `mass_budget_v57.py`
 - `merged_sim_power_cutset_basis.py`
 - `normalize_v17_guard_metadata.py`
 - `pack_v11_joint.py`
+- `photo_enhance.py`
 - `place_clearance_moving.py`
 - `place_compact_moving_camera.py`
 - `place_front_socket_moving.py`
@@ -645,6 +656,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `probe_v11_compact_io_escape_rules.py`
 - `probe_v11_u575_native_all252_fullhint.py`
 - `probe_v11_u575_native_all252_seed.py`
+- `prompt_pack_board_check.py`
 - `prove_v11_nrf_stop_conflict.py`
 - `prune_power_host_orphans.py`
 - `record_v11_mcu_searches.py`
@@ -728,6 +740,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `route_power_host_upper_branches.py`
 - `route_v10_signal_detours.py`
 - `route_vertical_esim.py`
+- `scene_look.py`
 - `screen_bank_pocket_clearance.py`
 - `screen_bulk_column.py`
 - `screen_camera_flex_kinematics.py`
@@ -854,9 +867,11 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `solve_v11_u575_unrestricted_hint.py`
 - `solve_v11_whole_geometry.py`
 - `solve_v12_servo_architecture_study.py`
+- `stt_turkish.py`
 - `study_slider_magnet.py`
 - `study_v12_servo_battery_architecture.py`
 - `summarize_v11_combined.py`
+- `usb_read_bridge.py`
 - `v08_power_budget.py`
 - `v10_control_pins.py`
 - `v10_power_budget.py`
@@ -872,6 +887,12 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `v71_poc_budget.py`
 - `v72_poc_stock_budget.py`
 - `v74_poc_bom_xlsx.py`
+- `v84_camera_flex.py`
+- `v84_electronics_budget.py`
+- `v84_rev_a_board.py`
+- `v84_rev_a_body.py`
+- `v84_rev_a_measure.py`
+- `v84_rev_a_schematic.py`
 - `validate_v11_compact_complete.py`
 - `validate_v11_compact_io_escape.py`
 - `validate_v11_edge_placement.py`
@@ -921,15 +942,15 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `verify_v11_flexible_power.py`
 - `verify_v11_hard_clusters.py`
 - `verify_v11_neighborhoods.py`
+- `wake_word.py`
 
-## mechanical (105)
+## mechanical (123)
 
 - `analyze_v11_acoustic_space.py`
 - `audit_helical_drive.py`
 - `audit_slip_clutch.py`
 - `audit_v13_hinge_interfaces.py`
 - `build_collar_power_contour.py`
-- `guide_poc82/build_guide_poc82.py`
 - `build_v09_concept.py`
 - `build_v11_mechanical.py`
 - `build_v13_servo_hinge.py`
@@ -943,8 +964,10 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_dynamic_flex_port.py`
 - `check_dynamic_flex_spiral.py`
 - `check_helical_drive.py`
+- `check_hissedilmez84.py`
 - `check_input_feedback_fit.py`
 - `check_mechanical.py`
+- `check_normal_ergo83.py`
 - `check_poc68.py`
 - `check_poc69.py`
 - `check_poc70.py`
@@ -960,6 +983,8 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_poc80.py`
 - `check_poc81.py`
 - `check_poc82.py`
+- `check_poc85.py`
+- `check_poc_ergo_cradle.py`
 - `check_slip_clutch.py`
 - `check_v05_intersections.py`
 - `check_v06.py`
@@ -986,6 +1011,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_v17_guard_interface_package.py`
 - `check_v64_host_mech.py`
 - `check_wrist_optics_envelope.py`
+- `deney_c_parcalari.py`
 - `draw_v05_dimensions.py`
 - `draw_v08_dimensions.py`
 - `draw_v09_dimensions.py`
@@ -994,6 +1020,17 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `export_helical_drive.py`
 - `export_v05_envelopes.py`
 - `extend_v11_native_candidate.py`
+- `guide_poc82/asm.py`
+- `guide_poc82/build_guide_poc82.py`
+- `guide_poc82/content.py`
+- `guide_poc82/figs.py`
+- `guide_poc82/models.py`
+- `guide_poc82/page.py`
+- `guide_poc82/pdf.py`
+- `guide_poc82/render.py`
+- `ip_estimate.py`
+- `kamera_kapagi.py`
+- `maket_hissedilmez84.py`
 - `mechanical_env.sh`
 - `prepare_v11_edge_placement.py`
 - `preview_v11_acoustic_space.py`
@@ -1010,6 +1047,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `print_check_poc80.py`
 - `print_check_poc81.py`
 - `print_check_poc82.py`
+- `print_check_poc85.py`
 - `render_helical_drive.py`
 - `render_input_feedback_fit.py`
 - `render_mechanical.sh`
@@ -1024,11 +1062,13 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `screen_v11_battery_stack.py`
 - `screen_vdd_cap_geometry.py`
 - `slice_check_poc82.py`
+- `slice_check_poc85.py`
+- `v84_antenna_room.py`
+- `v84_board_holder.py`
+- `v84_pad_tips.py`
 - `validate_v11_compact_io_review.py`
 - `validate_v12_servo_inside.py`
-- `check_hissedilmez84.py`
 - `wear_comfort_check.py`
-- `maket_hissedilmez84.py`
 
 ## release (150)
 
@@ -1273,7 +1313,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `vertical_esim_fingerprint.py`
 - `whole_placement_solver.py`
 
-## firmware (62)
+## firmware (74)
 
 - `build_esp32s3_camera_source.py`
 - `build_esp32s3_serial_bridge.py`
@@ -1330,7 +1370,21 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_v11_u575_progressive252_package.py`
 - `check_v11_u575_usb_cdc_package.py`
 - `check_v11_u575_usb_vbus_package.py`
+- `iram_budget.py`
+- `poc_prompt_clips.py`
+- `poc_prompt_dump.cpp`
 - `public_pico1_firmware.py`
+- `sound_features.py`
+- `sound_ml_common.py`
+- `sound_model_compare.py`
+- `sound_model_eval.cpp`
+- `sound_model_eval.py`
+- `sound_model_export.py`
+- `sound_model_quantize.py`
+- `sound_model_speech.py`
+- `sound_model_train.py`
+- `sound_synth.py`
+- `wake_net_quantize.py`
 - `validate_v11_compact_io_target.py`
 - `validate_v11_nrf9151_mainboard.py`
 - `validate_v12_u575_lid_capture.py`
@@ -1338,8 +1392,22 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `validate_v13_u575_lid_read_control.py`
 - `validate_v16_servo_spec.py`
 
-## tests (60)
+## tests (92)
 
+- `agent_quality_cases.py`
+- `agent_quality_cases_v2.py`
+- `agent_quality_cases_v3.py`
+- `agent_quality_cases_v4.py`
+- `agent_quality_cases_v5.py`
+- `agent_quality_cases_v6.py`
+- `agent_quality_cases_v7.py`
+- `agent_quality_cases_v8.py`
+- `agent_quality_cases_v9.py`
+- `bench_tts_engine.py`
+- `benchmark_dual_reader.py`
+- `benchmark_fast_read.py`
+- `benchmark_framing.py`
+- `benchmark_obstacle_sim.sh`
 - `check_v11_camera3660_profiles.py`
 - `check_v11_camera_profiles.py`
 - `check_v11_compact_io_firmware.py`
@@ -1351,6 +1419,28 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check_v11_u575_nrf_host.py`
 - `check_v11_u575_persistence.py`
 - `check_v11_u575_usb_cdc.py`
+- `e2e_device_sim.cpp`
+- `e2e_telefonsuz.py`
+- `eval_agent_quality.py`
+- `eval_glass_break.py`
+- `eval_glass_shards.py`
+- `eval_live_look.py`
+- `eval_panel_guide.py`
+- `eval_photo_enhance.py`
+- `eval_scene_tier.py`
+- `eval_sign_look.py`
+- `eval_stt_turkish.py`
+- `eval_tts_turkish.py`
+- `eval_voice_commands.py`
+- `eval_wake_word.py`
+- `wake_exam.py`
+- `wake_hours.py`
+- `wake_net.py`
+- `wake_voice_bank.py`
+- `glass_break_eval.cpp`
+- `probe_model_prefix.py`
+- `record_voice_commands.py`
+- `red_team_split.py`
 - `test_bridge_power_guard.py`
 - `test_camera_byte_link.py`
 - `test_camera_capture_session.py`
@@ -1400,6 +1490,7 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `validate_v11_nrf_host.py`
 - `validate_v11_peripherals.py`
 - `validate_v11_read.py`
+- `voice_set_mms.py`
 
 ## android (2)
 
@@ -1411,11 +1502,21 @@ Bu dosya `scripts/script_paths.py` eşlemesinin okunabilir listesidir. Toplam 1.
 - `check.sh`
 - `env.sh`
 
-## tubitak (6)
+## tubitak (16)
 
 - `deney_a_calistir.py`
+- `deney_a_cek.py`
+- `deney_a_hazirla.py`
+- `deney_a_masa.py`
+- `deney_a_netlik.py`
+- `deney_a_ortak.py`
+- `deney_a_punto.py`
+- `deney_a_sunucu.py`
 - `deney_analiz.py`
+- `deney_b_gunluk.py`
+- `deney_e_liste.py`
 - `ek_belgeler.py`
 - `rapor_denetle.py`
 - `rapor_docx.py`
 - `rapor_sekilleri.py`
+- `yz_kullanim.py`

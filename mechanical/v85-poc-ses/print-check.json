@@ -1,0 +1,536 @@
+{
+ "status": "V85_POC_VOICE_PRINT_CHECK",
+ "all_ok": true,
+ "parts": [
+  {
+   "part": "base",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 27.07,
+   "petg_g": 34.4,
+   "size_mm": [
+    81.6,
+    63.0,
+    31.4
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 4492.2,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 11,
+   "widest_bridge_mm": 2.55,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [
+    {
+     "z": 8.7,
+     "kind": "bridge",
+     "reach_mm": 2.41,
+     "area_mm2": 18.67,
+     "bounds_xy": [
+      50.4,
+      58.7,
+      58.6,
+      61.0
+     ],
+     "bad": false
+    },
+    {
+     "z": 8.7,
+     "kind": "bridge",
+     "reach_mm": 4.4,
+     "area_mm2": 9.96,
+     "bounds_xy": [
+      50.4,
+      19.6,
+      58.6,
+      20.8
+     ],
+     "bad": false
+    },
+    {
+     "z": 13.5,
+     "kind": "bridge",
+     "reach_mm": 1.6,
+     "area_mm2": 4.86,
+     "bounds_xy": [
+      68.2,
+      5.8,
+      70.0,
+      8.6
+     ],
+     "bad": false
+    },
+    {
+     "z": 17.1,
+     "kind": "bridge",
+     "reach_mm": 6.9,
+     "area_mm2": 23.94,
+     "bounds_xy": [
+      47.4,
+      61.2,
+      60.6,
+      63.0
+     ],
+     "bad": false
+    }
+   ],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 27.064,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "lid-dev",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 3.28,
+   "petg_g": 4.2,
+   "size_mm": [
+    70.0,
+    63.0,
+    6.6
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 1767.1,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 2,
+   "widest_bridge_mm": 0.9,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      9.2,
+      11.8,
+      9.9,
+      25.0
+     ],
+     "bad": false
+    },
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      22.7,
+      11.8,
+      23.4,
+      25.0
+     ],
+     "bad": false
+    }
+   ],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 3.279,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "lid-closed",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 6.05,
+   "petg_g": 7.7,
+   "size_mm": [
+    70.0,
+    63.0,
+    6.6
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 3508.2,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 2,
+   "widest_bridge_mm": 0.9,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      9.2,
+      11.8,
+      9.9,
+      25.0
+     ],
+     "bad": false
+    },
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      22.7,
+      11.8,
+      23.4,
+      25.0
+     ],
+     "bad": false
+    }
+   ],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 6.065,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "hood",
+   "copies": 2,
+   "watertight": true,
+   "volume_cm3": 1.09,
+   "petg_g": 1.4,
+   "size_mm": [
+    32.6,
+    18.6,
+    4.5
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 572.8,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 1.075,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "drum",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.66,
+   "petg_g": 0.8,
+   "size_mm": [
+    19.0,
+    19.0,
+    17.3
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 263.5,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 3,
+   "widest_bridge_mm": 10.8,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [
+    {
+     "z": 12.1,
+     "kind": "bridge",
+     "reach_mm": 4.98,
+     "area_mm2": 10.76,
+     "bounds_xy": [
+      -6.5,
+      -4.4,
+      -3.2,
+      4.4
+     ],
+     "bad": false
+    },
+    {
+     "z": 13.7,
+     "kind": "bridge",
+     "reach_mm": 4.23,
+     "area_mm2": 55.41,
+     "bounds_xy": [
+      -4.1,
+      -4.1,
+      4.1,
+      6.5
+     ],
+     "bad": false
+    }
+   ],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 0.657,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "caps",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.37,
+   "petg_g": 0.5,
+   "size_mm": [
+    16.3,
+    9.6,
+    5.1
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 125.5,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 2,
+   "bodies_expected": 2,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 0.363,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "shelf",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 1.49,
+   "petg_g": 1.9,
+   "size_mm": [
+    37.3,
+    37.4,
+    1.2
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 1239.7,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 1.488,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "deck",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 1.63,
+   "petg_g": 2.1,
+   "size_mm": [
+    37.1,
+    36.9,
+    7.0
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 1310.8,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 1.628,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "adasup",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.61,
+   "petg_g": 0.8,
+   "size_mm": [
+    8.4,
+    10.0,
+    9.2
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 84.0,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 0.615,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "batret",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.56,
+   "petg_g": 0.7,
+   "size_mm": [
+    40.0,
+    12.0,
+    1.2
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 462.8,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 0.555,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "keyplate",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 0.23,
+   "petg_g": 0.3,
+   "size_mm": [
+    15.2,
+    11.0,
+    1.6
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 143.4,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 0,
+   "widest_bridge_mm": 0.0,
+   "thin_features": [],
+   "bodies": 1,
+   "bodies_expected": 1,
+   "layer_support": [],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 0.229,
+   "slices_ok": true,
+   "ok": true
+  },
+  {
+   "part": "fit-test",
+   "copies": 1,
+   "watertight": true,
+   "volume_cm3": 4.02,
+   "petg_g": 5.1,
+   "size_mm": [
+    99.0,
+    45.0,
+    12.1
+   ],
+   "on_bed": true,
+   "fits_bed": true,
+   "bed_contact_mm2": 1634.0,
+   "steep_overhang_mm2": 0.0,
+   "bridges": 3,
+   "widest_bridge_mm": 1.8,
+   "thin_features": [],
+   "bodies": 12,
+   "bodies_expected": 12,
+   "layer_support": [
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      82.0,
+      16.9,
+      82.6,
+      30.1
+     ],
+     "bad": false
+    },
+    {
+     "z": 5.7,
+     "kind": "bridge",
+     "reach_mm": 0.9,
+     "area_mm2": 8.55,
+     "bounds_xy": [
+      95.4,
+      16.9,
+      96.0,
+      30.1
+     ],
+     "bad": false
+    },
+    {
+     "z": 9.1,
+     "kind": "bridge",
+     "reach_mm": 6.9,
+     "area_mm2": 23.94,
+     "bounds_xy": [
+      17.4,
+      25.0,
+      30.6,
+      26.8
+     ],
+     "bad": false
+    }
+   ],
+   "near_features": [],
+   "open_layers": 0,
+   "layer_volume_cm3": 4.012,
+   "slices_ok": true,
+   "ok": true
+  }
+ ],
+ "petg_total_g": 56.2,
+ "rules": {
+  "thin_feature_mm": 0.84,
+  "max_cantilever_mm": 1.0,
+  "min_gap_between_features_mm": 0.5,
+  "bed_mm": [
+   220,
+   220,
+   250
+  ],
+  "max_bridge_mm": 15.0,
+  "max_overhang_deg_from_vertical": 45,
+  "min_bed_contact_mm2": 40.0
+ },
+ "note": "geometry check without a slicer; slice once and look at the preview before printing",
+ "physical_test": false,
+ "build_plate": {
+  "file": "poc85-build-plate.stl",
+  "parts": 12,
+  "volume_cm3": 44.12,
+  "sum_of_parts_cm3": 44.12,
+  "size_mm": [
+   158.1,
+   159.0,
+   31.4
+  ],
+  "min_gap_between_parts_mm": 5.8,
+  "deck_chirality_ok": true,
+  "deck_single_err_mm": 0.0,
+  "deck_plate_err_mm": 0.0,
+  "ok": true
+ }
+}

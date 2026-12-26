@@ -3,16 +3,119 @@ services:
     build: .
     environment:
       REHBER_TOKEN: ${REHBER_TOKEN:?Set a random device token}
-      REHBER_TTS_ENGINE: ${REHBER_TTS_ENGINE:-espeak}
-      REHBER_PIPER_MODEL: ${REHBER_PIPER_MODEL:-}
+      # More wristbands: a read-only file of "<device-id> <sha256 of its token>" lines (README "Birden çok
+      # bileklik"); uncomment the matching volume below. Empty = only REHBER_TOKEN.
+      REHBER_DEVICE_TOKENS_FILE: ${REHBER_DEVICE_TOKENS_FILE:-}
+      # Reminder words and SOS limits survive restarts when set, e.g. /state/rehber.db (volume below).
+      REHBER_STATE_DB: ${REHBER_STATE_DB:-}
+      # Offline barcode names: comma-separated TSVs from scripts/hardware/build_drug_db.py (TİTCK) and
+      # build_product_db.py (Open Food Facts, ODbL), e.g. /data/drugs-tr.tsv,/data/products-tr.tsv
+      # (mount them read-only); empty = names unknown, codes still read.
+      REHBER_PRODUCT_DB: ${REHBER_PRODUCT_DB:-}
+      # Third reader (line_reader.py): the PP-OCRv4 ONNX file, e.g. /ocr-models/ch_PP-OCRv4_rec_infer.onnx (check its
+      # SHA-256 and uncomment the mount below, README "Üçüncü okuyucu"). It can only withhold a dose, date or price.
+      # Empty = off: the two Tesseract readings decide alone. About 60 MB and one thread more.
+      REHBER_LINE_MODEL: ${REHBER_LINE_MODEL:-}
+      # setup_qr.py (phone setup QR): the address the wristband sees; REHBER_PUBLIC_URL wins when set.
+      # REHBER_PUBLIC_URL (https only) is also where Google returns when the phone links a Google account
+      # (TELEFONSUZ_AJAN.md §4.15: <REHBER_PUBLIC_URL>/v1/connectors/google/callback); empty = Google only from
+      # the computer (connect_accounts.py).
+      REHBER_DOMAIN: ${REHBER_DOMAIN:-}
+      REHBER_PUBLIC_URL: ${REHBER_PUBLIC_URL:-}
+      REHBER_TTS_ENGINE: ${REHBER_TTS_ENGINE:-piper}
+      # The image carries the Turkish Piper voice (Dockerfile); espeak-ng stays as the fallback.
+      REHBER_PIPER_MODEL: ${REHBER_PIPER_MODEL:-/voices/tr_TR-dfki-medium.onnx}
+      # 1 = one voice kept in memory (tts.py), 0 = a `piper` and an `ffmpeg` process per answer. Threads: 1-4 per sentence.
+      REHBER_TTS_INPROCESS: ${REHBER_TTS_INPROCESS:-1}
+      REHBER_TTS_THREADS: ${REHBER_TTS_THREADS:-1}
       REHBER_AUDIO_GAIN: ${REHBER_AUDIO_GAIN:-0.85}
-      # Cloud scene tier (/v1/describe): off unless enabled; key comes only from the host env.
-      REHBER_SCENE_ENABLED: ${REHBER_SCENE_ENABLED:-0}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # 1 = load the voice and Whisper in the background at start, so the first request does not wait for them.
+      REHBER_WARMUP: ${REHBER_WARMUP:-1}
+      # Scene tier (/v1/describe, open questions, text-less frames): local Gemma, on by default (0 = off).
+      REHBER_SCENE_ENABLED: ${REHBER_SCENE_ENABLED:-1}
+      # All model tiers run on Gemma via Ollama (the user's decision, 11 Dec 2026); frames stay on that machine.
+      # Ollama on the Docker host (extra_hosts below); the model must be pulled there once.
+      REHBER_OLLAMA_URL: ${REHBER_OLLAMA_URL:-http://host.docker.internal:11434}
+      REHBER_OLLAMA_MODEL: ${REHBER_OLLAMA_MODEL:-gemma4:e4b-it-q4_K_M}
+      # One context size for every request (2048-32768): another value makes Ollama reload the model (about 5 s).
+      REHBER_OLLAMA_NUM_CTX: ${REHBER_OLLAMA_NUM_CTX:-8192}
+      # Scene-model calls per wristband per UTC day (0 = no limit); over it the answer comes from OCR.
+      REHBER_CLOUD_DAILY_LIMIT: ${REHBER_CLOUD_DAILY_LIMIT:-0}
+      # One privacy-preserving JSON line per request (no text/images/tokens), e.g. /state/metrics.jsonl.
+      REHBER_METRICS_FILE: ${REHBER_METRICS_FILE:-}
+      REHBER_SCENE_DEADLINE_S: ${REHBER_SCENE_DEADLINE_S:-}
+      # Broken-glass scan: empty = follow REHBER_SCENE_ENABLED.
+      REHBER_GLASS_VLM: ${REHBER_GLASS_VLM:-}
+      REHBER_GLASS_DEADLINE_S: ${REHBER_GLASS_DEADLINE_S:-}
+      # One extra OCR request may wait this long for the slot before "busy" (0 = busy at once).
+      REHBER_BUSY_WAIT_S: ${REHBER_BUSY_WAIT_S:-3}
+      # Phone-free wristband (docs/architecture/TELEFONSUZ_AJAN.md): /v1/agent, /v1/sos.
+      REHBER_STT_ENGINE: ${REHBER_STT_ENGINE:-whisper}
+      REHBER_WHISPER_MODEL: ${REHBER_WHISPER_MODEL:-small}
+      # cpu (this container has no GPU), cuda or auto (a server without Docker on a computer with an NVIDIA card; falls
+      # back to cpu). Threads: CPU threads per transcription (keep within `cpus`). Beam: measured at 5.
+      REHBER_WHISPER_DEVICE: ${REHBER_WHISPER_DEVICE:-cpu}
+      REHBER_WHISPER_THREADS: ${REHBER_WHISPER_THREADS:-2}
+      REHBER_WHISPER_BEAM: ${REHBER_WHISPER_BEAM:-5}
+      # The Whisper model is downloaded once into this volume (root file system is read-only).
+      HF_HOME: /models
+      # Free-form agent requests on local Gemma (0 = fast path only).
+      REHBER_AGENT_LLM: ${REHBER_AGENT_LLM:-1}
+      REHBER_AGENT_DEADLINE_S: ${REHBER_AGENT_DEADLINE_S:-}
+      # Computer commands through the wristband (TELEFONSUZ_AJAN.md §4.12): only for a server on the user's own
+      # computer without Docker; keep 0 here.
+      REHBER_DESK: ${REHBER_DESK:-0}
+      # Conversation memory (TELEFONSUZ_AJAN.md §4.13): 1 = after 30 idle minutes Gemma keeps up to 3 lasting facts the
+      # user said about themselves without asking (default 0: only what the user asks to be remembered is kept).
+      REHBER_AUTO_MEMORY: ${REHBER_AUTO_MEMORY:-0}
+      # Account connectors (TELEFONSUZ_AJAN.md §4.14), e.g. mail,calendar,contacts,weather; empty = off. The folder
+      # holds connectors.json and the 0600 secrets from scripts/hardware/connect_accounts.py; mount it writable
+      # (Google token refresh), e.g. /state/baglanti. Empty = ~/.local/share/rehber-baglanti.
+      REHBER_CONNECTORS: ${REHBER_CONNECTORS:-}
+      # Opt-in text-only Wikipedia lookup (TELEFONSUZ_AJAN.md §4.16): 1 = on; only filtered search words leave.
+      REHBER_WEB: ${REHBER_WEB:-0}
+      REHBER_CONNECTOR_DIR: ${REHBER_CONNECTOR_DIR:-}
+      # Wireless update of the module watch (TELEFONSUZ_AJAN.md §4.19): folder with modullu.rfw. Empty = off.
+      REHBER_FIRMWARE_DIR: ${REHBER_FIRMWARE_DIR:-}
+      # Phone management /v1/manage/* (TELEFONSUZ_AJAN.md §4.15): memory, instructions, accounts, status, with the
+      # wristband's token. 0 = off (404). Linking accounts from the phone writes REHBER_CONNECTOR_DIR (keep it on
+      # the /state volume, e.g. /state/baglanti).
+      REHBER_MANAGE: ${REHBER_MANAGE:-1}
+      # 1 = the phone may link a server on the home network (loopback / private addresses, IMAP ports other than
+      # 993, CalDAV ports other than 443). Default 0: only public hosts on the standard TLS ports (SSRF guard);
+      # link-local (cloud metadata), multicast and reserved addresses are always refused.
+      REHBER_MANAGE_ALLOW_PRIVATE: ${REHBER_MANAGE_ALLOW_PRIVATE:-0}
+      REHBER_GEOCODER: ${REHBER_GEOCODER:-}
+      REHBER_GEOCODER_UA: ${REHBER_GEOCODER_UA:-}
+      REHBER_GEOCODER_URL: ${REHBER_GEOCODER_URL:-}
+      REHBER_SOS_NOTIFIERS: ${REHBER_SOS_NOTIFIERS:-}
+      REHBER_SOS_WEBHOOK_URL: ${REHBER_SOS_WEBHOOK_URL:-}
+      REHBER_SOS_WEBHOOK_TOKEN: ${REHBER_SOS_WEBHOOK_TOKEN:-}
+      REHBER_SOS_TELEGRAM_BOT_TOKEN: ${REHBER_SOS_TELEGRAM_BOT_TOKEN:-}
+      REHBER_SOS_TELEGRAM_CHAT_IDS: ${REHBER_SOS_TELEGRAM_CHAT_IDS:-}
+      REHBER_GEOLOCATE: ${REHBER_GEOLOCATE:-}
+      REHBER_GOOGLE_GEO_KEY: ${REHBER_GOOGLE_GEO_KEY:-}
     read_only: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      # GET /health: no token, nothing about the configuration (app.py).
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     tmpfs:
       - /tmp:size=96m,mode=1777
-    mem_limit: 512m
+    volumes:
+      - whisper_models:/models
+      - rehber_state:/state
+      # - ./device-tokens.txt:/run/rehber/device-tokens.txt:ro
+      # - ./ocr-models:/ocr-models:ro
+    # Measured 20 Dec 2026 (whole server in one cgroup, swap off): Whisper `small` int8 keeps 1.0-1.5 GB, with the voice in
+    # memory 1.5-1.75 GB; a 15 s question + a dense page read aloud peaked at 2.0-2.1 GB. With 1536m the kernel killed the
+    # server while it was warming up, 2048m left 80 MB. A limit, not a reservation.
+    mem_limit: ${REHBER_MEM_LIMIT:-2560m}
     cpus: 2
     pids_limit: 64
     security_opt:
@@ -32,3 +135,5 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  whisper_models:
+  rehber_state:

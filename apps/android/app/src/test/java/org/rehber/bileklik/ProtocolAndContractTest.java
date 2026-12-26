@@ -27,6 +27,8 @@ public class ProtocolAndContractTest {
     assertEquals(20, Protocol.PROFILE_SENIOR);
     assertEquals(21, Protocol.PROFILE_EXPERT);
     assertEquals(22, Protocol.LIGHT_CHECK);
+    assertEquals(23, Protocol.SOS_SENT);
+    assertEquals(24, Protocol.SOS_FAILED);
 
     // SoundAlertDetector maps directly to extended alert opcodes (horn != STOP)
     assertEquals(Protocol.ALERT_SMOKE, SoundAlertDetector.Alert.SMOKE_ALARM.bleCue);
@@ -46,6 +48,8 @@ public class ProtocolAndContractTest {
     assertFalse(Protocol.isLegacyCommand(Protocol.WAIT_ACK));
     assertTrue(Protocol.isExtendedCommand(Protocol.WAIT_ACK));
     assertTrue(Protocol.isExtendedCommand(Protocol.LIGHT_CHECK));
+    assertTrue(Protocol.isExtendedCommand(Protocol.SOS_SENT));
+    assertTrue(Protocol.isExtendedCommand(Protocol.SOS_FAILED));
     assertTrue(Protocol.isUrgentCommand(Protocol.ALERT_SMOKE));
     assertTrue(Protocol.isUrgentCommand(Protocol.STOP_ALL));
     assertFalse(Protocol.isUrgentCommand(Protocol.WAIT_TICK));

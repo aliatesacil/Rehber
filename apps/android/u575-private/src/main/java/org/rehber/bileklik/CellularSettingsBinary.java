@@ -32,13 +32,22 @@ public final class CellularSettingsBinary {
       return pem;
     } catch (Exception e) { throw new IllegalArgumentException("Tek, geçerli tarihli bir CA sertifikası seç. Hizmetin sağlayıcısından alınmalı."); }
   }
+  static boolean apnOk(String apn) {
+    return apn != null && apn.matches("[A-Za-z0-9-][A-Za-z0-9.-]{0,62}") && !apn.endsWith(".");
+  }
+  static boolean hostOk(String host) {
+    return host != null && host.length() >= 3 && host.length() <= 63 && host.contains(".") && host.matches(".*[A-Za-z].*") &&
+        host.matches("[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?)+");
+  }
+  static boolean tokenOk(String token) {
+    return token != null && token.matches("[A-Za-z0-9._~+/=-]{32,128}");
+  }
   public static byte[] encode(String apn, String host, String token, String pem) {
-    if (apn == null || !apn.matches("[A-Za-z0-9-][A-Za-z0-9.-]{0,62}") || apn.endsWith("."))
+    if (!apnOk(apn))
       throw new IllegalArgumentException("Operatörün APN adını gir: en fazla 63 harf, rakam, nokta veya tire.");
-    if (host == null || host.length() < 3 || host.length() > 63 || !host.contains(".") || !host.matches(".*[A-Za-z].*") ||
-        !host.matches("[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?)+"))
+    if (!hostOk(host))
       throw new IllegalArgumentException("Hizmet alan adını gir; https://, bağlantı yolu veya port ekleme.");
-    if (token == null || !token.matches("[A-Za-z0-9._~+/=-]{32,128}"))
+    if (!tokenOk(token))
       throw new IllegalArgumentException("Hizmetin verdiği 32–128 karakterlik erişim anahtarını gir.");
     if (pem == null || pem.length() < 128 || pem.length() > MAX_PEM ||
         !pem.matches("-----BEGIN CERTIFICATE-----\n(?:[A-Za-z0-9+/=]{1,64}\n)+-----END CERTIFICATE-----\n"))

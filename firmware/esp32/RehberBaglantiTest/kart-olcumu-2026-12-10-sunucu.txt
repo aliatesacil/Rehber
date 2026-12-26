@@ -1,0 +1,49 @@
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4980
+load:0x40078000,len:16612
+load:0x40080400,len:3480
+entry 0x400805b4
+BOOT sketch=RehberBaglantiTest
+EVT reason=201 t_ms=2450
+EVT reason=201 t_ms=4850
+EVT reason=201 t_ms=7250
+EVT reason=201 t_ms=9650
+EVT reason=201 t_ms=12100
+EVT reason=201 t_ms=14500
+RESULT test=nonet reasons=201,201,201,201,201,201 last=201 fail=NoNetwork status=1 connected=0
+READY send: w <ssid>
+JOIN connected=1 ms=4250 last=2 fail=Other rssi=-70
+OK url https://<ip>:39691
+OK token len=48
+CA bytes=623
+PING result=Ok ms=1230
+OK url https://<ip>:39691
+OK token len=48
+CA bytes=623
+PING result=Token ms=1101
+OK url https://<ip>:39691
+OK token len=48
+CA bytes=1939
+PING result=Certificate ms=61
+OK url https://rehber-yok.invalid:39691
+OK token len=48
+CA bytes=623
+PING result=NoAddress ms=9
+OK url https://<ip>:42703
+OK token len=48
+CA bytes=623
+PING result=Unreachable ms=17
+OK url https://<ip>:39691
+OK token len=48
+CA bytes=623
+PING result=Ok ms=1030
+CASE dogru want=Ok got=Ok ms=1230
+CASE yanlis-belirtec want=Token got=Token ms=1101
+CASE yanlis-kok-ca want=Certificate got=Certificate ms=61
+CASE olmayan-ad want=NoAddress got=NoAddress ms=9
+CASE kapali-port want=Unreachable got=Unreachable ms=17
+CASE yeniden-dogru want=Ok got=Ok ms=1030

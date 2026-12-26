@@ -1,7 +1,7 @@
 # REHBER — Jüri Soru-Cevap Hazırlığı
 
 2204-A Lise Öğrencileri Araştırma Projeleri · Teknolojik Tasarım · Bölge ve final aşaması için ekip içi çalışma belgesi
-Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kaynağından alınmıştır. Raporda bir sayı değişirse bu belge aynı gün güncellenir.
+Güncelleme: 26 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kaynağından alınmıştır. Raporda bir sayı değişirse bu belge aynı gün güncellenir.
 
 > Bölge ve finalde puanın 40'ı **Sunum ve Projeye Hakimiyet**. Bu başlıkta jüri şunlara bakar: bilim ve teknoloji bilgisine hakimiyet, akıl yürütme ve neden-sonuç kurma, **projenin öğrencilerce kurgulanma ve gerçekleştirilme düzeyi**, sözlü sunumun, posterin ve prototipin içerikle uyumu. Jüri bunların çoğunu sorularla ölçer. Bu belge o sorulara hazırlanmak içindir.
 
@@ -34,7 +34,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 | **Plan** | Henüz yapılmadı | "Planımız…, henüz sonucumuz yok" | Deney E |
 | **Fiziksel ölçüm** | Gerçek cihaz, gerçek nesne, gerçek ölçüm aleti | "Ölçtük" — **yalnız burada** | ⟦Deney A/B/C sonucu⟧ |
 
-Çift okuyucu sonucu **hesaplamalı deney + model** sınıfındadır: OCR motoru gerçek, görüntüler sentetik, bulut modelinin hataları **benzetildi**. Hesaplamalı deneyde gerçek bulut modeli hiç çağrılmadı.
+Çift okuyucu sonucu **hesaplamalı deney + model** sınıfındadır: OCR motoru gerçek, görüntüler sentetik, görsel dil modelinin hataları **benzetildi**. Hesaplamalı deneyde gerçek model hiç çağrılmadı. Üründeki gerçek model, kendi bilgisayarımızda çalışan Gemma 4 E4B'dir; gerçek fotoğraftaki hatası Deney A'da ölçülür.
 
 ### 1.3 Yer tutucular
 
@@ -111,7 +111,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### A2 · Yapay zekâ ile kod ★ · Sahip: Herkes
 - **Soru:** "Kodu yapay zekâ mı yazdı? Hangi kısmı sizin?"
-- **Güçlü cevap:** "Kod yazarken yapay zekâ kodlama asistanı kullandık ve bunu raporun başındaki Yapay Zekâ Araçları Kullanım Beyanı'nda yazdık: kodlama yardımı, literatür doğrulama ve metin düzenleme. TÜBİTAK'ın üretken yapay zekâ rehberi kodlama yardımını, doğruluğu kontrol edilmek şartıyla kabul ediyor; biz de her kodu testle sınadık. Neyin ölçüleceğine, hangi kuralın güvenli olduğuna ve sonucun nasıl yorumlanacağına biz karar verdik. Örneğin çift okuyucunun ilk ölçümünde 900 denemede 54 yanlış (%6) geçti; hataları tek tek inceleyip beş kuralı düzelttik ve 9.000 denemede 3'e indirdik. Katılımcı verilerini hiçbir yapay zekâ aracına girmiyoruz."
+- **Güçlü cevap:** "Kod yazarken yapay zekâ kodlama asistanı kullandık ve bunu raporun başındaki Yapay Zekâ Araçları Kullanım Beyanı'nda yazdık: kodlama yardımı, literatür doğrulama ve metin düzenleme. TÜBİTAK'ın üretken yapay zekâ rehberi kodlama yardımını, doğruluğu kontrol edilmek şartıyla kabul ediyor; biz de her kodu testle sınadık. Neyin ölçüleceğine, hangi kuralın güvenli olduğuna ve sonucun nasıl yorumlanacağına biz karar verdik. Örneğin çift okuyucunun ilk ölçümünde 900 denemede 54 yanlış (%6) geçti; hataları tek tek inceleyip beş kuralı düzelttik ve 9.000 denemede 3'e indirdik. Katılımcı verilerini hiçbir yapay zekâ aracına girmiyoruz. Ürünün içinde de hazır modeller var: Gemma, Whisper, Piper ve Tesseract; hepsi kendi bilgisayarımızda çalışıyor, onları biz eğitmedik." [Yalnız gerçekten yaptığınız işi söyleyin. Bu cevap rapordaki beyanla birebir aynı olmalı.]
 - **Gösterilecek kanıt:** R-ÜYZ; S-GÜNLÜK'te düzeltilen beş hatanın kaydı; istenirse A5'teki gibi canlı anlatım.
 - **Asla söyleme:** "Hiç yapay zekâ kullanmadık." / "Yapay zekâ yazdı, biz çalıştırdık." / "Herkes kullanıyor, sorun değil."
 
@@ -136,13 +136,13 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### A6 · Kimden destek aldınız? · Sahip: Ö3
 - **Soru:** "Danışmanınız ya da bir uzman ne kadar yardım etti?"
-- **Güçlü cevap:** "Danışman öğretmenimiz [hangi konuda: planlama, izin süreçleri, güvenlik] destek oldu. [Varsa: hangi uzman ya da kurum, hangi konuda.] Görme engelli bireylerin görüşlerini izinli görüşmelerden aldık. Destek aldığımız herkes raporda yazılı, yapay zekâ kullanımı da beyanda."
+- **Güçlü cevap:** "Danışman öğretmenimiz [hangi konuda: planlama, izin süreçleri, güvenlik] destek oldu. [Varsa: hangi uzman ya da kurum, hangi konuda.] [Görüşme yapılmadıysa, bugünkü durum: "Görme engelli bireylerle görüşmeyi izin alındıktan sonra yapacağız." Yapılırsa: "Görme engelli bireylerin görüşlerini izinli görüşmelerden aldık."] Destek aldığımız herkes raporda yazılı, yapay zekâ kullanımı da beyanda."
 - **Gösterilecek kanıt:** Rapordaki destek alınan kişi ve kurumlar; R-ÜYZ; R-ETİK.
 - **Asla söyleme:** "Kimseden yardım almadık" (doğru değilse). / Raporda adı geçmeyen bir destekten söz etmek.
 
 #### A7 · En büyük hatanız ne oldu? · Sahip: Herkes
 - **Soru:** "Projede yaptığınız en büyük hata neydi?"
-- **Güçlü cevap:** "Başta 'testler geçti'yi sonuç sandık; testler kodun çalıştığını gösteriyor, kullanıcı için neyin değiştiğini değil. Bunu görünce hipotezlerimizi ölçülebilir hâle getirdik. Teknik bir örnek: ilk çift okuyucu, kutudaki üretim tarihini son kullanma tarihini doğrulamak için kullanabiliyordu; artık yalnız 'SKT' ya da 'TETT' yazısının yanındaki tarih doğrulayabiliyor. Bir diğeri, düz tabanlı ara gövdenin modelde 13,6–15,0 kPa tepe basınç vermesiydi; bilek eğriliğine göre bedenlere bu yüzden geçtik."
+- **Güçlü cevap:** "Başta 'testler geçti'yi sonuç sandık; testler kodun çalıştığını gösteriyor, kullanıcı için neyin değiştiğini değil. Bunu görünce hipotezlerimizi ölçülebilir hâle getirdik. Teknik bir örnek: ilk çift okuyucu, kutudaki üretim tarihini son kullanma tarihini doğrulamak için kullanabiliyordu; artık yalnız 'SKT' ya da 'TETT' yazısının yanındaki tarih doğrulayabiliyor. Bir diğeri, düz tabanlı ara gövdenin modelde 13,1–14,3 kPa tepe basınç vermesiydi; bilek eğriliğine göre bedenlere bu yüzden geçtik."
 - **Gösterilecek kanıt:** S-GÜNLÜK; R-H3 (ara sürüm satırı); S-YİNELEME.
 - **Asla söyleme:** "Hiç hata yapmadık." / Hatayı başkasına yüklemek.
 
@@ -154,7 +154,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### A9 · Fikir nereden çıktı? ★ · Sahip: Herkes
 - **Soru:** "Bu fikir nereden çıktı?"
-- **Güçlü cevap:** "[Gerçek başlangıç: bir gözlem, haber, ders ya da tanıdık; yalnız gerçek olanı söyleyin.] Araştırınca Türkiye'de ilaç kutusunda Braille ile yazılması zorunlu olanın yalnız ürün adı ve yitilik olduğunu, son kullanma tarihinin zorunlu olmadığını öğrendik (TİTCK kılavuzu). Türkiye'de görme engelli bireylerle yapılan nitel bir çalışmada en sık sorun da SKT'nin yardımsız takip edilememesiydi (Doğan & Durmaz, 2024). Problemi böyle daralttık: her yazıyı okumak değil, yanlış duyulunca zarar veren sayıları güvenle okumak."
+- **Güçlü cevap:** "[Gerçek başlangıç: bir gözlem, haber, ders ya da tanıdık; yalnız gerçek olanı söyleyin.] Araştırınca Türkiye'de ilaç kutusunda Braille ile yazılması zorunlu olanın yalnız ürün adı ve yitilik olduğunu, son kullanma tarihinin zorunlu olmadığını öğrendik (TİTCK kılavuzu). Türkiye'de görme engelli bireylerle yapılan nitel bir çalışmada en sık iki sorundan biri de SKT'nin yardımsız takip edilememesiydi (Doğan & Durmaz, 2024). Problemi böyle daralttık: her yazıyı okumak değil, yanlış duyulunca zarar veren sayıları güvenle okumak."
 - **Gösterilecek kanıt:** S-SEPET'teki Braille'li kutu (jüri parmağıyla yalnız adın yazdığını hissetsin); R-LİT.
 - **Asla söyleme:** Uydurma duygusal hikâye. / "Görme engellileri kurtarmak istedik", "onlara acıdık".
 
@@ -175,7 +175,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 #### B3 · Bir görme engelli bireyle konuştunuz mu? ★ · Sahip: Ö3
 - **Soru:** "İhtiyacı kimden öğrendiniz? Hiç görme engelli bir bireyle konuştunuz mu?"
 - **Güçlü cevap (izin geldiyse):** "Evet. İzin aldıktan sonra [n] görme engelli birey ve [n] uzmanla yarı yapılandırılmış görüşme yaptık. ⟦Görüşme bulgusu: en sık söylenen iki ihtiyaç ve birer kısa alıntı⟧. Bunun üzerine [tasarım değişikliği] yaptık. İzlenebilirlik tablomuzda her ihtiyacın hangi gereksinime, hangi tasarım kararına ve hangi deneye bağlandığı görülüyor."
-- **Güçlü cevap (izin gelmediyse):** "Başvuru raporundaki deneylerde insan katılımcı yok, çünkü izinsiz veri toplamak hem etik değil hem kurala aykırı. İzin başvurusunu [tarih] yaptık; ⟦izin durumu⟧. İhtiyacı şimdilik literatürden aldık: Türkiye'deki ilaç çalışması ve ilaç ambalajı kılavuzu. Bu, projemizin bilinen bir eksiği."
+- **Güçlü cevap (izin gelmediyse):** "Başvuru raporundaki deneylerde insan katılımcı yok, çünkü izinsiz veri toplamak hem etik değil hem kurala aykırı. [Başvurduysanız: "İzin başvurusunu [tarih] yaptık, sonucunu bekliyoruz." Başvurmadıysanız: "İzin başvurusunu henüz yapmadık."] İhtiyacı şimdilik literatürden aldık: Türkiye'deki ilaç çalışması ve ilaç ambalajı kılavuzu. Bu, projemizin bilinen bir eksiği."
 - **Gösterilecek kanıt:** İzlenebilirlik tablosu; izin belgesi; görüşme protokolü.
 - **Asla söyleme:** İzinsiz yapılmış bir sohbeti araştırma verisi gibi sunmak. / "Konuşmaya gerek yoktu, literatür yeterli."
 
@@ -201,7 +201,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### C1 · Araştırma sorusu ve hipotezlerin durumu ★ · Sahip: Ö3
 - **Soru:** "Araştırma sorunuz ne? Hangi hipotez doğrulandı?"
-- **Güçlü cevap:** "Sorumuz: bileğe takılan düşük maliyetli bir kamera, kadraj yönlendirmesi ve iki bağımsız okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının etiketteki doz, son kullanma tarihi ve fiyatı elleri serbestken ve yanlış bilgi duymadan okumasını sağlayabilir mi? H1 (çift okuyucu) ve H2 (kadraj koçu) bilgisayardaki hesaplamalı deneylerde desteklendi; H3 (konfor) şimdilik modelde destekleniyor. Fiziksel doğrulamada Deney A'da ⟦Deney A sonucu⟧, Deney C'de ⟦Deney C sonucu⟧ bulduk. 'Kanıtlandı' demiyoruz; her sonucu hangi tür deneyden geldiğiyle söylüyoruz."
+- **Güçlü cevap:** "Sorumuz: bileğe takılan düşük maliyetli bir kamera, kadraj yönlendirmesi ve iki ayrı okuyucunun karşılaştırılmasıyla, görme engelli bir kullanıcının etiketteki doz, son kullanma tarihi ve fiyatı elleri serbestken ve yanlış bilgi duymadan okumasını sağlayabilir mi? H1 (çift okuyucu) ve H2 (kadraj koçu) bilgisayardaki hesaplamalı deneylerde desteklendi; H3 (konfor) şimdilik modelde destekleniyor. Fiziksel doğrulamada Deney A'da ⟦Deney A sonucu⟧, Deney C'de ⟦Deney C sonucu⟧ bulduk. 'Kanıtlandı' demiyoruz; her sonucu hangi tür deneyden geldiğiyle söylüyoruz."
 - **Gösterilecek kanıt:** R-ÖZET.
 - **Asla söyleme:** "Üç hipotezimiz de kanıtlandı."
 
@@ -220,13 +220,13 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### C4 · Sentetik veri gerçeği temsil eder mi? ★ · Sahip: Ö1
 - **Soru:** "Görüntüleri bilgisayarda üretmişsiniz. Gerçek bir ilaç kutusunda da böyle mi çalışır?"
-- **Güçlü cevap:** "Tam temsil etmez. Sentetik görüntüyü kuralları geliştirmek ve binlerce durumu tekrar edilebilir biçimde denemek için kullandık: OCR motoru gerçek, ama görüntüler bilgisayarda üretildi ve bulut modelinin hataları benzetildi. Gerçek ışık, kavisli şişe, parlak ambalaj ve el titremesi sentetik veride tam yok. Bu yüzden Deney A'da 30 gerçek ürünün 3 ışık ve 3 açıda çekilmiş 270 fotoğrafında aynı ölçümü yaptık: ⟦Deney A sonucu⟧; iki sonuç arasındaki farkı raporda tartışıyoruz."
+- **Güçlü cevap:** "Tam temsil etmez. Sentetik görüntüyü kuralları geliştirmek ve binlerce durumu tekrar edilebilir biçimde denemek için kullandık: OCR motoru gerçek, ama görüntüler bilgisayarda üretildi ve görsel dil modelinin hataları benzetildi. Gerçek ışık, kavisli şişe, parlak ambalaj ve el titremesi sentetik veride tam yok. Bu yüzden Deney A'da 30 gerçek ürünün 3 ışık ve 3 açıda çekilmiş 270 fotoğrafında aynı ölçümü yaptık: ⟦Deney A sonucu⟧; iki sonuç arasındaki farkı raporda tartışıyoruz."
 - **Gösterilecek kanıt:** R-H1'in yanında R-A; S-SEPET'ten Deney A'da kullanılan bir kutu.
 - **Asla söyleme:** "Sentetik veri gerçekle aynı." / "Gerçek yapay zekâ modeliyle ölçtük" (hesaplamalı deney için).
 
 #### C5 · Tohum ve görülmemiş veri · Sahip: Ö1
 - **Soru:** "'Görülmemiş tohum' ne demek? Kuralları test verisine göre ayarlamadığınızı nereden bilelim?"
-- **Güçlü cevap:** "Tohum, rastgele görüntü üreticisinin başlangıç sayısı; aynı tohum aynı görüntüleri üretir, böylece deney tekrarlanabilir. Kuralları yalnız geliştirme tohumlarında (1 ve 3–5) düzelttik; sonucu, kurallar kesinleştikten sonra o ana kadar bakmadığımız tohumlarda ölçtük: çift okuyucuda 6–8, kadraj koçunda 12–13. Sınav sorularını önceden görmeden sınava girmek gibi. Kadraj koçunda iki tohumun sonucu birbirine yakın: %95,7 ve %96,7. Bağımsız yeniden üretim için hiç kullanılmamış tohum 21 ve 22 ile de koşturduk: çift okuyucuda 22.500 yanlış okumanın hiçbiri sese ulaşmadı ve doğruların %98,9'u söylendi; kadraj koçunda doğru yön %96,7, tam kadrajda gereksiz ipucu 0/300 oldu."
+- **Güçlü cevap:** "Tohum, rastgele görüntü üreticisinin başlangıç sayısı; aynı tohum aynı görüntüleri üretir, böylece deney tekrarlanabilir. Kuralları yalnız geliştirme tohumlarında (1, 3, 4, 5) düzelttik; sonucu, kurallar kesinleştikten sonra o ana kadar bakmadığımız tohumlarda ölçtük: çift okuyucuda 6–8, kadraj koçunda 12–13. Sınav sorularını önceden görmeden sınava girmek gibi. Kadraj koçunda iki tohumun sonucu birbirine yakın: %95,7 ve %96,7. Bağımsız yeniden üretim için hiç kullanılmamış tohum 21 ve 22 ile de koşturduk: çift okuyucuda 22.500 yanlış okumanın hiçbiri sese ulaşmadı ve doğruların %98,9'u söylendi. Kod 5 Aralık'tan sonra gelişti; altı yeni tohumda (43, 45, 47–50) çift okuyucuda 216.000 yanlışın 5'i geçti. Ayrıca kadraj koçunda doğru yön %96,7, tam kadrajda gereksiz ipucu 0/300 oldu."
 - **Gösterilecek kanıt:** R-H1 ve R-H2 (tohum sütunu).
 - **Asla söyleme:** "Bütün tohumlarda denedik, en iyisini raporladık."
 
@@ -244,7 +244,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### C8 · Örneklem yeterli mi? · Sahip: Ö3
 - **Soru:** "270 fotoğraf az değil mi? Bu kadar veriyle güvenlik iddia edebilir misiniz?"
-- **Güçlü cevap:** "270 fotoğrafta yaklaşık 630 kritik değer var ve bu, çok küçük hata oranlarını göstermeye yetmez. 3/n kuralına göre hiç hata görmesek bile %95 üst sınır yaklaşık 3/630, yani %0,5 civarında kalır; 'binde birden az hata' diyemeyiz. Bu yüzden güvenlik etkisinin büyüklüğünü hesaplamalı deneyden, gerçek dünyada büyük bir sürpriz olup olmadığını ve hangi ışık ya da açıda zorlandığımızı Deney A'dan söylüyoruz. Daha küçük oranları göstermek için binlerce gerçek fotoğraf gerekir; bunu gelecek çalışmaya yazdık."
+- **Güçlü cevap:** "270 fotoğrafta en çok 495 kritik değer okuması var ve bu, çok küçük hata oranlarını göstermeye yetmez. 3/n kuralına göre hiç hata görmesek bile %95 üst sınır yaklaşık 3/495, yani %0,6 civarında kalır; 'binde birden az hata' diyemeyiz. Bu yüzden güvenlik etkisinin büyüklüğünü hesaplamalı deneyden, gerçek dünyada büyük bir sürpriz olup olmadığını ve hangi ışık ya da açıda zorlandığımızı Deney A'dan söylüyoruz. Daha küçük oranları göstermek için binlerce gerçek fotoğraf gerekir; bunu gelecek çalışmaya yazdık."
 - **Gösterilecek kanıt:** R-A (sonuç ve güven aralığı); R-SIN.
 - **Asla söyleme:** "270 fotoğraf yeterli, cihaz güvenli."
 
@@ -274,13 +274,13 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### C13 · Konfor modelinize neden güvenelim? · Sahip: Ö2
 - **Soru:** "Winkler modeli kaba bir varsayım. Basınç sonuçlarınıza neden güvenelim?"
-- **Güçlü cevap:** "Tam güvenmemelisiniz, bu bir model. Gerçek kasa dosyalarını 0,25 mm ızgarada elips biçimli bir bileğe oturtup dokuyu Winkler modeliyle, yani yan yana bağımsız küçük yaylar gibi hesaplıyoruz; doku sertliği (15 kPa/mm) ve kayış gerginliği varsayım. Modele göre 4 referans bilekte 2. kuşak gövde (M beden) rahat kayışta 2,6–5,8 kPa, düz tabanlı ara sürüm 13,6–15,0 kPa veriyor. Herkes kendi bedenini seçince 45 yetişkin bilek biçiminin 45'inde de tepe basınç 4,3 kPa'nın altında kalıyor, ama en kötüsü 4,27 kPa ile sınırda; herkese tek beden verilseydi yalnız 20'sinde. Modeli bir kez daha koşturup aynı sonucu aldık. Modeli sınamak için Deney C'de bilek fantomu ve 3 FSR ile maketleri ölçtük: ⟦Deney C sonucu⟧; model ile ölçüm farklıysa bunu da bulgu olarak yazıyoruz."
+- **Güçlü cevap:** "Tam güvenmemelisiniz, bu bir model. Gerçek kasa dosyalarını 0,25 mm ızgarada elips biçimli bir bileğe oturtup dokuyu Winkler modeliyle, yani yan yana bağımsız küçük yaylar gibi hesaplıyoruz; doku sertliği (15 kPa/mm) ve kayış gerginliği varsayım. Modele göre 4 referans bilekte 2. kuşak gövde (M beden) rahat kayışta 2,6–5,8 kPa, düz tabanlı ara sürüm 13,1–14,3 kPa veriyor. Herkes kendi bedenini seçince 45 yetişkin bilek biçiminin 45'inde de tepe basınç 4,3 kPa'nın altında kalıyor, ama en kötüsü 4,22 kPa ile sınırda; herkese tek beden verilseydi yalnız 20'sinde. Modeli bir kez daha koşturup aynı sonucu aldık. Modeli sınamak için Deney C'de bilek fantomu ve 3 FSR ile maketleri ölçtük: ⟦Deney C sonucu⟧; model ile ölçüm farklıysa bunu da bulgu olarak yazıyoruz."
 - **Gösterilecek kanıt:** R-H3; R-C; S-MAKET.
 - **Asla söyleme:** "Bileklik hiç hissedilmiyor." / Model için "basıncı ölçtük".
 
 #### C14 · Doğru cevabı nereden biliyorsunuz? Tekrarlanabilir mi? · Sahip: Ö1
 - **Soru:** "Deney A'da 'yanlış okuma' dediğiniz şeyi neye göre belirlediniz? Başka biri deneyi tekrarlasa aynı sonucu bulur mu?"
-- **Güçlü cevap:** "Her üründeki kritik değerin doğrusunu [iki ekip üyesi birbirinden bağımsız yazdı, uyuşmayan yerde üçüncü kişi baktı — protokolünüz böyleyse]. Fotoğraflar, doğru değer listesi ve okuma sonuçları saklı; aynı fotoğraflar aynı yazılımla yeniden okutulabilir. Hesaplamalı deneylerde ise tohumlar sabit olduğu için herkes aynı görüntüleri yeniden üretebilir. Bulut modeli zamanla değişebildiği için model sürümünü ve deney tarihini kaydettik."
+- **Güçlü cevap:** "Her üründeki kritik değerin doğrusunu [iki ekip üyesi birbirinden bağımsız yazdı, uyuşmayan yerde üçüncü kişi baktı — protokolünüz böyleyse]. Fotoğraflar, doğru değer listesi ve okuma sonuçları saklı; aynı fotoğraflar aynı yazılımla yeniden okutulabilir. Hesaplamalı deneylerde ise tohumlar sabit olduğu için herkes aynı görüntüleri yeniden üretebilir. Modelin dosyası kendi bilgisayarımızda durduğu için deney boyunca değişmedi; yine de model kimliğini, yazılım sürümünü ve tarihi her satıra kaydettik." [Deney A yapıldıysa.]
 - **Gösterilecek kanıt:** R-YÖN; Deney A veri tablosu (EK BELGELER).
 - **Asla söyleme:** "Doğrusunu biz biliyorduk, kontrol gerekmedi."
 
@@ -294,7 +294,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### D2 · Çift okuyucu nasıl karar veriyor? ★ · Sahip: Ö1
 - **Soru:** "Çift okuyucu tam olarak nasıl çalışıyor? Bir örnekle anlatın."
-- **Güçlü cevap:** "Aynı fotoğrafı iki bağımsız okuyucu okuyor: bulut görsel dil modeli ve kendi sunucumuzdaki klasik OCR. Model 'Doz 500 mg' dediyse OCR metninde de '500 mg' sayı-birim çifti olmalı; yoksa söylemiyoruz. SKT'de yalnız 'SKT' ya da 'TETT' yazısının yanındaki tarih doğrulayabiliyor, kutudaki üretim tarihi doğrulayamıyor. Fiyatta 'FİYAT' etiketli tutar varsa yalnız o sayılıyor, kilogram fiyatı gibi birim fiyatlar sayılmıyor. Uyuşmazlıkta cihaz 'Doz bilgisi iki okumada farklı çıktı, bu yüzden söylemiyorum' diyor ve yeniden çekim için ipucu veriyor."
+- **Güçlü cevap:** "Aynı fotoğrafı iki farklı okuyucu okuyor: bir görsel dil modeli ve klasik bir OCR. İkisi de kendi bilgisayarımızda çalışıyor. Model 'Doz 500 mg' dediyse OCR metninde de '500 mg' sayı-birim çifti olmalı; yoksa söylemiyoruz. SKT'de yalnız 'SKT' ya da 'TETT' yazısının yanındaki tarih doğrulayabiliyor, kutudaki üretim tarihi doğrulayamıyor. Fiyatta 'FİYAT' etiketli tutar varsa yalnız o sayılıyor, kilogram fiyatı gibi birim fiyatlar sayılmıyor. Uyuşmazlıkta cihaz 'Doz bilgisi iki okumada farklı çıktı, bu yüzden söylemiyorum' diyor ve yeniden çekim için ipucu veriyor."
 - **Gösterilecek kanıt:** S-EKRAN canlı karar günlüğü; S-SEPET'teki zor kutuyla demo.
 - **Asla söyleme:** "İki yapay zekâ oylama yapıyor." / "Model OCR'yi düzeltiyor."
 
@@ -306,9 +306,9 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### D4 · Sistem nasıl çalışıyor, internet yoksa ne oluyor? · Sahip: Ö1
 - **Soru:** "Cihaz, sunucu ve telefon arasında kim ne yapıyor? İnternet yoksa?"
-- **Güçlü cevap:** "Cihaz fotoğrafı çekip Wi-Fi üzerinden şifreli bağlantıyla kendi OCR sunucumuza gönderiyor; sunucu okuyup Türkçe sesi hazırlıyor, cihaz hoparlörden çalıyor. Bulut modeli yalnız kullanıcı o istek için izin verirse devreye giriyor; herhangi bir hata olursa cevap yalnız OCR'ye düşüyor. Wi-Fi yoksa tuş olayı telefona Bluetooth ile gidiyor ve eşlikçi uygulama telefonun kendi kamerası ve içindeki OCR ile okuyor; bu uygulamanın internet izni bile yok. Dürüst sınır: bu çevrimdışı yolda ikinci okuyucu yok ve yanlış değer oranı yalnız OCR'nin oranı (hesaplamalı deneyde doz %0,54, SKT %0,24, fiyat %1,07); ayrıca telefon elde tutulduğu için eller serbest avantajı kalkıyor."
-- **Gösterilecek kanıt:** S-ŞEMA blok şeması; standda Wi-Fi'yi kapatıp çevrimdışı yolu gösterin.
-- **Asla söyleme:** "İnternet olmadan da aynı güvenlikte çalışıyor."
+- **Güçlü cevap:** "Cihaz fotoğrafı çekip Wi-Fi üzerinden şifreli bağlantıyla kendi OCR sunucumuza gönderiyor; sunucu okuyup Türkçe sesi hazırlıyor, cihaz hoparlörden çalıyor. Görsel dil modeli de aynı bilgisayarda çalışıyor; hata verirse cevap yalnız OCR'ye düşüyor. Yani okumak için internet gerekmiyor, sunucuyla aynı ağda olmak yetiyor. Sunucu yoksa kullanıcı eşlikçi uygulamayı açıp telefonun kendi kamerası ve içindeki OCR ile okuyabiliyor; bileklik günlük kipte okumayı telefona kendiliğinden devretmiyor. Bu okuma internete hiç çıkmıyor (uygulama yalnız kendi sunucumuza, HTTPS ile bağlanıyor: hesap ve hafıza ayarları, 'Asistana sor'). Dürüst sınırlar: telefonla okumada ikinci okuyucu yok. Model kullanılmayan yolda sunucu kareyi iki ayrı OCR ayarıyla okuyor; sayılar uyuşmazsa söylemiyor. Ama ikisi aynı motor, aynı hatayı yapabiliyor: altı hesaplamalı ölçümde 48 yanlış cevabın 11'i bu denetimden geçti; 5'inde sayı yanlıştı, 6'sında gücün okunamadığı söylenmemişti."
+- **Gösterilecek kanıt:** S-ŞEMA blok şeması; standda internet bağlantısını kesip yerel ağda okuyun; sonra telefon uygulamasını açıp aynı kutuyu sunucusuz okuyun. (Bilekliğin tuşu sunucu kapanınca telefona geçmez, okuma başarısız olur; bunu demo olarak denemeyin.)
+- **Asla söyleme:** "Telefon tek başına da aynı güvenlikte okuyor." / "Her cihazda çalışır." (Görsel dil modeli ekran kartlı bilgisayar istiyor.)
 
 #### D5 · Kadraj koçu nasıl çalışıyor? ★ · Sahip: Ö1
 - **Soru:** "Görmeyen biri kutuyu bilekteki kameraya nasıl hedefleyecek? Kadraj koçunun algoritmasını anlatın."
@@ -330,14 +330,14 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### D8 · Tamburdan neden sabit kameraya geçtiniz? ★ · Sahip: Ö2
 - **Soru:** "Dönen kamera tamburu özgün fikrinizdi. Yeni gövdede neden sabit kameraya döndünüz?"
-- **Güçlü cevap:** "1. prototipte kamera mikro servoyla dönen bir tamburun içinde: okurken dışarı bakıyor, bitince içeri dönüp park ediyor; mahremiyeti göstermenin basit bir yolu olduğu için orada koruduk. Giyilebilir gövdeyi inceltince kendi çakışma testimiz, tamburu döndüren step motorun kabukla 33,8 mm³ çakıştığını ve 0,45 mm dışarı taştığını gösterdi. Hareketli parça arıza riski, ses ve kalınlık da getiriyordu; tamburun açılma süresini ve sesini Deney B'de ölçtük: ⟦Deney B sonucu⟧. Bu yüzden 2. kuşakta sabit kamera, parmakla hissedilen sürgülü mahremiyet kapağı ve kapağın kapalı olduğunu algılayan Hall algılayıcı kullandık."
+- **Güçlü cevap:** "1. prototipte kamera mikro servoyla ±45° dönen bir tamburun içinde; yerdeki cam parçalarını ararken farklı açılardan bakıyor, düz okumada yerinde duruyor. Ara gövdede aynı tamburu, kullanılmayan kamerayı içeri çevirsin diye de tasarladık. Gövdeyi inceltince kendi çakışma testimiz, tamburu döndüren step motorun kabukla 33,8 mm³ çakıştığını ve 0,45 mm dışarı taştığını gösterdi. Hareketli parça arıza riski, ses ve kalınlık da getiriyordu; tamburun 45° dönme süresi ve sesi: ⟦Deney B sonucu⟧. Bu yüzden 2. kuşakta sabit kamera, parmakla hissedilen sürgülü mahremiyet kapağı ve kapağın kapalı olduğunu algılayan Hall algılayıcı kullandık."
 - **Gösterilecek kanıt:** S-YİNELEME (tamburlu kasa, çakışma kesiti, 2. kuşak maketi).
 - **Asla söyleme:** "Tambur başarısız oldu." (Bu bilinçli bir yinelemedir.) / "Tambur dünyada ilk."
 
 #### D9 · Kör kullanıcı kameranın kapalı olduğunu nereden bilir? · Sahip: Ö2
 - **Soru:** "Mahremiyet kapağı nasıl çalışıyor? Görmeyen biri kameranın kapalı olduğunu nasıl anlar?"
-- **Güçlü cevap:** "Kapak kapalıyken kabartmalı bir çubuk tam kamera penceresinin üstüne geliyor; kullanıcı parmağıyla dokunup kameranın kapalı olduğunu kimseye sormadan anlıyor. Kapakta küçük bir mıknatıs var; Hall algılayıcı manyetik alanı algılıyor, böylece yazılım da kapağın durumunu biliyor. Giyilebilir gövde şimdilik CAD ve maket aşamasında, yani kapak kapalıyken okuma istenirse uyarı vermesi bir tasarım hedefi. 1. prototipte aynı işi tambur görüyor: kamera kullanılmadığında içeri dönüp park ediyor."
-- **Gösterilecek kanıt:** S-YİNELEME'deki 2. kuşak maketi (jüri kapağı kendi kaydırsın); S-PoC'de tamburun park edişi.
+- **Güçlü cevap:** "Kapak kapalıyken kabartmalı bir çubuk tam kamera penceresinin üstüne geliyor; kullanıcı parmağıyla dokunup kameranın kapalı olduğunu kimseye sormadan anlıyor. Kapakta küçük bir mıknatıs var; Hall algılayıcı manyetik alanı algılıyor, böylece yazılım da kapağın durumunu biliyor. Giyilebilir gövde şimdilik CAD ve maket aşamasında, yani kapak kapalıyken okuma istenirse uyarı vermesi bir tasarım hedefi. 1. prototipte böyle bir kapak yok; orada kamera kapaktan dışarı bakıyor, fotoğraf yalnız kullanıcı istediğinde gönderiliyor."
+- **Gösterilecek kanıt:** S-YİNELEME'deki 2. kuşak maketi (jüri kapağı kendi kaydırsın). 1. prototipte kameranın kapandığını söylemeyin: kapanmaz.
 - **Asla söyleme:** "Kamera hiçbir zaman açılmaz." / Maket aşamasındaki özelliği çalışıyor gibi anlatmak.
 
 #### D10 · Pil kaç saat gidiyor? · Sahip: Ö2
@@ -366,13 +366,13 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### D14 · Beden tarağı nasıl çalışıyor? · Sahip: Ö2
 - **Soru:** "Neden 7 beden? Görmeyen biri bedenini nasıl seçecek?"
-- **Güçlü cevap:** "Bilekliğin alt yüzü bilek sırtının kavisine uymazsa basınç bir çizgide toplanıyor. Aynı çevredeki iki bileğin biri yuvarlak, biri basık olabiliyor; bu yüzden bedeni çevreye değil sırt eğriliğine göre seçiyoruz: 2 çocuk ve 5 yetişkin, toplam 7 beden. Beden tarağı 7 kavisli plaka: plakayı bilek sırtına enine bastırıyorsunuz; ortadan basıp sallanıyorsa bir küçük, kenarları batıp ortası boşta kalıyorsa bir büyük beden, tam oturuyorsa beden o. Plakalar kabartma nokta sayısıyla, çocuk bedenleri kabartma çizgiyle tanınıyor. Modelde çocuk bileklerinde yalnız yetişkin bedenlerle 30 bileğin 15'i eşiğin altındaydı; iki çocuk bedeni eklenince 26'sı."
+- **Güçlü cevap:** "Bilekliğin alt yüzü bilek sırtının kavisine uymazsa basınç bir çizgide toplanıyor. Aynı çevredeki iki bileğin biri yuvarlak, biri basık olabiliyor; bu yüzden bedeni çevreye değil sırt eğriliğine göre seçiyoruz: 2 çocuk ve 5 yetişkin, toplam 7 beden. Beden tarağı 7 kavisli plaka: plakayı bilek sırtına enine bastırıyorsunuz; ortadan basıp sallanıyorsa bir küçük, kenarları batıp ortası boşta kalıyorsa bir büyük beden, tam oturuyorsa beden o. Plakalar kabartma nokta sayısıyla, çocuk bedenleri kabartma çizgiyle tanınıyor. Modelde çocuk bileklerinde yalnız yetişkin bedenlerle 30 bileğin 16'sı eşiğin altındaydı; iki çocuk bedeni eklenince 27'si."
 - **Gösterilecek kanıt:** S-TARAK (jüri kendi bileğinde denesin); R-H3.
 - **Asla söyleme:** "Herkese mükemmel oturur." / Model sonucunu ölçüm gibi sunmak.
 
 #### D15 · Testleriniz kullanıcı için ne değiştirdi? · Sahip: Ö1
 - **Soru:** "Yüzlerce testiniz geçmiş. Bu, kullanıcı için ne anlama geliyor?"
-- **Güçlü cevap:** "Testler kanıt değil, araç; ama kullanıcıyı koruyan hataları yakaladılar. Örneğin modelin kilogram fiyatını ürünün fiyatı sanması ölçümde yakalandı; düzeltilmeseydi kullanıcı yanlış fiyat duyacaktı. Titreşim sözlüğüne eklenen yeni bir desen eskisine karışırsa test kırılıyor. Son tam kontrolde Android 154/154, servis 105/105, yardımcı gömülü yazılım 16/16 ve bütünleşik C++ 3/3 test geçti; ama bu 'kod beklenen girdide çalışıyor' demek, 'kullanıcı başarılı' demek değil."
+- **Güçlü cevap:** "Testler kanıt değil, araç; ama kullanıcıyı koruyan hataları yakaladılar. Örneğin modelin kilogram fiyatını ürünün fiyatı sanması ölçümde yakalandı; düzeltilmeseydi kullanıcı yanlış fiyat duyacaktı. Titreşim sözlüğüne eklenen yeni bir desen eskisine karışırsa test kırılıyor. Son tam kontrolde bütün otomatik testler geçti [sayıyı provadan önce kendi çalıştırdığınız kontrolün çıktısından yazın]; ama bu 'kod beklenen girdide çalışıyor' demek, 'kullanıcı başarılı' demek değil."
 - **Gösterilecek kanıt:** R-YG.
 - **Asla söyleme:** "Testler geçti, demek ki cihaz çalışıyor."
 
@@ -386,26 +386,26 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### E1 · Cihaz yanlış doz söylerse sorumluluk kimde? ★ · Sahip: Ö3 (yedek Ö1)
 - **Soru:** "Cihaz yanlış bir doz söylerse ve kullanıcı zarar görürse sorumluluk kimde?"
-- **Güçlü cevap:** "REHBER tıbbi cihaz değil ve ilaç kararı vermiyor; yalnız kutudaki yazıyı okuyor. Yanlışın önüne geçmek için dozu asla tahmin etmiyoruz: iki okuyucu aynı değeri okumazsa cihaz susuyor. Ama riski sıfır diye değil, ölçülü sunuyoruz: hesaplamalı deneyde 67.500 yanlış model okumasından 10'u geçti; gerçek fotoğraflarda ⟦Deney A sonucu⟧. Kullanım kılavuzunda ilaç kararından önce eczacıya ya da prospektüse danışılması gerektiğini yazıyoruz; çocuk profilinde doz söylendikten sonra cihaz 'Bir büyüğüne de sor' diyor. Ürünleşirse hukuki sorumluluğun ayrıca uzmanla değerlendirilmesi gerekir."
+- **Güçlü cevap:** "REHBER ilaç kararı vermiyor; yalnız kutudaki yazıyı okuyor. Tıbbi cihaz olarak da sunmuyoruz. Yanlışın önüne geçmek için dozu asla tahmin etmiyoruz: iki okuyucu aynı değeri okumazsa cihaz susuyor. Ama riski sıfır diye değil, ölçülü sunuyoruz: hesaplamalı deneyde 67.500 yanlış model okumasından 10'u geçti; gerçek fotoğraflarda ⟦Deney A sonucu⟧. Kullanım kılavuzunda ilaç kararından önce eczacıya ya da prospektüse danışılması gerektiğini yazıyoruz; çocuk profilinde doz söylendikten sonra cihaz 'Bir büyüğüne de sor' diyor. Ürünleşirse hukuki sorumluluğun ayrıca uzmanla değerlendirilmesi gerekir."
 - **Gösterilecek kanıt:** R-H1; R-A; R-SIN.
 - **Asla söyleme:** "Sorumluluk kullanıcıda." / "Cihaz hiç yanlış söylemez."
 
 #### E2 · Bu bir tıbbi cihaz mı? · Sahip: Ö3
 - **Soru:** "İlaç bilgisi okuyorsunuz. Bu bir tıbbi cihaz değil mi? Ruhsat gerekmez mi?"
-- **Güçlü cevap:** "Hayır, tıbbi cihaz iddiamız yok: teşhis, tedavi ya da doz önerisi yapmıyor; basılı yazıyı okuyan bir erişilebilirlik aracı. Eski taslaklarda nabız ve oksijen ölçümü de vardı; tıbbi iddia gibi algılanmasın ve ölçemediğimiz bir şeyi iddia etmeyelim diye kapsamdan çıkardık. Ürünleşme aşamasında hangi düzenlemelerin geçerli olduğunu ilgili kurumla ve bir uzmanla netleştirmemiz gerekir."
-- **Gösterilecek kanıt:** Rapordaki kapsam ve sınırlılıklar.
-- **Asla söyleme:** "Tıbbi cihaz." / "Sağlığınızı izliyor."
+- **Güçlü cevap:** "Tıbbi cihaz olarak sunmuyoruz: teşhis, tedavi ya da doz önerisi yapmıyor; basılı yazıyı okuyan bir erişilebilirlik aracı. Ama 'kesinlikle değildir' de demiyoruz. Tıbbi Cihaz Yönetmeliği'nin tanımında 'sakatlığın kompanse edilmesi' de var; sınıfı üreticinin yazdığı kullanım amacına bağlı. Ürünleşirse sınıfını TİTCK'ya sorarız. Bugün elimizdeki, satılmayan bir deneme prototipi. Eski taslaklarda nabız ve oksijen ölçümü de vardı; tıbbi iddia gibi algılanmasın ve ölçemediğimiz bir şeyi iddia etmeyelim diye kapsamdan çıkardık."
+- **Gösterilecek kanıt:** Rapordaki Etik bölümü; cihazdaki "Deneme prototipidir" etiketi ve yanındaki kart. Dayanak: [Tıbbi Cihaz Yönetmeliği](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.38657.htm), m. 3 (26 Aralık'ta okundu).
+- **Asla söyleme:** "Tıbbi cihazdır." / "Tıbbi cihaz değildir, bizi bağlamaz." / "Sağlığınızı izliyor."
 
 #### E3 · Görüntüler nereye gidiyor? KVKK? ★ · Sahip: Ö1
 - **Soru:** "Kullanıcının evindeki, ilaç kutusundaki görüntüler nereye gidiyor? Yurt dışındaki bir sunucuya mı?"
-- **Güçlü cevap:** "Varsayılan okuma buluta hiçbir şey göndermiyor; görüntü kendi OCR sunucumuzda ya da telefonda okunuyor. Bulut modeline gönderim yalnız kullanıcı o istek için izin verirse oluyor. Göndermeden önce görüntüyü küçültüp piksellerden yeniden kodluyoruz; böylece EXIF içindeki konum, tarih ve cihaz bilgisi siliniyor. Görüntüleri saklamıyoruz, yüz tanıma yapmıyoruz. Bulut sağlayıcısı yurt dışında olabileceği için bu seçeneği varsayılan kapalı tuttuk; ürünleşirse KVKK'ya uygun aydınlatma metni ve açık rıza akışı gerekir."
-- **Gösterilecek kanıt:** S-EKRAN'da rıza ayarı ve EXIF'i silinmiş görüntünün bilgileri; S-ŞEMA veri akışı.
-- **Asla söyleme:** "Hiç veri işlemiyoruz." / "KVKK bizi ilgilendirmez."
+- **Güçlü cevap:** "Hayır. Görüntü bileklikten şifreli bağlantıyla kendi okuma sunucumuza gidiyor ve orada kalıyor; OCR da görsel dil modeli de o bilgisayarda çalışıyor. Hiçbir bulut modeline fotoğraf göndermiyoruz. Modele vermeden önce görüntüyü küçültüp piksellerden yeniden kodluyoruz; böylece EXIF içindeki konum, tarih ve cihaz bilgisi siliniyor. Görüntüleri saklamıyoruz. Yüz tanıma varsayılan kapalı; açıldığında yalnız açık rızasıyla kaydedilmiş kişileri tanıyor. Yüz tanıma bileklikte yok, yalnız masa düzeneğinde; yüz şablonu o dizüstünde kalıyor, fotoğraf tutulmuyor, kayıt tek tuşla siliniyor; insanlı deneylerde hiç açılmıyor. İnternete çıkabilen parçalar var: hava durumu, e-posta, takvim, kişiler, ansiklopedi araması, acil durum bildirimi ve konumdan adres bulma. Bunlar varsayılan kapalı ve fotoğraf göndermiyor. Sunucuyu bir kurum işletirse KVKK'ya uygun aydınlatma metni ve açık rıza akışı gerekir."
+- **Gösterilecek kanıt:** S-EKRAN'da internet kapalıyken yapılan okuma ve EXIF'i silinmiş görüntünün bilgileri; S-ŞEMA veri akışı.
+- **Asla söyleme:** "Hiç veri işlemiyoruz." / "KVKK bizi ilgilendirmez." / "Yüz tanıma yapmıyoruz." (Masa prototipinde isteğe bağlı olarak var.)
 
 #### E4 · Kadraja başkaları girerse? · Sahip: Ö1
 - **Soru:** "Bilekteki kamera etraftaki insanları da çekmez mi?"
-- **Güçlü cevap:** "Kamera yalnız tuşa basıldığında tek kare çekiyor; sürekli video yok. Elde tutulan nesneye yakın mesafeden bakıyor, yüz tanıma yapmıyor ve görüntüleri saklamıyoruz. Kullanılmadığında kamera fiziksel olarak kapalı: 1. prototipte tambur içeri dönüyor, giyilebilir gövdede sürgülü kapak var. Bu, çevredekilerin 'beni mi çekiyor?' kaygısına da görünür bir cevap."
-- **Gösterilecek kanıt:** S-PoC'de tamburun park edişi; S-YİNELEME'deki kapaklı maket.
+- **Güçlü cevap:** "Okuma, tuşa basınca tek kareyle yapılıyor; sürekli video kaydı yok. Kullanıcı tuş menüsünden 'canlı bakış'ı açarsa yaklaşık saniyede bir kare gidiyor, en çok 10 dakika sürüyor ve hiçbir kare saklanmıyor. Elde tutulan nesneye yakın mesafeden bakıyor ve görüntüleri saklamıyoruz. Yüz tanıma varsayılan kapalı; açık olsa bile kadraja giren, kayıtlı olmayan birine ad koymuyor, yalnız 'tanımadığım biri' diyor ve onun yüzünden hiçbir şey kaydetmiyor. 1. prototipte kamerayı örten bir parça yok; bu eksiği gördük ve giyilebilir gövdenin tasarımına elle hissedilen sürgülü bir kapak koyduk. Kapak, çevredekilerin 'beni mi çekiyor?' kaygısına da görünür bir cevap."
+- **Gösterilecek kanıt:** S-YİNELEME'deki kapaklı maket.
 - **Asla söyleme:** "Kimseyi çekmez." (Kadraja biri girebilir; önemli olan saklanmaması ve sürekli kayıt olmaması.)
 
 #### E5 · Etik izinleriniz nerede? · Sahip: Ö3
@@ -416,15 +416,21 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### E6 · Katılımcılara karşı etik davrandınız mı? · Sahip: Ö3
 - **Soru:** "Görme engelli bireyleri deneye katmak etik mi? Onlar için ne yaptınız?"
-- **Güçlü cevap:** "Katılım tamamen gönüllü; kişi istediği an, nedenini söylemeden çıkabiliyor. Ad yerine kod kullanıyoruz; ses ya da video kaydı yalnız ayrı izinle. Katılımcı verisini hiçbir yapay zekâ aracına girmiyoruz. Çalışmayı güvenli, engelsiz bir odada yapıyoruz ve sonuçları katılımcılara erişilebilir bir sesli özetle paylaşmayı planlıyoruz."
+- **Güçlü cevap:** "Katılım tamamen gönüllü; kişi istediği an, nedenini söylemeden çıkabiliyor. Ad yerine kod kullanıyoruz; ses kaydı yalnız ayrı izinle alınıyor, video çekmiyoruz. Katılımcı verisini hiçbir yapay zekâ aracına girmiyoruz. Çalışmayı güvenli, engelsiz bir odada yapıyoruz ve sonuçları katılımcılara erişilebilir bir sesli özetle paylaşmayı planlıyoruz."
 - **Gösterilecek kanıt:** R-ETİK; onam formu.
 - **Asla söyleme:** "Onlara yardım ettik." / Katılımcıları "denek" diye anmak.
 
 #### E7 · Cihaz "karşıya geçebilirsin" der mi? · Sahip: Ö1
-- **Soru:** "Bulut modeli 'yol boş, geçebilirsin' derse ne olur?"
-- **Güçlü cevap:** "Cihaz bunu söylemez. Sunucuda kurallı (deterministik) bir güvenlik süzgeci, 'geçebilirsin', 'yol boş', 'engel yok' gibi izin veren ya da yokluk bildiren cümleleri siliyor. Yerine 'Kamerada araç seçemedim ama kamera her yönü göremez' ve 'Geçmeden önce trafiği kulağınla da kontrol et' gibi cümleler koyuyor. REHBER baston ya da rehber köpeğin yerine geçmez; engel uyarısı benzetimimiz de bunu gösterdi."
+- **Soru:** "Yapay zekâ modeli 'yol boş, geçebilirsin' derse ne olur?"
+- **Güçlü cevap:** "Cihaz bunu söylemez. Sunucuda kurallı (deterministik) bir güvenlik süzgeci, 'geçebilirsin', 'yol boş', 'engel yok' gibi izin veren ya da yokluk bildiren cümleleri siliyor. Yerine 'Kamerada araç seçemedim ama kamera her yönü göremez' ve 'Geçmeden önce trafiği kulağınla da kontrol et' gibi cümleler koyuyor. REHBER baston ya da rehber köpeğin yerine geçmez; engel uyarısı benzetimimiz de bunu gösterdi. Yolda açılan kamera kırmızı ışığı görürse söylüyor; yeşili hiç söylemiyor, çünkü yanlış bir 'yeşil' insanı yola çıkarır."
 - **Gösterilecek kanıt:** S-EKRAN'da süzgeçten önceki ve sonraki cümle örneği.
 - **Asla söyleme:** "Model güvenli, böyle bir şey demez."
+
+#### E8 · Standartlara uygun mu? CE ya da IP belgesi var mı? · Sahip: Ö2 (yedek Ö3)
+- **Soru:** "Bu cihaz ilgili standartlara uygun mu? Suya dayanıklı mı, CE'si var mı?"
+- **Güçlü cevap:** "Belgesi yok ve uygun olduğunu iddia etmiyoruz. Masa başında bir denetim yaptık: çizimi ve yazılımı su, pil, dokunma sıcaklığı, telsiz ve kişisel veri kurallarıyla tek tek karşılaştırdık, uymayan yerleri de yazdık. Ama hiçbir standart deneyi yapılmadı. Bu yüzden 'IP67' ya da 'CE'li' demiyoruz. Cihaz satılmayan bir deneme prototipi; üstündeki etiket ve yanındaki kart da bunu söylüyor. Ürüne dönüşürse deneyleri yetkili bir laboratuvarda yaptırmak gerekir."
+- **Gösterilecek kanıt:** [Masa başı denetim tablosu](../verification/STANDARTLAR.md) (26 Aralık; yapay zekâ oturumu hazırladı, anlatacak öğrenci önce okumalı); cihazdaki "Deneme prototipidir" etiketi ve yanındaki kart.
+- **Asla söyleme:** "Standartlara uygun." / "IP67." / "Sertifikalı parça kullandık, cihaz da sertifikalı sayılır."
 
 ### F) Maliyet, pazar ve rakipler
 
@@ -436,14 +442,14 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### F2 · Ticari cihazla karşılaştırmak adil mi? ★ · Sahip: Ö3
 - **Soru:** "Kendi parça maliyetinizi 4.250 dolarlık ticari cihazla karşılaştırmak adil mi?"
-- **Güçlü cevap:** "Adil olmaz ve biz öyle karşılaştırmıyoruz. 4.250 $, ticari bir giyilebilir okuyucunun Temmuz 2024 satış fiyatı (Seiple vd., 2025); içinde araştırma-geliştirme, belgelendirme, garanti, destek, dağıtım, vergi ve kâr var. Bizim sayımız yalnız bir prototipin parça maliyeti. Doğru karşılaştırma için 100 adetlik üretimde birim maliyeti ayrı hesaplıyoruz ve yetenekleri de yan yana koyuyoruz; o cihaz bizim yapmadığımız yüz tanıma gibi işler de yapıyor."
+- **Güçlü cevap:** "Adil olmaz ve biz öyle karşılaştırmıyoruz. 4.250 $, ticari bir giyilebilir okuyucunun Temmuz 2024 satış fiyatı (Seiple vd., 2025); içinde araştırma-geliştirme, belgelendirme, garanti, destek, dağıtım, vergi ve kâr var. Bizim sayımız yalnız bir prototipin parça maliyeti. Doğru karşılaştırma için 100 adetlik üretimde birim maliyeti ayrı hesaplıyoruz ve yetenekleri de yan yana koyuyoruz; o cihaz bizim giyilebilir cihazda henüz yapmadığımız işleri de yapıyor; örneğin yüz tanıma bizde yalnız masa prototipinde ve isteğe bağlı."
 - **Gösterilecek kanıt:** R-MAL ("parça maliyeti" ve "satış fiyatı" ayrı etiketli); R-LİT rakip tablosu.
 - **Asla söyleme:** "X kat daha ucuzuz."
 
 #### F3 · 100 adet üretimde birim maliyet nasıl hesaplanır? · Sahip: Ö3
 - **Soru:** "100 adet üretseniz bir cihaz kaça mal olur? Nasıl hesaplarsınız?"
-- **Güçlü cevap:** "Birim maliyet, 100 adetlik parça alımının 100'e bölümüne kasa üretimi, montaj işçiliği, test ve kalite kontrol, ambalaj ve kılavuz, fire payı ve sabit giderlerin 100'e bölünmüş payı eklenerek bulunur. Sabit giderler test düzeneği, aletler, uygunluk testleri ve belgelendirme gibi kalemler. Toplu alımda bazı parçalar ucuzlar, ama prototipte hiç olmayan işçilik ve uygunluk testi eklenir; bu yüzden birim maliyet parça maliyetinden düşük çıkacak diye varsayamayız. Satış fiyatı ise bunun da üstüne garanti ve servis, dağıtım, KDV ve sürdürülebilirlik payı eklenerek bulunur. Tablomuz: ⟦100 adet birim maliyet tablosu⟧."
-- **Gösterilecek kanıt:** 100 adet maliyet tablosu (iskelet aşağıda); R-MAL.
+- **Güçlü cevap:** "Birim maliyet, 100 adetlik parça alımının 100'e bölümüne kasa üretimi, montaj işçiliği, test ve kalite kontrol, ambalaj ve kılavuz, fire payı ve sabit giderlerin 100'e bölünmüş payı eklenerek bulunur. Sabit giderler test düzeneği, aletler, uygunluk testleri ve belgelendirme gibi kalemler. Toplu alımda bazı parçalar ucuzlar, ama prototipte hiç olmayan işçilik ve uygunluk testi eklenir; bu yüzden birim maliyet parça maliyetinden düşük çıkacak diye varsayamayız. Satış fiyatı ise bunun da üstüne garanti ve servis, dağıtım, KDV ve sürdürülebilirlik payı eklenerek bulunur. 100 adet için teklif almadık, bu yüzden sayı vermiyoruz. Sabit giderin etkisini kendi hesabımızda görüyoruz: tek kartlı saat tasarımımızın tek adedi yaklaşık 39.000 TL, beşi birlikte yapılırsa saat başına yaklaşık 16.100 TL çıkıyor. İkisi de hesap; saat yapılmadı."
+- **Gösterilecek kanıt:** R-MAL; tek ve beş adet hesabı ([dayanak](../../hardware/v14-anakart/README.md#bedel): kart ve dizgi fiyatı siteden okundu, satıcı payı tahmin). 100 adetlik tablo yapılırsa o da gösterilir (iskelet aşağıda).
 - **Asla söyleme:** "100 adette maliyet yarıya iner" (hesaplamadan). / Birim maliyeti satış fiyatı gibi söylemek.
 
   Hesap iskeleti (tabloyu bu kalemlerle hazırlayın):
@@ -462,35 +468,54 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### F4 · Pazarınız kim? Ücretsiz uygulamalar varken neden alınsın? · Sahip: Ö3
 - **Soru:** "Ücretsiz telefon uygulamaları varken bu cihazı kim alır?"
-- **Güçlü cevap:** "Ücretsiz uygulamalar telefonu rahat kullanan biri için gerçekten iyi; onların yerini almak istemiyoruz. Bizim kullanıcımız elleri doluyken okumak isteyen ve kritik sayıda yanlış duymak istemeyen kişi. Cihaz telefonu tamamlıyor: telefon cepte kalıyor, internet yoksa telefon yedek okuyucu oluyor. Dağıtımı tek tek satış yerine dernekler ve belediyelerin engelli birimleri üzerinden düşünüyoruz."
+- **Güçlü cevap:** "Ücretsiz uygulamalar telefonu rahat kullanan biri için gerçekten iyi; onların yerini almak istemiyoruz. Bizim kullanıcımız elleri doluyken okumak isteyen ve kritik sayıda yanlış duymak istemeyen kişi. Cihaz telefonu tamamlıyor: telefon cepte kalıyor; sunucu yokken uygulaması açılıp yedek okuyucu olarak kullanılabiliyor. Dağıtımı tek tek satış yerine dernekler ve belediyelerin engelli birimleri üzerinden düşünüyoruz."
 - **Gösterilecek kanıt:** R-LİT rakip tablosu.
 - **Asla söyleme:** "Rakiplerin hepsi kötü." / Ölçmediğimiz rakipler hakkında doğruluk iddiası.
 
 #### F5 · Bu özgün mü? Benzeri var mı? · Sahip: Ö3
 - **Soru:** "Benzer cihazlar, patentler, önceki TÜBİTAK projeleri var. Sizin özgünlüğünüz ne?"
-- **Güçlü cevap:** "Bilekte titreşimle yön veren bir ABD patenti var (US 12,203,770 B1, yönelime göre titreşim deseni); onu atıf olarak gösteriyoruz. Farkımız Türkçe OCR, kritik sayıda çift okuyucu, kelime kutularından kadraj koçu, mahremiyet kapağı ve iki tuşlu arayüzün birlikte olması. Önceki 2204 projelerinde akıllı gözlük (OCR yok), dokunsal harita, Braille forma etiketi ve yön tarifi uygulaması gördük; hiçbiri bilekte OCR ve kritik sayı doğrulaması yapmıyor. Türkiye ve Avrupa patent veritabanı taraması: ⟦tarama sonucu⟧."
+- **Güçlü cevap:** "Bilekte titreşimle yön veren bir ABD patenti var (US 12,203,770 B1, yönelime göre titreşim deseni); onu atıf olarak gösteriyoruz. Farkımız Türkçe OCR, kritik sayıda çift okuyucu, kelime kutularından kadraj koçu, mahremiyet kapağı ve iki tuşlu arayüzün birlikte olması. Önceki 2204 projelerinde akıllı gözlük (OCR yok), dokunsal harita, Braille forma etiketi ve yön tarifi uygulaması gördük; hiçbiri bilekte OCR ve kritik sayı doğrulaması yapmıyor. Google Patents'te bir ön tarama yaptık: görme engelliler için bileklik, giyilebilir okuyucu ve birden çok yazı tanıma motorunu karşılaştıran belgeler var. Resmî bir tarama yapmadık; bu yüzden 'ilk' demiyoruz."
 - **Gösterilecek kanıt:** R-LİT (patent ve önceki projeler).
 - **Asla söyleme:** "Dünyada ilk." / "Hiç benzeri yok."
+- **Ön tarama kaydı (26 Aralık 2026, yapay zekâ oturumu).** Google Patents'te yalnız **başlıklar** okundu; site kısa sürede kapandığı için özet ve istemler okunamadı. TÜRKPATENT ve Espacenet'e bakılmadı. Bu cevabı vermeden önce Ö3 "önce okunacak" belgeleri açıp okur.
+
+  | Sorgu | Sonuç sayısı |
+  |---|:-:|
+  | `(wrist OR wristband) camera (OCR OR "text recognition") (blind OR "visually impaired") (speech OR audio)` | 314 |
+  | `"visually impaired" (watch OR wrist) camera OCR "text to speech"` | 105 |
+  | `"visually impaired" (expiration date) OCR smartphone audio medicine package` | 83 |
+  | `"plurality of OCR engines" (confidence OR voting) mismatch` | 167 |
+  | `"visually impaired" OCR (text OR document) "partially" "edge of the image" (instruct OR prompt) move camera` | 54 |
+  | `görme engelli bileklik kamera` | 6 |
+  | `görme engelli okuma cihazı kamera ses` | 11 |
+
+  **Önce okunacak:** KR20260056631A (görme engelliler için bileklik; başlığı bize en yakın olan) · US9095423B2 (gözlük kamerasında başarısız deneme bildirimi; kadraj koçuna yakın olabilir) · WO2021116760A1 (giyilebilir, seçerek yazı okuma) · US10176392B2 ve US5889897A (yazı tanıma ve hata denetimi) · TR2021019942A2 (giyilebilir görüntü algılama) · TR202101347A1 (sesli okuma cihazı) · TR2024003728A2 (akıllı gözlük).
 
 #### F6 · Bu cihaz da terk edilmez mi? · Sahip: Ö3
 - **Soru:** "Görme engelliler için yapılan birçok ürün piyasadan kalktı ya da çekmecede kaldı. Sizinki neden farklı olsun?"
-- **Güçlü cevap:** "Yardımcı cihazların %29,3'ü tamamen terk ediliyor ve bununla ilişkili etkenlerden biri kullanıcı görüşünün seçimde dikkate alınmaması (Phillips & Zhao, 1993). Bu yüzden ihtiyaç görüşmeleri ve pilotla ilerliyoruz. Ürün piyasadan kalksa bile kullanıcı cihazını kaybetmesin diye Türkiye'de stokta bulunan hazır modüller, açık tasarım ve abonelik gerektirmeyen varsayılan mod seçtik; bozulursa yerelde onarılabilir. Garanti veremeyiz, ama terk nedenlerini bilerek tasarlıyoruz."
+- **Güçlü cevap:** "Yardımcı cihazların %29,3'ü tamamen terk ediliyor ve bununla ilişkili etkenlerden biri kullanıcı görüşünün seçimde dikkate alınmaması (Phillips & Zhao, 1993). Bu yüzden ihtiyaç görüşmeleri ve pilotla ilerliyoruz. Ürün piyasadan kalksa bile kullanıcı cihazını kaybetmesin diye Türkiye'de stokta bulunan hazır modüller, açık tasarım, yerel çalışan açık modeller ve aboneliksiz bir düzen seçtik; bozulursa yerelde onarılabilir. Garanti veremeyiz, ama terk nedenlerini bilerek tasarlıyoruz."
 - **Gösterilecek kanıt:** R-LİT; EK BELGELER'deki malzeme listesi (stok durumu).
 - **Asla söyleme:** "Bizimki asla terk edilmez."
 
-#### F7 · Bulutun maliyeti ve sunucuyu kim çalıştıracak? · Sahip: Ö1
-- **Soru:** "'Abonelik yok' diyorsunuz ama bulut modeli ücretli. Sunucunuzu da kim çalıştıracak?"
-- **Güçlü cevap:** "Varsayılan okuma kendi OCR sunucumuzda, bulut ücreti yok. Bulut modeli istek başına ücretli ve kullanıcı istemedikçe çağrılmıyor; okuma başına gerçek maliyeti Deney A'daki gerçek model çağrılarının faturasından hesapladık: ⟦Deney A sonucu: okuma başına bulut maliyeti⟧. Sunucuyu kimin çalıştıracağı açık bir soru: bir dernek ya da belediye ortak sunucu işletebilir ya da OCR tamamen telefonda çalışabilir. Bunu yaygınlaştırma planında açık sorun olarak yazdık."
-- **Gösterilecek kanıt:** R-A (maliyet satırı); R-SIN.
-- **Asla söyleme:** "Hiç maliyeti yok." / "Sonsuza kadar ücretsiz."
+#### F7 · Sunucunun maliyeti ne, kim çalıştıracak? · Sahip: Ö1
+- **Soru:** "'Abonelik yok' diyorsunuz ama yapay zekâ modeli pahalı bir bilgisayar istiyor. Onu kim alacak, kim çalıştıracak?"
+- **Güçlü cevap:** "İstek başına ücret yok, çünkü model kendi bilgisayarımızda çalışıyor. Ama bedelsiz değil: model yaklaşık 6,6 GB yer tutuyor ve kullanılabilir hız için 8 GB bellekli bir ekran kartı istiyor. Bu bilgisayar 3.737,93 TL'lik cihaz maliyetine dahil değil ve bunu raporda yazdık. Ekran kartı olmadan da OCR yolu çalışıyor; o zaman kritik sayıları iki OCR okumasının uyuşması denetliyor. Bir bilgisayarı kaç kişinin paylaşabileceğini ölçmedik. Bir dernek ya da belediyenin ortak sunucu işletmesi bir seçenek; bu, yaygınlaştırmanın açık sorunu."
+- **Gösterilecek kanıt:** R-SIN (vii. madde); standda dizüstünün kendisi.
+- **Asla söyleme:** "Hiç maliyeti yok." / "Her bilgisayarda çalışır." / Ölçmediğiniz elektrik ya da kullanıcı sayısı.
+
+#### F8 · Bu cihaz saat boyutunda yapılabilir mi, kaça mal olur? · Sahip: Ö3 (yedek Ö2)
+- **Soru:** "Gösterdiğiniz prototip kalın. Günlük takılabilecek bir saat yapsanız kaça çıkar?"
+- **Güçlü cevap:** "Hazır modüllerle bir saat tasarladık; henüz yapmadık. Yaklaşık 59 × 40 mm, 14 mm kalınlıkta (kamerada 20 mm) ve suya dayanıklı olacak biçimde. Tek adet için hesabımız 10.051 TL; bütün kalemler en pahalı çıkarsa 14.968 TL. KDV, kargo, ücretli montaj, şarj istasyonu ve yüzde yirmi beklenmedik gider bunun içinde. İşçilik ve baskı için teklif almadık, onlar tahmin. Okumayı yapan bilgisayar bu tutarda yok; işlemci kartını satan mağaza da en az 100 dolarlık sepet istiyor. Su dayanımı da bir hedef, deneyini yapmadık."
+- **Gösterilecek kanıt:** EK BELGELER'deki parça ve fiyat listesi; "tasarım" etiketiyle çizim.
+- **Asla söyleme:** "15.000 TL'ye satarız." / "Saatimiz su geçirmez." / Yapılmış gibi anlatmak.
 
 ### G) Sınırlılıklar ve olumsuz sonuçlar
 
 #### G1 · "Yaklaş" ipucu neden %13,8? ★ · Sahip: Ö1
 - **Soru:** "Kadraj koçu çok küçük yazıda yalnız %13,8 doğru. Bu başarısızlık değil mi?"
-- **Güçlü cevap:** "Evet, bu en zayıf sonucumuz ve saklamadık: çok küçük yazıda doğru 'yaklaş' ipucu 600'de 83, yani %13,8 (hesaplamalı deney). Nedeni algoritmanın kendisi: koç OCR'nin bulduğu kelime kutularına bakıyor; yazı çok küçükse OCR hiç kelime bulamıyor ve koçun bakacağı kutu kalmıyor. Çözüm için iki fikrimiz var: kelime bulunmasa da metne benzeyen kenar yoğunluğunu ve satır yüksekliğini ölçmek ya da mesafe algılayıcı kullanmak. Gerçek sınırı Deney A'daki punto kartıyla ölçtük: ⟦Deney A sonucu: 10, 15 ve 20 cm'de okunan en küçük punto⟧."
+- **Güçlü cevap:** "Evet, bu en zayıf sonucumuz ve saklamadık: çok küçük yazıda doğru 'yaklaş' ipucu 600'de 83, yani %13,8 (hesaplamalı deney). Nedeni algoritmanın kendisi: koç OCR'nin bulduğu kelime kutularına bakıyor; yazı çok küçükse OCR hiç kelime bulamıyor ve koçun bakacağı kutu kalmıyor. Bu ölçümden sonra, kelime bulunmasa da yazı satırı izini görüntüde arayan bir kural ekledik: ayrı bir görülmemiş tohumda aynı karelerde 'yaklaş' %11,7'den %85,3'e çıktı (35/300 → 256/300), ama yazısız karede yanlış 'yaklaş' da 1/300'den 7/300'e yükseldi. Kural sonradan eklendiği için ana sonucu değiştirmedik, ikisini ayrı yazdık. Gerçek sınırı Deney A'daki punto kartıyla ölçtük: ⟦Deney A sonucu: 10, 15 ve 20 cm'de okunan en küçük punto⟧."
 - **Gösterilecek kanıt:** R-H2 ("yaklaş" satırı); S-PUNTO; R-A punto tablosu.
-- **Asla söyleme:** "Yaklaş ipucu da çalışıyor." / "Önemli değil."
+- **Asla söyleme:** "Yaklaş ipucu gerçek kamerada da çalışıyor." (Ölçülmedi.) / "Önemli değil."
 
 #### G2 · Engel uyarısı neden %48,9? ★ · Sahip: Ö2
 - **Soru:** "Engel uyarınız hedefin çok altında. Neden projeden çıkarmadınız, neden anlatıyorsunuz?"
@@ -518,7 +543,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### G6 · 1. prototip büyük ve ağır değil mi? · Sahip: Ö2
 - **Soru:** "Bu cihaz bileğe göre çok büyük. Bunu kim takar?"
-- **Güçlü cevap:** "Haklısınız, 1. prototip hazır modüllerle yapılmış bir kanıt cihazı; ağırlığını tasarımda yaklaşık 120 g tahmin etmiştik, tartınca ⟦Deney B sonucu: kütle⟧ çıktı ve önkol boyunca 63 mm yer kaplıyor. Amacı fikrin çalıştığını göstermek, her gün takılmak değil. Giyilebilir gövdeyi ayrıca tasarladık: CAD'de 16,8 g (bedenlere göre 16,1–17,5 g) ve önkol boyu 35 mm; konfor maketini basıp fantomda ölçtük: ⟦Deney C sonucu⟧."
+- **Güçlü cevap:** "Haklısınız, 1. prototip hazır modüllerle yapılmış bir kanıt cihazı; ağırlığını tasarımda yaklaşık 120 g tahmin etmiştik, tartınca ⟦Deney B sonucu: kütle⟧ çıktı ve önkol boyunca 63 mm yer kaplıyor. Amacı fikrin çalıştığını göstermek, her gün takılmak değil. Giyilebilir gövdeyi ayrıca tasarladık: CAD'de 16,9 g (çocuk bedenleri dahil yedi bedende 16,2–17,2 g) ve önkol boyu 35 mm; konfor maketini basıp fantomda ölçtük: ⟦Deney C sonucu⟧."
 - **Gösterilecek kanıt:** S-PoC ve S-YİNELEME'deki 2. kuşak maketi yan yana; R-B; R-H3.
 - **Asla söyleme:** "Bu son ürün." / 2. kuşak gövdeyi üretilmiş ve takılmış gibi anlatmak.
 
@@ -532,7 +557,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### H1 · Bir yıl daha olsa ne yaparsınız? · Sahip: Herkes
 - **Soru:** "Projeye bir yıl daha devam etseniz ne yaparsınız?"
-- **Güçlü cevap:** "Önce gerçek görme engelli kullanıcılarla evde, birkaç hafta süren bir kullanım çalışması; gerçek hayatta ne kadar ve nasıl kullanıldığını görmek. Teknik olarak üç iş: 'yaklaş' ipucunu düzeltmek, çevrimdışı yola ikinci bir okuyucu eklemek ve giyilebilir gövdeyi gerçekten üretip bilekte ölçmek."
+- **Güçlü cevap:** "Önce gerçek görme engelli kullanıcılarla evde, birkaç hafta süren bir kullanım çalışması; gerçek hayatta ne kadar ve nasıl kullanıldığını görmek. Teknik olarak üç iş: modelsiz yola, aynı hataları yapmayan farklı bir ikinci okuyucu eklemek, görsel dil modelini ekran kartı istemeyecek kadar küçültmek ve giyilebilir gövdeyi gerçekten üretip bilekte ölçmek."
 - **Gösterilecek kanıt:** Rapordaki Öneriler bölümü.
 - **Asla söyleme:** "Seri üretime geçeriz." (Planı olmayan büyük vaatler.)
 
@@ -550,13 +575,13 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### H4 · Neleri kapsam dışı bıraktınız? · Sahip: Ö2
 - **Soru:** "Depoda hücresel bağlantı, nabız ölçümü, navigasyon da var. Neden raporda yok?"
-- **Güçlü cevap:** "Bu fikirler üzerinde çalıştık ama ölçemediğimiz bir şeyi iddia etmemek için rapor gövdesinden çıkardık; 'Öneriler' bölümünde gelecek iş olarak duruyorlar. Bir şeyi ölçülmüş biçimde iyi yapmayı, on şeyi yarım yapmaya tercih ettik."
-- **Gösterilecek kanıt:** Rapordaki Öneriler bölümü.
+- **Güçlü cevap:** "Bu fikirler üzerinde çalıştık ama ölçemediğimiz bir şeyi iddia etmemek için rapordan çıkardık. Bir şeyi ölçülmüş biçimde iyi yapmayı, on şeyi yarım yapmaya tercih ettik."
+- **Gösterilecek kanıt:** Proje günlüğü.
 - **Asla söyleme:** "Onlar da çalışıyor." (Ölçülmedi.)
 
 #### H5 · Patent ya da ticarileşme düşünüyor musunuz? · Sahip: Ö3
 - **Soru:** "Patent başvurusu yapacak mısınız? Ticarileştirmeyi düşünüyor musunuz?"
-- **Güçlü cevap:** "Henüz başvuru yapmadık; önce Türkiye ve Avrupa patent veritabanlarında tarama yapmamız gerekiyor: ⟦tarama sonucu⟧. Açık tasarımla yaygınlaştırmak ile patentle korumak arasında bir seçim var; [ekibin kararı ve gerekçesi]."
+- **Güçlü cevap:** "Henüz başvuru yapmadık; yalnız bir ön tarama yaptık (F5). Önce Türkiye ve Avrupa patent veritabanlarında resmî tarama gerekiyor. Açık tasarımla yaygınlaştırmak ile patentle korumak arasında bir seçim var; [ekibin kararı ve gerekçesi]."
 - **Gösterilecek kanıt:** R-LİT patent tablosu.
 - **Asla söyleme:** "Patentimiz var." / "Patent aldık sayılır."
 
@@ -582,7 +607,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### I4 · "Telefonu bir kayışla bileğe bağlasanız?" · Sahip: Ö2
 - **Soru:** "Telefonu bir kayışla bileğe bağlasanız aynı şey olmaz mı? Neden yeni cihaz?"
-- **Güçlü cevap:** "Bu iyi bir alternatif; karar matrisimizde telefon, gözlük ve bileklik seçeneklerini karşılaştırdık. Telefon bilekte ağır ve büyük kalıyor, kamerası bilek için tasarlanmadığından nesneye yakın açıda tutmak zor, düşme ve kırılma riski var; 2. kuşak gövdemiz CAD'de 16,8 g. Yine de ölçmeden 'daha iyi' demeyelim: Deney D'deki telefon koşulu bu soruya kısmen cevap veriyor: ⟦Deney D sonucu⟧."
+- **Güçlü cevap:** "Bu iyi bir alternatif; karar matrisimizde telefon, gözlük ve bileklik seçeneklerini karşılaştırdık. Telefon bilekte ağır ve büyük kalıyor, kamerası bilek için tasarlanmadığından nesneye yakın açıda tutmak zor, düşme ve kırılma riski var; 2. kuşak gövdemiz CAD'de 16,9 g. Yine de ölçmeden 'daha iyi' demeyelim: Deney D'deki telefon koşulu bu soruya kısmen cevap veriyor: ⟦Deney D sonucu⟧."
 - **Gösterilecek kanıt:** R-YÖN karar matrisi; R-D.
 - **Asla söyleme:** "Telefon kötü bir fikir."
 
@@ -599,8 +624,8 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 - **Asla söyleme:** "Öyle güzel bir sayı olduğu için." / Gerekçeyi sonradan uydurmak.
 
 #### I7 · "Model zaten çok iyi, iki okuyucu gereksiz" · Sahip: Ö1
-- **Soru:** "Bulut yapay zekâ modelleri artık çok iyi okuyor. İkinci okuyucu gereksiz değil mi?"
-- **Güçlü cevap:** "Modeller bağlamı anlamada çok iyi, bu yüzden kullanıyoruz. Ama görme engelli kullanıcılarla iki hafta süren bir günlük çalışmasında modelin takip yanıtlarının %22,2'si (122/549) yanlış bilgi içeriyordu; metin okuma yanıtlarının %34,6'sında halüsinasyon vardı ve örnekler arasında 100 mg yerine 200 mg gibi doz hatası da vardı (Gonzalez Penuela vd., 2026). Başka bir çalışma da büyük modellerin anlamı olmayan rakam-harf dizilerinde zayıf olduğunu gösteriyor (Liu vd., 2024); doz, SKT ve lot numarası tam da böyle diziler. Bu yüzden modeli atmıyoruz, sayılarını ikinci bir okuyucuyla denetliyoruz."
+- **Soru:** "Yapay zekâ modelleri artık çok iyi okuyor. İkinci okuyucu gereksiz değil mi?"
+- **Güçlü cevap:** "Modeller bağlamı anlamada çok iyi, bu yüzden kullanıyoruz. Ama görme engelli kullanıcılarla iki hafta süren bir günlük çalışmasında modelin takip yanıtlarının %22,2'si (122/549) yanlış bilgi içeriyordu; metin okuma yanıtlarının %34,6'sında halüsinasyon vardı ve örnekler arasında 100 mg ile 200 mg'ın karışması gibi doz hatası da vardı (Gonzalez Penuela vd., 2026). Başka bir çalışma da büyük modellerin anlamı olmayan rakam-harf dizilerinde zayıf olduğunu gösteriyor (Liu vd., 2024); doz, SKT ve lot numarası tam da böyle diziler. Bu yüzden modeli atmıyoruz, sayılarını ikinci bir okuyucuyla denetliyoruz. O çalışmadaki uygulama bizim modelimiz değil; bizim yerel modelimizin gerçek fotoğraftaki hata oranı: ⟦Deney A sonucu: yalnız model⟧."
 - **Gösterilecek kanıt:** R-LİT.
 - **Asla söyleme:** "Yapay zekâ güvenilmez." (Biz onu kullanıyoruz; sorun kritik sayılarda.)
 
@@ -624,7 +649,7 @@ Güncelleme: 6 Aralık 2026. Bu belgedeki sayılar raporla aynı tek sayı kayna
 
 #### I11 · "Projenizin en zayıf yanı ne?" ★ · Sahip: Herkes
 - **Soru:** "Sizce projenizin en zayıf yanı ne?"
-- **Güçlü cevap:** "Gerçek görme engelli kullanıcılarla uzun süreli, gerçek hayatta kullanım verimiz yok; Deney D kısa bir pilot. İkincisi 'yaklaş' ipucunun %13,8'de kalması. Üçüncüsü çevrimdışı yolda ikinci okuyucunun olmaması. Bunları sınırlılıklarda yazdık ve gelecek planımız bunlar üzerine."
+- **Güçlü cevap:** "Gerçek görme engelli kullanıcılarla uzun süreli, gerçek hayatta kullanım verimiz yok; Deney D kısa bir pilot. İkincisi, model kullanılmayan yolda iki okumanın aynı OCR motorundan gelmesi; ikisi aynı yanlışı okuyunca yakalayamıyoruz (altı hesaplamalı ölçümde beş yanlış sayı böyle geçti). Üçüncüsü, görsel dil modelinin ekran kartlı bir bilgisayara bağlı olması. Bunları sınırlılıklarda yazdık ve gelecek planımız bunlar üzerine." [Prototip toplanmadıysa ilk söyleyeceğiniz zayıflık budur.]
 - **Gösterilecek kanıt:** R-SIN.
 - **Asla söyleme:** "Zayıf yanı yok." / Zayıflığı övgüye çevirmek ("En zayıf yanımız fazla çalışmamız").
 
@@ -648,11 +673,11 @@ Her terimi **tek cümleyle**, kendi sözünüzle açıklayabilmelisiniz. Jüri b
 
 | Terim | Bir cümlede | Projede nerede |
 |---|---|---|
-| OCR (optik karakter tanıma) | Görüntüdeki basılı yazıyı bilgisayarın işleyebileceği metne çeviren yazılım. | Çift okuyucunun ikinci okuyucusu; çevrimdışı yolun tek okuyucusu. |
+| OCR (optik karakter tanıma) | Görüntüdeki basılı yazıyı bilgisayarın işleyebileceği metne çeviren yazılım. | Çift okuyucunun ikinci okuyucusu; düz okumada kareyi iki ayrı ayarla okuyan motor. |
 | Açık kaynak OCR motoru (Tesseract) | Kodu herkese açık, ücretsiz bir OCR programı; dil verisi yükleyince Türkçe de okur. | Kendi sunucumuzda Türkçe + İngilizce dil verisiyle; kelime kutularını da verir. |
-| Görsel dil modeli | Görüntüyü ve soruyu birlikte alıp doğal dilde cevap üreten büyük yapay zekâ modeli. | Bulutta, yalnız istek başına rızayla; birinci okuyucu. |
-| Halüsinasyon | Modelin görüntüde olmayan bir bilgiyi kendinden emin biçimde söylemesi. | Çift okuyucunun var olma nedeni (ör. 100 mg yerine 200 mg). |
-| Çift okuyucu ve ortak hata | Kritik sayıyı iki bağımsız okuyucu aynı değeri okumadıkça söylememe kuralı; ortak hata, iki okuyucunun aynı yanlışı yapması. | H1; geçen 10 hatanın tamamı ortak hata ve yalnız 4 etiket alanından geldi: üç etikette iki okuyucu aynı rakamı aynı biçimde karıştırdı (6 sızma), bir etikette ikisi de birim fiyatı fiyat sandı (4 sızma). |
+| Görsel dil modeli | Görüntüyü ve soruyu birlikte alıp doğal dilde cevap üreten büyük yapay zekâ modeli. | Gemma 4 E4B; kendi bilgisayarımızda (Ollama ile) çalışır; birinci okuyucu. |
+| Halüsinasyon | Modelin görüntüde olmayan bir bilgiyi kendinden emin biçimde söylemesi. | Çift okuyucunun var olma nedeni (ör. 100 mg ile 200 mg'ın karıştırılması). |
+| Çift okuyucu ve ortak hata | Kritik sayıyı iki ayrı okuyucu aynı değeri okumadıkça söylememe kuralı; ortak hata, iki okuyucunun aynı yanlışı yapması. | H1; geçen 10 hatanın tamamı ortak hata ve yalnız 4 etiket alanından geldi: üç etikette iki okuyucu aynı rakamı aynı biçimde karıştırdı (6 sızma), bir etikette ikisi de birim fiyatı fiyat sandı (4 sızma). |
 | Kelime kutusu ve güven puanı | OCR'nin her kelime için verdiği dikdörtgen konum ve okumadan ne kadar emin olduğunu gösteren sayı. | Kadraj koçunun girdisi. |
 | Takton | Anlamı olan kısa titreşim deseni; titreşimle yazılmış bir "kelime". | Titreşim sözlüğü. |
 | ERM / LRA | ERM: mili üzerinde dengesiz ağırlık döndüren titreşim motoru; LRA: yay üzerindeki kütleyi rezonansta titreştiren, daha hızlı başlayıp duran titreşim parçası. | 1. prototipte ERM; giyilebilir gövdede LRA planı. |
@@ -674,8 +699,8 @@ Her terimi **tek cümleyle**, kendi sözünüzle açıklayabilmelisiniz. Jüri b
 | Hesaplamalı deney / sentetik veri | Gerçek yazılımın, bilgisayarda üretilmiş ve doğru cevabı bilinen verilerle sınanması. | H1 ve H2. |
 | Tohum | Rastgele üreticinin başlangıç sayısı; aynı tohum aynı veriyi üretir, deney tekrarlanabilir olur. | Geliştirme 1 ve 3–5; test 6–8 ve 12–13. |
 | Kontrol değişkeni | Sonucu etkileyebileceği için deney boyunca sabit tutulan koşul. | Deney A: kamera, mesafe, sunucu, model sürümü. |
-| EXIF | Fotoğraf dosyasına gömülen konum, tarih ve cihaz bilgisi. | Buluta göndermeden önce silinir. |
-| KVKK ve açık rıza | 6698 sayılı Kişisel Verilerin Korunması Kanunu; açık rıza, belirli bir konuda bilgilendirilerek özgür iradeyle verilen izin. | Bulut isteğinde istek başına rıza; katılımcı verileri. |
+| EXIF | Fotoğraf dosyasına gömülen konum, tarih ve cihaz bilgisi. | Sunucuda, görüntü modele verilmeden önce silinir. |
+| KVKK ve açık rıza | 6698 sayılı Kişisel Verilerin Korunması Kanunu; açık rıza, belirli bir konuda bilgilendirilerek özgür iradeyle verilen izin. | İnsanlı deneylerde katılımcı verileri; yüz kaydı (isteğe bağlı). |
 | PETG | Dayanıklı, kolay basılan ve PLA'ya göre ısıya daha dayanıklı bir 3B baskı plastiği. | 1. prototip kasası (dilimleyici tahmini 52,55 g). |
 | STL | 3B modelin yüzeyini üçgenlerle tanımlayan dosya biçimi; basılabilmesi için kapalı (manifold) olmalı. | 1. prototipte 12 kapalı STL. |
 | Dilimleme | 3B modeli yazıcının katman katman izleyeceği yollara çeviren işlem; süre ve malzeme tahmini de verir. | Tek tabla için 6 sa 29 dk tahmini. |
@@ -698,7 +723,7 @@ Jüri soruyu kime sorarsa o başlar. Bu tablo, **kimin birincil sahip olduğunu*
 
 | Rol | Alt sistemler | Birincil olduğu sorular | Yedek | Anlayarak okunacak kaynaklar (ezber değil) |
 |---|---|---|---|---|
-| **Ö1 — Okuma ve güvenlik** | OCR sunucusu, çift okuyucu, kadraj koçu, rıza ve EXIF silme, güvenlik süzgeci, Deney A'nın yürütülmesi | C2–C5, C14, D1–D5, D13, D15, E3, E4, E7, F7, G1, G4, G5, H3, I1, I6, I7 | Ö3 | `services/ocr/scene.py` (`verify_critical_values`, `_unverified_note`, `filter_unsafe_speech`), `services/ocr/app.py` (`analyze_framing`), `scripts/tests/benchmark_dual_reader.py`, `scripts/tests/benchmark_framing.py` |
+| **Ö1 — Okuma ve güvenlik** | OCR sunucusu, çift okuyucu, kadraj koçu, yerel modeller ve EXIF silme, güvenlik süzgeci, Deney A'nın yürütülmesi | C2–C5, C14, D1–D5, D13, D15, E3, E4, E7, F7, G1, G4, G5, H3, I1, I6, I7 | Ö3 | `services/ocr/scene.py` (`verify_critical_values`, `_unverified_note`, `filter_unsafe_speech`), `services/ocr/app.py` (`analyze_framing`), `scripts/tests/benchmark_dual_reader.py`, `scripts/tests/benchmark_framing.py` |
 | **Ö2 — Donanım, mekanik, titreşim** | 1. prototip montajı ve güç yolu, tuşlar, tambur, 2. kuşak gövde, beden tarağı, konfor modeli ve maketi, titreşim sözlüğü, engel algılayıcı, Deney B ve C | A5, C13, D6–D12, D14, D16, G2, G6, H4, I4 | Ö1 | `firmware/poc/README.md`, `firmware/haptics/TactonPerception.h`, `firmware/haptics/TactonHaptic.h`, `mechanical/v82-poc-dilimlenmis/README.md`, `mechanical/v84-hissedilmez/README.md`, `mechanical/v84-hissedilmez/beden_taragi84.scad`, `scripts/mechanical/wear_comfort_check.py` |
 | **Ö3 — Kullanıcı, yöntem, etik, maliyet** | İhtiyaç analizi, deney tasarımı ve istatistik, Deney D ve E, izinler ve KVKK, literatür, maliyet ve rakipler | A6, A8, B1–B6, C1, C6–C12, E1, E2, E5, E6, F1–F6, G3, G7, H2, H5, I2, I5, I8, I13 | Ö2 | `docs/tubitak-2204a/` (rapor, deney protokolleri, etik formlar), `docs/competition/RAKIP_ANALIZI.md`, `hardware/v10/research/v74-poc-malzeme/README.md` |
 | **Herkes** | Sahiplik ve genel | A1–A4, A7, A9, H1, I3, I9–I12 | — | A1, A2 ve A4'ü her öğrenci **kendi** cümleleriyle ve **kendi** örneğiyle yazar. |
@@ -782,7 +807,7 @@ Her öğrenci kendi alanından üç açıklamayı slaytsız, kâğıda çizerek 
 - [ ] Bütün yer tutucular dolduruldu ya da "henüz yapmadık" cümlesine çevrildi.
 - [ ] S-PoC çalışıyor; yedek güç bankası şarjlı; Li-Po yanmaz torbada.
 - [ ] S-SEPET'te yalnız boş kutular var; Braille'li kutu ve zor kutu yerinde.
-- [ ] S-EKRAN çevrimdışı da çalışıyor; Wi-Fi kapatma demosu denendi.
+- [ ] S-EKRAN internetsiz çalışıyor (dizüstü prizde, model önceden yüklü); internet kesme demosu ve telefon uygulamasıyla sunucusuz okuma denendi.
 - [ ] S-YİNELEME, S-TARAK, S-MAKET, S-RİTİM, S-PUNTO standda.
 - [ ] S-VİDEO dizüstüde ve bir yedek bellekte.
 - [ ] Rapor ve EK BELGELER'in basılı kopyası açılmaya hazır (I12 için).
@@ -797,11 +822,11 @@ Bu belgede adı geçen ama henüz hazır olmayabilecek kanıtlar. (6 Aralık gü
 | Eksik | İlgili sorular | Sorumlu |
 |---|---|---|
 | Deney A, B, C sonuçları (yer tutucular) | C1, C3, C4, C7, C8, D8, D10–D13, D16, G1, G3, G6, G7, I1, I2 | Ö1, Ö2 |
-| Deney D, E ve görüşme sonuçları ya da "yapılmadı" cümlesi | B3, B4, C10–C12, D6, G5, I4, I5, I13 | Ö3 |
-| 100 adet birim maliyet tablosu (F3'teki iskelet) | F2, F3 | Ö3 |
+| Deney D, E ve görüşme sonuçları ya da "yapılmadı" cümlesi | A6, B3, B4, C10–C12, D6, G5, I4, I5, I13 | Ö3 |
+| 100 adet birim maliyet tablosu (F3'teki iskelet; teklif ister). Olmazsa F3'teki tek ve beş adet hesabı yeter | F2, F3 | Ö3 |
 | Gerçek sipariş ve fatura toplamı | F1 | Ö3 |
-| Okuma başına gerçek bulut maliyeti (Deney A faturasından) | F7 | Ö1 |
-| Türkiye ve Avrupa patent veritabanı taraması | F5, H5 | Ö3 |
+| Sunucu bilgisayarının özellikleri ve bir okumanın süresi (Deney A süre sütunundan) | F7 | Ö1 |
+| Patent: F5'teki "önce okunacak" 8 belge okunur; aynı sorgular TÜRKPATENT ve Espacenet'te yinelenir | F5, H5 | Ö3 |
 | Deney protokolünün tarihli hâli | A8 | Ö3 |
 | Bölge Koordinatörlüğünün Li-Po cevabı | D11 | Ö2 |
 | İzin belgesi (tarih ve sayı) | B3, E5 | Ö3 |

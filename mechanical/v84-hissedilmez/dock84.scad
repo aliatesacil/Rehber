@@ -3,7 +3,7 @@
 // Bileklik kayışı kapalıyken, bileğe takar gibi beşiğin kısa koluna geçirilir. Kolun üstü bileklik alt yüzünün
 // eğrisiyle aynıdır (R 44 mm, 0,2 mm boşluk): gövde X'te kendiliğinden ortalanır. Kol ucundan omuza kadar
 // itilince proksimal uç omuza dayanır (Y hizası); iki N52 mıknatıs gövdedeki pasif çelik diskleri çeker ve
-// simetrik 3 pin (GND / +5V / GND) yuvalara basar — ters takma yoktur. Kayış halkası kolun altından geçer.
+// simetrik 3 pin (GND / +5V / GND) gömülü düz pedlere basar — ters takma yoktur. Kayış halkası kolun altından geçer.
 // Kol, bedene göre ölçeklenir: 3XS/XXS çocuk kayış halkaları (115 mm) bile tek elle rahatça geçer
 // (kesit çevresi 3XS ≈103 mm, XXS ≈107 mm, yetişkin ≈120-128 mm). Kolun serbest ucunda görmeden
 // tek elle geçirmeyi kolaylaştıran yuvarlatılmış kılavuz konisi vardır.
@@ -24,7 +24,7 @@ ARM_LEAD = 6.5;                                                  // serbest uçt
 SHOULDER_Y = -1.0;                                               // bilekliğin proksimal ucunun dayandığı yüz
 BASE_Z = -46.0;                                                  // taban üst yüzü (kayış halkası için kol altında >= 14 mm)
 MAG_D = 4.6; MAG_H = 3.1; MAG_SKIN = 0.6;
-PIN_D = 1.6; PIN_PROUD_C = 0.15;                                 // sıkışmış pin çıkıntısı (dinlenmede 0,6 mm)
+PIN_D = 1.6; PIN_PROUD_C = 0.2;                                  // sıkışmış pin çıkıntısı: ucu düz pede değer (dinlenmede 0,6 mm)
 
 function arm_top_z(x) = sqrt(ARM_R * ARM_R - x * x) - R_I;
 

@@ -1,0 +1,1149 @@
+{
+ "okuma_tarihi": "2026-12-25",
+ "okuma_saati": "09:27–09:29 (yerel saat); tarayıcı karşılaştırması 09:37–09:45. İlk okuma 01:51–01:58.",
+ "denetim": {
+  "tarih": "2026-12-25",
+  "saat": "09:27–09:57 (yerel saat)",
+  "yontem": "Bütün satır ve yedeklerin JLC ve LCSC sayfaları yeniden indirildi. Bacak, gerilim, kılıf, ped ve yön, üreticinin tablo ve çizimlerinden yeniden okundu; kartın 25.12.2026 02:37'lik şemasıyla (design.json) ve 02:43'lük aday kartla karşılaştırıldı.",
+  "sonuc": "17 satır: 6 doğrulandı, 11 düzeltildi. 15 yedek kaydı: 10 doğrulandı, 5 düzeltildi. Yanlış kod, yanlış gerilim, yanlış kılıf, ters bacak, ters diyot ya da sıfır stok bulunmadı. Yanlışlar yedeklerin şartlarında ve notlardaydı.",
+  "devreyi_etkileyenler": [
+   "Mikrofonun yedeği (MP34DT05TR-A) şimdiki karta takılmaz: altındaki metal halka mikrofon yollarının üstüne gelir. Eski dosya \"toprak pedini halka çiz\" diyordu, yanlıştı.",
+   "Kamera konnektörü: kameranın n. ucu konnektörün kendi 25−n. ucuna gelir. Kart doğru; hazır ayak iziyle değiştirilirse beslemeler ters gider.",
+   "RT9013 yedekleri yük altında çok düşüyor: 15GB OV5640 ile, 28GB OV5640 ve odak motoruyla kullanılmaz.",
+   "BMI270 yedeği pedlere oturur ama yazılım değişmeden çalışmaz (adres, eksen, açılış yüklemesi).",
+   "ME6211C28 için \"en az 450 mA\" yanlıştı; 450 mA tipik değer."
+  ],
+  "kart_karsilastirma": "Karttaki 12 parçanın kodu ve adı bu dosyayla aynı. Kartta olmayan 5 satır: BQ24074, MP34DT05TR-A ve F0502 (yedek), AO3400A ve BSS84 (artık gerekmiyor).",
+  "kapsam_disi": "GPS alıcısı ve nabız ölçer bu dosyada yok; ayrı işte araştırılıyor.",
+  "uyari": "bom/betik/yaz_entegre.py yeniden çalıştırılırsa bu düzeltmeler silinir.",
+  "olculmedi": "Yalnız belge okundu ve hesap yapıldı; parça alınmadı, kartta denenmedi.",
+  "kanit": "/tmp/claude-1000/s/308307728502/scratchpad/v14/bom/denetim_entegre/tur2"
+ },
+ "aciklama": {
+  "stok_ve_fiyat": "\"stok\", \"fiyat_1\" ve \"fiyat_10\" JLCPCB parça sayfasından; dizgi orada yapılacak. Fiyat USD, parça başı, kargo ve vergi yok. Sayılar sayfanın içindeki veriden okundu; beş sayfa tarayıcıda da açıldı: fiyatlar aynı, üçünde stok birkaç adet oynamıştı (C2913202, C7420340, C2688664), ikisi aynı (C53099, C2836813). LCSC değerleri \"lcsc_\" ile başlayan alanlarda.",
+  "siparis_edilebilir": "JLC'nin \"Available Order Qty\" sayısı. Stoktan küçük olabilir; hemen alınabilecek adet budur.",
+  "eski_not": "/tmp/claude-1000/s/308307728502/scratchpad/v14/parca/parca-secimi.json",
+  "dogru_mu": "true: bu kodun sayfasında aynı parça adı yazıyor (JLC'de; satılıyorsa LCSC'de de).",
+  "stok_sonucu": "17 satırın hiçbirinde stok ya da sipariş edilebilir adet 100'ün altında değil. En azı MP34DT05TR-A: 643 stok, 610 sipariş edilebilir. İlk okumadan 7,5 saat sonra en çok azalanlar: ME6211C28M5G-N (%23), MAX98357AETE+T (%21), TPS3422EGDRYR (%10). Sipariş günü yeniden bakılmalı.",
+  "dizgi": "Dört parça yalnız Standard dizgide takılıyor (JLC sayfasında \"Standard Only\"): ESP32-S3, LSM6DS3TR-C, MSM261DHP006, MP34DT05TR-A. Yedeklerden N8R8 ve BMI270 de öyle. Kartta biri varsa sipariş Standard olur.",
+  "msl": "Bu listede en yüksek değer 3 (ESP32-S3, LSM6DS3TR-C, MP34DT05TR-A). JLC parça sayfası fırınlamayı genelde MSL 5 ve üstü için istiyor. Ama MSL 3 parça paketi açıldıktan sonra 7 gün içinde lehimlenmeli, geçerse kurutulmalı: https://jlcpcb.com/help/article/moisture-sensitivity-level-msl-for-electronic-parts",
+  "standard_dizgi": {
+   "kurulum_usd_tek_yuz": 25.56,
+   "lehim_sablonu_usd": 8.21,
+   "besleyici_usd_parca_cesidi_basina": 1.53,
+   "en_kucuk_kart_ya_da_panel_mm": "70×70",
+   "not": "Besleyici ücreti Basic ve Extended için aynı. Küçük kart panele konmalı; kenar rayı ve hizalama işareti gerekli. Kalıp (fixture) ücretinin koşulu fiyat sayfasında yazmıyor. JLC'nin kalıp yazısı, parçası kenardan taşan, çok ince ya da iki yüzü dolu kartlarda gerekir diyor; v14'te ESP32 anteni ≈6 mm taşıyor, bu yüzden çıkabilir. Kesin tutar teklifte görünür.",
+   "panelde_ek_tasarim_basina_usd": 25.56,
+   "kalip_usd_1_29_adet": 16.42,
+   "en_az_kart": 2,
+   "kaynak": [
+    "https://jlcpcb.com/help/article/pcb-assembly-price",
+    "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+    "https://jlcpcb.com/help/article/pcb-assembly-fixtures"
+   ],
+   "denetim": "duzeltildi: kalıp ücreti, panelde ek tasarım ücreti, en az 2 kart, ray ve hizalama işareti eksikti. Yazılı ücretler 25.12.2026 09:40'ta sayfayla aynı."
+  },
+  "xray": {
+   "sayfada_gerekli_yazan": [
+    "ESP32-S3-WROOM-1-N16R8",
+    "LSM6DS3TR-C",
+    "MSM261DHP006",
+    "BMI270 (yedek)"
+   ],
+   "uyari": "\"Sayfada yazmıyor\", \"gerekmez\" demek değil: aynı gövdeli N8R8'de de yazmıyor. JLC, lehimi görünmeyen kılıflarda (BGA, QFN, LGA gibi) X-ray istiyor ve kendisi ekliyor. Kesin adet teklifte görünür; teklif alınmadı.",
+   "ucret_usd": {
+    "1-10 adet": 1.64,
+    "11-50 adet": 0.82
+   },
+   "kaynak": [
+    "https://jlcpcb.com/help/article/pcb-assembly-price",
+    "https://jlcpcb.com/capabilities/pcb-assembly-capabilities"
+   ],
+   "denetim": "duzeltildi: listeye BMI270 eklendi. Ücretler ve kural sayfayla aynı."
+  },
+  "yikama": {
+   "not": "JLC kartı kendiliğinden yıkamıyor (yıkamasız lehim pastası).",
+   "kaynak": "https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service",
+   "denetim": "dogrulandi"
+  },
+  "jlc_en_az_ve_fire": "Sayfa verisindeki leastPatchNumber ve lossNumber; anlamları yorumdur. Parçayı kitaplığa 1 adet almak serbest, ama dizgide JLC küçük parçalarda en az adedin bedelini alır, artanı vermez: https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2 (madde 4). 0 = sayfa verisinde alt sınır yok.",
+  "kartta": "Parçanın 25.12.2026 02:37 tarihli kart şemasındaki (hardware/v14-anakart/kicad/design.json) yeri; \"yok\": o kartta kullanılmıyor.",
+  "kamera_sinirlari": {
+   "cekirdek_V": "1,425–1,575 (OV3660 ve OV5640)",
+   "analog_V": "2,6–3,0 (OV3660 ve OV5640)",
+   "akim_mA": "OV3660 tipik: çekirdek 64, analog 28, giriş/çıkış 6. OV5640 en çok: çekirdek 125, analog 40, giriş/çıkış 12; odak motoru sürücüsü en çok 100.",
+   "hat_2V8_toplam_mA": "OV3660 ≈98; OV5640 ≈177; OV5640 ve odak motoru ≈277 (1,5 V regülatörü de bu hattan beslenir; toplama, ölçüm değil).",
+   "kaynak": [
+    "OV5640 v2.1 çizelge 8-3 (PDF s.162) ve s.33: https://www.jcxcamera.com/uploads/47368/files/Esp32cam-OV5640.pdf?rnd=954",
+    "OV3660 v1.3 çizelge 8-3 (PDF s.154): https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf"
+   ]
+  },
+  "uretim_durumu": "Üreticinin kendi ürün sayfasındaki durum. \"okunmadi\": bakılmadı ya da bulunamadı; \"üretimde\" demek değil.",
+  "denetim": "Satırlardaki ve yedeklerdeki \"denetim\" alanı: dogrulandi = kaynak yeniden açıldı ve aynı; duzeltildi = yazılan neden; dogrulanamadi = okunamadı. Stok ve fiyatlar bütün satırlarda yenilendi; yalnız bu değişikliğe \"duzeltildi\" denmedi."
+ },
+ "parcalar": [
+  {
+   "parca": "ESP32-S3-WROOM-1-N16R8",
+   "lcsc": "C2913202",
+   "dogru_mu": true,
+   "stok": 12902,
+   "fiyat_1": 5.4392,
+   "fiyat_10": 4.7724,
+   "dizgi": "Standard Only",
+   "msl": "3",
+   "xray": "gerekli (sayfada \"Required\")",
+   "kaynak": "https://jlcpcb.com/partdetail/C2913202",
+   "not": "16 MB flash, 8 MB PSRAM. Yalnız Standard dizgi. IO35, IO36 ve IO37 kullanılamaz: PSRAM'e bağlı (s.12); kartta boş, doğru. En çok 65 °C ortam (s.3). N16R2 (C2913205) yedek sayılmadı: stok 1225 görünüyor ama sipariş edilebilir adet 0, yalnız ön sipariş alıyor.",
+   "yedek": [
+    {
+     "parca": "ESP32-S3-WROOM-1-N8R8",
+     "lcsc": "C2913201",
+     "stok": 8599,
+     "siparis_edilebilir": 5120,
+     "fiyat_1": 5.1009,
+     "fiyat_10": 4.4439,
+     "dizgi": "Standard Only",
+     "ayni_lehim_yeri": true,
+     "sart": "Aynı gövde ve pedler, flash 8 MB. Depoda 8 MB bölüm tablosu var: firmware/esp32/RehberPoc/partitions_8mb.csv.",
+     "kaynak": "https://jlcpcb.com/partdetail/C2913201",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+    }
+   ],
+   "uretici": "Espressif Systems",
+   "kilif": "SMD,25.5x18mm",
+   "siparis_edilebilir": 7324,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası; Espressif veri sayfası v1.8 s.47",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C2913202.html",
+   "lcsc_stok": 5053,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 5.4654
+    },
+    {
+     "adet": 10,
+     "usd": 4.7954
+    },
+    {
+     "adet": 30,
+     "usd": 4.2715
+    }
+   ],
+   "veri_sayfasi": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U1",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: veri sayfası bağlantısı LCSC'nin Çince v1.3 kopyasına gidiyordu, Espressif'in v1.8 belgesi kondu. IO35–37 ve 65 °C sınırı yazmıyordu, eklendi. Kod, kılıf ve bellek doğru."
+  },
+  {
+   "parca": "BQ24075RGTR",
+   "lcsc": "C15464",
+   "dogru_mu": true,
+   "stok": 17867,
+   "fiyat_1": 1.0183,
+   "fiyat_10": 0.8172,
+   "dizgi": "Economic and Standard",
+   "msl": "2",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C15464",
+   "not": "15. bacak (SYSOFF) GND'ye çekilmeli. Boş kalırsa pil sistemden ayrılır.",
+   "yedek": [
+    {
+     "parca": "BQ24074RGTR",
+     "lcsc": "C54313",
+     "stok": 3307,
+     "siparis_edilebilir": 3086,
+     "fiyat_1": 2.1639,
+     "fiyat_10": 1.8861,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Bacaklarda tek fark 15. bacak; OUT 4,4 V, giriş kesmesi 10,5 V. İki parçaya da uyan bağlantı: GND'ye ≈3,0 kΩ, 0 Ω değil; şarjda EN1 ile EN2 farklı olmalı. Kartta ikisi de var (gerekçe BQ24074 satırında).",
+     "kaynak": "https://jlcpcb.com/partdetail/C54313",
+     "denetim": "duzeltildi: direncin %10 vermesi için EN1 ile EN2'nin farklı olması gerektiği yazmıyordu.",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/bq24075.pdf"
+    }
+   ],
+   "uretici": "Texas Instruments",
+   "kilif": "QFN-16-EP(3x3)",
+   "siparis_edilebilir": 17337,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "TI SLUS810N s.44; JLC sayfasında yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C15464.html",
+   "lcsc_stok": 17305,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 1.029
+    },
+    {
+     "adet": 10,
+     "usd": 0.8258
+    },
+    {
+     "adet": 30,
+     "usd": 0.7251
+    }
+   ],
+   "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U2",
+   "uretim_durumu": "ACTIVE (ti.com ürün sayfası, 25.12.2026 09:32)",
+   "denetim": "duzeltildi: yalnız yedeğin şartına EN1/EN2 eklendi. Satırın kendisi doğru: bacaklar, gerilimler ve kılıf TI belgesiyle aynı."
+  },
+  {
+   "parca": "BQ24074RGTR",
+   "lcsc": "C54313",
+   "dogru_mu": true,
+   "stok": 3307,
+   "fiyat_1": 2.1639,
+   "fiyat_10": 1.8861,
+   "dizgi": "Economic and Standard",
+   "msl": "2",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C54313",
+   "not": "BQ24075'in yedeği, 2,1–2,3 katı fiyatta. OUT 4,4 V (asılda 5,5 V), giriş kesmesi 10,5 V (asılda 6,6 V), 15. bacak ITERM. 15. bacak 0 Ω ile GND'ye bağlanırsa bitiş akımı 0 A olur (s.27): şarj bitmeyebilir, süre sayacı dolunca hata verir (s.28). ≈3,0 kΩ ile bitiş akımı: EN1 ile EN2 farklıyken şarj akımının ≈%10'u (0,03×RITERM/RISET), ikisi de düşükken ≈%3,4'ü (0,01×RITERM/RISET). Kartta EN2 toprakta, EN1 istasyon ucunda: ≈%10 geçerli. BQ24075'te aynı direnç SYSOFF'u düşük tutar. Hesap; kartta denenmedi.",
+   "yedek": [
+    {
+     "parca": "BQ24075RGTR",
+     "lcsc": "C15464",
+     "stok": 17867,
+     "siparis_edilebilir": 17337,
+     "fiyat_1": 1.0183,
+     "fiyat_10": 0.8172,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Asıl parça.",
+     "kaynak": "https://jlcpcb.com/partdetail/C15464",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/bq24075.pdf"
+    }
+   ],
+   "uretici": "Texas Instruments",
+   "kilif": "QFN-16-EP(3x3)",
+   "siparis_edilebilir": 3086,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "TI SLUS810N s.44; JLC sayfasında yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C54313.html",
+   "lcsc_stok": 3164,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 2.1768
+    },
+    {
+     "adet": 10,
+     "usd": 1.8973
+    },
+    {
+     "adet": 30,
+     "usd": 1.723
+    }
+   ],
+   "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "yok",
+   "uretim_durumu": "ACTIVE (ti.com ürün sayfası, 25.12.2026 09:32)",
+   "denetim": "duzeltildi: \"≈%10\" her durumda doğru değildi; EN1 ve EN2 ikisi de düşükken ≈%3,4 olur (s.27). Kartta EN1 ile EN2 farklı, yani %10 geçerli. Bacaklar, gerilimler ve kılıf doğru."
+  },
+  {
+   "parca": "TPS63802DLAR",
+   "lcsc": "C2845237",
+   "dogru_mu": true,
+   "stok": 18923,
+   "fiyat_1": 0.9578,
+   "fiyat_10": 0.8091,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C2845237",
+   "not": "Kod iki sitede de doğru; stok ve fiyat birbirine yakın.",
+   "yedek": [
+    {
+     "parca": "TPS63802DLAT",
+     "lcsc": "C1849531",
+     "stok": 259,
+     "siparis_edilebilir": 248,
+     "fiyat_1": 1.4693,
+     "fiyat_10": 1.2536,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Aynı çip, küçük makara.",
+     "kaynak": "https://jlcpcb.com/partdetail/C1849531",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/tps63802.pdf"
+    }
+   ],
+   "uretici": "Texas Instruments",
+   "kilif": "VSON-10(2x3)",
+   "siparis_edilebilir": 18372,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası; TI veri sayfası s.31",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C2845237.html",
+   "lcsc_stok": 18471,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 0.9689
+    },
+    {
+     "adet": 10,
+     "usd": 0.8184
+    },
+    {
+     "adet": 30,
+     "usd": 0.711
+    }
+   ],
+   "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U3",
+   "uretim_durumu": "ACTIVE (ti.com ürün sayfası, 25.12.2026 09:32)",
+   "denetim": "dogrulandi"
+  },
+  {
+   "parca": "TPS3422EGDRYR",
+   "lcsc": "C70288",
+   "dogru_mu": true,
+   "stok": 6133,
+   "fiyat_1": 0.4026,
+   "fiyat_10": 0.4026,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C70288",
+   "not": "Harfler, süreler ve iç direnç \"tps3422\" bölümünde. LCSC en az 5 adet satıyor.",
+   "yedek": [
+    {
+     "parca": "TPS3421EGDRYR",
+     "lcsc": "C2067262",
+     "stok": 6006,
+     "siparis_edilebilir": 5973,
+     "fiyat_1": 0.4299,
+     "fiyat_10": 0.3416,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "İki şartla olur: 6. bacak GND'ye bağlı olacak (TI s.14: tek kanal için bir PB ucu toprağa), PB1'e dıştan 3,3 V'a çekme direnci konacak (içinde yok; 100 kΩ önerim, denenmedi). 6. bacak GND'deyken TPS3422 de aynı karta takılır. Eski nottaki sakınca (iki tuşla sıfırlama) bu bağlantıda kalkar.",
+     "kaynak": "https://jlcpcb.com/partdetail/C2067262",
+     "denetim": "dogrulandi: iki şart da şimdiki kartta var (6. bacak toprakta, PB1 R10 ve R15 ile 3,3 V'a çekili).",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/tps3421.pdf"
+    },
+    {
+     "parca": "TPS3422EGDRYT",
+     "lcsc": "C134016",
+     "stok": 94,
+     "siparis_edilebilir": 92,
+     "fiyat_1": 0.9709,
+     "fiyat_10": 0.7878,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Aynı çip, küçük makara. Stok 100'ün altında: tek başına güvenilecek yedek değil.",
+     "kaynak": "https://jlcpcb.com/partdetail/C134016",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/tps3422.pdf"
+    }
+   ],
+   "uretici": "Texas Instruments",
+   "kilif": "USON-6(1x1.5)",
+   "siparis_edilebilir": 6011,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası; TI SBVS211B s.21",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C70288.html",
+   "lcsc_stok": 6130,
+   "lcsc_en_az": 5,
+   "lcsc_fiyat": [
+    {
+     "adet": 5,
+     "usd": 0.4074
+    },
+    {
+     "adet": 50,
+     "usd": 0.3246
+    },
+    {
+     "adet": 150,
+     "usd": 0.289
+    }
+   ],
+   "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/tps3422.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U4",
+   "uretim_durumu": "ACTIVE (ti.com ürün sayfası, 25.12.2026 09:32)",
+   "denetim": "dogrulandi"
+  },
+  {
+   "parca": "MAX98357AETE+T",
+   "lcsc": "C910544",
+   "dogru_mu": true,
+   "stok": 26004,
+   "fiyat_1": 1.2454,
+   "fiyat_10": 1.0804,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C910544",
+   "not": "Tek kaynak. JLC aramasında (09:54) stokta yalnız bu parça ve BGA-9 kılıflı MAX98357AEWL+T (C2682619) var; öbürü başka lehim yeri ister. Aynı pede oturan MAX98357AGTE/V+'ın (C23890844) stoğu JLC'de de LCSC'de de 0. Bu parçanın JLC stoğu bir gecede 32.785 adetten 26.004 adede indi. MAX98357BETE+ aynı kılıfta ama I2S değil, sola dayalı veri bekler (s.1): takılmaz.",
+   "yedek": [],
+   "uretici": "Analog Devices Inc./Maxim Integrated",
+   "kilif": "TQFN-16-EP(3x3)",
+   "siparis_edilebilir": 24701,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C910544.html",
+   "lcsc_stok": 24486,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 1.2528
+    },
+    {
+     "adet": 10,
+     "usd": 1.0868
+    },
+    {
+     "adet": 30,
+     "usd": 0.9306
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/9dd365a93d191d8d6f09766b0e3ea172.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U7",
+   "uretim_durumu": "dogrulanamadi (analog.com otomatik okumayı reddetti)",
+   "denetim": "duzeltildi: \"başka sürüm bulamadım\" eksikti. Aynı pede oturan sürümler var (s.34) ama alınabilen yok: parça tek kaynaklı. Kod, bacaklar ve kılıf doğru."
+  },
+  {
+   "parca": "DRV2605LDGSR",
+   "lcsc": "C527464",
+   "dogru_mu": true,
+   "stok": 8962,
+   "fiyat_1": 1.2307,
+   "fiyat_10": 1.0738,
+   "dizgi": "Economic and Standard",
+   "msl": "2",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C527464",
+   "not": "Kod iki sitede de doğru; stok ve fiyat birbirine yakın.",
+   "yedek": [
+    {
+     "parca": "DRV2605LDGST",
+     "lcsc": "C425927",
+     "stok": 312,
+     "siparis_edilebilir": 269,
+     "fiyat_1": 2.3421,
+     "fiyat_10": 2.3143,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Aynı çip, küçük makara; yaklaşık 2 katı fiyat.",
+     "kaynak": "https://jlcpcb.com/partdetail/C425927",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/drv2605l.pdf"
+    }
+   ],
+   "uretici": "Texas Instruments",
+   "kilif": "VSSOP-10-0.5mm",
+   "siparis_edilebilir": 8624,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "TI SLOS854D s.66; JLC sayfasında yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C527464.html",
+   "lcsc_stok": 8538,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 1.2442
+    },
+    {
+     "adet": 10,
+     "usd": 1.0856
+    },
+    {
+     "adet": 30,
+     "usd": 0.9353
+    }
+   ],
+   "veri_sayfasi": "https://www.ti.com/lit/ds/symlink/drv2605l.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U8",
+   "uretim_durumu": "ACTIVE (ti.com ürün sayfası, 25.12.2026 09:32)",
+   "denetim": "dogrulandi"
+  },
+  {
+   "parca": "LSM6DS3TR-C",
+   "lcsc": "C967633",
+   "dogru_mu": true,
+   "stok": 26422,
+   "fiyat_1": 1.3173,
+   "fiyat_10": 1.1441,
+   "dizgi": "Standard Only",
+   "msl": "3",
+   "xray": "gerekli (sayfada \"Required\")",
+   "kaynak": "https://jlcpcb.com/partdetail/C967633",
+   "not": "Yalnız Standard dizgi. Kartta I2C adresi 0x6A (1. bacak toprakta, s.39). MSL 3 yalnız JLC sayfasında yazıyor.",
+   "yedek": [
+    {
+     "parca": "BMI270",
+     "lcsc": "C2836813",
+     "stok": 5767,
+     "siparis_edilebilir": 5086,
+     "fiyat_1": 2.2457,
+     "fiyat_10": 2.0266,
+     "dizgi": "Standard Only",
+     "ayni_lehim_yeri": true,
+     "sart": "Pedler ve bacak yeri aynı; 2 ve 3 VDDIO'ya (GND'ye değil), 10 ve 11 boş: kartta öyle. Ama yazılım değişmeden ÇALIŞMAZ: I2C adresi 0x68 (asılda 0x6A; s.138), eksenler 90° dönük (X_asıl = −Y_bmi, Y_asıl = X_bmi, Z aynı; s.155–156), her açılışta 8 kB ayar dosyası yüklenmeli (s.27). Yalnız adres düzeltilirse kol hareketi yanlış eksenden okunur. X-ray gerekli (sayfada \"Required\").",
+     "kaynak": "https://jlcpcb.com/partdetail/C2836813",
+     "yazilim_degismeden_takilir": false,
+     "denetim": "duzeltildi: \"yazılım sürücüsü farklı\" yetmiyordu; adres, eksen, açılış yüklemesi ve X-ray eklendi.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/3a58504f6333c054470bbde99576876b.pdf"
+    }
+   ],
+   "uretici": "STMicroelectronics",
+   "kilif": "LGA-14(2.5x3)",
+   "siparis_edilebilir": 24769,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C967633.html",
+   "lcsc_stok": 24624,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 1.3252
+    },
+    {
+     "adet": 10,
+     "usd": 1.1509
+    },
+    {
+     "adet": 30,
+     "usd": 0.9865
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/176463bae17f4a667a4792d02c6297f0.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "U9",
+   "uretim_durumu": "Active, seri üretimde (https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html; 25.12.2026 02:24 kaydı, 09:32 ve 09:44'te sayfa açılmadı)",
+   "denetim": "duzeltildi: \"üretim durumu okunamadı\" denmişti; ST sayfası \"Active\" diyor. Yedek BMI270'in adresi, eksenleri ve açılış yüklemesi eksikti. Kod, bacaklar ve kılıf doğru."
+  },
+  {
+   "parca": "ME6211C28M5G-N",
+   "lcsc": "C53099",
+   "dogru_mu": true,
+   "stok": 22968,
+   "fiyat_1": 0.0653,
+   "fiyat_10": 0.0653,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C53099",
+   "not": "EVET, 2,8 V. Kod kuralı (s.1: iki rakam çıkış gerilimi), ME6211C28 tablosu (s.4) ve iki site aynı şeyi söylüyor. ±%2: 2,744–2,856 V. Çıkış akımı tipik 450 mA; en az değer yazmıyor (s.4). Kartın en çok çekeceği ≈277 mA (OV5640 ve odak motoru; hesap, \"kamera_sinirlari\"). LCSC en az 10 adet satıyor.",
+   "yedek": [
+    {
+     "parca": "RT9013-28GB",
+     "lcsc": "C22435117",
+     "stok": 14953,
+     "siparis_edilebilir": 14834,
+     "fiyat_1": 0.0723,
+     "fiyat_10": 0.0723,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "TECH PUBLIC üretimi. Bacak sırası aynı (1 VIN, 2 GND, 3 CE, 4 NC, 5 VOUT), 2,8 V ±%2 (40 mA'de). Yük arttıkça daha çok düşer: 1–100 mA arasında tipik 50 mV (s.3; asılda tipik 7 mV). Odak motoru yoksa yeter (OV3660 ≈98 mA, OV5640 ≈177 mA). Odak motoru da çalışırsa (≈277 mA) çıkış ≈2,6–2,7 V'a iner, kameranın alt sınırı 2,6 V: o kartta takılmaz. Hesap; kartta denenmedi.",
+     "kaynak": "https://jlcpcb.com/partdetail/C22435117",
+     "denetim": "duzeltildi: yük altındaki düşüş yazmıyordu. Bacak sırası, gerilim ve kılıf doğru.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/445be3c471bec883bdbbcb88319d0fe8.pdf"
+    }
+   ],
+   "uretici": "MICRONE(Nanjing Micro One Elec)",
+   "kilif": "SOT-23-5",
+   "siparis_edilebilir": 21669,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C53099.html",
+   "lcsc_stok": 22960,
+   "lcsc_en_az": 10,
+   "lcsc_fiyat": [
+    {
+     "adet": 10,
+     "usd": 0.0655
+    },
+    {
+     "adet": 100,
+     "usd": 0.0525
+    },
+    {
+     "adet": 300,
+     "usd": 0.046
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/9d2921049f60470683cf40648b87ef79.pdf",
+   "jlc_en_az": 5,
+   "jlc_fire": 4,
+   "kartta": "U5",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: \"En az 450 mA\" yanlıştı; 450 mA tablodaki tipik değer, en az değer yazmıyor (s.4). Gerilim, bacaklar ve kılıf doğru."
+  },
+  {
+   "parca": "ME6211C15M5G-N",
+   "lcsc": "C53100",
+   "dogru_mu": true,
+   "stok": 13850,
+   "fiyat_1": 0.0613,
+   "fiyat_10": 0.0613,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C53100",
+   "not": "EVET, 1,5 V. Veri sayfasının kod kuralında örnek olarak \"15 = 1.5V\" yazıyor (s.1), iki site de 1,5 V diyor. ±%2: 1,47–1,53 V. C15 için ayrı elektrik tablosu yok; iki site 300 mA yazıyor. LCSC en az 10 adet satıyor. Komşu sürümlerde (C12, C18) yük düşüşü tipik 8–9 mV (s.3–4): OV5640'ta hesapça en az ≈1,46 V kalır, kameranın alt sınırı 1,425 V.",
+   "yedek": [
+    {
+     "parca": "RT9013-15GB",
+     "lcsc": "C22435115",
+     "stok": 4966,
+     "siparis_edilebilir": 4952,
+     "fiyat_1": 0.0762,
+     "fiyat_10": 0.0762,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "TECH PUBLIC üretimi. Bacak sırası aynı, 1,5 V ±%2 (40 mA'de). Yük arttıkça daha çok düşer: 1–100 mA arasında tipik 50 mV (s.3). Kameranın alt sınırı 1,425 V. Hesap (−%2 ve tipik düşüş): OV3660'ta (64 mA) ≈1,46 V, olur; OV5640'ta (en çok 125 mA) ≈1,43 V, pay yok, takılmaz. Kartta denenmedi.",
+     "kaynak": "https://jlcpcb.com/partdetail/C22435115",
+     "denetim": "duzeltildi: yük altındaki düşüş yazmıyordu; OV5640 ile pay kalmıyor. Bacak sırası, gerilim ve kılıf doğru.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/b3096d1f5978f3dbb75fa74bbda9e411.pdf"
+    }
+   ],
+   "uretici": "MICRONE(Nanjing Micro One Elec)",
+   "kilif": "SOT-23-5",
+   "siparis_edilebilir": 13605,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C53100.html",
+   "lcsc_stok": 13850,
+   "lcsc_en_az": 10,
+   "lcsc_fiyat": [
+    {
+     "adet": 10,
+     "usd": 0.0617
+    },
+    {
+     "adet": 100,
+     "usd": 0.0482
+    },
+    {
+     "adet": 300,
+     "usd": 0.0414
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/21ba39e3bdd741eeb3319f5d3b04354d.pdf",
+   "jlc_en_az": 5,
+   "jlc_fire": 4,
+   "kartta": "U6",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: yalnız yedeğin şartı. Satırın kendisi doğru: 1,5 V, bacaklar ve kılıf belgeyle aynı."
+  },
+  {
+   "parca": "MSM261DHP006",
+   "lcsc": "C22390138",
+   "dogru_mu": true,
+   "stok": 1194,
+   "fiyat_1": 0.6799,
+   "fiyat_10": 0.5525,
+   "dizgi": "Standard Only",
+   "msl": "1",
+   "xray": "gerekli (sayfada \"Required\")",
+   "kaynak": "https://jlcpcb.com/partdetail/C22390138",
+   "not": "Yalnız Standard dizgi. Lehimden sonra yıkama, fırçalama ve ultrasonik yasak; en çok 3 fırın geçişi; ses deliğine hava ya da vakum tutulmaz; paketi açılınca 4 hafta içinde lehimlenmeli (s.14). JLC kartı kendiliğinden yıkamıyor; siparişte yıkama isteme. Şimdiki kartta kullanılabilir yedeği YOK.",
+   "yedek": [
+    {
+     "parca": "MP34DT05TR-A",
+     "lcsc": "C2688664",
+     "stok": 643,
+     "siparis_edilebilir": 610,
+     "fiyat_1": 2.0348,
+     "fiyat_10": 1.7145,
+     "dizgi": "Standard Only",
+     "ayni_lehim_yeri": true,
+     "sart": "ŞİMDİKİ KARTA TAKILMAZ. 1–4 pedleri, bacak sırası ve ses deliği aynı yerde. Ama ST parçasının altında açık, kapalı bir metal toprak halkası var (dış 2,8×3,8 mm, iç 2,1×3,1 mm; DS12239 s.14). Aday kartta (25.12.2026 02:43) bu halkanın altından MIC_VDD yolu, MIC_CLK ve MIC_DAT_R geçişleri geçiyor: arada yalnız lehim maskesi kalır, kısa devre olabilir. Toprak pedini halka çizmek çözüm değil: bu kartın yol ve geçiş ölçüleriyle 1–4. uçların yolu halkanın içinde kalır; ST de dört ayrı ped öneriyor (s.15), kartta da öyle. Takılabilmesi için halkanın altında üst yüzde sinyal yolu ve geçiş kalmamalı. ST üretimden kaldırmış. Yaklaşık 3 katı fiyat.",
+     "kaynak": "https://jlcpcb.com/partdetail/C2688664",
+     "simdiki_kartta_takilir": false,
+     "denetim": "duzeltildi: şimdiki karta takılamaz. Eski şart (\"toprak pedi halka çizilirse ikisi de oturur\") yanlıştı; parça üretimden de kalkmış.",
+     "veri_sayfasi": "https://www.st.com/resource/en/datasheet/mp34dt05-a.pdf"
+    }
+   ],
+   "uretici": "MEMS",
+   "kilif": "LGA-8(3x4)",
+   "siparis_edilebilir": 1102,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "Üretici veri sayfası s.14; JLC sayfasında yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C22390138.html",
+   "lcsc_stok": 1040,
+   "lcsc_en_az": 1,
+   "lcsc_fiyat": [
+    {
+     "adet": 1,
+     "usd": 0.6859
+    },
+    {
+     "adet": 10,
+     "usd": 0.5573
+    },
+    {
+     "adet": 30,
+     "usd": 0.493
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/55899cff9747905d6fde524be8eff620.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "MK1",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: yedek için verilen \"toprak pedi halka çizilsin\" önerisi yanlıştı. Satırın kendisi doğru: gerilim, bacaklar, pedler ve kılıf belgeyle aynı."
+  },
+  {
+   "parca": "MP34DT05TR-A",
+   "lcsc": "C2688664",
+   "dogru_mu": true,
+   "stok": 643,
+   "fiyat_1": 2.0348,
+   "fiyat_10": 1.7145,
+   "dizgi": "Standard Only",
+   "msl": "3",
+   "xray": "sayfada yazmıyor; ama kılıfı ayaksız, JLC genel kuralı X-ray istiyor: teklifte bak",
+   "kaynak": "https://jlcpcb.com/partdetail/C2688664",
+   "not": "MSM261DHP006'nın yedeği diye kondu ama şimdiki karta takılmaz (neden: o satırın yedeğinde). ST üretimden kaldırmış; kalan stok bitince yok. Listenin en az stoklusu; LCSC'de sayfası yok. Yalnız Standard dizgi. JLC \"Assembly Difficulty: High\" (işlemesi zor) diyor; ek ücret yazmıyor. MP34DT06JTR (C503097; 934 stok, 4,12 $) çözüm değil: bacaklar, metal halka ve ped önerisi aynı (DS12698 s.2, 14, 15: https://www.st.com/resource/en/datasheet/mp34dt06j.pdf ), o da üretimden kalkmış ( https://www.st.com/en/mems-and-sensors/mp34dt06j.html ; 02:25 kaydı).",
+   "yedek": [
+    {
+     "parca": "MSM261DHP006",
+     "lcsc": "C22390138",
+     "stok": 1194,
+     "siparis_edilebilir": 1102,
+     "fiyat_1": 0.6799,
+     "fiyat_10": 0.5525,
+     "dizgi": "Standard Only",
+     "ayni_lehim_yeri": true,
+     "sart": "Asıl parça.",
+     "kaynak": "https://jlcpcb.com/partdetail/C22390138",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/55899cff9747905d6fde524be8eff620.pdf"
+    }
+   ],
+   "uretici": "STMicroelectronics",
+   "kilif": "HCLGA-4LD(3x4)",
+   "siparis_edilebilir": 610,
+   "dizgi_zorlugu": "High",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası; ST DS12239 s.8",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C2688664.html",
+   "lcsc_stok": "LCSC sayfası yok",
+   "lcsc_en_az": null,
+   "lcsc_fiyat": [],
+   "veri_sayfasi": "https://www.st.com/resource/en/datasheet/mp34dt05-a.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "yok",
+   "simdiki_kartta_takilir": false,
+   "uretim_durumu": "Obsolete, Out of Production (https://www.st.com/en/mems-and-sensors/mp34dt05-a.html; 25.12.2026 02:24 kaydı, 09:32 ve 09:44'te sayfa açılmadı)",
+   "denetim": "duzeltildi: ST'ye göre üretimden kalkmış ve şimdiki karta takılamıyor; ikisi de yazmıyordu. MP34DT06JTR'nin belgesi okundu, o da çözüm değil. Kod, bacaklar ve kılıf doğru."
+  },
+  {
+   "parca": "AFC05-S24FIA-00",
+   "lcsc": "C561390",
+   "dogru_mu": true,
+   "stok": 3362,
+   "fiyat_1": 0.2016,
+   "fiyat_10": 0.2016,
+   "dizgi": "Economic and Standard",
+   "msl": "okunamadi",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C561390",
+   "not": "EVET, alttan temaslı: kesit çiziminde temas yayı kart tarafında, iki site de \"Bottom Contact\" diyor. 24 uç, 0,5 mm, yükseklik 1,00 ±0,15 mm. DİKKAT: kameranın n. ucu bu parçanın kendi 25−n. ucuna gelir; karttaki ayak izi bunu doğru yapıyor. Ayrıntı ve ölçüler \"konnektor\" bölümünde. LCSC en az 5 adet satıyor.",
+   "yedek": [
+    {
+     "parca": "F0502-B-24-10G-R",
+     "lcsc": "C512913",
+     "stok": 4562,
+     "siparis_edilebilir": 4533,
+     "fiyat_1": 0.2477,
+     "fiyat_10": 0.2477,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Çizimdeki bütün lehim yeri ölçüleri ve temas yönü aynı. Karttaki ayak izi ve ağız yönü değişmez.",
+     "kaynak": "https://jlcpcb.com/partdetail/C512913",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/7ebdbff5b32fe2890ef483d5b3ff5bd4.pdf"
+    }
+   ],
+   "uretici": "JUSHUO",
+   "kilif": "SMD,P=0.5mm,Surface Mount, Right Angle",
+   "siparis_edilebilir": 3350,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC, LCSC ve çizimde yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C561390.html",
+   "lcsc_stok": 3360,
+   "lcsc_en_az": 5,
+   "lcsc_fiyat": [
+    {
+     "adet": 5,
+     "usd": 0.2027
+    },
+    {
+     "adet": 50,
+     "usd": 0.1572
+    },
+    {
+     "adet": 150,
+     "usd": 0.1376
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/c12821a148b77186c9a7cd157a6a5a75.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "J4",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: kameranın uç numarası ile konnektörün kendi numarasının ters olduğu yazmıyordu. Temas yönü, 24 uç, aralık, yükseklik ve pedler çizimle aynı."
+  },
+  {
+   "parca": "F0502-B-24-10G-R",
+   "lcsc": "C512913",
+   "dogru_mu": true,
+   "stok": 4562,
+   "fiyat_1": 0.2477,
+   "fiyat_10": 0.2477,
+   "dizgi": "Economic and Standard",
+   "msl": "okunamadi",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C512913",
+   "not": "AFC05'in gerçek eşdeğeri. Çizim başlığı: kapaklı, yatık, alttan temas, H=1,0. Temaslar altın kaplama. Temas noktası dipten 1,30 ±0,15 mm (AFC05'te 1,24). Çizimde 1 numara işareti yok: yön, kablo ağzına bakılarak denetlenir. LCSC en az 5 adet satıyor.",
+   "yedek": [
+    {
+     "parca": "AFC05-S24FIA-00",
+     "lcsc": "C561390",
+     "stok": 3362,
+     "siparis_edilebilir": 3350,
+     "fiyat_1": 0.2016,
+     "fiyat_10": 0.2016,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Asıl parça.",
+     "kaynak": "https://jlcpcb.com/partdetail/C561390",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/c12821a148b77186c9a7cd157a6a5a75.pdf"
+    }
+   ],
+   "uretici": "XFCN",
+   "kilif": "SMD,P=0.5mm,Surface Mount, Right Angle",
+   "siparis_edilebilir": 4533,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC, LCSC ve çizimde yazmıyor",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C512913.html",
+   "lcsc_stok": 4560,
+   "lcsc_en_az": 5,
+   "lcsc_fiyat": [
+    {
+     "adet": 5,
+     "usd": 0.2509
+    },
+    {
+     "adet": 50,
+     "usd": 0.1958
+    },
+    {
+     "adet": 150,
+     "usd": 0.1722
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/7ebdbff5b32fe2890ef483d5b3ff5bd4.pdf",
+   "jlc_en_az": 0,
+   "jlc_fire": 0,
+   "kartta": "yok",
+   "uretim_durumu": "okunmadi",
+   "denetim": "duzeltildi: temas noktası 1,30 mm; AFC05'in 1,24 mm'si ikisi için yazılmıştı. Öbür ölçüler, temas yönü ve kod doğru."
+  },
+  {
+   "parca": "AO3401A",
+   "lcsc": "C15127",
+   "dogru_mu": true,
+   "stok": 1572026,
+   "fiyat_1": 0.0792,
+   "fiyat_10": 0.0792,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C15127",
+   "not": "P kanal, −30 V. −2,5 V kapı geriliminde en çok 85 mΩ: 3,3 V ile sürülür. Stok çok bol, yedek gerekmez. Kartta Q1: pil ters lehimlenirse ayırır; bacakları ve iç diyot yönü doğru.",
+   "yedek": [],
+   "uretici": "Alpha & Omega Semicon",
+   "kilif": "SOT-23",
+   "siparis_edilebilir": 1436528,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Basic",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C15127.html",
+   "lcsc_stok": 1099620,
+   "lcsc_en_az": 5,
+   "lcsc_fiyat": [
+    {
+     "adet": 5,
+     "usd": 0.0795
+    },
+    {
+     "adet": 50,
+     "usd": 0.0627
+    },
+    {
+     "adet": 150,
+     "usd": 0.0541
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf",
+   "jlc_en_az": 5,
+   "jlc_fire": 4,
+   "kartta": "Q1",
+   "uretim_durumu": "okunmadi",
+   "denetim": "dogrulandi"
+  },
+  {
+   "parca": "AO3400A",
+   "lcsc": "C20917",
+   "dogru_mu": true,
+   "stok": 1222281,
+   "fiyat_1": 0.0783,
+   "fiyat_10": 0.0783,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C20917",
+   "not": "N kanal, 30 V. 2,5 V kapı geriliminde en çok 48 mΩ: 3,3 V ile sürülür. Stok çok bol, yedek gerekmez. Şimdiki kartta kullanılmıyor (işini Q2 CJ3439KDW yapıyor): almaya gerek yok.",
+   "yedek": [],
+   "uretici": "Alpha & Omega Semicon",
+   "kilif": "SOT-23",
+   "siparis_edilebilir": 1052588,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Basic",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C20917.html",
+   "lcsc_stok": 616625,
+   "lcsc_en_az": 5,
+   "lcsc_fiyat": [
+    {
+     "adet": 5,
+     "usd": 0.0788
+    },
+    {
+     "adet": 50,
+     "usd": 0.0622
+    },
+    {
+     "adet": 150,
+     "usd": 0.0537
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf",
+   "jlc_en_az": 5,
+   "jlc_fire": 4,
+   "kartta": "yok",
+   "uretim_durumu": "okunmadi",
+   "denetim": "dogrulandi"
+  },
+  {
+   "parca": "BSS84",
+   "lcsc": "C7420340",
+   "dogru_mu": true,
+   "stok": 107953,
+   "fiyat_1": 0.0252,
+   "fiyat_10": 0.0252,
+   "dizgi": "Economic and Standard",
+   "msl": "1",
+   "xray": "sayfada yazmıyor",
+   "kaynak": "https://jlcpcb.com/partdetail/C7420340",
+   "not": "P kanal, −60 V, −0,17 A. −3,3 V kapı gerilimi için iç direnç yazmıyor (−4,5 V'ta en çok 10 Ω). SOS engelinde ≈4,3 kΩ'un altı yettiği için sorun değil (hesap). JLC sayfasında \"Extended\" yazıyor; eski nottaki \"preferred\" görünmüyor. Standard dizgide ücreti değiştirmiyor. LCSC en az 20 adet satıyor. Şimdiki kartta kullanılmıyor (işini Q2 CJ3439KDW yapıyor): almaya gerek yok. Üretici adı JLC'de \"hongjiacheng\", LCSC'de \"R+O\"; veri sayfasına göre aynı firma.",
+   "yedek": [
+    {
+     "parca": "AO3401A",
+     "lcsc": "C15127",
+     "stok": 1572026,
+     "siparis_edilebilir": 1436528,
+     "fiyat_1": 0.0792,
+     "fiyat_10": 0.0792,
+     "dizgi": "Economic and Standard",
+     "ayni_lehim_yeri": true,
+     "sart": "Bacak sırası aynı (1 G, 2 S, 3 D). Kartta zaten varsa BSS84 yerine o takılır, bir parça çeşidi azalır.",
+     "kaynak": "https://jlcpcb.com/partdetail/C15127",
+     "denetim": "dogrulandi",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf"
+    }
+   ],
+   "uretici": "hongjiacheng",
+   "kilif": "SOT-23",
+   "siparis_edilebilir": 101453,
+   "dizgi_zorlugu": "sayfada yazmıyor",
+   "jlc_sinif": "Extended",
+   "msl_kaynak": "JLC parça sayfası",
+   "lcsc_kaynak": "https://www.lcsc.com/product-detail/C7420340.html",
+   "lcsc_stok": 96360,
+   "lcsc_en_az": 20,
+   "lcsc_fiyat": [
+    {
+     "adet": 20,
+     "usd": 0.0254
+    },
+    {
+     "adet": 200,
+     "usd": 0.0212
+    },
+    {
+     "adet": 600,
+     "usd": 0.0189
+    }
+   ],
+   "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/128638b67c2dbe83a0e5022b114c203a.pdf",
+   "jlc_en_az": 10,
+   "jlc_fire": 5,
+   "kartta": "yok",
+   "uretim_durumu": "okunmadi",
+   "denetim": "dogrulandi"
+  }
+ ],
+ "tps3422": {
+  "parca": "TPS3422EGDRYR",
+  "lcsc": "C70288",
+  "kaynak": "https://www.ti.com/lit/ds/symlink/tps3422.pdf",
+  "belge": "TI SBVS211B, Nisan 2015; paket eki 10 Kasım 2025",
+  "harfler": {
+   "TPS3422": "Tek tuşlu üye (PB1). İç yukarı çekme ve sabit darbe bu üyenin kendisinde var.",
+   "E": "Basma süresi seçeneği. TS=GND: 7,5 s. TS=VCC: 0 s, yalnız fabrika testi için.",
+   "G": "Sıfırlama darbesi seçeneği: 400 ms.",
+   "D": "Ayrı bir seçenek DEĞİL. Kılıf adı DRY'nin ilk harfi.",
+   "DRY": "6 uçlu USON kılıf, 1,45×1,00 mm, 0,5 mm aralık.",
+   "R": "5000'lik makara (T = 250'lik)."
+  },
+  "harf_kaynagi": "s.19 Tablo 6 (kod sırası), s.11 Tablo 2 (TPS3422EG: 7,5 s ve 400 ms), s.5 (süreler), s.21 (kılıf ve makara)",
+  "karistirma": "Basma süresi seçeneği olarak D yalnız TPS3420'de var (TS=GND 7,5 s; TS=VCC 12,5 s). C (80 ms darbe) yalnız TPS3421'de.",
+  "ic_yukari_cekme": "Harfle seçilmiyor. TPS3422'de içeride var, TPS3421'de yok (s.9 Tablo 1, s.11).",
+  "basma_suresi_ts_gnd_s": {
+   "en_az": 6,
+   "tipik": 7.5,
+   "en_cok": 9,
+   "sayfa": 5
+  },
+  "darbe_boyu_ms": {
+   "en_az": 320,
+   "tipik": 400,
+   "en_cok": 480,
+   "sayfa": 5
+  },
+  "pb1_ic_direnc_kohm": {
+   "tipik": 65,
+   "en_az": "yazmıyor",
+   "en_cok": "yazmıyor",
+   "nereye": "VCC",
+   "sayfa": 5,
+   "hesap": "Tuş basılıyken en çok 136 µA (6,5 V) değerinden en az ≈48 kΩ çıkar."
+  },
+  "giris_esikleri": "Düşük ≤0,3×VCC, yüksek ≥0,7×VCC (3,3 V'ta 0,99 V ve 2,31 V)",
+  "davranis": "Her basışta tek darbe verir. Yeni darbe için tuş önce bırakılmalı (s.11).",
+  "baglanti": {
+   "1 /RST": "açık savak, dıştan çekme direnci şart",
+   "2 GND": "toprak",
+   "3 PB1": "tuş",
+   "4 VCC": "1,6–6,5 V, dibinde 0,1 µF",
+   "5 TS": "GND",
+   "6 TST": "GND ya da VCC; GND seçilirse yedek TPS3421 de takılabilir"
+  },
+  "akim": "Beklemede tipik 250 nA (3,3 V). Tuş basılıyken tipik 106, en çok 136 µA; bu değer 6,5 V için. 3,3 V'ta yalnız direnç ≈51 µA çeker (hesap).",
+  "yazilim_sarti": "En kısa süre 6 s: STOP'la yapılan hiçbir uzun basış 5 s'yi geçmemeli (eski notta da var).",
+  "sos_engeli_hesabi": "Eski nottaki çizim için (BSS84 + 10 kΩ, OKU basılıyken sıfırlamayı durdurur): yalnız STOP basılıyken PB1 0,44 V, en kötü 0,57 V; sınır 0,99 V. OKU da basılıyken P-MOS'un ≈4,3 kΩ'dan küçük olması yeter. Hesap; kartta denenmedi.",
+  "ayak_izi": "KiCad Package_SON:Texas_USON-6_1x1.45mm_P0.5mm_SMD, TI'ın önerdiği maske tanımlı ped ölçüsüyle aynı (s.27: açıklık 0,30×0,20, 1. uç 0,35×0,20; sıra arası 0,60, aralık 0,50).",
+  "ust_yazi": "AE",
+  "msl": "1",
+  "denetim": "dogrulandi"
+ },
+ "konnektor": {
+  "asil": "AFC05-S24FIA-00 (C561390)",
+  "yedek": "F0502-B-24-10G-R (C512913)",
+  "alttan_temasli_mi": true,
+  "kanit": "AFC05 kesit çiziminde temas yayı kart tarafında, kapak üstte. F0502 başlığında \"下接\" (alttan temas) yazıyor. İki site de \"Bottom Contact\" diyor.",
+  "uc_sayisi": 24,
+  "aralik_mm": 0.5,
+  "yukseklik_mm": {
+   "deger": 1.0,
+   "tolerans": 0.15,
+   "kapak_acikken_ek": 0.97
+  },
+  "govde_mm": {
+   "boy": 13.77,
+   "derinlik": 3.35,
+   "arkaya_cikan_lehim_ucu": 0.56,
+   "kapak_acisi_derece": 130,
+   "kapak_yonu": "kablonun girdiği taraf"
+  },
+  "lehim_yeri_mm": {
+   "uc_pedi": "24 adet 0,30×0,65",
+   "ilk_son_uc_arasi": 11.5,
+   "tutucu_ped": "2 adet 0,30×1,15",
+   "tutucu_pedler_arasi_merkezden": 13.27,
+   "uc_pedi_ile_tutucu_ped_boslugu": 1.91,
+   "tolerans": 0.05
+  },
+  "kablo_mm": {
+   "kalinlik": "0,30 ±0,03",
+   "genislik": 12.5,
+   "acik_temas_en_az": 3.0,
+   "sertlestirici_en_az": 4.0,
+   "temas_noktasi_dipten": 1.24,
+   "temas_noktasi_dipten_f0502": 1.3
+  },
+  "bir_numara": "AFC05 çiziminde, üstten bakışta ve kablo ağzı aşağıdayken konnektörün kendi 1 numarası solda. F0502 çiziminde 1 işareti yok. Mercek karttan uzağa bakarken kameranın 1. ucu sağa gelir: kameranın n. ucu = konnektörün kendi 25−n. ucu.",
+  "uyari": "Odaklı kameranın (MJY5OAF) çiziminde kablonun açık teması 2,5 ±0,1 mm; konnektör en az 3,0 mm istiyor. OV3660 modülünde 3,00 mm. Temas noktası dipten 1,24 mm (F0502'de 1,30 mm) içeride olduğu için hesapça değer, ama üreticinin şartı sağlanmıyor; elde denenmedi.",
+  "kicad": "KiCad'in hazır kitaplığında AFC05 ve F0502 yok. Kart için bu ölçülerle çizilmiş ayak izi var: hardware/v14-anakart/kicad/footprints/RehberV14.pretty/FPC_24_P0.5_H1.0_alt.kicad_mod. Pedleri çizimle aynı.",
+  "kaynak": [
+   "https://datasheet.lcsc.com/datasheet/pdf/c12821a148b77186c9a7cd157a6a5a75.pdf",
+   "https://datasheet.lcsc.com/datasheet/pdf/7ebdbff5b32fe2890ef483d5b3ff5bd4.pdf",
+   "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf",
+   "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf"
+  ],
+  "numara_tuzagi": "Karttaki ayak izi (FPC_24_P0.5_H1.0_alt) kameranın numarasını kullanıyor; bu doğru, değiştirilmesin. Yerine üretici ya da EasyEDA numaralı hazır ayak izi konursa 24 uç ters döner: 1,5 V toprağa, 2,8 V veri uçlarına gider. Sipariş önizlemesinde yön, numaraya değil kablo ağzına bakılarak denetlenir.",
+  "denetim": "duzeltildi: numaraların ters olduğu (25−n) yazmıyordu; F0502'nin temas noktası 1,30 mm; kartta artık çizilmiş ayak izi var. Öbür ölçüler iki çizimle aynı."
+ },
+ "yedekler_icin_kart_sartlari": [
+  "BQ24075/BQ24074: 15. bacaktan GND'ye ≈3,0 kΩ (0 Ω değil) ve şarjda EN1 ile EN2 farklı. Kartta var (R5; EN2 toprakta, EN1 istasyon ucunda).",
+  "TPS3422/TPS3421: 6. bacak GND'ye; PB1'e 3,3 V'a çekme direnci. Kartta var (R10 ve R15).",
+  "LSM6DS3TR-C/BMI270: 2 ve 3 VDDIO'ya, 10 ve 11 boş (kartta öyle). BMI270 için yazılım da değişmeli: adres 0x68, eksenler 90° dönük, açılışta 8 kB yükleme.",
+  "MSM261DHP006/MP34DT05TR-A: toprak pedi halka ÇİZİLMEZ, dört ayrı ped kalır. ST parçası ancak halkasının altında (dış 2,8×3,8, iç 2,1×3,1 mm) üst yüzde sinyal yolu ve geçiş yoksa takılır. Şimdiki kartta var: takılmaz.",
+  "ME6211/RT9013: lehim yeri aynı. OV5640'lı kartta RT9013-15GB, odak motoru da takılıysa RT9013-28GB kullanılmaz (yük altında çok düşüyor).",
+  "AFC05/F0502: lehim yeri aynı. Ayak izindeki numaralar kameranındır, değiştirilmez.",
+  "BSS84/AO3401A: ek şart yok, aynı lehim yeri. Şimdiki kartta BSS84 yok."
+ ],
+ "okunamayanlar": [
+  "AFC05 ve F0502 için MSL: JLC, LCSC ve çizimlerde yazmıyor. dogrulanamadi",
+  "MAX98357A üretim durumu: analog.com otomatik okumayı reddetti, zorlanmadı. dogrulanamadi",
+  "ST üretim durumları: st.com 09:32 ve 09:44'te açılmadı; 25.12.2026 02:24–02:25'te kaydedilmiş sayfalardan okundu.",
+  "\"okunmadi\" yazan üretim durumları için üretici sayfası bulunup okunmadı.",
+  "MP34DT05TR-A için LCSC stok ve fiyatı: LCSC'de sayfası yok.",
+  "Kesin fiyat, X-ray adedi ve kalıp ücreti: teklif almak yasak olduğu için bakılmadı."
+ ]
+}

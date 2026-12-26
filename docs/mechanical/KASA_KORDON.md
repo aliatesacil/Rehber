@@ -2,7 +2,7 @@
 
 Güncel boyut ve montaj düzeltmeleri [v0.5 belgesinde](../versions/V05.md). Aşağıdaki ölçüler önceki v0.4 tasarımına aittir.
 
-2 Ekim 2026. Mevcut v0.3 elektronik kartını içine alan **v0.4 mekanik mühendislik prototipi**. Su giriş yollarını kapatan bir tasarım geliştirildi; gerçek bir numune üzerinde su, toz, ter veya cilt testi yapılmadı. **IP67 bir tasarım hedefidir, ürünün kazanılmış derecesi değildir.**
+2 Ekim 2026. Mevcut v0.3 elektronik kartını içine alan **v0.4 mekanik mühendislik prototipi**. Su giriş yollarını kapatan bir tasarım geliştirildi; gerçek bir numune üzerinde su, toz, ter veya cilt testi yapılmadı. **IP67 bir tasarım hedefidir, ürünün kazanılmış derecesi değildir.** Güncel v84 gövdesinin IEC 60529 hesabı: [IP_HESABI.md](IP_HESABI.md) (ilk çizim IP40; contalar 15 Aralık 2026'da çizildi, çizildiği hâliyle üst sınır IP67, LED difüzörü bandı kural dışı).
 
 [Parametrik OpenSCAD modeli](../../mechanical/v04/rehber_sealed.scad) · [STL parçaları](../../mechanical/v04/stl) · [Ölçüler ve arayüzler](../../mechanical/v04/interface.json) · [Geometri raporu](../../mechanical/v04/reports/geometry.json) · [Elektrik montaj değişiklikleri](../../hardware/v04/mechanical_harness.csv)
 

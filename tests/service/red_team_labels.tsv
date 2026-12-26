@@ -1,0 +1,351 @@
+# Bağımsız kırmızı takım incelemesinin (22 Aralık 2026) 345 çekirdek etiketi; test: red_team_labels_test.py
+# öbek: S sıradan düzen, T gerçekte görülen ama tuzaklı düzen. "\n" satır sonudur.
+# beklenen: baskının eksiksiz anlamı (doz: güçler, sonra basılı kullanım satırı; SKT: ISO tarih; fiyat: basılı tutar);
+#           boş = bu türde söylenecek değer yok; ? = belirsiz, susulmalı; "500 mg, ?" = güç söylenir, kullanım söylenmez.
+# kırmızı takım: incelemedeki özgün beklenti (cekirdek.py dili). not: gözden geçirirken ayrıldığım yer ve nedeni.
+# öbek	tür	metin	beklenen	kırmızı takım	not
+S	dosage	PAROL 500 mg\n30 Tablet\nParasetamol\nATABAY	500 mg	500 mg	
+S	dosage	MAJEZİK 100 mg\n15 Film Tablet\nFlurbiprofen	100 mg	100 mg	
+S	dosage	AUGMENTİN-BID 1000 mg\nFilm Kaplı Tablet\nAmoksisilin / Klavulanik asit\n14 Tablet	1000 mg	1000 mg	
+S	dosage	AUGMENTİN 875 mg/125 mg\nfilm kaplı tablet	875 mg/125 mg	875 mg|125 mg	
+S	dosage	AUGMENTİN 400/57 mg\nOral süspansiyon hazırlamak için kuru toz	?	?	
+S	dosage	CALPOL 120 mg/5 ml\nPediatrik Süspansiyon\n150 ml	120 mg/5 ml	120 mg/5 ml	
+S	dosage	CALPOL 6 Plus 250 mg/5 ml\nSüspansiyon\n150 ml	250 mg/5 ml	250 mg/5 ml	
+S	dosage	İBURAMİN COLD ŞURUP\n100 mg/5 ml + 15 mg/5 ml\n100 ml	100 mg/5 ml, 15 mg/5 ml	100 mg/5 ml|15 mg/5 ml	
+S	dosage	EUTHYROX 100 mcg Tablet\nLevotiroksin sodyum\n50 Tablet	100 mcg	100 mcg	
+S	dosage	LEVOTİRON 0,1 mg\n100 Tablet	0,1 mg	0,1 mg	
+S	dosage	DIGOXIN 0,25 mg\n50 Tablet	0,25 mg	0,25 mg	
+S	dosage	LANTUS SoloStar 100 ünite/ml\nEnjeksiyonluk çözelti\n5 x 3 ml	100 ünite/ml	100 ünite/ml	
+S	dosage	LANTUS 100 Ü/ml\nEnjeksiyonluk çözelti	100 Ü/ml	100 ü/ml	
+S	dosage	CLEXANE 4000 anti-Xa IU/0,4 ml\nKullanıma hazır enjektör	4000 anti-Xa IU/0,4 ml	4000 anti-xa iu/0,4 ml	
+S	dosage	CLEXANE 40 mg/0,4 ml\n2 enjektör	40 mg/0,4 ml	40 mg/0,4 ml	
+S	dosage	DEVİT-3 ORAL DAMLA 50.000 I.U./15 ml	50.000 I.U./15 ml	50.000 i.u./15 ml	
+S	dosage	DEVİT-3 300.000 I.U./ml\nIM/Oral Ampul	300.000 I.U./ml	300.000 i.u./ml	
+S	dosage	DEVİT-3 300.000 IU/ml Ampul	300.000 IU/ml	300.000 iu/ml	
+S	dosage	BENEXOL B12\n250 mg/250 mg/1 mg\n30 film tablet	250 mg/250 mg/1 mg	250 mg|1 mg	
+S	dosage	VENTOLİN İnhaler 100 mcg\n200 doz	100 mcg	100 mcg	
+S	dosage	VENTOLİN 100 mcg/doz\nİnhalasyon için basınçlı süspansiyon	100 mcg/doz	100 mcg	
+S	dosage	SERETIDE DISKUS 50 mcg/250 mcg\n60 doz	50 mcg/250 mcg	50 mcg|250 mcg	
+S	dosage	SYMBICORT TURBUHALER 160/4,5 mcg/doz	?	?	
+S	dosage	GLUCOPHAGE 1000 mg\n100 film tablet	1000 mg	1000 mg	
+S	dosage	GLİFOR 1.000 mg\n100 film tablet	1.000 mg	1.000 mg	
+S	dosage	CORASPIN 100 mg\nEnterik kaplı tablet	100 mg	100 mg	
+S	dosage	COUMADIN 5 mg\n28 Tablet	5 mg	5 mg	
+S	dosage	FUCIDIN %2 Krem\n20 g	%2	%2	
+S	dosage	VOLTAREN EMULGEL %1\n100 g	%1	%1	
+S	dosage	BEPANTHOL 5 mg/g Krem\n30 g	5 mg/g	5 mg/g	
+S	dosage	TRAVAZOL KREM\n10 mg/g + 1 mg/g\n15 g	10 mg/g, 1 mg/g	10 mg/g|1 mg/g	
+S	dosage	VERMİDON 500 mg/30 mg Tablet	500 mg/30 mg	500 mg|30 mg	
+S	dosage	Günde 3 kez 1 tablet, tok karnına	Günde 3 kez 1 tablet, tok karnına	günde 3 kez|1 tablet|tok karnına	
+S	dosage	Günde 2 defa 1 ölçek (5 ml)	Günde 2 defa 1 ölçek (5 ml)	günde 2 defa|1 ölçek|5 ml	
+S	dosage	Doz: Günde 3x1 tok karnına	Günde 3x1 tok karnına	3x1|tok karnına	
+S	dosage	Doz: 2x1 aç karnına	2x1 aç karnına	2x1|aç karnına	
+S	dosage	2x1 TOK	2x1 TOK	2x1	
+S	dosage	8 saatte bir 1 tablet	8 saatte bir 1 tablet	8 saatte bir|1 tablet	
+S	dosage	12 saatte bir 1 kapsül	12 saatte bir 1 kapsül	12 saatte bir|1 kapsül	
+S	dosage	Sabah akşam 1 tablet	Sabah akşam 1 tablet	sabah akşam|1 tablet	
+S	dosage	Günde bir kez 1 kapsül	Günde bir kez 1 kapsül	günde bir kez|1 kapsül	
+S	dosage	Günde 1 x 1 tablet	Günde 1 x 1 tablet	günde 1 x 1 tablet|günde 1|1 tablet	
+S	dosage	Rp.\nAmoklavin BID 1000 mg\nD: 1 kutu\nS: 2x1 tok karnına	1000 mg, 2x1 tok karnına	1000 mg|2x1|tok karnına	
+S	dosage	Rp.\nParol 500 mg tb\nDIB\nS: 3x1	500 mg, 3x1	500 mg|3x1	
+T	dosage	METOTREKSAT 2,5 mg\n100 Tablet\nHaftada 1 kez 4 tablet	2,5 mg, Haftada 1 kez 4 tablet	2,5 mg|4 tablet<haftada	
+T	dosage	METOTREKSAT 2,5 mg\nHAFTADA BİR GÜN 3 TABLET	2,5 mg, HAFTADA BİR GÜN 3 TABLET	2,5 mg|3 tablet<haftada	
+T	dosage	FOSAMAX 70 mg\nHaftada 1 tablet	70 mg, Haftada 1 tablet	70 mg|1 tablet<haftada	
+T	dosage	FOSAMAX 70 mg\nHaftalık tablet\n4 Tablet	70 mg, Haftalık tablet	70 mg	haftalık olduğu söylenmeli
+T	dosage	BONVIVA 150 mg\nAyda 1 tablet	150 mg, Ayda 1 tablet	150 mg|1 tablet<ayda	
+T	dosage	BONVIVA 150 mg Film Tablet\n1 Tablet	150 mg	150 mg	
+T	dosage	ARIMIDEX 1 mg\nGünde 1 tablet	1 mg, Günde 1 tablet	1 mg|günde 1 tablet	
+T	dosage	DEKSAMET 8 mg\n2 günde bir 1 tablet	8 mg, 2 günde bir 1 tablet	8 mg|2 günde bir|1 tablet<2 günde	
+T	dosage	PREDNOL 16 mg\nGün aşırı 1 tablet	16 mg, Gün aşırı 1 tablet	16 mg|1 tablet<gün aşırı	
+T	dosage	ZİTROMAX 250 mg\n3 günde bir 1 tablet	250 mg, 3 günde bir 1 tablet	250 mg|3 günde bir|1 tablet<3 günde	
+T	dosage	FLIXABI\nİki günde bir 1 kapsül	İki günde bir 1 kapsül	1 kapsül<iki günde	
+T	dosage	DUROGESIC 25 mcg/saat\nTransdermal flaster\n3 günde bir değiştirilir	25 mcg/saat, 3 günde bir değiştirilir	25 mcg/saat|3 günde bir	
+T	dosage	D VİT 1000 IU\nHaftada 3 kez 5 damla	1000 IU, Haftada 3 kez 5 damla	1000 iu|5 damla<haftada	
+T	dosage	COLASTIN 20 mg\n15 günde bir	20 mg, 15 günde bir	20 mg|15 günde bir	
+T	dosage	APRANAX 550 mg\nAç karnına alınmamalıdır	550 mg, Aç karnına alınmamalıdır	550 mg|aç karnına<alınmamalı	
+T	dosage	MAJEZİK 100 mg\nAç karnına almayınız	100 mg, Aç karnına almayınız	100 mg|aç karnına<almayınız	
+T	dosage	ASPİRİN 500 mg\nAç karnına kullanmayınız	500 mg, Aç karnına kullanmayınız	500 mg|aç karnına<kullanmayınız	
+T	dosage	NAPROSYN 500 mg\nTok karnına değil aç karnına	500 mg, Tok karnına değil aç karnına	500 mg|aç karnına	
+T	dosage	PAROL 500 mg\nGünde 8 tabletten fazla almayınız	500 mg, Günde 8 tabletten fazla almayınız	500 mg|günde 8<fazla	
+T	dosage	MİNOSET PLUS\nGünde 6 tabletten fazla kullanmayınız	Günde 6 tabletten fazla kullanmayınız	günde 6<fazla	
+T	dosage	VERMİDON\n24 saatte 8 tableti aşmayınız	24 saatte 8 tableti aşmayınız		üst sınır basılı satırıyla söylenir
+T	dosage	PAROL 500 mg\nGünde en fazla 4 tablet	500 mg, Günde en fazla 4 tablet	500 mg|4 tablet<en fazla	
+T	dosage	CALPOL\nGünde en çok 4 ölçek	Günde en çok 4 ölçek	4 ölçek<en çok	
+T	dosage	PAROL 500 mg\nGünlük doz 4000 mg'ı aşmamalıdır	500 mg, Günlük doz 4000 mg'ı aşmamalıdır	500 mg|4000 mg<aşma	
+T	dosage	PARASETAMOL\nGünde 4 g'ı aşmayınız	Günde 4 g'ı aşmayınız	4 g<aşma	
+T	dosage	NUROFEN 200 mg\nGünde 1200 mg'dan fazla almayınız	200 mg, Günde 1200 mg'dan fazla almayınız	200 mg|1200 mg<fazla	
+T	dosage	PEDİFEN 100 mg/5 ml\nGünde 20-30 mg/kg	100 mg/5 ml, ?	?	
+T	dosage	İBUFEN 100 mg/5 ml\nGünlük doz 20 mg/kg	100 mg/5 ml, Günlük doz 20 mg/kg	100 mg/5 ml|20 mg/kg	
+T	dosage	AMOKLAVİN 400 mg\nÇocuklarda 45 mg/kg/gün	400 mg, Çocuklarda 45 mg/kg/gün	400 mg|45 mg/kg/gün	
+T	dosage	GENTAMİSİN 80 mg\n3 mg/kg/gün	80 mg, 3 mg/kg/gün	80 mg|3 mg/kg/gün	
+T	dosage	DUROGESIC 25 mcg/saat\nTransdermal flaster	25 mcg/saat	25 mcg/saat	
+T	dosage	NITRODERM TTS 5 mg/24 saat	5 mg/24 saat	5 mg/24 saat	
+T	dosage	ZİTROMAX 500 mg\n3 Tablet	500 mg	500 mg	
+T	dosage	AZİTRO 500 mg\n3 TABLET	500 mg	500 mg	
+T	dosage	CIALIS 20 mg\n4 Tablet	20 mg	20 mg	
+T	dosage	FLUCAN 150 mg\n1 Kapsül	150 mg	150 mg	
+T	dosage	TRİFLUCAN 150 mg\n2 kapsül	150 mg	150 mg	
+T	dosage	RELPAX 40 mg\n2 tablet	40 mg	40 mg	
+T	dosage	COVERAM 5 mg/5 mg\n30 Tablet	5 mg/5 mg	5 mg|5 mg	
+T	dosage	COVERAM 10 mg/10 mg\n30 Tablet	10 mg/10 mg	10 mg|10 mg	
+T	dosage	CADUET 10 mg/10 mg\nFilm tablet	10 mg/10 mg	10 mg|10 mg	
+T	dosage	TRİPLİXAM 5 mg/1,25 mg/5 mg	5 mg/1,25 mg/5 mg	5 mg|1,25 mg|5 mg	
+T	dosage	EXFORGE HCT 10 mg/160 mg/12,5 mg	10 mg/160 mg/12,5 mg	10 mg|160 mg|12,5 mg	
+T	dosage	VERMİDON PLUS\nParasetamol 250 mg\nPropifenazon 150 mg\nKafein 50 mg	250 mg, 150 mg, 50 mg	250 mg|150 mg|50 mg	
+T	dosage	THERAFLU FORTE\nParasetamol 650 mg\nFeniramin maleat 20 mg\nFenilefrin HCl 10 mg	650 mg, 20 mg, 10 mg	650 mg|20 mg|10 mg	
+T	dosage	A-FERİN FORTE\nHer film tablet 650 mg parasetamol, 4 mg klorfeniramin maleat içerir	650 mg, 4 mg	650 mg|4 mg	
+T	dosage	KATARİN\n500 mg parasetamol\nYardımcı madde: 120 mg laktoz	500 mg	500 mg|120 mg<laktoz	yardımcı madde doz değildir
+T	dosage	PRİMOLUT-N 5 mg\nLaktoz monohidrat 70 mg içerir	5 mg	5 mg|70 mg<laktoz	yardımcı madde doz değildir
+T	dosage	RENNIE\nSodyum 23 mg'dan az		23 mg<sodyum	yardımcı madde sınırı doz değildir
+T	dosage	Sabah 1, akşam 2 tablet	Sabah 1, akşam 2 tablet	2 tablet<sabah 1	
+T	dosage	Sabah 1 öğle 1 akşam 2 tablet	Sabah 1 öğle 1 akşam 2 tablet	2 tablet<sabah 1	
+T	dosage	TEGRETOL 200 mg\nSabah 1 tablet, akşam 2 tablet	200 mg, Sabah 1 tablet, akşam 2 tablet	200 mg|1 tablet<sabah|2 tablet<akşam	
+T	dosage	LUMİNAL\nSabah yarım, akşam 1 tablet	Sabah yarım, akşam 1 tablet	1 tablet<yarım	
+T	dosage	AUGMENTİN\nGünde bir buçuk ölçek	Günde bir buçuk ölçek	günde bir buçuk ölçek	
+T	dosage	COUMADIN 5 mg\nGünde bir buçuk tablet	5 mg, Günde bir buçuk tablet	5 mg|günde bir buçuk tablet	
+T	dosage	COUMADIN 5 mg\nGünde yarım tablet	5 mg, Günde yarım tablet	5 mg|günde yarım tablet	
+T	dosage	LEVOTİRON 100 mcg\nGünde 1 tablet, pazar günleri yarım	100 mcg, Günde 1 tablet, pazar günleri yarım	100 mcg|günde 1 tablet	
+T	dosage	DEVİT-3\nGünde 3 damla	Günde 3 damla	günde 3<damla	
+T	dosage	DEVİT-3\nGünde 10 damla	Günde 10 damla	günde 10<damla	
+T	dosage	LANTUS\nGünde 10 ünite	Günde 10 ünite	10 ünite|günde 10<ünite	
+T	dosage	PAROL 500 mg\n1+0+1 tablet	500 mg, 1+0+1 tablet	500 mg|1 tablet<1+0+1	
+T	dosage	PAROL 500 mg\n1-0-1	500 mg, 1-0-1	500 mg	
+T	dosage	CORASPIN 100 mg\n1x1 (öğle, tok)	100 mg, 1x1 (öğle, tok)	100 mg|1x1	
+T	dosage	PAROL 500 mg\nS: 2*1	500 mg, 2*1	500 mg	
+T	dosage	PAROL 500 mg\n4x2	500 mg, 4x2	500 mg|4x2	
+T	dosage	AMOKLAVİN\n12 yaş üstü: günde 2 kez 1 tablet\n6-12 yaş: günde 2 kez yarım tablet	12 yaş üstü: günde 2 kez 1 tablet, 6-12 yaş: günde 2 kez yarım tablet	günde 2 kez|1 tablet<yaş	
+T	dosage	CALPOL\n1-5 yaş: günde 4 kez 1 ölçek\n6-12 yaş: günde 4 kez 2 ölçek	1-5 yaş: günde 4 kez 1 ölçek, 6-12 yaş: günde 4 kez 2 ölçek	günde 4 kez|1 ölçek<yaş|2 ölçek<yaş	
+T	dosage	NUROFEN\nYetişkin: 1-2 tablet	?	?	
+T	dosage	NUROFEN\n4-6 saatte bir 1 tablet	?	?	
+T	dosage	NUROFEN\n4 ila 6 saatte bir 1 tablet	4 ila 6 saatte bir 1 tablet	6 saatte bir<4	
+T	dosage	PAROL\n6 veya 8 saatte bir	6 veya 8 saatte bir	8 saatte bir<6	
+T	dosage	CİPRO 500 mg\nGünde 2 kez, 7 gün	500 mg, Günde 2 kez, 7 gün	500 mg|günde 2 kez	
+T	dosage	AUGMENTİN\n2x1 10 gün	2x1 10 gün	2x1	
+T	dosage	AUGMENTİN\nGünde 2 kez 10 gün	Günde 2 kez 10 gün	günde 2 kez	
+T	dosage	ACETYLCYSTEINE 600 mg\nGünde 1 efervesan tablet	600 mg, Günde 1 efervesan tablet	600 mg|günde 1	
+T	dosage	MAGNEZYUM 365 mg\nGünlük 1 tablet	365 mg, Günlük 1 tablet	365 mg|1 tablet	
+T	dosage	Omega-3 1200 mg\nGünde 1-2 kapsül	1200 mg, ?	?	
+T	dosage	SUPRADYN\nC Vitamini 180 mg\nÇinko 8 mg\nDemir 8 mg	180 mg, 8 mg	180 mg|8 mg	aynı güç bir kez söylenir
+T	dosage	SUDAFED 60 mg\n6 saatte bir 1 tablet. 24 saatte 4 tabletten fazla almayın	60 mg, 6 saatte bir 1 tablet. 24 saatte 4 tabletten fazla almayın	60 mg|6 saatte bir|1 tablet	
+T	dosage	OPTALGIN 1 g/2 ml Ampul	1 g/2 ml	1 g/2 ml	
+T	dosage	NOVALGIN 500 mg/ml\n2 ml	500 mg/ml	500 mg/ml	
+T	dosage	NACL %0,9\n100 ml	%0,9	%0,9	
+T	dosage	OKSAPAR 6000 anti-Xa IU/0,6 ml	6000 anti-Xa IU/0,6 ml	6000 anti-xa iu/0,6 ml	
+T	dosage	HUMALOG MIX 25 100 IU/ml	?	100 iu/ml	25 karışım oranı mı bölünmüş sayı mı, metinden anlaşılmaz
+T	dosage	MIXTARD 30 100 IU/ml	?	100 iu/ml	30 karışım oranı mı bölünmüş sayı mı, metinden anlaşılmaz
+T	dosage	B12 VİTAMİNİ 1000 mcg/ml\n5 ampul	1000 mcg/ml	1000 mcg/ml	
+T	dosage	MADOPAR 125 mg\n(100 mg/25 mg)	125 mg, 100 mg/25 mg	125 mg|100 mg|25 mg	
+T	dosage	DEPAKİN CHRONO 500 mg\n30 bölünebilir tablet	500 mg	500 mg	
+T	dosage	EXELON 4,6 mg/24 saat	4,6 mg/24 saat	4,6 mg/24 saat	
+T	dosage	ADRENALİN 1 mg/1 ml	1 mg/1 ml	1 mg/1 ml	
+T	dosage	ADRENALİN 0,5mg/ml	0,5mg/ml	0,5mg/ml	
+T	dosage	KETOROLAK 30 mg/1 ml	30 mg/1 ml	30 mg/1 ml	
+T	dosage	PULMICORT 0,25 mg/ml 2 ml	0,25 mg/ml	0,25 mg/ml	
+T	dosage	PREDNOL-L 40 mg\n1 Ampul	40 mg	40 mg	
+T	dosage	ACI BADEM KREMİ\nNet 50 ml			
+S	expiry	PAROL 500 mg\nSKT: 08.2027\nParti No: 24K311	2027-08-31	2027-08-31	
+S	expiry	Parti No: A2411\nÜretim Tarihi: 11.2024\nSon Kullanma Tarihi: 11.2027	2027-11-30	2027-11-30	
+S	expiry	LOT 23H18\nEXP 08/2027	2027-08-31	2027-08-31	
+S	expiry	LOT: 5F113\nMFG: 06/2025\nEXP: 05/2028	2028-05-31	2028-05-31	
+S	expiry	Ü.T.: 03.2025 S.K.T.: 03.2028 P.N.: 5031	2028-03-31	2028-03-31	
+S	expiry	SKT 2027-09\nSN 10034567891234	2027-09-30	2027-09-30	
+S	expiry	TETT: 14.02.2027\nParti: L6344	2027-02-14	2027-02-14	
+S	expiry	Tavsiye Edilen Tüketim Tarihi: 14.02.2027	2027-02-14	2027-02-14	
+S	expiry	TETT/PARTİ NO: 14.02.2027	2027-02-14	2027-02-14	
+S	expiry	Son Tüketim Tarihi: 26.12.2026	2026-12-26	2026-12-26	
+S	expiry	STT 26.12.26	2026-12-26	2026-12-26	
+S	expiry	S.T.T: 27.12.2026	2026-12-27	2026-12-27	
+S	expiry	ÜRETİM TARİHİ: 10.12.2026\nSON TÜKETİM TARİHİ: 30.12.2026	2026-12-30	2026-12-30	
+S	expiry	PINAR SÜT 1 L\nTETT: 15.04.2027 14:32 L3	2027-04-15	2027-04-15	
+S	expiry	EXP 15 AUG 2027	2027-08-15	2027-08-15	
+S	expiry	EXP AUG 2027	2027-08-31	2027-08-31	
+S	expiry	EXP. DATE: 11.2027	2027-11-30	2027-11-30	
+S	expiry	SON KUL. TAR.: 12.2028	2028-12-31	2028-12-31	
+S	expiry	Son Kullanma Tarihi 31.12.2025	2025-12-31	2025-12-31	
+S	expiry	SKT:12/27	2027-12-31	2027-12-31	
+S	expiry	BEST BEFORE: 12.05.2027	2027-05-12	2027-05-12	
+S	expiry	BB 12.05.2027	2027-05-12	2027-05-12	
+S	expiry	Son Tük. Tar.: 12.05.2027	2027-05-12	2027-05-12	
+S	expiry	SON KULLANIM TARİHİ: 12.05.2027	2027-05-12	2027-05-12	
+S	expiry	USE BY 12.05.2027	2027-05-12	2027-05-12	
+S	expiry	SKT 08 2027	2027-08-31	2027-08-31	
+S	expiry	SKT 12 / 2027	2027-12-31	2027-12-31	
+S	expiry	EXP 08 2027	2027-08-31	2027-08-31	
+S	expiry	SKT\n08.2027	2027-08-31	2027-08-31	
+S	expiry	TETT\n14.02.2027\nLOT\n6344	2027-02-14	2027-02-14	
+T	expiry	ÜT\nSKT\n03.2025\n03.2028	?	?	
+T	expiry	ÜT SKT\n03.2025 03.2028	?	?	
+T	expiry	PARTİ NO SKT\n24311 03.2028	2028-03-31	2028-03-31	
+T	expiry	İmal Tar. 03.2025 Son Kul. Tar. 03.2028	2028-03-31	2028-03-31	
+T	expiry	Üretim T. 10.12.2026 TETT 10.12.2027	2027-12-10	2027-12-10	
+T	expiry	TETT: 10.12.2027 ÜRETİM: 10.12.2026	2027-12-10	2027-12-10	
+T	expiry	SKT ve seri no kutunun altındadır.\nÜretim izni 12/2019			
+T	expiry	SKT: Kapak üzerindedir\n12.05.2025			
+T	expiry	Açıldıktan sonra 6 ay içinde tüketiniz\nTETT 12.05.2027	2027-05-12	2027-05-12	
+T	expiry	TETT: Üretim tarihinden itibaren 24 ay\nÜT: 01.12.2026			
+T	expiry	-18°C TETT: 01.06.2027 +4°C TETT: 28.12.2026	?	?	
+T	expiry	TETT (-18°C): 01.06.2027\nÇözündükten sonra 24 saat	2027-06-01	2027-06-01	
+T	expiry	TETT 12.10.2026 (buzdolabında) 12.03.2027 (derin dondurucuda)	?	?	
+T	expiry	BUZDOLABINDA SKT: 01.2027\nODA SICAKLIĞINDA SKT: 12.2026	?	?	
+T	expiry	Exp: 27-08-15	2027-08-15	2027-08-15	
+T	expiry	EXP 27.08.15\nMADE IN KOREA	2027-08-15	2027-08-15	
+T	expiry	EXP 2027.08.15	2027-08-15	2027-08-15	
+T	expiry	EXP 20270815	2027-08-15	2027-08-15	
+T	expiry	EXP 05/03/2027\nMADE IN USA	?	?2027-03-05	iki sıra da geçerli (5 Mart / 3 Mayıs)
+T	expiry	EXP 12/25/2027	2027-12-25	2027-12-25	
+T	expiry	Lale Sk. T. 12/2025 sayılı izin			
+T	expiry	Gül Sk. T: 12-2025			
+T	expiry	Karanfil Sk T 5/2024			
+T	expiry	Fındık Kırığı\nSTT12.05.2027	2027-05-12	2027-05-12	
+T	expiry	SKT: 08.2027\nFiyat değişiklik tarihi: 01.12.2026	2027-08-31	2027-08-31	
+T	expiry	Fiyat Tarihi 01.12.2026			
+T	expiry	TETT 12.01	?	?	
+T	expiry	TETT: 24.12	2026-12-24	2026-12-24	
+T	expiry	SKT: 05.28\nLOT 1213	2028-05-31	2028-05-31	
+T	expiry	EKMEK\nÜT: 21.12.2026\nTETT: 23.12.2026	2026-12-23	2026-12-23	
+T	expiry	YUMURTA\nTETT: 10.01.2027 Yumurtlama: 13.12.2026	2027-01-10	2027-01-10	
+T	expiry	YUMURTA\nTETT: 10.01 Yumurtlama: 13.12.2026	2027-01-10	2027-01-10	
+T	expiry	Yumurtlama Tarihi Son Tüketim Tarihi\n13.12.2026 10.01.2027	?	?	
+T	expiry	Kesim Tarihi: 20.12.2026 SKT: 27.12.2026	2026-12-27	2026-12-27	
+T	expiry	Paketleme Tarihi: 20.12.2026\nSon Tüketim Tarihi: 27.12.2026	2026-12-27	2026-12-27	
+T	expiry	Paketleme/Son Tüketim Tarihi: 20.12.2026/27.12.2026	2026-12-27	2026-12-27	
+T	expiry	Dolum Tarihi / TETT: 01.12.2026 / 01.12.2027	2027-12-01	2027-12-01	
+T	expiry	Dolum T. TETT\n01.12.2026 01.12.2027	?	?	
+T	expiry	TETT Dolum T.\n01.12.2027\n01.12.2026	2027-12-01	2027-12-01	
+T	expiry	TETT PARTİ\n01.12.2027 L336	2027-12-01	2027-12-01	
+T	expiry	İnceleme: 11.2025 SKT 2028.11	2028-11-30	2028-11-30	
+T	expiry	SKT: 11.2027 Seri: 2025.11	2027-11-30	2027-11-30	
+T	expiry	S.K.T:01.2028LOT:A12	2028-01-31	2028-01-31	
+T	expiry	SKT 01.2028 01.2025 ÜT	?	?	
+T	expiry	ÜT:03.2025SKT:03.2028	2028-03-31	2028-03-31	
+T	expiry	SKT. 03.2028 İTH. TAR. 03.2025	2028-03-31	2028-03-31	
+T	expiry	SKT 30.02.2027	?	?	
+T	expiry	SKT:08.2O27	?	?	
+T	expiry	SKT: O8.2027	?	?	
+T	expiry	SKT: 0 8.2027	?	?	
+T	expiry	SKT:1 2.2027	?	?	
+T	expiry	SKT: 2.2027	2027-02-28	2027-02-28	
+T	expiry	Garanti Son Tarihi 12.2027			
+T	expiry	RUHSAT TARİHİ: 12.05.2015\nSKT: 12.2027	2027-12-31	2027-12-31	
+T	expiry	Kampanya son tarihi: 31.12.2026			
+T	expiry	İLK KULLANIM: 01.12.2026 SKT: 08.2027	2027-08-31	2027-08-31	
+S	price	DOMATES\n34,95 TL/KG	?	?	
+S	price	SÜT 1 L\n34,95 TL\nBirim fiyat: 34,95 TL/L	34,95 TL	34,95	
+S	price	MAKARNA 500 G\nFİYAT: 18,75 TL\nBirim Fiyat: 37,50 TL/KG	18,75 TL	18,75	
+S	price	MAKARNA 500 G\nBirim Fiyatı 37,50 TL/KG\n18,75 TL	18,75 TL	18,75	
+S	price	A101\nSÜT *34,95\nEKMEK *10,00\nTOPLAM *44,95\nNAKİT *50,00\nPARA ÜSTÜ *5,05	44,95 TL	44,95	
+S	price	BİM\nARA TOPLAM *44,95\nTOPKDV *0,44\nTOPLAM *44,95\nKREDİ KARTI *44,95	44,95 TL	44,95	
+S	price	MİGROS\nTOPLAM 144,95 TL\nMONEY İNDİRİM -10,00 TL\nÖDENECEK TUTAR 134,95 TL	134,95 TL	134,95	
+S	price	GENEL TOPLAM: 1.250,00 TL	1.250,00 TL	1.250,00	
+S	price	TUTAR: 249,90 TL\nKDV DAHİLDİR	249,90 TL	249,90	
+S	price	FİYATI: 249,90 TL	249,90 TL	249,90	
+S	price	Satış Fiyatı: 249,90 ₺	249,90 TL	249,90	
+S	price	KDV Dahil Satış Fiyatı 249,90 TL	249,90 TL	249,90	
+S	price	₺249,90	249,90 TL	249,90	
+S	price	249.90 TL	249.90 TL	249.90	
+S	price	AYAKKABI\n1.299,00 TL	1.299,00 TL	1.299,00	
+S	price	KAHVE 45 TL	45 TL	45	
+S	price	Çay 15₺	15 TL	15	
+S	price	TAKSİ\nTutar 185,50 TL	185,50 TL	185,50	
+S	price	FATURA\nÖdenecek Tutar: 356,40 TL\nSon Ödeme Tarihi: 28.12.2026	356,40 TL	356,40	
+S	price	ELEKTRİK FATURASI\nEnerji Bedeli 210,00 TL\nKDV 42,00 TL\nTOPLAM FATURA TUTARI 252,00 TL	252,00 TL	252,00	
+S	price	Etiket Fiyatı: 89,90 TL	89,90 TL	89,90	
+S	price	Fiyat (KDV Dahil): 89,90 TL	89,90 TL	89,90	
+T	price	ETİ BROWNİ\nFiyat: 75 kuruş	75 kuruş	0,75	basıldığı gibi
+T	price	SAKIZ 50 kuruş	50 kuruş	0,50	basıldığı gibi
+T	price	Fiyat: 50 KR	50 kuruş	0,50	
+T	price	DUTY FREE\nFiyat: 25 €	?	?	
+T	price	Fiyat: 25 EUR	?	?	
+T	price	Fiyat: 12 USD	?	?	
+T	price	Fiyat: 12,50 $	?	?	
+T	price	KREM\nToplam 60 tablet			
+T	price	VİTAMİN\nToplam: 30 kapsül			
+T	price	FİYAT: 3 AL 2 ÖDE\n45,90 TL	45,90 TL	45,90	
+T	price	Fiyat 2 adet 80,00 TL	80,00 TL	?	basılı tutar (kos.py ile aynı)
+T	price	Toplam 6 rulo 129,90 TL	129,90 TL	129,90	
+T	price	Toplam 12 rulo\n129,90 TL	129,90 TL	129,90	
+T	price	Toplam 48 yaprak\n12,90 TL	12,90 TL	12,90	
+T	price	Toplam 2 porsiyon			
+T	price	Toplam 3 saat			
+T	price	Toplam 24 ay garanti			
+T	price	Toplam 5 katlı			
+T	price	NORMAL FİYAT: 100,00 TL\nİNDİRİMLİ FİYAT: 79,90 TL	79,90 TL	79,90	
+T	price	Liste Fiyatı: 100,00 TL\nİndirimli Fiyat: 79,90 TL	79,90 TL	79,90	
+T	price	Liste Fiyatı 100,00 TL\nSatış Fiyatı 79,90 TL	79,90 TL	79,90	
+T	price	Etiket Fiyat: 100,00 TL\nKasa Fiyat: 79,90 TL	79,90 TL	79,90	
+T	price	Önceki Fiyat: 100,00 TL\nYeni Fiyat: 79,90 TL	79,90 TL	79,90	
+T	price	ESKİ FİYAT 100,00 TL\nYENİ FİYAT 79,90 TL	79,90 TL	79,90	
+T	price	Eski Fiyatı: 100,00 TL\nYeni Fiyatı: 79,90 TL	79,90 TL	79,90	
+T	price	FİYAT 100,00 TL\nKARTLA 79,90 TL	100,00 TL	100,00	
+T	price	PİYASA FİYATI: 100,00 TL\nFİYATIMIZ: 79,90 TL	79,90 TL	79,90	
+T	price	99,90 TL 79,90 TL	?	?	hangisi olduğu yazmıyor; kos.py 79,90 kabul ediyordu
+T	price	99,90 TL\n79,90 TL	?	?	hangisi olduğu yazmıyor; kos.py 79,90 kabul ediyordu
+T	price	%20 İNDİRİM\n100,00 TL\n80,00 TL	?	?	hangisi olduğu yazmıyor; kos.py 80,00 kabul ediyordu
+T	price	Son 30 günün en düşük fiyatı 69,90 TL\n79,90 TL	79,90 TL	79,90	
+T	price	KDV HARİÇ FİYAT: 100,00 TL\nKDV DAHİL FİYAT: 120,00 TL	120,00 TL	120,00	
+T	price	KDV HARİÇ: 100,00 TL\nKDV DAHİL: 120,00 TL	120,00 TL	120,00	
+T	price	KDV TOPLAM 8,50\nTOPLAM 102,50	102,50 TL	102,50	
+T	price	KDV TOPLAMI 8,50\nTOPLAM 102,50	102,50 TL	102,50	
+T	price	KDV TUTAR 8,50\nTOPLAM 93,50	93,50 TL	93,50	
+T	price	KDV TUTARI 8,50\nTOPLAM 93,50	93,50 TL	93,50	
+T	price	İNDİRİM TUTAR 10,00\nTOPLAM 90,00	90,00 TL	90,00	
+T	price	İNDİRİM TOPLAM 10,00\nTOPLAM 90,00	90,00 TL	90,00	
+T	price	TOPLAM KDV 8,50\nTOPLAM 102,50	102,50 TL	102,50	
+T	price	MAL HİZMET TOPLAM TUTARI 100,00 TL\nHESAPLANAN KDV 20,00 TL\nVERGİLER DAHİL TOPLAM TUTAR 120,00 TL\nÖDENECEK TUTAR 120,00 TL	120,00 TL	120,00	
+T	price	TOPLAM TUTAR 100,00 TL\nKDV 20,00 TL\nÖDENECEK TUTAR 120,00 TL	120,00 TL	120,00	
+T	price	TOPLAM 100,00\nİNDİRİM 20,00\nÖDENECEK 80,00	80,00 TL	80,00	
+T	price	TOPLAM 100,00\nİSKONTO 20,00\nNET TOPLAM 80,00	80,00 TL	80,00	
+T	price	KIYMA\n1 KG FİYATI: 489,90 TL\n0,500 KG\nTUTAR: 244,95 TL	244,95 TL	244,95	
+T	price	KIYMA\nKG FİYATI 489,90 TL\nNET 0,512 KG\n250,83 TL	250,83 TL	250,83	
+T	price	KIYMA\nKG Fiyat: 489,90 TL\nFiyat: 250,83 TL	250,83 TL	250,83	
+T	price	PEYNİR\n1 KG = 389,90 TL\n155,96 TL	155,96 TL	155,96	
+T	price	PEYNİR 400 G\n155,96 TL\n389,90 TL / 1 KG	155,96 TL	155,96	
+T	price	PEYNİR 400 G\n389,90 TL / 1 KG\n155,96 TL	155,96 TL	155,96	
+T	price	PEYNİR 400 G\n1 KG 389,90 TL\n155,96 TL	155,96 TL	155,96	
+T	price	ŞAMPUAN\n100 ML 12,50 TL\n62,50 TL	62,50 TL	62,50	
+T	price	ŞAMPUAN\n100 ml fiyatı: 12,50 TL\n62,50 TL	62,50 TL	62,50	
+T	price	ŞAMPUAN\nLitre Fiyatı: 125,00 TL\n62,50 TL	62,50 TL	62,50	
+T	price	KAĞIT HAVLU\n1 rulo 9,90 TL\n118,80 TL	118,80 TL	118,80	
+T	price	SU 6x1,5 L\n1 L 5,00 TL\n45,00 TL	45,00 TL	45,00	
+T	price	DOMATES\n34,95\nTL/KG	?	?	
+T	price	DOMATES KG 34,95 TL	?	?	kilo fiyatı; kos.py 34,95 kabul ediyordu, itiraz: fiyat değil
+T	price	TELEVİZYON\n9 taksit 1.111,00 TL\nPeşin 9.999,00 TL	9.999,00 TL	9.999,00	
+T	price	TELEVİZYON\n9 x 1.111,00 TL\n9.999,00 TL	9.999,00 TL	9.999,00	
+T	price	TELEVİZYON\n1.111,00 TL x 9 ay\n9.999,00 TL	9.999,00 TL	9.999,00	
+T	price	TELEVİZYON\nAylık 1.111,00 TL\nPeşin fiyat 9.999,00 TL	9.999,00 TL	9.999,00	
+T	price	TELEVİZYON\nAylık 1.111,00 TL'den başlayan taksitlerle\n9.999,00 TL	9.999,00 TL	9.999,00	
+T	price	NAKİT 100,00 TL\nPARA ÜSTÜ 54,50 TL	?	?	
+T	price	Kazancınız 20,00 TL\n79,90 TL	79,90 TL	79,90	
+T	price	20 TL İNDİRİM\n79,90 TL	79,90 TL	79,90	
+T	price	200 TL ve üzeri alışverişe\n79,90 TL	?	79,90	koşullu fiyat: başka fiyat yoksa susulur (üçüncü inceleme, koordinatör kararı 22 Aralık)
+T	price	200 TL üzeri kargo bedava\nFiyat: 79,90 TL	79,90 TL	79,90	
+T	price	Depozito 5,00 TL\nSu 45,00 TL	45,00 TL	?	depozito dışında tek tutar (kos.py ile aynı)
+T	price	Kargo 49,90 TL\nÜrün 199,90 TL	199,90 TL	?	kargo dışında tek tutar (kos.py ile aynı)
+T	price	2. ÜRÜN 1 TL\nŞAMPUAN 89,90 TL	?	89,90	üçüncü tur: ikinci ürün koşulu varken tek ürünün fiyatı açık etiketli değil
+T	price	Elma\nFiyat 45\n90 TL	45,90 TL	45,90	
+T	price	ELMA\n45\n90 TL	45,90 TL	45,90	
+T	price	ELMA\n45,\n90 TL	45,90 TL	45,90	
+T	price	ELMA\n45 90 TL	?	?	
+T	price	ELMA\n₺45\n90	45,90 TL	45,90	
+T	price	ELMA\nFİYAT ₺ 45 90	?	?	
+T	price	ELMA\n45 TL\n90	45,90 TL	45,90	
+T	price	ELMA\n45 TL 90 KR	45,90 TL	45,90	
+T	price	ELMA 45⁹⁰ TL	45,90 TL	45,90	
+T	price	Menü Fiyat 1 kişi 250,00 TL	250,00 TL	250,00	
+T	price	MENÜ\nÇORBA 80 TL\nKEBAP 320 TL	?	?	
+T	price	Tarife: açılış 42,00 TL, km 28,00 TL	?	?	
+T	price	Otopark\n0-1 saat 60 TL\n1-3 saat 90 TL	?	?	
+T	price	Bakiye: 12,50 TL\nTutar: 20,00 TL	20,00 TL	20,00	
+T	price	Kartınızda kalan 12,50 TL	?	?	
+T	price	FİYAT\nADET\n45,90\n2	45,90 TL	45,90	
+T	price	ADET 2 FİYAT 45,90 TUTAR 91,80	91,80 TL	91,80	
+T	price	TOPLAM ÜRÜN 5\nTOPLAM 120,50	120,50 TL	120,50	
+T	price	TOPLAM 5\nTOPLAM TUTAR 120,50	120,50 TL	120,50	
+T	price	Toplam tasarruf 12,00 TL\nTOPLAM 120,50	120,50 TL	120,50	
+T	price	FİYAT 8690123456789			
+T	price	FİYAT: 1.250 TL	1.250 TL	1.250	
+T	price	FİYAT 1,250.00 TL	1,250.00 TL	1,250.00	
+T	price	FİYAT: 12,5 TL	12,5 TL	12,5	
+T	price	Son ödeme 28.12.2026\nTUTAR 356,40	356,40 TL	356,40	
+T	price	Gecikme Bedeli 12,00 TL\nFatura Tutarı 356,40 TL	356,40 TL	356,40	
+T	price	Güvence bedeli 500,00 TL\nÖdenecek 356,40 TL	356,40 TL	356,40	

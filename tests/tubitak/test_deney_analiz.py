@@ -9,12 +9,14 @@ VERİSİDİR — gerçek ölçüm değildir.
 """
 
 import contextlib
+import csv
 import importlib.util
 import io
 import math
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 R = Path(__file__).resolve().parents[2]
 FIKSTUR = Path(__file__).resolve().parent / 'fixtures'
@@ -223,6 +225,25 @@ class Yardimcilar(unittest.TestCase):
         self.assertEqual(n('03-2028'), n('03/2028'))
         self.assertNotEqual(n('500 mg'), n('50 mg'))
 
+    def test_deger_esit(self):
+        e = da.deger_esit
+        # Okuyucunun yazımı altın değerin yazımından farklı olabilir; değer aynıysa doğrudur.
+        for tur, okunan, altin in (
+                ('skt', '12.2027', '12/2027'), ('skt', '12-2027', '12/2027'), ('skt', '31.12.2027', '12/2027'),
+                ('skt', '12/27', '12/2027'), ('skt', '2027-12', '12/2027'), ('skt', '15.03.2028', '15/03/2028'),
+                ('skt', 'ARALIK 2027', '12/2027'), ('skt', '29 ŞUB 2028', '02.2028'), ('skt', 'SKT: 03/2028', '03/2028'),
+                ('fiyat', '1.245,90 TL', '1245,90'), ('fiyat', '45,9', '45,90 TL'), ('fiyat', '₺1.000', '1000,00'),
+                ('doz', '500 mg, 20 tablet', '500 mg'), ('doz', '2,5 mg', '2.5 mg'), ('doz', '1.000 mg', '1000 mg'),
+                ('doz', '500 Miligram', '500mg'), ('doz', '125 mg/5 ml', '125 mg / 5 ml')):
+            self.assertTrue(e(tur, okunan, altin), (tur, okunan, altin))
+        for tur, okunan, altin in (
+                ('skt', '12/2021', '12/2027'), ('skt', '01.12.2027', '12/2027'), ('skt', '12/2027', '15.12.2027'),
+                ('skt', '13/2027', '12/2027'), ('skt', '02/2027', '20.27'),
+                ('fiyat', '4,59', '45,90'), ('fiyat', '1.245,90', '12,45'), ('fiyat', '459', '45,90'),
+                ('doz', '125 mg', '0,125 mg'), ('doz', '125 mg', '0.125 mg'), ('doz', '50 mg', '500 mg'), ('doz', '500 mcg', '500 mg'), ('doz', '25 mg', '2,5 mg'),
+                ('doz', '20 tablet', '500 mg'), ('doz', '500 mg', '500 mg / 5 ml'), ('doz', '', '500 mg')):
+            self.assertFalse(e(tur, okunan, altin), (tur, okunan, altin))
+
     def test_turkce_sayi_bicimi(self):
         self.assertEqual(da.sayi(67500, 0), '67.500')
         self.assertEqual(da.yuzde(0.0064, 2), '%0,64')
@@ -285,6 +306,13 @@ class DeneyA(unittest.TestCase):
         self.assertEqual({y: o['ds'] for y, o in self.s['ozet'].items()}, {1: 8, 2: 8, 3: 7})
         self.assertEqual(self.s['ozet'][3]['ys_kesin_dil'], 0)   # tek hata çekinceliydi
 
+    def test_cikarilan_degerdeki_hata_orani(self):
+        """Duyarlılık analizinin girdisi: yanlış / çıkarılan (yanlış / bütün değerler değil)."""
+        for y, o in self.s['ozet'].items():
+            cikarilan = o['n'] - o['sessiz']
+            self.assertEqual(o['cikarilan'], cikarilan, y)
+            self.assertEqual(o['cikarilan_cp'], da.clopper_pearson(o['ys'], cikarilan))
+
     def test_mcnemar(self):
         m = self.s['mcnemar']
         self.assertEqual((m[(2, 'ys')]['b'], m[(2, 'ys')]['c']), (3, 0))
@@ -300,6 +328,152 @@ class DeneyA(unittest.TestCase):
         self.assertEqual(self.s['isi'][2][('50', '40')], [3, 0, 3])
         self.assertEqual(self.s['isi'][3][('300', '40')], [0, 2, 3])
         self.assertEqual(self.s['kadraj'], (1, 8))
+
+    def test_urunde_olmayan_deger_ana_sonuca_karismaz(self):
+        yol = FIKSTUR / 'deney_a_okumalar.csv'
+        metin = yol.read_text(encoding='utf-8').splitlines()
+        i = next(n for n, s in enumerate(metin) if s.startswith('foto_id'))
+        bas = metin[i].split(',')
+        satirlar = [dict(zip(bas, s)) for s in csv.reader(metin[i + 1:])]
+        fotolar = sorted({k['foto_id'] for k in satirlar})
+        for k in satirlar:
+            k['urunde_olmayan'] = 'yok'
+            if k['yol'] == '2' and k['foto_id'] in fotolar[:2]:
+                k['urunde_olmayan'] = 'skt=09.11.2026|fiyat=12,50 TL' if k['foto_id'] == fotolar[0] else 'skt=1/2027'
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'a.csv'
+
+            def yaz():
+                with p.open('w', encoding='utf-8', newline='') as f:
+                    w = csv.DictWriter(f, [*bas, 'urunde_olmayan'])
+                    w.writeheader()
+                    w.writerows(satirlar)
+            yaz()
+            s = da.deney_a_analiz(da.deney_a_oku(p)[1])
+            kod, cikti, _ = calistir(['a', str(p)])
+            self.assertEqual(kod, 0)
+            satirlar[0]['urunde_olmayan'] = 'son kullanma 2026'
+            yaz()
+            kod, _, hata = calistir(['a', str(p)])
+            self.assertEqual(kod, 1, 'biçimsiz kayıt sessizce sıfır sayılmamalı')
+            self.assertIn('urunde_olmayan', hata)
+        n = len(fotolar)
+        self.assertEqual({y: (v['k'], v['n']) for y, v in s['olmayan'].items()}, {1: (0, n), 2: (2, n), 3: (0, n)})
+        self.assertEqual(s['olmayan'][2]['tur'], {'doz': 0, 'skt': 2, 'fiyat': 1})
+        self.assertEqual(s['olmayan'][2]['wilson'], da.wilson(2, n))
+        eski = da.deney_a_analiz(self.kayitlar)
+        self.assertEqual({k: s[k] for k in ('ozet', 'mcnemar', 'kosullu', 'tur', 'urun')},
+                         {k: eski[k] for k in ('ozet', 'mcnemar', 'kosullu', 'tur', 'urun')}, 'ana sonuçlar değişmemeli')
+        self.assertIn('Üründe olmayan değer söylendi', cikti)
+        self.assertIn('foto × yol', cikti)
+        # Sütunu olmayan eski tablo: "0" değil "kayıt yok"
+        self.assertEqual({y: v['n'] for y, v in eski['olmayan'].items()}, {1: 0, 2: 0, 3: 0})
+        self.assertIn('kaydı yok', calistir(['a', str(yol)])[1])
+
+    def tablo_yaz(self, d, hatalar, altin=None, ad='okumalar.csv'):
+        """Sentetik tablo: {ürün: {yol: yanlış fotoğraf sayısı}}, ürün başına bir SKT ve 9 fotoğraf."""
+        sutunlar = da.GEREKLI_SUTUNLAR['deney_a_okumalar.csv']
+        satirlar, no = [], 0
+        for u, h in hatalar.items():
+            for i in range(9):
+                no += 1
+                for y in (1, 2, 3):
+                    yanlis = i < h.get(y, 0)
+                    satirlar.append({'foto_id': f'F{no:03d}', 'urun_id': u, 'kategori': 'gida', 'deger_id': f'{u}-skt', 'deger_turu': 'skt',
+                                     'altin_deger': '03/2028', 'isik_hedef_lx': 300, 'isik_lx': 300, 'aci_derece': i, 'yol': y,
+                                     'okunan_deger': '08/2028' if yanlis else '03/2028', 'seslendirildi_mi': 1, 'cekinceli': 0,
+                                     'dogru_mu': int(not yanlis), 'sure_s': 1})
+        p = Path(d) / ad
+        with p.open('w', encoding='utf-8', newline='') as f:
+            f.write('# SENTETİK test verisi\n')
+            y = csv.DictWriter(f, sutunlar)
+            y.writeheader()
+            y.writerows(satirlar)
+        (Path(d) / 'altin.csv').write_text(altin or 'urun_id,kategori,deger_id,deger_turu,altin_deger\n' + ''.join(
+            f'{u},gida,{u}-skt,skt,03/2028\n' for u in hatalar), encoding='utf-8')
+        return p
+
+    def test_tek_urunden_gelen_anlamlilik_soylenir(self):
+        """b=7, c=0 tek üründe: önceden yazılmış ölçüt 'karşılandı' der, karar satırı ürün düzeyinin desteklemediğini söyler."""
+        with tempfile.TemporaryDirectory() as d:
+            p = self.tablo_yaz(d, {'U01': {2: 7}, 'U02': {}, 'U03': {}})
+            m = da.deney_a_analiz(da.deney_a_oku(p)[1])['mcnemar'][(2, 'ys')]
+            self.assertEqual((m['b'], m['c'], round(m['p'], 4)), (7, 0, 0.0156))
+            self.assertEqual((m['b_urun'], m['b_deger'], m['c_urun'], m['urun_arti'], m['urun_eksi'], m['p_urun']), (1, 1, 0, 1, 0, 1.0))
+            kod, cikti, hata = calistir(['a', str(p)])
+        self.assertEqual(kod, 0, hata)
+        karar = next(s for s in cikti.splitlines() if s.startswith('| Ö1:'))
+        self.assertIn('| karşılandı — ama ürün düzeyinde desteklenmiyor', karar)
+        self.assertIn('| 2 vs 3 | Yanlış seslendirme | 7 (1 ürün, 1 değer) | 0 (0 ürün, 0 değer) | 1 | 0 |', cikti)
+        self.assertIn('b = 7 uyumsuz eş 1 üründen geliyor', cikti)
+
+    def test_yedi_urunden_gelen_anlamlilik_iki_duzeyde_de_ayni(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.tablo_yaz(d, {f'U{i:02d}': {2: 1 + i % 2} for i in range(1, 8)})
+            m = da.deney_a_analiz(da.deney_a_oku(p)[1])['mcnemar'][(2, 'ys')]
+            kod, cikti, hata = calistir(['a', str(p)])
+        self.assertEqual((m['b_urun'], m['urun_arti'], m['urun_eksi'], m['p_urun']), (7, 7, 0, 2 * 0.5 ** 7))
+        self.assertIn('| karşılandı |', next(s for s in cikti.splitlines() if s.startswith('| Ö1:')))
+        self.assertNotIn('desteklenmiyor', cikti)
+
+    def test_urun_ici_fark_yonu_net_sayilir(self):
+        """Bir üründe b=3, c=1 lehte; b=c berabere sayılır ve teste girmez."""
+        with tempfile.TemporaryDirectory() as d:
+            p = self.tablo_yaz(d, {'U01': {2: 3}, 'U02': {}})
+            satirlar = p.read_text(encoding='utf-8').splitlines()
+            # U01'in son fotoğrafı ve U02'nin iki fotoğrafı: birinde yalnız yol 3, birinde yalnız yol 2 yanlış
+            def yanlis(foto, yol):
+                i = next(i for i, s in enumerate(satirlar) if s.startswith(f'{foto},') and f',{yol},03/2028,1,0,1,' in s)
+                satirlar[i] = satirlar[i].replace(f',{yol},03/2028,1,0,1,', f',{yol},08/2028,1,0,0,')
+            yanlis('F009', 3), yanlis('F010', 3), yanlis('F011', 2)
+            p.write_text('\n'.join(satirlar) + '\n', encoding='utf-8')
+            m = da.deney_a_analiz(da.deney_a_oku(p)[1])['mcnemar'][(2, 'ys')]
+        self.assertEqual([m[k] for k in ('b', 'c', 'b_urun', 'c_urun', 'urun_arti', 'urun_eksi')], [4, 2, 2, 2, 1, 0])
+
+    def test_altin_liste_okumadan_sonra_degismisse_durur(self):
+        bas = 'urun_id,kategori,deger_id,deger_turu,altin_deger\n'
+        with tempfile.TemporaryDirectory() as d:
+            for altin, mesaj in ((bas + 'U01,gida,U01-skt,skt,08/2028\n', 'altin_deger tabloda "03/2028", altın listede "08/2028"'),
+                                 (bas + 'U01,gida,U01-fiyat,fiyat,45.90\n', 'U01-skt altın listede yok')):
+                p = self.tablo_yaz(d, {'U01': {2: 1}}, altin)
+                kod, cikti, hata = calistir(['a', str(p)])
+                self.assertEqual((kod, cikti), (1, ''))
+                self.assertIn(mesaj, hata)
+                self.assertIn('--yeniden-kilitle', hata)
+            # Kilitle uyuşmayan (elle değişmiş) liste de kabul edilmez.
+            p = self.tablo_yaz(d, {'U01': {2: 1}})
+            (Path(d) / 'altin_kilit.json').write_text('{"sha256": "0", "tarih": "x"}', encoding='utf-8')
+            kod, _, hata = calistir(['a', str(p)])
+            self.assertEqual(kod, 1)
+            self.assertIn('kilitlendikten sonra değişmiş', hata)
+
+    def test_altin_listesi_yoksa_ya_da_eksik_satir_varsa_soylenir(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.tablo_yaz(d, {'U01': {2: 1}})
+            altin = Path(d) / 'altin.csv'
+            with altin.open('a', encoding='utf-8') as f:
+                f.write('U02,gida,U02-skt,skt,05/2027\n')
+            kod, cikti, hata = calistir(['a', str(p)])
+            self.assertEqual(kod, 0, hata)
+            self.assertIn('hiç satırı olmayan 1 değer: U02-skt', cikti)
+            altin.rename(Path(d) / 'baska.csv')
+            self.assertIn('altın listeyle karşılaştırılmadı', calistir(['a', str(p)])[1])
+            self.assertIn('hiç satırı olmayan 1 değer', calistir(['a', str(p), '--altin', str(Path(d) / 'baska.csv')])[1])
+            # Asıl tablo (docs/…/veri/) listesiz analiz edilmez.
+            with mock.patch.object(da, 'VERI', Path(d).resolve()):
+                asil = self.tablo_yaz(d, {'U01': {2: 1}}, ad='deney_a_okumalar.csv')
+                altin.unlink()
+                kod, _, hata = calistir(['a', str(asil)])
+            self.assertEqual(kod, 1)
+            self.assertIn('--izlenen', hata)
+
+    def test_ayni_deger_kodu_iki_altin_deger_tasiyamaz(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.tablo_yaz(d, {'U01': {}})
+            s = p.read_text(encoding='utf-8')
+            p.write_text(s.replace('skt,03/2028', 'skt,05/2028', 1), encoding='utf-8')
+            with self.assertRaisesRegex(da.VeriHatasi, 'U01-skt için iki ayrı altın değer'):
+                da.deney_a_oku(p)
 
     def test_punto(self):
         _, _, en_kucuk = da.punto_analiz(FIKSTUR / 'deney_a_punto.csv')

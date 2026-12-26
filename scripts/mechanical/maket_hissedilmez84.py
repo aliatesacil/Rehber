@@ -83,13 +83,16 @@ def slice_mass(slicer, stl, infill):
         text = gcode.read_text(errors='ignore')
     m = re.search(r'filament used \[g\]\s*=\s*([0-9.]+)', text)
     t = re.search(r'estimated printing time \(normal mode\)\s*=\s*([^\n]+)', text)
-    return float(m.group(1)), (t.group(1).strip() if t else None)
+    # Dilimleyicinin ilerleme satırları dışında yazdığı her şey uyarıdır (ör. 'Detected print stability issues').
+    warnings = [line.strip() for line in (proc.stdout + proc.stderr).splitlines()
+                if line.strip() and not re.match(r'\d+ => |Slicing result exported', line.strip()) and line.strip() != str(stl)]
+    return float(m.group(1)), (t.group(1).strip() if t else None), warnings
 
 
 def tune(slicer, stl, target):
     lo, hi = 0.0, 99.0   # gyroid %100 doluluğu kabul etmez
-    m_lo, _ = slice_mass(slicer, stl, lo)
-    m_hi, t_hi = slice_mass(slicer, stl, hi)
+    m_lo, _, _ = slice_mass(slicer, stl, lo)
+    m_hi, t_hi, _ = slice_mass(slicer, stl, hi)
     if target <= m_lo:
         return {'infill_pct': 0.0, 'mass_g': m_lo, 'print_time': None, 'note': 'doluluk 0 bile hedefin üstünde'}
     if target >= m_hi:
@@ -98,8 +101,9 @@ def tune(slicer, stl, target):
     best = None
     for _ in range(9):
         mid = 0.5 * (lo + hi)
-        m, t = slice_mass(slicer, stl, mid)
-        best = {'infill_pct': round(mid, 1), 'mass_g': m, 'print_time': t}
+        mid = round(mid, 1)   # yazdığımız doluluk, dilimlediğimiz doluluk olsun
+        m, t, warnings = slice_mass(slicer, stl, mid)
+        best = {'infill_pct': mid, 'mass_g': m, 'print_time': t, 'warnings': warnings}
         if abs(m - target) <= TOL_G:
             break
         if m < target:
@@ -137,8 +141,8 @@ def main():
         results = dict(pool.map(lambda s: one(openscad, slicer, s), SIZES))
     report = {
         'note': 'PETG, REHBER-PETG-0.4mm.ini (3 duvar, gyroid). Doluluk, dilimleyici kütlesi gerçek bileklik '
-                'kütlesine eşit olacak şekilde seçildi. Maketin ağırlık merkezi gerçek bileklikten biraz yüksek: '
-                'sallanma bakımından maket daha zorlayıcıdır (güvenli taraf).',
+                'kütlesine eşit olacak şekilde seçildi. Ağırlık merkezleri ±0,2 mm içinde aynı: küçük bedenlerde maketinki '
+                'biraz alçak, M ve üstünde biraz yüksektir.',
         'sizes': results,
     }
     (MECH / 'maket.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -146,11 +150,11 @@ def main():
     for s in SIZES:
         r = results[s]
         sl = r['slicer']
-        good = r['watertight'] and abs(sl['mass_g'] - r['target_mass_g']) <= TOL_G + 0.05
+        good = r['watertight'] and abs(sl['mass_g'] - r['target_mass_g']) <= TOL_G + 0.005 and not sl.get('warnings')
         ok &= good
         print(f"{s:2}: hedef {r['target_mass_g']:.2f} g -> doluluk %{sl['infill_pct']:.1f}, dilimleyici {sl['mass_g']:.2f} g, "
               f"{sl.get('print_time')}, ağırlık merkezi maket {r['cog_height_mm']['maket_full_solid']} / gerçek "
-              f"{r['cog_height_mm']['real_band']} mm {'OK' if good else 'KONTROL'} {sl.get('note', '')}")
+              f"{r['cog_height_mm']['real_band']} mm {'OK' if good else 'KONTROL'} {sl.get('note', '')} {sl.get('warnings') or ''}")
     return 0 if ok else 1
 
 

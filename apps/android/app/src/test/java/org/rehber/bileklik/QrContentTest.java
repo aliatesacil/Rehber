@@ -109,12 +109,18 @@ public class QrContentTest {
 
   @Test
   public void turkishPaymentQrReadsMerchantAndAmountOnly() {
-    String emv = "000201" + "010212" + "5303949" + "540525.50" + "5802TR" + "5909KAFE ORNK" + "6304ABCD";
+    // CRC computed by services/ocr/gs1.py (CRC-16/CCITT-FALSE over everything up to "6304").
+    String emv = "000201" + "010212" + "5303949" + "540525.50" + "5802TR" + "5909KAFE ORNK" + "63045C3B";
     QrContent.Description d = QrContent.describe(emv);
     assertEquals(QrContent.Kind.PAYMENT, d.kind);
-    assertTrue(d.speech.contains("alıcı: KAFE ORNK"));
-    assertTrue(d.speech.contains("tutar: 25,50 Türk lirası"));
+    assertTrue(d.speech, d.speech.contains("Alıcı: KAFE ORNK."));
+    assertTrue(d.speech.contains("Tutar: 25,50 Türk lirası."));
     assertTrue(d.speech.contains("Ödeme yapılmadı"));
+    // A well-formed code with a wrong CRC was changed (sticker over the shop's code): say so.
+    QrContent.Description forged = QrContent.describe(emv.replace("5C3B", "ABCD"));
+    assertEquals(QrContent.Kind.PAYMENT, forged.kind);
+    assertTrue(forged.speech.contains("değiştirilmiş olabilir"));
+    assertFalse(forged.speech.contains("KAFE"));
     // Broken TLV falls back to plain text.
     assertEquals(QrContent.Kind.TEXT, QrContent.describe("000201XX").kind);
   }

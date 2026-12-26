@@ -93,6 +93,9 @@ class WristbandAssistRuntime {
     haveBleRxSeq_ = false;
     lastBleRxSeq_ = 0;
     lastReadSummary_[0] = '\0';
+    fall_ = health::FallDetector{};   // a new profile keeps a fall that has begun; a new start does not
+    ux_.reset();
+    routeCue_ = haptics::TactonId::None;
     applyUserProfile(profile);
   }
 
@@ -138,7 +141,7 @@ class WristbandAssistRuntime {
     if (!protocol::isValidBleCommandPacket(pkt, len)) return false;
     const BleCommand cmd = static_cast<BleCommand>(pkt[1]);
     const uint8_t seq = pkt[2];
-    if (haveBleRxSeq_ && seq == lastBleRxSeq_) return false;  // reject duplicate replay packet
+    if (haveBleRxSeq_ && seq == lastBleRxSeq_ && cmd != BleCommand::StopAll) return false;  // duplicate; STOP_ALL always stops
     haveBleRxSeq_ = true;
     lastBleRxSeq_ = seq;
 
@@ -146,7 +149,13 @@ class WristbandAssistRuntime {
       case BleCommand::Heartbeat:
         enqueueEvent(BleEvent::Ack, seq, 0);
         return true;
-      case BleCommand::Stop:
+      case BleCommand::Stop:   // the phone's route ended or its screen went dark: only its own direction cue ends (PROTOKOL.md)
+        if (routeCue_ != haptics::TactonId::None && tactonPlayer_.busy() && tactonPlayer_.active() == routeCue_) {
+          tactonPlayer_.stop(nowMs);
+        }
+        routeCue_ = haptics::TactonId::None;
+        enqueueEvent(BleEvent::Ack, seq, 0);
+        return true;
       case BleCommand::StopAll:
         triggerBargeInStop(nowMs);
         enqueueEvent(BleEvent::Ack, seq, 0);
@@ -164,7 +173,7 @@ class WristbandAssistRuntime {
       case BleCommand::ProfileSenior:
       case BleCommand::ProfileExpert: {
         UserProfileKind k = UserProfileKind::Standard;
-        if (profileFromBleOpcode(pkt[1], k)) applyUserProfile(k);
+        if (profileFromBleOpcode(pkt[1], k) && k != profileKind_) applyUserProfile(k);   // sent at every connection
         enqueueEvent(BleEvent::Ack, seq, 0);
         return true;
       }
@@ -200,6 +209,7 @@ class WristbandAssistRuntime {
             lightFinderActive_ = false;
           }
           playTacton(tid, nowMs);
+          routeCue_ = isRouteCue(cmd) ? tid : haptics::TactonId::None;
           enqueueEvent(BleEvent::Ack, seq, 0);
           return true;
         }
@@ -531,8 +541,14 @@ class WristbandAssistRuntime {
   const health::FallDetector& fallDetector() const { return fall_; }
   const haptics::AdaptiveTactonOutput& adaptiveHaptics() const { return adaptiveOut_; }
   bool lightFinderActive() const { return lightFinderActive_; }
+  const haptics::TactonPlayer& tactons() const { return tactonPlayer_; }
 
  private:
+  static constexpr bool isRouteCue(protocol::BleCommand c) {
+    using protocol::BleCommand;
+    return c == BleCommand::Left || c == BleCommand::Right || c == BleCommand::Straight || c == BleCommand::Arrived;
+  }
+
   void playTacton(haptics::TactonId id, uint32_t nowMs) {
     if (id == haptics::TactonId::None) return;
     if (haptics::isSafetyAlarmTacton(id)) clockPlayer_.stop();
@@ -562,6 +578,7 @@ class WristbandAssistRuntime {
   UserProfileKind profileKind_ = UserProfileKind::Standard;
   UserProfileSettings profile_ = settingsFor(UserProfileKind::Standard);
   BlindUserPreferences prefs_{};
+  haptics::TactonId routeCue_ = haptics::TactonId::None;   // the last direction the phone asked for
   BlindButtonUx ux_{};
   AnswerWait wait_{};
   WaitTask waitTask_ = WaitTask::Answer;

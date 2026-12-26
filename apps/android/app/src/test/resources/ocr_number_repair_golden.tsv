@@ -1,0 +1,263 @@
+# services/ocr/scene.py normalize_ocr_numbers() and OcrNumberRepair.java must both give these.
+# Columns: read<TAB>repaired. \n, \t and \\ are escaped. Checked by OcrNumberRepairTest and
+# tests/service/android_text_parity_test.py.
+PARASETAMOL\n5 00 mg tablet\n20 tablet	PARASETAMOL\n5 00 mg tablet\n20 tablet
+PARASETAMOL\n5,00 mg tablet	PARASETAMOL\n5,00 mg tablet
+PARASETAMOL 500 mg\ns«T: 12.2027	PARASETAMOL 500 mg\nSKT: 12.2027
+PARASETAMOL\n500 mgfilm tablet\n5 00 mg\ns«T: 12.2027	PARASETAMOL\n500 mg film tablet\n5 00 mg\nSKT: 12.2027
+NORVİSAN\n200 mg tablet\nÜT: 02/2025\nSKI: 02/2028\n8699477221007	NORVİSAN\n200 mg tablet\nÜT: 02/2025\nSKT: 02/2028\n8699477221007
+FERROVİT\n1000 mg kapsül\nÜT: 0412026\nSKT: 0412029\n8699252400923	FERROVİT\n1000 mg kapsül\nÜT: 0412026\nSKT: 04/2029\n8699252400923
+Zeytinyağı\nNet: 250 g\nÜretim Tarihi: 22.11.2026\nSon Tüketim Tarihi: 02.08 2027\nParti No: 39180	Zeytinyağı\nNet: 250 g\nÜretim Tarihi: 22.11.2026\nSon Tüketim Tarihi: 02.08.2027\nParti No: 39180
+X 500 mg\nSKT: 3 1.12.2027	X 500 mg\nSKT: 3 1.12.2027
+X 500 mg\nSKT: 5 12.2027	X 500 mg\nSKT: 5 12.2027
+Bal\nSon Tüketim Tarihi: 19.1 1.2027	Bal\nSon Tüketim Tarihi: 19.1 1.2027
+X 500 mg\nSKT: 05 12.2027	X 500 mg\nSKT: 05.12.2027
+Bal\nÜretim Tarihi: 17.11.2026\nSon Tüketimi Tarihi: 04.03.2027	Bal\nÜretim Tarihi: 17.11.2026\nSon Tüketim Tarihi: 04.03.2027
+BAKKAL\nFındık\n1000g\nBirim fiyat: 220,83 TU/kg\nFİYAT: 220, ,83 TL	BAKKAL\nFındık\n1000g\nBirim fiyat: 220,83 TL/kg\nFİYAT: 220,83 TL
+Tam Buğday Ekmeği\nBitim fiyat: 849,92 TUkg\nFİYAT: 339,97 TL\nDeğişim: 08.11.2026	Tam Buğday Ekmeği\nBirim fiyat: 849,92 TL/kg\nFİYAT: 339,97 TL\nDeğişim: 08.11.2026
+KARDİYOL\n2 50 mg tablet	KARDİYOL\n2 50 mg tablet
+PARODEX\n500 mg film tablet\n20 tablet\nLot: 24K311\nÜT: 03/2025\nSKT: 03/2027\n8699490998376	PARODEX\n500 mg film tablet\n20 tablet\nLot: 24K311\nÜT: 03/2025\nSKT: 03/2027\n8699490998376
+MARKET\nFındık\n750 g\nBirim fiyat: 876,35 TL/kg\nFİYAT: 657,26 TL\nDeğişim: 01.12.2026	MARKET\nFındık\n750 g\nBirim fiyat: 876,35 TL/kg\nFİYAT: 657,26 TL\nDeğişim: 01.12.2026
+Zeytinyağı\nNet: 500 g\nÜretim Tarihi: 09.11.2026\nSon Tüketim Tarihi: 05.04.2027\nParti No: 3918	Zeytinyağı\nNet: 500 g\nÜretim Tarihi: 09.11.2026\nSon Tüketim Tarihi: 05.04.2027\nParti No: 3918
+Parol 0,5 mg\nGünde 2 kez 1 tablet\nS.K.T.: 12.2027\nTETT: 12/03/2027\nTOPLAM: 1.250,00 TL	Parol 0,5 mg\nGünde 2 kez 1 tablet\nS.K.T.: 12.2027\nTETT: 12/03/2027\nTOPLAM: 1.250,00 TL
+Kapağı sıkı kapatınız. 500 mg'lık tablet. 5 mA. Ali'nin kutusu.	Kapağı sıkı kapatınız. 500 mg'lık tablet. 5 mA. Ali'nin kutusu.
+500 mg	500 mg
+50 mg	50 mg
+5 mg	5 mg
+5000 mg	5000 mg
+600 mg	600 mg
+500 mcg	500 mcg
+0 mg	0 mg
+00 mg	00 mg
+12.2021	12.2021
+11.2027	11.2027
+12.2028	12.2028
+02.2027	02.2027
+5 00 mg	5 00 mg
+1 000 mg	1 000 mg
+10 000 IU	10 000 IU
+2 50 mg	2 50 mg
+0 05 mg	0 05 mg
+12 5 mg	12 5 mg
+5 0 mg	5 0 mg
+2,5 00 mg	2,5 00 mg
+5 00 ml	5 00 ml
+1000 mg	1000 mg
+100 mg	100 mg
+000 mg	000 mg
+20 mg film tablet	20 mg film tablet
+1000 mg efervesan	1000 mg efervesan
+2 mg	2 mg
+200 mg	200 mg
+20 mcg	20 mcg
+20 ml	20 ml
+5 ma film tablet	5 ma film tablet
+5.mg tablet	5.mg tablet
+75 mg film tablet	75 mg film tablet
+20 mg tablet	20 mg tablet
+125 mg	125 mg
+1,25 mg	1,25 mg
+12 mg	12 mg
+1 gram	1 gram
+15 kez	15 kez
+1,6 kez	1,6 kez
+1 kez	1 kez
+SO99506G9Z 5601	SO99506G9Z 5601
+4S5,64 TL	4S5,64 TL
+5O0 mg	5O0 mg
+SKT: 12.2O27	SKT: 12.2O27
+SKT: l2/2027	SKT: l2/2027
+1O mg	1O mg
+s«T: 12.2027	SKT: 12.2027
+SKI: 02/2028	SKT: 02/2028
+SKI 12/2026	SKT: 12/2026
+SIKI 01/2027	SKT: 01/2027
+SKiz 07/2027	SKT: 07/2027
+SKIE 06/2027	SKT: 06/2027
+SK T::12/2027	SKT: 12/2027
+SK: 11/2026	SKT: 11/2026
+Sk 02/2027	SKT: 02/2027
+SKY: 04/2028	SKT: 04/2028
+SKE 05/2029	SKT: 05/2029
+S‹T: 03/2027	SKT: 03/2027
+ST 04/2026	ST 04/2026
+KT: 03/2028	KT: 03/2028
+kr 04/2026	kr 04/2026
+UT: 07/2025	UT: 07/2025
+ÜT: 07/2025	ÜT: 07/2025
+OT 02/2026	OT 02/2026
+Lot 5K440	Lot 5K440
+Sık 2 kez	Sık 2 kez
+SKT: 04/2029	SKT: 04/2029
+SKT: 12/2028	SKT: 12/2028
+SKT: 04/2027	SKT: 04/2027
+04/2028	04/2028
+01/2029	01/2029
+04/2026	04/2026
+12/2029	12/2029
+04/2019	04/2019
+07/2029	07/2029
+ÜT: 0412026	ÜT: 0412026
+SKT: 0012028	SKT: 0012028
+SKT: 1342028	SKT: 1342028
+SKT: 0452029	SKT: 0452029
+0412029	0412029
+Lot 0412029	Lot 0412029
+SKT: 04120290	SKT: 04120290
+SKT: 12. 2027	SKT: 12.2027
+SKT: 12 /2027	SKT: 12/2027
+SKT: 05 12.2027	SKT: 05.12.2027
+02.08.2028	02.08.2028
+20.08.2027	20.08.2027
+02.09.2027	02.09.2027
+22.11.2026	22.11.2026
+08/2027	08/2027
+09,02 2027	09,02 2027
+12 2027	12 2027
+07 08 2027	07 08 2027
+1010:2027	1010:2027
+10.10 27	10.10 27
+15.23 2026	15.23 2026
+12,50 2027	12,50 2027
+02.08 20271	02.08 20271
+5 12.2027	5 12.2027
+3 1.12.2027	3 1.12.2027
+19.1 1.2027	19.1 1.2027
+1 9.11.2027	1 9.11.2027
+3 05 12.2027	3 05 12.2027
+5 1 2.2027	5 1 2.2027
+2.08 2027	2.08 2027
+01.12.2027	01.12.2027
+31.12.2027	31.12.2027
+1.12.2027	1.12.2027
+12/2027	12/2027
+05.12.2027	05.12.2027
+5.12.2027	5.12.2027
+15.12.2027	15.12.2027
+19.11.2027	19.11.2027
+19.01.2027	19.01.2027
+01.11.2027	01.11.2027
+05.12.2028	05.12.2028
+06.12.2027	06.12.2027
+05.11.2027	05.11.2027
+02.12	02.12
+12/27	12/27
+03/2027	03/2027
+0CAK	0CAK
+FİYAT: 220,83 TL	FİYAT: 220,83 TL
+FIYAR 51,28 TL	FIYAR 51,28 TL
+FİYAT: 12,50 TL	FİYAT: 12,50 TL
+22,83 TL	22,83 TL
+220,88 TL	220,88 TL
+2208,3 TL	2208,3 TL
+220 TL	220 TL
+FİYAT: 12 50 TL	FİYAT: 12 50 TL
+FİYAT: 3345 TL	FİYAT: 3345 TL
+12,5 0 TL	12,5 0 TL
+FİYAT: 1 250,00 TL	FİYAT: 1 250,00 TL
+72,18 TL/kg	72,18 TL/kg
+880,18 TL/kg	880,18 TL/kg
+FİYAT: 12,50 TL 1 kg	FİYAT: 12,50 TL 1 kg
+250 mg	250 mg
+12 TL	12 TL
+12,50 TL	12,50 TL
+1250 TL	1250 TL
+50 TL	50 TL
+20 mq	20 mg
+SKT: 0412029	SKT: 04/2029
+849,92 TUkg	849,92 TL/kg
+75 mgfilm	75 mg film
+SKT: Ara. 2027	SKT: Ara 2027
+KARDİYOL: 50 mg.	KARDİYOL: 50 mg.
+50	50
+5,00 mg	5,00 mg
+12.2027	12.2027
+Aralık 2027	Aralık 2027
+X\n0 05 mg tablet	X\n0 05 mg tablet
+20 mq film tablet	20 mg film tablet
+1000 my efervesan	1000 mg efervesan
+5 rng	5 mg
+20 mg	20 mg
+NORVISAN\n20 mq film tablet	NORVISAN\n20 mg film tablet
+75 mgfilm tablet	75 mg film tablet
+20'mg tablet	20 mg tablet
+12,5 mg	12,5 mg
+DOLOREX\n12,5 mgfilm tablet	DOLOREX\n12,5 mg film tablet
+75 mg	75 mg
+TANSİFAR\n75 mgfilm tablet	TANSİFAR\n75 mg film tablet
+7,5 mg	7,5 mg
+1,5 kez	1,5 kez
+Günde 1.5 kez	Günde 1.5 kez
+X\n5O0 mg tablet	X\n5O0 mg tablet
+455,64 TL	455,64 TL
+Domates\nBirim fiyat: 580,85 TL/kg\n4S5,64 TL	Domates\nBirim fiyat: 580,85 TL/kg\n4S5,64 TL
+02/2028	02/2028
+02/2025	02/2025
+02/2026	02/2026
+MAGNEZİT\nÜT: 04/2025\nST 04/2026	MAGNEZİT\nÜT: 04/2025\nST 04/2026
+SKT: 1272028	SKT: 12/2028
+SKT: 0472027	SKT: 04/2027
+04/2029	04/2029
+14/2029	14/2029
+02.08.2027	02.08.2027
+04.03.2027	04.03.2027
+17.11.2026	17.11.2026
+04.03.2021	04.03.2021
+SKT: 12 Ara. 2027	SKT: 12 Ara 2027
+SKT: 0CAK 2028	SKT: OCAK 2028
+SKT: Ağu. 2027	SKT: Ağu 2027
+SKT: ARALIK 2027	SKT: ARALIK 2027
+EXP: DEC 2027	EXP: DEC 2027
+SKT: 31 Mayıs 2027	SKT: 31 Mayıs 2027
+X 500 mg\nSKT: Ara. 2027	X 500 mg\nSKT: Ara 2027
+11/2027	11/2027
+01/2028	01/2028
+X\nSKT: 0CAK 2028	X\nSKT: OCAK 2028
+FİYAT: 220, ,83 TL	FİYAT: 220,83 TL
+FIYAR 51;28:TL	FIYAR 51,28 TL
+FİYAT: 12 ,50 TL	FİYAT: 12,50 TL
+220,83 TL	220,83 TL
+FİYAT: 12, ,50 TL	FİYAT: 12,50 TL
+125,0 TL	125,0 TL
+FİYAT: 125,0 TL	FİYAT: 125,0 TL
+3345 TL	3345 TL
+Mercimek\nBirim fiyat: 63,63 TL/kg\nFİYAT: 3345 TL	Mercimek\nBirim fiyat: 63,63 TL/kg\nFİYAT: 3345 TL
+849,92 TL	849,92 TL
+339,97 TL	339,97 TL
+72,18 TLikg	72,18 TL/kg
+880,18 T1/kg	880,18 TL/kg
+TOPLAM: 12 50 TL	TOPLAM: 12 50 TL
+Domates\n12 50 TL	Domates\n12 50 TL
+KARDİYOL\n250 mg tablet\n28 tablet	KARDİYOL\n250 mg tablet\n28 tablet
+PAROL 500 mg\n20 tablet	PAROL 500 mg\n20 tablet
+FİYAT: 12,50 TL\nDeğişim: 01.12.2026	FİYAT: 12,50 TL\nDeğişim: 01.12.2026
+657,26 TL	657,26 TL
+SKT: 3 12/2027	SKT: 3 12/2027
+KARDİYOL\n250 mg tablet	KARDİYOL\n250 mg tablet
+MARKET\nTOPLAM: 12,50 TL	MARKET\nTOPLAM: 12,50 TL
+MARKET\nDomates\n12,50 TL	MARKET\nDomates\n12,50 TL
+PAROL\ns«T: 12.2027	PAROL\nSKT: 12.2027
+MARKET\nTOPLAM: 12 50 TL	MARKET\nTOPLAM: 12 50 TL
+MARKET\nDomates\n12 50 TL	MARKET\nDomates\n12 50 TL
+Mercimek\nFİYAT: 3345 TL	Mercimek\nFİYAT: 3345 TL
+Mercimek\nFİYAT: 33,45 TL	Mercimek\nFİYAT: 33,45 TL
+33,45 TL	33,45 TL
+MARKET\nTOPLAM: 1.000 TL	MARKET\nTOPLAM: 1.000 TL
+1.000 TL	1.000 TL
+KARDİYOL\n50 mg tablet	KARDİYOL\n50 mg tablet
+SKT: 12/27 8699490998376	SKT: 12/27 8699490998376
+SKT: 03/2027\n8699490998376	SKT: 03/2027\n8699490998376
+Metformin 1 000 mg	Metformin 1 000 mg
+PAROL\n5 00 mg tablet	PAROL\n5 00 mg tablet
+0cak 2027	Ocak 2027
+SKT 0cak 2027	SKT Ocak 2027
+“SKT: 08.2027”	SKT: 08.2027”
+SON TÜKETİM TARİHİ: 12 .05. 2027	SON TÜKETİM TARİHİ: 12.05.2027
+İLAÇ 20 mq	İLAÇ 20 mg
+5rng	5mg
+20’mg	20 mg
+SKT:\n08.2027	SKT:\n08.2027
+72,18 TUkg	72,18 TL/kg
+12;50 TL	12,50 TL
+Nisan. 2027 SKT	Nisan 2027 SKT
+EXP: 1212028	EXP: 12/2028

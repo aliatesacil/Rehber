@@ -109,6 +109,14 @@ public class EmergencyPlanTest {
     assertEquals(5, EmergencyPlan.countdownSeconds(UserProfile.STANDARD, manual));
     assertEquals(3, EmergencyPlan.countdownSeconds(UserProfile.EXPERT, manual));
     assertEquals(10, EmergencyPlan.countdownSeconds(UserProfile.SENIOR, fall));
+    // Nobody can be asked in the dark: then there is always time to cancel, as after the wristband's SOS.
+    for (UserProfile p : UserProfile.values())
+      for (EmergencyPlan.Reason r : EmergencyPlan.Reason.values()) {
+        assertTrue(p + " " + r, EmergencyPlan.countdownSeconds(p, r, false) >= 3);
+        assertEquals(EmergencyPlan.countdownSeconds(p, r), EmergencyPlan.countdownSeconds(p, r, true));
+      }
+    assertEquals(8, EmergencyPlan.countdownSeconds(UserProfile.SENIOR, manual, false));
+    assertEquals(5, EmergencyPlan.countdownSeconds(UserProfile.CHILD, manual, false));
     assertTrue(
         EmergencyPlan.countdownSeconds(UserProfile.SENIOR, fall)
             > EmergencyPlan.countdownSeconds(UserProfile.EXPERT, fall));
@@ -263,7 +271,7 @@ public class EmergencyPlanTest {
     assertTrue(
         EmergencyPlan.braceletEventCancels(
             Protocol.EVT_STOPPED, EmergencyPlan.STOP_ECHO_WINDOW_MS + 1));
-    // The PoC firmware also reports STOPPED for the phone's own STOP/STOP_ALL (e.g. onPause).
+    // The PoC firmware also reports STOPPED for the phone's own stop (StopEchoTest).
     assertFalse(EmergencyPlan.braceletEventCancels(Protocol.EVT_STOPPED, 300L));
     assertFalse(EmergencyPlan.braceletEventCancels(Protocol.EVT_STATUS, never));
     assertFalse(EmergencyPlan.braceletEventCancels(Protocol.EVT_LINK_LOST, never));
@@ -302,9 +310,37 @@ public class EmergencyPlanTest {
     EmergencyPlan.Session c = new EmergencyPlan.Session(EmergencyPlan.Reason.FALL_CONFIRMED, 0L, 8);
     assertTrue(c.cancel());
     assertFalse(c.due(60_000L));
+    // "İptal …" at the last moment: nothing goes out until the sentence is decided, and never earlier.
+    EmergencyPlan.Session held = new EmergencyPlan.Session(EmergencyPlan.Reason.MANUAL_SOS, 0L, 3);
+    held.hold(2_900L, VoiceTurn.DECIDED_MS);
+    assertFalse(held.due(2_900L + VoiceTurn.WORDS_MS + VoiceTurn.ANSWER_MS));
+    assertTrue("\"iptal etme\" lets it go on", held.due(2_900L + VoiceTurn.DECIDED_MS));
+    EmergencyPlan.Session longer = new EmergencyPlan.Session(EmergencyPlan.Reason.FALL_CONFIRMED, 0L, 30);
+    longer.hold(1_000L, VoiceTurn.DECIDED_MS);
+    assertEquals(29, longer.secondsLeft(1_000L));
+    longer.cancel();
+    longer.hold(1_000L, VoiceTurn.DECIDED_MS);
+    assertFalse(longer.isActive());
     EmergencyPlan.Session now = new EmergencyPlan.Session(EmergencyPlan.Reason.MANUAL_SOS, 0L, 5);
     now.sendNow(100L);
     assertTrue(now.due(100L));
+  }
+
+  /** "İptal" that never ends (a television goes on talking) delays the message once, by 5 s at most. */
+  @Test
+  public void aCountdownIsHeldOnceAndNotForLong() {
+    for (int every : new int[] {50, 300, 700, 2_000, 4_900}) {
+      EmergencyPlan.Session s = new EmergencyPlan.Session(EmergencyPlan.Reason.MANUAL_SOS, 0L, 3);
+      long at = 0;
+      while (!s.due(at) && at < 3_600_000L) s.hold(at += every, VoiceTurn.DECIDED_MS);
+      assertTrue(every + " ms: sent after " + at, at <= 8_000L + every);
+    }
+    // A fall that takes the countdown over brings no second extension.
+    EmergencyPlan.Session s = new EmergencyPlan.Session(EmergencyPlan.Reason.MANUAL_SOS, 0L, 5);
+    s.hold(4_000L, VoiceTurn.DECIDED_MS);
+    s.upgrade(EmergencyPlan.Reason.FALL_CONFIRMED, 6_000L, 8);
+    s.hold(8_000L, VoiceTurn.DECIDED_MS);
+    assertTrue(s.due(10_000L));
   }
 
   @Test
@@ -335,5 +371,22 @@ public class EmergencyPlanTest {
     slow.onPart(7, true); // ignored
     assertEquals(1, slow.unknownCount());
     assertTrue(slow.summary(true).contains("1 kişi için şebekeden sonuç gelmedi"));
+  }
+
+  @Test
+  public void countdownFollowsTheAccessibilityTimeoutOnlyAfterAFall() {
+    EmergencyPlan.Reason fall = EmergencyPlan.Reason.FALL_CONFIRMED;
+    assertEquals(8, EmergencyPlan.accessibleCountdown(fall, 8, 5000)); // the setting's default
+    assertEquals(8, EmergencyPlan.accessibleCountdown(fall, 8, 2000)); // never shorter
+    assertEquals(20, EmergencyPlan.accessibleCountdown(fall, 8, 19_001));
+    assertEquals(
+        EmergencyPlan.MAX_ACCESSIBLE_COUNTDOWN_S, EmergencyPlan.accessibleCountdown(fall, 8, 120_000));
+    assertEquals(0, EmergencyPlan.accessibleCountdown(fall, 0, 120_000));
+    // A deliberate SOS (button, voice, bracelet chord) is never delayed.
+    for (EmergencyPlan.Reason r :
+        new EmergencyPlan.Reason[] {EmergencyPlan.Reason.MANUAL_SOS, EmergencyPlan.Reason.BRACELET_SOS}) {
+      assertEquals(r.name(), 5, EmergencyPlan.accessibleCountdown(r, 5, 120_000));
+      assertEquals(r.name(), 3, EmergencyPlan.accessibleCountdown(r, 3, 30_000));
+    }
   }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Accessibility checks that also apply to views built in code fail the build (lintDebug).
+     The source-level invariants lint cannot see are in AccessibilityInvariantsTest. -->
+<lint>
+  <issue id="ClickableViewAccessibility" severity="error"/>
+  <issue id="KeyboardInaccessibleWidget" severity="error"/>
+  <issue id="AccessibilityFocus" severity="error"/>
+  <issue id="ContentDescription" severity="error"/>
+  <issue id="LabelFor" severity="error"/>
+  <issue id="GetContentDescriptionOverride" severity="error"/>
+</lint>

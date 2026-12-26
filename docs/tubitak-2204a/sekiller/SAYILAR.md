@@ -58,10 +58,26 @@ Bu dosyadaki sayılar ölçüm JSON dosyalarından hesaplanır. Rapordaki sayıl
 
 - Kesik yazıda doğru yön: 1450/1500 = %96,7; tam kadrajda gereksiz ipucu 0/300; yaklaş 32/300
 
+## Modelsiz yolda ikinci OCR okuması (asıl ölçümden sonra; her tohum bir kez, o günkü donmuş kodla)
+
+- Tohum 43 (2.400 görüntü): tek okumanın 9 yanlış değerinden 1 tanesi denetimi geçti; söylenmeyen doğru değer 48/3.556 = %1,35
+- Tohum 45 (2.400 görüntü): tek okumanın 13 yanlış değerinden 0 tanesi denetimi geçti; söylenmeyen doğru değer 68/3.541 = %1,92
+- Tohum 47 (2.400 görüntü): tek okumanın 8 yanlış değerinden 1 tanesi denetimi geçti; söylenmeyen doğru değer 29/3.545 = %0,82
+- Tohum 48 (2.400 görüntü): tek okumanın 6 yanlış değerinden 2 tanesi denetimi geçti; söylenmeyen doğru değer 52/3.546 = %1,47
+- Tohum 49 (2.400 görüntü): tek okumanın 9 yanlış değerinden 7 tanesi denetimi geçti; söylenmeyen doğru değer 53/3.549 = %1,49
+- Tohum 50 (2.400 görüntü): tek okumanın 3 yanlış değerinden 0 tanesi denetimi geçti; söylenmeyen doğru değer 52/3.552 = %1,46
+- Hepsi birlikte (6 tohum; kod tohumlar arasında değişti): 11/48 yanlış geçti; söylenmeyen doğru değer 302/21.289 = %1,42
+- Aynı koşularda görsel modelli (benzetilmiş) çift okuyucu: 5/216.000 yanlış geçti; doğru söylenen %98,9
+
+## Kelime kutusu yokken "yaklaş" kuralı (asıl ölçümden sonra; görülmemiş tohum 44, aynı kareler)
+
+- Kuralsız: yaklaş 35/300 = %11,7; yazısız karede yanlış yaklaş 1/300; kesik yazıda doğru yön 1447/1500 = %96,5
+- Kurallı: yaklaş 256/300 = %85,3; yazısız karede yanlış yaklaş 7/300; kesik yazıda doğru yön 1447/1500 = %96,5
+
 ## Konfor modeli (45 yetişkin bileği)
 
-- Bedenle eşleşmiş: 45/45 ≤ 4,3 kPa; en kötü 4,27 kPa; en iyi 2,28 kPa
+- Bedenle eşleşmiş: 45/45 ≤ 4,3 kPa; en kötü 4,22 kPa; en iyi 2,26 kPa
 - Tek beden M: 20/45 ≤ 4,3 kPa; en kötü 10,20 kPa
 - PoC v82 (70 × 63 × 33 mm, düz taban): kütle 120,0 g; tepe basınç (rahat) 5,72–5,89 kPa
-- Normal v83 (41 × 47 mm, düz taban + PPG kubbesi): kütle 19,9 g; tepe basınç (rahat) 13,61–14,96 kPa
-- v84 M (alt yüz R 44 mm): kütle 16,8 g; tepe basınç (rahat) 2,60–5,84 kPa
+- Normal v83 (41 × 47 mm, düz taban + PPG kubbesi): kütle 19,9 g; tepe basınç (rahat) 13,05–14,33 kPa
+- v84 M (alt yüz R 44 mm): kütle 16,9 g; tepe basınç (rahat) 2,59–5,76 kPa

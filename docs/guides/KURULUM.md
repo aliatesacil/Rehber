@@ -1,5 +1,7 @@
 # Montaj, derleme ve ilk kullanım
 
+**PoC (ESP32-CAM) telefonsuz kullanım:** telefon yalnız ilk kurulumda gerekir; günlük kullanım bileklikteki tuşlar ve bas-konuş ajanıyla yapılır. Adımlar: [TELEFONSUZ_KULLANIM.md](TELEFONSUZ_KULLANIM.md). Aşağıdaki bölümler v0.2 nRF52 hattına aittir.
+
 **v0.2:** Bileklik kendi GPS alıcısını içerir. GPS kartı bağlantıları, USB ile rota yükleme ve telefonsuz kullanım için [GPS kılavuzunu](../architecture/GPS.md) izle. Aşağıdaki günlük akış telefonlu moda aittir. v0.1 kartı yeni firmware ile pin uyumlu değildir: STOP D8, GPS UART D6/D7, GPS güç D10.
 
 ## 1. Parçalar ve mekanik montaj
@@ -42,7 +44,7 @@ Port örnektir; kendi portunu seç. Linux'ta paketleme aracı bulunamazsa bir Py
 
 Android 8.0/API 26 veya üzeri ve BLE destekli telefon gerekir. `release/rehber-debug.apk` geliştirme imzasıyla imzalanmış prototiptir; telefona kopyalayıp yalnızca bu kaynak için kurulum izniyle yükle. Mağaza sürümü değildir. İlk çalıştırmada Yakındaki Cihazlar (Android 12+) ve hassas konum izinlerini ver; yalnızca yaklaşık konum rota takibi için yeterli değildir.
 
-Kaynak koddan derlemek için `apps/android/` klasörünü Android Studio'da aç. Proje AGP 8.7.3, Gradle 8.9, compile/target SDK 35 kullanır; JDK 17 veya uyumlu JDK 21 gerekir. İlk derleme için internet gerekir, uygulamanın kendisinden INTERNET izni kaldırılmıştır. SDK yolunu Android Studio veya yerel `local.properties` belirler.
+Kaynak koddan derlemek için `apps/android/` klasörünü Android Studio'da aç. Proje AGP 8.7.3, Gradle 8.9, compile/target SDK 35 kullanır; JDK 17 veya uyumlu JDK 21 gerekir. İlk derleme için internet gerekir. Uygulamanın INTERNET izni 16 Aralık 2026'dan beri yalnız "Asistan ve hesaplar" ekranı içindir: telefon yalnız kullanıcının kendi REHBER sunucusuyla HTTPS üzerinden konuşur (hesap bağlama, hafıza, talimatlar); kamera kareleri ve telefondaki okuma cihazda kalır. SDK yolunu Android Studio veya yerel `local.properties` belirler.
 
 ```sh
 cd apps/android

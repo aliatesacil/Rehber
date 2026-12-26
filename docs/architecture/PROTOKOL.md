@@ -17,6 +17,9 @@ Her ikisi de BLE şifreli bağlantı ister. Android sistem eşleştirmesi/bondin
 | 3 | `0xA5 XOR bayt0 XOR bayt1 XOR bayt2` |
 
 Opcode 0 heartbeat; 1 sol; 2 sağ; 3 düz; 4 varış; 5 telefonlu yön titreşimini durdur; 6 bul; 7 STOP_ALL (iki modu kapat).
+
+**5 ile 7 aynı şey değildir.** STOP (5) kullanıcının sözü değildir: uygulama onu rota bitince, bekleyince ya da ekran kapanınca kendisi yollar. Bileklikte yalnız telefonun yön titreşimini keser; düşme ve SOS geri sayımına, çalar saate, okumaya dokunmaz ve olay 4 üretmez. Geri sayımı yalnız bileklikteki DUR tuşu ya da kullanıcının uygulamadaki açık durdurması (STOP_ALL, 7) iptal eder. Düşme şüphesini, soru sorulmadan (olay 9) önceki DUR ya da 7 silmez: tuşa düşen bilek çarpmış olabilir. Düşme geri sayımı sürerken SOS akoruna basılırsa iki çağrı gider (akor ve düşme); bu bilerek böyledir: iki haber, kaçan bir haberden iyidir. 26 Aralık 2026'ya kadar PoC `RehberPoc` 5'i 7 gibi işliyordu; düzeltildi ve testle kilitlendi (`tests/poc/poc_runtime_test.cpp`, `WristbandAssistRuntime` için `tests/media/all_ages_assist_integration_test.cpp`; kartta denenmedi). nRF52 `RehberBileklik` 5'te çalan her titreşimi keser (duman uyarısı dahil); orada düşme ve SOS geri sayımı yoktur. Baytlar değişmedi, eski telefon sürümü de çalışır.
+
 Örnek sol komutu, sıra 7: `01 01 07 A2`.
 
 Genişletilmiş opcode'lar (`firmware/protocol/BleAssistProtocol.h`, Android `Protocol.java`). 5 Aralık 2026 itibarıyla PoC `RehberPoc` (`PocRuntime::onBleCommand`) hepsini işler; nRF52 `RehberBileklik` 9–22'yi kabul eder ama 15 ve 22 için yalnız bayrak kurar, okuyan kod yoktur:
@@ -28,10 +31,18 @@ Genişletilmiş opcode'lar (`firmware/protocol/BleAssistProtocol.h`, Android `Pr
 | 11–14 | ALERT_SMOKE / SIREN / HORN / DOORBELL | Telefonun duyduğu ses uyarısı → alarm ailesi titreşimi |
 | 15 | HAPTIC_CLOCK | Sessiz dokunsal saat |
 | 16 / 17 | QUIET_ON / QUIET_OFF | Sessiz kip (alarmlar susmaz) |
-| 18–21 | PROFILE_CHILD / STANDARD / SENIOR / EXPERT | Kullanım profili |
+| 18–21 | PROFILE_CHILD / STANDARD / SENIOR / EXPERT | Kullanım profili. Telefon her bağlantıda yollar: açık olan profil hiçbir şeyi değiştirmez; yenisi de başlamış bir düşme şüphesini, geri sayımı, SOS'u ya da basılı tutulan tuşu sıfırlamaz (26 Aralık 2026) |
 | 22 | LIGHT_CHECK | Işık durumunu ölç, `LIGHT_STATE` olayıyla bildir |
+| 23 | SOS_SENT | Telefon, SOS mesajının en az bir kişiye gittiğini sistemden öğrendi. "Telefona gönderildi" daha söylenmediyse söylenir; başka söz yok |
+| 24 | SOS_FAILED | Telefon hiç kimseye gönderemedi (kişi, izin ya da SIM yok, sınır, gönderim hatası). Sunucu da teslim almadıysa "Acil yardım isteği gönderilemedi." ve başarısızlık titreşimi, SOS başına bir kez; sessiz kipte yalnız titreşim |
+
+**23 ve 24 (26 Aralık 2026).** Telefon, bir SOS ya da onaylanmış düşme olayından (12, 10) sonra birini yollar. Kullanıcı telefonda iptal ederse bunları değil, STOP_ALL (7) yollar. Bileklik ikisini yalnız şifreli bağdan ve yalnız süren ya da son 5 dakikada başlamış bir SOS için kabul eder; yoksa ACK sonucu 1 olur, hiçbir şey değişmez. İkisi de SOS'u, düşme geri sayımını ve sunucu denemelerini durdurmaz. 24'ten sonra sunucu teslim alırsa "yakınlarına gönderildi", telefondan 23 gelirse "telefona gönderildi" denir. Olayı bağdan hiç çıkmamış bir SOS için 23/24 kabul edilmez. 23 ve 24 numara taşımaz: önceki SOS'un sonucu gelmeden ikincisi başladıysa ilk gelen 23 hangisinin belli değildir, kabul edilir ama iyi haber sayılmaz; 24 yine sayılır. Bunları yollamayan eski uygulamada sözler eskisi gibidir. nRF52 ikisini de tanımaz: reddeder, motor çalışmaz.
 
 STOP_ALL her zaman durdurur. Diğer komutlarda son görülen sırayla aynı sıra tekrar alınırsa işlenmez. Bu yalnızca hemen yinelenen paketi süzer; geniş pencereli güvenlik amaçlı replay koruması değildir. Geçersiz uzunluk/sürüm/opcode/checksum motor başlatmaz. Motora giden komutlar en az 2 saniye aralıklıdır. STOP bu kısıta tabi değildir. Android tek GATT yazımını uçuşta tutar, kuyruğu üç komutla sınırlar; STOP ve STOP_ALL bekleyen kuyruğu temizler.
+
+**Telefonda iptal (7).** Bileklik STOP_ALL'u SOS ya da onaylanmış düşme olayından sonraki 45 saniyede, 23/24 ve sunucu teslimi yokken alırsa telefonun mesajını iptal edilmiş sayar; "telefona gönderildi" son söz kalmaz. Sunucu denemesi bitmişse bir kez "Acil yardım iptal edildi." der (sessiz kipte yalnız titrer). Deneme sürüyorsa onu durdurmaz, sonucu sunucu yolu söyler. Bilekliğin DUR tuşu da telefonun geri sayımını iptal eder (olay 4); telefon buna 7 ile cevap verir. DUR'dan sonraki 5 saniyede gelen ilk 7 bu cevaptır: yalnız yukarıdaki söz söylenir, hiçbir şey ikinci kez durdurulmaz, o arada başlayan yeni bir geri sayım sürer. İptal sırasında bağ kopuksa telefon bağ gelince 7 değil 24 yollar: 7 o arada başlamış bir düşme geri sayımını bitirebilirdi, 24 hiçbir şeyi bitirmez. İki durumda bileklik iptali öğrenmez ve "telefona gönderildi" son söz kalabilir: bağ çağrıdan 45 saniyeden geç gelirse, ya da telefonda önceki çağrının mesajı hâlâ sonuç bekliyorsa.
+
+**Sunucu yanıtı.** Her SOS isteğinin bir numarası vardır (yalnız bileklikte, `PocRuntime::sosRequest()`); önceki çağrının geç gelen yanıtı yenisine sayılmaz.
 
 ## Olay
 

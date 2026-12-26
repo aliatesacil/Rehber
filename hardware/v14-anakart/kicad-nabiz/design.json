@@ -1,0 +1,131 @@
+[
+ {
+  "sheet": "nabiz",
+  "grup": "Algılayıcı",
+  "ref": "U20",
+  "value": "MAX30101EFD+T",
+  "lib": "RehberV14:MAX30101",
+  "footprint": "OptoDevice:Maxim_OLGA-14_3.3x5.6mm_P0.8mm",
+  "lcsc": "C2859066",
+  "mpn": "MAX30101EFD+T",
+  "pins": {
+   "1": null,
+   "5": null,
+   "6": null,
+   "7": null,
+   "8": null,
+   "13": null,
+   "14": null,
+   "2": "NABIZ_SCL",
+   "3": "NABIZ_SDA",
+   "4": "GND",
+   "9": "NABIZ_V",
+   "10": "NABIZ_V",
+   "11": "1V8",
+   "12": "GND"
+  },
+  "note": "Adres 0x57. Deriye saydam pencereden bakar. Yıkanmaz, kaplanmaz.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "Algılayıcı",
+  "ref": "C60",
+  "value": "4.7uF 10V",
+  "lib": "Device:C",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C23733",
+  "mpn": "CL05A475MP5NRNC",
+  "pins": {
+   "1": "NABIZ_V",
+   "2": "GND"
+  },
+  "note": "Işık akımı ve regülatör girişi için. Büyütülmez: şarj yongasının çıkışında toplam 47 µF sınırı var.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "Algılayıcı",
+  "ref": "C61",
+  "value": "100nF",
+  "lib": "Device:C",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "CL05B104KO5NNNC",
+  "pins": {
+   "1": "NABIZ_V",
+   "2": "GND"
+  },
+  "note": "U20'nin 9 ve 10 numaralı uçlarına bitişik.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "Algılayıcı",
+  "ref": "C63",
+  "value": "100nF",
+  "lib": "Device:C",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "CL05B104KO5NNNC",
+  "pins": {
+   "1": "1V8",
+   "2": "GND"
+  },
+  "note": "U20'nin 11 numaralı ucuna bitişik.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "1,8 V",
+  "ref": "U21",
+  "value": "RT9078-18GJ5",
+  "lib": "RehberV14:RT9078",
+  "footprint": "Package_TO_SOT_SMD:TSOT-23-5",
+  "lcsc": "C250433",
+  "mpn": "RT9078-18GJ5",
+  "pins": {
+   "1": "NABIZ_V",
+   "2": "GND",
+   "3": "NABIZ_V",
+   "4": null,
+   "5": "1V8"
+  },
+  "note": "Boşta 2 µA.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "1,8 V",
+  "ref": "C62",
+  "value": "4.7uF 10V",
+  "lib": "Device:C",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C23733",
+  "mpn": "CL05A475MP5NRNC",
+  "pins": {
+   "1": "1V8",
+   "2": "GND"
+  },
+  "note": "U21 çıkışı.",
+  "dnp": false
+ },
+ {
+  "sheet": "nabiz",
+  "grup": "Ana karta teller",
+  "ref": "J20",
+  "value": "V GND SDA SCL",
+  "lib": "RehberV14:Uclar4",
+  "footprint": "RehberV14:Tel_1x4",
+  "lcsc": "",
+  "mpn": "",
+  "pins": {
+   "1": "NABIZ_V",
+   "2": "GND",
+   "3": "NABIZ_SDA",
+   "4": "NABIZ_SCL"
+  },
+  "note": "Ana karta bakan yüzde; J9 ile aynı sırada, ≈50 mm.",
+  "dnp": false
+ }
+]

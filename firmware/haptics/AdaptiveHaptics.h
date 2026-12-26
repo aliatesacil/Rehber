@@ -126,6 +126,7 @@ inline CueClass classOf(TactonId id) {
     case TactonId::ChargePoorContact:
     case TactonId::FallWarning:
     case TactonId::BreakawayAlert:
+    case TactonId::AlertGlass:  // glass break: safety cue, never below the 900 floor, plays in quiet mode
       return CueClass::Urgent;
     case TactonId::WorkingTick:
     case TactonId::WaitStageStep:
@@ -135,6 +136,9 @@ inline CueClass classOf(TactonId id) {
     case TactonId::ChargeDisconnected:
     case TactonId::AlertDoorbell:
       return CueClass::Ambient;
+    case TactonId::SoundHeard:  // information the wearer switched on, not danger: Normal, so it is still
+    case TactonId::Reminder:    // felt in quiet mode, at the softest reliable level (not dropped like Ambient)
+      return CueClass::Normal;
     default:
       return CueClass::Normal;
   }
@@ -235,8 +239,8 @@ class AdaptiveTactonOutput final : public TactonOutput {
 
 // Play a tacton through the adaptive output. A suppressed cue does not occupy the player,
 // and a rejected cue (preemption rules) leaves the class of the cue still playing untouched.
-inline bool playAdaptive(TactonPlayer& player, AdaptiveTactonOutput& out, TactonId id, uint32_t nowMs) {
-  const CueClass c = classOf(id);
+// `c` other than classOf(id): the same rhythm, stronger (the alarm clock wakes a sleeper with the reminder's shape).
+inline bool playAdaptive(TactonPlayer& player, AdaptiveTactonOutput& out, TactonId id, uint32_t nowMs, CueClass c) {
   if (out.suppressed(c)) return false;
   player.setPulseWidthScaleX100(out.recommendedPulseScaleX100());
   const CueClass prev = out.cueClass();
@@ -246,6 +250,10 @@ inline bool playAdaptive(TactonPlayer& player, AdaptiveTactonOutput& out, Tacton
     return false;
   }
   return true;
+}
+
+inline bool playAdaptive(TactonPlayer& player, AdaptiveTactonOutput& out, TactonId id, uint32_t nowMs) {
+  return playAdaptive(player, out, id, nowMs, classOf(id));
 }
 
 // Play a silent haptic clock pattern through AdaptiveTactonOutput (plays at quiet-mode floor when

@@ -1,0 +1,1339 @@
+{
+ "durum": "Eski kartlarda ve gövdelerde bulunan gerçek hatalar ile onları yakalayan kurallar. 25 Aralık 2026. Yeni kart çizilmedi; hiçbir şey ölçülmedi.",
+ "kullanim": "Her satır için kartta \"geçti / kaldı / uygulanmaz\" ve kanıt yazılır. A şema, B yerleşim ve iz, C yöntem, D gövde, E eski araçları yeni karta uyarlama. \"[denendi]\" bu oturumda yapay bir kartta sınandı.",
+ "yol_koku": "/home/garipadam/Desktop/tübitak/",
+ "kurallar": [
+  {
+   "id": "A1",
+   "kural": "Kamera kablosunun yönü ve 24 bacağın eşlemesi, alınacak modülün satıcı çiziminden çıkarılır; çizim yoksa kart sipariş edilmez.",
+   "sinir": "24 hattın 24'ü çizimle aynı; \"ped n = kamera n\" mi \"25 − n\" mi, kanıt dosyasıyla yazılı",
+   "nasil_olculur": "Modül ve konnektör çizimi üst üste konur, 1:1 kâğıt maket yapılır, eşleme testle sınanır; ilk takmadan önce toprak ve çekirdek beslemesi bacakları ölçü aletiyle bulunur",
+   "eski_hata": "Şema ters eşlemeyi (25 − n) varsayıyordu: çekirdek beslemesi modülün toprağına gidecekti. Konnektör iki yüzden temaslıydı, ters de takılırdı.",
+   "hazir_arac": "v84_rev_a_schematic.py camera_flex(): yön ve kanıt yazılmadan nota \"SİPARİŞ ENGELİ\" koyar",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:5",
+    "hardware/v12-hissedilmez/README.md:234",
+    "hardware/v12-hissedilmez/README.md:264",
+    "hardware/v12-hissedilmez/README.md:270",
+    "hardware/v12-hissedilmez/README.md:349",
+    "scripts/hardware/v84_rev_a_schematic.py:72-86",
+    "docs/architecture/FINAL_URUN.md:19",
+    "hardware/v10/research/fh34-camera-interface/README.md:23"
+   ]
+  },
+  {
+   "id": "A2",
+   "kural": "Açılış bacaklarına (GPIO0, 3, 45, 46) hattı tutabilecek tuş, I2C ya da kesme bağlanmaz.",
+   "sinir": "GPIO0: 10 kΩ yukarı; GPIO45 ve 46: 100 kΩ aşağı; bu dört bacakta tuş, I2C, kesme sayısı 0",
+   "nasil_olculur": "Bacak haritasını okuyan test",
+   "eski_hata": "Önce READ tuşu, sonra I2C saati GPIO0'daydı: düşük kalırsa kart yükleme kipinde sessizce ölü kalır.",
+   "hazir_arac": "tests/placement/v84_pinmap_test.py",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:139",
+    "hardware/v12-hissedilmez/README.md:141-142",
+    "hardware/v12-hissedilmez/README.md:145",
+    "hardware/v12-hissedilmez/README.md:352",
+    "scripts/hardware/v84_rev_a_schematic.py:218-219",
+    "scripts/hardware/v84_rev_a_schematic.py:225",
+    "firmware/poc/XiaoS3Board.h:26"
+   ]
+  },
+  {
+   "id": "A3",
+   "kural": "İşlemci hattı, ayar sapmasıyla da 3,0 V'un üstünde kalır; kameranın \"1\" gerilimi işlemcinin eşiğini geçer.",
+   "sinir": "en düşük hat ≥3,0 V; kamera çıkışı ≥0,75 × işlemci beslemesi",
+   "nasil_olculur": "Çevirici sapması ve direnç payıyla hesap; ilk kartta ölçüm",
+   "eski_hata": "3,0 V'a ayarlı çevirici %1,5 sapmayla 2,955 V'a iniyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:117",
+    "hardware/v12-hissedilmez/README.md:350"
+   ]
+  },
+  {
+   "id": "A4",
+   "kural": "Tepe akımda işlemci bacağı 3,0 V'un üstünde kalır; hesapta soğuk hücre, anahtar, bobin, bakır ve ısınma birlikte vardır.",
+   "sinir": "sınır ≥3,0 V, hedef ≥3,05 V; aynı anda yalnız bir büyük yük + Wi-Fi; hücre direnci soğukta ≤0,50 Ω. Rev A hesabında 3,0 V sınırını 3,66 V kesme, 3,05 V hedefini ancak 3,70 V kesme tutuyor",
+   "nasil_olculur": "Olay tablosu (çekim, hoparlör, titreşim; hepsi Wi-Fi ile) × kaynak direnci + bakır direnci; kartta zayıf pil yerine ayarlı kaynak",
+   "eski_hata": "Hesapta bobin direnci, kart bakırı ve hoparlör akımı yoktu: 3,60 V kesme 2,997 V verdi (FAIL), \"hedef 3,68 V ile tutar\" cümlesi de yanlış çıktı.",
+   "hazir_arac": "EB peak_events/drop/pin_voltage + M supply/cutoffs (sabit adları yeni karta göre değiştirilir)",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:47-60",
+    "hardware/v12-hissedilmez/README.md:62-64",
+    "hardware/v12-hissedilmez/README.md:351",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:60-73",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:82",
+    "docs/architecture/FINAL_URUN.md:50",
+    "docs/architecture/FINAL_URUN.md:107",
+    "scripts/hardware/v84_electronics_budget.py:638-668"
+   ]
+  },
+  {
+   "id": "A5",
+   "kural": "Kamera beslemeleri üreticinin sırasıyla açılır; sıfırlama ve ilk SCCB erişimi parça paylarıyla geciktirilir.",
+   "sinir": "OV3660 için: 2,8 V sonra 1,5 V; RESET kalkışı ≥14,4 ms; ilk SCCB ≥110 ms; yeniden açma ≥220 ms. OV5640 için aynı süreler kendi belgesinden yeniden okunur",
+   "nasil_olculur": "RC hesabı en kötü parça paylarıyla; ilk kartta osiloskop",
+   "eski_hata": "47 kΩ ile sıfırlama en kötü 11,2 ms'de kalkıyordu, 14,4 ms gerekiyordu; 68 kΩ yapıldı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:172",
+    "hardware/v12-hissedilmez/README.md:309-310",
+    "hardware/v12-hissedilmez/README.md:314",
+    "hardware/v12-hissedilmez/README.md:355",
+    "scripts/hardware/v84_rev_a_schematic.py:241-244"
+   ]
+  },
+  {
+   "id": "A6",
+   "kural": "Kondansatörün gerçek değeri, üstündeki gerilimde ve soğukta hesaplanır; etikete bakılmaz.",
+   "sinir": "regülatörün istediği etkin değer (TPS7A02 için ≥0,5 µF) en kötü durumda sağlanır",
+   "nasil_olculur": "Üretici DC öngerilim eğrisi × üretim payı × sıcaklık payı",
+   "eski_hata": "10 V'luk 1 µF, 2,8 V altında 0,41 µF'a iniyordu; 25 V'luğu seçildi.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:158",
+    "hardware/v12-hissedilmez/README.md:166",
+    "hardware/v12-hissedilmez/README.md:171",
+    "scripts/hardware/v84_rev_a_schematic.py:237"
+   ]
+  },
+  {
+   "id": "A7",
+   "kural": "Gerilim düşünce işlemciyi sıfırlayan denetçi ve yazılımdan bağımsız kapatma yolu vardır.",
+   "sinir": "sıfırlama eşiği 2,75–3,01 V, hattın en az değerinin (3,15 V) altında; uzun basış 9,0–14,5 s, SOS (READ+STOP 3 s) ile çakışmaz",
+   "nasil_olculur": "Eşik ve süre hesabı; masa denemesi: gerilimi yavaş düşür, yazılımı kilitle",
+   "eski_hata": "İlk şemada ne denetçi ne donanım sıfırlaması vardı. Eşiği hatta yakın türler kartı sıfırlamada tutardı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:118-119",
+    "hardware/v12-hissedilmez/README.md:356",
+    "scripts/hardware/v84_rev_a_schematic.py:223-229"
+   ]
+  },
+  {
+   "id": "A8",
+   "kural": "Yükseltecin kazancı hoparlörün gücüne göre bağlanır.",
+   "sinir": "hoparlör gücü ≤ hoparlörün azamisi (8 Ω'da 0,41 W ≤ 0,5 W)",
+   "nasil_olculur": "Kazanç bacağı tablosu ve besleme gerilimiyle güç hesabı",
+   "eski_hata": "Kazanç 12 dB'ye bağlıydı, 3 dB sanılıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:120",
+    "hardware/v12-hissedilmez/README.md:354",
+    "scripts/hardware/v84_rev_a_schematic.py:258"
+   ]
+  },
+  {
+   "id": "A9",
+   "kural": "Üreticinin şema listesindeki bütün küçük parçalar vardır.",
+   "sinir": "eksik parça 0; WROOM-1 modülünde içeride olanlar ayrıca işaretlenir",
+   "nasil_olculur": "Üretici listesi satır satır, şemayla karşılaştırılır",
+   "eski_hata": "VDD_SPI 100 nF, VDDA 1 µF, I2S_DIN 100 kΩ, analog ferrit ve TXD 499 Ω eksikti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:357",
+    "scripts/hardware/v84_rev_a_schematic.py:222"
+   ]
+  },
+  {
+   "id": "A10",
+   "kural": "Şarj akımı, ilk pil bağlanmadan önce doğru ayarlıdır; şarj varsayılan olarak kapalıdır.",
+   "sinir": "akım ≤ hücrenin izin verdiği; direnç takılı ve ölçülü değilse şarj başlamaz",
+   "nasil_olculur": "Ayar direnci hesabı; pilsiz, akım ölçer yükle deneme",
+   "eski_hata": "Bir montaj sırasında 400 mAh pil 1 A (2,5C) ile şarj edilecekti; BQ25628'in kendi başlangıcı (320 mA) da pile fazlaydı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-24-hata-incelemesi.md:14",
+    "hardware/v12-hissedilmez/README.md:121",
+    "scripts/hardware/v84_rev_a_schematic.py:176-180"
+   ]
+  },
+  {
+   "id": "A11",
+   "kural": "Şarj girişi aşırı gerilime karşı korunur ve pildeyken dış uçlarda gerilim yoktur.",
+   "sinir": "kaynak ≤5,5 V; koruma diyodu 5 A'da yonganın mutlak sınırının altında (14 V < 26 V); uçlarda pildeyken 0 V",
+   "nasil_olculur": "Şema; pildeyken uç gerilimi ölçülür",
+   "eski_hata": "D1 yüzünden beşik kaynağının 5,5 V'u aşamayacağı sonradan bulundu. TPS63802 gibi 5,5 V sınırlı çeviriciler de aynı sınırı ister.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:155",
+    "hardware/v12-hissedilmez/README.md:176",
+    "hardware/v13-modullu/su.json:60",
+    "hardware/v13-modullu/README.md:156"
+   ]
+  },
+  {
+   "id": "A12",
+   "kural": "Pil sıcaklığı hücrenin üstünde ölçülür; yerine sabit direnç takılmaz.",
+   "sinir": "her hücre için 1 sensör",
+   "nasil_olculur": "Şema; ısıtılan sensörle şarjın kesildiği denenir",
+   "eski_hata": "İki hücreden yalnız birinin sıcaklığı izleniyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:341",
+    "scripts/hardware/v84_rev_a_schematic.py:159",
+    "scripts/hardware/v84_rev_a_schematic.py:174-175"
+   ]
+  },
+  {
+   "id": "A13",
+   "kural": "Pil ters bağlanırsa kart bozulmaz.",
+   "sinir": "ters −4,2 V'ta akım yok sayılacak kadar küçük",
+   "nasil_olculur": "Şemada ters bağlama koruması; pilsiz, akım sınırlı kaynakla ters deneme",
+   "eski_hata": "Modüllü saatte bu koruma yok, kutuplar elle ölçülecekti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v13-modullu/README.md:222"
+   ]
+  },
+  {
+   "id": "A14",
+   "kural": "Kart açılırken ses, motor ve ışık kapalıdır.",
+   "sinir": "bütün yük kapıları aşağı çekili; açılış yazısı veren GPIO43 hiçbir yükü sürmez",
+   "nasil_olculur": "Açılış bacak tablosu; ilk açılışta osiloskop",
+   "eski_hata": "Ses hattı GPIO43'teydi; açılıştaki tanı yazısı hoparlörden duyulurdu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v13-modullu/README.md:220",
+    "hardware/v12-hissedilmez/README.md:325",
+    "firmware/poc/XiaoS3Board.h:15-16"
+   ]
+  },
+  {
+   "id": "A15",
+   "kural": "Her sembol ve kılıf, seçilen parçanın kendi kılıfının bacak tablosundan çizilir.",
+   "sinir": "sembol bacakları = tasarım bacakları; fark 0",
+   "nasil_olculur": "Üretici betiğindeki assert ve bacak bacak karşılaştırma",
+   "eski_hata": "Aynı yonganın iki kılıfında numaralar farklıydı (TPS3808 DBV 1 → DRV 6); bir yonganın ayak izi adı yanlış kazancı yazıyordu.",
+   "hazir_arac": "S build() 352-354",
+   "kaynak": [
+    "hardware/v10/research/bm25-battery-interface/README.md:30",
+    "hardware/v12-hissedilmez/README.md:358",
+    "hardware/v12-hissedilmez/README.md:354",
+    "scripts/hardware/v84_rev_a_schematic.py:352-354"
+   ]
+  },
+  {
+   "id": "A16",
+   "kural": "Elektrik denetimi ve bağlantı listesi temizdir; karttaki her ped şemadaki hattadır.",
+   "sinir": "ERC 0 hata; bağlantı listesi farkı 0; pedi hattan farklı bacak 0",
+   "nasil_olculur": "kicad-cli ERC + netlist; kart dosyasından okunan ped–hat tablosu",
+   "eski_hata": "v64'te bir yonganın hiçbir pedi bağlı değildi, 12 hat yarımdı; DRC yine \"0 hata\" diyordu.",
+   "hazir_arac": "S run_erc(); T test_netlist_is_the_schematic",
+   "kaynak": [
+    "hardware/v10/research/v64-esp32-host/fab-readiness.md:11",
+    "scripts/hardware/v84_rev_a_schematic.py:395-421",
+    "tests/placement/v84_rev_a_board_test.py:42-45",
+    "hardware/v12-hissedilmez/README.md:133"
+   ]
+  },
+  {
+   "id": "A17",
+   "kural": "Numarasız taslak sembol ve \"seçilecek\" parça karta geçmez.",
+   "sinir": "0 taslak",
+   "nasil_olculur": "sketch() numara ister; şemada \"TASLAK\" aranır",
+   "eski_hata": "Mikrofon sembolü numarasız taslaktı, kart yine de dizilmişti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_schematic.py:97-98",
+    "scripts/hardware/v84_rev_a_schematic.py:120",
+    "docs/architecture/FINAL_URUN.md:66"
+   ]
+  },
+  {
+   "id": "A18",
+   "kural": "Mikrofonun ses deliğinin yönü gövdedeki delikle aynıdır; PDM mikrofon I2S0'a, hoparlör I2S1'e bağlanır.",
+   "sinir": "ses deliği gövde deliğine bakar; PDM yalnız I2S0",
+   "nasil_olculur": "Parça çizimi + gövde kesiti; geliştirme kartında deneme",
+   "eski_hata": "Çizim üstten delikli, yazılım alttan delikli mikrofon varsayıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:335",
+    "hardware/v12-hissedilmez/README.md:326"
+   ]
+  },
+  {
+   "id": "A19",
+   "kural": "Motorun kalkış akımı yük tablosunda gerçek değeriyle durur.",
+   "sinir": "tablodaki değer ≥ veri sayfasındaki kalkış akımı",
+   "nasil_olculur": "Veri sayfası; kartta ölçüm",
+   "eski_hata": "Tablo 90 mA sayıyordu, seçilen motor kalkışta 120 mA çekiyor.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:170",
+    "scripts/hardware/v84_electronics_budget.py:218"
+   ]
+  },
+  {
+   "id": "A20",
+   "kural": "Kamera, ışık, ses ve titreşim işlemcinin hattından değil pil/sistem hattından (VSYS) beslenir.",
+   "sinir": "işlemci hattının yükü < çeviricinin sınırı (505 < 750 mA)",
+   "nasil_olculur": "Güç ağacı toplamı",
+   "eski_hata": "Kamera yanlış hattaydı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:68",
+    "hardware/v12-hissedilmez/README.md:351"
+   ]
+  },
+  {
+   "id": "A21",
+   "kural": "Kaynakların hiçbir birleşiminde kapalı hatta geriye besleme yoktur.",
+   "sinir": "0 geri besleme yolu",
+   "nasil_olculur": "USB × istasyon × pil × anahtar durum tablosu; her durumda kapalı hattın gerilimi ölçülür",
+   "eski_hata": "USB takılı, anahtar kapalıyken regülatörün iç diyodu başka hattı besliyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:29"
+   ]
+  },
+  {
+   "id": "A22",
+   "kural": "Pil ölçüm bölücüsü, kapalı yonganın girişini beslemez.",
+   "sinir": "giriş ≤ besleme + 0,3 V (yonga kapalıyken ≤0,3 V)",
+   "nasil_olculur": "Kart kapalıyken bacağın gerilimi ölçülür",
+   "eski_hata": "Kapalı ADC'nin girişinde 2,1 V kalıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:31"
+   ]
+  },
+  {
+   "id": "A23",
+   "kural": "Şarjdayken cihazın yükü şarjın bitişini bozmaz.",
+   "sinir": "yük SYS ucundan çekilir, hücre ucundan değil",
+   "nasil_olculur": "Şema; dolu pilde yük varken şarjın bittiği izlenir",
+   "eski_hata": "250 mA ayarında sürekli 25 mA yük, şarjın hiç bitmemesine yetiyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:32"
+   ]
+  },
+  {
+   "id": "A24",
+   "kural": "Regülatör tam yükte pilin alt ucunda da çalışır.",
+   "sinir": "en düşük giriş gerilimi ≤ pilin kesme gerilimi − yol düşümü",
+   "nasil_olculur": "Veri sayfasındaki tam yük eğrisi",
+   "eski_hata": "Regülatör tam yükte 3,77 V istiyordu; pil bunun altına iniyor.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:30"
+   ]
+  },
+  {
+   "id": "A25",
+   "kural": "Her yükün çalışma gerilimi hücrenin bütün aralığını kapsar.",
+   "sinir": "3,0–4,2 V; istasyonda VSYS ≈5 V, BQ24075 seçilir ve giriş yüksek olursa en çok 5,6 V (v14/parca/parca-secimi.json, OUT satırı)",
+   "nasil_olculur": "Parça tablosu",
+   "eski_hata": "4,8–6 V isteyen servo doğrudan tek hücreye bağlıydı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:28"
+   ]
+  },
+  {
+   "id": "A26",
+   "kural": "Kabul ölçütü ölçülebilir bir sayıdır.",
+   "sinir": "\"0 µA\" yazılmaz; ölçülen sınır ve alet yazılır (yonga pilden ≤2 µA)",
+   "nasil_olculur": "Mikroampermetre",
+   "eski_hata": "\"0 µA\" ölçütü hiçbir aletle doğrulanamazdı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-24-hata-incelemesi.md:30"
+   ]
+  },
+  {
+   "id": "A27",
+   "kural": "Her konnektörün eşleşme çizimi numaralıdır ve iki yüzden gösterilir; boyu lehim ve fişle birlikte hesaplanır.",
+   "sinir": "numarasız uç 0; ayrılan yer ≥ takılı boy",
+   "nasil_olculur": "Çizim + enerjisiz süreklilik ölçümü",
+   "eski_hata": "11 mm ayrılan yere 15 mm'lik pim konmuştu; 12 uçlu demetin hangi ucu 1, yazmıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:14",
+    "docs/incidents/2026-11-23-hata-incelemesi.md:34",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:16"
+   ]
+  },
+  {
+   "id": "A28",
+   "kural": "Hücre, izin verilen en kötü anın akımını verebilir.",
+   "sinir": "darbe akımı ≥689 mA (izinli an), 917 mA (hepsi birden); 450 mAh hücrede 1,5C ve 2,0C (hesap)",
+   "nasil_olculur": "Hücrenin belgesi; soğukta doğru akım direnci ölçümü",
+   "eski_hata": "Şartların hepsini sağlayan hücre bulunamadı; soğuktaki direnç hiçbir belgede yazmıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:66-67",
+    "hardware/v12-hissedilmez/README.md:56",
+    "hardware/v12-hissedilmez/README.md:58"
+   ]
+  },
+  {
+   "id": "B1",
+   "kural": "Her kondansatörün bacağına uzaklığı bakır boyunca ölçülür, hepsinde.",
+   "sinir": "genel ≤6,5 mm; şarj girişi ve PMID ≤1,5 mm; çevirici giriş halkası ≤2,5 mm",
+   "nasil_olculur": "copper_path ve long_loops; düz çizgi yetmez",
+   "eski_hata": "Düz çizgide 1,2 mm görünen kondansatör bakırda 11,6 mm, 3,5 mm görünen 23 mm uzaktaydı; yalnız adı yazılı birkaçı ölçülüyordu.",
+   "hazir_arac": "M copper_path 419-476, near 523-530, long_loops 543-546",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:103",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:104",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:119",
+    "tests/placement/v84_rev_a_board_test.py:130-137",
+    "tests/placement/v84_rev_a_board_test.py:162-166",
+    "scripts/hardware/v84_rev_a_measure.py:538-540"
+   ]
+  },
+  {
+   "id": "B2",
+   "kural": "Her besleme bacağı kendi geçişiyle kendi düzlemine iner; altında yabancı düzlem parçası olmaz.",
+   "sinir": "≥1 geçiş; bacak–10 µF arası <5 mm",
+   "nasil_olculur": "weak(): geçiş gerçekten o hattın düzlemine değiyor mu",
+   "eski_hata": "İşlemcinin çekirdek beslemesi yanlış düzlem parçasının üstünde kalmıştı.",
+   "hazir_arac": "M weak 407-416",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:119",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:131",
+    "scripts/hardware/v84_rev_a_board.py:89-91",
+    "tests/placement/v84_rev_a_board_test.py:118-122"
+   ]
+  },
+  {
+   "id": "B3",
+   "kural": "Geçişin çevresinde kalan küçük bakır halka düzlem sayılmaz.",
+   "sinir": "düzlem parçası >1 mm²",
+   "nasil_olculur": "weak() alan süzgeci",
+   "eski_hata": "0,07 mm²'lik halka yüzünden bağ \"var\" görünüyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:412",
+    "tests/placement/v84_rev_a_board_test.py:109-116"
+   ]
+  },
+  {
+   "id": "B4",
+   "kural": "Ağır akım pedleri birden çok geçişle iner.",
+   "sinir": "pedden ≤1,2 mm içinde 2–3 geçiş",
+   "nasil_olculur": "weak()",
+   "eski_hata": "Başka bir ize bağlanmak yeterli sayılıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:16",
+    "scripts/hardware/v84_rev_a_board.py:89-91",
+    "scripts/hardware/v84_rev_a_measure.py:407-416",
+    "tests/placement/v84_rev_a_board_test.py:55-62"
+   ]
+  },
+  {
+   "id": "B5",
+   "kural": "Tepe akım ince izden değil düzlemden geçer.",
+   "sinir": "bakır düşümü hesaptaki gerilim payını bitirmez (Rev A: 55 mV → 21 mV); en kötü yerleşim tohumunda da",
+   "nasil_olculur": "supply(): düzlem direnç ağı",
+   "eski_hata": "0,3 mm izle 55 mV düşüyordu; payı bitiriyordu.",
+   "hazir_arac": "M resistance 262-297, supply 375-399",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:41",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:58",
+    "docs/architecture/FINAL_URUN.md:107",
+    "tests/placement/v84_rev_a_board_test.py:65-70"
+   ]
+  },
+  {
+   "id": "B6",
+   "kural": "İki bakırın birleştiği en dar yer iz enine eşittir; iz ucu pedin içinde biter, geçiş pede teğet değmez.",
+   "sinir": "≥0,1 mm (araçta 0,095); connection_width uyarısı da hata sayılır",
+   "nasil_olculur": "KiCad DRC + errors()",
+   "eski_hata": "15 yerde köprü vardı, en darı 0,01 mm.",
+   "hazir_arac": "B errors 853-857",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:157",
+    "scripts/hardware/v84_rev_a_board.py:94",
+    "scripts/hardware/v84_rev_a_board.py:591",
+    "scripts/hardware/v84_rev_a_board.py:691-702",
+    "scripts/hardware/v84_rev_a_board.py:857",
+    "tests/placement/v84_rev_a_board_test.py:93-98"
+   ]
+  },
+  {
+   "id": "B7",
+   "kural": "Antenin çevresinde bakır, parça ve metal yoktur.",
+   "sinir": "WROOM-1 kılıfı: 48 × 21 mm, bütün bakır katmanlar; üretici kutu içinde her yönde ≥15 mm ister; proje hedefi ≥3 mm idi",
+   "nasil_olculur": "Kılıfın yasak bölgesi + gövde kesiti; menzil yalnız denemeyle söylenir",
+   "eski_hata": "Anten hoparlör mıknatısına 0,505 mm'deydi; modüllü saatte 0,8 mm kalıyor; Rev A gövdesinde en çok 3,2 mm.",
+   "hazir_arac": "B raster 705-712 kılıfın yasak bölgesini kendisi okur",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:65",
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:119",
+    "hardware/v13-modullu/README.md:217",
+    "mechanical/v84-hissedilmez/anten-yeri-denemesi/README.md:11",
+    "mechanical/v84-hissedilmez/anten-yeri-denemesi/README.md:25",
+    "docs/architecture/FINAL_URUN.md:108",
+    "Espressif ESP32-S3 Hardware Design Guidelines, Release master, §1.4.7 (s. 28); metin satırı 1309-1327"
+   ]
+  },
+  {
+   "id": "B8",
+   "kural": "Pil sıcaklığı hattı kısadır ve bobinden uzaktır.",
+   "sinir": "toplam ≤5 mm; hücre kablo ucundan sonra",
+   "nasil_olculur": "length()",
+   "eski_hata": "Bir kartta 21 mm dolaşıp şarj bobinine paralel gidiyordu.",
+   "hazir_arac": "M length 533-534",
+   "kaynak": [
+    "tests/placement/v84_rev_a_board_test.py:124-128",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:9",
+    "scripts/hardware/v84_rev_a_board.py:98"
+   ]
+  },
+  {
+   "id": "B9",
+   "kural": "Isı/toprak pedinin altında yeterli geçiş vardır.",
+   "sinir": "≥9 geçiş (Espressif); WROOM-1 kılıfında 12 delik hazır",
+   "nasil_olculur": "Ped içindeki geçişler sayılır",
+   "eski_hata": "5 geçiş vardı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:105",
+    "tests/placement/v84_rev_a_board_test.py:138-139",
+    "Espressif ESP32-S3-WROOM-1 Datasheet v1.8, §10 (s. 42); metin satırı 2972"
+   ]
+  },
+  {
+   "id": "B10",
+   "kural": "Çeviricinin giriş kondansatörü ve toprağı bacağın dibindedir.",
+   "sinir": "besleme + toprak yolu toplamı ≤2,5 mm",
+   "nasil_olculur": "long_loops",
+   "eski_hata": "10 denemenin 4'ünde sınır aşıldı; saklanan kartta toprak ucu 1,9 mm.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:9",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:126",
+    "scripts/hardware/v84_rev_a_measure.py:538-540"
+   ]
+  },
+  {
+   "id": "B11",
+   "kural": "Şarj yongasının büyük kondansatörleri de yakındır.",
+   "sinir": "≤3 mm hedef; kusur sayılan: 3,3 mm, toprağı 5,8 mm",
+   "nasil_olculur": "copper_path",
+   "eski_hata": "Yonganın dört yanı dolduğu için sonradan yaklaştırılamadı: önce onlar yerleştirilmeli.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:127",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:155"
+   ]
+  },
+  {
+   "id": "B12",
+   "kural": "Bobin hattı kısa ve geniştir; yonganın güç toprağı çok geçişlidir.",
+   "sinir": "kusur sayılan: 7,0 mm ve tek geçiş",
+   "nasil_olculur": "length() + geçiş sayısı",
+   "eski_hata": "Şarj bobininin hattı 7,0 mm ve toprak bacağı tek geçişliydi.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:130"
+   ]
+  },
+  {
+   "id": "B13",
+   "kural": "Çok bacaklı parça kart kenarına yapışmaz.",
+   "sinir": "bacakların çıkışı için 0,6–0,9 mm (Rev A'da U1 0,6; U2 0,9)",
+   "nasil_olculur": "breaks()",
+   "eski_hata": "Kenara yapışan yonganın bacakları çıkamıyordu.",
+   "hazir_arac": "B INSETS, breaks 327-342",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:86",
+    "scripts/hardware/v84_rev_a_board.py:293"
+   ]
+  },
+  {
+   "id": "B14",
+   "kural": "Kılıfın yasak bölgesi kartın bütün bakır katmanlarını kapsar.",
+   "sinir": "kart katmanı sayısı = yasağın katmanı",
+   "nasil_olculur": "DRC (items_not_allowed)",
+   "eski_hata": "Kılıf 4 katman için çizilmişti, 6 katmanda altından iz geçebiliyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:87",
+    "scripts/hardware/v84_rev_a_board.py:638-641"
+   ]
+  },
+  {
+   "id": "B15",
+   "kural": "Ped içi dolgulu geçiş isteyen kılıf seçilmez.",
+   "sinir": "0 parça",
+   "nasil_olculur": "Kılıf seçimi (0,4 mm bilyeli WLP yerine QFN)",
+   "eski_hata": "Rev A bu yüzden pahalı kart sınıfına çıkmıştı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:26",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:88",
+    "hardware/v10/research/v64-esp32-host/fab-readiness.md:14"
+   ]
+  },
+  {
+   "id": "B16",
+   "kural": "Güç izinin eni, girdiği bacağa sığar; geniş yerde düzlem kullanılır.",
+   "sinir": "0,5 mm aralıklı bacakta ≤0,3 mm (denemede geçti); 0,4 mm Rev A'da girmedi",
+   "nasil_olculur": "route() çekilemeyen sayısı + DRC",
+   "eski_hata": "Yönlendirici izi bacağa girerken daraltmaz.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:89"
+   ]
+  },
+  {
+   "id": "B17",
+   "kural": "Aynı katmandaki düzlem parçalarının önceliği farklıdır.",
+   "sinir": "eşit öncelik 0",
+   "nasil_olculur": "Test",
+   "eski_hata": "Eşit öncelikte sınır koşudan koşuya değişiyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:816",
+    "tests/placement/v84_rev_a_board_test.py:63-64"
+   ]
+  },
+  {
+   "id": "B18",
+   "kural": "Gürültülü hat (bobin, kamera saati, ışık) ölçüm, ses ve anten hattına paralel gitmez.",
+   "sinir": "taramada bulunan kusur: 0,57 mm boyunca 0,12 mm ara; antene 0,23 mm geçiş",
+   "nasil_olculur": "Hat çiftleri arası uzaklık taraması; benzetim yok",
+   "eski_hata": "Sıcaklık hattı şarj bobininin yanından geçiyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:132"
+   ]
+  },
+  {
+   "id": "B19",
+   "kural": "Dış katmanlarda toprak dolgusu ve dikiş geçişleri vardır.",
+   "sinir": "boş dış alan toprakla dolu",
+   "nasil_olculur": "Görsel + DRC",
+   "eski_hata": "Rev A denemesinde dış dolgu yoktu; araç dolguyu yalnız iç katmanlarda yapar.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:133",
+    "scripts/hardware/v84_rev_a_board.py:814"
+   ]
+  },
+  {
+   "id": "B20",
+   "kural": "Delikler arası uzaklık üreticinin sınırını tutar; aynı hattın geçişleri ve pedin kendi delikleri dahil.",
+   "sinir": "delik kenarları arası ≥0,2 mm",
+   "nasil_olculur": "KiCad hole_to_hole (yalnız uyarı verir: hata sayılmalı) + merkez uzaklığı testi",
+   "eski_hata": "Yönlendiricideki sabit 0,15 mm delik içindir; 0,2 mm delikte 0,150 mm kalıyor (bu oturumda denendi).",
+   "hazir_arac": "",
+   "kaynak": [
+    "tests/placement/v84_rev_a_board_test.py:52-53",
+    "scripts/hardware/v84_rev_a_route.cpp:149",
+    "scripts/hardware/v84_rev_a_route.cpp:166-173",
+    "scripts/hardware/v84_rev_a_board.py:593"
+   ]
+  },
+  {
+   "id": "B21",
+   "kural": "Açılış (EN) kondansatörü bacağının yanındadır.",
+   "sinir": "≤6,5 mm bakır boyunca",
+   "nasil_olculur": "copper_path",
+   "eski_hata": "12 mm uzaktaydı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:131"
+   ]
+  },
+  {
+   "id": "B22",
+   "kural": "Geçici ped ve tahmini ölçüyle \"sığdı\" denmez.",
+   "sinir": "0 geçici ped, 0 tahmini yükseklik",
+   "nasil_olculur": "TEMP_PADS boş; her kılıf üretici çizimiyle karşılaştırılır",
+   "eski_hata": "Dört parçanın pedi geçiciydi; bir yayın lehim pedi (2,95 mm) gövde boyu (3,50 mm) sanılmıştı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:34",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:153",
+    "hardware/v12-hissedilmez/README.md:203"
+   ]
+  },
+  {
+   "id": "B23",
+   "kural": "Parça yüksekliği üretici belgesindeki en çok değerdir.",
+   "sinir": "kutu ≥ belgenin en çoğu",
+   "nasil_olculur": "Test",
+   "eski_hata": "Bir yonga 1,10 mm yazılmıştı, en çoğu 1,45 mm.",
+   "hazir_arac": "TB test_height_is_not_below_the_chosen_part",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:142",
+    "tests/placement/v84_rev_a_body_test.py:80-86"
+   ]
+  },
+  {
+   "id": "B24",
+   "kural": "Avlu, kılıfta çizilen çizgiden ölçülür.",
+   "sinir": "KiCad'in GetCourtyard() kutusu 0,09 mm büyük",
+   "nasil_olculur": "Library.courtyard",
+   "eski_hata": "Doluluk %78 yerine %82 görünüyordu.",
+   "hazir_arac": "B Library.courtyard 142-156",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:142-156",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:27"
+   ]
+  },
+  {
+   "id": "B25",
+   "kural": "Sonuç tek denemeye dayanmaz; seçimde kullanılmamış tohumlarla yinelenir.",
+   "sinir": "≥10 görülmemiş tohum; bütün kurallar ayrı ayrı sayılır; saklanan kart en kısa hassas hatlısı",
+   "nasil_olculur": "record() ve errors()",
+   "eski_hata": "Yalnız gerilim düşümüne bakınca hassas hatları uzun bir kart seçilmişti. 10 tohumun 5'i bütün kuralları tuttu.",
+   "hazir_arac": "B record 860-901",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:7-9",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:14",
+    "scripts/hardware/v84_rev_a_board.py:100",
+    "scripts/hardware/v84_rev_a_board.py:853-857",
+    "tests/placement/v84_rev_a_board_test.py:85-107"
+   ]
+  },
+  {
+   "id": "B26",
+   "kural": "\"Hazır\" demek için çizilmemiş bağlantı sıfırdır.",
+   "sinir": "çekilmemiş 0 (DRC hatası 0 yetmez)",
+   "nasil_olculur": "DRC unconnected_items + unconnected()",
+   "eski_hata": "v64 \"0 hata\" veriyordu ama 247 bağlantı çizilmemişti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:42",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:43",
+    "hardware/v10/research/v64-esp32-host/fab-readiness.md:10"
+   ]
+  },
+  {
+   "id": "B27",
+   "kural": "İz, boşluk, delik, kalınlık ve katman sayısı seçilen üreticinin listesindedir.",
+   "sinir": "0,1/0,1 mm iz-boşluk, 0,3/0,15 mm geçiş yalnız pahalı sınıfta olabilir; 4 katmanda 0,8–2,0 mm kalınlık (6 Kasım 2026 notu; yeniden okunmalı)",
+   "nasil_olculur": "Üretici tablosu + kart kuralları",
+   "eski_hata": "0,6 mm, 4 katman tasarlanmıştı; üretici listesinde yoktu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v10/research/v64-esp32-host/fab-readiness.md:13",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:25",
+    "scripts/hardware/v84_rev_a_board.py:77"
+   ]
+  },
+  {
+   "id": "C1",
+   "kural": "Yan yana ya da üst üste izler dirençte iki kez sayılmaz.",
+   "sinir": "hesap ile bilinen örnek farkı ≤%2",
+   "nasil_olculur": "own_width testi",
+   "eski_hata": "Kaymış iki iz ayrı sayılınca direnç yarıya iniyordu.",
+   "hazir_arac": "M own_width",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:141-156",
+    "tests/placement/v84_rev_a_board_test.py:243-251"
+   ]
+  },
+  {
+   "id": "C2",
+   "kural": "Pedin üstünden geçen iz bağlı sayılır.",
+   "sinir": "KiCad ile ikinci okumanın çekilmemiş sayısı aynı",
+   "nasil_olculur": "unconnected() ile DRC karşılaştırılır",
+   "eski_hata": "Ucu pedde bitmeyen iz \"kopuk\" görünüyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:183-186",
+    "tests/placement/v84_rev_a_board_test.py:258-260"
+   ]
+  },
+  {
+   "id": "C3",
+   "kural": "Kayıt bugünkü karta aittir ve ölçüm yinelenince aynı çıkar.",
+   "sinir": "SHA-256 eşit; yeniden ölçüm = kayıt",
+   "nasil_olculur": "Test",
+   "eski_hata": "Kayıttaki ölçümler hiç yinelenmiyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "tests/placement/v84_rev_a_board_test.py:38-40",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:82"
+   ]
+  },
+  {
+   "id": "C4",
+   "kural": "Eşik, onu yazan betikten bağımsız ikinci bir hesapla sınanır.",
+   "sinir": "iki hesap farkı yazılı (Rev A: 21,5 ve 19,7 mV)",
+   "nasil_olculur": "Ayrı kod, ayrı ızgara",
+   "eski_hata": "\"3,68 V ile tutar\" cümlesi ancak ikinci hesapla çürüdü.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:82"
+   ]
+  },
+  {
+   "id": "C5",
+   "kural": "Denetim, bilerek bozulan yerleri bulmak zorundadır; biri kaçarsa sonuç geçersizdir.",
+   "sinir": "bozulan yerlerin tamamı bulunur (Rev A gövde: 8/8)",
+   "nasil_olculur": "Bozma testleri",
+   "eski_hata": "Eski denetimler yanlış nesneye baktığı için \"geçti\" diyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:137",
+    "tests/placement/v84_rev_a_body_test.py:209-219",
+    "mechanical/v84-hissedilmez/kart-tutucu-denemesi/README.md:44",
+    "mechanical/v84-hissedilmez/anten-yeri-denemesi/README.md:61",
+    "docs/incidents/2026-12-04-hissedilmeyen-bileklik-ergonomisi.md:113"
+   ]
+  },
+  {
+   "id": "C6",
+   "kural": "Girdi değişince eski kayıt reddedilir.",
+   "sinir": "özet uymuyorsa hata",
+   "nasil_olculur": "Girdi özeti (sha256) kayıtta tutulur",
+   "eski_hata": "201 belgede eski özet kalmıştı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:43",
+    "scripts/hardware/v13_station.py:199-202",
+    "scripts/hardware/v84_rev_a_schematic.py:387-392",
+    "tests/placement/v84_rev_a_body_test.py:140-149"
+   ]
+  },
+  {
+   "id": "C7",
+   "kural": "Şema ve kart, yapandan bağımsız biri tarafından üretici belgesiyle okunur; sonra bir insan.",
+   "sinir": "bağımsız okuma 1 + insan 1",
+   "nasil_olculur": "Bulgu tablosu",
+   "eski_hata": "Bağımsız okumanın 8 ağır bulgusunun (K1, Ö1–Ö7) hepsi doğru çıktı. İnsan incelemesi hiç yapılmadı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v12-hissedilmez/README.md:345",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:93",
+    "hardware/v12-hissedilmez/yerlesim-denemesi/README.md:158",
+    "docs/architecture/FINAL_URUN.md:66"
+   ]
+  },
+  {
+   "id": "C8",
+   "kural": "Denetim başarısızsa komut sıfırdan farklı kodla çıkar.",
+   "sinir": "başarısızlıkta çıkış ≠0",
+   "nasil_olculur": "Bozuk girdiyle çıkış koduna bakılır",
+   "eski_hata": "\"all_ok False\" yazan betik 0 ile çıkıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:23",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:26"
+   ]
+  },
+  {
+   "id": "C9",
+   "kural": "Denetimin parça ve uç listesi şemadan gelir, elle yazılmaz.",
+   "sinir": "listede olmayan parça 0",
+   "nasil_olculur": "set(yerleşim) = set(tasarım)",
+   "eski_hata": "İki modül listede yoktu, bağlantıları hiç denetlenmemişti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:15",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:18",
+    "tests/placement/v84_rev_a_board_test.py:196-198"
+   ]
+  },
+  {
+   "id": "C10",
+   "kural": "Ölçülmeyen şey için \"doğrulandı\", \"su geçirmez\" ya da \"IP67\" yazılmaz.",
+   "sinir": "0 ölçümsüz iddia",
+   "nasil_olculur": "Metin taraması",
+   "eski_hata": "Rapor, düzeltmelere ölçümden önce \"doğrulandı\" diyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-24-hata-incelemesi.md:33",
+    "hardware/v13-modullu/README.md:151"
+   ]
+  },
+  {
+   "id": "C11",
+   "kural": "Bir hatanın nedeni, parçalar tek tek çıkarılarak bulunur.",
+   "sinir": "nedeni kanıtlayan deneme yazılı",
+   "nasil_olculur": "Tek değişken değiştirilir",
+   "eski_hata": "Engel bobin sanılmıştı; işlemciymiş.",
+   "hazir_arac": "",
+   "kaynak": [
+    "mechanical/v84-hissedilmez/anten-yeri-denemesi/README.md:38"
+   ]
+  },
+  {
+   "id": "D1",
+   "kural": "Kart gerçek desteklere oturur ve tutulur; kalınlığı siparişte dar payla istenir.",
+   "sinir": "her destekte temas ≥0,25 mm³; kalınlık ±0,05 mm istenir ya da ölçülür; kancanın altından üst iz geçmez",
+   "nasil_olculur": "Kesişim hacmi; gelen kart kumpasla ölçülür",
+   "eski_hata": "Kart ve tuş kartı kasada havada duruyordu (temas 0,000 mm³). ±%10 kalınlık payı tek başına boşluğu bitiriyor.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:41",
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:127",
+    "mechanical/v84-hissedilmez/kart-tutucu-denemesi/README.md:26",
+    "mechanical/v84-hissedilmez/kart-tutucu-denemesi/README.md:54",
+    "docs/architecture/FINAL_URUN.md:99"
+   ]
+  },
+  {
+   "id": "D2",
+   "kural": "Gövde, kartın gerçek dış çizgisiyle ve bütün parçalarıyla karşılaştırılır.",
+   "sinir": "çakışma 0,000 mm³",
+   "nasil_olculur": "Kart dosyasından dışa aktarılan katı",
+   "eski_hata": "Gövdede eski dikdörtgen kart duruyordu; 319 mm³ çakışma görünmüyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:50"
+   ]
+  },
+  {
+   "id": "D3",
+   "kural": "Pilin şişme payı vardır.",
+   "sinir": "5,0 mm pilde %8 = 0,40 mm",
+   "nasil_olculur": "Kesit",
+   "eski_hata": "Pil ile üstündeki parça arasında 0,03 mm vardı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:38",
+    "hardware/v13-modullu/dizme.json:25"
+   ]
+  },
+  {
+   "id": "D4",
+   "kural": "Dışarı açılan her delik listededir ve kapatıcısı vardır; eski sürümden delik kalmaz.",
+   "sinir": "kapatıcısız delik 0",
+   "nasil_olculur": "v13_water.errors()",
+   "eski_hata": "İki eski kablo deliği dış duvarda açık kalmıştı.",
+   "hazir_arac": "W13 errors 71-101",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:35",
+    "scripts/hardware/v13_water.py:74-75"
+   ]
+  },
+  {
+   "id": "D5",
+   "kural": "Basılacak her parça kapalı, tek gövdeli katıdır.",
+   "sinir": "watertight, gövde sayısı 1",
+   "nasil_olculur": "trimesh",
+   "eski_hata": "Kabuk kapalı değildi, içinde havada duran parçalar vardı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:34",
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:124",
+    "scripts/hardware/v13_station.py:199-204"
+   ]
+  },
+  {
+   "id": "D6",
+   "kural": "\"Temas\" ile \"delip geçme\" ayrı sorulur.",
+   "sinir": "conta sıkışması >0 ve tavana çakışma 0",
+   "nasil_olculur": "İki ayrı kesişim",
+   "eski_hata": "Conta tavanı deliyordu; denetim bunu temas saymıştı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:36"
+   ]
+  },
+  {
+   "id": "D7",
+   "kural": "Kamera şeridinin yolu çizilir; iki yanında pay vardır ve üreticinin bükme sınırı tutulur.",
+   "sinir": "yanlarda ≥0,2 mm; tek katman sabit kıvrımda iç yarıçap ≥6 × kalınlık",
+   "nasil_olculur": "Kesit + kâğıt maket",
+   "eski_hata": "Şeridin geçeceği duvar kapalıydı; başka gövdede bir yanda pay sıfırdı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:39",
+    "docs/incidents/2026-11-23-hata-incelemesi.md:13",
+    "hardware/v12-hissedilmez/README.md:242",
+    "hardware/v12-hissedilmez/README.md:264-268"
+   ]
+  },
+  {
+   "id": "D8",
+   "kural": "Şarj temasına dışarıdan ulaşılır.",
+   "sinir": "temas yüzü ile dış yüz arası dolu malzeme 0 mm³; konnektör uç duvara dayanır",
+   "nasil_olculur": "Kesişim; v13_station.errors()",
+   "eski_hata": "Şarj pedleri kapalı tabanın altında gömülüydü.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:40",
+    "scripts/hardware/v13_station.py:101-104"
+   ]
+  },
+  {
+   "id": "D9",
+   "kural": "Yapışma bandı kesintisizdir.",
+   "sinir": "≥0,8 mm",
+   "nasil_olculur": "Kesit",
+   "eski_hata": "Tuş zarının bandı kenarda bitiyordu; ışık penceresinin bandı 0,6 mm kalmıştı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:117",
+    "docs/mechanical/IP_HESABI.md:21",
+    "hardware/v13-modullu/su.json:17"
+   ]
+  },
+  {
+   "id": "D10",
+   "kural": "Tuşun altında sert durak vardır.",
+   "sinir": "ezme ≤ anahtarın stroku (o anahtarda 0,08 mm)",
+   "nasil_olculur": "Kesit, basılı konumda",
+   "eski_hata": "Anahtar 0,28 mm eziliyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:56"
+   ]
+  },
+  {
+   "id": "D11",
+   "kural": "Kayış kulağı ve pim yuvası gövdede çizilidir.",
+   "sinir": "≥85 N çekme (öneri, sınanmadı)",
+   "nasil_olculur": "Çekme denemesi",
+   "eski_hata": "Kulaklar on küsur sürüm boyunca kaybolmuştu; modüllü saatte de henüz yok.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:57",
+    "hardware/v13-modullu/README.md:189"
+   ]
+  },
+  {
+   "id": "D12",
+   "kural": "Duvarlar basılabilir kalınlıktadır.",
+   "sinir": "dış duvar ≥1,0–1,2 mm, iç duvar ≥0,8 mm",
+   "nasil_olculur": "Katman katman tarama",
+   "eski_hata": "Bir duvar 0,28 mm'ydi.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:66"
+   ]
+  },
+  {
+   "id": "D13",
+   "kural": "Dış ölçü, çıkıntılar ve kulaklarla birlikte geometriden hesaplanır.",
+   "sinir": "yazılan = ölçülen zarf",
+   "nasil_olculur": "Montajın sınır kutusu",
+   "eski_hata": "70 × 63 × 33 yazılmıştı, gerçeği 81,6 × 63 × 37,5 mm'ydi.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:17",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:25",
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:68"
+   ]
+  },
+  {
+   "id": "D14",
+   "kural": "İki tuş görmeden ayrılır.",
+   "sinir": "merkez arası v13'te 10,4 mm (v53'te 15,2); araya 0,6 mm yüksek sırt (öneri); biri yuvarlak çukur, öbürü çubuk kabarık",
+   "nasil_olculur": "Gözü kapalı deneme",
+   "eski_hata": "Sığdırmak için tuş arası 15,2'den 10,4 mm'ye inmişti.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:69",
+    "docs/incidents/2026-11-28-normal-kasa-incelemesi.md:117",
+    "hardware/v13-modullu/README.md:50"
+   ]
+  },
+  {
+   "id": "D15",
+   "kural": "Çakışma bütün parça çiftlerinde aranır.",
+   "sinir": "0,000 mm³",
+   "nasil_olculur": "Çiftlerin tamamı",
+   "eski_hata": "Motor yalnız yongalarla karşılaştırılmıştı; kabuğu 33,8 mm³ deliyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-12-04-hissedilmeyen-bileklik-ergonomisi.md:113"
+   ]
+  },
+  {
+   "id": "D16",
+   "kural": "Su tuşa basamaz.",
+   "sinir": "tuş kuvveti ≥1,5 × su kuvveti (Ø8 mm delikte 0,79 N → ≥1,18 N; 1,57 N seçildi)",
+   "nasil_olculur": "key_force_n",
+   "eski_hata": "1,0 N'luk tuş soğuk suda 1 m'de kendiliğinden basılıyordu.",
+   "hazir_arac": "W13 key_force_n 61-62",
+   "kaynak": [
+    "docs/mechanical/IP_HESABI.md:71",
+    "scripts/hardware/v13_water.py:61-62",
+    "scripts/hardware/v13_water.py:79-80",
+    "hardware/v13-modullu/su.json:36-37"
+   ]
+  },
+  {
+   "id": "D17",
+   "kural": "Kapak çökünce hiçbir parçaya değmez.",
+   "sinir": "boşluk ≥1,5 × çökme (1,6 mm kapakta ortada 0,42 mm)",
+   "nasil_olculur": "lid_sag_mm",
+   "eski_hata": "OKU tuşunun üstünde 0,20 mm vardı; su kapağı tuşa bastırırdı.",
+   "hazir_arac": "W13 lid_sag_mm 32-40",
+   "kaynak": [
+    "hardware/v13-modullu/README.md:165",
+    "scripts/hardware/v13_water.py:90-98"
+   ]
+  },
+  {
+   "id": "D18",
+   "kural": "Satıcının ölçülü çizimi okunmadan parçaya yer ayrılmaz.",
+   "sinir": "her kutunun kaynağı \"satıcı/üretici çizimi\"",
+   "nasil_olculur": "Kaynak alanı boş mu",
+   "eski_hata": "Konnektör yuvarlak çıktı (Ø13,5); yükseltici 10,4 × 11 sanılmış, 20 × 20 mm'ymiş; soket 17 yerine 18,30 mm.",
+   "hazir_arac": "",
+   "kaynak": [
+    "hardware/v13-modullu/maliyet.json:167",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:11",
+    "docs/incidents/2026-11-24-hata-incelemesi.md:12",
+    "hardware/v12-hissedilmez/SIPARIS_LISTESI.md:37"
+   ]
+  },
+  {
+   "id": "D19",
+   "kural": "Saat istasyona inerken tuşa ve kameraya bir şey değmez.",
+   "sinir": "≥0,8 mm; önü açık",
+   "nasil_olculur": "v13_station.errors()",
+   "eski_hata": "Kapalı ön duvar DUR tuşuna basardı.",
+   "hazir_arac": "ST13 errors 97-125",
+   "kaynak": [
+    "hardware/v13-modullu/README.md:138",
+    "scripts/hardware/v13_station.py:105-112"
+   ]
+  },
+  {
+   "id": "D20",
+   "kural": "Takma yolu, parçanın bütün çıkıntılarıyla denenir.",
+   "sinir": "yol boyunca çakışma 0 mm³",
+   "nasil_olculur": "Süpürme hacmi",
+   "eski_hata": "Anahtarın kolu yolda 83,77 mm³ çakışıyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:12"
+   ]
+  },
+  {
+   "id": "D21",
+   "kural": "Dışa aktarılan parça, montajdakinin ayna yansıması değildir.",
+   "sinir": "köşeler dönüş ve ötelemeyle örtüşür",
+   "nasil_olculur": "Köşe karşılaştırma",
+   "eski_hata": "Bir raf ters elli basılacaktı.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-23-hata-incelemesi.md:11"
+   ]
+  },
+  {
+   "id": "D22",
+   "kural": "Kablo ve şerit boyu, satın alınacak parçayla ayrı ayrı hesaplanır.",
+   "sinir": "pay ≥0",
+   "nasil_olculur": "cable_slack_mm",
+   "eski_hata": "Denetim listede olmayan bir kabloyu ölçüyordu.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-11-24-hata-incelemesi.md:13",
+    "scripts/hardware/v13_module_fit.py:36-41"
+   ]
+  },
+  {
+   "id": "D23",
+   "kural": "Kolda rahatlık ölçüleri yazılır ve tutmuyorsa açıkça söylenir.",
+   "sinir": "hedef: tepe basınç ≤4,3 kPa, yükseklik ≤11 mm, boy ≤35 mm, gövde ≤18 g, cilt ≤40 °C",
+   "nasil_olculur": "wear_comfort hesabı; kolda deneme",
+   "eski_hata": "Modüllü saat bunları tutmuyor: 59,4 × 40,0 × 13,4 mm, ≈45–50 g.",
+   "hazir_arac": "",
+   "kaynak": [
+    "docs/incidents/2026-12-04-hissedilmeyen-bileklik-ergonomisi.md:24-29",
+    "hardware/v13-modullu/README.md:189",
+    "hardware/v13-modullu/README.md:195"
+   ]
+  },
+  {
+   "id": "E1",
+   "kural": "ESP32-S3-WROOM-1 avlusu elle verilir.",
+   "sinir": "kart üstünde 19,5 × 20,2 mm (x ±9,75; y −6,75…13,45); pedler x ±9,50'ye uzanır, gövde 18 mm",
+   "nasil_olculur": "Kılıf dosyası okunur",
+   "eski_hata": "Library.courtyard, T biçimli avlunun kutusunu (48 × 41,2 mm) okur: karta hiçbir şey sığmaz. Avlu gövdeden alınınca bu denemede 5 kısa devre çıktı. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py Kitap.courtyard",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:142-156",
+    "scripts/hardware/v84_rev_a_board.py:158-169"
+   ]
+  },
+  {
+   "id": "E2",
+   "kural": "Kart 4 katman kurulur.",
+   "sinir": "SetCopperLayerCount(4) iki yerde",
+   "nasil_olculur": "Kart açılıp katman sayılır",
+   "eski_hata": "Sayı iki yerde 6 yazılı. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py YAMALAR",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:112",
+    "scripts/hardware/v84_rev_a_board.py:588"
+   ]
+  },
+  {
+   "id": "E3",
+   "kural": "Düzleme zaten değen delikli pedler bağlantı istemez.",
+   "sinir": "GND ve 3V3'te delikli numara için 0 istek",
+   "nasil_olculur": "route() bağlantı sayısı",
+   "eski_hata": "Delikli ped her iki yüzde ayrı istek sayılır; gereksiz geçiş açılır. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py delikli()",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:681-704"
+   ]
+  },
+  {
+   "id": "E4",
+   "kural": "Ölçüm betiği delikli pedi iki yüzde ped ve bir geçiş olarak okur.",
+   "sinir": "\"*.Cu\" yazan pedler görünür",
+   "nasil_olculur": "read() ped sayısı",
+   "eski_hata": "Katman adı \"*.Cu\" kalır; ölçüm bu pedi hiçbir katmanda görmez. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py YAMALAR",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:57",
+    "scripts/hardware/v84_rev_a_measure.py:65"
+   ]
+  },
+  {
+   "id": "E5",
+   "kural": "Aynı hattın geçişleri arası, delik çapına göre hesaplanır.",
+   "sinir": "ceil((delik + 0,2)/0,05) hücre: 0,2 mm delikte 8, 0,3 mm delikte 10",
+   "nasil_olculur": "KiCad hole_to_hole",
+   "eski_hata": "Sabit 7 hücre: 0,2 mm delikte ara 0,150 mm, 2 uyarı; 8 hücrede 0,200 mm, 0 uyarı. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py ROTA (OWN)",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_route.cpp:149",
+    "scripts/hardware/v84_rev_a_route.cpp:170"
+   ]
+  },
+  {
+   "id": "E6",
+   "kural": "Dizme denetimine duvar payı eklenir; karta lehimli parçalar birbirine 0,3 mm kuralından muaf tutulur.",
+   "sinir": "kart ile duvar arası ≥0,3 mm",
+   "nasil_olculur": "layout_errors",
+   "eski_hata": "36,0 mm'lik kart 36,0 mm'lik içe 0 payla \"sığıyor\" sayılır. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v13_module_fit.py:22-33"
+   ]
+  },
+  {
+   "id": "E7",
+   "kural": "Anten iz sınıfı silinmez, hat kümesi boş bırakılır.",
+   "sinir": "RF_NETS = boş küme",
+   "nasil_olculur": "route() çalışır",
+   "eski_hata": "Sınıf silinirse harita dizinleri kayar. Boş küme ile çekim çalıştı. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:719-723",
+    "scripts/hardware/v84_rev_a_board.py:660"
+   ]
+  },
+  {
+   "id": "E8",
+   "kural": "board.py'nin istediği \"bütçe\" modülü yeni kart için yazılır.",
+   "sinir": "geometry, movable, PARTS, fixed_at, fixed_rects, height_stack, zones, island_strips, FPC_ZONE, ISLAND_LOW, CLEAR_Z, springs, overlap; flex: design_points, obstacles, clearances",
+   "nasil_olculur": "İçe aktarma",
+   "eski_hata": "Eski gövdeye bağlı modül yeni karta uymaz; 13 adlık küçük bir modül yetti. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py budget_stub()",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:29-30",
+    "scripts/hardware/v84_rev_a_board.py:365-384",
+    "scripts/hardware/v84_rev_a_board.py:509-520"
+   ]
+  },
+  {
+   "id": "E9",
+   "kural": "Yerleşim çözücüsündeki koordinat sınırı kart ölçüsünden hesaplanır.",
+   "sinir": "span ≥ (uzun kenar mm × 100) + pay; 45 mm için ≥4700",
+   "nasil_olculur": "solve.durum yazdırılır",
+   "eski_hata": "45 mm'lik kartta 2700 ile çözücü INFEASIBLE döndü ve improve() bunu söylemeden geçti; düzeltince OPTIMAL. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py span",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:445-446",
+    "scripts/hardware/v84_rev_a_board.py:486-487",
+    "scripts/hardware/v84_rev_a_board.py:575-577"
+   ]
+  },
+  {
+   "id": "E10",
+   "kural": "Aynı numaralı birden çok ped varsa doğru olan seçilir.",
+   "sinir": "en büyük SMD ped",
+   "nasil_olculur": "stitches() sonucu >0",
+   "eski_hata": "İlk eşleşeni alır; WROOM-1'in 41 numarasında 13 ped var, sonuç 0 geçiş. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:496",
+    "scripts/hardware/v84_rev_a_board.py:795"
+   ]
+  },
+  {
+   "id": "E11",
+   "kural": "Ölçüm betiğindeki sabit parça adları yeni karta göre yazılır.",
+   "sinir": "PATHS, LOOPS, LIMITS, NTC; sensitive, supply ve measure içindeki adlar; picture'daki katman adları",
+   "nasil_olculur": "Her işlev bir kez çağrılır",
+   "eski_hata": "long_loops, paths, sensitive, supply, measure ve (boş hat kümesiyle) antenna yeni kartta çöktü; read, unconnected, closest, weak, near, copper_path, length, resistance ve picture çalıştı. [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py olc",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_measure.py:480-481",
+    "scripts/hardware/v84_rev_a_measure.py:537-540",
+    "scripts/hardware/v84_rev_a_measure.py:378-394",
+    "scripts/hardware/v84_rev_a_measure.py:551",
+    "scripts/hardware/v84_rev_a_measure.py:570",
+    "scripts/hardware/v84_rev_a_measure.py:574-580"
+   ]
+  },
+  {
+   "id": "E12",
+   "kural": "Yönlendiricinin sonucu çıkış kodundan değil \"toplam\" satırından okunur.",
+   "sinir": "çekilemeyen = 0",
+   "nasil_olculur": "route() dönüşü",
+   "eski_hata": "Çekilemeyen bağlantı varken de 0 ile çıkar. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_route.cpp:236-244",
+    "scripts/hardware/v84_rev_a_board.py:753-754"
+   ]
+  },
+  {
+   "id": "E13",
+   "kural": "\"Ağır ped\" listesine yalnız düzlemi olan hatlar yazılır.",
+   "sinir": "HEAVY hattı ∈ {GND, 3V3, SPLIT}",
+   "nasil_olculur": "route() \"kapalı\" listesi",
+   "eski_hata": "Düzlemi olmayan VBAT yazılınca, kart eksiksizken bile \"çekilemeyen 1\" kaldı; çıkarınca 0. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:703-704",
+    "scripts/hardware/v84_rev_a_route.cpp:142"
+   ]
+  },
+  {
+   "id": "E14",
+   "kural": "Pedin kendi deliklerinin çevresi geçişe kapatılır.",
+   "sinir": "delik kenarları arası ≥0,2 mm",
+   "nasil_olculur": "KiCad hole_to_hole",
+   "eski_hata": "Yönlendirici, ısı pedinin hazır deliğinin üstüne geçiş açtı (delikler 0,088 mm üst üste). [denendi]",
+   "hazir_arac": "saklanmadı: uyarlama_denemesi.py delik_cevresi()",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:676-678",
+    "scripts/hardware/v84_rev_a_board.py:681-689"
+   ]
+  },
+  {
+   "id": "E15",
+   "kural": "Bölünmüş besleme düzleminin sınırı yerleşimden sonra çizilir.",
+   "sinir": "weak() boş liste",
+   "nasil_olculur": "weak()",
+   "eski_hata": "Sınır yerleşimden önce çizilince iki besleme bacağı (U2.6, U3.3) yanlış parçanın üstünde kaldı; yerleşime göre çizince 0. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_board.py:81-88"
+   ]
+  },
+  {
+   "id": "E16",
+   "kural": "KiCad ortamı geçicidir; koşulardan önce var olduğuna bakılır.",
+   "sinir": "kicad-cli 9.0.2 açılır",
+   "nasil_olculur": "kicad-cli version",
+   "eski_hata": "Açılmış KiCad /tmp'dedir, yeniden başlatmada silinir; .deb dosyaları .tools altındadır. KICAD9_SYMBOL_DIR verilmezse içe aktarma durur. [denendi]",
+   "hazir_arac": "",
+   "kaynak": [
+    "scripts/hardware/v84_rev_a_schematic.py:33",
+    "scripts/common/kicad_sexpr.py:8"
+   ]
+  }
+ ]
+}

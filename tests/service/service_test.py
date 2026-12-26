@@ -4,9 +4,12 @@ import base64
 import datetime
 import io
 import json
+import os
+import struct
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import wave
 from pathlib import Path
@@ -14,6 +17,10 @@ from unittest.mock import Mock, patch
 from PIL import Image, ImageDraw, ImageStat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'services/ocr'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ocr_fakes  # noqa: E402  (the second OCR channel goes through the faked app.subprocess.run too)
+import ollama_fakes  # noqa: E402,F401  (tiers off unless set; the real Ollama transport refuses)
+import app  # noqa: E402
 from app import (
     App,
     CANONICAL_INTENTS,
@@ -23,6 +30,7 @@ from app import (
     NoTextError,
     PROFILES,
     STREAM_STAGES,
+    QueuedSlot,
     answer_question,
     classify_color,
     classify_light,
@@ -144,6 +152,17 @@ class ServiceTest(unittest.TestCase):
         source.read.assert_not_called()
         self.engine.convert.assert_not_called()
 
+    def test_ping_checks_the_token_and_reads_nothing(self):
+        # the wristband's link check after a phone setup (TELEFONSUZ_AJAN.md §3.4)
+        source = Mock()
+        status, headers, body = self.request(PATH_INFO='/v1/ping', CONTENT_TYPE='application/octet-stream',
+                                             CONTENT_LENGTH='0', **{'wsgi.input': source})
+        self.assertEqual((status, body, headers['X-Request-Id']), ('200 OK', b'{"ok":true}', '01' * 16))
+        source.read.assert_not_called()
+        self.engine.convert.assert_not_called()
+        self.assertTrue(self.request(PATH_INFO='/v1/ping', HTTP_AUTHORIZATION='Bearer wrong')[0].startswith('401'))
+        self.assertTrue(self.request(PATH_INFO='/v1/ping', REQUEST_METHOD='GET')[0].startswith('404'))
+
     def test_bounds(self):
         for changes, expected in [
             ({'CONTENT_LENGTH': str(MAX_JPEG + 1)}, '413'),
@@ -160,15 +179,76 @@ class ServiceTest(unittest.TestCase):
         self.engine.convert.assert_not_called()
 
     def test_busy(self):
+        self.app.slot.wait_s = 0
         self.app.slot.acquire()
         try:
             self.assertTrue(self.request()[0].startswith('503'))
         finally:
             self.app.slot.release()
 
+    def test_short_queue_waits_for_the_slot_then_busy(self):
+        # One extra request waits (REHBER_BUSY_WAIT_S) and runs once the slot frees.
+        self.app.slot.wait_s = 2.0
+        self.app.slot.acquire()
+        timer = threading.Timer(0.2, self.app.slot.release)
+        timer.start()
+        t0 = time.monotonic()
+        self.assertEqual(self.request()[0], '200 OK')
+        self.assertGreaterEqual(time.monotonic() - t0, 0.15)
+        timer.join()
+        # Slot held for longer than the wait: busy after wait_s, never forever.
+        self.app.slot.wait_s = 0.2
+        self.app.slot.acquire()
+        try:
+            t0 = time.monotonic()
+            self.assertTrue(self.request()[0].startswith('503'))
+            self.assertLess(time.monotonic() - t0, 1.5)
+        finally:
+            self.app.slot.release()
+        self.assertTrue(self.app.slot.acquire(blocking=False))
+        self.app.slot.release()
+
+    def test_only_one_request_waits_in_line(self):
+        slot = QueuedSlot(capacity=1, max_waiters=1, wait_s=1.0)
+        self.assertTrue(slot.acquire())
+        waiting = threading.Event()
+        results = []
+
+        def waiter():
+            waiting.set()
+            results.append(slot.acquire())
+        t = threading.Thread(target=waiter)
+        t.start()
+        waiting.wait(1)
+        time.sleep(0.05)
+        t0 = time.monotonic()
+        self.assertFalse(slot.acquire())  # line full: refused at once, no thread parked
+        self.assertLess(time.monotonic() - t0, 0.3)
+        slot.release()
+        t.join(2)
+        self.assertEqual(results, [True])
+        slot.release()
+        self.assertTrue(QueuedSlot(1, 0, 5).acquire(blocking=False))  # a free slot is simply taken
+        with patch.dict(os.environ, {'REHBER_BUSY_WAIT_S': 'x'}):
+            self.assertEqual(QueuedSlot().wait_s, 3.0)
+        with patch.dict(os.environ, {'REHBER_BUSY_WAIT_S': '99'}):
+            self.assertEqual(QueuedSlot().wait_s, 10.0)
+        with patch.dict(os.environ, {'REHBER_BUSY_WAIT_S': '0'}):
+            self.assertEqual(QueuedSlot().wait_s, 0.0)
+
+    def test_health_needs_no_token_and_says_nothing_else(self):
+        status, headers, body = self.request(REQUEST_METHOD='GET', PATH_INFO='/health', HTTP_AUTHORIZATION='',
+                                             HTTP_X_REQUEST_ID='')
+        self.assertEqual((status, body), ('200 OK', b'{"ok":true}'))
+        self.assertEqual(headers['Cache-Control'], 'no-store')
+        self.assertTrue(self.request(REQUEST_METHOD='POST', PATH_INFO='/health')[0].startswith('404'))
+        self.assertTrue(self.request(REQUEST_METHOD='GET', PATH_INFO='/healthz')[0].startswith('404'))
+        self.engine.convert.assert_not_called()
+
     def test_busy_after_body(self):
         # The upload is consumed before the slot is checked, so a slow upload never holds it.
         source = io.BytesIO(b'jpeg')
+        self.app.slot.wait_s = 0
         self.app.slot.acquire()
         try:
             self.assertTrue(self.request(**{'wsgi.input': source})[0].startswith('503'))
@@ -279,11 +359,16 @@ class ServiceTest(unittest.TestCase):
         data = make_jpeg(color=(220, 220, 220), striped=True)
         calls = []
 
+        seconds = []
+
         def fake_run(cmd, **kwargs):
             calls.append(cmd[0])
             if cmd[0] == 'tesseract':
-                out_txt = Path(cmd[2] + '.txt')
-                out_txt.write_text('' if cmd[2].endswith('/ocr') else 'İlaç prospektüsü', encoding='utf-8')
+                seconds.append(Path(cmd[2]).name)
+                if cmd[2].endswith('/ocr'):     # what Tesseract makes of a page that is upside down
+                    ocr_fakes.write_reading(cmd, 'snsnpəds0Jd 3e]l', conf=41)
+                else:
+                    ocr_fakes.write_reading(cmd, 'İlaç prospektüsü')
             elif cmd[0] == 'espeak-ng':
                 write_silence_wav(cmd[cmd.index('-w') + 1])
             elif cmd[0] == 'ffmpeg':
@@ -292,7 +377,51 @@ class ServiceTest(unittest.TestCase):
         with patch('app.subprocess.run', side_effect=fake_run):
             audio = Engine().convert(data, speech_rate=220)
         self.assertEqual(audio, b'mp3-rotated')
-        self.assertEqual(calls.count('tesseract'), 2)
+        self.assertEqual(calls.count('tesseract') - seconds.count('ocr_second'), 2)
+
+    def test_noise_is_never_taken_for_a_turned_page(self):
+        # Before 21 Dec 2026 any text at 180 degrees was accepted, and at 0 degrees noise was read aloud as it was.
+        def read(texts):
+            """texts: {tag: (text, confidence)}; -> (text, meta, tags read)."""
+            tags = []
+
+            def fake_run(cmd, **kwargs):
+                tags.append(Path(cmd[2]).name)
+                text, conf = texts.get(tags[-1], ('', 95))
+                ocr_fakes.write_reading(cmd, text, conf=conf)
+            image = Image.open(io.BytesIO(make_jpeg(color=(220, 220, 220), size=(240, 180), striped=True)))
+            with tempfile.TemporaryDirectory() as d, patch('app.subprocess.run', side_effect=fake_run):
+                text, meta = Engine(enable_cache=False)._extract_raw_text(image, diagnose_image(image), Path(d))
+            return text, meta, tags
+        text, meta, tags = read({'ocr': ('PAROL 500 mg', 93)})
+        self.assertEqual((text, meta['angle'], tags), ('PAROL 500 mg', 0, ['ocr']))   # a sure page costs nothing more
+        text, meta, tags = read({'ocr': ('HaTa Xeu', 35), 'ocr_180': ('PAROL 500 mg', 93)})
+        self.assertEqual((text, meta['angle'], tags), ('PAROL 500 mg', 180, ['ocr', 'ocr_180']))
+        text, meta, tags = read({'ocr_180': ('ewsiueg xoy', 45), 'ocr_270': ('Yan sayfa', 91)})
+        self.assertEqual((text, meta['angle']), ('Yan sayfa', 270))
+        self.assertEqual(sorted(tags), ['ocr', 'ocr_180', 'ocr_270', 'ocr_90'])
+        noise = {'ocr': ('vas 7S 4a', 30), 'ocr_180': ('ewsiueg', 38), 'ocr_90': ('Yeşi çay', 25)}
+        self.assertEqual(read(noise)[0], '')                       # nothing legible in any direction: no text
+        blurred = {'ocr': ('SAT O2029 100 mg', 54), 'ocr_180': ('ewsiueg', 48)}
+        self.assertEqual(read(blurred)[0], 'SAT O2029 100 mg')     # poor but some words are right: kept
+        self.assertEqual(read({'ocr': ('PAROL', 60), 'ocr_180': ('TOHVd', 71)})[1]['angle'], 180)
+        self.assertEqual(read({'ocr': ('PAROL', 72), 'ocr_180': ('TOHVd', 90)})[1]['angle'], 0)   # not even tried
+
+    def test_framing_of_a_turned_page_is_in_the_photo_as_taken(self):
+        # The hint says where to move the wrist: a page upside down with its lines cut at the photo's left edge.
+        words = [(200 + (i % 2) * 60, 40 + (i // 2) * 30, 58, 16, 95.0, f'kelime{i}') for i in range(6)]
+        rows = ['h'] + ['\t'.join(map(str, ('5', 1, 1, 1, 1, i, *w))) for i, w in enumerate(words)]
+
+        def fake_run(cmd, **kwargs):
+            good = cmd[2].endswith('ocr_180')
+            Path(cmd[2] + '.txt').write_text('kelimeler' if good else '', encoding='utf-8')
+            Path(cmd[2] + '.tsv').write_text('\n'.join(rows) if good else '', encoding='utf-8')
+        image = Image.open(io.BytesIO(make_jpeg(color=(220, 220, 220), size=(320, 240), striped=True)))
+        with tempfile.TemporaryDirectory() as d, patch('app.subprocess.run', side_effect=fake_run):
+            _, meta = Engine(enable_cache=False)._extract_raw_text(image, diagnose_image(image), Path(d))
+        self.assertEqual(meta['layout']['angle'], 180)
+        self.assertIn('left', meta['framing']['clipped'])          # x 200..318 of 320 upside down = 2..120 as taken
+        self.assertGreater(meta['framing']['center'][1], 0.5)      # y 40..116 of 240 upside down = the lower half
 
     def test_guidance_hint_in_422_and_audio_mode(self):
         dark_jpg = make_jpeg(color=(8, 8, 8))
@@ -367,8 +496,7 @@ class ServiceTest(unittest.TestCase):
         def fake_run(cmd, **kwargs):
             if cmd[0] == 'tesseract':
                 seen_inputs.append(Path(cmd[1]).suffix.lower())
-                out_txt = Path(cmd[2] + '.txt')
-                out_txt.write_text('Yan sayfa okundu' if cmd[2].endswith('ocr_270') else '', encoding='utf-8')
+                ocr_fakes.write_reading(cmd, 'Yan sayfa okundu' if cmd[2].endswith('ocr_270') else '')
             elif cmd[0] == 'espeak-ng':
                 write_silence_wav(cmd[cmd.index('-w') + 1])
             elif cmd[0] == 'ffmpeg':
@@ -384,6 +512,21 @@ class ServiceTest(unittest.TestCase):
         self.assertIn('total=', headers['X-Timing-Ms'])
         self.assertIn('X-Luma', headers)
         self.assertEqual(headers['X-Room-Light-State'], 'bright')
+
+    def test_ocr_bmp_declares_no_resolution(self):
+        # PIL writes BMPs at 96 dpi by default; Tesseract trusts that, misjudges the text size and can report
+        # "Empty page!!" on a clean, readable frame (8 Dec 2026). With 0 it estimates the resolution, as for PNG.
+        ppm = []
+
+        def fake_run(cmd, **kwargs):
+            if cmd[0] == 'tesseract':
+                header = Path(cmd[1]).read_bytes()[:54]
+                ppm.append(struct.unpack('<ii', header[38:46]))
+                Path(cmd[2] + '.txt').write_text('okundu', encoding='utf-8')
+
+        with tempfile.TemporaryDirectory() as d, patch('app.subprocess.run', side_effect=fake_run):
+            Engine()._run_tesseract(Image.new('L', (320, 240), 230), Path(d))
+        self.assertEqual(ppm, [(0, 0)])
 
     def test_smart_label_extraction_and_summary_mode(self):
         receipt = "MİGROS MARKET\nSüt 1L 34,50 TL\nSKT: 12.08.2027\nTOPLAM: 145,50 TL\nTel: 0850 200 40 00"
@@ -459,9 +602,12 @@ class ServiceTest(unittest.TestCase):
             self.assertEqual(len(tts_inputs), 1)
             chunk1 = next(stream_iter)
             self.assertEqual(chunk1, b'chunk-1|')
-            chunk2 = next(stream_iter)
-            self.assertEqual(chunk2, b'chunk-2|')
-            self.assertEqual(list(stream_iter), [])
+            # One MP3 per sentence, each spoken only when the previous one has been taken.
+            self.assertEqual(next(stream_iter), b'chunk-2|')
+            self.assertEqual(len(tts_inputs), 2)
+            self.assertEqual(list(stream_iter), [f'chunk-{n}|'.encode('ascii') for n in range(3, 8)])
+            self.assertEqual(tts_inputs, ['Acil başlık hemen okunmalı.']
+                             + ['Uzun açıklama metni burada devam ediyor.'] * 6)
         self.assertTrue(real_app.slot.acquire(blocking=False))
         real_app.slot.release()
 
@@ -470,7 +616,7 @@ class ServiceTest(unittest.TestCase):
         response.clear()
         with patch('app.subprocess.run', side_effect=fake_run):
             aborted_iter = real_app(env, lambda status, headers: response.extend([status, dict(headers)]))
-            self.assertEqual(next(aborted_iter), b'chunk-3|')
+            self.assertEqual(next(aborted_iter), b'chunk-8|')
             aborted_iter.close()
         self.assertTrue(real_app.slot.acquire(blocking=False))
         real_app.slot.release()
@@ -483,6 +629,25 @@ class ServiceTest(unittest.TestCase):
             uniterated.close()
         self.assertTrue(real_app.slot.acquire(blocking=False))
         real_app.slot.release()
+
+    def test_streamed_reading_is_cut_at_the_audio_limit_not_dropped(self):
+        data = make_jpeg(color=(220, 220, 220), striped=True)
+
+        def fake_run(cmd, **kwargs):
+            if cmd[0] == 'tesseract':
+                Path(cmd[2] + '.txt').write_text('Bu belgenin cümlelerinden yalnız biridir. ' * 8, encoding='utf-8')
+        said = []
+
+        def fake_voice(text, root, rate):
+            said.append(text)
+            return b'n' * 9000 if text == 'Metin uzun, gerisi okunmadı.' else b'm' * 100000
+        engine = Engine()
+        with patch('app.subprocess.run', side_effect=fake_run), patch.object(engine, '_synthesize_mp3', side_effect=fake_voice):
+            first, rest = engine.convert_stream(data)
+            # 3 x 100 kB > MAX_AUDIO; a listener who cannot see the page must hear that it goes on.
+            self.assertEqual((len(first), [len(chunk) for chunk in rest]), (100000, [100000, 9000]))
+        self.assertEqual(said[-1], 'Metin uzun, gerisi okunmadı.')
+        self.assertIsNone(engine._read_cache.get(next(iter(engine._read_cache._data), None)))    # a cut one is not kept
 
     # --- New tests: pre-flight gates, low-light, glare, warm-bulb color ---
 
@@ -530,6 +695,17 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(headers['X-Glare-Detected'], '1')
         self.assertEqual(headers['X-Quality-Code'], 'glare')
         self.assertEqual(headers['X-Profile'], 'yasli')
+
+    def test_a_dim_frame_is_only_made_brighter(self):
+        """Same gray in, same gray out: no halos round the letters and no sharpened noise (80 dim pages of 240,
+        spent seeds 40/41: mean character error 0.39-0.47 with sharpening, 0.08 without)."""
+        noisy = Image.frombytes('L', (120, 90), bytes(28 + (x * 7 + y * 13) % 23 for y in range(90) for x in range(120)))
+        noisy.paste(12, (30, 30, 90, 36))
+        out = app._enhance_low_light_gray(noisy, ImageStat.Stat(noisy).mean[0])
+        tones = {}
+        for before, after in zip(noisy.tobytes(), out.tobytes()):
+            self.assertEqual(tones.setdefault(before, after), after)
+        self.assertEqual([tones[t] for t in sorted(tones)], sorted(tones.values()))
 
     def test_low_light_and_glare_enhancement_boosts_contrast(self):
         dim_jpg = make_dim_text_jpeg(size=(320, 240), bg=42, fg=18)
@@ -677,6 +853,32 @@ class ServiceTest(unittest.TestCase):
         al_no = answer_question(cookie, question='Yumurta var mı?', profile='yetiskin')
         self.assertIn('görülmedi', al_no['answer'].lower())
 
+    def test_critical_intents_win_over_light_and_colour_words(self):
+        # 10 Dec 2026 audit: "ışığa duyarlı" made a medicine question 'light', so the bridge answered about the room.
+        critical = [
+            ('Bu ilaç ışığa duyarlı mı, son kullanma tarihi ne?', 'expiry'),
+            ('Işıktan korunmalı mı, SKT ne?', 'expiry'),
+            ('Kutunun rengi ne, son kullanma tarihi geçmiş mi?', 'expiry'),
+            ('Lamba ışığında dozu ne yazıyor?', 'dosage'),
+            ('Kaç mg, ışığa dayanıklı mı?', 'dosage'),
+            ('Bu kırmızı paket kaç lira?', 'price'),
+            ('Işıklı oyuncağın fiyatı ne?', 'price'),
+        ]
+        plain = [
+            ('Oda ışığı açık mı?', 'light'),
+            ('Işık açık mı?', 'light'),
+            ('Işığı bul', 'light'),
+            ('Lamba yanıyor mu?', 'light'),
+            ('Flaş açık mı?', 'light'),
+            ('Oda karanlık mı?', 'light'),
+            ('Bu para ne renk?', 'color'),
+            ('Gömleğin rengi ne?', 'color'),
+            ('Işık ne kadar parlak?', 'light'),
+        ]
+        for question, expected in critical + plain:
+            with self.subTest(question=question):
+                self.assertEqual(classify_question_intent(question), expected)
+
     def test_ask_endpoint_zero_ocr_routing_cache_and_audio_mode(self):
         real_app = App(TOKEN, Engine())
         dark_jpg = make_jpeg(color=(10, 10, 10), size=(80, 80))
@@ -714,7 +916,8 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(parsed['intent'], 'color')
         self.assertIn('kırmızı', parsed['answer'].lower())
 
-        # 3. Follow-up Q&A on same image reuses _ocr_cache (Tesseract runs ONCE for 3 questions!)
+        # 3. Follow-up Q&A on same image reuses _ocr_cache: Tesseract runs once for 3 questions, plus once
+        #    for the offline agreement check's second channel (also cached by frame digest).
         page_jpg = make_jpeg(color=(220, 220, 220), size=(120, 90), striped=True)
         ocr_calls = []
 
@@ -747,8 +950,9 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(s1, '200 OK')
         self.assertEqual(s2, '200 OK')
         self.assertEqual(s3, '200 OK')
-        self.assertEqual(ocr_calls.count('tesseract'), 1)
-        self.assertEqual(json.loads(b1.decode('utf-8'))['intent'], 'expiry')
+        self.assertEqual(ocr_calls.count('tesseract'), 2)
+        p1 = json.loads(b1.decode('utf-8'))
+        self.assertEqual((p1['intent'], p1['offline_check']), ('expiry', 'agree'))
         self.assertEqual(h1['X-Cache-Hit'], '0')
         p2 = json.loads(b2.decode('utf-8'))
         self.assertEqual(p2['intent'], 'dosage')
@@ -871,7 +1075,8 @@ class ServiceTest(unittest.TestCase):
             t.start()
             self.assertTrue(started.wait(timeout=2.0))
 
-            # Another heavy OCR request gets immediate 503 busy
+            # Another heavy OCR request gets 503 busy (queue off here; its wait is tested separately)
+            real_app.slot.wait_s = 0
             busy_status, _, _ = self.request(real_app, body_bytes=jpg, PATH_INFO='/v1/read')
             self.assertTrue(busy_status.startswith('503'))
 
@@ -894,7 +1099,7 @@ class ServiceTest(unittest.TestCase):
         calls = []
 
         def fake_run(cmd, **kwargs):
-            calls.append(cmd[0])
+            calls.append(Path(cmd[2]).name if cmd[0] == 'tesseract' else cmd[0])
             if cmd[0] == 'tesseract':
                 Path(cmd[2] + '.txt').write_text("Kısa metin.", encoding='utf-8')
             elif cmd[0] == 'espeak-ng':
@@ -907,7 +1112,7 @@ class ServiceTest(unittest.TestCase):
             s2, h2, b2 = self.request(real_app, body_bytes=jpg, PATH_INFO='/v1/read/stream')
         self.assertEqual((s1, b1), ('200 OK', b'mp3-short'))
         self.assertEqual((s2, b2), ('200 OK', b'mp3-short'))
-        self.assertEqual(calls.count('tesseract'), 1)
+        self.assertEqual(calls.count('ocr'), 1)
         self.assertEqual(calls.count('espeak-ng'), 1)
         self.assertEqual(h1['X-Cache-Hit'], '0')
         self.assertEqual(h2['X-Cache-Hit'], '1')
@@ -980,12 +1185,78 @@ class ServiceTest(unittest.TestCase):
         self.assertIn('flush_interval -1', caddy)
         self.assertIn('max_size 2MiB', caddy)
         self.assertIn('key_type rsa2048', caddy)
+        self.assertIn('issuer acme', caddy)   # Let's Encrypt only: the phone fills in ISRG Root X1 (setup_qr.py)
         self.assertEqual(caddy.count('{'), caddy.count('}'))
 
         dockerfile = (SERVICE_DIR / 'Dockerfile').read_text(encoding='utf-8')
         self.assertIn('gunicorn', dockerfile)
         self.assertIn('--keep-alive', dockerfile)
         self.assertIn('--threads', dockerfile)
+        self.assertIn('setup_qr.py', dockerfile)   # docker compose run --rm ocr python setup_qr.py
+
+
+class LabelPatternsTest(unittest.TestCase):
+    """What counts as an allergen, a dose and an expiry label; the phone's SmartTextAnalyzer has the same rules."""
+    DAY = datetime.date(2026, 12, 5)
+
+    def field(self, text, name):
+        return extract_smart_highlights(text, today=self.DAY).get(name)
+
+    def test_a_dose_is_never_cut_out_of_a_longer_number(self):
+        # Reported from the phone's side on 21 Dec 2026: "2x0.125 mg" gave "125 mg", and both OCR channels agree on it.
+        self.assertEqual(app.extract_smart_highlights('2x0.125 mg')['dosage'], '2x0.125 mg')
+        for label in ('.5 mg tablet', ',5 mg tablet', 'O,5 mg tablet', 'v1.500 mg', '500/125 mg'):
+            self.assertNotIn('dosage', app.extract_smart_highlights(label), label)
+        self.assertEqual(app.extract_smart_highlights('PENADUR 1.200.000 IU')['dosage'], '1.200.000 IU')
+        for label in ('1.200.000 IU', '1000 IU', '0,125 mg'):   # whole: compared and confirmed by the second channel
+            self.assertEqual(app.offline_agreement('dosage', label, label, first_text=label), 'agree', label)
+        self.assertEqual(app.offline_agreement('dosage', '1.200.000 IU', '1.200 IU', first_text='1.200.000 IU'), 'differ')
+        self.assertEqual(app.offline_agreement('dosage', '1.2.3 mg', '1.2.3 mg', first_text='1.2.3 mg'), 'missing')
+
+    def test_allergens_with_suffixes_and_without_accents(self):
+        for text, groups in (
+                ('Sütlü çikolata', ['süt']), ('Fındıklı gofret', ['fındık']), ('SÜTÜN PROTEİNİ', ['süt']),
+                ('Buğdaylı, susamlı kraker', ['gluten', 'susam']), ('sut, bugday, cavdar', ['gluten', 'süt']),
+                ('Hardal, kereviz ve sülfit içerir', ['hardal', 'kereviz', 'sülfit']),
+                ('Koruyucu: E 223', ['sülfit']), ('Acı bakla unu', ['acı bakla']), ('İÇİNDEKİLER: SÜT TOZU', ['süt'])):
+            with self.subTest(text=text):
+                self.assertEqual(sorted(self.field(text, 'allergens') or []), sorted(groups))
+
+    def test_free_from_claims_and_lookalikes_are_not_allergens(self):
+        for text in ('Glutensiz', 'Laktozsuz, glutensiz ürün', 'Gluten içermez', 'Şekersiz sakız', 'Adı Soyadı: Ayşe',
+                     'Balıkesir Cevizlibağ Çavdarhisar', 'Tablo sütun başlığı', 'Fındık ve susam bulunmamaktadır'):
+            with self.subTest(text=text):
+                self.assertFalse(self.field(text, 'allergens'), text)
+        # The first word that decides is the one that counts: milk is in, gluten is not.
+        self.assertEqual(self.field('Süt içerir gluten içermez', 'allergens'), ['süt'])
+
+    def test_allergen_question_finds_the_suffixed_word(self):
+        # Before 21 Dec 2026 the answer was "Metinde süt görülmedi" for a bar of milk chocolate.
+        answer = answer_question('Sütlü çikolata 80 g', 'Süt var mı?', today=self.DAY)['answer']
+        self.assertEqual(answer, 'Dikkat! Metinde süt geçiyor.')
+        self.assertEqual(answer_question('Hardal içerir', 'Hardal var mı?', today=self.DAY)['intent'], 'allergen')
+
+    def test_net_weight_is_not_a_dose(self):
+        for text in ('Süzme Yoğurt\nNet: 250 g', 'Makarna 500 g', 'Maden suyu 200 ml', 'Net Ağırlık 400 gr',
+                     '30 g krem', 'Kola 2x1 L', 'Net 1 g tablet şeker'):
+            with self.subTest(text=text):
+                self.assertIsNone(self.field(text, 'dosage'))
+
+    def test_strengths_and_usage_that_are_doses(self):
+        for text, dose in (
+                ('Augmentin 1 g film tablet', '1 g'), ('250 mg/5 ml şurup', '250 mg/5 ml'), ('PAROL 500 mg', '500 mg'),
+                ('Günde 3 kez 5 ml', 'Günde 3 kez 5 ml'), ('2x1 tok karnına', '2x1 tok karnına'),
+                ('1 x 1/2 tablet', '1 x 1/2 tablet'), ('Vitamin D 1000 IU', '1000 IU'), ('5 g/100 ml', '5 g/100 ml')):
+            with self.subTest(text=text):
+                self.assertEqual(self.field(text, 'dosage'), dose)
+
+    def test_expiry_labels_tesseract_garbles(self):
+        for text in ('Son Tüketim Tatihi: 21.11.2027', 'Son Kul. Tar.: 21.11.2027', 'EXP DATE: 21/11/2027'):
+            with self.subTest(text=text):
+                self.assertEqual(self.field(text, 'expiry_iso'), '2027-11-21')
+        for text in ('Üretim Tatihi: 21.11.2026', 'EXPRES 10.2027', 'Parti 21.11.2027'):
+            with self.subTest(text=text):
+                self.assertIsNone(self.field(text, 'expiry'))
 
 
 if __name__ == '__main__':

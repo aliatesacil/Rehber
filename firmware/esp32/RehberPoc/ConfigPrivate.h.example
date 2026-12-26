@@ -1,14 +1,21 @@
 #pragma once
-// Copy to ConfigPrivate.h (ignored by git) and fill in. Empty values compile, but the device
-// then refuses to upload (READ goes to the phone over BLE if one is paired, else it says so).
+// Copy to ConfigPrivate.h (ignored by git) and fill in. These are DEVELOPER DEFAULTS only: the phone's
+// first setup over BLE (docs/architecture/TELEFONSUZ_AJAN.md section 3) stores Wi-Fi networks, server,
+// token, CA, profile and contacts in NVS, and whatever the phone saved overrides the values below.
+// Empty values compile; a device without a server, token and CA keeps the BLE setup window open and
+// does not upload (READ goes to the phone over BLE if one is paired, else it says so).
+// Never leave an empty ConfigPrivate.h in the folder: delete it instead.
 #define REHBER_WIFI_SSID "YOUR_WIFI_OR_PHONE_HOTSPOT"
 #define REHBER_WIFI_PASS "YOUR_WIFI_PASSWORD"
-#define REHBER_URL "https://YOUR_SERVER/v1/read"
+// Server base address, no trailing slash; "/v1/read", "/v1/agent", "/v1/sos" ... are appended.
+// (An older value ending in "/v1/read" still works: it is cut to the base.)
+#define REHBER_URL "https://YOUR_SERVER"
 #define REHBER_TOKEN "YOUR_RANDOM_DEVICE_TOKEN_AT_LEAST_32_CHARACTERS"
-// Full PEM root CA that validates YOUR_SERVER. Never use setInsecure().
+// Full PEM root CA that validates YOUR_SERVER (128-2800 bytes). Never use setInsecure().
 #define REHBER_ROOT_CA R"PEM(-----BEGIN CERTIFICATE-----
 REPLACE_WITH_REAL_CA
 -----END CERTIFICATE-----
 )PEM"
 // Optional overrides of Config.h, e.g.:
-// #define REHBER_POC_PROFILE 2   // senior
+// #define REHBER_POC_PROFILE 2   // senior (used until the phone or the agent stores a profile)
+// #define REHBER_POC_VOICE 1     // voice PoC wiring (microphone + DRV2605L, no GPS)

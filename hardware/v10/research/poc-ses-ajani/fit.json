@@ -1,0 +1,89 @@
+{
+ "source": "mechanical/v82-poc-dilimlenmis/poc82.scad",
+ "gps_module_box": [
+  [
+   7.0,
+   20.5,
+   17.2
+  ],
+  [
+   32.0,
+   55.5,
+   22.2
+  ]
+ ],
+ "gps_antenna_box": [
+  [
+   5.0,
+   30.5,
+   22.2
+  ],
+  [
+   30.0,
+   55.5,
+   30.2
+  ]
+ ],
+ "boost_cap_box": [
+  [
+   15.0,
+   20.5,
+   22.4
+  ],
+  [
+   27.0,
+   28.5,
+   30.4
+  ]
+ ],
+ "v82_probe1_modules": true,
+ "v82_probe2_case_shelf_deck_lids": true,
+ "parts": {
+  "drv2605l": {
+   "box": [
+    [
+     8.0,
+     21.0,
+     17.2
+    ],
+    [
+     26.4,
+     47.4,
+     22.1
+    ]
+   ],
+   "inside_gps_volume": true,
+   "overlaps_boost_cap": false,
+   "note": "DRV2605L (Adafruit 2305), 25,8 mm Y yönünde, güvertede"
+  },
+  "pdm_mic": {
+   "box": [
+    [
+     9.0,
+     38.0,
+     27.1
+    ],
+    [
+     23.6,
+     51.4,
+     30.2
+    ]
+   ],
+   "inside_gps_volume": true,
+   "overlaps_boost_cap": false,
+   "note": "PDM mikrofon (Adafruit 3492), kapağın altında, ses girişi yukarıda"
+  }
+ },
+ "mutual_overlap": false,
+ "boost_cap_on_drv_fraction": 0.891,
+ "boost_cap_drop_mm": 0.3,
+ "mic_top_to_lid_mm": 1.2,
+ "all_ok": true,
+ "not_checked": [
+  "kartlar kumpasla (yayımlanan ölçüler kullanıldı)",
+  "kablo yolu (GD_SLOT, ERM kabloları güverteye)",
+  "kapakta mikrofon ses deliği, conta ve mikrofon tutucusu (yeni kapak)",
+  "kütle ve denge",
+  "mikrofonun ses girişinin yönü (yayımlanmamış)"
+ ]
+}

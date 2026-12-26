@@ -6,14 +6,18 @@ Tablolar okunabilirlik için --tablo-punto (varsayılan 10) ile yazılır.
 Doldurulmamış yer tutucular (⟦…⟧) kırmızı ve sarı vurgulu yazılır; kesin sürümde hiç kalmamalıdır.
 
 Desteklenen Markdown: ##/### başlık, paragraf, **kalın**, *eğik*, - madde, 1. numaralı madde, > alıntı,
-| tablo |, ![alt](göreli/yol.png) görsel.
+| tablo |, ![alt](göreli/yol.png) görsel; sonuna {8cm} yazılırsa o genişlikte basılır (yoksa 13 cm; boy en çok 10 cm).
+Aynı satıra yazılan görseller yan yana konur; birlikte sayfaya sığmazlarsa orantılı küçülür.
+JPG fotoğraflar dik çevrilir, küçültülür ve konum gibi gizli bilgileri (EXIF) silinerek eklenir.
 
 Kullanım (python-docx gerekir):
   .tools/report-python/bin/python scripts/tubitak/rapor_docx.py            # DOCX + PDF + sayfa sayısı
   .tools/report-python/bin/python scripts/tubitak/rapor_docx.py --no-pdf
 Çıktı: release/tubitak-2204a/REHBER_rapor.docx ve .pdf (release/ git dışıdır)
+Ekibin veri/ekip_beyani.csv içindeki cevapları rapora işlenir; boş cevap hiçbir şeyi değiştirmez (ekip_beyani.py).
 """
 import argparse
+import io
 import re
 import shutil
 import subprocess
@@ -27,11 +31,22 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+from PIL import Image, ImageOps
+
+import ekip_beyani
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'docs/tubitak-2204a/PROJE_RAPORU.md'
 OUT_DIR = ROOT / 'release/tubitak-2204a'
 FONT = 'Times New Roman'
+TEXT_WIDTH_CM = 16.0  # A4 eksi iki yanda 2,5 cm
+CHAR_CM = 0.19  # 10 punto Times New Roman'da ortalama harf genişliği (kalın başlık payıyla)
+CELL_PAD_CM = 0.4  # hücrenin sol ve sağ iç boşluğu
+IMAGE_WIDTH_CM, IMAGE_MAX_HEIGHT_CM = 13.0, 10.0  # {8cm} yazılmayan görsel; dik fotoğraf sayfayı doldurmasın
+PHOTO_MAX_PX = 1600
+IMAGE_GAP_CM = 0.25  # yan yana iki görselin arası (bir boşluk harfi ve pay)
+IMAGE_RE = r'!\[[^\]]*\]\(([^)]+)\)(?:\{(\d+(?:[.,]\d+)?)\s*cm\})?'
+KEEP_ROWS = 10  # bu kadar satıra kadar tablo tek sayfada tutulur
 
 
 def set_font(run, size=12, bold=None, italic=None):
@@ -109,6 +124,27 @@ def shade(cell, hex_fill):
     tcPr.append(sh)
 
 
+def column_widths(header, body, size):
+    """Sütun genişlikleri (cm): önce en uzun sözcük sığar, kalan yer metin uzunluğuna göre paylaşılır."""
+    char = CHAR_CM * size / 10
+    least, wish = [], []
+    for j, head in enumerate(header):
+        cells = [head] + [r[j] for r in body if j < len(r)]
+        cells = [re.sub(r'\*+', '', c) for c in cells]
+        words = [len(w) for c in cells[1:] for w in c.split()] + [len(w) + 1 for w in cells[0].split()]  # başlık kalın
+        least.append(max([4] + words) * char + CELL_PAD_CM)
+        wish.append(max(least[-1], min(60, max(len(c) for c in cells)) * char + CELL_PAD_CM))
+    if sum(wish) <= TEXT_WIDTH_CM or sum(least) >= TEXT_WIDTH_CM:
+        base = wish if sum(wish) <= TEXT_WIDTH_CM else least
+        return [w * TEXT_WIDTH_CM / sum(base) for w in base]
+    share = (TEXT_WIDTH_CM - sum(least)) / (sum(wish) - sum(least))
+    return [lo + (hi - lo) * share for lo, hi in zip(least, wish)]
+
+
+def row_flag(row, tag):
+    row._tr.get_or_add_trPr().append(OxmlElement(tag))
+
+
 def add_table(doc, rows, size):
     header = [c.strip() for c in rows[0].strip().strip('|').split('|')]
     aligns = [c.strip() for c in rows[1].strip().strip('|').split('|')]
@@ -129,17 +165,54 @@ def add_table(doc, rows, size):
             c.paragraphs[0].alignment = (WD_ALIGN_PARAGRAPH.CENTER if a.startswith(':') and a.endswith(':')
                                          else WD_ALIGN_PARAGRAPH.LEFT)
             add_inline(c.paragraphs[0], txt, size)
+    t.autofit = False
+    widths = column_widths(header, body, size)
+    for j, w in enumerate(widths):
+        t.columns[j].width = Cm(w)
+    # Başlık satırı her sayfada yinelenir ve sayfa sonunda yalnız kalmaz; satırlar ve kısa tablolar bölünmez.
     for row in t.rows:
+        row_flag(row, 'w:cantSplit')
+    row_flag(t.rows[0], 'w:tblHeader')
+    for row in t.rows[:-1] if len(body) <= KEEP_ROWS else t.rows[:1]:
         for c in row.cells:
+            c.paragraphs[0].paragraph_format.keep_with_next = True
+    for row in t.rows:
+        for j, c in enumerate(row.cells):
+            c.width = Cm(widths[j])
             for p in c.paragraphs:
                 p.paragraph_format.space_after = Pt(0)
                 p.paragraph_format.line_spacing = 1.0
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
-def build(src, out_docx, table_pt, page_numbers=True):
-    md = src.read_text(encoding='utf-8')
+def load_image(path, width_cm):
+    """(eklenecek dosya, genişlik cm). Fotoğraf dik çevrilir, küçültülür, EXIF'i (konum, telefon) atılır."""
+    try:
+        im = Image.open(path)
+        im.load()
+    except OSError:
+        raise SystemExit(f'Görsel okunamadı: {path}. Telefon HEIC kaydettiyse fotoğrafı JPG olarak kaydedin.')
+    source = str(path)
+    if im.format in ('JPEG', 'MPO'):
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        im.thumbnail((PHOTO_MAX_PX, PHOTO_MAX_PX))
+        clean = Image.new('RGB', im.size)
+        clean.paste(im)
+        source = io.BytesIO()
+        clean.save(source, 'JPEG', quality=88)
+        source.seek(0)
+    return source, min(width_cm, IMAGE_MAX_HEIGHT_CM * im.width / im.height)
+
+
+def build(src, out_docx, table_pt, page_numbers=True, md=None):
+    """src'yi (ya da verilirse md metnini; görseller yine src'nin klasöründen) DOCX olarak yazar."""
+    if md is None:
+        md = src.read_text(encoding='utf-8')
     doc = Document()
+    info = doc.core_properties   # dosya bilgisinde ad, okul ya da araç adı kalmasın
+    info.author, info.last_modified_by, info.comments, info.language = 'Proje ekibi', '', '', 'tr-TR'
+    name = re.search(r'\*\*Proje Adı \(Başlığı\):\*\* (.+)', md)
+    info.title = name.group(1).strip() if name else src.stem
     sec = doc.sections[0]
     sec.page_height, sec.page_width = Cm(29.7), Cm(21.0)
     for side in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'):
@@ -153,18 +226,25 @@ def build(src, out_docx, table_pt, page_numbers=True):
 
     lines = md.split('\n')
     i = 0
-    in_ekler = False
+    section, new_page = '', False
     while i < len(lines):
         ln = lines[i]
         s = ln.strip()
         if not s:
             i += 1
             continue
+        if s == '---':   # sonraki başlık yeni sayfada başlar (formların imza bölümleri)
+            new_page = True
+            last = doc.paragraphs[-1] if doc.paragraphs else None
+            if last is not None and not last.text and last._p.getnext() is doc.element.body.sectPr:
+                last._p.getparent().remove(last._p)   # tablo sonrası boşluk dolu sayfadan taşıp boş sayfa açmasın
+            i += 1
+            continue
         if s.startswith('## '):
             title = s[3:].strip()
-            if title == 'Ekler':
-                in_ekler = True
-            para(doc, title, align=WD_ALIGN_PARAGRAPH.LEFT, size=12, bold=True, space_after=6, keep_next=True)
+            section = title
+            p = para(doc, title, align=WD_ALIGN_PARAGRAPH.LEFT, size=12, bold=True, space_after=6, keep_next=True)
+            p.paragraph_format.page_break_before, new_page = new_page, False
             i += 1
             continue
         if s.startswith('### '):
@@ -179,23 +259,33 @@ def build(src, out_docx, table_pt, page_numbers=True):
                 i += 1
             add_table(doc, block, table_pt)
             continue
-        m = re.match(r'!\[[^\]]*\]\(([^)]+)\)', s)
-        if m:
-            img = (src.parent / m.group(1)).resolve()
+        if re.fullmatch(rf'{IMAGE_RE}(?:\s+{IMAGE_RE})*', s):
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True
             p.paragraph_format.space_after = Pt(2)
-            if img.exists():
-                p.add_run().add_picture(str(img), width=Cm(13.0))
-            else:
-                add_inline(p, f'⟦görsel bulunamadı: {m.group(1)}⟧')
+            loaded = []
+            for name, width in re.findall(IMAGE_RE, s):
+                img = (src.parent / name).resolve()
+                if img.exists():
+                    loaded.append(load_image(img, float(width.replace(',', '.')) if width else IMAGE_WIDTH_CM))
+                else:
+                    add_inline(p, f'⟦görsel bulunamadı: {name}⟧')
+            room = TEXT_WIDTH_CM - IMAGE_GAP_CM * (len(loaded) - 1)
+            scale = min(1, room / sum(w for _, w in loaded)) if loaded else 1
+            for n, (source, width) in enumerate(loaded):
+                if n:
+                    p.add_run(' ')
+                shape = p.add_run().add_picture(source, width=Cm(width * scale))
+                for side in ('distT', 'distB', 'distL', 'distR'):   # yazılmazsa LibreOffice 0,32 cm ekler, ikinci görsel alta kayar
+                    shape._inline.set(side, '0')
             i += 1
             continue
         if s.startswith('> '):
             p = para(doc, s[2:], italic=True)
             p.paragraph_format.left_indent = Cm(1.0)
             p.paragraph_format.right_indent = Cm(1.0)
+            p.paragraph_format.page_break_before, new_page = new_page, False
             i += 1
             continue
         mb = re.match(r'[-*] (.+)', s)
@@ -217,8 +307,9 @@ def build(src, out_docx, table_pt, page_numbers=True):
         is_caption = re.match(r'\*\*(Tablo|Şekil) \d+\.\*\*', text)
         p = para(doc, text, space_after=8 if is_caption else 6,
                  keep_next=bool(is_caption and text.startswith('**Tablo')))
-        if in_ekler:
-            pass
+        if section == 'Kaynaklar':   # APA 7: asılı girinti, 1,27 cm
+            p.paragraph_format.left_indent = Cm(1.27)
+            p.paragraph_format.first_line_indent = Cm(-1.27)
     out_docx.parent.mkdir(parents=True, exist_ok=True)
     doc.save(out_docx)
 
@@ -250,7 +341,13 @@ def main():
     ap.add_argument('--no-pdf', action='store_true')
     args = ap.parse_args()
     out = Path(args.out)
-    build(Path(args.src), out, args.tablo_punto)
+    src = Path(args.src)
+    try:
+        md = ekip_beyani.rapor_metni(src) if src.resolve() == SRC else None
+    except ekip_beyani.BeyanHatasi as e:
+        print(f'HATA: {e}')
+        return 1
+    build(src, out, args.tablo_punto, md=md)
     print(f'DOCX: {out}')
     if not args.no_pdf:
         pdf = to_pdf(out)

@@ -24,7 +24,7 @@ Hiçbiri gerçek kullanıcıyla ya da gerçek donanımda denenmedi. Kanıtlar ho
 - Cevaplar sorudan 10 kat uzun.
 - Kullanıcılar ilaç dozu önerisine bile güveniyor.
 
-**REHBER tasarımı** ([scene.py](../../services/ocr/scene.py), [README](../../services/ocr/README.md#bulut-sahne-betimleme-v1describe)):
+**REHBER tasarımı** ([scene.py](../../services/ocr/scene.py), [README](../../services/ocr/README.md#sahne-betimleme-v1describe-yerel-gemma)):
 
 | Karar | Neden |
 |---|---|

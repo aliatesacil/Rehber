@@ -1,6 +1,6 @@
 # Mekanik sürümler
 
-Bu klasördeki 73 sürüm klasörü dönem ve durum bilgisiyle listelenmiştir. Sürüm klasörleri tarihsel kimlik olarak yerinde tutulur; yeni çalışma yeni bir sürüm klasörü açar.
+Bu klasördeki 74 sürüm klasörü dönem ve durum bilgisiyle listelenmiştir. Sürüm klasörleri tarihsel kimlik olarak yerinde tutulur; yeni çalışma yeni bir sürüm klasörü açar.
 
 ## Erken gövde (v04–v11)
 
@@ -86,12 +86,15 @@ Tambur kamera, izole sürüş, normal 47 × 41 × 9,85 mm hedefi ve bileğe otur
 | [v66-ucuz-yapim](v66-ucuz-yapim/) | normal hedef (açık hatalı) | [README](v66-ucuz-yapim/README.md) |
 | [v83-normal-ergo](v83-normal-ergo/) | ergonomik normal hedef (düz taban; step motor kabuğu aşıyor) | [README](v83-normal-ergo/README.md) |
 | [v84-hissedilmez](v84-hissedilmez/) | güncel normal hedef: bileğe oturan eğik gövde, 35 mm, 7 alt yüz bedeni (2 çocuk + 5 yetişkin) + beden tarağı | [README](v84-hissedilmez/README.md) |
+| [deney-a](deney-a/) | Deney A kamera tutucusu (isteğe bağlı; karton kutu ve lastik de yeter); dilimlendi, basılmadı | [README](deney-a/README.md) |
+| [deney-c](deney-c/) | Deney C baskı dosyaları: düz tabanlı karşılaştırma maketi, üç bilek fantomu çekirdeği, iki yük diski; dilimlendi, basılmadı | [README](deney-c/README.md) |
+| [kamera-kapagi](kamera-kapagi/) | 1. prototipe (v82) takılıp çıkarılan kamera kapağı (isteğe bağlı); dilimlendi, basılmadı | [README](kamera-kapagi/README.md) |
 
-## ESP32-CAM PoC hattı (v68–v82)
+## ESP32-CAM PoC hattı (v68–v82, v85)
 
 Maliyet, stok, baskı ve dilimleme odaklı PoC kasaları.
 
-15 klasör.
+16 klasör.
 
 | Sürüm | Durum | README |
 |---|---|---|
@@ -109,7 +112,8 @@ Maliyet, stok, baskı ve dilimleme odaklı PoC kasaları.
 | [v79-poc-servo-devre](v79-poc-servo-devre/) | PoC geçmiş | [README](v79-poc-servo-devre/README.md) |
 | [v80-poc-baski-oncesi](v80-poc-baski-oncesi/) | PoC geçmiş | [README](v80-poc-baski-oncesi/README.md) |
 | [v81-poc-baski-sonrasi](v81-poc-baski-sonrasi/) | PoC geçmiş | [README](v81-poc-baski-sonrasi/README.md) |
-| [v82-poc-dilimlenmis](v82-poc-dilimlenmis/) | güncel PoC | [README](v82-poc-dilimlenmis/README.md) |
+| [v82-poc-dilimlenmis](v82-poc-dilimlenmis/) | güncel PoC (mikrofonsuz, `REHBER_POC_VOICE=0`) | [README](v82-poc-dilimlenmis/README.md) |
+| [v85-poc-ses](v85-poc-ses/) | PoC mikrofonlu fark (`REHBER_POC_VOICE=1`): GPS yerine DRV2605L ve PDM mikrofon, kapakta mikrofon cebi ve ses deliği; CAD ve dilimleme denetimleri geçti, basılmadı | [README](v85-poc-ses/README.md) |
 
 ## Notlar
 

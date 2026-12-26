@@ -1,0 +1,264 @@
+{
+ "tasarim": "v85-poc-ses (PoC)",
+ "standart": "IEC 60529",
+ "tarih": "2026-12-15",
+ "uyari": "Hesap ve geometri denetimidir; IP sınıfı yalnız deneyle kazanılır.",
+ "varsayimlar": {
+  "psa_land_rule_mm": {
+   "deger": 0.8,
+   "kaynak": "Proje kuralı: docs/incidents/2026-11-28-normal-kasa-incelemesi.md (kesintisiz ≥ 0,80 mm IP67 yapışma bandı)"
+  },
+  "psa_allow_kpa": {
+   "deger": 85.0,
+   "kaynak": "Akrilik köpük PSA için kısa süreli tasarım gerilimi ≈ 12 psi (3M VHB tasarım kılavuzlarında geçen dinamik yük değeri). 15 Ara 2026'da 3m.com 403 verdi; değer doğrulanmadı, varsayımdır."
+  },
+  "contact_angle_pc_deg": {
+   "deger": 82.0,
+   "kaynak": "PC/PETG yüzeyde su temas açısı 75–85° aralığında alınır (varsayım; ter ve sabun açıyı düşürür)."
+  },
+  "contact_angle_coated_deg": {
+   "deger": 150.0,
+   "kaynak": "Süper su itici kaplama için en iyi durum (varsayım)."
+  },
+  "dome_trip_n": {
+   "deger": [
+    1.0,
+    1.6,
+    2.5
+   ],
+   "kaynak": "1,0 N: Panasonic EVPBB1AAE000 adayı (hardware/v10/research/tactile-evpbb-candidate); 1,6 N: yaygın metal kubbe; 2,5 N: v53 kaldıraçlı tuş. v84 kubbesi seçilmedi."
+  },
+  "island_spring_n": {
+   "deger": 0.15,
+   "kaynak": "mechanical/v84-hissedilmez/README.md: yaylı PPG adası hedef kuvveti ≈0,15 N."
+  }
+ },
+ "parca_dayanimlari": {
+  "gore_ve8_ic": {
+   "parca": "GORE VE8 serisi yapışkan basınç dengeleme zarı (içten montaj)",
+   "listelenen": [
+    "IP64",
+    "IP67"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "hardware/v10/research/v57-decisions/sources/gore-ptv-adhesive-series-datasheet-en.pdf, s. 2 (VE8 içten: IP64 ve IP67 işaretli; IP65, IP66, IP68 işaretsiz)."
+  },
+  "gore_ve7_ve9_ic": {
+   "parca": "GORE VE7/VE9 serisi (içten montaj)",
+   "listelenen": [
+    "IP64",
+    "IP67",
+    "IP68"
+   ],
+   "derinlik_m": 2.0,
+   "sure_dk": 60,
+   "kaynak": "Aynı veri sayfası s. 2–3 (IP68: 2 m, 1 sa). Daha az hava geçirir (290/1150 ml/dk/cm²)."
+  },
+  "pui_as01208": {
+   "parca": "PUI AS01208MS-SC12-WP-R hoparlör",
+   "listelenen": [
+    "IPX8"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "PUI veri sayfası: IPX8; \"1 m'den derin suda 30 dk, doğru monte edilirse\"; ön yüz çift taraflı bantla monte edilir (api.puiaudio.com/filename/AS01208MS-SC12-WP-R.pdf, 15 Ara 2026)."
+  },
+  "akustik_zar": {
+   "parca": "ePTFE akustik zar (mikrofon portu; parça seçilmedi)",
+   "listelenen": [
+    "IP67"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "Varsayım: GORE akustik zar ailesinden IP67 sınıfı bir parça (docs/mechanical/KASA_KORDON.md). Seçilen parçanın veri sayfasıyla değiştirilmeli."
+  }
+ },
+ "geometri": {
+  "param": {
+   "USB_SAG": 0.4,
+   "SW_LEV": [
+    2.6,
+    3.5
+   ],
+   "SW_TRAVEL": 2.4,
+   "PPG_WIN": [
+    8,
+    7.2
+   ],
+   "MIC_HOLE_D": 1.5,
+   "KCAP_D": 7.2,
+   "KCAP_CLR": 0.4,
+   "AX": [
+    0,
+    9,
+    27
+   ],
+   "DR": 6.5,
+   "DEV_WIN": [
+    6,
+    19.8,
+    63.5,
+    57
+   ],
+   "MIC_TONGUE": [
+    [
+     0,
+     37
+    ],
+    [
+     25.8,
+     63
+    ]
+   ],
+   "L": 70,
+   "W": 63
+  },
+  "tambur_seridi_mm": 3.0,
+  "dev_pencere": {
+   "en_mm": 57.5,
+   "boy_mm": 37.2,
+   "alan_mm2": 1743.0,
+   "ic_teget_mm": 37.19
+  }
+ },
+ "sonuc": {
+  "kapakli": {
+   "kapali_kapak": {
+    "kod": "IP20",
+    "birinci_hane": "2",
+    "ikinci_hane": "0",
+    "sonda_gecen": [
+     {
+      "hane": "4",
+      "sonda": "1,0 mm tel",
+      "acikliklar": [
+       "usb",
+       "guc_anahtari_yarigi",
+       "hoparlor_delikleri",
+       "ppg_penceresi",
+       "mikrofon_deligi",
+       "tambur_yuvasi"
+      ]
+     },
+     {
+      "hane": "3",
+      "sonda": "2,5 mm çubuk",
+      "acikliklar": [
+       "usb",
+       "guc_anahtari_yarigi",
+       "ppg_penceresi",
+       "tambur_yuvasi"
+      ]
+     }
+    ],
+    "neden": [
+     "En geniş açıklık: usb (7,6 mm iç teğet).",
+     "Üstte tambur yuvası, tuş boşlukları ve mikrofon deliği açık: dikey damla içeri girer, ikinci hane 0. Kasa FDM PETG; katmanlı baskı tek başına su geçirmez sayılmaz."
+    ]
+   },
+   "gelistirme_kapagi": {
+    "kod": "IP10",
+    "birinci_hane": "1",
+    "ikinci_hane": "0",
+    "sonda_gecen": [
+     {
+      "hane": "4",
+      "sonda": "1,0 mm tel",
+      "acikliklar": [
+       "usb",
+       "guc_anahtari_yarigi",
+       "hoparlor_delikleri",
+       "ppg_penceresi",
+       "mikrofon_deligi",
+       "tambur_yuvasi",
+       "gelistirme_penceresi"
+      ]
+     },
+     {
+      "hane": "3",
+      "sonda": "2,5 mm çubuk",
+      "acikliklar": [
+       "usb",
+       "guc_anahtari_yarigi",
+       "ppg_penceresi",
+       "tambur_yuvasi",
+       "gelistirme_penceresi"
+      ]
+     },
+     {
+      "hane": "2",
+      "sonda": "12,5 mm küre",
+      "acikliklar": [
+       "gelistirme_penceresi"
+      ]
+     }
+    ],
+    "neden": [
+     "En geniş açıklık: gelistirme_penceresi (37,2 mm iç teğet).",
+     "Üstte tambur yuvası, tuş boşlukları ve mikrofon deliği açık: dikey damla içeri girer, ikinci hane 0. Kasa FDM PETG; katmanlı baskı tek başına su geçirmez sayılmaz."
+    ]
+   }
+  },
+  "acikliklar": [
+   {
+    "id": "usb",
+    "yuz": "arka",
+    "olcu": "13,8 × 7,6 mm",
+    "ic_teget_mm": 7.6,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "guc_anahtari_yarigi",
+    "yuz": "sağ",
+    "olcu": "3,2 × 6,5 mm",
+    "ic_teget_mm": 3.2,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "hoparlor_delikleri",
+    "yuz": "arka",
+    "olcu": "15 × Ø1,4 mm damla biçimli",
+    "ic_teget_mm": 1.4,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "ppg_penceresi",
+    "yuz": "alt",
+    "olcu": "8 × 7,2 mm",
+    "ic_teget_mm": 7.2,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "mikrofon_deligi",
+    "yuz": "üst",
+    "olcu": "Ø1,5 mm",
+    "ic_teget_mm": 1.5,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "tus_bosluklari",
+    "yuz": "üst",
+    "olcu": "Ø7,2 başlık çevresinde 0,4 mm",
+    "ic_teget_mm": 0.4,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "tambur_yuvasi",
+    "yuz": "üst",
+    "olcu": "tamburun arkasında 3,0 mm şerit",
+    "ic_teget_mm": 3.0,
+    "ice_acik_cizimde": true
+   },
+   {
+    "id": "gelistirme_penceresi",
+    "yuz": "üst",
+    "olcu": "57,5 × 37,2 mm (alan 1743 mm²)",
+    "ic_teget_mm": 37.19,
+    "ice_acik_cizimde": true
+   }
+  ],
+  "deney_yapildi": false,
+  "not": "PoC masa ve gösteri prototipidir; suya, yağmura ve tere karşı korunmaz."
+ }
+}

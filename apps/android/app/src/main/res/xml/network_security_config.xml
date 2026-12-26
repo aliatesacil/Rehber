@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's only network use: the "Asistan ve hesaplar" screen talking to the user's own REHBER
+     server (/v1/manage/*, docs/architecture/TELEFONSUZ_AJAN.md §4.15). Camera frames and OCR stay on
+     the phone; no request carries an image.
+     - No cleartext anywhere (ManageApi also refuses any address that is not https://).
+     - Trust: the system roots plus ISRG Root X1 (Let's Encrypt, the REHBER server's Caddy issuer;
+       same certificate as RootCerts.ISRG_ROOT_X1). User-installed CAs are NOT trusted.
+     - A self-signed server is reached only with its own root pinned in code (PinnedTrust), which
+       replaces this trust for that connection; it is never added here.
+     No debug-overrides: debug builds follow the same rules. -->
+<network-security-config>
+ <base-config cleartextTrafficPermitted="false">
+  <trust-anchors>
+   <certificates src="system"/>
+   <certificates src="@raw/isrg_root_x1"/>
+  </trust-anchors>
+ </base-config>
+</network-security-config>

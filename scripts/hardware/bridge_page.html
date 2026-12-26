@@ -1,0 +1,2126 @@
+<!doctype html>
+<html lang="tr" data-profile="__BRIDGE_PROFILE__" data-profile-source="__BRIDGE_PROFILE_SOURCE__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehber masa kamerası</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2c230'/%3E%3Cg fill='%2323262a'%3E%3Ccircle cx='9' cy='9' r='2.6'/%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Ccircle cx='23' cy='9' r='2.6'/%3E%3Ccircle cx='9' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='23' cy='16' r='2.6'/%3E%3Ccircle cx='9' cy='23' r='2.6'/%3E%3Ccircle cx='16' cy='23' r='2.6'/%3E%3Ccircle cx='23' cy='23' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Street palette: asphalt and kerb greys, tactile-paving yellow for what the wrist will say, road-sign blue for
+   asking, road-sign green for "ready / verified", signal red only for faults and instant STOP. Zero external assets. */
+:root {
+  --asphalt: #2b2f33;
+  --kerb: #363b40;
+  --line: #4b5157;
+  --chalk: #edeae2;
+  --dim: #aab0b4;
+  --paving: #f2c230;
+  --paving-ink: #23262a;
+  --sign-blue: #1f5fa8;
+  --sign-green: #2e8b57;
+  --signal-red: #c23b2f;   /* white text on it: 5.3:1 */
+  --voice: "Noto Sans Display", "Noto Sans", "DejaVu Sans Condensed", sans-serif;   /* road-sign lettering */
+  --radius-small: 6px;
+  --radius-large: 14px;
+  --base-size: 17px;
+  --btn-min-h: 48px;
+  font-family: "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
+  font-size: var(--base-size);
+  line-height: 1.45;
+  color: var(--chalk);
+  background: var(--asphalt);
+  color-scheme: dark;
+  accent-color: var(--paving);
+}
+/* Age & accessibility profiles: Kıdemli gets larger type, higher border/text contrast, bigger touch targets. */
+html[data-profile="yasli"] {
+  --base-size: 20px;
+  --btn-min-h: 56px;
+  --asphalt: #1f2327;
+  --kerb: #2c3136;
+  --line: #6d747c;
+  --chalk: #f7f5ef;
+  --dim: #cfd4d8;
+}
+html[data-profile="cocuk"] {
+  --base-size: 18px;
+  --btn-min-h: 52px;
+}
+html[data-profile="uzman"] {
+  --base-size: 16px;
+  --btn-min-h: 44px;
+}
+
+.enroll input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--paving); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.topbar { border-bottom: 1px solid var(--line); }
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  max-width: calc(54vh * 4 / 3 + 340px + 22px + 44px); margin: 0 auto; padding: 10px 22px;
+}
+.top h1 { margin: 0 auto 0 0; font-family: var(--voice); font-stretch: 75%; font-weight: 800; font-size: 1.45rem;
+  letter-spacing: .005em; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; border: 0; background: none;
+  font-size: .88rem; color: var(--dim); font-variant-numeric: tabular-nums;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
+.chip.on .dot { background: var(--sign-green); }
+.chip.warn .dot { background: var(--signal-red); }
+.chip.dim-light .dot { background: var(--paving); }
+.chip.net .dot { background: var(--sign-blue); }
+button.chip { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+button.chip:hover { color: var(--chalk); text-decoration-color: var(--dim); }
+
+.profile-group {
+  display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-small); overflow: hidden;
+}
+.profile-group button {
+  border: 0; border-right: 1px solid var(--line); background: none; color: var(--dim);
+  padding: 5px 11px; font-size: .84rem; font-weight: 600; cursor: pointer;
+}
+.profile-group button:last-child { border-right: 0; }
+.profile-group button[aria-pressed="true"] { background: var(--paving); color: var(--paving-ink); font-weight: 800; }
+.profile-group button:hover:not([aria-pressed="true"]) { color: var(--chalk); background: var(--kerb); }
+
+.banner {
+  display: none; margin: 0; padding: 10px 22px; background: var(--signal-red); color: #fff; font-weight: 600;
+}
+.banner.show { display: block; }
+
+.layout {
+  display: grid; grid-template-columns: minmax(0, calc(54vh * 4 / 3)) 340px; gap: 22px; justify-content: center;
+  padding: 16px 22px 32px;
+}
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- viewfinder ------------------------------------------------------------------------------------------ */
+.stage { min-width: 0; }
+.viewfinder {
+  position: relative; aspect-ratio: 4 / 3; width: 100%;
+  background: #1d2023; border-radius: var(--radius-large); overflow: hidden;
+}
+.viewfinder canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bracket { position: absolute; width: 46px; height: 46px; border: 4px solid var(--state, var(--line));
+  transition: border-color .25s; pointer-events: none; }
+.bracket.tl { top: 16px; left: 16px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+.bracket.tr { top: 16px; right: 16px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+.bracket.bl { bottom: 16px; left: 16px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+.bracket.br { bottom: 16px; right: 16px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+.viewfinder[data-focus="ready"] { --state: var(--sign-green); }
+.viewfinder[data-focus="near"] { --state: var(--paving); }
+
+.state {
+  position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+  padding: 5px 14px; border-radius: 999px; background: rgba(35, 38, 42, .85);
+  font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.state.busy { background: var(--paving); color: var(--paving-ink); font-weight: 700; }
+.state.fault { background: var(--signal-red); color: #fff; font-weight: 700; }
+.hint {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 120px);
+  padding: 5px 14px; border-radius: 999px; background: rgba(35, 38, 42, .85); text-align: center; font-size: 1rem;
+}
+.hint:empty { display: none; }
+.sharp { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(0, 0, 0, .35); }
+.sharp > div { height: 100%; width: 0; background: var(--state, var(--dim)); transition: width .2s; }
+.inset {
+  position: absolute; right: 22px; top: 70px; width: 28%; border: 3px solid var(--paving);
+  border-radius: var(--radius-small); display: none; background: #000;
+}
+.inset.show { display: block; }
+.inset img { display: block; width: 100%; }
+.inset span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 6px; font-size: .78rem;
+  background: var(--paving); color: var(--paving-ink); font-weight: 600; }
+.nocam {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 24px; text-align: center; color: var(--dim);
+}
+.nocam strong { color: var(--chalk); font-family: var(--voice); font-stretch: 75%; font-weight: 800; font-size: 1.6rem; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.flash.go { animation: shutter .45s ease-out; }
+@keyframes shutter { from { opacity: .75; } to { opacity: 0; } }
+
+/* Light Seeker overlay */
+.seeker-bar {
+  position: absolute; left: 22px; right: 22px; bottom: 62px; padding: 10px 14px;
+  border-radius: var(--radius-small); background: rgba(25, 28, 31, .92); border: 2px solid var(--paving);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.seeker-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .95rem; }
+.seeker-meter { height: 12px; border-radius: 6px; background: var(--kerb); overflow: hidden; }
+.seeker-meter > div { height: 100%; width: 0; background: var(--paving); transition: width .15s; }
+
+/* ---- caption: what the wrist says (the one loud element) --------------------------------------------------- */
+.caption {
+  position: relative; margin: 16px 0 0; padding: 18px 24px 20px 50px; min-height: 96px;
+  background: var(--paving); color: var(--paving-ink); border-radius: var(--radius-large);
+  font-family: var(--voice); font-stretch: 75%; font-weight: 800;
+  font-size: clamp(1.7rem, 2.5vw, 2.35rem); line-height: 1.18; letter-spacing: .003em;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.caption.long { font-size: clamp(1.35rem, 1.8vw, 1.65rem); font-weight: 700; line-height: 1.25; }
+.caption::before {   /* the studs of a tactile paving tile */
+  content: ""; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 18px;
+  background: radial-gradient(circle, rgba(35, 38, 42, .35) 3px, transparent 3.5px) 0 0 / 9px 9px;
+}
+.caption .said { flex: 1; min-width: 0; text-wrap: pretty; }
+.caption:not(.long) .said { text-wrap: balance; }
+.caption-actions { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.listen {
+  margin-top: 2px; padding: 6px 14px 7px; border: 2px solid currentColor; border-radius: var(--radius-small);
+  background: none; color: inherit; cursor: pointer; font-family: var(--voice); font-stretch: 75%; font-weight: 800;
+  font-size: 1.05rem; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.listen:hover { background: rgba(35, 38, 42, .12); }
+.listen kbd { font-family: "Noto Sans", sans-serif; font-stretch: 100%; font-size: .7rem; font-weight: 500;
+  padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; opacity: .75; }
+.caption.waiting::before, .caption.speaking::before { animation: studs .7s linear infinite; }
+@keyframes studs { to { background-position: 0 9px; } }
+.caption.arrived .said { animation: arrive .42s cubic-bezier(.2, .7, .3, 1); }
+@keyframes arrive { from { opacity: .25; transform: translateY(6px); } }
+.caption .heard::before { content: "🎙 "; }
+.caption .asked { display: block; font-family: "Noto Sans", sans-serif; font-stretch: 100%; font-size: .95rem;
+  font-weight: 500; opacity: .82; margin-bottom: 6px; }
+.caption.empty { background: var(--kerb); color: var(--dim); font-family: inherit; font-stretch: 100%; font-weight: 500;
+  font-size: 1.2rem; line-height: 1.45; }
+.caption.empty::before { background-image: radial-gradient(circle, rgba(237, 234, 226, .18) 3px, transparent 3.5px); }
+.caption.fault { background: var(--signal-red); color: #fff; }
+.caption .todo { display: block; margin-top: 6px; font-family: "Noto Sans", sans-serif; font-stretch: 100%;
+  font-size: 1.05rem; font-weight: 500; line-height: 1.4; }
+.caption.waiting { background: var(--kerb); color: var(--chalk); font-weight: 600; }
+/* Live look / panel guide talking: the caption keeps the answer colours, a green kerb says "live" */
+.caption.live { box-shadow: inset 6px 0 0 var(--sign-green); }
+.listen.yes { background: var(--sign-green); color: #fff; border-color: var(--sign-green); }
+.settings-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.settings-bar .btn { font-size: 1.02rem; padding: 6px 14px; min-height: 40px; }
+.settings-bar .memory-info { font-size: 1.02rem; }
+.tool-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--sign-green); }
+.caption.waiting::before { background-image: radial-gradient(circle, rgba(242, 194, 48, .8) 3px, transparent 3.5px); }
+
+/* ---- controls ------------------------------------------------------------------------------------------- */
+.controls { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.controls .askbox { flex: 1; min-width: 220px; }
+@media (max-width: 640px) {
+  /* one column, one flex line: with wrapping the line took the ask box's max-content width (scrolled at 375 px) */
+  .controls { flex-direction: column; flex-wrap: nowrap; }
+  .controls .askbox { min-width: 0; }
+  .caption { flex-direction: column; gap: 12px; }
+  .caption-actions { flex-direction: row; flex-wrap: wrap; }
+}
+.btn {
+  min-height: var(--btn-min-h);
+  border: 0; border-radius: var(--radius-small); padding: 11px 22px; cursor: pointer;
+  font-family: var(--voice); font-stretch: 75%; font-size: 1.35rem; font-weight: 800; letter-spacing: .01em;
+  display: inline-flex; align-items: center; gap: 9px; justify-content: center;
+}
+.btn kbd { font-family: "Noto Sans", sans-serif; font-stretch: 100%; font-size: .72rem; font-weight: 500; padding: 1px 6px; border-radius: 4px;
+  border: 1px solid currentColor; opacity: .72; }
+@media (hover: none) { .btn kbd, .listen kbd, .tool-btn kbd { display: none; } }
+.btn.read { background: var(--paving); color: var(--paving-ink); }
+.btn.ask { background: var(--sign-blue); color: #fff; }
+.btn.stop-btn { background: var(--signal-red); color: #fff; }
+/* Konuş: the microphone. Green like a pedestrian signal; while it listens the bar under the label is the live voice
+   level and the button glows, so a helper can see that the laptop hears the user. */
+.btn.talk { background: var(--sign-green); color: #fff; position: relative; overflow: hidden; --lvl: 0; }
+.btn.talk::after { content: ""; position: absolute; left: 0; bottom: 0; height: 5px; width: calc(var(--lvl) * 1%);
+  background: var(--paving); transition: width .08s linear; }
+.btn.talk[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paving); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn.talk[aria-pressed="true"] { animation: hear 1.2s ease-in-out infinite; }
+  @keyframes hear { 50% { box-shadow: 0 0 0 7px rgba(242, 194, 48, .35); } }
+}
+.btn.talk:disabled { background: var(--kerb); color: var(--dim); }
+.mic-note { font-size: .9rem; color: var(--dim); }
+.mic-note.bad { color: #ffb4aa; font-weight: 700; }
+.btn.quiet { background: none; border: 1px solid var(--line); color: var(--chalk); font-weight: 700; }
+dialog .btn, .people .btn { font-size: 1.1rem; padding: 9px 18px; min-height: 42px; }
+.btn.quiet:hover { border-color: var(--dim); }
+.btn:disabled, .btn:disabled:hover { background: var(--kerb); color: var(--dim); border-color: transparent; cursor: progress; }
+.askbox { display: flex; gap: 8px; min-width: 0; }
+.askbox input {
+  flex: 1; min-width: 0; padding: 11px 14px; border-radius: var(--radius-small);
+  border: 1px solid var(--line); background: var(--kerb); font-size: 1.05rem; min-height: var(--btn-min-h);
+}
+.askbox input::placeholder { color: var(--dim); }
+
+/* Daily-life one-tap tools & quick asks */
+.tools-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tool-btn {
+  min-height: 44px; padding: 7px 14px; border-radius: var(--radius-small);
+  border: 1px solid var(--line); background: var(--kerb); color: var(--chalk);
+  cursor: pointer; font-weight: 700; font-size: .95rem;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.tool-btn:hover:not(:disabled) { border-color: var(--paving); }
+.tool-btn[aria-pressed="true"] { background: var(--paving); color: var(--paving-ink); border-color: var(--paving); }
+.tool-btn:disabled { opacity: .45; cursor: progress; }
+.tool-btn kbd { font-size: .7rem; font-weight: 500; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .7; }
+
+.quick-asks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.qchip {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: none;
+  color: var(--dim); font-size: .88rem; cursor: pointer;
+}
+.qchip:hover:not(:disabled) { color: var(--chalk); border-color: var(--dim); background: var(--kerb); }
+.qchip:disabled { opacity: .45; cursor: progress; }
+/* Kıdemli: 56 px touch targets everywhere a finger goes (one-tap bar, quick asks, Dinle / Yavaş), 20 px text */
+html[data-profile="yasli"] .tool-btn, html[data-profile="yasli"] .qchip, html[data-profile="yasli"] .listen,
+html[data-profile="yasli"] .profile-group button, html[data-profile="yasli"] #help-open {
+  min-height: var(--btn-min-h);
+}
+html[data-profile="yasli"] .profile-group button { padding: 8px 14px; font-size: .95rem; }
+/* Four 56 px profile buttons do not fit a phone row: two by two, the 1 px gaps drawn as the separators */
+@media (max-width: 520px) {
+  html[data-profile="yasli"] .profile-group { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+  html[data-profile="yasli"] .profile-group button { border-right: 0; background: var(--asphalt); }
+  html[data-profile="yasli"] .profile-group button[aria-pressed="true"] { background: var(--paving); }
+}
+html[data-profile="yasli"] .qchip { padding: 8px 16px; font-size: .95rem; color: var(--chalk); }
+
+.row2 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+.btn.small { margin-left: auto; padding: 6px 14px; font-size: 1.02rem; gap: 8px; min-height: 40px; }
+.btn.small .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--sign-green); }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--dim); font-size: .95rem; }
+.switch input { appearance: none; width: 46px; height: 26px; border-radius: 13px; background: var(--line);
+  position: relative; cursor: pointer; margin: 0; transition: background .2s; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--chalk); transition: transform .2s; }
+.switch input:checked { background: var(--sign-green); }
+.switch input:checked::after { transform: translateX(20px); }
+.switch:has(input:checked) { color: var(--chalk); }
+
+/* ---- details ---------------------------------------------------------------------------------------------- */
+details.why { margin: 0 0 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+details.why summary { cursor: pointer; color: var(--dim); font-weight: 600; padding: 4px 0; }
+details.why[open] summary { color: var(--chalk); }
+details.why.stale { opacity: .45; transition: opacity .2s; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 10px 0 0; }
+.facts dt { color: var(--dim); font-size: .85rem; margin-top: 8px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ok-text { color: #7fd1a2; }
+.bad-text { color: #ff8f84; }
+.photo { margin-top: 12px; max-width: 100%; border-radius: var(--radius-small); display: none; }
+.photo.show { display: block; }
+
+/* ---- history ---------------------------------------------------------------------------------------------- */
+.side h2 { font-size: 1rem; margin: 2px 0 10px; color: var(--dim); font-weight: 600; }
+.history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.history button {
+  width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid var(--line);
+  padding: 9px 12px; cursor: pointer; border-radius: 0 var(--radius-small) var(--radius-small) 0;
+}
+.history button:hover, .history button[aria-current="true"] { background: var(--kerb); }
+.history .kind-read { border-left-color: var(--paving); }
+.history .kind-ask { border-left-color: var(--sign-blue); }
+.history .kind-who { border-left-color: var(--sign-green); }
+.history .kind-tool { border-left-color: #7fd1a2; }
+.history .kind-fault { border-left-color: var(--signal-red); }
+.history .meta { display: block; font-size: .8rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.history .said { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.side .none { color: var(--dim); }
+
+/* ---- dialogs ---------------------------------------------------------------------------------------------- */
+dialog { border: 1px solid var(--line); border-radius: var(--radius-large); background: var(--kerb);
+  color: var(--chalk); padding: 22px; width: min(540px, 92vw); }
+dialog::backdrop { background: rgba(20, 22, 24, .65); }
+dialog h2 { margin: 0 0 8px; font-family: var(--voice); font-stretch: 75%; font-weight: 800; font-size: 1.6rem; }
+.enroll .field { display: grid; gap: 4px; color: var(--dim); font-size: .9rem; }
+.enroll .helper { margin: 2px 0 0; color: var(--dim); font-size: .92rem; }
+.btn.danger { color: #ff9b91; border-color: rgba(194, 59, 47, .6); }
+dialog p { color: var(--dim); margin: 0 0 14px; }
+.people { list-style: none; padding: 0; margin: 0 0 16px; }
+.people li { display: flex; align-items: center; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--line); }
+.enroll { display: grid; gap: 10px; }
+.enroll input[type="text"] { padding: 10px 12px; border-radius: var(--radius-small); border: 1px solid var(--line);
+  background: var(--asphalt); }
+.enroll label { display: flex; gap: 10px; align-items: flex-start; color: var(--dim); }
+.dialog-foot { display: flex; justify-content: space-between; margin-top: 18px; gap: 10px; }
+.keys-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: .95rem; }
+.keys-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.keys-table td:first-child { width: 110px; font-weight: 700; color: var(--paving); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash.go, .caption.waiting::before, .caption.speaking::before, .caption.arrived .said { animation: none; }
+  .bracket, .sharp > div, .switch input, .switch input::after, .seeker-meter > div { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top">
+  <h1>Rehber masa kamerası</h1>
+  <span class="chip" id="chip-reader"><span class="dot"></span><span>Okuyucu</span></span>
+  <span class="chip" id="chip-light" title="Canlı ortam parlaklığı"><span class="dot"></span><span>Işık: bekleniyor</span></span>
+  <span class="chip net" id="chip-web" hidden title="Gemma isterse kısa bir sorgu metni Vikipedi'ye gider; görüntü gitmez."><span class="dot"></span><span>İnternet araması açık</span></span>
+  <div class="profile-group" id="profiles" role="group" aria-label="Kullanım profili">
+    <button type="button" data-profile="cocuk" aria-pressed="false">Çocuk</button>
+    <button type="button" data-profile="yetiskin" aria-pressed="true">Standart</button>
+    <button type="button" data-profile="yasli" aria-pressed="false">Kıdemli</button>
+    <button type="button" data-profile="uzman" aria-pressed="false">Uzman</button>
+  </div>
+  <button class="chip" id="help-open" type="button" title="Kısayollar (?)"><span>Kısayollar</span></button>
+</div></header>
+<p class="banner" id="offline" role="alert">Köprüye ulaşılamıyor. Terminalde köprü çalışıyor mu? Sayfa kendiliğinden yeniden bağlanacak.</p>
+<div class="sr-only" id="urgent-live" aria-live="assertive"></div>
+
+<main class="layout">
+  <section class="stage" aria-label="Kamera ve cevap">
+    <div class="viewfinder" id="viewfinder" data-focus="far">
+      <canvas id="video" width="640" height="480" role="img" aria-label="Canlı kamera görüntüsü"></canvas>
+      <div class="bracket tl"></div><div class="bracket tr"></div><div class="bracket bl"></div><div class="bracket br"></div>
+      <div class="state" id="state">Kamera bekleniyor</div>
+      <div class="inset" id="inset"><img id="inset-img" alt="Okunan kare"><span>Okunan kare</span></div>
+      <div class="seeker-bar" id="seeker-bar" hidden>
+        <div class="seeker-head"><span>Işığı bul — ses inceldikçe ışık artar</span><span id="seeker-val">—</span></div>
+        <div class="seeker-meter"><div id="seeker-fill"></div></div>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="sharp"><div id="sharp"></div></div>
+      <div class="nocam" id="nocam" hidden><strong id="nocam-title">Kamera görüntüsü yok</strong>
+        <span id="nocam-todo">Kartı USB'ye takın. Görüntü gelince kendiliğinden başlar.</span></div>
+      <div class="flash" id="flash"></div>
+    </div>
+
+    <div class="caption empty" id="answer">
+      <div class="said" id="said" aria-live="polite">Kameraya bir şey tutup Oku'ya basın, günlük araçlardan birini seçin ya da aşağıya soru yazın.</div>
+      <div class="caption-actions">
+        <button class="listen" id="listen" type="button" hidden>Dinle <kbd>D</kbd></button>
+        <button class="listen" id="listen-slow" type="button" hidden>Yavaş <kbd>Y</kbd></button>
+        <button class="listen yes" id="confirm-yes" type="button" hidden>Evet <kbd>E</kbd></button>
+        <button class="listen" id="confirm-no" type="button" hidden>Hayır <kbd>H</kbd></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn read" id="read" type="button">Oku <kbd>Boşluk</kbd></button>
+      <form class="askbox" id="askform" autocomplete="off">
+        <input id="question" maxlength="200" placeholder="Örneğin: Bu ne renk? veya Saat kaç?" title="Kısayol: /" aria-label="Kameraya veya asistana soru">
+        <button class="btn ask" id="ask" type="submit">Sor</button>
+      </form>
+      <button class="btn talk" id="talk" type="button" aria-pressed="false" hidden
+              title="Sorunuzu söyleyin; susunca kendiliğinden gönderir (S)">Konuş <kbd>S</kbd></button>
+      <button class="btn quiet" id="who" type="button" hidden>Kim var? <kbd>K</kbd></button>
+      <button class="btn stop-btn" id="stop" type="button" hidden>Durdur <kbd>Esc</kbd></button>
+    </div>
+
+    <div class="tools-bar" role="group" aria-label="Günlük yaşam araçları">
+      <button class="tool-btn" id="tool-qr" type="button">Karekod <kbd>Q</kbd></button>
+      <button class="tool-btn" id="tool-money" type="button">Para TL <kbd>P</kbd></button>
+      <button class="tool-btn" id="tool-color" type="button">Renk <kbd>R</kbd></button>
+      <button class="tool-btn" id="tool-med" type="button">İlaç SKT <kbd>M</kbd></button>
+      <button class="tool-btn" id="tool-seeker" type="button" aria-pressed="false">Işığı bul <kbd>I</kbd></button>
+      <button class="tool-btn" id="tool-time" type="button">Saat &amp; Tarih <kbd>T</kbd></button>
+      <button class="tool-btn" id="tool-live" type="button" aria-pressed="false" hidden
+              title="Canlı bakış: kamera açık kalır, Gemma önünüzde değişeni söyler; bir şey arıyorsanız sorun (L)">Canlı bak <kbd>L</kbd></button>
+      <button class="tool-btn" id="tool-panel" type="button" aria-pressed="false" hidden
+              title="Panel rehberi: soru kutusuna aranan düğmeyi yazın (ör. 3 ya da Başlat); parmağınızı düğmeye götürür (G)">Panel rehberi <kbd>G</kbd></button>
+      <button class="tool-btn" id="tool-screen" type="button" hidden
+              title="Bu bilgisayarın ekranını anlatır; ekran yalnız yerel Gemma'ya gider (B)">Ekranda ne var? <kbd>B</kbd></button>
+      <button class="tool-btn" id="flash-btn" type="button" hidden title="Okurken çekim flaşı: Oto yalnız loşken, Açık her okumada, Kapalı hiç (F)">Flaş: Oto <kbd>F</kbd></button>
+    </div>
+
+    <div class="quick-asks" id="quick-asks" role="group" aria-label="Hızlı sorular"></div>
+
+    <div class="row2">
+      <label class="switch"><input type="checkbox" id="auto" autocomplete="off"> Görüntü netleşince kendiliğinden oku</label>
+      <label class="switch" id="voice-row" hidden><input type="checkbox" id="voice" autocomplete="off"> Cevapları kendiliğinden seslendir</label>
+      <label class="switch"><input type="checkbox" id="wait-audio" autocomplete="off"> Bekleme ve ışık sesleri</label>
+      <label class="switch" id="handsfree-row" hidden><input type="checkbox" id="handsfree" autocomplete="off"> Eller serbest: "Rehber" deyince dinle</label>
+      <span class="mic-note" id="mic-note" hidden></span>
+      <label class="switch" id="night-row" hidden><input type="checkbox" id="night" autocomplete="off"> Gece kipi</label>
+      <label class="switch" id="beacon-row" hidden><input type="checkbox" id="beacon" autocomplete="off"> Yürüyüş görünürlük ışığı</label>
+      <button class="btn quiet small" id="chip-faces" type="button" hidden><span class="dot"></span><span>Yüzler</span></button>
+    </div>
+    <div class="settings-bar" id="settings-bar" role="group" hidden aria-label="Ayarlar">
+      <button class="btn quiet" id="speed-btn" type="button" aria-pressed="false"
+              title="Dikkatli: tam kareye bakar. Hızlı: Gemma küçük kareye bakar, cevap daha çabuk gelir; sayılar yine denetlenir.">Cevap hızı: Dikkatli</button>
+      <button class="btn quiet" id="instr-open" type="button">Talimatlar</button>
+      <button class="btn quiet" id="forget-btn" type="button" title="Son cevaplar, okunan kare, ses önbelleği ve konuşma bağlamı silinir; ayarlar, talimatlar ve hafıza kalır">Geçmişi sil</button>
+      <span class="memory-info" id="memory-info" hidden></span>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Ayrıntılar ve son cevaplar">
+    <details class="why" id="why">
+      <summary>Neden böyle söyledi?</summary>
+      <dl class="facts" id="facts"><dt>Henüz okuma yok</dt><dd>Bir şey okuyunca ya da sorunca burada nasıl cevapladığı görünür.</dd></dl>
+      <img class="photo" id="photo" alt="Bu cevabın okunduğu kare">
+    </details>
+    <h2>Son cevaplar</h2>
+    <p class="none" id="history-none">Okuduğunuz ve sorduğunuz her şey burada listelenir.</p>
+    <ul class="history" id="history"></ul>
+  </aside>
+</main>
+
+<dialog id="faces" aria-labelledby="faces-title">
+  <h2 id="faces-title">Tanınan kişiler</h2>
+  <p>"Kim var?" yalnız burada açık rızayla kaydedilen kişileri adıyla söyler. Kayıt bu dizüstünde kalır, fotoğraf tutulmaz.</p>
+  <ul class="people" id="people"></ul>
+  <form class="enroll" id="enroll" autocomplete="off">
+    <label class="field" for="enroll-name">Kişinin adı
+      <input type="text" id="enroll-name" maxlength="40" autocomplete="off"></label>
+    <label><input type="checkbox" id="enroll-consent" autocomplete="off"> Bu kişi yüzünün bu dizüstünde kaydedilmesine açık rıza verdi.</label>
+    <p class="helper">Kişi kameraya tek başına baksın; kayıt birkaç saniye sürer.</p>
+    <button class="btn ask" id="enroll-go" type="submit">Yüzü kaydet</button>
+    <div id="enroll-msg" aria-live="polite"></div>
+  </form>
+  <div class="dialog-foot">
+    <button class="btn quiet danger" id="faces-clear" type="button">Bütün kayıtları sil</button>
+    <button class="btn quiet" id="faces-close" type="button">Kapat</button>
+  </div>
+</dialog>
+
+<dialog id="instr-dialog" aria-labelledby="instr-dialog-title">
+  <h2 id="instr-dialog-title">Kalıcı talimatlar</h2>
+  <p>Gemma her cevapta bunlara uyar (en çok 5). Güvenlik kuralları talimatla değişmez: kişiler tarif edilmez, "geçebilirsin" denmez, doğrulanmamış sayı söylenmez. Sesle de eklenir: "Rehber, bundan sonra önce tarihi söyle". Talimatlar yalnız bu dizüstünde saklanır.</p>
+  <ul class="people" id="instr-list"></ul>
+  <form class="enroll" id="instr-form" autocomplete="off">
+    <label class="field" for="instr-text">Yeni talimat
+      <input type="text" id="instr-text" maxlength="160" autocomplete="off" placeholder="Örneğin: Önce son kullanma tarihini söyle"></label>
+    <button class="btn ask" id="instr-add" type="submit">Ekle</button>
+    <div id="instr-msg" aria-live="polite"></div>
+  </form>
+  <div class="dialog-foot">
+    <button class="btn quiet danger" id="instr-clear" type="button">Hepsini sil</button>
+    <button class="btn quiet" id="instr-close" type="button">Kapat</button>
+  </div>
+</dialog>
+
+<dialog id="help-dialog" aria-labelledby="help-dialog-title">
+  <h2 id="help-dialog-title">Klavye kısayolları ve kullanım</h2>
+  <p>Bütün temel özellikler tek tuşla çalışır. Saat, tarih ve ortam ışığı soruları kamera beklemeden anında yanıtlanır. Kamera görüntüsü yokken yalnız T, S, ?, D, Y ve Escape çalışır. Ctrl, Alt ya da Cmd ile basılan tuşlar tarayıcınındır.</p>
+  <table class="keys-table">
+    <tr><td>Boşluk</td><td>Yazıyı, yol tabelasını, giysi rengini veya cismi oku</td></tr>
+    <tr><td>/</td><td>Soru kutusuna odaklan (ör. "Saat kaç?", "Bu ne renk?", "Dozu ne?")</td></tr>
+    <tr><td>S</td><td>Konuş: sorunuzu söyleyin, susunca gönderilir (ör. "Bunu oku", "Önümde ne var?", "Son kullanma tarihi ne?"). Fotoğraf isteğe göre çekilir. Eller serbest kipte cümleye "Rehber" diye başlayın; cevaptan sonraki 8 saniyede "Rehber" gerekmez. "Dur" her şeyi durdurur. Ses kaydedilmez, bu dizüstünden çıkmaz.</td></tr>
+    <tr><td>Q / P / R</td><td>Çevrimdışı Karekod (Q) · Türk lirası Para (P) · Hızlı Renk (R)</td></tr>
+    <tr><td>M / I / T</td><td>İlaç son kullanma tarihi ve doz (M) · Işığı bul sesli tarama (I) · Anında saat ve tarih (T)</td></tr>
+    <tr><td>D / Y</td><td>Son cevabı dinle (D) · Yavaş hızda tekrar dinle (Y)</td></tr>
+    <tr><td>F / K</td><td>Okurken çekim flaşı Oto / Açık / Kapalı (F; yalnız flaşlı kartta) · Kim var? yüz tanıma (K)</td></tr>
+    <tr><td>L / G</td><td>Canlı bak (L): kamera açık kalır, önünüzde değişeni söyler; "Kapıyı arıyorum" gibi sorular ona yön verir · Panel rehberi (G): soru kutusuna aranan düğmeyi yazın ya da "Asansörde 3'e basmama yardım et" deyin; parmağınızı düğmeye götürür. Yalnız yerel Gemma ile.</td></tr>
+    <tr><td>B</td><td>Ekranda ne var? (yalnız köprü --desk ile açıldıysa). Sesle: "Firefox'u aç", "Kaydet'e tıkla", "Şunu yaz: …"; her eylem önce sorulur.</td></tr>
+    <tr><td>E / H</td><td>"… yapılsın mı?" sorusuna Evet (E) ya da Hayır (H); sesle de "evet" / "hayır"</td></tr>
+    <tr><td>Escape</td><td>Her şeyi anında durdur (bekleme, konuşma, ışık arama, canlı bakış, panel rehberi); soru kutusundayken de</td></tr>
+  </table>
+  <div class="dialog-foot">
+    <span></span>
+    <button class="btn quiet" id="help-close" type="button">Kapat</button>
+  </div>
+</dialog>
+
+<script>
+const TOKEN = '__BRIDGE_TOKEN__';
+const H = {'X-Bridge-Token': TOKEN};
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const DEFAULT_PROFILES = {
+  cocuk:    {speech_rate: 150, max_volume: 0.75, wait_quiet_ms: 700,  wait_tick_ms: 1400, wait_filler_ms: 1600, wait_still_ms: 4500, wait_slow_ms: 8500,  spoken_filler: true,  earcon_min_hz: 440, earcon_max_hz: 2200, quick_asks: ['Bu ne?', 'Bu ne renk?', 'Karekodu oku', 'Işık açık mı?']},
+  yetiskin: {speech_rate: 165, max_volume: 1.0,  wait_quiet_ms: 1000, wait_tick_ms: 1500, wait_filler_ms: 2500, wait_still_ms: 6000, wait_slow_ms: 10000, spoken_filler: true,  earcon_min_hz: 350, earcon_max_hz: 2400, quick_asks: ['Bu ne renk?', 'Son kullanma tarihi ne?', 'Bu kaç lira?', 'Işık açık mı?']},
+  yasli:    {speech_rate: 140, max_volume: 1.0,  wait_quiet_ms: 800,  wait_tick_ms: 1600, wait_filler_ms: 1800, wait_still_ms: 5000, wait_slow_ms: 9500,  spoken_filler: true,  earcon_min_hz: 500, earcon_max_hz: 2000, quick_asks: ['Son kullanma tarihi ne?', 'Dozu ne?', 'Bu kaç lira?', 'Işık açık mı?']},
+  uzman:    {speech_rate: 220, max_volume: 1.0,  wait_quiet_ms: 1000, wait_tick_ms: 1500, wait_filler_ms: 2500, wait_still_ms: 7000, wait_slow_ms: 12000, spoken_filler: false, earcon_min_hz: 350, earcon_max_hz: 2400, quick_asks: ['Özetle', 'Son kullanma tarihi ne?', 'Bu ne renk?', 'Bu kaç lira?']},
+};
+
+let bridgeStatus = null, busy = false, shownId = null, frameN = -1, lastFrameAt = 0, frameTimes = [];
+let insetPending = false, activeAbort = null;
+let voiceAudio = null, voiceLoading = null;   // the answer being spoken; the request for its sound (AbortController)
+// Live look / panel guide (Skydive's live view, local): the bridge narrates, the page long-polls GET /live and speaks.
+let liveOn = false, liveMode = null, liveAfter = 0, liveLoopOn = false, liveQueue = null, liveGen = 0;
+// The microphone (see "Speech" below). Declared here: updateStopButton() reads it from the first status on.
+const mic = {stream: null, src: null, node: null, mode: null, floor: -60, pre: [], hist: [], frames: [],
+             inSpeech: false, voiced: 0, quiet: 0, armedAt: 0, followUntil: 0, deafUntil: 0, sending: null,
+             levelAt: 0, calib: null, joined: false, rate: 16000, via: null, opening: null, press: 0, silentTicks: 0};
+// The bridge's own profile wins when somebody chose it there (--profile, another tab, a voice command); only a bridge
+// left on the default takes back the profile this browser remembers.
+const SERVER_PROFILE = document.documentElement.dataset.profile;
+const SERVER_PROFILE_CHOSEN = (document.documentElement.dataset.profileSource || 'default') !== 'default';
+let currentProfile = (SERVER_PROFILE_CHOSEN ? SERVER_PROFILE : localStorage.getItem('rehber.profil')) || SERVER_PROFILE || 'yetiskin';
+if (!DEFAULT_PROFILES[currentProfile]) currentProfile = 'yetiskin';
+const recent = [];
+
+function profileCfg() {
+  return (bridgeStatus && bridgeStatus.profile_info) || DEFAULT_PROFILES[currentProfile] || DEFAULT_PROFILES.yetiskin;
+}
+
+// ---- Web Audio earcons (zero external files, presbycusis-safe per profile) -----------------------------------
+let audioCtx = null;
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+function clampHz(hz) {
+  const p = profileCfg();
+  return Math.max(p.earcon_min_hz || 350, Math.min(p.earcon_max_hz || 2400, hz));
+}
+let toneUntil = 0;
+function playTone(fStart, fEnd, durMs, gain = 0.08, force = false) {
+  if (!force && !$('wait-audio').checked && !$('voice').checked && !seekerOn) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  toneUntil = Math.max(toneUntil, performance.now() + durMs + 150);
+  const p = profileCfg();
+  const vol = Math.min(gain, gain * (p.max_volume || 1));
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(clampHz(fStart), now);
+  if (fEnd && fEnd !== fStart) osc.frequency.linearRampToValueAtTime(clampHz(fEnd), now + durMs / 1000);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + durMs / 1000);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + durMs / 1000 + 0.01);
+}
+
+// ---- Staged WaitCoach (matches AnswerWait.h & WaitCoach.java) -----------------------------------------------
+const cueAudioCache = new Map();
+let cueAudio = null;
+function stopCueAudio() {
+  if (cueAudio) { cueAudio.pause(); cueAudio = null; }
+}
+const MIC_CUES = ['listening', 'unclear', 'nomic', 'noisymic', 'nocam'];   // always heard: the user may not see the screen
+async function playCueClip(name) {
+  if (!$('voice').checked && !$('wait-audio').checked && !MIC_CUES.includes(name)) return;
+  if (!bridgeStatus || !bridgeStatus.speech) return;
+  const key = name + '@' + currentProfile;
+  try {
+    let url = cueAudioCache.get(key);
+    if (!url) {
+      const r = await fetch('/cue?name=' + encodeURIComponent(name), {headers: H, cache: 'no-store'});
+      if (!r.ok) return;
+      url = URL.createObjectURL(await r.blob());
+      cueAudioCache.set(key, url);
+    }
+    if (!busy && !seekerOn && !['cancelled', 'nocam', 'noflash', ...MIC_CUES].includes(name)) return;
+    stopCueAudio();
+    cueAudio = new Audio(url);
+    cueAudio.volume = profileCfg().max_volume || 1.0;
+    await cueAudio.play();
+  } catch (e) { /* audio autoplay blocked or unavailable: visual caption still updates */ }
+}
+
+const waitCoach = {
+  timer: null, startAt: 0, kind: 'read', lastTickAt: 0, holdUntil: 0,
+  fillerDone: false, stillDone: false, slowDone: false,
+  start(kind) {
+    this.stop();
+    this.kind = kind;
+    this.startAt = performance.now();
+    this.lastTickAt = this.startAt;
+    this.holdUntil = this.startAt + (profileCfg().wait_quiet_ms || 1000);
+    this.fillerDone = this.stillDone = this.slowDone = false;
+    playTone(720, 960, 38, 0.09);   // 0 ms immediate ACK chirp ("heard you")
+    this.timer = setInterval(() => this.poll(), 200);
+  },
+  poll() {
+    if (!busy) { this.stop(); return; }
+    const now = performance.now(), el = now - this.startAt, p = profileCfg();
+    if (!this.slowDone && el >= p.wait_slow_ms) {
+      this.slowDone = this.stillDone = this.fillerDone = true;
+      this.holdUntil = now + 3200;
+      setCaption('caption waiting', 'Bu biraz uzun sürdü. İptal etmek için Durdur\'a ya da Escape\'e basın.');
+      playCueClip('slow');
+      return;
+    }
+    if (!this.stillDone && el >= p.wait_still_ms) {
+      this.stillDone = this.fillerDone = true;
+      this.holdUntil = now + 2000;
+      setCaption('caption waiting', 'Hâlâ çalışıyorum, az kaldı…');
+      if (p.spoken_filler) playCueClip('still');   // Uzman: ticks only
+      return;
+    }
+    if (!this.fillerDone && el >= p.wait_filler_ms) {
+      this.fillerDone = true;
+      if (p.spoken_filler) {
+        this.holdUntil = now + 1800;
+        const cueName = this.kind === 'ask' ? 'filler_ask' : (this.kind === 'who' ? 'filler_who' : 'filler_read');
+        playCueClip(cueName);
+        return;
+      }
+    }
+    if (now >= this.holdUntil && now - this.lastTickAt >= (p.wait_tick_ms || 1500)) {
+      this.lastTickAt = now;
+      playTone(620, 620, 18, 0.045);   // soft heartbeat tick
+    }
+  },
+  stop() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    stopCueAudio();
+  },
+};
+
+// ---- Light Seeker ("Işığı bul": continuous ambient brightness -> pitch + cadence + verbal level) ------------
+let seekerOn = false, seekerTimer = null, seekerStable = null, seekerPending = null, seekerCount = 0, seekerFrame = null;
+const LIGHT_LABELS = {dark: 'Karanlık', dim: 'Loş', bright: 'Aydınlık', very_bright: 'Çok parlak', unknown: 'Ölçülemedi'};
+function toggleSeeker(force) {
+  const next = force !== undefined ? !!force : !seekerOn;
+  if (next === seekerOn) return;
+  seekerOn = next;
+  $('tool-seeker').setAttribute('aria-pressed', seekerOn ? 'true' : 'false');
+  $('seeker-bar').hidden = !seekerOn;
+  updateStopButton();
+  if (!seekerOn) {
+    if (seekerTimer) { clearTimeout(seekerTimer); seekerTimer = null; }
+    stopCueAudio();
+    return;
+  }
+  ensureAudioCtx();
+  stopVoice();
+  seekerStable = seekerPending = seekerFrame = null; seekerCount = 0;
+  setCaption('caption', 'Işık arama açık. Kamerayı çevirin; ses inceldikçe ışık artar.');
+  const tick = () => {
+    if (!seekerOn) return;
+    const luma = bridgeStatus && typeof bridgeStatus.luma === 'number' && !camMissing() ? bridgeStatus.luma : null;
+    const lvl = (bridgeStatus && bridgeStatus.light_level) || 'unknown';
+    if (luma !== null) {
+      const norm = Math.max(0, Math.min(1, luma / 255));
+      const pct = Math.round(norm * 100);
+      $('seeker-fill').style.width = pct + '%';
+      $('seeker-val').textContent = LIGHT_LABELS[lvl] + ' (' + Math.round(luma) + '/255)';
+      const p = profileCfg();
+      const hz = Math.round((p.earcon_min_hz || 350) + ((p.earcon_max_hz || 2200) - (p.earcon_min_hz || 350)) * norm);
+      const period = Math.round(900 - 765 * norm);
+      playTone(hz, hz, 70, 0.08);
+      const fid = bridgeStatus.frame_n;   // the preview frame this level was measured on
+      if (fid !== null && fid !== undefined && fid !== seekerFrame) {
+        seekerFrame = fid;
+        if (lvl === seekerPending) seekerCount++; else { seekerPending = lvl; seekerCount = 1; }
+      }
+      if (seekerCount >= 3 && lvl !== seekerStable && lvl !== 'unknown') {
+        seekerStable = lvl;
+        const msg = {dark: 'Karanlık. Işık kapalı görünüyor.', dim: 'Loş ışık.',
+                     bright: 'Aydınlık. Oda ışığı açık.', very_bright: 'Çok parlak. Işık kaynağı bu yönde.'}[lvl];
+        setCaption('caption', msg);
+        playCueClip('light_' + lvl);
+      }
+      seekerTimer = setTimeout(tick, Math.max(130, period));
+    } else {
+      $('seeker-val').textContent = 'Görüntü bekleniyor';
+      seekerTimer = setTimeout(tick, 400);
+    }
+  };
+  tick();
+}
+
+// ---- Profiles -----------------------------------------------------------------------------------------------
+function renderQuickAsks() {
+  const box = $('quick-asks');
+  box.textContent = '';
+  for (const q of profileCfg().quick_asks || []) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'qchip';
+    b.textContent = q;
+    b.disabled = busy;
+    b.addEventListener('click', () => { $('question').value = q; act('ask', q); });
+    box.append(b);
+  }
+}
+function applyProfileUi(prof) {
+  if (!DEFAULT_PROFILES[prof]) return;
+  currentProfile = prof;
+  document.documentElement.dataset.profile = prof;
+  localStorage.setItem('rehber.profil', prof);
+  for (const b of $('profiles').querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', b.dataset.profile === prof ? 'true' : 'false');
+  }
+  renderQuickAsks();
+}
+for (const b of $('profiles').querySelectorAll('button')) {
+  b.addEventListener('click', async () => {
+    const p = b.dataset.profile;
+    applyProfileUi(p);
+    try {
+      const r = await fetch('/profile', {method: 'POST', headers: {...H, 'Content-Type': 'application/json'},
+                                         body: JSON.stringify({profile: p})});
+      if (r.ok) { bridgeStatus = await r.json(); applyStatus(bridgeStatus); }
+    } catch (e) {}
+  });
+}
+
+// The token lives as long as the bridge process. After a restart every request of this page would be refused (403)
+// while /status still answers: no picture, no reading, no reason given. A reload gets the new token; never in a loop.
+function bridgeRestarted() {
+  if (Date.now() - Number(sessionStorage.getItem('rehber.yenileme') || 0) < 15000) return;
+  sessionStorage.setItem('rehber.yenileme', String(Date.now()));
+  if ($('handsfree').checked) sessionStorage.setItem('rehber.eller', '1');   // said after the reload: it is off now
+  location.reload();
+}
+
+// ---- video: one frame per request, so a dropped connection or a restarted bridge recovers by itself ----------
+const canvas = $('video'), ctx = canvas.getContext('2d');
+async function drawFrame(blob) {
+  const bmp = await createImageBitmap(blob);
+  if (canvas.width !== bmp.width || canvas.height !== bmp.height) { canvas.width = bmp.width; canvas.height = bmp.height; }
+  ctx.drawImage(bmp, 0, 0);
+  bmp.close();
+}
+async function videoLoop() {
+  for (;;) {
+    if (document.hidden) { await sleep(400); continue; }
+    try {
+      const r = await fetch('/frame?after=' + frameN, {headers: H, cache: 'no-store', signal: AbortSignal.timeout(15000)});
+      if (r.status === 403) { bridgeRestarted(); await sleep(1000); continue; }
+      if (r.status === 200) {
+        frameN = Number(r.headers.get('X-Frame-N'));
+        await drawFrame(await r.blob());
+        lastFrameAt = performance.now();
+        frameTimes.push(lastFrameAt);
+        while (frameTimes.length && lastFrameAt - frameTimes[0] > 2000) frameTimes.shift();
+      } else if (r.status !== 204) {
+        await sleep(1000);
+      }
+    } catch (e) {
+      await sleep(1000);
+    }
+  }
+}
+
+// ---- status: sharpness, light level, flash, stage of a read, chips ------------------------------------------
+function setChip(id, text, cls) {
+  const c = $(id);
+  c.lastElementChild.textContent = text;
+  c.classList.toggle('on', cls === 'on');
+  c.classList.toggle('warn', cls === 'warn');
+  c.classList.toggle('dim-light', cls === 'dim-light');
+}
+let readStartedAt = 0, wasLive = false;
+function readerShort(id) {
+  const m = /^gemma(\d+)n?:/i.exec(id || '');
+  return m ? 'Gemma' : 'Okuyucu';
+}
+function readerName(id) {
+  const m = /^gemma(\d+)n?:(e\d+b)/i.exec(id || '');
+  if (m) return 'Okuyucu: Gemma ' + m[1] + ' ' + m[2].toUpperCase();
+  return 'Okuyucu: ' + ({LocalReader: 'Tesseract', ServerReader: 'sunucu'}[id] || id || 'bekleniyor');
+}
+function canStop() {   // something Escape / Durdur would end, also while it is only being prepared
+  return !!(busy || voiceAudio || voiceLoading || seekerOn || liveOn || mic.mode === 'ptt' || mic.opening || (mic.sending && !mic.sending.hands));
+}
+function updateStopButton() {
+  keepFocus(() => { $('stop').hidden = !canStop(); });
+}
+// No camera: no frame ever came (after 2.5 s), or the live feed stopped for STALE_MS while no read pauses it.
+const CAM_TOOLS = ['read', 'who', 'tool-qr', 'tool-money', 'tool-color', 'tool-med'];
+const STALE_MS = 4000;
+let visibleAt = performance.now();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) visibleAt = performance.now(); });
+function camMissing() {
+  const now = performance.now();
+  if (!lastFrameAt) return now >= 2500;
+  if (document.hidden) return false;   // the video loop pauses in a hidden tab
+  const paused = bridgeStatus && (bridgeStatus.reading || bridgeStatus.stage);   // the board pauses it to shoot
+  return !paused && now - Math.max(lastFrameAt, visibleAt) > STALE_MS;
+}
+// A focused button that is disabled or hidden drops the focus to the top of the page: after every "Oku" a keyboard or
+// screen reader user would start again from the first link. It goes back where it was as soon as it can.
+let focusBack = null;
+function keepFocus(change) {
+  const el = document.activeElement;
+  change();
+  const gone = b => b.disabled || b.hidden;
+  if (el instanceof HTMLButtonElement && gone(el)) focusBack = el.id === 'stop' ? (focusBack || $('read')) : el;
+  const now = document.activeElement;
+  if (focusBack && now && now !== document.body && !gone(now)) focusBack = null;   // the user moved on
+  if (focusBack && !gone(focusBack)) { focusBack.focus(); focusBack = null; }
+}
+function refreshButtons() {
+  const waiting = busy || !!(bridgeStatus && (bridgeStatus.reading || bridgeStatus.stage === 'steadying'));
+  const nocam = camMissing();
+  keepFocus(() => {
+    for (const id of CAM_TOOLS) $(id).disabled = waiting || nocam;
+    $('ask').disabled = waiting;   // instant questions ("Saat kaç?") work even without camera
+    for (const b of $('quick-asks').querySelectorAll('button')) b.disabled = waiting;
+  });
+  return nocam;
+}
+function urgent(text) {   // screen reader, at once. The caption shows the same words and is live too: quiet meanwhile
+  const said = $('said');
+  said.setAttribute('aria-live', 'off');
+  $('urgent-live').textContent = '';
+  setTimeout(() => { $('urgent-live').textContent = text; }, 30);
+  setTimeout(() => said.setAttribute('aria-live', 'polite'), 400);
+}
+function sayNow(text, cue) {   // a short local notice: caption, screen reader, local voice
+  setCaption('caption', text);
+  urgent(text);
+  playTone(520, 420, 70, 0.07);
+  if (cue) playCueClip(cue);
+}
+function renderState() {
+  const st = $('state'), age = performance.now() - lastFrameAt;
+  const stage = bridgeStatus && (bridgeStatus.reading || bridgeStatus.stage === 'steadying') ? bridgeStatus.stage : null;
+  const fps = frameTimes.length > 1 ? (frameTimes.length - 1) / ((frameTimes[frameTimes.length - 1] - frameTimes[0]) / 1000) : 0;
+  st.className = 'state';
+  if (stage && !readStartedAt) readStartedAt = performance.now();
+  if (!stage) readStartedAt = 0;
+  const secs = readStartedAt ? Math.floor((performance.now() - readStartedAt) / 1000) : 0;
+  if (stage === 'steadying') {
+    st.textContent = 'Sabit tutun…';
+    st.classList.add('busy');
+  } else if (stage === 'capturing') {
+    st.textContent = 'Fotoğraf çekiliyor, görüntü bir an durur';
+    st.classList.add('busy');
+  } else if (stage === 'thinking') {
+    st.textContent = readerShort(bridgeStatus.reader) + ' bakıyor' + (secs >= 1 ? ', ' + secs + ' sn' : '');
+    st.classList.add('busy');
+  } else if (!lastFrameAt || age > 3000) {
+    st.textContent = lastFrameAt ? 'Görüntü gelmiyor: kablo takılı mı?' : 'Kamera bekleniyor';
+    st.classList.add('fault');
+  } else {
+    st.textContent = 'Canlı, ' + Math.round(fps) + ' kare/sn';
+  }
+  const liveNow = !!lastFrameAt && age <= 3000;
+  if (liveNow !== wasLive) {
+    wasLive = liveNow;
+    if (shownItem && shownItem.r.error && !$('answer').classList.contains('waiting')) {
+      show(shownItem, shownItem === recent[0]);
+      renderHistory(shownItem);
+    }
+  }
+  const nocam = refreshButtons();
+  $('nocam').hidden = !nocam;
+  st.hidden = nocam;
+  if (nocam) {
+    const unplugged = bridgeStatus && bridgeStatus.link && bridgeStatus.link.up === false;
+    $('nocam-title').textContent = unplugged ? 'Kablo bağlantısı koptu' : (lastFrameAt ? 'Görüntü kesildi' : 'Kamera görüntüsü yok');
+    $('nocam-todo').textContent = unplugged ? 'Kartı USB\'ye yeniden takın; köprü kendiliğinden bağlanır.'
+      : (lastFrameAt ? 'Kablo takılı mı? Görüntü gelince kendiliğinden devam eder.'
+                     : 'Kartı USB\'ye takın. Görüntü gelince kendiliğinden başlar.');
+  }
+}
+async function statusLoop() {
+  for (;;) {
+    try {
+      const r = await fetch('/status', {cache: 'no-store', signal: AbortSignal.timeout(8000)});   // a hung bridge is offline too
+      bridgeStatus = await r.json();
+      $('offline').classList.remove('show');
+      applyStatus(bridgeStatus);
+    } catch (e) {
+      bridgeStatus = null;
+      $('offline').classList.add('show');
+    }
+    await sleep(500);
+  }
+}
+let facesKnown = false, flashMode = 'auto', flashThermal = false;
+const FLASH_LABELS = {auto: 'Flaş: Oto', on: 'Flaş: Açık', off: 'Flaş: Kapalı'};
+function applyStatus(s) {
+  const rel = s.peak > 0 ? Math.min(1, s.sharp / s.peak) : 0;
+  $('sharp').style.width = Math.round(rel * 100) + '%';
+  $('viewfinder').dataset.focus = rel >= 0.8 && s.sharp >= 10 ? 'ready' : (rel >= 0.5 ? 'near' : 'far');
+  const reading = s.reading || s.stage === 'steadying';
+  const hint = reading ? '' : (s.hint || '');
+  $('hint').textContent = !s.auto && /^Okundu/.test(hint) ? '' : hint;
+  $('auto').checked = !!s.auto;
+  setChip('chip-reader', readerName(s.reader), 'on');
+  $('chip-web').hidden = !s.web_on;
+
+  // Ambient light badge
+  const lvl = s.light_level || 'unknown';
+  const lumaStr = typeof s.luma === 'number' ? ' (' + Math.round(s.luma) + ')' : '';
+  const lCls = lvl === 'dark' ? 'warn' : (lvl === 'dim' ? 'dim-light' : (lvl === 'unknown' ? '' : 'on'));
+  setChip('chip-light', 'Işık: ' + (LIGHT_LABELS[lvl] || 'bekleniyor') + lumaStr, lCls);
+
+  // Flash / night / beacon controls: only what the board announced in its "#CAP" line
+  flashMode = s.flash_mode || 'auto';
+  $('flash-btn').hidden = !s.flash_available;   // old firmware (no "#CAP flash=1"): no flash to set
+  $('flash-btn').firstChild.textContent = (FLASH_LABELS[flashMode] || 'Flaş: Oto') + ' ';
+  $('flash-btn').setAttribute('aria-pressed', flashMode === 'on' ? 'true' : 'false');
+  if (s.flash_thermal && !flashThermal) urgent('Flaş ısındı, kart ışığı kapattı.');
+  flashThermal = !!s.flash_thermal;
+  const caps = s.board_caps || {};
+  $('night-row').hidden = !caps.night;
+  $('beacon-row').hidden = !caps.beacon;
+  $('night').checked = !!s.night;
+  $('beacon').checked = !!s.beacon;
+
+  if (s.profile && s.profile !== currentProfile && DEFAULT_PROFILES[s.profile]) {
+    applyProfileUi(s.profile);
+  }
+  if (s.faces && !facesKnown) { facesKnown = true; $('chip-faces').hidden = false; $('who').hidden = false; loadPeople(); }
+  const capturing = s.reading && s.stage === 'capturing';
+  if (capturing && !$('flash').classList.contains('go') && !reduceMotion) {
+    $('flash').classList.add('go');
+  }
+  if (!s.reading) $('flash').classList.remove('go');
+  if (s.reading && s.stage === 'thinking' && !insetPending) {
+    insetPending = true;
+    loadLast($('inset-img')).then(ok => { if (ok && (busy || (bridgeStatus && bridgeStatus.reading))) $('inset').classList.add('show'); });
+  }
+  if (!s.reading) insetPending = false;
+  if (reading && !busy && !$('answer').classList.contains('waiting')) {
+    setCaption('caption waiting', 'Okunuyor…');
+  }
+  $('voice-row').hidden = !s.speech;
+  const stt = s.stt || null;
+  $('talk').hidden = !stt || stt.state === 'error';
+  $('talk').disabled = !stt || stt.state !== 'ready';
+  $('talk').title = stt && stt.state === 'starting' ? 'Konuşma tanıma yükleniyor…'
+                                                   : 'Sorunuzu söyleyin; susunca kendiliğinden gönderir (S)';
+  $('handsfree-row').hidden = !stt || stt.state !== 'ready';
+  if ((!stt || stt.state === 'error') && mic.mode) micStop();
+  const waiting = reading || busy;
+  $('why').classList.toggle('stale', waiting);
+  if (!voiceAudio) {
+    const can = !waiting && canSpeak(shownItem);
+    $('listen').hidden = !can;
+    $('listen-slow').hidden = !can;
+  }
+  if (s.last && s.last.id !== shownId && !busy) {
+    record(s.last, kindOf(s.last));
+  }
+  applySkydive(s);
+  renderState();
+  updateStopButton();
+}
+async function loadLast(img) {
+  try {
+    const r = await fetch('/last.jpg', {headers: H, cache: 'no-store'});
+    if (!r.ok) return false;
+    const url = URL.createObjectURL(await r.blob());
+    if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+    img.dataset.url = url;
+    img.src = url;
+    await img.decode();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ---- ChatGPT Skydive's features, local: live look, panel guide, the computer, answer speed, instructions -------
+// Only on a bridge that offers them (an older bridge has no s.live / s.settings: the buttons stay hidden).
+let settingsNow = null;
+function applySkydive(s) {
+  const lv = s.live || null;
+  $('tool-live').hidden = $('tool-panel').hidden = !(lv && lv.available);
+  $('tool-screen').hidden = !(s.desk && s.desk.on);
+  if (lv && lv.on && !liveLoopOn) { liveAfter = Math.max(liveAfter, lv.last_id || 0); setLiveUi(true, lv.mode); startLiveLoop(); }
+  else if (lv && !lv.on && liveOn && !liveLoopOn) setLiveUi(false);
+  if (s.settings) {
+    settingsNow = s.settings;
+    $('settings-bar').hidden = false;
+    $('speed-btn').textContent = 'Cevap hızı: ' + (s.settings.speed_label || 'Dikkatli');
+    $('speed-btn').setAttribute('aria-pressed', s.settings.speed === 'fast' ? 'true' : 'false');
+    $('instr-open').textContent = 'Talimatlar' + (s.settings.instructions.length ? ' (' + s.settings.instructions.length + ')' : '');
+    if ($('instr-dialog').open) renderInstructions(s.settings);
+  }
+  // conversation context and memory (§4.13), connectors (§4.14): a line of text, no controls (spoken commands do it)
+  if (s.memory) {
+    const names = {mail: 'e-posta', calendar: 'takvim', contacts: 'kişiler', weather: 'hava'};
+    const on = s.connectors ? Object.keys(names).filter(k => s.connectors[k] === true).map(k => names[k]) : [];
+    $('memory-info').textContent = 'Hafıza: ' + s.memory.items + ' bilgi' + (on.length ? ' · Bağlayıcılar: ' + on.join(', ') : '');
+    $('memory-info').hidden = false;
+  }
+  if ('pending' in s && !busy) showConfirm(s.pending ? s.pending.question : null);
+}
+function showConfirm(question) {
+  const on = !!question;
+  $('confirm-yes').hidden = $('confirm-no').hidden = !on;
+}
+function setLiveUi(on, mode) {
+  liveOn = on;
+  liveMode = on ? (mode || liveMode || 'look') : null;
+  $('tool-live').setAttribute('aria-pressed', on && liveMode === 'look' ? 'true' : 'false');
+  $('tool-panel').setAttribute('aria-pressed', on && liveMode === 'panel' ? 'true' : 'false');
+  $('tool-live').firstChild.textContent = (on && liveMode === 'look' ? 'Canlı bakışı kapat' : 'Canlı bak') + ' ';
+  updateStopButton();
+}
+function startLiveLoop() {
+  if (liveLoopOn) return;
+  liveLoopOn = true;
+  const gen = ++liveGen;   // a loop left over from before a stop never runs next to the new one
+  (async () => {
+    while (liveLoopOn && gen === liveGen) {
+      let j = null;
+      try {
+        const r = await fetch('/live?after=' + liveAfter, {headers: H, cache: 'no-store'});
+        if (r.ok) j = await r.json();
+      } catch (e) { j = null; }
+      if (!liveLoopOn || gen !== liveGen) break;   // stopped (Escape) while it waited: what it brought is not said
+      if (!j) { await sleep(1000); continue; }
+      for (const ev of j.events) { liveAfter = Math.max(liveAfter, ev.id); onLiveEvent(ev); }
+      if (!j.on && !j.events.length) { liveLoopOn = false; setLiveUi(false); }
+    }
+  })();
+}
+function onLiveEvent(ev) {
+  const item = {r: ev, kind: 'live', question: ev.answer_to || '', heard: '', at: new Date((ev.at || 0) * 1000 || Date.now())};
+  if (busy) {   // a read is being answered: its answer comes first; a warning or "Şimdi bas" is not lost
+    if (ev.urgent || ev.done) {
+      playTone(990, 1320, 140, 0.11, true);
+      urgent(ev.answer);
+      liveQueue = item;
+      if (ev.done) setLiveUi(false);
+    }
+    return;
+  }
+  setCaption(ev.done ? 'caption' : 'caption live', ev.answer, ev.answer_to || null, null);
+  void $('answer').offsetWidth;
+  $('answer').classList.add('arrived');
+  if (ev.urgent) {
+    playTone(990, 1320, 140, 0.11, true);
+    urgent(ev.answer);
+  }
+  if (ev.done) setLiveUi(false);
+  if (!canSpeak(item)) return;
+  // a live sentence never cuts an answer the user asked for; it waits (only the newest waits)
+  if ((voiceAudio || voiceLoading) && shownItem && shownItem.kind !== 'live' && !ev.urgent) { liveQueue = item; return; }
+  shownItem = item;
+  speak(item, false);
+}
+function playQueuedLive() {
+  const item = liveQueue;
+  liveQueue = null;
+  if (item && (liveOn || item.r.done) && !busy && canSpeak(item)) {
+    shownItem = item;
+    setCaption(item.r.done ? 'caption' : 'caption live', item.r.answer);
+    speak(item, false);
+  }
+}
+async function postJson(path, payload) {
+  const r = await fetch(path, {method: 'POST', headers: {...H, 'Content-Type': 'application/json'},
+                               body: payload ? JSON.stringify(payload) : undefined});   // no body where none is read
+  return [r, await r.json().catch(() => ({}))];
+}
+async function liveCommand(payload) {
+  ensureAudioCtx();
+  try {
+    const [r, j] = await postJson('/live', payload);
+    if (r.ok) record(j, payload.goal ? 'ask' : kindOf(j), payload.goal || '');
+    if (payload.mode === 'off') setLiveUi(false);
+  } catch (e) { sayNow('Köprüye ulaşılamadı.'); }
+}
+$('tool-live').addEventListener('click', () => {
+  if (liveOn && liveMode === 'look') { liveCommand({mode: 'off'}); return; }
+  if (camMissing()) { sayNow('Kamera görüntüsü yok.', 'nocam'); return; }
+  liveCommand({mode: 'look'});
+});
+$('tool-panel').addEventListener('click', () => {
+  if (liveOn && liveMode === 'panel') { liveCommand({mode: 'off'}); return; }
+  const goal = $('question').value.trim();
+  if (!goal) { sayNow('Önce soru kutusuna aranan düğmeyi yazın, örneğin 3 ya da Başlat.'); $('question').focus(); return; }
+  if (camMissing()) { sayNow('Kamera görüntüsü yok.', 'nocam'); return; }
+  $('question').value = '';
+  liveCommand({mode: 'panel', goal});
+});
+$('tool-screen').addEventListener('click', () => act('ask', 'Ekranda ne var?'));
+async function answerConfirm(answer) {
+  showConfirm(null);
+  try {
+    const [r, j] = await postJson('/confirm', {answer});
+    if (r.ok) record(j, 'ask', j.question || (answer === 'yes' ? 'Evet' : 'Hayır'));
+    else sayNow(j.error || 'Bekleyen bir soru yok.');
+  } catch (e) { sayNow('Köprüye ulaşılamadı.'); }
+}
+$('confirm-yes').addEventListener('click', () => answerConfirm('yes'));
+$('confirm-no').addEventListener('click', () => answerConfirm('no'));
+$('speed-btn').addEventListener('click', async () => {
+  const next = settingsNow && settingsNow.speed === 'fast' ? 'careful' : 'fast';
+  try {
+    const [r, j] = await postJson('/settings', {speed: next});
+    if (r.ok && j.settings) { settingsNow = j.settings; sayNow('Cevap hızı: ' + j.settings.speed_label + '.'); }
+  } catch (e) { sayNow('Köprüye ulaşılamadı.'); }
+});
+let instrShown = null;
+function renderInstructions(st) {
+  const key = JSON.stringify(st.instructions);
+  if (key === instrShown) return;   // rebuilding on every status took the focus off "Sil" twice a second
+  instrShown = key;
+  const ul = $('instr-list'), had = ul.contains(document.activeElement);
+  ul.textContent = '';
+  if (!st.instructions.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Kayıtlı talimat yok.';
+    ul.append(li);
+  }
+  st.instructions.forEach((text, i) => {
+    const li = document.createElement('li'), t = document.createElement('span'), del = document.createElement('button');
+    t.textContent = text;
+    del.className = 'btn quiet';
+    del.type = 'button';
+    del.textContent = 'Sil';
+    del.setAttribute('aria-label', 'Sil: ' + text);
+    del.addEventListener('click', () => instrChange({remove_instruction: i}, 'Silindi: ' + text));
+    li.append(t, del);
+    ul.append(li);
+  });
+  $('instr-add').disabled = st.instructions.length >= (st.max_instructions || 5);
+  if (had) (ul.querySelector('button') || $('instr-text')).focus();
+}
+async function instrChange(payload, done) {
+  try {
+    const [r, j] = await postJson('/settings', payload);
+    if (j.settings) { settingsNow = j.settings; renderInstructions(j.settings); }
+    $('instr-msg').textContent = r.ok ? done : (j.error || 'Kaydedilmedi.');
+    return r.ok;
+  } catch (e) { $('instr-msg').textContent = 'Köprüye ulaşılamadı.'; return false; }
+}
+$('instr-open').addEventListener('click', async () => {
+  try {
+    const r = await fetch('/settings', {headers: H, cache: 'no-store'});
+    if (r.ok) settingsNow = await r.json();
+  } catch (e) {}
+  if (settingsNow) renderInstructions(settingsNow);
+  $('instr-msg').textContent = '';
+  $('instr-dialog').showModal();
+});
+$('instr-close').addEventListener('click', () => $('instr-dialog').close());
+$('instr-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const text = $('instr-text').value.trim();
+  if (!text) { $('instr-text').focus(); return; }
+  if (await instrChange({add_instruction: text}, 'Kaydedildi.')) $('instr-text').value = '';
+});
+$('instr-clear').addEventListener('click', async () => {
+  if (confirm('Bütün talimatlar silinsin mi?')) await instrChange({clear_instructions: true}, 'Bütün talimatlar silindi.');
+});
+$('forget-btn').addEventListener('click', async () => {
+  if (!confirm('Son cevaplar, okunan kare ve ses önbelleği silinsin mi? Ayarlar ve talimatlar kalır.')) return;
+  try {
+    const [r, j] = await postJson('/forget');
+    if (r.ok) {
+      recent.length = 0;
+      shownItem = null;
+      renderHistory(null);
+      $('photo').classList.remove('show');
+      setCaption('caption empty', j.answer || 'Geçmiş silindi.');
+    }
+  } catch (e) { sayNow('Köprüye ulaşılamadı.'); }
+});
+
+// ---- actions & instant barge-in cancel ----------------------------------------------------------------------
+function setBusy(on, kind, heard) {
+  busy = on;
+  refreshButtons();
+  if (on) {
+    if (seekerOn) toggleSeeker(false);
+    stopVoice();
+    const label = {ask: 'Soruya bakılıyor…', who: 'Kim olduğuna bakılıyor…', qr: 'Karekod aranıyor…',
+                   money: 'Banknot inceleniyor…', color: 'Renge bakılıyor…'}[kind] || 'Okunuyor…';
+    setCaption('caption waiting', label, null, heard);
+    waitCoach.start(kind === 'ask' ? 'ask' : (kind === 'who' ? 'who' : 'read'));
+  } else {
+    waitCoach.stop();
+    $('inset').classList.remove('show');
+  }
+  updateStopButton();
+}
+async function stopEverything() {
+  const wasBusy = busy, wasSeeker = seekerOn, wasVoice = !!(voiceAudio || voiceLoading), wasLive = liveOn;
+  const wasMic = mic.mode === 'ptt' || !!mic.opening || !!(mic.sending && !mic.sending.hands);
+  mic.press++;
+  if (mic.sending) mic.sending.abort();
+  if (mic.mode === 'ptt') micEnd();
+  if (wasSeeker) toggleSeeker(false);
+  liveQueue = null;
+  liveLoopOn = false;
+  if (wasLive) setLiveUi(false);   // the bridge stops live look on /cancel
+  showConfirm(null);
+  stopVoice();
+  waitCoach.stop();
+  if (activeAbort) { activeAbort.abort(); activeAbort = null; }
+  const cancelled = fetch('/cancel', {method: 'POST', headers: H}).catch(() => {});   // also a lit board LED goes out
+  if (wasBusy) {
+    await cancelled;
+    setBusy(false);
+    setCaption('caption empty', 'Durduruldu.');
+    urgent('Durduruldu.');
+    playTone(580, 440, 75, 0.08);
+    playCueClip('cancelled');
+  } else if (wasSeeker || wasVoice || wasLive || wasMic) {
+    urgent('Durduruldu.');
+    playTone(580, 440, 60, 0.06);
+    if (wasLive) setCaption('caption empty', 'Canlı bakış kapatıldı.');
+    else if (wasMic) setCaption('caption empty', 'Dinleme durduruldu.');
+  }
+  updateStopButton();
+}
+async function act(kind, question, opts = {}) {
+  if (busy) return;
+  ensureAudioCtx();
+  setBusy(true, kind.startsWith('tool:') ? kind.slice(5) : kind, opts.heard);
+  const ctrl = new AbortController();
+  activeAbort = ctrl;
+  const path = kind === 'ask' ? '/ask' : (kind === 'who' ? '/who' : (kind.startsWith('tool:') ? '/tool' : '/read'));
+  const payload = kind === 'ask' ? {question} : (kind.startsWith('tool:') ? {tool: kind.slice(5)} : {});
+  if (opts.heard) payload.heard = opts.heard;   // a spoken request: the answer is spoken whatever the switch says
+  const outKind = kind.startsWith('tool:') ? 'tool' : kind;
+  try {
+    const r = await fetch(path, {method: 'POST', headers: {...H, 'Content-Type': 'application/json'},
+                                 body: JSON.stringify(payload), signal: ctrl.signal});
+    if (r.status === 403) bridgeRestarted();
+    const j = await r.json();
+    if (j.cancelled) {   // Durdur here, or the board's long press (#BTN STOP)
+      setBusy(false);
+      if ($('answer').classList.contains('waiting')) setCaption('caption empty', 'Durduruldu.');
+      return;
+    }
+    if (!r.ok && j.error) j.answer = '';
+    setBusy(false);
+    record(j, outKind, question, opts);
+  } catch (e) {
+    if (e.name === 'AbortError') { setBusy(false); return; }
+    setBusy(false);
+    record({error: 'Köprüye ulaşılamadı: ' + e.message, answer: ''}, outKind, question, opts);
+  } finally {
+    if (activeAbort === ctrl) activeAbort = null;
+  }
+}
+$('read').addEventListener('click', () => act('read'));
+$('who').addEventListener('click', () => act('who'));
+$('stop').addEventListener('click', () => stopEverything());
+$('tool-qr').addEventListener('click', () => act('tool:qr'));
+$('tool-money').addEventListener('click', () => act('tool:money'));
+$('tool-color').addEventListener('click', () => act('tool:color'));
+$('tool-med').addEventListener('click', () => act('ask', 'Son kullanma tarihi ve dozu ne?'));
+$('tool-seeker').addEventListener('click', () => toggleSeeker());
+$('tool-time').addEventListener('click', () => act('ask', 'Saat ve tarih'));
+async function setOnBridge(path, payload) {   // a switch: the bridge's answer is its new state
+  try {
+    const [r, j] = await postJson(path, payload);
+    if (r.status === 403) { bridgeRestarted(); return; }
+    if (r.ok) { bridgeStatus = j; applyStatus(j); }
+  } catch (e) { sayNow('Köprüye ulaşılamadı.'); }
+}
+$('flash-btn').addEventListener('click', () => {
+  const next = flashMode === 'auto' ? 'on' : (flashMode === 'on' ? 'off' : 'auto');
+  setOnBridge('/flash', {mode: next});
+});
+$('night').addEventListener('change', () => setOnBridge('/flash', {night: $('night').checked}));
+$('beacon').addEventListener('change', () => setOnBridge('/flash', {beacon: $('beacon').checked}));
+$('askform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const q = $('question').value.trim();
+  if (!q) { $('question').focus(); return; }
+  act('ask', q);
+});
+$('auto').addEventListener('change', () => setOnBridge('/auto?on=' + ($('auto').checked ? 1 : 0)));
+$('help-open').addEventListener('click', () => $('help-dialog').showModal());
+$('help-close').addEventListener('click', () => $('help-dialog').close());
+
+// Keys that need the camera; with no camera they say so instead of starting a read that cannot work.
+const CAM_KEYS = {' ': 'read', k: 'who', q: 'tool-qr', p: 'tool-money', r: 'tool-color', m: 'tool-med'};
+document.addEventListener('keydown', ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;   // Ctrl+F find, Ctrl+R reload: the browser's
+  const t = ev.target;
+  const dialogOpen = !!document.querySelector('dialog[open]');   // any dialog: its buttons must not start a read behind it
+  const typing = t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || !!(t && t.isContentEditable) ||
+    (t instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color'].includes(t.type));
+  if (ev.key === 'Escape') {
+    if (canStop()) {   // stop at once, even from the question box or over a dialog
+      if (typing) t.blur();
+      stopEverything();
+    } else if (typing && !dialogOpen) {
+      t.blur();
+    }
+    return;   // an open dialog closes itself
+  }
+  if (typing || dialogOpen) return;
+  const onControl = t instanceof HTMLButtonElement || t instanceof HTMLInputElement || t instanceof HTMLElement && t.tagName === 'SUMMARY';
+  if ((ev.key === ' ' || ev.key === 'Enter') && onControl) return;   // Space/Enter press the focused button or switch
+  const k = ev.key.toLowerCase();
+  const camId = CAM_KEYS[k];
+  if (camId) {
+    if (k === ' ') ev.preventDefault();   // no page scroll
+    if (camId === 'who' && $('who').hidden) return;
+    if (camMissing()) { sayNow('Kamera görüntüsü yok.', 'nocam'); return; }
+    if (!$(camId).disabled) $(camId).click();
+    return;
+  }
+  if (ev.key === '/') { ev.preventDefault(); $('question').focus(); }
+  else if (ev.key === '?') { $('help-dialog').showModal(); }
+  else if (k === 'd' && !$('listen').hidden) $('listen').click();
+  else if (k === 'y' && !$('listen-slow').hidden) $('listen-slow').click();
+  else if (k === 'i' || k === 'ı') toggleSeeker();
+  else if (k === 't') { if (!busy) act('ask', 'Saat ve tarih'); }
+  else if (k === 's') { if (!$('talk').hidden) talkPress(); }
+  else if (k === 'f') { if ($('flash-btn').hidden) sayNow('Bu kartta flaş yok.', 'noflash'); else $('flash-btn').click(); }
+  else if (k === 'l') { if (!$('tool-live').hidden) $('tool-live').click(); }
+  else if (k === 'g') { if (!$('tool-panel').hidden) $('tool-panel').click(); }
+  else if (k === 'b') { if (!$('tool-screen').hidden) $('tool-screen').click(); }
+  else if (k === 'e') { if (!$('confirm-yes').hidden) $('confirm-yes').click(); }
+  else if (k === 'h') { if (!$('confirm-no').hidden) $('confirm-no').click(); }
+});
+
+// ---- Speech: laptop microphone -> local Whisper (stt_turkish.py) -> the request's own photo -> spoken answer -----
+// Speech is detected here, on 20 ms frames: the level against a noise floor that follows the room while nobody
+// speaks. A sentence starts after 5 loud frames in 8 (with 0,4 s before it, so the first syllable is kept) and ends
+// after 0,8 s of quiet or 10 s. Only that sentence goes to the bridge, as a WAV; nothing is stored. Konuş (S) listens
+// for one request; "Eller serbest" listens all the time, but the bridge acts only on what follows a spoken
+// "Rehber" (and, for 8 s after an answer, on any sentence: "Tekrar et", "Peki dozu ne?"). While the page itself is
+// speaking or beeping the microphone is deaf, so the answer is never heard as a new request.
+// Hands-free, a short first word and then a pause is nearly always the wake word with the request still to come
+// ("Rehber … saat kaç?"): it waits wakeHangMs, not hangMs, for the rest, so both go to Whisper as one sentence.
+// Whisper often writes a lone "Rehber" as another word: 8/16 woke alone, 63-68/96 with its request 0,5-1,5 s after
+// it (16 Dec 2026, eval_stt_turkish.py wake-pause, 4 synthetic voices x 4 rooms; the user's 8 tries that day were all
+// ignored). In the browser, "Rehber … 1,2 s … request": 8/12 before (two trips each), 10/12 after (one sentence).
+// The first 0,4 s after the microphone opens only measure the room (calib): the floor starts there, not at a guess.
+// A room that is louder than noisyDbfs is not a room but an over-amplified microphone (11 Dec 2026, this laptop:
+// ALSA capture +30 dB and "Internal Mic Boost" +30 dB, the quiet room at -9 dBFS, clipping): no speech can be told
+// apart from it, so the page says so instead of listening forever.
+const VAD = {frameMs: 20, startDb: 12, keepDb: 7, minDbfs: -52, startFrames: 5, startWindow: 8, prerollMs: 400,
+             hangMs: 800, minSpeechMs: 300, maxMs: 10000, pttWaitMs: 7000, followMs: 8000, deafAfterMs: 350,
+             calibFrames: 20, noisyDbfs: -30, wakeWordMs: 900, wakeHangMs: 1800,
+             hearMs: 25000};   // hearMs: longer than the bridge's own 20 s limit for the recogniser
+function audioPlaying() {
+  return !!voiceAudio || !!(cueAudio && !cueAudio.paused && !cueAudio.ended) || performance.now() < toneUntil;
+}
+function micShow() {
+  const on = mic.mode === 'ptt';
+  $('talk').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('talk').firstChild.textContent = on ? 'Dinliyor ' : 'Konuş ';
+  if (!mic.mode) { $('talk').style.setProperty('--lvl', 0); micNote(''); }
+  updateStopButton();
+}
+// Microphone -> 16 kHz (Whisper's own rate) in 20 ms frames. The sound card runs at 48 or 44,1 kHz; taking every third
+// sample would fold everything above 8 kHz back into the speech, so a low-pass comes first: Kaiser-windowed sinc, flat
+// to 6,5 kHz, -65 dB from 8,3 kHz on (bridge_page_test.py). Self-contained on purpose: the audio thread gets this
+// class as source text, the ScriptProcessor fallback uses it here.
+class MicFrames {
+  constructor(rate, emit) {
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a), g = gcd(rate, 16000);
+    this.emit = emit;
+    this.rate = Math.min(rate, 16000);
+    this.frame = new Float32Array(Math.round(this.rate / 50));
+    this.n = 0;
+    this.fir = null;
+    if (rate <= 16000) return;   // a slower card is sent as it is: the bridge takes any rate
+    this.up = 16000 / g; this.down = rate / g;   // 48000: 1/3, 44100: 160/441; one filter per output phase
+    this.phase = 0; this.at = 0;
+    const half = Math.ceil(rate / 800), fc = 7400 / rate, beta = 6;   // 1,25 ms to each side
+    const i0 = x => { let t = 1, sum = 1; for (let k = 1; k < 30; k++) { t *= (x / (2 * k)) ** 2; sum += t; } return sum; };
+    this.taps = 2 * half;
+    this.fir = [];
+    for (let p = 0; p < this.up; p++) {
+      const h = new Float32Array(this.taps);
+      let sum = 0;
+      for (let k = 0; k < this.taps; k++) {
+        const t = k - (half - 1) - p / this.up, u = t / half;
+        h[k] = (t === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * t) / (Math.PI * t)) * i0(beta * Math.sqrt(Math.max(0, 1 - u * u)));
+        sum += h[k];
+      }
+      this.fir.push(h.map(v => v / sum));
+    }
+    this.buf = new Float32Array(this.taps + 4096);
+    this.len = half - 1;   // zeros before the first sample: no delay between input and output
+  }
+  out(v) {
+    this.frame[this.n++] = v;
+    if (this.n < this.frame.length) return;
+    const f = this.frame;
+    this.frame = new Float32Array(f.length);
+    this.n = 0;
+    this.emit(f);
+  }
+  push(x) {
+    if (!this.fir) { for (let i = 0; i < x.length; i++) this.out(x[i]); return; }
+    for (let from = 0; from < x.length; from += 4096) {
+      const part = x.subarray(from, from + 4096);
+      this.buf.set(part, this.len);
+      this.len += part.length;
+      while (this.at + this.taps <= this.len) {
+        const h = this.fir[this.phase];
+        let v = 0;
+        for (let k = 0; k < this.taps; k++) v += h[k] * this.buf[this.at + k];
+        this.out(v);
+        this.phase += this.down;
+        while (this.phase >= this.up) { this.phase -= this.up; this.at++; }
+      }
+      this.buf.copyWithin(0, this.at, this.len);
+      this.len -= this.at;
+      this.at = 0;
+    }
+  }
+}
+const MIC_WORKLET = `${MicFrames}
+registerProcessor('rehber-mic', class extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.on = true;
+    this.zero = new Float32Array(128);
+    this.frames = new MicFrames(sampleRate, f => this.port.postMessage(f, [f.buffer]));
+    this.port.onmessage = () => { this.on = false; };   // micStop: without this the browser keeps it running for good
+  }
+  process(inputs) {
+    this.frames.push(inputs[0].length ? inputs[0][0] : this.zero);
+    return this.on;
+  }
+});`;
+let micWorklet = null;
+function loadMicWorklet(ctx) {   // once per page; a failure (no AudioWorklet, a CSP without blob:) leaves the fallback
+  if (!micWorklet) {
+    const url = URL.createObjectURL(new Blob([MIC_WORKLET], {type: 'text/javascript'}));
+    micWorklet = Promise.race([
+      ctx.audioWorklet ? ctx.audioWorklet.addModule(url).then(() => true) : Promise.reject(new Error('AudioWorklet yok')),
+      sleep(3000).then(() => { throw new Error('AudioWorklet açılmadı'); }),
+    ]).catch(() => false).finally(() => URL.revokeObjectURL(url));
+  }
+  return micWorklet;
+}
+function micOpen(stream) {   // one at a time: a second press while the permission box is up must not open a second microphone
+  if (mic.stream) return Promise.resolve(true);
+  if (!mic.opening) mic.opening = micOpenOnce(stream).finally(() => { mic.opening = null; });
+  return mic.opening;
+}
+async function micOpenOnce(stream) {
+  const ctx = ensureAudioCtx();
+  try {
+    if (!ctx) throw new Error('Web Audio yok');
+    const worklet = loadMicWorklet(ctx);
+    if (!stream) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('getUserMedia yok');
+      stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true,
+                                                                  noiseSuppression: true, autoGainControl: true}});
+    }
+    mic.src = ctx.createMediaStreamSource(stream);
+    if (await worklet) {
+      mic.node = new AudioWorkletNode(ctx, 'rehber-mic', {numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1,
+                                                          channelCountMode: 'explicit'});
+      mic.node.port.onmessage = ev => micFeed(ev.data);
+      mic.via = 'worklet';
+    } else {   // deprecated, and 2048 samples at a time, but every browser still has it
+      const frames = new MicFrames(ctx.sampleRate, micFeed);
+      mic.node = ctx.createScriptProcessor(2048, 1, 1);
+      mic.node.onaudioprocess = ev => frames.push(ev.inputBuffer.getChannelData(0));
+      mic.via = 'script';
+    }
+    mic.rate = Math.min(ctx.sampleRate, 16000);
+    mic.src.connect(mic.node);
+    mic.node.connect(ctx.destination);   // its output stays silent: nothing of the microphone is played
+  } catch (e) {
+    if (stream) for (const t of stream.getTracks()) t.stop();
+    mic.src = mic.node = null;
+    const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    sayNow(denied ? 'Mikrofon izni verilmedi. Adres çubuğundaki kilitten izin verin.' : 'Mikrofon açılamadı.', 'nomic');
+    return false;
+  }
+  mic.stream = stream;
+  for (const t of stream.getAudioTracks()) t.onended = () => { if (mic.stream === stream) micLost(); };
+  mic.pre = []; mic.hist = []; mic.inSpeech = false; mic.calib = []; mic.silentTicks = 0;
+  return true;
+}
+function micLost() {   // unplugged, or the sound server stopped giving audio: without this the page "listens" for ever
+  micStop();
+  sayNow('Mikrofondan ses gelmiyor. Bağlantısını denetleyip yeniden açın.', 'nomic');
+}
+function micWatch() {   // every 250 ms (renderState): 3 s of listening without a single frame
+  if (!mic.stream || !mic.mode) { mic.silentTicks = 0; return; }
+  if (++mic.silentTicks === 4) ensureAudioCtx();   // a suspended context: try to wake it first
+  if (mic.silentTicks >= 12) micLost();
+}
+function micNote(text, bad) {   // a quiet line under the switches: what the microphone did last (not read aloud)
+  const n = $('mic-note');
+  n.hidden = !text;
+  n.textContent = text || '';
+  n.classList.toggle('bad', !!bad);
+}
+function micTooNoisy(db) {
+  const todo = 'Sessiz odada bile ses düzeyi ' + Math.round(db) + ' dB: mikrofon kazancı çok yüksek, konuşma ' +
+    'uğultudan ayrılamıyor. Bilgisayarın ses ayarlarında giriş (mikrofon) düzeyini düşürün, sonra yeniden deneyin.';
+  micStop();
+  setCaption('caption fault', 'Mikrofon çok gürültülü.');
+  const t = document.createElement('span');
+  t.className = 'todo';
+  t.textContent = todo;
+  $('said').append(t);
+  micNote('Mikrofon çok gürültülü (' + Math.round(db) + ' dB).', true);
+  playTone(440, 300, 220, 0.09, true);
+  playCueClip('noisymic');
+}
+function micStop() {   // closes the microphone (the browser's recording light goes out)
+  if (mic.node) {
+    if (mic.node.port) { mic.node.port.onmessage = null; mic.node.port.postMessage('stop'); }
+    mic.node.onaudioprocess = null;
+    mic.node.disconnect();
+  }
+  if (mic.src) mic.src.disconnect();
+  if (mic.stream) for (const t of mic.stream.getTracks()) t.stop();
+  Object.assign(mic, {stream: null, src: null, node: null, mode: null, pre: [], hist: [], frames: [],
+                      inSpeech: false, calib: null});
+  $('handsfree').checked = false;
+  micShow();
+}
+function micEnd() {   // push-to-talk is over: back to hands-free if it is on, else the microphone closes
+  mic.inSpeech = false; mic.frames = [];
+  if ($('handsfree').checked && mic.stream) { mic.mode = 'hands'; micShow(); }
+  else micStop();
+}
+async function talkPress() {
+  if (mic.mode === 'ptt') { micEnd(); setCaption('caption empty', 'Dinleme kapandı.'); return; }
+  if (busy || mic.opening || $('talk').disabled) return;
+  if (mic.sending) mic.sending.abort();   // a new question replaces the one still being understood
+  stopVoice();
+  const press = ++mic.press;   // Escape while the permission box is still open takes this press back
+  if (!await micOpen()) return;
+  if (press !== mic.press) { if (!mic.mode) micStop(); return; }
+  mic.mode = 'ptt';
+  mic.armedAt = performance.now();
+  mic.inSpeech = false; mic.hist = []; mic.frames = [];
+  playTone(660, 990, 90, 0.09, true);   // "I am listening"
+  setCaption('caption waiting', 'Dinliyorum… Sorunuzu söyleyin.');
+  micShow();
+}
+$('talk').addEventListener('click', () => talkPress());
+$('handsfree').addEventListener('change', async () => {
+  if ($('handsfree').checked) {
+    if (!await micOpen()) { $('handsfree').checked = false; return; }
+    if (!$('handsfree').checked) { if (!mic.mode) micStop(); return; }   // switched off again while it opened
+    if (mic.mode !== 'ptt') mic.mode = 'hands';
+    playTone(660, 990, 90, 0.09, true);
+    sayNow('Eller serbest: "Rehber" deyip sorun.');
+  } else if (mic.mode !== 'ptt') {
+    micStop();
+  }
+  micShow();
+});
+function micAfterAnswer() {   // the spoken answer is over: a follow-up needs no "Rehber" for a while
+  mic.deafUntil = performance.now() + VAD.deafAfterMs;
+  if (mic.mode === 'hands') mic.followUntil = performance.now() + VAD.followMs;
+}
+function micFeed(f) {   // one 20 ms frame at mic.rate
+  mic.silentTicks = 0;
+  if (mic.mode) vadFrame(f, mic.rate);
+}
+function vadFrame(f, rate) {
+  let e = 0;
+  for (let i = 0; i < f.length; i++) e += f[i] * f[i];
+  const db = 10 * Math.log10(e / f.length + 1e-12), now = performance.now();
+  if (now - mic.levelAt > 60) {
+    mic.levelAt = now;
+    $('talk').style.setProperty('--lvl', Math.max(0, Math.min(100, Math.round((db + 60) * 2))));
+  }
+  const deaf = audioPlaying() || now < mic.deafUntil || mic.sending || (busy && mic.mode === 'ptt');
+  if (mic.calib) {   // the first 0,4 s: the room's own level (30th percentile, so a word said at once does not count)
+    if (!deaf) mic.calib.push(db);
+    mic.pre.push(f);
+    while (mic.pre.length > VAD.prerollMs / VAD.frameMs) mic.pre.shift();
+    if (mic.calib.length < VAD.calibFrames) return;
+    const sorted = mic.calib.slice().sort((a, b) => a - b);
+    mic.floor = Math.max(-90, sorted[Math.floor(sorted.length * 0.3)]);
+    mic.calib = null;
+    if (mic.floor > VAD.noisyDbfs) { micTooNoisy(mic.floor); return; }
+    micNote(mic.mode === 'hands' ? 'Eller serbest: dinliyor.' : '');
+    return;
+  }
+  if (!mic.inSpeech) {
+    if (!deaf) mic.floor += (db - mic.floor) * (db < mic.floor ? 0.2 : 0.01);   // fast down, slow up
+    mic.floor = Math.max(-90, Math.min(-3, mic.floor));
+    if (mic.floor > VAD.noisyDbfs + 6) { micTooNoisy(mic.floor); return; }   // the room got loud and stayed
+    mic.pre.push(f);
+    while (mic.pre.length > VAD.prerollMs / VAD.frameMs) mic.pre.shift();
+    mic.hist.push(!deaf && db > Math.max(mic.floor + VAD.startDb, VAD.minDbfs));
+    if (mic.hist.length > VAD.startWindow) mic.hist.shift();
+    if (mic.hist.filter(Boolean).length >= VAD.startFrames) {
+      Object.assign(mic, {inSpeech: true, frames: mic.pre.slice(), voiced: VAD.startFrames, quiet: 0, hist: [],
+                          joined: false});
+    } else if (mic.mode === 'ptt' && now - mic.armedAt > VAD.pttWaitMs) {
+      micEnd();
+      setCaption('caption empty', 'Ses duyulmadı. Konuş\'a basıp yeniden deneyin.');
+      playTone(520, 380, 90, 0.08, true);
+    }
+    return;
+  }
+  if (deaf && mic.mode === 'hands') { mic.inSpeech = false; mic.frames = []; return; }   // our own voice began
+  mic.frames.push(f);
+  if (db > Math.max(mic.floor + VAD.keepDb, VAD.minDbfs - 6)) {
+    if (mic.quiet * VAD.frameMs >= VAD.hangMs) mic.joined = true;   // the request after the wake word's pause
+    mic.quiet = 0;
+    if (db > mic.floor + VAD.startDb) mic.voiced++;
+  } else {
+    mic.quiet++;
+  }
+  // a lone short word in hands-free mode waits longer for its request; once that came, the usual pause ends it.
+  // "Short" counts only the clearly loud frames (voiced), so a noise blip in the pause does not end the wait early.
+  const lone = mic.mode === 'hands' && !mic.joined && mic.voiced * VAD.frameMs < VAD.wakeWordMs;
+  if (mic.quiet * VAD.frameMs >= (lone ? VAD.wakeHangMs : VAD.hangMs) || mic.frames.length * VAD.frameMs >= VAD.maxMs) {
+    const frames = mic.frames, enough = mic.voiced * VAD.frameMs >= VAD.minSpeechMs;
+    Object.assign(mic, {inSpeech: false, frames: [], pre: [], quiet: 0});
+    if (enough) sendUtterance(encodeWav(frames, rate));
+  }
+}
+function encodeWav(frames, rate) {   // 16-bit PCM mono
+  let n = 0;
+  for (const f of frames) n += f.length;
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, 'data'); v.setUint32(40, n * 2, true);
+  let o = 44;
+  for (const f of frames) for (let i = 0; i < f.length; i++, o += 2) v.setInt16(o, Math.max(-1, Math.min(1, f[i])) * 0x7fff, true);
+  return new Blob([buf], {type: 'audio/wav'});
+}
+async function sendUtterance(wav) {
+  const hands = mic.mode === 'hands';
+  const wake = hands && performance.now() > mic.followUntil;
+  if (!hands) {
+    micEnd();
+    playTone(880, 660, 70, 0.08, true);   // "got it"
+    setCaption('caption waiting', 'Anlıyorum…');
+  }
+  const ctrl = Object.assign(new AbortController(), {hands});
+  let late = false;
+  const timer = setTimeout(() => { late = true; ctrl.abort(); }, VAD.hearMs);   // the microphone is deaf until it answers
+  mic.sending = ctrl;
+  updateStopButton();
+  let h;
+  try {
+    const r = await fetch('/hear' + (wake ? '?wake=1' : ''), {method: 'POST', headers: {...H, 'Content-Type': 'audio/wav'},
+                                                              body: wav, signal: ctrl.signal});
+    if (r.status === 403) { bridgeRestarted(); return; }
+    h = await r.json();
+    if (!h.action) h = {...h, action: 'error'};   // refused before it was understood (too long, not a WAV)
+  } catch (e) {
+    if (ctrl.signal.aborted && !late) return;     // Escape, or a newer question
+    h = {ok: false, action: 'error', error: late ? 'Konuşma tanıma zamanında cevap vermedi.' : 'Köprüye ulaşılamadı: ' + e.message};
+  } finally {
+    clearTimeout(timer);
+    if (mic.sending === ctrl) mic.sending = null;
+    updateStopButton();
+  }
+  heardDispatch(h, hands);
+}
+function heardDispatch(h, hands) {
+  const a = h.action;
+  if (a === 'ignore') {   // hands-free: someone else talking, or a noise; the words are not shown (nor sent back)
+    micNote('Son söz yok sayıldı: "Rehber" duyulmadı. ' + new Date().toLocaleTimeString('tr-TR'));
+    return;
+  }
+  micNote(mic.mode === 'hands' ? 'Eller serbest: dinliyor.' : '');
+  if (a === 'stop') { stopEverything(); return; }
+  if (busy) return;             // one request at a time; "Rehber, dur" above still stops it
+  if (a === 'off' || a === 'error') {
+    micNote('Konuşma tanıma: ' + (h.error || 'hata'), true);
+    setCaption('caption fault', 'Konuşma tanınamadı.', null, null);
+    const t = document.createElement('span');
+    t.className = 'todo';
+    t.textContent = h.error || 'Köprü konuşma tanımayı açamadı.';
+    $('said').append(t);
+    if (!hands) playTone(440, 300, 220, 0.09, true);   // hands-free it would beep at everything said in the room
+    return;
+  }
+  if (a === 'unclear') {
+    setCaption('caption', 'Anlayamadım. Yeniden söyler misiniz?');
+    playCueClip('unclear');
+    micAfterAnswer();
+    return;
+  }
+  if (a === 'wake') {   // just "Rehber": listen for the request without the name
+    mic.followUntil = performance.now() + VAD.followMs;
+    setCaption('caption waiting', 'Dinliyorum…');
+    playTone(660, 990, 90, 0.09, true);
+    setTimeout(() => {   // nothing came: do not leave "Dinliyorum…" up
+      if (!busy && $('said').textContent === 'Dinliyorum…') setCaption('caption empty', 'Eller serbest: "Rehber" deyip sorun.');
+    }, VAD.followMs + 200);
+    return;
+  }
+  if (a !== 'ask' && camMissing()) { sayNow('Kamera görüntüsü yok.', 'nocam'); return; }
+  const opts = {heard: h.heard || h.question, stt_ms: h.stt_ms};
+  if (a === 'read') act('read', null, opts);
+  else if (a === 'who') act('who', null, opts);
+  else if (a === 'tool') act('tool:' + h.tool, null, opts);
+  else act('ask', h.question || h.heard, opts);
+}
+
+// ---- showing a result -------------------------------------------------------------------------------------------
+function plainError(e) {
+  if (/okuyucu cevap vermedi/.test(e)) return ['Okuyucu zamanında cevap vermedi.', 'Ollama çalışıyor mu, dizüstü prize takılı mı? Sonra tekrar deneyin.'];
+  if (/zaman aşımı/.test(e)) {
+    const live = lastFrameAt && performance.now() - lastFrameAt < 3000;
+    return live ? ['Okuma fotoğrafı gelmedi.', 'Canlı görüntü geliyor; tekrar Oku\'ya basın. Yine olursa kartı USB\'den çıkarıp takın.']
+                : ['Kamera fotoğrafı göndermedi.', 'Kablo takılı mı, kartın ışığı yanıyor mu? Sonra tekrar Oku\'ya basın.'];
+  }
+  if (/bozuk kare/.test(e)) return ['Fotoğraf kabloda bozuldu.', 'Tekrar deneyin. Sık olursa USB kablosunu değiştirin.'];
+  if (/kareyi alamadı/.test(e)) return ['Kamera fotoğraf çekemedi.', 'Kartı USB\'den çıkarıp yeniden takın.'];
+  if (/^kablo/.test(e)) return ['Karta komut gönderilemedi.', 'USB kablosu çıkmış olabilir. Takıp tekrar deneyin.'];
+  if (/okuyucu hata verdi/.test(e)) return ['Okuyucu hata verdi.', 'Tekrar deneyin. Yine olursa köprüyü yeniden başlatın.'];
+  if (/Köprüye ulaşılamadı/.test(e)) return ['Köprüye ulaşılamadı.', 'Terminalde köprü çalışıyor mu? Sayfa kendiliğinden yeniden bağlanır.'];
+  if (/Soru boş|200 harf/.test(e)) return ['Soru boş ya da çok uzun.', '200 harften kısa bir soru yazın.'];
+  return ['Okuma olmadı.', e];
+}
+function setCaption(cls, text, question, heard) {
+  $('answer').className = cls;
+  if (/waiting/.test(cls)) { $('listen').hidden = true; $('listen-slow').hidden = true; }
+  const said = $('said');
+  said.textContent = '';
+  if (question || heard) {
+    const q = document.createElement('span');
+    q.className = heard ? 'asked heard' : 'asked';
+    q.textContent = heard ? 'Duyulan: ' + heard : 'Soru: ' + question;
+    said.append(q);
+  }
+  said.append(text);
+}
+function record(r, kind, question, opts = {}) {
+  shownId = r.id ?? shownId;
+  if (opts.stt_ms && r.stt_ms === undefined) r.stt_ms = opts.stt_ms;
+  const item = {r, kind: r.error ? 'fault' : kind, question: question || r.question || '', heard: opts.heard || r.heard || '',
+                at: r.at ? new Date(r.at * 1000) : new Date()};
+  recent.unshift(item);
+  recent.length = Math.min(recent.length, 15);
+  show(item, true);
+  void $('answer').offsetWidth;
+  $('answer').classList.add('arrived');
+  renderHistory(item);
+  showConfirm(r.confirm ? r.confirm.question : null);
+  if (r.live && r.live.on) {   // live look / the panel guide started: its sentences come after this answer
+    liveAfter = Math.max(liveAfter, r.id || 0);
+    setLiveUi(true, r.live.mode);
+    startLiveLoop();
+  }
+  if (($('voice').checked || item.heard || r.confirm || r.kind === 'live') && canSpeak(item)) speak(item, !!r.slow);
+  else if (item.heard) {   // a spoken request that failed: say so with a sound, the caption says what to do
+    if (r.error) playTone(440, 300, 220, 0.09, true);
+    if (!r.confirm) micAfterAnswer();
+  }
+}
+let shownItem = null;
+function show(item, latest) {
+  const {r} = item;
+  shownItem = item;
+  stopVoice();
+  if (r.error) {
+    const [title, todo] = plainError(r.error);
+    setCaption('caption fault', title, item.question, item.heard);
+    const t = document.createElement('span');
+    t.className = 'todo';
+    t.textContent = todo;
+    $('said').append(t);
+  } else {
+    const said = r.answer || 'Cevap boş geldi.';
+    setCaption(said.length > 120 ? 'caption long' : 'caption', said, item.question, item.heard);
+  }
+  const can = canSpeak(item);
+  $('listen').hidden = !can;
+  $('listen-slow').hidden = !can;
+  renderFacts(r);
+  const photo = $('photo'), withPhoto = latest && item.kind !== 'who' && !r.instant && !r.error;
+  photo.classList.remove('show');
+  if (withPhoto) loadLast(photo).then(ok => photo.classList.toggle('show', ok));
+}
+// ---- the wrist voice: local Piper WAV (normal & slow repeat, volume-capped for Child profile) ----------------
+function canSpeak(item) {
+  return !!(bridgeStatus && bridgeStatus.speech && item && item.r.id != null && item.r.answer && !item.r.error);
+}
+function stopVoice() {
+  if (voiceLoading) { voiceLoading.abort(); voiceLoading = null; }
+  if (voiceAudio) {
+    const a = voiceAudio;
+    voiceAudio = null;
+    a.sentences.abort();   // those still on their way
+    a.pause();
+    URL.revokeObjectURL(a.src);
+    a.remove();
+  }
+  $('answer').classList.remove('speaking');
+  $('listen').firstChild.textContent = 'Dinle ';
+  $('listen-slow').firstChild.textContent = 'Yavaş ';
+  updateStopButton();
+}
+async function speak(item, slow = false) {
+  stopVoice();
+  const btn = slow ? $('listen-slow') : $('listen');
+  btn.firstChild.textContent = 'Hazırlanıyor ';
+  const ctrl = Object.assign(new AbortController(), {slow});   // Escape, or a second press, while the sound is made: nothing starts later
+  voiceLoading = ctrl;
+  updateStopButton();
+  // Sentence by sentence (GET /speech?part=n): the first one plays while the bridge is still making the others, and each
+  // is asked for while the one before it plays. null: there is no other sentence.
+  const load = async n => {
+    const r = await fetch('/speech?id=' + item.r.id + '&part=' + n + (slow ? '&slow=1' : ''), {headers: H, cache: 'no-store', signal: ctrl.signal});
+    if (r.status === 204) return null;
+    if (!r.ok) throw new Error('speech ' + r.status);
+    return {blob: await r.blob(), next: r.headers.get('X-Speech-More') === '1' ? n + 1 : 0};
+  };
+  const ahead = part => { const p = part.next ? load(part.next) : Promise.resolve(null); p.catch(() => {}); return p; };
+  let audio = null;
+  try {
+    const first = await load(0);
+    if (voiceLoading !== ctrl) return;
+    if (!first || shownItem !== item) { stopVoice(); return; }
+    // In the page, not a loose new Audio(): Firefox 153.9 pauses and restarts a loose one, play() rejects, and the
+    // catch below silenced every answer after the first (20 Dec 2026).
+    audio = document.createElement('audio');
+    audio.hidden = true;
+    audio.src = URL.createObjectURL(first.blob);
+    audio.sentences = ctrl;
+    audio.volume = profileCfg().max_volume || 1.0;
+    document.body.append(audio);
+    voiceLoading = null;
+    voiceAudio = audio;
+    const over = () => {
+      if (voiceAudio !== audio) return;
+      stopVoice();
+      // a "… yapılsın mı?" question opens no follow window: hands-free, only "Rehber, evet" (not anyone's "evet") confirms
+      if (item.heard && !item.r.confirm) micAfterAnswer();
+      playQueuedLive();
+    };
+    let coming = ahead(first), between = false;
+    audio.addEventListener('ended', async () => {
+      between = true;
+      let broken = false;
+      const next = await coming.catch(() => { broken = true; return null; });
+      if (voiceAudio !== audio) return;
+      if (!next) {
+        over();
+        if (broken) {   // what was not said may be the warning: never end as if that were the whole answer
+          playTone(440, 300, 220, 0.09, true);
+          urgent('Cevabın gerisi seslendirilemedi. Yeniden dinlemek için Dinle düğmesine basın.');
+        }
+        return;
+      }
+      coming = ahead(next);
+      URL.revokeObjectURL(audio.src);
+      audio.src = URL.createObjectURL(next.blob);
+      await audio.play().catch(over);
+      between = false;
+    });
+    audio.addEventListener('error', over);   // a sound that broke off must not leave the microphone deaf
+    // paused from outside (a headset's button): over as well, unless it goes on by itself
+    audio.addEventListener('pause', () => setTimeout(() => { if (audio.paused && !between) over(); }, 400));
+    await audio.play();
+    if (voiceAudio !== audio) return;
+    $('answer').classList.add('speaking');
+    btn.firstChild.textContent = 'Durdur ';
+    updateStopButton();
+  } catch (e) {
+    if (audio ? voiceAudio === audio : voiceLoading === ctrl) stopVoice();   // not a newer voice
+  }
+}
+function listenPress(slow) {   // the same button again stops; "Yavaş" while the normal one is being prepared takes over
+  if (voiceAudio || (voiceLoading && voiceLoading.slow === slow)) stopVoice();
+  else if (shownItem) speak(shownItem, slow);
+}
+$('listen').addEventListener('click', () => listenPress(false));
+$('listen-slow').addEventListener('click', () => listenPress(true));
+$('voice').checked = localStorage.getItem('rehber.sesli') === '1';
+$('voice').addEventListener('change', () => localStorage.setItem('rehber.sesli', $('voice').checked ? '1' : '0'));
+$('wait-audio').checked = localStorage.getItem('rehber.bekleme_sesi') !== '0';
+$('wait-audio').addEventListener('change', () => localStorage.setItem('rehber.bekleme_sesi', $('wait-audio').checked ? '1' : '0'));
+
+const COLOR_TR = {black: 'siyah', white: 'beyaz', gray: 'gri', red: 'kırmızı', burgundy: 'bordo', pink: 'pembe',
+                  orange: 'turuncu', yellow: 'sarı', beige: 'bej', brown: 'kahverengi', olive: 'haki', green: 'yeşil',
+                  turquoise: 'turkuaz', light_blue: 'açık mavi', blue: 'mavi', navy: 'lacivert', purple: 'mor'};
+const PATTERN_TR = {striped: 'çizgili', checked: 'kareli', dotted: 'puantiyeli', floral: 'çiçekli', patterned: 'desenli'};
+const KIND_NAMES = {sign: 'yol tabelası', direction: 'yön tabelası', street: 'sokak tabelası', clothing: 'giysi',
+                    object: 'cisim', text: 'yazı', ask: 'soru', qr: 'karekod', money: 'Türk lirası banknot',
+                    color: 'renk', light: 'ortam ışığı', live: 'canlı bakış', settings: 'ayar', confirm: 'onay',
+                    desk: 'bilgisayar', '': 'bir şey bulunamadı'};
+const ASK_PATH_NAMES = {
+  instant: 'anında yerelde (kamera/model gerekmedi)',
+  light: 'canlı ışık ölçümü (< 10 ms)',
+  qr: 'çevrimdışı OpenCV karekod okuyucu',
+  color: 'hızlı renk sınıflandırıcı (sarı ışık düzeltmeli)',
+  text: 'okunan yazıdan (sayılar Tesseract ile denetlendi)',
+  visual: 'tek çağrıda görüntüye bakarak (sayılar Tesseract ile denetlendi)',
+  command: 'komut: yerelde, fotoğrafsız (ayar, canlı bakış, onay, bilgisayar)',
+};
+function renderFacts(r) {
+  const facts = $('facts');
+  facts.textContent = '';
+  const add = (label, value, cls) => {
+    if (value === undefined || value === null || value === '') return;
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    if (cls) dd.className = cls;
+    facts.append(dt, dd);
+  };
+  if (r.error) add('Hata', r.error, 'bad-text');
+  add('Ne buldu', r.kind !== undefined ? KIND_NAMES[r.kind] ?? r.kind : '');
+  if (r.ask_path) add('Nasıl cevapladı', ASK_PATH_NAMES[r.ask_path] || r.ask_path);
+  add('Okunan yazı', r.full_text);
+  if (r.heard) add('Duyulan', '"' + r.heard + '" (yerel Whisper' + (r.stt_ms ? ', ' + Math.round(r.stt_ms) + ' ms' : '') + ')');
+  if (r.shot && r.shot.label) add('Fotoğraf', r.shot.label);
+  if (r.flash_duty > 0) add('Kart flaşı', 'çekim anında yandı, güç ' + r.flash_duty + '/255', 'ok-text');
+  if (r.frame === 'live') add('Kare', 'canlı önizlemeden (tam çözünürlüklü çekim gerekmedi)');
+  if (r.cable_error) add('Kablo', r.cable_error, 'bad-text');
+  if (r.look) {
+    const l = r.look, parts = [];
+    if (l.sign && l.sign !== 'none') parts.push('tabela: ' + (l.sign_name || l.sign).toLocaleLowerCase('tr-TR') + (l.speed_value ? ' ' + l.speed_value : ''));
+    if (l.object) parts.push('cisim: ' + l.object);
+    if (l.clothing && l.colors && l.colors.length) parts.push('renk: ' + l.colors.map(c => COLOR_TR[c] || c).join(' ve ') +
+                                                                  (PATTERN_TR[l.pattern] ? ', ' + PATTERN_TR[l.pattern] : ''));
+    parts.push('güven: ' + ({high: 'yüksek', medium: 'orta', low: 'düşük'}[l.confidence] || l.confidence));
+    add('Bakış', parts.join('\n'));
+  } else if (r.look_error) {
+    add('Bakış', 'yapılamadı: ' + r.look_error, 'bad-text');
+  }
+  for (const c of r.checked || []) {
+    add('Sayı denetimi', c.kind + ' ' + c.value + ': ' + (c.status === 'verified' ? 'doğrulandı' : 'doğrulanmadı, söylenmedi'),
+        c.status === 'verified' ? 'ok-text' : 'bad-text');
+  }
+  if (r.web) {
+    const w = r.web;
+    let v = '"' + w.query + '" ';
+    if (w.blocked) v += 'gönderilmedi (' + w.blocked + ')';
+    else if (w.error) v += 'olmadı: ' + w.error;
+    else if (w.sentence) v += 'Vikipedi: ' + (w.titles || []).join(', ');
+    else if (w.dropped) v += 'cümle söylenmedi: ' + w.dropped;
+    else v += (w.titles && w.titles.length) ? 'sonuçlar ilgisiz' : 'sonuç yok';
+    add('İnternet araması', v, w.blocked || w.error || w.dropped ? 'bad-text' : '');
+  }
+  if (r.vlm_error) add('Okuyucu', 'cevap vermedi: ' + r.vlm_error, 'bad-text');
+  const t = [], sec = ms => (ms / 1000).toLocaleString('tr-TR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' sn';
+  if (r.instant) {
+    t.push('anında ' + Math.round(r.ocr_ms || 1) + ' ms');
+  } else {
+    for (const [label, ms] of [['yazı', r.vlm_ms], ['bakış', r.look_ms], ['soru', r.ask_ms], ['arama', r.web && r.web.ms],
+                               ['okuyucu toplam', r.ocr_ms], ['kamera ve kablo', r.cable_ms]]) {
+      if (ms >= 50) t.push(label + ' ' + sec(ms));
+    }
+  }
+  add('Süre', t.join(', '));
+  if (r.shutter && !r.shutter.skipped) {
+    const w = r.shutter.waited_ms || 0;
+    add('Deklanşör', r.shutter.steady ? (w < 50 ? 'sabitti, hemen çekti' : sec(w) + ' bekledi, sabit anda çekti')
+                                      : sec(w) + ' bekledi, sabit an gelmedi; yine de çekti');
+  }
+  if (r.enhance) {
+    const e = r.enhance;
+    add('İşleme', !e.ok ? 'yapılamadı (' + (e.error || '?') + '), ham kare okundu'
+        : (e.gamma < 1 ? 'loş kare aydınlatıldı' : 'kare zaten aydınlık, değişmedi') +
+          (e.ocr ? '; Tesseract işlenmiş kareyi okudu' : '') + (e.vlm ? '; Gemma işlenmiş kareyi okudu' : '; Gemma ham kareyi okudu'));
+  }
+  if (r.acked !== undefined && r.acked !== null) add('Bileklik', r.acked ? 'cevabı aldı' : 'cevabı almadı', r.acked ? 'ok-text' : 'bad-text');
+  if (!facts.children.length) add('Ayrıntı', 'yok');
+}
+function renderHistory(current) {
+  const ul = $('history'), had = ul.contains(document.activeElement) ? document.activeElement.item || current : null;
+  ul.textContent = '';
+  $('history-none').hidden = recent.length > 0;
+  for (const item of recent) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'kind-' + item.kind;
+    if (item === current) b.setAttribute('aria-current', 'true');
+    const meta = document.createElement('span'), said = document.createElement('span');
+    meta.className = 'meta';
+    const label = item.heard ? 'Duyulan: ' + item.heard : ({read: 'Okuma', ask: 'Soru: ' + item.question, who: 'Kim var?',
+                   tool: KIND_NAMES[item.r.kind] || 'Araç', fault: 'Hata'}[item.kind] || item.kind);
+    meta.textContent = item.at.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit', second: '2-digit'}) + '  ' + label;
+    said.className = 'said';
+    said.textContent = item.r.error ? plainError(item.r.error)[0] : (item.r.answer || '');
+    b.append(meta, said);
+    b.addEventListener('click', () => { show(item, item === recent[0]); renderHistory(item); });
+    li.append(b);
+    ul.append(li);
+    b.item = item;
+    if (item === had) b.focus();   // the list is rebuilt: the pressed answer keeps the focus
+  }
+}
+
+// ---- faces drawer ----------------------------------------------------------------------------------------------
+async function loadPeople() {
+  try {
+    const r = await (await fetch('/faces')).json();
+    const ul = $('people');
+    ul.textContent = '';
+    setChip('chip-faces', 'Yüzler: ' + r.people.length + ' kişi', 'on');
+    if (!r.people.length) {
+      const li = document.createElement('li');
+      li.textContent = 'Kayıtlı kişi yok.';
+      ul.append(li);
+    }
+    for (const p of r.people) {
+      const li = document.createElement('li'), name = document.createElement('span'), del = document.createElement('button');
+      name.textContent = p.name;
+      del.className = 'btn quiet';
+      del.type = 'button';
+      del.textContent = 'Sil';
+      del.setAttribute('aria-label', 'Sil: ' + p.name);
+      del.addEventListener('click', () => {
+        if (confirm(p.name + ' adlı kişinin yüz kaydı silinsin mi?')) facesChange('/faces/delete', {name: p.name}, 'Silindi: ' + p.name);
+      });
+      li.append(name, del);
+      ul.append(li);
+    }
+  } catch (e) { /* the status loop shows the offline banner */ }
+}
+$('chip-faces').addEventListener('click', () => { loadPeople(); $('faces').showModal(); });
+$('faces-close').addEventListener('click', () => $('faces').close());
+$('faces-clear').addEventListener('click', async () => {
+  if (confirm('Bütün yüz kayıtları silinsin mi?')) await facesChange('/faces/clear', {}, 'Bütün yüz kayıtları silindi.');
+});
+async function facesChange(path, payload, done) {   // a deletion that did not happen must be said, not assumed
+  try {
+    const [r, j] = await postJson(path, payload);
+    $('enroll-msg').textContent = r.ok && j.ok ? done : 'Silinemedi' + (j.error ? ': ' + j.error : '.');
+  } catch (e) { $('enroll-msg').textContent = 'Köprüye ulaşılamadı, silinmedi.'; }
+  const had = $('people').contains(document.activeElement);
+  await loadPeople();
+  if (had) ($('people').querySelector('button') || $('enroll-name')).focus();
+}
+$('enroll').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const msg = $('enroll-msg'), go = $('enroll-go');
+  if (!$('enroll-consent').checked) { msg.textContent = 'Önce açık rızayı işaretleyin.'; return; }
+  go.disabled = true;
+  msg.textContent = 'Kişi tek başına kameraya baksın, birkaç saniye sürer...';
+  try {
+    const r = await (await fetch('/faces/enroll', {method: 'POST', headers: {...H, 'Content-Type': 'application/json'},
+      body: JSON.stringify({name: $('enroll-name').value, consent: true})})).json();
+    msg.textContent = r.ok ? 'Kaydedildi: ' + r.name : 'Kaydedilmedi: ' + r.error;
+    if (r.ok) { $('enroll-name').value = ''; }
+  } catch (e) { msg.textContent = 'Köprüye ulaşılamadı.'; }
+  $('enroll-consent').checked = false;
+  go.disabled = false;
+  loadPeople();
+});
+
+function kindOf(r) {
+  if (r.ask_path === 'command' && !r.question) return 'tool';   // a page button (Canlı bak, Evet): named by its kind
+  return r.source === 'who' ? 'who' : (r.source === 'tool' ? 'tool' : (r.question || r.kind === 'ask' ? 'ask' : 'read'));
+}
+async function loadRecent() {
+  try {
+    const r = await (await fetch('/recent', {headers: H, cache: 'no-store'})).json();
+    for (const res of r.results) {
+      recent.unshift({r: res, kind: res.error ? 'fault' : kindOf(res), question: res.question || '',
+                      heard: res.heard || '', at: res.at ? new Date(res.at * 1000) : new Date()});
+    }
+    recent.length = Math.min(recent.length, 15);
+    if (recent.length) {
+      shownId = recent[0].r.id;
+      show(recent[0], true);
+      renderHistory(recent[0]);
+    }
+  } catch (e) { /* the status loop shows the offline banner */ }
+}
+applyProfileUi(currentProfile);
+if (location.hash === '#neden' || matchMedia('(min-width: 961px)').matches) $('why').open = true;
+if (location.hash === '#yuzler') setTimeout(() => $('chip-faces').hidden || $('chip-faces').click(), 1200);
+setInterval(() => { renderState(); micWatch(); }, 250);
+if (sessionStorage.getItem('rehber.eller')) {
+  sessionStorage.removeItem('rehber.eller');
+  setTimeout(() => sayNow('Köprü yeniden başladı. Eller serbest kapandı; isterseniz yeniden açın.'), 1500);
+}
+videoLoop();
+loadRecent().then(async () => {
+  if (!SERVER_PROFILE_CHOSEN && currentProfile !== SERVER_PROFILE) {
+    try { await fetch('/profile', {method: 'POST', headers: {...H, 'Content-Type': 'application/json'}, body: JSON.stringify({profile: currentProfile})}); } catch (e) {}
+  }
+  statusLoop();
+});
+</script>
+</body>
+</html>

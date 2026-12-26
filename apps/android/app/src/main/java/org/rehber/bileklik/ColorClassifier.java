@@ -1,6 +1,7 @@
 package org.rehber.bileklik;
 
 import android.graphics.Bitmap;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -10,7 +11,9 @@ import java.util.Map;
  * Offline (<5 ms) center-region Turkish color classifier for blind users.
  * Classifies 16 clear Turkish color names with light/dark nuance, detects patterned /
  * multi-colored garments, and warns about dark rooms or warm tungsten indoor bulbs (2700-3000K)
- * that can shift dark blue toward black or white toward beige.
+ * that can shift dark blue toward black or white toward beige. Under such a bulb the colour without
+ * the lamp's tint is said as a second possibility when something near white is in view to judge the
+ * lamp by; it never replaces the seen colour, because a beige wall in daylight looks the same.
  */
 public final class ColorClassifier {
   public static final class Result {
@@ -53,6 +56,11 @@ public final class ColorClassifier {
    * daylight-balanced, suppressing false warm-bulb warnings).
    */
   public static Result classifyRgbSamples(int[] rgbSamples, boolean torchOn) {
+    return classifyRgbSamples(rgbSamples, null, torchOn);
+  }
+
+  /** {@code around}: samples of the whole frame, the reference for the lamp's own colour, or null. */
+  static Result classifyRgbSamples(int[] rgbSamples, int[] around, boolean torchOn) {
     if (rgbSamples == null || rgbSamples.length == 0) {
       return new Result("bilinmiyor", null, false, 0f, 0f, false, true, "Renk algılanamadı.");
     }
@@ -103,7 +111,6 @@ public final class ColorClassifier {
         !torchOn
             && warmCandidateColor
             && meanLuma >= 22f
-            && meanLuma <= 215f
             && meanR > meanB * 1.32f
             && meanG > meanB * 1.15f
             && (meanR - meanB) >= 24f;
@@ -124,12 +131,28 @@ public final class ColorClassifier {
     } else if (meanLuma < 30f) {
       message = "Ortam karanlık, renk belirsiz olabilir. " + message;
     } else if (warmLightCast) {
+      String unlit = patterned ? null : withoutLamp(rgbSamples, around);
       message =
           message
-              + " Sarı oda ışığı rengi değiştirebilir; gün ışığında veya flaşla tekrar bak.";
+              + (unlit == null || unlit.equals(primary)
+                  ? " Sarı oda ışığı rengi değiştirebilir; gün ışığında veya flaşla tekrar bak."
+                  : " Sarı oda ışığı rengi değiştirebilir, asıl renk " + unlit
+                      + " olabilir; gün ışığında veya flaşla tekrar bak.");
     }
     return new Result(
         primary, secondary, patterned, confidence, meanLuma, warmLightCast, lowLightUncertain, message);
+  }
+
+  /** The main colour once the lamp's yellow is taken out; null when nothing near white shows it. */
+  private static String withoutLamp(int[] rgbSamples, int[] around) {
+    double[] gains =
+        around == null ? null : BanknoteRecognizer.HueSignature.lampGains(around);
+    if (gains == null || gains[0] >= 1 || gains[2] <= 1) return null;
+    // Green and blue are raised to the red, not all three to their mean: white stays bright.
+    gains = new double[] {1, gains[1] / gains[0], gains[2] / gains[0]};
+    return classifyRgbSamples(
+            BanknoteRecognizer.HueSignature.relight(rgbSamples, gains), null, true)
+        .primary;
   }
 
   /** Samples center 44% region of an Android Bitmap in <3 ms without allocating a cropped copy. */
@@ -141,9 +164,13 @@ public final class ColorClassifier {
     if (bmp == null || bmp.getWidth() <= 0 || bmp.getHeight() <= 0) {
       return new Result("bilinmiyor", null, false, 0f, 0f, false, true, "Renk algılanamadı.");
     }
+    return classifyRgbSamples(bitmapSamples(bmp, 0.28f), bitmapSamples(bmp, 0f), torchOn);
+  }
+
+  private static int[] bitmapSamples(Bitmap bmp, float margin) {
     int w = bmp.getWidth(), h = bmp.getHeight();
-    int x0 = (int) (w * 0.28f), x1 = Math.max(x0 + 1, (int) (w * 0.72f));
-    int y0 = (int) (h * 0.28f), y1 = Math.max(y0 + 1, (int) (h * 0.72f));
+    int x0 = (int) (w * margin), x1 = Math.max(x0 + 1, (int) (w * (1f - margin)));
+    int y0 = (int) (h * margin), y1 = Math.max(y0 + 1, (int) (h * (1f - margin)));
     int stepX = Math.max(1, (x1 - x0) / 36);
     int stepY = Math.max(1, (y1 - y0) / 36);
     int cols = (x1 - x0 + stepX - 1) / stepX;
@@ -160,7 +187,7 @@ public final class ColorClassifier {
       System.arraycopy(samples, 0, trimmed, 0, idx);
       samples = trimmed;
     }
-    return classifyRgbSamples(samples, torchOn);
+    return samples;
   }
 
   /** Fast direct YUV_420_888 center-crop sampler for live Camera2 frames (zero Bitmap alloc). */
@@ -187,13 +214,35 @@ public final class ColorClassifier {
       int width,
       int height,
       boolean torchOn) {
+    if (yPlane == null || uPlane == null || vPlane == null) {
+      return new Result("bilinmiyor", null, false, 0f, 0f, false, true, "Renk algılanamadı.");
+    }
+    return classifyYuvCenter(
+        ByteBuffer.wrap(yPlane), yRowStride, ByteBuffer.wrap(uPlane), ByteBuffer.wrap(vPlane),
+        uvRowStride, uvPixelStride, width, height, torchOn);
+  }
+
+  /** The same, read in place from the camera's buffers. */
+  public static Result classifyYuvCenter(
+      ByteBuffer yPlane,
+      int yRowStride,
+      ByteBuffer uPlane,
+      ByteBuffer vPlane,
+      int uvRowStride,
+      int uvPixelStride,
+      int width,
+      int height,
+      boolean torchOn) {
     if (yPlane == null || uPlane == null || vPlane == null || width <= 0 || height <= 0) {
       return new Result("bilinmiyor", null, false, 0f, 0f, false, true, "Renk algılanamadı.");
     }
     int[] samples =
         yuvCenterSamples(
             yPlane, yRowStride, uPlane, vPlane, uvRowStride, uvPixelStride, width, height, 0.44f);
-    return classifyRgbSamples(samples, torchOn);
+    int[] frame =
+        yuvCenterSamples(
+            yPlane, yRowStride, uPlane, vPlane, uvRowStride, uvPixelStride, width, height, 1f);
+    return classifyRgbSamples(samples, frame, torchOn);
   }
 
   /**
@@ -201,10 +250,10 @@ public final class ColorClassifier {
    * 0xRRGGBB samples on a ~32x32 grid (shared by the colour and banknote readers).
    */
   static int[] yuvCenterSamples(
-      byte[] yPlane,
+      ByteBuffer yPlane,
       int yRowStride,
-      byte[] uPlane,
-      byte[] vPlane,
+      ByteBuffer uPlane,
+      ByteBuffer vPlane,
       int uvRowStride,
       int uvPixelStride,
       int width,
@@ -227,10 +276,10 @@ public final class ColorClassifier {
       for (int x = x0; x < x1 && idx < samples.length; x += stepX) {
         int yIdx = yRow + x;
         int uvIdx = uvRow + (x >> 1) * uvPixelStride;
-        if (yIdx >= yPlane.length || uvIdx >= uPlane.length || uvIdx >= vPlane.length) continue;
-        int yy = (yPlane[yIdx] & 0xFF);
-        int uu = (uPlane[uvIdx] & 0xFF) - 128;
-        int vv = (vPlane[uvIdx] & 0xFF) - 128;
+        if (yIdx >= yPlane.limit() || uvIdx >= uPlane.limit() || uvIdx >= vPlane.limit()) continue;
+        int yy = (yPlane.get(yIdx) & 0xFF);
+        int uu = (uPlane.get(uvIdx) & 0xFF) - 128;
+        int vv = (vPlane.get(uvIdx) & 0xFF) - 128;
         int r = clamp255(yy + ((1436 * vv) >> 10));
         int g = clamp255(yy - ((352 * uu + 731 * vv) >> 10));
         int b = clamp255(yy + ((1815 * uu) >> 10));

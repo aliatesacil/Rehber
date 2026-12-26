@@ -84,9 +84,9 @@ Ses kaydını durdurun. Görüşme notunu aynı gün katılımcı koduyla temize
 
 | Tema (n/N) | İhtiyaç | Gereksinim (ölçülebilir) | Tasarım kararı | Doğrulayan deney |
 |---|---|---|---|---|
-| Güven: yanlış değer duymaktan korkma (⟦n/N⟧) | Yanlış doz/tarih duymamak | Yanlış kritik değerin sese ulaşma oranı çok düşük olmalı | İki bağımsız okuyucu aynı değeri okumadıkça söyleme | Deney A |
+| Güven: yanlış değer duymaktan korkma (⟦n/N⟧) | Yanlış doz/tarih duymamak | Yanlış kritik değerin sese ulaşma oranı çok düşük olmalı | İki ayrı okuyucu aynı değeri okumadıkça söyleme | Deney A |
 | Kadraj: yazıyı bulamama (⟦n/N⟧) | Kamerayı yazıya çevirmek | Kesik kadrajda doğru yön ipucu | Kelime kutularından yön ipucu | Deney D |
 | Eller: bir el hep dolu (⟦n/N⟧) | Tek elle okuma | Telefonsuz okuma görevi tamamlanabilmeli | Bilekte kamera, iki tuş | Deney D |
 | Geri bildirim: gürültüde sesi duyamama (⟦n/N⟧) | Sessiz yönlendirme | Titreşim desenlerinin ≥ %90 doğru tanınması | Tek motor, ritim kodlu titreşim sözlüğü | Deney E |
 | Konfor ve görünüş (⟦n/N⟧) | Gün boyu takabilmek | Rahat kayışta tepe temas basıncı ≤ 4,3 kPa | 7 bedenli, bilek sırtına uyan gövde | Deney C |
-| Mahremiyet (⟦n/N⟧) | Çevredekileri rahatsız etmemek | Kameranın kapalı olduğu dokunarak anlaşılmalı | Sürgülü mahremiyet kapağı | Görüşme + Deney D gözlemi |
+| Mahremiyet (⟦n/N⟧) | Çevredekileri rahatsız etmemek | Kameranın kapalı olduğu dokunarak anlaşılmalı | Sürgülü mahremiyet kapağı (2. kuşak gövde) | Görüşme + 2. kuşak maketinin elle denenmesi |

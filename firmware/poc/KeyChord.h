@@ -22,6 +22,26 @@ struct KeyPair {
   bool stop = false;
 };
 
+// Two keys on two pins (module watch, XiaoS3Board.h): only the contact bounce to remove, each key on its own.
+class KeyPairDebounce {
+ public:
+  static constexpr uint32_t kDebounceMs = 20;
+  KeyPair sample(KeyPair now, uint32_t nowMs) {
+    settle(now.read, state_.read, readSince_, nowMs);
+    settle(now.stop, state_.stop, stopSince_, nowMs);
+    return state_;
+  }
+  KeyPair state() const { return state_; }
+
+ private:
+  static void settle(bool now, bool& stable, uint32_t& since, uint32_t nowMs) {
+    if (now == stable) since = nowMs;
+    else if (uint32_t(nowMs - since) >= kDebounceMs) stable = now;
+  }
+  KeyPair state_{};
+  uint32_t readSince_ = 0, stopSince_ = 0;
+};
+
 struct KeyChordConfig {
   uint16_t dropPermille = 40;   // relative step that means "READ added to STOP"
   uint32_t settleMs = 20;       // a step must hold this long (contact bounce)

@@ -1,0 +1,504 @@
+{
+ "durum": "Kutu ölçüleriyle dizme ve kasa çizimi (26 Aralık). Parça alınmadı, kasa basılmadı, hiçbir şey ölçülmedi; kumpas listesi kasa bölümünde.",
+ "ic_mm": [
+  55.4,
+  36.0,
+  10.9
+ ],
+ "duvar_mm": 2.0,
+ "taban_mm": 1.6,
+ "kapak_mm": 1.6,
+ "en_az_aralik_mm": 0.3,
+ "parcalar": {
+  "pil": {
+   "ad": "Sertec 503030, 450 mAh",
+   "kose": [
+    0.4,
+    0.4,
+    0.0
+   ],
+   "boyut": [
+    31.0,
+    30.0,
+    5.65
+   ],
+   "olcu": "satıcı sayfası 30 × 30 × 5 mm (yer 31 mm bırakıldı: önceki aday Power-Xtra PX503030 1 mm uzundu, koruma kartının payı yazmıyor); üstüne 0,15 mm bant ve bant hariç 0,5 mm şişme payı (kendi kuralımız: kalınlığın %10'u)",
+   "metal": true,
+   "sisme_payi_mm": 0.5,
+   "bant_mm": 0.15,
+   "hucre_kalinligi_mm": 5.0
+  },
+  "isi_anahtari": {
+   "ad": "Isı anahtarı KSD9700, normalde kapalı: ısınınca 5 V şarj hattını keser",
+   "kose": [
+    24.45,
+    2.4,
+    5.65
+   ],
+   "boyut": [
+    7.5,
+    20.0,
+    3.7
+   ],
+   "olcu": "Rui Chi KSD9700 belgesi 20 × 7,4 × 3,6 mm metal gövde (static.chipdip.ru/lib/634/DOC009634768.pdf), Motorobit 19 × 7,5 × 3,6; altında 0,1 mm yalıtkan kapton. Açma derecesi hücre belgesinden seçilecek (belge bulunamadı); parçanın kendi payı ±3 ya da ±5 °C, geri kapanma payı ≤15 °C",
+   "metal": true,
+   "temas": [
+    "pil"
+   ]
+  },
+  "xiao": {
+   "ad": "XIAO ESP32-S3 Sense (kamerasız yığın)",
+   "kose": [
+    32.25,
+    0.4,
+    0.5
+   ],
+   "boyut": [
+    23.05,
+    17.9,
+    8.3
+   ],
+   "olcu": "üretici belgesi 21,0 × 17,8; yükseklik üretici 3B dosyasından 8,03 + 0,27 pay; altında 0,5 mm yalıtım köpüğü, pil tellerinin olduğu yerde köpük yerine arka kapakta 0,4 mm kanal; USB-C ucu ana kartı 1,8 mm, genişletme kartı öbür ucu 0,3 mm aşar; fiş yuvası gövdenin içinde kalır",
+   "govdeler": [
+    [[32.55, 0.45, 0.5], [20.95, 17.78, 1.25]],
+    [[36.19, 3.04, 1.05], [10.6, 12.6, 2.7]],
+    [[50.63, 14.47, 1.85], [2.6, 1.6, 0.63]],
+    [[50.61, 2.62, 1.85], [2.6, 1.6, 0.63]],
+    [[32.77, 12.52, 1.75], [3.0, 3.1, 1.25]],
+    [[32.81, 2.89, 1.75], [3.38, 8.6, 2.93]],
+    [[32.25, 0.95, 4.68], [14.67, 16.78, 1.25]],
+    [[41.33, 3.91, 5.88], [5.5, 11.4, 2.65]],
+    [[32.38, 1.21, 5.92], [6.0, 16.2, 2.01]],
+    [[48.0, 4.85, 1.75], [7.3, 8.98, 3.75]]
+   ],
+   "govde_adlari": ["ana kart", "metal kapak", "RESET düğmesi", "BOOT düğmesi", "anten soketi", "iki kart arası konnektör", "genişletme kartı", "SD yuvası", "kamera soketi", "USB-C yuvası"],
+   "delik_xy_mm": {"D0": [50.6, 17.06], "D1": [48.1, 16.96], "D2": [45.5, 16.96], "D3": [43.0, 16.96], "D4": [40.5, 16.96], "D5": [37.9, 16.96], "D6": [35.4, 17.06], "5V": [50.6, 1.62], "GND": [48.1, 1.72], "3V3": [45.5, 1.72], "D10": [43.0, 1.72], "D9": [40.5, 1.72], "D8": [37.9, 1.72], "D7": [35.4, 1.62]},
+   "delik_kaynagi": "üretici belgesi Tablo 7-3: adım 2,54, iki sıranın arası 15,24 (uç deliklerde 15,4414) mm",
+   "govde_kaynagi": "üreticinin 3B dosyası (23 Aralık'ta okundu; ana kartın altı z = 0,5 alındı). USB yuvası: belge Tablo 7-5, üstü Tablo 7-2'deki 5,0 mm kart yüksekliğinden. Kartın üstündeki küçük parçalar dosyada yok",
+   "metal": true
+  },
+  "kamera": {
+   "ad": "Kamera başı (OV3660 8 × 8 ya da OV5640 8,5 × 8,5)",
+   "kose": [
+    45.3,
+    4.3,
+    9.1
+   ],
+   "boyut": [
+    8.5,
+    8.5,
+    6.0
+   ],
+   "olcu": "üretici çizimleri: OV3660 başı 8,0 × 8,0 × 5,30, OV5640-8225N başı 8,5 × 8,5 × 4,29; 5,30 + 0,3 pay + arkasında 0,4 sünger. Üretici eski kit için kameralı yüksekliği 15,0 ± 0,3 yazıyor: gelen baş 5,6 mm'den kalın çıkarsa kasa yeniden üretilir",
+   "kapaktan_cikar": true,
+   "metal": true,
+   "disariya": true
+  },
+  "led": {
+   "ad": "3 mm beyaz LED (az ışık)",
+   "kose": [
+    51.8,
+    16.3,
+    7.8
+   ],
+   "boyut": [
+    3.2,
+    3.2,
+    5.8
+   ],
+   "olcu": "tahmin. Kapaktan yalnız 1,1 mm çıkar: üçüncü tuş sanılmasın diye 26 Aralık'ta alçaltıldı. Ortası konnektörün metal gövdesinin 0,8 mm dışındadır: iki bacağı yalıtılıp onun yanından iner",
+   "kapaktan_cikar": true,
+   "disariya": true
+  },
+  "ivme": {
+   "ad": "GY-521 (MPU6050), iğneleri sökülmüş",
+   "kose": [
+    32.7,
+    18.8,
+    0.0
+   ],
+   "boyut": [
+    21.2,
+    16.4,
+    3.2
+   ],
+   "olcu": "PoC çizimindeki 16,4 × 21,2; yükseklik tahmin",
+   "metal": true
+  },
+  "tus_oku": {
+   "ad": "OKU tuşu 6 × 6",
+   "kose": [
+    33.7,
+    19.9,
+    4.7
+   ],
+   "boyut": [
+    9.6,
+    6.2,
+    5.3
+   ],
+   "olcu": "6 × 6 × 4,3 tuş + 9,6 × 6,2 × 1 mm kart; kart kapaktan inen iki duvarın arasına epoksiyle yapışır",
+   "govdeler": [[[33.7, 19.9, 4.7], [9.6, 6.2, 1.0]], [[35.5, 20.0, 5.7], [6.0, 6.0, 4.3]]],
+   "disariya": true,
+   "kapaga_yapisik": true,
+   "baslik_mm": [
+    6.0,
+    6.0
+   ]
+  },
+  "tus_dur": {
+   "ad": "DUR tuşu 6 × 6",
+   "kose": [
+    45.2,
+    21.9,
+    4.7
+   ],
+   "boyut": [
+    6.2,
+    11.0,
+    5.3
+   ],
+   "olcu": "6 × 6 × 4,3 tuş + 6,2 × 11 × 1 mm kart; aynı biçimde yapışır",
+   "govdeler": [[[45.2, 21.9, 4.7], [6.2, 11.0, 1.0]], [[45.3, 24.4, 5.7], [6.0, 6.0, 4.3]]],
+   "disariya": true,
+   "kapaga_yapisik": true,
+   "baslik_mm": [
+    4.4,
+    7.4
+   ]
+  },
+  "hoparlor": {
+   "ad": "Hoparlör 24 × 15 mm, 1 W 8 Ω",
+   "kose": [
+    0.15,
+    0.45,
+    6.9
+   ],
+   "boyut": [
+    24.0,
+    15.0,
+    4.0
+   ],
+   "olcu": "satıcı sayfası 24 × 15 × 4",
+   "metal": true,
+   "disariya": true,
+   "kapaga_yapisik": true
+  },
+  "yukseltec": {
+   "ad": "PAM8403 mini kart, iğnesiz",
+   "kose": [
+    0.4,
+    15.8,
+    6.75
+   ],
+   "boyut": [
+    21.1,
+    18.5,
+    3.5
+   ],
+   "olcu": "satıcı sayfası 21 × 18 × 3,4 mm; en ve boyda PoC çizimindeki 18,5 × 21,1 kutusu korundu",
+   "metal": true,
+   "kapaga_yapisik": true
+  },
+  "motor": {
+   "ad": "Titreşim motoru Ø10 × 3",
+   "kose": [
+    21.8,
+    22.7,
+    6.7
+   ],
+   "boyut": [
+    10.0,
+    10.0,
+    3.2
+   ],
+   "olcu": "satıcı sayfası Ø10 × 3",
+   "metal": true,
+   "kapaga_yapisik": true
+  },
+  "sarj": {
+   "ad": "3 uçlu ince manyetik şarj konnektörü (LK-3PIN-1700404), uç duvara gömülü",
+   "kose": [
+    51.9,
+    18.7,
+    3.5
+   ],
+   "boyut": [
+    3.5,
+    17.0,
+    4.0
+   ],
+   "olcu": "satıcının ölçülü çizimi: 17,0 × 4,0 × 4,0, burun 15,0 × 2,0, lehim ucu 1,5; burun 2 mm'lik duvarın içinde, kalan 3,5 mm içeride",
+   "disariya": true,
+   "metal": true
+  },
+  "sifirlama": {
+   "ad": "14 mm reed anahtar: dıştan mıknatısla sıfırlama",
+   "kose": [
+    2.0,
+    31.0,
+    0.0
+   ],
+   "boyut": [
+    14.4,
+    2.6,
+    2.6
+   ],
+   "olcu": "14 mm cam gövde + pay"
+  },
+  "ara_kart_1": {
+   "ad": "Delikli kart 1: motor ve yükselteç anahtarı, ses süzgeci",
+   "kose": [
+    32.7,
+    26.4,
+    4.8
+   ],
+   "boyut": [
+    12.0,
+    7.4,
+    3.8
+   ],
+   "olcu": "tahmin (5 × 3 delik); kapaktan inen yastığa epoksiyle yapışır. 26 Aralık'ta arka kapaktan alındı: altından anten kablosu geçer",
+   "metal": true,
+   "kapaga_yapisik": true
+  },
+  "ara_kart_2": {
+   "ad": "Delikli kart 2: pil bölücü, kablo ucu",
+   "kose": [
+    18.0,
+    30.7,
+    0.0
+   ],
+   "boyut": [
+    13.4,
+    4.5,
+    4.5
+   ],
+   "olcu": "tahmin; pilin yanında, arka kapakta",
+   "metal": true
+  }
+ },
+ "montaj": {
+  "aciklama": "Kabuğun içine giriş sırası: parça arkadan düz iner, önce takılmış olanlara değmemeli. Konnektör burnu duvara girmeden, 2,1 mm geride iner, sonra ileri itilir. Antenin kıvrımı yükseltecin, motorun ve küçük kartın üstünde kalır: anten onlardan önce yapışır. Kamera ile işlemci kartı, kabloları dışarıda takılmış olarak birlikte iner.",
+  "kabuk": ["led", "sarj", "tus_oku", "tus_dur", "anten", "hoparlor", "yukseltec", "motor", "ara_kart_1", "kamera", "xiao"],
+  "disarida_en_az_mm": 40.0,
+  "geride_iner_mm": {"sarj": 2.1}
+ },
+ "kasa": {
+  "aciklama": "Kasanın bütün ölçüleri (mm). Parça gelince: ölç, yukarıdaki kutuyu ya da buradaki değeri değiştir, v13_case.py --cad ve v13_station.py --cad çalıştır. Eksen: iç boşluğun köşesi sıfır; x parmağa, y başparmaktan uzağa (sol bilek), z deriden dışarı.",
+  "olcu": {
+   "kose_r": 4.0, "kenar_r": 1.2, "ayak": 0.2, "dis_dudak": 1.0, "ek_boslugu": 0.2,
+   "kamera_yuva": 8.8, "mercek_halkasi": 0.6, "mercek_deligi_r": 2.2, "pencere": [8.4, 1.0], "pencere_yuvasi": [8.6, 1.1],
+   "mercek_r": 1.0, "gorus_derece": 120.0, "serit_yari_eni": 3.6,
+   "sirt_x": [24.9, 55.9], "sirt_boyun": 5.2, "sirt_bas": 5.9, "sirt_boyun_h": 1.2, "sirt_tavan": 1.3, "sirt_ic": [27.2, 44.3, 4.0], "sirt_pah": 0.4,
+   "tirtik": [27.6, 35.7, 5, 0.8, 0.4, 2.4],
+   "surgu_boy": 18.0, "surgu_kapali_on": 54.6, "surgu_yol": 11.6, "surgu_et": 1.2, "surgu_bosluk": 0.2, "surgu_etek": 1.0, "surgu_alt": 0.3, "surgu_tirnak": [5.4, 1.3], "tirnak_serisi": [0.9, 1.1, 1.3, 1.5], "kapak_noktasi": [1.8, 1.0, 0.4, 1.7, 2.3, 5.3], "surgu_pah": 0.4, "surgu_kose": 0.5,
+   "dil": [8.4, 6.0, 0.8], "dil_ucu": 1.0, "dil_yarigi": 0.6, "dil_burnu": [0.9, 0.4, 40.0, 3.0], "dil_cukuru": 0.6,
+   "durdurucu_x": [22.8, 24.7], "durdurucu_yari": 7.0, "durdurucu_z": [0.6, 2.2], "on_durdurucu_x": 54.8,
+   "led_cap": 3.0, "led_kule": [5.0, 0.0],
+   "zar_et": 0.8, "zar_halka": [0.8, 0.4], "zar_bant": 1.0, "tus_payi": 0.35, "oku_cukur": 0.4, "oku_huni": [8.6, 0.8], "oku_nokta": [1.5, 0.6],
+   "dur_kabarik": 1.0, "dur_cubuk": [0.9, 5.0, 0.6],
+   "tus_duvarlari": [[32.5, 19.6, 33.6, 25.9], [43.4, 19.6, 44.2, 25.9], [43.4, 20.4, 49.7, 21.8], [45.0, 33.0, 49.7, 34.4]],
+   "izgara": [3.0, 4.0], "izgara_filmi": 1.0, "izgara_cebi": 0.6, "mikrofon": [43.6, 17.0], "mikrofon_delik": 2.0, "mikrofon_filmi": [5.0, 0.2],
+   "burun": [15.0, 4.0], "burun_payi": 0.4, "motor_yastigi": [22.3, 23.2, 31.3, 28.4], "yukseltec_yastiklari": [[2.0, 17.0, 19.0, 18.0], [2.0, 26.5, 19.0, 27.5]],
+   "pil_citasi": [31.55, 2.0, 32.35, 16.7, 4.5], "pil_takozu": [16.7, 30.55, 17.7, 32.5, 3.0], "reed_citasi": [3.0, 33.75, 15.0, 34.6, 2.0], "xiao_takozu": [54.1, 18.45, 55.3, 19.4, 3.3],
+   "ivme_delikleri": [[35.55, 21.2], [51.05, 21.2]], "ivme_delik_cap": 3.0, "ivme_pimi": [1.2, 2.6], "ivme_oku": [43.3, 30.0, 6.0, 0.4],
+   "kablo_kanali": [[42.9, 12.8, 46.2, 18.4], [32.4, 17.0, 46.2, 18.4]], "kanal_derinligi": 0.4, "kart_yastigi": [39.0, 28.2, 44.0, 29.8],
+   "kulak_ara": 22.5, "kulak_x": 27.7, "kulak_et": 3.0, "kulak_r": 1.9, "kulak_ust": 5.0, "mil_disari": 2.6, "mil_z": 1.5, "mil_delik": 1.2
+  },
+  "ivme_yonu": {
+   "yazi": "GY-521: parçalı yüzü kapağa, VCC ucu parmağa (+x), iki vida deliği başparmak kenarına (küçük y) bakar. Arka kapaktaki iki pim başka türlü oturmasına izin vermez (yüzüstü çevrilmesi dışında).",
+   "ele_dogru_cip_ekseni": "Y", "isaret": 1, "kapaga_dogru_cip_ekseni": "Z",
+   "kaynak": "Karttaki oklar ürün fotoğrafından okundu (robotistan.com, 26 Aralık): +Y pin sırası boyunca INT'ten VCC'ye, +X pinlerden vida deliklerine. Gelen kartta denenmedi."
+  },
+  "mikrofon_yeri": {"xy": [43.6, 17.0], "en_cok_kayma_mm": 0.5, "kaynak": "tahmin: belgede ve 3B dosyada yazmıyor, gelen kartta ölçülecek. Delik buna göre açılır; biri değişirse öbürü de değişmeli"},
+  "surgu_hesabi": {"e_mpa": 2000, "e_en_az_mpa": 1500, "surtunme": 0.3, "yogunluk_g_cm3": 1.27, "en_cok_gerinim": 0.015, "baski_payi_mm": [0.2, 0.2], "dil_payi_mm": 0.1, "kayma_payi_mm": 0.1, "kaynak": "varsayım: PETG esnekliği ve plastik-plastik sürtünmesi; kapak ile sırt ayrı basılır ve her biri ±0,2 mm şaşabilir; dilin kalınlığı ±0,1 mm; kapak rahat kaysın diye en az 0,1 mm oyun. Basılan parçada ölçülür"},
+  "kumpas": ["pil (en, boy, kalınlık)", "ısı anahtarı", "XIAO yığını ve USB ucu", "iki kartın arasındaki boşluk (yedi duvar teli oradan geçer)", "kamera başı: en, kalınlık, merceğin ortası", "GY-521: boy, en, iki deliğin yeri, en yüksek parça", "iki tuş", "hoparlör", "yükselteç kartı", "motor", "şarj konnektörü: gövde, burun, kulak", "LED: çap, flanş, boy, bacakların arası", "reed anahtar", "modülün mikrofon deliğinin yeri", "kayış milinin çapı"]
+ },
+ "anten": {
+  "boyut_mm": [
+   37.4,
+   17.5
+  ],
+  "yer": "uzun yan duvar (y = 36) ile kapak arasına kıvrık",
+  "x_mm": [
+   1.0,
+   38.4
+  ],
+  "duvardaki_yukseklik_mm": 10.3,
+  "kaynak": "üretici belgesi Tablo 7-7"
+ },
+ "kablolar": {
+  "aciklama": "Orta çizgi (iç eksen, mm); kesit yatay × düşey. Köşeler en_az_yaricap ile döner. Hiçbiri ölçülmedi. İnce tel: 30 AWG, kılıfıyla en çok Ø0,6 mm. kesit üç sayıysa x × y × z. icinden: o parçanın ucundan başlar. bulusur: o kabloyla birleşir. yer kabuk: kapak kapanmadan önce kabuktadır. iner xiao: karta dışarıda lehimlenir, onunla birlikte iner. teller: kutunun içindeki teller; kesitin en dar yerine yan yana sığmalı.",
+  "anten": {"ad": "XIAO'dan antene eş eksenli kablo", "kesit_mm": [1.15, 1.15], "boy_mm": 80.0, "en_az_yaricap_mm": 5.0, "en_az_aralik_mm": 0.15, "yer": "kabuk",
+   "yol": [[34.1, 13.94, 3.95], [34.1, 18.95, 3.95], [51.1, 18.95, 3.95], [51.1, 34.75, 3.95], [43.5, 34.75, 3.95], [33.2, 34.75, 5.3], [2.4, 34.75, 5.3]],
+   "kaynak": "boy ve 5 mm büküm yeri: üretici belgesi Tablo 6-9 ve 7-7; soketin yeri aynı tabloda. Ø1,13 mm ve antenin hangi ucundan çıktığı varsayım"},
+  "pil_teli": {"ad": "BAT pedlerinden iki ince tel, kartın altında", "adet": 2, "teller": ["pil +", "pil −"], "kesit_mm": [1.2, 0.6],
+   "yol": [[44.3, 13.4, 0.1], [44.3, 17.7, 0.1], [33.1, 17.7, 0.1]],
+   "kaynak": "pedlerin yeri: üretici belgesi Şekil 7-2 ve Tablo 7-9"},
+  "demet": {"ad": "kabuk ile arka kapak arasındaki 11 ince tel", "adet": 11, "teller": ["pil +", "pil −", "D3", "D4", "D5", "3V3", "eksi", "sıfırlama 1", "sıfırlama 2", "şarj +5 V, anahtara", "5V, anahtardan"], "kesit_mm": [1.2, 3.6],
+   "yol": [[32.05, 18.95, 1.85], [32.05, 30.9, 1.85]], "kaynak": "tel sayısı bağlantı tablosundan"},
+  "demet_ucu": {"ad": "demetin yukarıdan inen dört teli: ısı anahtarının iki teli, 3V3 ve eksi", "adet": 4, "teller": ["şarj +5 V, anahtara", "5V, anahtardan", "3V3", "eksi"], "kesit_mm": [1.2, 1.2, 1.2], "yer": "kabuk", "bulusur": ["demet", "besleme_teli", "sarj_teli"],
+   "yol": [[32.7, 18.75, 6.2], [32.7, 18.75, 3.9]], "kaynak": "yol bizim kararımız"},
+  "duvar_teli": {"ad": "kartın duvar tarafındaki yedi delikten çıkan teller: iki kartın arasından, USB yuvası ile kameranın arasından", "adet": 7, "teller": ["5V", "eksi", "3V3", "D10", "D9", "D8", "D7"], "kesit_mm": [2.4, 1.2, 2.4], "yer": "kabuk", "iner": "xiao",
+   "pedler": ["5V", "GND", "3V3", "D10", "D9", "D8", "D7"], "bulusur": ["tus_teli", "dur_teli", "besleme_teli", "led_teli", "kose_yeri"],
+   "yol": [[35.4, 1.72, 3.2], [49.5, 1.72, 3.2], [49.5, 1.72, 7.3], [49.5, 18.6, 7.3]],
+   "kaynak": "kartların arası: üretici 3B dosyası. Duvara 0,45 mm kaldığı için tel kenara değil deliğe, üstten lehimlenir"},
+  "tus_teli": {"ad": "OKU tuşuna ve küçük karta: D9, D8, D7, eksi ve besleme", "adet": 5, "teller": ["D9", "D8", "D7", "eksi", "besleme"], "kesit_mm": [1.2, 1.2, 1.8], "yer": "kabuk", "bulusur": ["duvar_teli", "dur_teli"],
+   "yol": [[48.4, 18.75, 7.8], [42.45, 18.75, 7.8], [42.45, 25.7, 7.8]], "kaynak": "yol bizim kararımız"},
+  "dur_teli": {"ad": "DUR tuşuna: D10 ve eksi", "adet": 2, "teller": ["D10", "eksi"], "kesit_mm": [1.2, 1.2, 0.6], "yer": "kabuk", "bulusur": ["duvar_teli", "tus_teli"],
+   "yol": [[48.5, 18.9, 7.4], [50.6, 18.9, 7.4], [50.6, 23.0, 7.4], [50.6, 23.0, 6.1]], "kaynak": "yol bizim kararımız"},
+  "besleme_teli": {"ad": "5V, 3V3 ve eksi: tuş tellerinin altından demetin ucuna", "adet": 3, "teller": ["5V", "3V3", "eksi"], "kesit_mm": [1.2, 1.2, 1.2], "yer": "kabuk", "bulusur": ["duvar_teli", "demet_ucu"],
+   "yol": [[48.4, 18.75, 6.2], [32.7, 18.75, 6.2]], "kaynak": "yol bizim kararımız"},
+  "led_teli": {"ad": "LED'in iki bacağı ve telleri: makaronla yalıtılır, konnektörün yanından iner", "adet": 2, "teller": ["LED +", "LED −"], "kesit_mm": [3.1, 0.6, 1.2], "yer": "kabuk", "en_az_aralik_mm": 0.5, "icinden": ["led"], "bulusur": ["duvar_teli", "kose_yeri"],
+   "yol": [[53.4, 17.9, 7.15], [53.4, 17.9, 6.6], [50.8, 17.9, 6.6]], "kaynak": "bacak arası 2,54 mm ve Ø0,5 mm varsayım; gelen LED'de ölçülür"},
+  "kenar_teli": {"ad": "kartın öbür kenarındaki dört delikten çıkan teller: kartın üstünde, anten kablosunun altında", "adet": 4, "teller": ["D3", "D4", "D5", "D6"], "kesit_mm": [1.2, 1.2, 1.2], "yer": "kabuk", "iner": "xiao",
+   "pedler": ["D3", "D4", "D5", "D6"], "bulusur": ["demet", "ses_teli"],
+   "yol": [[43.0, 17.1, 2.6], [33.1, 17.1, 2.6], [33.1, 17.9, 2.6], [32.6, 17.9, 2.6]],
+   "kaynak": "yol bizim kararımız. Tel deliğe, üstten lehimlenir; anten kablosu üstünden geçtiği için önce bu teller, sonra anten fişi takılır"},
+  "ses_teli": {"ad": "D6: ses, tuş kartının altından küçük karta", "adet": 1, "teller": ["D6"], "kesit_mm": [0.6, 0.6, 0.6], "yer": "kabuk", "iner": "xiao", "bulusur": ["kenar_teli"],
+   "yol": [[34.0, 17.6, 2.9], [34.0, 18.2, 2.9], [34.0, 18.2, 3.95], [34.0, 27.2, 3.95], [34.0, 27.2, 4.45]], "kaynak": "yol bizim kararımız"},
+  "istasyon_teli": {"ad": "D0: istasyon algısı, delikten köşedeki iki dirence", "adet": 1, "teller": ["D0"], "kesit_mm": [0.6, 0.6, 0.6], "yer": "kabuk", "iner": "xiao", "pedler": ["D0"], "bulusur": ["kose_yeri"],
+   "yol": [[50.6, 17.06, 2.1], [50.6, 17.06, 3.4]], "kaynak": "yol bizim kararımız"},
+  "isik_teli": {"ad": "D1: okuma ışığı, delikten köşedeki transistöre", "adet": 1, "teller": ["D1"], "kesit_mm": [0.6, 0.6, 0.6], "yer": "kabuk", "iner": "xiao", "pedler": ["D1"], "bulusur": ["kose_yeri"],
+   "yol": [[48.1, 16.96, 2.1], [48.1, 16.96, 3.4]], "kaynak": "yol bizim kararımız"},
+  "sarj_teli": {"ad": "konnektörün lehim uçlarından: +5 V, algı direncine uğrayıp demetin ucuna; eksi, köşedeki eksiye", "adet": 2, "teller": ["şarj +5 V", "şarj eksi"], "kesit_mm": [1.2, 1.2, 0.6], "yer": "kabuk", "icinden": ["sarj"], "bulusur": ["kose_yeri", "demet_ucu"],
+   "yol": [[52.6, 18.05, 5.2], [51.2, 18.05, 5.2], [51.2, 18.5, 5.2], [32.7, 18.5, 5.2]], "kaynak": "yol bizim kararımız; lehim uçlarının yeri satıcının çiziminde var, hangisinin artı olduğu gelen parçada ölçülür"},
+  "kose_yeri": {"ad": "tel değil, ayrılan yer: istasyon algısının iki direnci (4,7 ve 10 kΩ), okuma ışığının transistörü ve dirençleri", "kesit_mm": [4.0, 3.6, 0.6], "yer": "kabuk", "iner": "xiao", "bulusur": ["istasyon_teli", "isik_teli", "sarj_teli", "led_teli", "duvar_teli"],
+   "yol": [[49.3, 16.1, 3.4], [49.3, 16.1, 5.8]], "kaynak": "yer bizim kararımız; parçalar seçilmedi, ölçüleri bilinmiyor"},
+  "demet_payi": {"ad": "aynı demetin katlanan payı: arka kapak açılıp yana konabilsin", "adet": 11, "teller": ["pil +", "pil −", "D3", "D4", "D5", "3V3", "eksi", "sıfırlama 1", "sıfırlama 2", "şarj +5 V, anahtara", "5V, anahtardan"], "kesit_mm": [2.4, 1.8],
+   "yol": [[31.0, 32.0, 5.45], [2.4, 32.0, 5.45], [2.4, 32.0, 3.6], [15.5, 32.0, 3.6]], "kaynak": "pay bizim kararımız"}
+ },
+ "kamera_kablosu": {
+  "toplam_mm": 21.2,
+  "bas_mm": 8.0,
+  "sokete_giren_mm": 4.0,
+  "soket_agzi_xz_mm": [
+   38.33,
+   6.95
+  ],
+  "yuva_ustu_xz_mm": [
+   41.28,
+   8.8
+  ],
+  "kaynak": "OV3660 çizimi (üretici) ve üretici 3B dosyası; OV5640'lı kitin çizimi doğrulanmadı"
+ },
+ "bacaklar": {
+  "OKU": {
+   "gpio": 8,
+   "gerekli": "rtc",
+   "bosta": "yuksek"
+  },
+  "DUR": {
+   "gpio": 9,
+   "gerekli": "rtc",
+   "bosta": "yuksek"
+  },
+  "PIL_OLCUM": {
+   "gpio": 4,
+   "gerekli": "adc1"
+  },
+  "SDA": {
+   "gpio": 5,
+   "bosta": "yuksek"
+  },
+  "SCL": {
+   "gpio": 6,
+   "bosta": "yuksek"
+  },
+  "SES": {
+   "gpio": 43
+  },
+  "SES_GUC": {
+   "gpio": 44
+  },
+  "MOTOR": {
+   "gpio": 7
+  },
+  "LED": {
+   "gpio": 2
+  },
+  "SARJ_VAR": {
+   "gpio": 1,
+   "gerekli": "rtc"
+  }
+ },
+ "cekili_gpio": {
+  "8": 4700,
+  "9": 4700
+ },
+ "istasyon_algisi": {
+  "aciklama": "Uç, seri diyottan ve ısı anahtarından önce alınır. Bölücü: +5 V ucu - seri direnç - bacak - toprak direnci - eksi. Gerilimler hesap, hat aralığı ve iç direnç varsayım. cekili_gpio: XIAO ESP32S3 Sense şeması v1.0 ve v1.2 (R4, R5; köprü J3 fabrikada kapalı, kesilmez).",
+  "seri_ohm": 4700,
+  "toprak_ohm": 10000,
+  "ic_direnc_en_az_ohm": 30000,
+  "hat_v": [
+   4.4,
+   5.25
+  ]
+ },
+ "bos_gpio": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  43,
+  44
+ ],
+ "guc": {
+  "aciklama": "Okuma akım ve süreleri v12 bütçesinden (ölçülmedi); uyku akımı üretici belgesi s. 49.",
+  "pil_mah": 450,
+  "kullanilir_pay": {
+   "beklenen": 0.85,
+   "kotu": 0.7
+  },
+  "uyku_ma": {
+   "beklenen": 2.28,
+   "kotu": 3.0
+  },
+  "okuma_ma_s": {
+   "beklenen": [
+    [
+     200,
+     3
+    ],
+    [
+     110,
+     2
+    ],
+    [
+     120,
+     20
+    ]
+   ],
+   "kotu": [
+    [
+     300,
+     6
+    ],
+    [
+     150,
+     5
+    ],
+    [
+     250,
+     30
+    ]
+   ]
+  },
+  "gunluk_okuma": 30,
+  "kol_komutu": {
+   "aciklama": "Kol çevirme komutu (firmware/sensors/ArmGesture.h) açıkken derin uyku yok: hareket sensörü 50 Hz ölçer, işlemci hafif uykuda bekler ve 200 ms'de bir uyanıp biriken örnekleri okur. Hesap; ölçülmedi. Bugünkü uyku düzeninin (RestSleep.h) pil hesabı burada değil, isi-sonuc.json 'pil_omru'da.",
+   "ma": {
+    "beklenen": {"hafif_uyku": 5.0, "ivme_ve_donme": 3.8, "uyanip_okuma": 1.1},
+    "kotu": {"hafif_uyku": 5.5, "ivme_ve_donme": 3.9, "uyanip_okuma": 2.2, "sensor_karti_lambasi": 1.5}
+   },
+   "kaynak": "XIAO ESP32S3 Sense hafif uyku 5 mA, modem uykusu 44 mA: wiki.seeedstudio.com/xiao_esp32s3_getting_started. MPU6050 ivme + dönme 3,8 mA (DMP ile 3,9): invensense.tdk.com. Okuma: 200 ms'de 5 ms (kötü 10) × 44 mA. Sensör kartının lambası tahmin; sökülürse 0."
+  }
+ }
+}

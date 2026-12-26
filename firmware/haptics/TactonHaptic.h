@@ -34,12 +34,26 @@ enum class TactonId : uint8_t {
   LightFinderPing,     // crisp 18 ms brightness ping for ambient light finder
   FallWarning,         // urgent long-short-long fall pre-alarm (non-interruptible)
   BreakawayAlert,      // urgent 4-pulse child breakaway/strap-open alert (non-interruptible)
+  // Glass / floor-shard additions (append only). Checked by TactonPerception.h (mustStandAlone).
+  AlertGlass,          // glass break heard: 5 fast strong shorts . . . . . ("shards"), alarm family,
+                       // recognisable WITHOUT speech
+  ScanCaptured,        // floor scan: one frame taken (ack, single short)
+  ScanNothing,         // floor scan: no shard seen, slow . . — — (never "safe"); recognisable without speech
+  // Sound Recognition (append only): an information sound was recognised (doorbell, knock, cough, baby,
+  // dog ...). Three quick taps then a long, . . . —, never strong: information, not danger. It is the
+  // marker of the silent sound code (SoundCode.h): alone + the spoken name, or in quiet mode marker,
+  // pause, the sound's number. Recognisable without speech (TactonPerception.h, mustStandAlone).
+  SoundHeard,
+  // Reminders (append only, 8 Dec 2026): a reminder or timer the wearer set by voice is due. A member of
+  // the speech-paired notice family (soft — —, TactonPerception.h isSpeechPairedNotice): no new rhythm to
+  // learn; "Hatırlatma zamanı." and the wearer's own words follow (TELEFONSUZ_AJAN.md §4.8).
+  Reminder,
 };
 
 constexpr bool isSafetyAlarmTacton(TactonId id) {
   return id == TactonId::Stopped || id == TactonId::SosCountdown || id == TactonId::SosSent ||
          id == TactonId::AlarmSmoke || id == TactonId::AlertSiren || id == TactonId::AlertHorn ||
-         id == TactonId::FallWarning || id == TactonId::BreakawayAlert;
+         id == TactonId::FallWarning || id == TactonId::BreakawayAlert || id == TactonId::AlertGlass;
 }
 
 struct TactonStep {
@@ -100,6 +114,29 @@ inline TactonPattern patternFor(TactonId id) {
   static constexpr TactonStep kLightPing[] = {{18, 0, 520}};
   static constexpr TactonStep kFallWarn[] = {{300, 90, 1000}, {300, 90, 1000}, {300, 0, 1000}};
   static constexpr TactonStep kBreakaway[] = {{260, 80, 1000}, {260, 80, 1000}, {260, 80, 1000}, {260, 0, 1000}};
+  // Cam kırılması (7 Aralık 2026). Sessiz kipte konuşmasız tanınmalı; alarm ailesinin "— — —"
+  // başlangıcını bilerek kullanmaz (aile içi ayrım sese dayanır, burada ses yok). Beş hızlı güçlü
+  // kısa vuruş: kırılan camın tıkırtısı gibi. Her tactondan ≥ 1,5 sağlam ipucu uzak (en yakın:
+  // Sol ". ." ve Vardın ". — ."; 2 ipucu).
+  // Since SoundHeard (. . . —, same first three shorts) the nearest is SoundHeard at 1.5 cues: it
+  // differs at the 4th pulse (a 420 ms long vs a 70 ms short) and in level (urgent >= 900 vs normal).
+  static constexpr TactonStep kGlass[] = {{70, 90, 1000}, {70, 90, 1000}, {70, 90, 1000}, {70, 90, 1000}, {70, 0, 1000}};
+  // Tarama karesi çekildi: onay sınıfı, tek kısa (kol dururken çalar; LRA'da Tap::Click).
+  static constexpr TactonStep kScanCap[] = {{40, 0, 750}};
+  // Taramada parça görülmedi. "Temiz" ya da "tamam" gibi hissettirmemeli: onaylardan (tek kısa) ve
+  // Vardın'dan (". — .") uzak; ağır tempoda iki kısa, sonra iki uzun: ". . — —". Her tactondan
+  // ≥ 2 sağlam ipucu uzak. Konuşma (sessiz kip kapalıysa) "kaçırabilirim" der.
+  // Since SoundHeard: >= 2 cues from acks and Arrived, 1.5 from SoundHeard (never in the same
+  // situation: information sounds are held during a scan answer, TactonPerception.h StandAlone).
+  static constexpr TactonStep kScanNone[] = {{70, 300, 650}, {70, 300, 650}, {260, 300, 650}, {260, 0, 650}};
+  // Sound heard (Sound Recognition, 7 Dec 2026): . . . — fast, mid level ("ta-ta-ta-taaam", Morse V).
+  // Step for step the sound code's marker at ClockTiming::standard() (SoundCode.h), so the wearer feels
+  // the same head with speech and in quiet mode. Starts with light shorts and never reaches the alarm
+  // level: information, not danger. 1.5 robust cues from every tacton (nearest OffRoute, Arrived,
+  // AlertGlass, ScanNothing) and 3 from the direction marker . — — . (TactonPerception.h).
+  static constexpr TactonStep kSoundHeard[] = {{70, 90, 700}, {70, 90, 700}, {70, 90, 700}, {420, 0, 700}};
+  // Reminder due: the notice shape (— — soft, slow gap) like the doorbell and "okunamadı"; speech says what.
+  static constexpr TactonStep kReminder[] = {{260, 300, 650}, {260, 0, 650}};
   switch (id) {
     case TactonId::Left: return {kLeft, countOf(kLeft), true};
     case TactonId::Right: return {kRight, countOf(kRight), true};
@@ -128,6 +165,11 @@ inline TactonPattern patternFor(TactonId id) {
     case TactonId::LightFinderPing: return {kLightPing, countOf(kLightPing), true};
     case TactonId::FallWarning: return {kFallWarn, countOf(kFallWarn), false};
     case TactonId::BreakawayAlert: return {kBreakaway, countOf(kBreakaway), false};
+    case TactonId::AlertGlass: return {kGlass, countOf(kGlass), false};
+    case TactonId::ScanCaptured: return {kScanCap, countOf(kScanCap), true};
+    case TactonId::ScanNothing: return {kScanNone, countOf(kScanNone), true};
+    case TactonId::SoundHeard: return {kSoundHeard, countOf(kSoundHeard), true};
+    case TactonId::Reminder: return {kReminder, countOf(kReminder), true};
     default: return {nullptr, 0, true};
   }
 }

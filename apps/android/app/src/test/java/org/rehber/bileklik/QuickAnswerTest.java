@@ -95,6 +95,7 @@ public class QuickAnswerTest {
   public void unknownQuestionPointsToHelp() {
     assertTrue(QuickAnswer.unknown("hava nasıl").contains("hava nasıl"));
     assertTrue(QuickAnswer.unknown(null).startsWith("Anlayamadım."));
-    assertTrue(QuickAnswer.unknown("x").contains("Yardım"));
+    assertTrue(QuickAnswer.unknown("x").contains("Ne yapabilirsin de"));
+    assertEquals(VoiceCommandParser.Command.HELP, VoiceCommandParser.parse("Ne yapabilirsin"));
   }
 }

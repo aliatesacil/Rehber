@@ -276,6 +276,21 @@ public final class EmergencyPlan {
   }
 
   /** Seconds the user has to cancel before the message goes out. */
+  /** Longest countdown the accessibility timeout may ask for: an emergency must not wait long. */
+  public static final int MAX_ACCESSIBLE_COUNTDOWN_S = 30;
+
+  /**
+   * The countdown with the user's "time to take action" setting ({@code
+   * AccessibilityManager.getRecommendedTimeoutMillis}), only for a confirmed fall — the one SOS the
+   * user did not start: never shorter, at most {@link #MAX_ACCESSIBLE_COUNTDOWN_S}. A deliberate
+   * SOS (button, voice, bracelet chord) keeps its own seconds; no countdown stays no countdown.
+   */
+  public static int accessibleCountdown(Reason reason, int seconds, long recommendedMs) {
+    if (reason != Reason.FALL_CONFIRMED || seconds <= 0) return seconds;
+    long wanted = (recommendedMs + 999) / 1000;
+    return (int) Math.max(seconds, Math.min(MAX_ACCESSIBLE_COUNTDOWN_S, wanted));
+  }
+
   public static int countdownSeconds(UserProfile profile, Reason reason) {
     UserProfile p = profile == null ? UserProfile.STANDARD : profile;
     switch (reason) {
@@ -289,6 +304,15 @@ public final class EmergencyPlan {
         if (requiresConfirmation(p, reason)) return 0; // the confirmation was the guard
         return p == UserProfile.EXPERT ? 3 : 5;
     }
+  }
+
+  /**
+   * … and when nobody was asked, because the screen is dark: then the countdown is the guard of a
+   * child's or senior's own SOS too, as long as for the SOS of the wristband, which asks nothing.
+   */
+  public static int countdownSeconds(UserProfile profile, Reason reason, boolean confirmed) {
+    return countdownSeconds(
+        profile, confirmed || !requiresConfirmation(profile, reason) ? reason : Reason.BRACELET_SOS);
   }
 
   public enum Channel {
@@ -324,9 +348,11 @@ public final class EmergencyPlan {
             : "acil mesaj için paylaşım ekranı açılacak";
     if (seconds <= 0) return head + capitalize(target.replace("gönderilecek", "gönderiliyor")
         .replace("açılacak", "açılıyor")) + ".";
-    return head + seconds + " saniye içinde " + target
-        + ". Vazgeçmek için İptal'e dokun ya da iptal de.";
+    return head + seconds + " saniye içinde " + target + "." + ON_SCREEN_CANCEL_HINT;
   }
+
+  /** How to cancel on the main screen (button or voice); off screen see {@link HeadlessPolicy}. */
+  static final String ON_SCREEN_CANCEL_HINT = " Vazgeçmek için İptal'e dokun ya da iptal de.";
 
   private static String capitalize(String s) {
     return s.isEmpty() ? s : s.substring(0, 1).toUpperCase(TR) + s.substring(1);
@@ -416,9 +442,10 @@ public final class EmergencyPlan {
   // ---- Bracelet cancel ----------------------------------------------------------------------
 
   /**
-   * The PoC/assist firmware answers the phone's own STOP(5)/STOP_ALL(7) command with a STOPPED
-   * event (it runs the same stop routine as the physical button). A STOPPED event this soon
-   * after the phone wrote a stop is that echo, not the wearer.
+   * The PoC/assist firmware answers the phone's own STOP_ALL(7) command, and older versions also
+   * STOP(5), with a STOPPED event (it runs the same stop routine as the physical button). A STOPPED
+   * event this soon after the phone wrote a stop that is not acknowledged yet ({@link StopEcho}) is
+   * that echo, not the wearer.
    */
   public static final long STOP_ECHO_WINDOW_MS = 2_000L;
 
@@ -427,8 +454,8 @@ public final class EmergencyPlan {
    * FALL_CANCELLED always does. STOPPED (event 4, the physical STOP button) does too, because
    * once the bracelet has sent FALL_CONFIRMED its own pre-alarm is over and a STOP press is
    * reported only as STOPPED; it is ignored when it merely echoes a stop the phone sent
-   * {@code msSincePhoneStop} ms ago (Long.MAX_VALUE when the phone never sent one), e.g. the
-   * STOP that pausing the app sends.
+   * {@code msSincePhoneStop} ms ago (Long.MAX_VALUE when none is open), e.g. the STOP that ending
+   * a route sends.
    */
   public static boolean braceletEventCancels(int eventId, long msSincePhoneStop) {
     if (eventId == Protocol.EVT_FALL_CANCELLED) return true;
@@ -582,8 +609,13 @@ public final class EmergencyPlan {
   // ---- Countdown session -------------------------------------------------------------------
 
   public static final class Session {
+    /** "İptal …" delays a message by this much in total, however long somebody goes on talking. */
+    public static final long HOLD_MS = 5_000L;
+
     private Reason reason;
     private long deadlineMs;
+    /** No {@link #hold} reaches beyond this; set by the first one. */
+    private long heldUntilMs = Long.MAX_VALUE;
     private boolean cancelled;
     private boolean dispatched;
 
@@ -619,6 +651,17 @@ public final class EmergencyPlan {
 
     public void sendNow(long nowMs) {
       if (isActive()) deadlineMs = Math.min(deadlineMs, nowMs);
+    }
+
+    /**
+     * "İptal …" is being said: nothing goes out for this long, so that the sentence can end, but
+     * once per countdown and by {@link #HOLD_MS} at most. Returns the time left to the message.
+     */
+    public long hold(long nowMs, long ms) {
+      if (!isActive()) return Long.MAX_VALUE;
+      if (heldUntilMs == Long.MAX_VALUE) heldUntilMs = deadlineMs + HOLD_MS;
+      deadlineMs = Math.max(deadlineMs, Math.min(nowMs + ms, heldUntilMs));
+      return Math.max(0L, deadlineMs - nowMs);
     }
 
     public boolean cancel() {

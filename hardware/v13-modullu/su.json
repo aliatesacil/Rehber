@@ -1,0 +1,86 @@
+{
+ "durum": "Hesap ve tasarım. Hiçbir numune suya girmedi; IP sınıfı yalnız deneyle kazanılır.",
+ "hedef": "IPX7 (IEC 60529 madde 14.2.7): 1 m suda 30 dakika. Yağmur, el yıkama ve kazara suya düşme için. Duş/hortum jeti, sıcak su, sabunlu su, deniz ve yüzme hedefte yok. Deneyi yapılmadı.",
+ "toz": "IP'nin ilk hanesi (toz, IP6X) hedef değil: toz kabini deneyi planda yok. Su deneyi geçilse bile yalnız IPX7 söylenir, IP67 söylenmez.",
+ "govde": {
+  "malzeme": "reçine baskı; PETG kullanılırsa içi ve dışı epoksiyle kaplanır (katmanlı baskı su sızdırabilir)",
+  "e_mpa": 2000,
+  "egilme_dayanimi_mpa": 74,
+  "kaynak": "şart: basılacak reçinenin belgesinde en az bu iki değer yazmalı (kürlenmiş; ASTM D790 ya da ISO 178). Hesap bu alt sınırla yapılır. Reçine seçilmedi"
+ },
+ "recineler": [
+  {"ad": "Formlabs BioMed Clear", "e_mpa": 2300, "egilme_dayanimi_mpa": 84, "deri": true, "uygun": true, "belge": "https://cdn.shopify.com/s/files/1/2104/4351/files/2001432-TDS-ENUS-0.pdf"},
+  {"ad": "Formlabs BioMed Amber", "e_mpa": 2500, "egilme_dayanimi_mpa": 103, "deri": true, "uygun": true, "belge": "https://cdn.shopify.com/s/files/1/0151/1735/files/2001403-TDS-ENUS-0.pdf"},
+  {"ad": "Formlabs BioMed White", "e_mpa": 2020, "egilme_dayanimi_mpa": 74.46, "deri": true, "uygun": true, "belge": "https://formlabs-media.formlabs.com/datasheets/2201601-TDS-ENUS-0.pdf"},
+  {"ad": "Formlabs Standard", "e_mpa": 2200, "egilme_dayanimi_mpa": null, "deri": false, "uygun": false, "belge": "https://www.protolabs.com/services/3d-printing/plastic/formlabs-resins/formlabs-standard-resin/"},
+  {"ad": "ELEGOO Standard PJHC-D", "e_mpa": 709, "egilme_dayanimi_mpa": 30, "deri": false, "uygun": false, "belge": "https://123-3d.nl/pdf/Elegoo_Standaard_Resin_TDS_EN.pdf"}
+ ],
+ "recine_notu": "26 Aralık 2026'da belgelerinden okundu. deri: belgesinde ISO 10993-5 (hücreye zarar) ile -10 (tahriş, alerji) deneyini geçtiği yazıyor; bu, belgedeki yıkama ve kürleme tarifiyle basılan numune içindir, saat için değil. false: okunan belgede yazmıyor.",
+ "parmak": {
+  "kuvvet_n": 30,
+  "alan_mm2": 91,
+  "kaynak": "30 N: kararımız. 91 mm²: parmak ucunun 2 N'da, 45°'de ölçülen değme alanı (Dzidek 2017, pmc.ncbi.nlm.nih.gov/articles/PMC5332579). 30 N'da alan daha büyüktür ama ölçülmüşü bulunamadı; küçük saymak güvenli taraftır"
+ },
+ "malzeme": {
+  "rtv_dayanim_mpa": 1.0,
+  "film_kalinlik_mm": 0.025,
+  "film_e_mpa": 20,
+  "film_dayanim_mpa": 30,
+  "film_yapiskan_kpa": 20,
+  "kaynak": "Hepsi varsayım. Film: yara örtüsü türü yapışkanlı poliüretan film; silikon: nötr kürlenen."
+ },
+ "en_az_bant_mm": 0.8,
+ "acikliklar": {
+  "ek_yeri": {
+   "kapatici": "arka kapak, gövdenin içindeki 0,8 mm basamağa ve kendi 1,6 mm kenarı boyunca nötr silikonla yapışık; vida deliği yok. Bant köşelerdeki en dar yerdir",
+   "bant_mm": 1.9
+  },
+  "kamera": {
+   "kapatici": "Ø8,4 × 1 mm şeffaf pencere, dıştan yuvaya silikonla. Sürgülü kamera kapağı bunun dışındadır, su yolunun parçası değildir",
+   "bant_mm": 1.5,
+   "aciklik_mm": 4.4
+  },
+  "led": {
+   "kapatici": "3 mm LED kapağın deliğine epoksiyle gömülü; ayrı pencere yok",
+   "bant_mm": 1.5,
+   "aciklik_mm": 3.2
+  },
+  "tus_oku": {
+   "kapatici": "ayrı kalıpta dökülen nötr silikon zar, kapağın iç yüzüne silikonla yapışır; tuşun çevresindeki 0,4 mm'lik halka esner",
+   "bant_mm": 1.0,
+   "delik_capi_mm": 7.6,
+   "basma_kuvveti_n": 1.57
+  },
+  "tus_dur": {
+   "kapatici": "aynı; başlık 4,4 × 7,4 mm, hesapta aynı alanlı daire",
+   "bant_mm": 1.0,
+   "delik_capi_mm": 8.3,
+   "basma_kuvveti_n": 1.57
+  },
+  "hoparlor": {
+   "kapatici": "kapağın iç yüzünde su geçirmez film; 8 delik (4 × 2, aralarında 1 mm)",
+   "bant_mm": 1.0,
+   "delik_capi_mm": 3.0,
+   "film": true,
+   "arka_bosluk_mm": 0.6
+  },
+  "mikrofon": {
+   "kapatici": "aynı filmden ayrı parça; modülün mikrofonuna silikon boruyla bağlanır",
+   "bant_mm": 1.5,
+   "delik_capi_mm": 2.0,
+   "film": true,
+   "arka_bosluk_mm": 1.0
+  },
+  "sarj": {
+   "kapatici": "3 uçlu ince konnektör uç duvardaki deliğe epoksiyle gömülü, arkası (uçların çevresi) epoksiyle dolu; seri Schottky diyot, pildeyken uçlarda gerilim kalmaz",
+   "bant_mm": 2.0
+  }
+ },
+ "tus_zari_mm": 0.8,
+ "belgeli_secenek": {
+  "parca": "GORE GAW334 akustik zar, 4'lü",
+  "belge": "IP67 ve IP68 (2 m, 60 dk)",
+  "adres": "https://www.gore.com/sites/default/files/resources/pdf/2025-07/gore-acoustic-vents-portfolio-datasheet-en.pdf",
+  "satis": "GroupGets, 10 $ (arama özetinden; sayfası bot doğrulaması istedi)"
+ }
+}

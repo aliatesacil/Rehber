@@ -1,0 +1,11 @@
+# Module watch (XIAO ESP32-S3 Sense, 8 MB flash): two program slots, so an update is written beside the running program
+# and a program that fails its trial is left again (docs/architecture/TELEFONSUZ_AJAN.md section 4.19). NVS stays where it is in
+# partitions.csv and the prompt pack has the same size, so one LittleFS image serves all boards; only its address differs.
+# scripts/firmware/build_poc.sh modullu puts this file in place of partitions.csv.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x330000,
+app1,     app,  ota_1,   0x340000, 0x330000,
+spiffs,   data, spiffs,  0x670000, 0x140000,
+coredump, data, coredump,0x7F0000, 0x10000,

@@ -2,6 +2,7 @@ package org.rehber.bileklik;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
@@ -11,7 +12,9 @@ import java.util.Set;
  * Turns a decoded QR payload into one short Turkish sentence. Nothing is ever opened: links are
  * read as their domain only (with a warning for plain http or raw IP addresses), Wi-Fi codes as
  * the network name (never the password), and Turkish "TR Karekod" payment codes as merchant and
- * amount. {@link #redact} gives the payload with secrets removed for every other use (screen,
+ * amount (CRC-checked: a changed payment code is called out). GS1 codes (the İTS DataMatrix on
+ * every medicine box) and EAN/UPC barcodes go through {@link Gs1Code}: expiry date from the code,
+ * never guessed. {@link #redact} gives the payload with secrets removed for every other use (screen,
  * TalkBack, recent list, summary); the raw payload must not leave the scanner. Pure Java,
  * unit-tested.
  */
@@ -28,6 +31,7 @@ public final class QrContent {
     GEO,
     CONTACT,
     PAYMENT,
+    PRODUCT,
     OTP,
     TEXT,
     EMPTY
@@ -62,7 +66,8 @@ public final class QrContent {
    * Wi-Fi fields are honoured, so an escaped {@code \;} never leaks the rest of a password.
    */
   public static String redact(String raw) {
-    String s = raw == null ? "" : raw.trim();
+    String s = raw == null ? "" : raw.trim().replace(Gs1Code.GS, ' ');
+    if (s.startsWith(Gs1Code.EAN13_PREFIX) || s.startsWith(Gs1Code.EAN8_PREFIX)) s = s.substring(3);
     String lower = s.toLowerCase(Locale.ROOT);
     if (lower.startsWith("wifi:")) return redactWifi(s);
     if (lower.startsWith("http://")
@@ -164,8 +169,22 @@ public final class QrContent {
   }
 
   public static Description describe(String raw) {
+    return describe(raw, LocalDate.now());
+  }
+
+  /**
+   * As {@link #describe(String)}, with the date expiry warnings are measured against. A raw value
+   * prefixed with {@link Gs1Code#EAN13_PREFIX} / {@link Gs1Code#EAN8_PREFIX} is a 1-D product
+   * barcode (the scanner adds the prefix from the barcode format).
+   */
+  public static Description describe(String raw, LocalDate today) {
     String s = raw == null ? "" : raw.trim();
     if (s.isEmpty()) return new Description(Kind.EMPTY, "Karekod boş.");
+    // Not s: String.trim() also drops a leading FNC1 (GS, U+001D) that marks GS1 data.
+    if (!s.startsWith("000201")) {
+      String product = Gs1Code.describe(raw, today);
+      if (product != null) return new Description(Kind.PRODUCT, product);
+    }
     String lower = s.toLowerCase(Locale.ROOT);
     if (lower.startsWith("wifi:")) return wifi(s);
     if (lower.startsWith("otpauth://") || lower.startsWith("otpauth-migration://")) return otp(s);
@@ -192,6 +211,7 @@ public final class QrContent {
       Description pay = payment(s);
       if (pay != null) return pay;
     }
+    if (s.startsWith(LabelBook.STICKER)) return new Description(Kind.TEXT, LabelBook.BLANK);
     String safe = redact(s);
     String text = safe.length() > MAX_TEXT_CHARS ? safe.substring(0, MAX_TEXT_CHARS) + "…" : safe;
     return new Description(Kind.TEXT, "Karekod metni: " + text);
@@ -309,34 +329,15 @@ public final class QrContent {
         name == null || name.isEmpty() ? "Kartvizit karekodu." : "Kartvizit karekodu: " + name + ".");
   }
 
-  /** EMVCo merchant-presented QR (TR Karekod): tag 59 merchant, 54 amount, 53 currency 949=TRY. */
+  /**
+   * EMVCo merchant-presented QR (TR Karekod): tag 59 merchant, 60 city, 54 amount, 53 currency
+   * 949=TRY, 63 CRC-16. A well-formed code whose CRC does not match is reported as possibly changed;
+   * a malformed one is plain text.
+   */
   private static Description payment(String s) {
-    String merchant = null, amount = null, currency = null;
-    int i = 0;
-    while (i + 4 <= s.length()) {
-      String tag = s.substring(i, i + 2);
-      int len;
-      try {
-        len = Integer.parseInt(s.substring(i + 2, i + 4));
-      } catch (NumberFormatException e) {
-        return null;
-      }
-      if (i + 4 + len > s.length()) return null;
-      String value = s.substring(i + 4, i + 4 + len);
-      if (tag.equals("59")) merchant = value;
-      else if (tag.equals("54")) amount = value;
-      else if (tag.equals("53")) currency = value;
-      i += 4 + len;
-    }
-    if (i != s.length()) return null;
-    StringBuilder sb = new StringBuilder("Ödeme karekodu");
-    if (merchant != null && !merchant.isEmpty()) sb.append(", alıcı: ").append(merchant);
-    if (amount != null && !amount.isEmpty()) {
-      sb.append(", tutar: ").append(amount.replace('.', ',')).append(' ');
-      sb.append("949".equals(currency) ? "Türk lirası" : "para birimi kodu " + (currency == null ? "yok" : currency));
-    }
-    sb.append(". Ödeme yapılmadı.");
-    return new Description(Kind.PAYMENT, sb.toString());
+    Gs1Code.Payment p = Gs1Code.parseEmv(s);
+    if (p == null || !p.valid) return null;
+    return new Description(Kind.PAYMENT, Gs1Code.describeEmv(p));
   }
 
   private static String spacedDigits(String number) {

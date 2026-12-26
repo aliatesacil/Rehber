@@ -1,0 +1,744 @@
+{
+ "tarih": "2026-12-25",
+ "durum": "Belge okuması ve hesap. Ölçüm yok.",
+ "kaynaklar": {
+  "ST-AN4427": {
+   "belge": "ST AN4427 Rev 2 (Aralık 2016), conta tasarımı",
+   "adres": "https://www.st.com/resource/en/application_note/dm00103201-gasket-design-for-optimal-acoustic-performance-in-mems-microphones-stmicroelectronics.pdf"
+  },
+  "ST-AN4426": {
+   "belge": "ST AN4426 Rev 2 (Şubat 2017)",
+   "adres": "https://st.com/resource/en/application_note/an4426-digital-mems-microphones-in-beamforming-applications-stmicroelectronics.pdf"
+  },
+  "ST-AN5027": {
+   "belge": "ST AN5027 Rev 2 (2019), PDM bağlantısı",
+   "adres": "https://www.st.com/resource/en/application_note/dm00380469-interfacing-pdm-digital-microphones-using-stm32-mcus-and-mpus-stmicroelectronics.pdf"
+  },
+  "ST-MP34": {
+   "belge": "ST MP34DT05-A veri sayfası DS12239 Rev 5",
+   "adres": "https://st.com/resource/en/datasheet/mp34dt05-a.pdf"
+  },
+  "GORE-152": {
+   "belge": "GORE akustik zar tasarım rehberi PEV-152-R4 (Ekim 2026)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2026-11/gore-elec-pev-152-acoustic-design-guide-tech-en.pdf"
+  },
+  "GORE-219": {
+   "belge": "GORE zar ürün çizelgesi PEV-219-TEC-R2 (Ağustos 2024)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2025-07/gore-acoustic-vents-portfolio-datasheet-en.pdf"
+  },
+  "GORE-129": {
+   "belge": "GORE montaj rehberi PEV-129-R3 (Eylül 2023)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2026-11/gore-pev-adhesive-vents-installation-guidelines-tech-us.pdf"
+  },
+  "GORE-088": {
+   "belge": "GORE taşınabilir aygıt zarları PEV-088-R3 (Mart 2023)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2026-11/gore-portable-electronic-vents-tech-us.pdf"
+  },
+  "GORE-137": {
+   "belge": "GORE hoparlör zarları PTV-137-R2 (Ocak 2026)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2026-11/gore-ptv-acoustic-speakers-datasheet-en.pdf"
+  },
+  "GORE-144": {
+   "belge": "GORE sanayi zarı montajı PTV-144 (Mart 2021)",
+   "adres": "https://www.gore.com/sites/default/files/resources/pdf/2025-09/gore-acoustic-vents-installation-guidelines-tech-en.pdf"
+  },
+  "KNOWLES": {
+   "belge": "Knowles AN-21 Rev B (2018), rüzgâr gürültüsü",
+   "adres": "https://www.knowles.com/docs/default-source/default-document-library/an-21-microphone-wind-noise.pdf"
+  },
+  "IM67D128B": {
+   "belge": "Infineon IM67D128B veri sayfası v1.1 (3 Aralık 2025)",
+   "adres": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-im67d128b-datasheet-en.pdf"
+  },
+  "IM69D127": {
+   "belge": "Infineon IM69D127 veri sayfası v01_10 (15 Mart 2022)",
+   "adres": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-im69d127-datasheet-en.pdf"
+  },
+  "ESP-MIK": {
+   "belge": "Espressif mikrofon tasarım rehberi (ESP-SR belgesi, son sürüm)",
+   "adres": "https://docs.espressif.com/projects/esp-sr/en/latest/audio_front_end/Espressif_Microphone_Design_Guidelines.html"
+  },
+  "ESP-AFE": {
+   "belge": "Espressif ses ön işleme belgesi (ESP-SR, son sürüm), kaynak çizelgesi",
+   "adres": "https://docs.espressif.com/projects/esp-sr/en/latest/audio_front_end/README.html"
+  },
+  "ESP-I2S": {
+   "belge": "ESP-IDF I2S belgesi (ESP32-S3, kararlı sürüm)",
+   "adres": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2s.html"
+  },
+  "IDF-BASLIK": {
+   "belge": "Diskteki ESP-IDF 5.5.5 başlığı soc_caps.h, satır 228–240",
+   "adres": "/home/garipadam/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11/include/soc/esp32s3/include/soc/soc_caps.h"
+  },
+  "MICROSOFT": {
+   "belge": "Microsoft Speech SDK mikrofon dizisi önerileri (16 Aralık 2026)",
+   "adres": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-sdk-microphone"
+  },
+  "PUI-REHBER": {
+   "belge": "PUI Audio geniş bant MEMS rehberi (Aralık 2021)",
+   "adres": "https://puiaudio.com/wp-content/uploads/2022/08/Wide-BandMEMSMicrophonesApplicationGuide.pdf"
+  },
+  "PUI-24": {
+   "belge": "PUI AS02408MO-LW50-R veri sayfası Rev B (24 Temmuz 2023)",
+   "adres": "https://api.puiaudio.com/filename/AS02408MO-LW50-R.pdf"
+  },
+  "PUI-12": {
+   "belge": "PUI AS01208MS-SC12-WP-R veri sayfası Rev B (17 Ekim 2022)",
+   "adres": "https://api.puiaudio.com/filename/AS01208MS-SC12-WP-R.pdf"
+  },
+  "MAX98357A": {
+   "belge": "MAX98357A/B veri sayfası 19-6779 Rev 7 (Şubat 2016)",
+   "adres": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/kinetis/62892/1/MAX98357A-MAX98357B.pdf"
+  },
+  "ISO9921": {
+   "belge": "ISO 9921-1:1996 örnek sayfaları (eski baskı; taranmış, yerel OCR ile okundu)",
+   "adres": "https://cdn.standards.iteh.ai/samples/17805/fe19a3e1eded411886fcf28a29aad0e7/ISO-9921-1-1996.pdf"
+  },
+  "NTI": {
+   "belge": "NTi Audio, anons sistemi kabul ölçümü sayfası",
+   "adres": "https://www.nti-audio.com/en/applications/evacuation-systems/commissioning-inspection"
+  },
+  "ACCESS": {
+   "belge": "U.S. Access Board, sesli yaya sinyali kurulum sorunları",
+   "adres": "https://www.access-board.gov/research/prow/common-problems-aps-installation/installation-issues/"
+  },
+  "TORONTO": {
+   "belge": "Toronto çevre gürültüsü çalışması (Nisan 2017)",
+   "adres": "https://www.toronto.ca/wp-content/uploads/2017/11/8f4d-tph-Environmental-Noise-Study-2017.pdf"
+  },
+  "TITRESIM": {
+   "belge": "Doyon-D'Amour ve ark., tek ve iki delikli MEMS mikrofonların titreşim duyarlılığı, arXiv 2403.13643v1 (2024)",
+   "adres": "https://arxiv.org/pdf/2403.13643"
+  },
+  "BASTON": {
+   "belge": "Morioka ve Maeda, uzun baston titreşimi, Industrial Health 36 (1998) 179–190",
+   "adres": "https://www.jstage.jst.go.jp/article/indhealth1963/36/2/36_2_179/_pdf"
+  },
+  "NITTO": {
+   "belge": "Nitto Denko, US 10,368,153 B2 (taranmış, yerel OCR ile okundu)",
+   "adres": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10368153"
+  },
+  "APPLE": {
+   "belge": "Apple basın bülteni, Watch Series 4 (12 Eylül 2018)",
+   "adres": "https://www.apple.com/uk/newsroom/2018/09/redesigned-apple-watch-series-4-revolutionizes-communication-fitness-and-health"
+  },
+  "MOTOR": {
+   "belge": "Vybronics VG0832012 veri sayfası",
+   "adres": "https://www.vybronics.com/wp-content/uploads/datasheet-files/Vybronics-VG0832012-datasheet.pdf"
+  },
+  "CUI": {
+   "belge": "CUI Devices yazısı, Electronic Specifier (2018)",
+   "adres": "https://www.electronicspecifier.com/blog/how-to-design-with-mini-speakers-for-the-best-sound-and-reliability"
+  },
+  "HESAP": {
+   "belge": "Bu klasördeki hesap betikleri (ölçüm değil)",
+   "adres": "/tmp/claude-1000/s/308307728502/scratchpad/v14/akustik/betik/"
+  },
+  "ARAMA": {
+   "belge": "Yalnız arama özeti; belge açılamadı",
+   "adres": "-"
+  }
+ },
+ "kurallar": [
+  {
+   "id": "Y1",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Kasa deliği çapı",
+   "deger": "1,0–1,2 mm (seçim: 1,2)",
+   "kaynak": "ESP-MIK (>1 mm); MICROSOFT (0,8–1,0 mm); GORE-152 s.5 (genelde ≤1 mm)",
+   "guven": "dolaylı",
+   "etkisi": "Üreticiler çelişiyor: büyük delik sesi, küçük delik sivri cisme karşı zarı korur. 1,2 mm bizim orta yolumuz."
+  },
+  {
+   "id": "Y2",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Delik boyu / delik çapı",
+   "deger": "2'den küçük",
+   "kaynak": "ESP-MIK; MICROSOFT",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Ø1,2 delikte duvar en çok 2,4 mm. Espressif 1 mm duvar istiyor: 2,0 mm duvarı o noktada dıştan sığ çanakla incelt."
+  },
+  {
+   "id": "Y3",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Ses yolunun rezonansı",
+   "deger": "10 kHz üstü; 9 kHz altı kabul değil",
+   "kaynak": "GORE-152 s.8 (>10 kHz); ESP-MIK (>9 kHz)",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "16 kHz örneklemede kullanılan bant 8 kHz'te biter."
+  },
+  {
+   "id": "Y4",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Rezonans formülü",
+   "deger": "f0 = (c/2π)·√(S/(V·L′)); 3 mm'den uzun yolda cot(k·L′) = k·V/S",
+   "kaynak": "HESAP mikrofon_deligi.py; ST-AN4427 Tablo 1–3 ve GORE-152 s.8 ile karşılaştırıldı",
+   "guven": "dolaylı",
+   "etkisi": "c=343 m/s, S delik kesiti, L′=boy+0,6·yarıçap (ST'ye en iyi uyan 0,4'tü; 0,6 temkinli), V delikle mikrofon arasındaki hava (mikrofonun içi ≈0,34 mm³ dahil). ST'nin 9 noktasında etkin sapma %2,4, uydurmada kullanılmayan 3 biçimde en çok %3. GORE'un iki noktası V=3,05 mm³ uydurulunca %2 içinde."
+  },
+  {
+   "id": "Y5",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "10 kHz için en büyük hava hacmi V",
+   "deger": "Ø1,2 mm delik: yol 3 mm → 8,7 mm³; 4 mm → 6,0; 6 mm → 2,6 (Ø1,0: 6,2 / 4,2 / 1,9)",
+   "kaynak": "HESAP en_buyuk_hacim.py",
+   "guven": "dolaylı",
+   "etkisi": "Conta deliğini büyütmek ya da mikrofon önünde oda bırakmak bu sınırı aşar."
+  },
+  {
+   "id": "Y6",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Mikrofonun hemen önünde geniş oda",
+   "deger": "yasak: aynı yolda rezonansı 16,6 kHz'ten 7,5 kHz'e indirir",
+   "kaynak": "ST-AN4427 Tablo 3 s.12; GORE-152 s.9 (oda Ø4→Ø6 mm: 6→4 kHz)",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Genişleme gerekiyorsa dışta olsun (ST: dışta geniş 22,7 kHz)."
+  },
+  {
+   "id": "Y7",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "90° dönüş",
+   "deger": "zararsız: 16,6 → 15,6 kHz",
+   "kaynak": "ST-AN4427 Tablo 3 s.12",
+   "guven": "belgede okundu",
+   "etkisi": "Yan duvara dönen silikon kanal kullanılabilir."
+  },
+  {
+   "id": "Y8",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Conta malzemesi",
+   "deger": "yumuşak silikon/kauçuk: tepe 14,5 dB; sert plastik 22,0 dB",
+   "kaynak": "ST-AN4427 Tablo 5 s.14",
+   "guven": "belgede okundu",
+   "etkisi": "Basılı sert boru kullanma; silikon manşon, kısa ve sıkı geçme."
+  },
+  {
+   "id": "Y9",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Köpük conta sıkışması",
+   "deger": "%25–40 (0,4 mm köpükte 0,10–0,16 mm)",
+   "kaynak": "GORE-152 s.20",
+   "guven": "belgede okundu",
+   "etkisi": "Fazlası zarı buruşturur, azı sızdırır. Microsoft \"%70 üstü\" yazıyor ama oranı tanımlamıyor."
+  },
+  {
+   "id": "Y10",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Alt delikli / üst delikli",
+   "deger": "alt delikli seç: rezonansı genelde >20 kHz",
+   "kaynak": "GORE-152 s.10; ST-AN4426 s.5–6",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Tek yüzü dizili kartta alt delik, kartın boş ve düz yüzüne açılır: conta oraya düz oturur, parça yüksekliği işe karışmaz. Bedeli: kart kalınlığı ön hacme eklenir, lehim pastası deliğe kaçabilir. Bulunamazsa üst delikli de sınırı geçer (hesap ≈30 kHz)."
+  },
+  {
+   "id": "Y11",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Karttaki ses deliği",
+   "deger": "mikrofonun belgesindeki çap: IM67D128B için 0,375 mm, kaplamasız",
+   "kaynak": "IM67D128B s.16; PUI-REHBER s.4 (kaplamasız; kendi parçaları için ≥0,5 mm)",
+   "guven": "belgede okundu",
+   "etkisi": "Çap parçaya özeldir (IM69D127: 0,8 mm). Çevresinde kesintisiz lehim halkası."
+  },
+  {
+   "id": "Y12",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Sızdırmazlık sınaması",
+   "deger": "delik kapatılınca en az 25 dB (öneri 30 dB) zayıflama, 100 Hz–8 kHz",
+   "kaynak": "ESP-MIK",
+   "guven": "belgede okundu",
+   "etkisi": "Gürültü kaynağı 0,5 m, mikrofonda 90 dB. İlk prototipte önce bu ölçülür; zar kaybı ve dalış sonrası düzey ayrıca ölçülmeli."
+  },
+  {
+   "id": "Y13",
+   "konu": "1. Ses yolu (kasa deliğinden mikrofona)",
+   "kural": "Önerilen dizi (hesap)",
+   "deger": "duvar Ø1,2×1,2 → zar iç Ø1,6 → silikon Ø1,2×0,6 → kart Ø0,375×1,0: yol 3,1 mm, rezonans 24 kHz",
+   "kaynak": "HESAP oneri_dizi.py",
+   "guven": "dolaylı",
+   "etkisi": "Yan duvara 4 mm'lik 90° kanalla: yol 6,5 mm, 13,6 kHz; o da sınırı geçer. Zarın kütlesi hesaba katılmadı, yapışkan kalınlığı varsayıldı (0,15 mm)."
+  },
+  {
+   "id": "Z1",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Zar kaybı, iç çap 1,6 mm (1 kHz / 3 kHz)",
+   "deger": "GAW342: 0,6 / 0,5 dB; GAW337: 0,5 / 0,3; GAW348: 0,5 / 1,6; GAW334: 1,4 / 1,0; GAW344: 2,9 / 2,1",
+   "kaynak": "GORE-219 s.8 (eğriden sayısallaştırıldı); GORE-152 s.17 Şekil 19 (1 kHz)",
+   "guven": "belgede okundu",
+   "etkisi": "Kayıp konuşma için önemsiz; koruma ve bulunabilirlik seçtirir. İlk seçim GAW342, yedek GAW334."
+  },
+  {
+   "id": "Z2",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Zarın iç çapı",
+   "deger": "en az 1,6 mm: iç çap 1,0 mm olunca GAW337/342/333/334/344 1 kHz'te 3–12 dB kaybettirir (GAW348: 1 dB)",
+   "kaynak": "GORE-152 s.17 Şekil 19",
+   "guven": "belgede okundu",
+   "etkisi": "Kasa içinde Ø3,2 mm düz yer ayır (dış çap 3,2). Bedeli Z6'da: geniş zar derin dalıştan sonra daha çok bozuluyor."
+  },
+  {
+   "id": "Z3",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Yapışkan halka genişliği",
+   "deger": "öneri ≥1 mm, en az 0,7 mm",
+   "kaynak": "GORE-152 s.12",
+   "guven": "belgede okundu",
+   "etkisi": "Ø1,6/3,2 parçada halka 0,8 mm: sınırda. Yer varsa kasada Ø3,6–4 düzlük bırak."
+  },
+  {
+   "id": "Z4",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Zarla mikrofon arası",
+   "deger": "olabildiğince kısa (hedef ≤2 mm): 10 mm kanalın dış ucunda kayıp ≈4–5 dB, mikrofon yanında ≈1 dB",
+   "kaynak": "GORE-152 s.9 Şekil 6 (grafikten okundu)",
+   "guven": "belgede okundu",
+   "etkisi": "Su sınırı kasada kalsın diye zar iç duvara, mikrofon hemen arkasına."
+  },
+  {
+   "id": "Z5",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Koruma sınıfı",
+   "deger": "GAW348: IP67 (1 m, 30 dk); GAW333/334/337: IP68 (2 m, 60 dk); GAW342: IP68 (5 m, 30 dk)",
+   "kaynak": "GORE-219 s.5–6",
+   "guven": "belgede okundu",
+   "etkisi": "Bu, zarın sınıfı; saatin sınıfı değil. IP67 yine deneyle gösterilir."
+  },
+  {
+   "id": "Z6",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Dalıştan sonra kalıcı kayıp",
+   "deger": "iç çap 1,6 mm GAW337, 3 m/30 dk: 24 saat sonra +8 dB; iç çap 1,0 mm: değişmedi",
+   "kaynak": "GORE-152 s.15 Şekil 16",
+   "guven": "belgede okundu",
+   "etkisi": "1 m için sayı yazmıyor. Dalış deneyinden sonra mikrofon düzeyi yeniden ölçülmeli."
+  },
+  {
+   "id": "Z7",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Islak zar",
+   "deger": "rezonans ≈2 kHz'e iner, üstü duyulmaz; ≈30 dakikada düzelir",
+   "kaynak": "GORE-152 s.10",
+   "guven": "belgede okundu",
+   "etkisi": "Yazılım: ıslanınca ses komutu zayıflar, tuş yolu her zaman çalışmalı."
+  },
+  {
+   "id": "Z8",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Zar arkası hava hacmi",
+   "deger": "≈1–1,5 mm³; 1 m suda hava %8,8 sıkışır",
+   "kaynak": "GORE-152 s.9 (küçük tut); HESAP hesap.py",
+   "guven": "dolaylı",
+   "etkisi": "Küçük hacim hem kaybı hem dalışta zarın çökmesini azaltır."
+  },
+  {
+   "id": "Z9",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Geçirimsiz film (PU, silikon, PET)",
+   "deger": "kullanma: basıncı eşitlemez; hoparlör önünde 4 µm PET film \"cızırtılı\", bozulma %96,7 (cızırtısız gözenekli örneklerde %22–60)",
+   "kaynak": "GORE-088 s.1; NITTO Tablo 1",
+   "guven": "belgede okundu",
+   "etkisi": "v13'teki 0,025 mm PU film bu sınıfta; kaybı ve cızırtısı ölçülmedi. PET'in 1 kHz kaybı küçüktü (0,74 dB): sorun düzey değil, bozulma ve basınç. ePTFE'ye geç ya da önce dene."
+  },
+  {
+   "id": "Z10",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Kapalı kasada basınç farkı",
+   "deger": "33→15 °C: -6,0 kPa; 1 m su: 9,8; ikisi: 15,8; 1000 m yükseklik: -11,5; uçak kabini: -25,7 kPa",
+   "kaynak": "HESAP hesap.py; GORE-088 s.1 (ayrı basınç zarı gerekir)",
+   "guven": "dolaylı",
+   "etkisi": "Kasaya ses zarından ayrı küçük bir basınç eşitleme zarı koy. Su altında eşitleme durur: 15,8 kPa yükü yine taşınmalı."
+  },
+  {
+   "id": "Z11",
+   "konu": "2. Su geçirmez zar",
+   "kural": "Zar montajı",
+   "deger": "düz (kavisli değil) ve düşey yüzey; pürüz VDI 15–21; 5–10 N, 5–10 sn; 24 saat bekle",
+   "kaynak": "GORE-129; GORE-152 s.19; GORE-144",
+   "guven": "belgede okundu",
+   "etkisi": "Basılı kasanın iç yüzü o noktada zımpara/pürüzsüz olmalı."
+  },
+  {
+   "id": "Z12",
+   "konu": "2. Su geçirmez zar",
+   "kural": "İkinci su engeli: IP57 mikrofon",
+   "deger": "IM67D128B: 1 m, 30 dk (6 saat sonra sınandı); 3×2×0,98 mm, alt delikli, 67 dB(A)",
+   "kaynak": "IM67D128B s.1, s.20",
+   "guven": "belgede okundu",
+   "etkisi": "Zar delinirse mikrofon ikinci engeldir; kasaya su girmesini ise yalnız conta ve lehim halkası tutar. Saati IP67 yapmaz: toz basamağı 5."
+  },
+  {
+   "id": "R1",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Mikrofon türü",
+   "deger": "tek delikli (yönsüz); iki delikli yönlü mikrofon değil",
+   "kaynak": "KNOWLES s.3 (rüzgâr); TITRESIM Şekil 6 (titreşim)",
+   "guven": "belgede okundu",
+   "etkisi": "Yönlü mikrofon rüzgârda (Knowles) ve titreşimde (Doyon-D'Amour) daha kötü."
+  },
+  {
+   "id": "R2",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Rüzgâr alan kenarların yarıçapı",
+   "deger": ">2 mm, tercihen 4 mm",
+   "kaynak": "KNOWLES s.3",
+   "guven": "belgede okundu",
+   "etkisi": "Delik çevresinde keskin kenar yok."
+  },
+  {
+   "id": "R3",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Korunmuş bölge",
+   "deger": "deliğin rüzgâr yönünde en az 2 mm (tercihen 4 mm) önünden başlasın",
+   "kaynak": "KNOWLES s.4",
+   "guven": "belgede okundu",
+   "etkisi": "Delik geniş ve sığ bir çanağın ortasına: Ø5–9 mm."
+  },
+  {
+   "id": "R4",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Yol uzunluğu",
+   "deger": "her iki katında rüzgâr 6 dB azalır, ≈4 mm'ye kadar",
+   "kaynak": "KNOWLES s.5",
+   "guven": "belgede okundu",
+   "etkisi": "Toplam yol 3–4 mm iyi denge: rezonans sınırı da tutuyor."
+  },
+  {
+   "id": "R5",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Deliğin yeri",
+   "deger": "yan duvar ya da kapağın 45° kenar pahı; düz üst yüz değil",
+   "kaynak": "GORE-144 (düz ve düşey yüzey); APPLE; giysi için sayı bulunamadı",
+   "guven": "dolaylı",
+   "etkisi": "El tarafına bakan kenar kola en az sürtünür (öneri, denenmedi). Yan duvarda 90° kanal gerekir."
+  },
+  {
+   "id": "R6",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Mikrofon sayısı",
+   "deger": "bir",
+   "kaynak": "Tasarım seçimi; ESP-AFE (S3, tek çekirdek, çift yönlü kip: 1 mikrofon %47,6, 2 mikrofon %89,4)",
+   "guven": "dolaylı",
+   "etkisi": "İkinci delik ikinci sızıntı yeri ve iki kata yakın işlem yükü. Kartta aynı DATA hattına boş yer ayrılabilir."
+  },
+  {
+   "id": "R9",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "İkinci mikrofon konursa aralık",
+   "deger": "en az 40 mm (Microsoft 40; Espressif 40–65)",
+   "kaynak": "MICROSOFT; ESP-MIK",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Kart ≈55 mm: iki uca konursa sığar, ama biri hoparlöre yakın kalır."
+  },
+  {
+   "id": "R7",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Kol hışırtısı",
+   "deger": "≈74–79 dB (koşu/yavaş koşu, giysi–gövde sürtünmesi)",
+   "kaynak": "ARAMA: Fibers and Polymers 2009, doi 10.1007/s12221-009-0557-z (yayıncı sayfası 503 verdi)",
+   "guven": "dolaylı",
+   "etkisi": "Deliğe değen kumaş yazılımla silinmez; delik içe çekik olmalı."
+  },
+  {
+   "id": "R8",
+   "konu": "3. Rüzgâr ve giysi kolu",
+   "kural": "Alt kesme süzgeci",
+   "deger": "200–300 Hz, yazılımda (S3'ün PDM girişinde donanım alt kesmesi yok)",
+   "kaynak": "IDF-BASLIK; ESP-I2S (alt kesme ayarı yalnız çıkışta); KNOWLES s.2 (anlaşılırlık öndeyse alt kesme yükseltilebilir; telefon bandı 300 Hz–4 kHz)",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "300 Hz 4. derece: 100 Hz'te −38 dB, 50 Hz'te −62 dB (hesap). Konuşma tanımaya etkisi ölçülmedi; önce ham sesle karşılaştır."
+  },
+  {
+   "id": "E1",
+   "konu": "4. Hoparlörden mikrofona kaçak",
+   "kural": "Hoparlörün mikrofondaki düzeyi",
+   "deger": "≤102 dB (1 kHz) → aralık en az 4 cm",
+   "kaynak": "ESP-MIK; PUI-24 eğrisi (1 kHz'te 94 dB, 10 cm, 0,8 W); HESAP",
+   "guven": "dolaylı",
+   "etkisi": "Kabaca saatin iki ucu demek. Aynı yüzde üst sınır hesabıdır; ayrı yüzde kaçak azalır."
+  },
+  {
+   "id": "E2",
+   "konu": "4. Hoparlörden mikrofona kaçak",
+   "kural": "Yerleşim",
+   "deger": "mikrofon ve hoparlör ayrı uçta, mümkünse ayrı yüzde",
+   "kaynak": "APPLE (Watch Series 4'te mikrofon yankıyı azaltmak için taşındı; yeni yeri bültende yazmıyor); E1",
+   "guven": "dolaylı",
+   "etkisi": "Hoparlör bir uçta, mikrofon karşı uçta."
+  },
+  {
+   "id": "E3",
+   "konu": "4. Hoparlörden mikrofona kaçak",
+   "kural": "Ayrı hacim",
+   "deger": "mikrofonun ön yolu kasa havasına açılmaz; tam çevre conta",
+   "kaynak": "PUI-REHBER s.4 (yankının sık nedeni sızdıran conta); ESP-MIK (≥25 dB)",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Kasanın içi hoparlörün arka hacmi olabilir, yeter ki mikrofon yolu ondan ayrı olsun."
+  },
+  {
+   "id": "E4",
+   "konu": "4. Hoparlörden mikrofona kaçak",
+   "kural": "Konuşurken dinlememe",
+   "deger": "tuşla konuşmada yeter, siren/korna uyarısında yetmez: saatin sesi 4 cm'de 87 dBA, kullanıcınınki 30 cm'de 70 dBA; bitince 200 ms bekle",
+   "kaynak": "HESAP; ISO9921 Tablo 1; firmware/sensors/SoundAlertDetector.h satır 909 (kEchoTailMuteMs=200)",
+   "guven": "dolaylı",
+   "etkisi": "Saat konuşurken \"dur\" sözünü, siren ve korna sesini duymaz; yazılım bugün de böyle. Sözü tuş kesmeli, sokakta cümleler kısa olmalı."
+  },
+  {
+   "id": "E5",
+   "konu": "4. Hoparlörden mikrofona kaçak",
+   "kural": "İleride söz kesme istenirse",
+   "deger": "Espressif yankı giderici, S3, 1 mikrofon: tek çekirdeğin %47,6'sı, 46 KB iç bellek, 936 KB PSRAM; oynatma sesi başvuru kanalı olarak ister",
+   "kaynak": "ESP-AFE",
+   "guven": "belgede okundu",
+   "etkisi": "N16R8 modülde (8 MB PSRAM) yer var; donanım değişmez. Microsoft hoparlörlü aygıtta yankı gidermeyi zorunlu sayıyor; dinleme susturulduğu için şimdilik gerekmiyor."
+  },
+  {
+   "id": "T1",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Titreşimin mikrofondaki karşılığı",
+   "deger": "1 g ≈ 67 dB SPL (eşitlikten hesap, 45 mPa/g); ölçülen ≈0,04–0,1 Pa/g = 66–74 dB SPL",
+   "kaynak": "TITRESIM eşitlik 1, Şekil 6 (grafikten okundu)",
+   "guven": "dolaylı",
+   "etkisi": "Tek delikli mikrofonda frekansa bağlı değil. Yan eksen ölçümü eksendekinden yüksek. Yazarlar tek delikli ölçümün fazla çıkmış olabileceğini söylüyor."
+  },
+  {
+   "id": "T2",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Kanal boyu ve zar ağırlığı",
+   "deger": "kanalın her mm'si +11,8 mPa/g; zarın her 1 g/m²'si en çok +9,8 mPa/g; 0,025 mm PU filmle 1 g ≈ 85 dB",
+   "kaynak": "HESAP (TITRESIM eşitlik 1'den türetildi)",
+   "guven": "dolaylı",
+   "etkisi": "Ağır film tuş ve baston sesini 17 dB'ye kadar büyütür: hafif ePTFE seç."
+  },
+  {
+   "id": "T3",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Bastonun bilekteki darbesi",
+   "deger": "tepe 17–50 m/s² (1,8–5,1 g); çoğu 100 Hz altında; saniyede 1,5–2 vuruş",
+   "kaynak": "BASTON Tablo 4 (s.187), Şekil 9, s.184",
+   "guven": "belgede okundu",
+   "etkisi": "Mikrofonda tepe 72–81 dB SPL (hesap; yan eksende 7 dB fazla olabilir). 100 Hz altını alt kesme azaltır, üst bandı kalır. Tek kişiyle ölçülmüş."
+  },
+  {
+   "id": "T4",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "İki delikli mikrofon bilekte",
+   "deger": "kullanma: 50 Hz'te 12,9 Pa/g → baston darbesi 130 dB SPL tepe",
+   "kaynak": "TITRESIM eşitlik 13 ve Şekil 6; HESAP",
+   "guven": "dolaylı",
+   "etkisi": "Karşılaştırma: IM67D128B'nin taşma sınırı 128 dB SPL."
+  },
+  {
+   "id": "T5",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Titreşim motoru",
+   "deger": "titreşirken ve bittikten sonra 300 ms dinleme yok (frensiz sürüşte 100 ms'de yalnız 8 dB söner, −20 dB için 266 ms)",
+   "kaynak": "MOTOR s.5 (1,0–1,8 g, 100 g kalıpta; ivmenin yarıya inmesi en çok 80 ms; 10 cm'de ≤50 dB(A)); HESAP",
+   "guven": "dolaylı",
+   "etkisi": "Mikrofonda 67–72 dB SPL (hesap). Yazılım bugün ses modelinde 300 ms, kural algılayıcılarında 200 ms susuyor: 300'e eşitle. Frenleyen sürücüyle kısalabilir, ölçülmeli."
+  },
+  {
+   "id": "T6",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Yerleşim",
+   "deger": "mikrofon anten, yükselteç, motor ve beslemeden uzak; hoparlör yaylı temasla ya da yüzey montajla mikrofonun kartında olmasın",
+   "kaynak": "PUI-REHBER s.3",
+   "guven": "belgede okundu",
+   "etkisi": "Hoparlörü telle bağla. Öneri: motor kasa tabanına yapışık ve mikrofonun karşı ucunda; mikrofon kasaya yalnız silikonla değsin."
+  },
+  {
+   "id": "T7",
+   "konu": "5. Gövdeden iletilen ses (tuş, motor, baston)",
+   "kural": "Tuş sesi",
+   "deger": "üretici sayısı bulunamadı; basıştan sonra 100–150 ms yok say",
+   "kaynak": "bulunamadı",
+   "guven": "tahmin",
+   "etkisi": "Tuş ile mikrofon ayrı kenarda; düşük kuvvetli tuş daha sessiz (E-Switch yazısı, sayı vermiyor)."
+  },
+  {
+   "id": "P1",
+   "konu": "6. PDM bağlantısı",
+   "kural": "İki mikrofon tek DATA hattında",
+   "deger": "olur: birinin L/R ucu GND, ötekinin VDD; saat ortak",
+   "kaynak": "ST-AN5027 s.8–10; IM67D128B s.13",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "İkinci mikrofon yeri bacak harcamaz."
+  },
+  {
+   "id": "P2",
+   "konu": "6. PDM bağlantısı",
+   "kural": "Saat",
+   "deger": "2,048 MHz (16 kHz × 128)",
+   "kaynak": "ESP-I2S (DSR_16S = 128×); IM67D128B s.9 (1,91–2,09 MHz bandı)",
+   "guven": "belgede okundu",
+   "etkisi": "Her mikrofon bu saati almaz: IM69D127'nin bantlarında 1,024 ve 2,048 MHz yok; MP34DT05-A en az 1,2 MHz ister."
+  },
+  {
+   "id": "P3",
+   "konu": "6. PDM bağlantısı",
+   "kural": "Seri direnç",
+   "deger": "≈100 Ω, her mikrofonun DATA çıkışında, mikrofona yakın",
+   "kaynak": "IM67D128B s.13; IM69D127 s.10 (aynı üretici)",
+   "guven": "belgede okundu",
+   "etkisi": "Belge \"eklenebilir\" diyor: yerini koy. Saat hattında da 0–47 Ω yeri bırak (tahmin)."
+  },
+  {
+   "id": "P4",
+   "konu": "6. PDM bağlantısı",
+   "kural": "Hat yükü ve ayırma",
+   "deger": "DATA ≤100 pF; VDD'ye 1 µF, bacağa bitişik",
+   "kaynak": "IM67D128B s.10, s.13; ST-MP34 s.3, s.6 (ayrıca 100 nF)",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "6 cm iz bu sınırın çok altında kalır."
+  },
+  {
+   "id": "P5",
+   "konu": "6. PDM bağlantısı",
+   "kural": "İz uzunluğu",
+   "deger": "≈15 cm'ye kadar dirençsiz de çalışır; uzunsa saat çıkışına 20–100 Ω",
+   "kaynak": "ARAMA: InvenSense AN-1003 (site 503 verdi)",
+   "guven": "dolaylı",
+   "etkisi": "Saat kartında sorun değil; izi antenden ve yükselteç çıkışından uzak tut."
+  },
+  {
+   "id": "P6",
+   "konu": "6. PDM bağlantısı",
+   "kural": "ESP32-S3 PDM girişi",
+   "deger": "stereo var: hat başına 2 yuva, 4 hat, en çok 8 mikrofon; PCM'e çevirme yalnız I2S0'da; 16 bit",
+   "kaynak": "ESP-I2S; IDF-BASLIK",
+   "guven": "iki kaynakta okundu",
+   "etkisi": "Hoparlör yükselteci I2S1'e bağlanır."
+  },
+  {
+   "id": "P7",
+   "konu": "6. PDM bağlantısı",
+   "kural": "Kamera ile çakışma",
+   "deger": "yok: ESP32-S3'te kamera LCD_CAM birimini kullanır, I2S0 mikrofona kalır",
+   "kaynak": "IDF-BASLIK satır 35–36; firmware/esp32/RehberPoc/PocCamera.cpp satır 709",
+   "guven": "belgede okundu",
+   "etkisi": "Eski ESP32'de ikisi I2S0'ı paylaşıyordu. Ana kartta kamera çekerken mikrofon açık kalabilir; kartta denenmedi."
+  },
+  {
+   "id": "H1",
+   "konu": "7. Hoparlör",
+   "kural": "24×15 mm sınıfının düzeyi",
+   "deger": "95 ± 3 dB (0,8 W sinüs, 10 cm); f0 850 Hz; 500 Hz'te 81 dB",
+   "kaynak": "PUI-24 s.1–2",
+   "guven": "belgede okundu",
+   "etkisi": "v13'teki parçanın belgesi yok; bu, aynı boyda belgeli bir örnek."
+  },
+  {
+   "id": "H2",
+   "konu": "7. Hoparlör",
+   "kural": "Yükselteç gücü (8 Ω)",
+   "deger": "3,7 V: 0,77 W; 5 V: 1,4 W (%1 bozulma)",
+   "kaynak": "MAX98357A, Electrical Characteristics",
+   "guven": "belgede okundu",
+   "etkisi": "Pilden beslemek yeter; 5 V yalnız ≈2,6 dB kazandırır."
+  },
+  {
+   "id": "H3",
+   "konu": "7. Hoparlör",
+   "kural": "Konuşmada gerçek düzey",
+   "deger": "10 cm'de 69 dBA (0,77 W'lık yükselteçle bile)",
+   "kaynak": "HESAP konusma_karsilastir.py: projenin 12 seslendirme dosyası × PUI-24 eğrisi",
+   "guven": "dolaylı",
+   "etkisi": "Konuşmanın tepesi ortalamasından 16–18 dB yüksek; ortalama güç yalnız ≈25–40 mW (hesap)."
+  },
+  {
+   "id": "H4",
+   "konu": "7. Hoparlör",
+   "kural": "Bedava kazanç",
+   "deger": "400 Hz alt kesme + 14 dB sınırlayıcı: 79 dBA (+10 dB)",
+   "kaynak": "HESAP konusma_karsilastir.py",
+   "guven": "dolaylı",
+   "etkisi": "Yazılımda yapılır, parça istemez. Anlaşılırlık dinlenerek denenmeli."
+  },
+  {
+   "id": "H5",
+   "konu": "7. Hoparlör",
+   "kural": "Dışarıda gereken düzey",
+   "deger": "kulakta ortam gürültüsü + 2 dBA (en az); anons kuralı +10 dB ve ≥65 dBA",
+   "kaynak": "ISO9921 §5.6 ve §6.3 (konuşma − SIL ≥10 dB, SIL ≈ gürültü − 8 dB); NTI",
+   "guven": "belgede okundu",
+   "etkisi": "Görme engelli yaya için 2–5 dB üstü yeter; fazlası trafik sesini örter (ACCESS)."
+  },
+  {
+   "id": "H6",
+   "konu": "7. Hoparlör",
+   "kural": "Sokak gürültüsü",
+   "deger": "ara sokak 60, ana cadde 72 dBA (gündüz ortalaması)",
+   "kaynak": "TORONTO Tablo 2 (3,5–4 m yükseklikte)",
+   "guven": "belgede okundu",
+   "etkisi": "Kulakta gereken: 62 ve 74 dBA."
+  },
+  {
+   "id": "H7",
+   "konu": "7. Hoparlör",
+   "kural": "Duyulma uzaklığı",
+   "deger": "ana cadde 10–18 cm; ara sokak 37–67 cm",
+   "kaynak": "HESAP hesap.py (H4 ile; alt uç 5 dB kasa+zar kaybı varsayar)",
+   "guven": "dolaylı",
+   "etkisi": "Ana caddede saat kulağa yaklaştırılmalı. Yazılım konuşmadan önce gürültüyü ölçüp bunu titreşimle istemeli."
+  },
+  {
+   "id": "H8",
+   "konu": "7. Hoparlör",
+   "kural": "Arka hacim",
+   "deger": "üretici 24×15 için hacim yazmıyor; başlangıç ≈3,7 cm³ (gövdenin 3 katı), derinlik ≈ çap",
+   "kaynak": "ARAMA: Same Sky blogu; CUI",
+   "guven": "dolaylı",
+   "etkisi": "Ayrı kutu yerine kasanın bütün havası kullanılabilir. PUI'nin 12 mm'liği 2 cm³ kutuda ölçülmüş."
+  },
+  {
+   "id": "H9",
+   "konu": "7. Hoparlör",
+   "kural": "Ön açıklık",
+   "deger": "hoparlör alanının en az %20'si: Ø3 delikten en az 9 (v13'te 8 → %18); koni ile kapak arası 1–2 mm",
+   "kaynak": "CUI; HESAP",
+   "guven": "belgede okundu",
+   "etkisi": "v13'te film ile hoparlör arası 0,6 mm; koninin gövde içindeki derinliği bilinmediği için yetip yetmediği söylenemez."
+  },
+  {
+   "id": "H10",
+   "konu": "7. Hoparlör",
+   "kural": "Hoparlör zarı",
+   "deger": "gözenekli PTFE (≥2 cm³/cm²/sn): kayıp 0,5–0,8 dB (1 kHz, Ø13 mm açıklık), cızırtı yok; 50 kPa su giriş basınçlı örnek 0,66 dB",
+   "kaynak": "NITTO Tablo 1",
+   "guven": "belgede okundu",
+   "etkisi": "Gereken yük 15,8 kPa (Z10): 5 ve 8 kPa'lık açık zarlar yetmez, 50 kPa'lık sınıfı iste. Hava geçirgenliği 2'nin altındakiler cızırdıyor."
+  },
+  {
+   "id": "H11",
+   "konu": "7. Hoparlör",
+   "kural": "GORE hoparlör zarı (Series 412)",
+   "deger": "iç/dış Ø 6,5/13, 9/19, 13/25, 20/29 mm; IPx8 (2 m, 30 dk); ses kaybı yazmıyor",
+   "kaynak": "GORE-137 s.2–3",
+   "guven": "belgede okundu",
+   "etkisi": "15 mm genişliğe sığan tek boy 6,5/13; açıklığı hoparlör alanının %11'i (öneri ≥%20). Özel kesim levha ya da kapakta Ø19 mm düz yer (9/19: %20) gerekir."
+  },
+  {
+   "id": "H12",
+   "konu": "7. Hoparlör",
+   "kural": "Kendisi su geçirmez hoparlör",
+   "deger": "PUI AS01208MS-SC12-WP-R: IPX8, 12×5,5×3,1 mm, 0,3 W; konuşmada 5–7 dB daha kısık (hesap)",
+   "kaynak": "PUI-12 s.1–3; HESAP",
+   "guven": "dolaylı",
+   "etkisi": "Zar istemez ve az yer tutar; ama 10 cm'de 71–74 dBA (hesap, kasa kaybı yok sayıldı), ana caddede gereken 74 dBA'nın altında ya da tam sınırında. 24×15 + ePTFE daha iyi."
+  }
+ ],
+ "belirsizler": [
+  "Hiçbir şey ölçülmedi, prototip yok. \"Hesap\" yazan satırlar model sonucudur.",
+  "Kullanılacak 24×15 hoparlörün (v13'teki mağaza ürünü) belgesi yok; sayılar aynı boydaki PUI AS02408MO'nundur. Parça başına ±3 dB yazıyor.",
+  "Kasa, kapalı arka hacim ve hoparlör zarının toplam kaybı bilinmiyor; 5 dB varsayıldı. GORE hoparlör zarının kaybını yazmıyor.",
+  "Hoparlörün gerçekten istediği arka hacim bulunamadı (\"gövdenin 3 katı\" yalnız arama özetinde görüldü).",
+  "Kol sürtünmesi ve tuş tıkı için mikrofonda ölçülmüş üretici sayısı bulunamadı. Deliğin el tarafında olması öneridir, denenmedi.",
+  "Baston değeri tek kişiyle, 1998'de ölçülmüş; kayışla bağlı saatte farklı olabilir. Darbenin mikrofondaki düzeyi hesaptır.",
+  "v13'teki 0,025 mm PU filmin ses kaybı ve cızırtısı ölçülmedi. Nitto deneyi PET ile ve Ø13 mm açıklıktadır; Ø3 mm deliklerde daha iyi çıkabilir.",
+  "GAW342/GAW334 zarlarının ve IM67D128B mikrofonun adetli fiyatı, stoğu ve Türkiye'ye gelişi bu çalışmada aranmadı.",
+  "Motorun sönmesi üstel varsayıldı; frenleyen sürücüyle ne kadar kısaldığı ölçülmedi.",
+  "v12'nin aday mikrofonu (MEMSensing MSM261D3526H1CPM) üst deliklidir; 2,048 MHz'te çalışıp çalışmadığına bu çalışmada bakılmadı.",
+  "ISO 9921-1:1996 eski baskıdır ve yalnız örnek sayfaları okundu. Toronto ölçümleri direkte, 3,5–4 m yüksektedir; kaldırımda daha gürültülü olabilir.",
+  "Açılamayan belgeler: InvenSense AN-1003 ve AN-1124 (503), Infineon AN557 (giriş istiyor), Knowles SiSonic rehberi (404), Nitto ürün belgesi (yok). Yerlerine patent ya da başka üretici kullanıldı.",
+  "2,048 MHz PDM alımı ve yazılım süzgeci kartta denenmedi; yalnız ESP-IDF belgesi ve başlığı okundu."
+ ]
+}

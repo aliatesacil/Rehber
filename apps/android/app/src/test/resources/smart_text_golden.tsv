@@ -1,0 +1,187 @@
+# One label, one meaning: services/ocr/app.py extract_smart_highlights() (after normalize_ocr_numbers) and
+# SmartTextAnalyzer.java must both read these the same way. Today is 2026-12-05.
+# Columns: who<TAB>label<TAB>expiry ISO<TAB>price<TAB>dose<TAB>allergen groups<TAB>phone
+#   who: both = checked on the phone and on the server; android = the server does not do this (yet).
+#   price without "TL"; allergen groups are the server's names, sorted ("gluten" covers wheat, barley, rye, oat;
+#   "fındık" covers tree nuts; "balık" covers shellfish). "-" = nothing found. \n is a line break.
+# --- expiry ---
+both	SKT: 08.2027	2027-08-31	-	-	-	-
+both	SKT: 08/2027	2027-08-31	-	-	-	-
+both	S.K.T. 31.12.2027	2027-12-31	-	-	-	-
+both	TETT: 12/03/2027	2027-03-12	-	-	-	-
+both	EXP 2028-02	2028-02-29	-	-	-	-
+both	Son Kullanma Tarihi: Ocak 2027	2027-01-31	-	-	-	-
+both	SKT: 15 Mart 2027	2027-03-15	-	-	-	-
+both	TETT Şubat 2028	2028-02-29	-	-	-	-
+both	SKT: AĞUSTOS 2027	2027-08-31	-	-	-	-
+both	SKT ARA 2027	2027-12-31	-	-	-	-
+both	Son Tüketim Tarihi: 02.08 2027	2027-08-02	-	-	-	-
+both	s«T: 12.2027	2027-12-31	-	-	-	-
+both	SKI: 02/2028	2028-02-29	-	-	-	-
+both	SKT: 0412029	2029-04-30	-	-	-	-
+both	ÜT: 08.2024\nSKT: 08.2027	2027-08-31	-	-	-	-
+both	Üretim Tarihi: 22.11.2026	-	-	-	-	-
+both	Lot 5K440	-	-	-	-	-
+both	SKT: 12.2O27	-	-	-	-	-
+both	SKT: 08.20	-	-	-	-	-
+both	SKT: 31.12.20	-	-	-	-	-
+both	TETT: 12.01	-	-	-	-	-
+both	SKT: 45.13.2027	-	-	-	-	-
+both	ÜT:\nSKT:\n01.2024\n01.2027	-	-	-	-	-
+both	ÜT / SKT: 01.2024 / 01.2027	-	-	-	-	-
+both	SKT: 08.2027\nSKT: 03.2026	-	-	-	-	-
+both	SKT: 01.2024 01.2027	-	-	-	-	-
+both	SKT\n01.2024\n01.2027	-	-	-	-	-
+both	SKT / ÜT: 01.2027 / 01.2024	-	-	-	-	-
+both	Üretim ve Son Kullanma Tarihi: 01.2024 - 01.2027	-	-	-	-	-
+both	08.2027 SKT 08.2024 ÜT	-	-	-	-	-
+both	SKT: 08.2027 ÜT: 08.2024	2027-08-31	-	-	-	-
+both	SKT: 08.202	-	-	-	-	-
+both	SKT: 08.20275	-	-	-	-	-
+both	ZEYTİNYAĞI SKT: 1.250,00 TL	-	1.250,00	-	-	-
+both	SKT: 08.2027 20 tablet	2027-08-31	-	-	-	-
+both	SKT: 08/27 8690123456789	2027-08-31	-	-	-	-
+both	SKT: OCAK 20	-	-	-	-	-
+both	SKT: OCA 20	-	-	-	-	-
+both	SKT 08.27 12.50 ₺	2027-08-31	-	-	-	-
+both	Son Kul. Tar.: 08.2027	2027-08-31	-	-	-	-
+both	EXP DATE: 08/2027	2027-08-31	-	-	-	-
+both	Son Tüketim Tatihi: 21.11.2027	2027-11-21	-	-	-	-
+# --- price ---
+both	TOPLAM: 1000 TL	-	1000	-	-	-
+both	TOPLAM: 1.000,00 TL	-	1.000,00	-	-	-
+both	TOPLAM: 12345,67 TL	-	12345,67	-	-	-
+both	Çay 39,90 ₺	-	39,90	-	-	-
+both	MARKET\nDomates\nBirim fiyat: 443,37 TL/kg\nFİYAT: 221,69 TL	-	221,69	-	-	-
+both	Domates 443,37 TL/kg	-	-	-	-	-
+both	Birim fiyat: 443,37 TL/kg	-	-	-	-	-
+both	Birim fiyat: 443,37 TUkg\nFİYAT: 221,69 TL	-	221,69	-	-	-
+both	TOPLAM 85,00\nGENEL TOPLAM 102,00	-	102,00	-	-	-
+both	FİYAT: 220, ,83 TL	-	220,83	-	-	-
+both	Cam 12,50 TL'den	-	12,50	-	-	-
+both	ARA TOPLAM 85,00\nTOPLAM 102,00	-	102,00	-	-	-
+both	TOPLAM *145,50	-	145,50	-	-	-
+both	Eski fiyat: 99,90 TL\nFiyat: 79,90 TL	-	79,90	-	-	-
+both	FİYAT: 12 50 TL	-	-	-	-	-
+both	FİYAT: 1 250,00 TL	-	-	-	-	-
+both	TV 1 250 TL	-	-	-	-	-
+both	TV 1 250 TL\nKablo 30 TL	-	-	-	-	-
+both	TOPLAM: 12 50	-	-	-	-	-
+both	TOPLAM: 12 50 TL\nFİYAT: 10,00 TL	-	-	-	-	-
+both	TOPLAM .50 TL	-	-	-	-	-
+both	TOPLAM: 1.2.3 TL	-	-	-	-	-
+both	TV 12345.678 TL	-	-	-	-	-
+both	Kablo 10-15 TL	-	-	-	-	-
+both	TOPLAM 2 x 45,00 TL	-	-	-	-	-
+both	3x12,50 TL	-	-	-	-	-
+both	TOPLAM: 12O,50 TL	-	-	-	-	-
+both	TOPLAM 12 TL 50 kuruş	-	-	-	-	-
+both	1.200 TÜRK LİRASI	-	-	-	-	-
+both	TOPLAM 5 ADET 120,00 TL	-	120,00	-	-	-
+both	TOPLAM 3 ÜRÜN\nÖDENECEK 45,00 TL	-	45,00	-	-	-
+both	TOPLAM 5 ADET\nKablo 30 TL	-	-	-	-	-
+# --- dose: the whole printed number or nothing, never a piece of it ---
+both	2X1 tok karnına	-	-	2X1 tok karnına	-	-
+both	DIGOXIN\n2x0.125 mg	-	-	2x0.125 mg	-	-
+both	2x0,5 mg	-	-	2x0,5 mg	-	-
+both	2 x 0,25 mg	-	-	2 x 0,25 mg	-	-
+both	D VİTAMİNİ 1.200.000 IU	-	-	1.200.000 IU	-	-
+both	XYZ 12 5 mg	-	-	-	-	-
+both	.5 mg tablet	-	-	-	-	-
+both	O,5 mg tablet	-	-	-	-	-
+both	05 mg tablet	-	-	-	-	-
+both	0, 5 mg	-	-	-	-	-
+both	1.2.3 mg	-	-	-	-	-
+both	v1.500 mg	-	-	-	-	-
+both	Augmentin 500/125 mg	-	-	-	-	-
+both	5-10 mg	-	-	-	-	-
+both	2x1 25 mg	-	-	-	-	-
+both	1/2 tablet	-	-	-	-	-
+both	Günde 1-2 tablet	-	-	-	-	-
+both	Günde 2,5 ölçek	-	-	-	-	-
+both	Günde 2-3 kez	-	-	-	-	-
+both	250 mg/2,5 ml	-	-	250 mg/2,5 ml	-	-
+both	Omega-3 1000 mg	-	-	1000 mg	-	-
+# --- dose ---
+both	Parol 500 mg	-	-	500 mg	-	-
+both	PARODEX\n2,5 mg tablet\n20 tablet	-	-	2,5 mg	-	-
+both	75 mgfilm tablet	-	-	75 mg	-	-
+both	Vitamin D 1000 IU	-	-	1000 IU	-	-
+both	250 mg/5 ml	-	-	250 mg/5 ml	-	-
+both	20 film tablet	-	-	-	-	-
+both	5 ma	-	-	-	-	-
+both	Günde 2 kez	-	-	Günde 2 kez	-	-
+both	Parol 500 mg günde 2 kez tok karnına	-	-	500 mg, günde 2 kez tok karnına	-	-
+both	Süzme Yoğurt\nNet: 250 g	-	-	-	süt	-
+both	Makarna 500 g	-	-	-	-	-
+both	Maden suyu 200 ml	-	-	-	-	-
+both	Augmentin 1 g film tablet	-	-	1 g	-	-
+both	2x1 tok karnına	-	-	2x1 tok karnına	-	-
+both	Kola 2x1 L	-	-	-	-	-
+both	PARASETAMOL\n5 00 mg tablet	-	-	-	-	-
+both	2 50 mg tablet	-	-	-	-	-
+both	Devit D3 1000 IU	-	-	1000 IU	-	-
+# --- allergens ---
+both	İçindekiler: süt tozu, buğday unu	-	-	-	gluten,süt	-
+both	Gluten içermez	-	-	-	-	-
+both	Yer fıstığı ve susam içerir	-	-	-	susam,yer fıstığı	-
+both	Soya lesitini, yumurta	-	-	-	soya,yumurta	-
+both	Sütlü çikolata	-	-	-	süt	-
+both	Fındıklı gofret	-	-	-	fındık	-
+both	Buğdaylı, susamlı kraker	-	-	-	gluten,susam	-
+both	sut, bugday, cavdar	-	-	-	gluten,süt	-
+both	Hardal, kereviz ve sülfit içerir	-	-	-	hardal,kereviz,sülfit	-
+both	Laktozsuz, glutensiz ürün	-	-	-	-	-
+both	Süt içerir gluten içermez	-	-	-	süt	-
+both	Kazein ve badem içerebilir	-	-	-	fındık,süt	-
+both	Adı Soyadı: Ayşe	-	-	-	-	-
+both	Balıkesir Cevizlibağ Çavdarhisar	-	-	-	-	-
+both	Tablo sütun başlığı	-	-	-	-	-
+# --- phone ---
+both	Tel: 0532 123 45 67	-	-	-	-	05321234567
+both	Çağrı merkezi 444 0 123	-	-	-	-	4440123
+# --- independent red team review, 22 Dec 2026 (the whole table: tests/service/red_team_labels.tsv) ---
+both	METOTREKSAT 2,5 mg\nHaftada 1 kez 4 tablet	-	-	2,5 mg, Haftada 1 kez 4 tablet	-	-
+both	APRANAX 550 mg\nAç karnına alınmamalıdır	-	-	550 mg, Aç karnına alınmamalıdır	-	-
+both	PAROL 500 mg\nGünde 8 tabletten\nfazla almayınız	-	-	500 mg, Günde 8 tabletten fazla almayınız	-	-
+both	PAROL 500 mg\nGünde 8 tabletten fazla	-	-	500 mg	-	-
+both	PAROL 500 mg\n2x1 tok karnına\n8699546090011	-	-	500 mg, 2x1 tok karnına	-	-
+both	COVERAM 5 mg/5 mg\n30 Tablet	-	-	5 mg/5 mg	-	-
+both	Yardımcı madde: Laktoz 70 mg	-	-	-	süt	-
+both	ETİ BROWNİ\nFiyat: 25 €	-	-	-	-	-
+both	SAKIZ\nFiyat: 75 kuruş	-	75 kuruş	-	-	-
+both	Son Tüketim: 01.2029	2029-01-31	-	-	-	-
+both	Lale Sk. T. 12/2025	-	-	-	-	-
+# --- third independent review (22 Dec 2026): no line of a medicine label is passed over in silence; a price with a condition ---
+both	METOTREKSAT 10 mg\nHer pazartesi 1 enjektör cilt altına	-	-	10 mg, Her pazartesi 1 enjektör cilt altına	-	-
+both	KOLSİN 0,5 mg\nGünde 2 kez 1 draje\nİshal olursa kesiniz	-	-	0,5 mg, Günde 2 kez 1 draje, İshal olursa kesiniz	-	-
+both	X 10 mg\nYalnızca çarşamba\ngünleri 4 tablet	-	-	10 mg, Yalnızca çarşamba günleri 4 tablet	-	-
+both	X 10 mg\nDoktorunuza danışınız\nBuzdolabında saklayınız	-	-	10 mg	-	-
+both	AMOKLAVİN 200 mg/5 ml\nKilo başına 25 mg	-	-	200 mg/5 ml, Kilo başına 25 mg	-	-
+both	BELOC 50 mg\nPANTPAS 40 mg\nATOR 20 mg	-	-	BELOC 50 mg, PANTPAS 40 mg, ATOR 20 mg	-	-
+both	X 75 mg\n12\nsaatte bir 1 kaşık	-	-	75 mg	-	-
+both	X 75 mg\n30\nGünde 2 kez 1 tablet	-	-	75 mg, Günde 2 kez 1 tablet	-	-
+both	APİDRA 100 ünite/ml\nKan şekeri 200-250: 4 ünite\n250-300: 6 ünite	-	-	100 ünite/ml	-	-
+both	ZEYTİNYAĞI 1 L\nKart fiyatı 289,90 TL\nEtiket 349,90 TL	-	-	-	-	-
+both	FİYAT 100,00 TL\nKARTLA 79,90 TL	-	100,00	-	-	-
+both	PEYNİR 400 G\n189,90 TL\n800 G\n349,90 TL	-	-	-	süt	-
+both	Asgari ödeme 450,00 TL	-	-	-	-	-
+both	POTASYUM KLORÜR %7,5\nSulandırmadan uygulanmaz	-	-	%7,5, Sulandırmadan uygulanmaz	-	-
+both	SODYUM BİKARBONAT %8,4 10 ml	-	-	%8,4	-	-
+both	T-SHIRT\n%100 pamuk\n%50 indirim\n149,90 TL	-	149,90	-	-	-
+both	İLK SİPARİŞE ÖZEL 9,90 TL	-	-	-	-	-
+both	200 TL ve üzeri alışverişte 49,90 TL	-	-	-	-	-
+both	TELEVİZYON\nTaksitli 24.000 TL\nPeşin 21.500 TL	-	-	-	-	-
+both	KİRAZ\n1 KG 149,90 TL\n500 G 79,90 TL	-	-	-	-	-
+both	KİRAZ\n1 KG 149,90 TL\n500 G 74,95 TL	-	74,95	-	-	-
+both	İade -89,90 TL	-	-	-	-	-
+both	LEVOZİN\n/5 mg tablet	-	-	-	-	-
+both	LEVOZİN\n-5 mg tablet	-	-	-	-	-
+both	LEVOZİN |5 mg tablet	-	-	-	-	-
+both	PAROL (500 mg	-	-	-	-	-
+both	PAROL (500 mg)	-	-	500 mg	-	-
+both	PAROL-500 mg	-	-	500 mg	-	-
+both	PAROL\n- 500 mg tablet	-	-	500 mg	-	-
+both	Etken madde:500 mg	-	-	500 mg	-	-
+both	CALPOL 120 mg/5 ml	-	-	120 mg/5 ml	-	-
+both	MAGNEZİT\n200 ıng tablet	-	-	-	-	-

@@ -1,0 +1,636 @@
+{
+ "durum": "Hesabın girdileri. Kolda hiçbir şey ölçülmedi. 'kaynak' alanı: yayımlanmış ölçüm ya da 'varsayım'.",
+ "boylar_mm": [
+  1450,
+  1560,
+  1700,
+  1870
+ ],
+ "oranlar": {
+  "omuz_yuksekligi": 0.818,
+  "agiz_yuksekligi": 0.897,
+  "omuz_yari_genisligi": 0.117,
+  "ust_kol": 0.186,
+  "onkol": 0.146,
+  "el": 0.108,
+  "oturunca_omuz": 0.345,
+  "kaynak": "DRILLIS; omuz yarı genişliği HASTURK (394/2/1697); ağız yüksekliği aynı çizimden göz okuması (±0,005)"
+ },
+ "kutle_orani": {
+  "ust_kol": 0.028,
+  "onkol_el": 0.022,
+  "kaynak": "Winter/Dempster vücut parçası kütleleri (genel bilgi)"
+ },
+ "oturma": {
+  "oturak_mm": 430,
+  "kaynak": "varsayım: iskemle yüksekliği"
+ },
+ "agiz": {
+  "one_mm": 90,
+  "kaynak": "varsayım: ağzın omuz çizgisinden önde oluşu; ölçüm bulunamadı"
+ },
+ "govde_onu_mm": 120,
+ "saat": {
+  "bilekten_mm": 35,
+  "eksenden_mm": 35
+ },
+ "omuz_yuku_agirligi": 2.0,
+ "eklemler": {
+  "omuz_ileri": {
+   "sinir": [
+    -50,
+    170
+   ],
+   "rahat": [
+    -20,
+    20
+   ],
+   "agirlik": 1,
+   "kaynak": "sınır CDC 170; geriye 50 varsayım (NASA 70); rahat REBA ±20"
+  },
+  "omuz_yana": {
+   "sinir": [
+    -20,
+    165
+   ],
+   "rahat": [
+    0,
+    20
+   ],
+   "agirlik": 1,
+   "kaynak": "sınır NASA 165; içe 20 varsayım (gövde engeller); rahat varsayım"
+  },
+  "omuz_ice": {
+   "sinir": [
+    -46,
+    91
+   ],
+   "rahat": [
+    -10,
+    35
+   ],
+   "agirlik": 1,
+   "kaynak": "sınır NASA; rahat: yürürken ortalama 10 (KAHN) çevresi, varsayım"
+  },
+  "dirsek": {
+   "sinir": [
+    0,
+    148
+   ],
+   "rahat": [
+    0,
+    100
+   ],
+   "agirlik": 1,
+   "kaynak": "sınır CDC; üst rahat REBA 100; sarkık kol da rahat sayıldı"
+  },
+  "onkol": {
+   "sinir": [
+    -87,
+    80
+   ],
+   "rahat": [
+    -20,
+    45
+   ],
+   "agirlik": 1,
+   "kaynak": "sınır CDC; rahat: dinlenirken 17–37 (KAHN, ROSS), varsayım genişliği"
+  }
+ },
+ "kamera": {
+  "yarim_aci_boy": 22.4,
+  "yarim_aci_en": 28.8,
+  "koni": 24,
+  "kaynak": "OV5640 AF modülü, köşegen 69° (üretici çizimi); koni: iki yarım açının arasında, görüntünün dönmüş durmasına karşı"
+ },
+ "isler": {
+  "menu_elde": {
+   "ad": "Öbür elde tutulan menü (oturarak)",
+   "oturarak": true,
+   "yer": {
+    "x": [
+     400,
+     600
+    ],
+    "y": [
+     -250,
+     150
+    ],
+    "z": [
+     850,
+     1150
+    ]
+   },
+   "uzaklik": [
+    300,
+    450
+   ],
+   "agirlik": 1
+  },
+  "menu_masada": {
+   "ad": "Masada yatan menü (oturarak)",
+   "oturarak": true,
+   "yuz": [
+    0,
+    0,
+    1
+   ],
+   "en_cok_egik": 35,
+   "yer": {
+    "x": [
+     250,
+     500
+    ],
+    "y": [
+     -100,
+     250
+    ],
+    "z": [
+     740,
+     745
+    ]
+   },
+   "uzaklik": [
+    280,
+    450
+   ],
+   "agirlik": 1
+  },
+  "kutu_tezgahta": {
+   "ad": "Tezgâhta yatan kutunun üst yüzü",
+   "yuz": [
+    0,
+    0,
+    1
+   ],
+   "en_cok_egik": 35,
+   "yer": {
+    "x": [
+     250,
+     550
+    ],
+    "y": [
+     -100,
+     350
+    ],
+    "z": [
+     900,
+     960
+    ]
+   },
+   "uzaklik": [
+    130,
+    300
+   ],
+   "agirlik": 2
+  },
+  "raf_onyuz": {
+   "ad": "Raftaki ya da masadaki kutunun ön yüzü",
+   "yuz": [
+    -1,
+    0,
+    0
+   ],
+   "en_cok_egik": 35,
+   "yer": {
+    "x": [
+     400,
+     650
+    ],
+    "y": [
+     -100,
+     300
+    ],
+    "z": [
+     850,
+     1350
+    ]
+   },
+   "uzaklik": [
+    130,
+    300
+   ],
+   "agirlik": 2
+  },
+  "ekran": {
+   "ad": "Asansör paneli, ATM, ekran",
+   "yuz": [
+    -1,
+    0,
+    0
+   ],
+   "en_cok_egik": 35,
+   "yer": {
+    "x": [
+     450,
+     750
+    ],
+    "y": [
+     -150,
+     300
+    ],
+    "z": [
+     1000,
+     1400
+    ]
+   },
+   "uzaklik": [
+    250,
+    500
+   ],
+   "agirlik": 1
+  },
+  "kapi_yazisi": {
+   "ad": "Kapı yazısı, oda numarası",
+   "yuz": [
+    -1,
+    0,
+    0
+   ],
+   "en_cok_egik": 35,
+   "yer": {
+    "x": [
+     600,
+     1200
+    ],
+    "y": [
+     -200,
+     300
+    ],
+    "z": [
+     1400,
+     1700
+    ]
+   },
+   "uzaklik": [
+    300,
+    1000
+   ],
+   "agirlik": 1
+  },
+  "isik_tabela": {
+   "ad": "Karşıdaki ışık, tabela",
+   "yon": {
+    "yukseklik": [
+     3,
+     20
+    ],
+    "yana": 20
+   },
+   "agirlik": 1
+  },
+  "yolu_goster": {
+   "ad": "Kolu kaldırıp yola bakmak",
+   "yon": {
+    "yukseklik": [
+     -20,
+     0
+    ],
+    "yana": 20
+   },
+   "agirlik": 1
+  }
+ },
+ "yuruyus": {
+  "bos_el": {
+   "kaynak": "KAHN; dirsek salınımı KAHN (28 tepe-tepe) ile KIM (14) arası",
+   "omuz_ileri": {
+    "orta": 4.5,
+    "kisi": 3.8,
+    "salinim": 12.3,
+    "salinim_kisi": 4.2
+   },
+   "omuz_yana": {
+    "orta": 6.4,
+    "kisi": 3.1
+   },
+   "omuz_ice": {
+    "orta": 10.3,
+    "kisi": 12.1,
+    "salinim": 7.5,
+    "salinim_kisi": 3.2
+   },
+   "dirsek": {
+    "orta": 11.9,
+    "kisi": 6.0,
+    "salinim": 10.5,
+    "salinim_kisi": 3.5
+   },
+   "onkol": {
+    "orta": 17.4,
+    "kisi": 13.7,
+    "salinim": 6.5,
+    "salinim_kisi": 2.0
+   }
+  },
+  "bos_el_dinlenme": {
+   "kaynak": "bos_el ile aynı, önkol ROSS (37)",
+   "omuz_ileri": {
+    "orta": 4.5,
+    "kisi": 3.8,
+    "salinim": 12.3,
+    "salinim_kisi": 4.2
+   },
+   "omuz_yana": {
+    "orta": 6.4,
+    "kisi": 3.1
+   },
+   "omuz_ice": {
+    "orta": 10.3,
+    "kisi": 12.1,
+    "salinim": 7.5,
+    "salinim_kisi": 3.2
+   },
+   "dirsek": {
+    "orta": 11.9,
+    "kisi": 6.0,
+    "salinim": 10.5,
+    "salinim_kisi": 3.5
+   },
+   "onkol": {
+    "orta": 37,
+    "kisi": 13.7,
+    "salinim": 6.5,
+    "salinim_kisi": 2.0
+   }
+  },
+  "baston_eli": {
+   "kaynak": "el yeri WALL (gövde ortasından 166 ± 53 mm) ve LEIVA (yerden 874, 1700 mm boya); elin önde oluşu 300 varsayım; önkol 0 (el sıkışır gibi tutuş)",
+   "el_yeri": {
+    "x": [
+     300,
+     60
+    ],
+    "y": [
+     166,
+     53
+    ],
+    "z_boy_orani": [
+     0.514,
+     0.03
+    ]
+   },
+   "omuz_yana": {
+    "orta": 6.4,
+    "kisi": 3.1
+   },
+   "onkol": {
+    "orta": 0,
+    "kisi": 10,
+    "salinim": 5,
+    "salinim_kisi": 2
+   },
+   "omuz_ice": {
+    "salinim": 5,
+    "salinim_kisi": 3
+   }
+  }
+ },
+ "yol_noktalari": {
+  "yer_2m": [
+   2000,
+   0,
+   0
+  ],
+  "yer_4m": [
+   4000,
+   0,
+   0
+  ],
+  "govde_3m": [
+   3000,
+   0,
+   1000
+  ],
+  "bas_3m": [
+   3000,
+   0,
+   1600
+  ],
+  "isik_10m": [
+   10000,
+   0,
+   2800
+  ]
+ },
+ "tarama": {
+  "parmak": [
+   0,
+   20,
+   30,
+   40,
+   50
+  ],
+  "basparmak": [
+   0,
+   15,
+   30,
+   40,
+   50
+  ]
+ },
+ "adaylar": {
+  "v13 düz yukarı": [
+   0,
+   0
+  ],
+  "40 ileri": [
+   40,
+   0
+  ],
+  "40-20": [
+   40,
+   20
+  ],
+  "40-30": [
+   40,
+   30
+  ],
+  "30-30": [
+   30,
+   30
+  ],
+  "30-50": [
+   30,
+   50
+  ],
+  "50-30": [
+   50,
+   30
+  ],
+  "seçilen köşe": [
+   32.8,
+   40.1
+  ]
+ },
+ "mikrofon": {
+  "golge_db": 4,
+  "agiz_yonu_db": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    -3.5
+   ],
+   [
+    90,
+    -3.5
+   ],
+   [
+    120,
+    -11.5
+   ],
+   [
+    180,
+    -12.5
+   ]
+  ],
+  "yerler": {
+   "v14": {
+    "yer": [
+     4.3,
+     15,
+     0
+    ],
+    "bakis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "ust_orta": {
+    "yer": [
+     0,
+     0,
+     0
+    ],
+    "bakis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "parmak_kenari": {
+    "yer": [
+     28,
+     0,
+     -6
+    ],
+    "bakis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "dirsek_kenari": {
+    "yer": [
+     -28,
+     0,
+     -6
+    ],
+    "bakis": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "basparmak_kenari": {
+    "yer": [
+     0,
+     19,
+     -6
+    ],
+    "bakis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "serce_kenari": {
+    "yer": [
+     0,
+     -19,
+     -6
+    ],
+    "bakis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  "agiz_yonu_kaynak": "LEISHMAN: 45° aşağıda (+2,3 ve −9,3), tam yanda (−0,1 ve −6,9), yanda 75° aşağıda (−9,3 ve −13,5); 630 Hz ve 1,6 kHz ortalaması. Arkası (180°) varsayım"
+ },
+ "nisan_payi_derece": 3,
+ "arama": {
+  "ilk": 20000,
+  "aday": 3000,
+  "secilen": 120,
+  "tur": 40,
+  "ceza": 60,
+  "aday_bastan": 12,
+  "izgara_bastan": 2
+ },
+ "ulasilamaz": 5.0,
+ "nisan_hatasi": {
+  "derece": 6,
+  "yazi_yari_boyu_mm": 25,
+  "en_cok_egik": 45,
+  "uzak_pay": 5
+ },
+ "el": {
+  "aciklama": "kamera merceğinin saat ortasına göre yeri ve elin ölçüleri (yetişkin P50'ye yakın)",
+  "kamera_f_mm": 20,
+  "kamera_t_mm": 10,
+  "kamera_cilt_mm": 9,
+  "bilek_yari_kalinlik_mm": 19,
+  "avuc_boyu_mm": 95,
+  "avuc_eni_mm": 82,
+  "avuc_yari_kalinlik_mm": 14,
+  "parmak_boyu_mm": 75,
+  "parmak_yaricap_mm": 9,
+  "basparmak_boyu_mm": 75,
+  "basparmak_yaricap_mm": 10,
+  "durus_alt": [
+   -20,
+   -10,
+   15,
+   5
+  ],
+  "durus_ust": [
+   25,
+   15,
+   55,
+   70
+  ]
+ },
+ "kaynaklar": {
+  "KAHN": "Kahn ve ark. 2019, J NeuroEng Rehabil 16:160, Tablo 2: 36 sağlıklı yetişkin, kendi hızında yürüyüş (görme engelli değiller)",
+  "KIM": "Kim JH ve ark. 2025, Applied Sciences 15(12):6593, Tablo 1: 20 erkek, 3,6 km/sa",
+  "ROSS": "Ross ve ark. 2019, IFSSH özeti: 20 kişide dinlenirken önkol 37° avuç aşağı",
+  "WALL": "Wall Emerson ve ark. 2019, JVIB 113(3):235-247: uzun baston, 4.324 deneme (görme engelli/az gören); pmc.ncbi.nlm.nih.gov/articles/PMC8022997",
+  "LEIVA": "Reyes Leiva ve ark. 2021, Entropy 23(7):848: baston eli yerden 87,4 cm (10 gözü bağlı kişi)",
+  "HASTURK": "Hastürk, Gültekin 2013, Antropoloji 26:19-36: 360 yetişkin, Ankara",
+  "ADANA": "Polat, Kabakcı, Yücel, Çukurova Üniv.: 407 genç, Adana",
+  "DRILLIS": "Drillis, Contini 1966 boy oranları",
+  "CDC": "CDC Normal Joint Range of Motion (N=674)",
+  "NASA": "NASA-STD-3001 Cilt 2 Ek E",
+  "REBA": "Hignett, McAtamney 2000, Applied Ergonomics 31:201-205",
+  "LEISHMAN": "Leishman ve ark. 2021, JASA 149(3):1507: ağzın yön örüntüsü, çizimden okundu (±1 dB)",
+  "COREY": "Corey ve ark. 2019, arXiv:1903.02094, Şekil 6: mikrofonun üstündeki giysi, 2–4 kHz",
+  "CUTTER": "Cutter, Manduchi 2015: görme engelli telefon kullanıcısında 10° ve üstü sapma beklenir"
+ },
+ "boylar_kaynak": "HASTURK: kadın P5 1449, kadın ortalama 1558, erkek ortalama 1697; ADANA: genç erkek P95 1874",
+ "govde_kaynak": "varsayım: karnın omuz çizgisinden önde oluşu 120 mm",
+ "secilen": {
+  "yon": [
+   32.8,
+   40.1
+  ],
+  "egim_derece": 50,
+  "kosegen_derece": 45,
+  "neden": "Kamera saatin parmak-başparmak köşesinde, köşegen boyunca 50° eğik. Kasanın köşesi 45° kesilir, baş düz kasanın içine çıkıntısız sığar."
+ }
+}

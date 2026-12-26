@@ -1,0 +1,1785 @@
+{
+ "okuma_tarihi": "2026-12-25",
+ "denetim": {
+  "tarih": "2026-12-25",
+  "yontem": "Her satırın LCSC ve JLC sayfası ile veri sayfası yeniden indirildi; bacak, yön, gerilim, kılıf ve pedler belgedeki tablo ve çizimle, KiCad kılıflarıyla karşılaştırıldı.",
+  "sonuc": "24 parça satırı: 1 doğrulandı, 23 düzeltildi. 19 satırda JLC stoğu eskiydi, 10 satırda tek yanlış buydu. Bacak sırasında, diyot yönünde, gerilimde ve kılıfta yanlış bulunmadı. Devreyi etkileyen tek eksik: N kapısındaki 100 kΩ aşağı çekme.",
+  "olculmedi": "Yalnız belge okundu; parça alınmadı, denenmedi."
+ },
+ "mosfet": [
+  {
+   "sira": 1,
+   "durum": "önerilen",
+   "parca": "CJ3439KDW",
+   "uretici": "JSCJ (JCET)",
+   "lcsc": "C99824",
+   "denetim": "duzeltildi: JLC stoğu 90500 değil 87282. Kod, kılıf, bacak sırası, gerilim ve pedler belgeyle aynı.",
+   "stok": {
+    "lcsc": 79090,
+    "jlc": 87282,
+    "jlc_siparis_edilebilir": 83096
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "10": 0.074,
+    "100": 0.0601
+   },
+   "kilif": "SOT-363",
+   "ust_yazi": "49K",
+   "bacaklar_ustten": {
+    "1": "S1 = N kaynak",
+    "2": "G1 = N kapı",
+    "3": "D2 = P savak",
+    "4": "S2 = P kaynak",
+    "5": "G2 = P kapı",
+    "6": "D1 = N savak",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "        ┌───────────┐",
+    "1 S1 ───┤●  N    N  ├─── 6 D1",
+    "2 G1 ───┤   N    P  ├─── 5 G2",
+    "3 D2 ───┤   P    P  ├─── 4 S2",
+    "        └───────────┘",
+    "● = 1. bacak işareti. N kanal: 1, 2, 6. P kanal: 3, 4, 5."
+   ],
+   "n_kanal": {
+    "esik_v": [
+     0.35,
+     1.1
+    ],
+    "rds_on_en_cok_ohm": {
+     "1,8 V": 0.8,
+     "2,5 V": 0.45,
+     "4,5 V": 0.38
+    },
+    "sayfa": 2
+   },
+   "p_kanal": {
+    "esik_v": [
+     -0.35,
+     -1.1
+    ],
+    "rds_on_en_cok_ohm": {
+     "-2,5 V": 0.7,
+     "-4,5 V": 0.52
+    },
+    "sayfa": 2
+   },
+   "sinirlar": "VDS ±20 V; VGS ±12 V; 0,75 / −0,66 A (s.1)",
+   "uyuyor_mu": "Evet. Belgede 3,3 V satırı yok; 2,5 V’ta en çok 0,45 Ω (N) ve 0,70 Ω (P) olduğu için 3,3 V’ta daha da düşük. 20 mA’de düşüm en çok 9 mV (hesap).",
+   "olcu_mm": {
+    "govde_en_cok": [
+     2.2,
+     1.35
+    ],
+    "bacak_ucundan_uca_en_cok": 2.4,
+    "yukseklik_en_cok": 1.1,
+    "bacak_eni": [
+     0.15,
+     0.35
+    ],
+    "bacak_araligi": 0.65,
+    "sayfa": 5
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.8,
+     0.4
+    ],
+    "aralik": 0.65,
+    "iki_sira_merkez_arasi": 1.94,
+    "distan_disa": [
+     2.74,
+     1.7
+    ],
+    "sayfa": 5,
+    "pedler": [
+     [
+      1,
+      -0.97,
+      -0.65,
+      0.8,
+      0.4
+     ],
+     [
+      2,
+      -0.97,
+      0,
+      0.8,
+      0.4
+     ],
+     [
+      3,
+      -0.97,
+      0.65,
+      0.8,
+      0.4
+     ],
+     [
+      4,
+      0.97,
+      0.65,
+      0.8,
+      0.4
+     ],
+     [
+      5,
+      0.97,
+      0,
+      0.8,
+      0.4
+     ],
+     [
+      6,
+      0.97,
+      -0.65,
+      0.8,
+      0.4
+     ]
+    ],
+    "not": "Üretici “yalnız başvuru için” diyor; ±0,05."
+   },
+   "kicad": "Package_TO_SOT_SMD:SOT-363_SC-70-6 (ped 0,65 × 0,40; x ±0,95; y −0,65 / 0 / +0,65)",
+   "dikkat": [
+    "Kapıda koruma diyodu var: kaçak en çok 20 µA, ama ±10 V’ta (s.2); 3,3 V değeri yazmıyor. FET kapalıyken kapı ile kaynak arası 0 V olduğundan çekme dirençlerini bozmaz (yorum).",
+    "Isıl direnç 833 °C/W (s.1): burada güç mW altında, sorun değil."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/1300ae41d9efc3741e3098a9a42c762d.pdf?productCode=C99824",
+    "belge": "CJ3439KDW, sürüm D, Mart 2016, 6 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C99824",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C99824"
+   }
+  },
+  {
+   "sira": 2,
+   "durum": "yedek (aynı bacak, aynı kılıf)",
+   "parca": "LBSS8402DW1T1G",
+   "uretici": "LRC (Leshan Radio)",
+   "lcsc": "C383206",
+   "denetim": "duzeltildi: JLC stoğu 84543 değil 84477; LED’in en yüksek akımındaki düşüm eklendi. Kod, kılıf, bacak sırası, gerilim ve pedler belgeyle aynı.",
+   "stok": {
+    "lcsc": 84100,
+    "jlc": 84477,
+    "jlc_siparis_edilebilir": 84255
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "20": 0.0451
+   },
+   "kilif": "SC-88 (SOT-363)",
+   "ust_yazi": "402",
+   "bacaklar_ustten": {
+    "1": "S1 = N kaynak",
+    "2": "G1 = N kapı",
+    "3": "D2 = P savak",
+    "4": "S2 = P kaynak",
+    "5": "G2 = P kapı",
+    "6": "D1 = N savak",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "        ┌───────────┐",
+    "1 S1 ───┤●  N    N  ├─── 6 D1",
+    "2 G1 ───┤   N    P  ├─── 5 G2",
+    "3 D2 ───┤   P    P  ├─── 4 S2",
+    "        └───────────┘",
+    "● = 1. bacak işareti. N kanal: 1, 2, 6. P kanal: 3, 4, 5."
+   ],
+   "n_kanal": {
+    "esik_v": [
+     0.5,
+     1.5
+    ],
+    "rds_on_en_cok_ohm": {
+     "2,75 V": 10,
+     "5 V": 3.5
+    },
+    "rds_on_tipik_ohm": {
+     "2,75 V": 5.6
+    },
+    "sayfa": 2
+   },
+   "p_kanal": {
+    "esik_v": [
+     -0.8,
+     -2.0
+    ],
+    "rds_on_en_cok_ohm": {
+     "-5 V": 10
+    },
+    "sayfa": 3
+   },
+   "sinirlar": "VDS 50 V; VGS ±20 V; 130 mA; 380 mW (s.1)",
+   "uyuyor_mu": "Evet. N: 2,75 V’ta en çok 10 Ω, 3,3 V’ta bundan düşük; 20 mA’de düşüm en çok 0,2 V (hesap), LED direncini buna göre seç. P: −3,3 V direnci yazmıyor; eşik en çok −2,0 V olduğundan birkaç yüz µA için açılır (yorum).",
+   "olcu_mm": {
+    "govde_en_cok": [
+     2.2,
+     1.35
+    ],
+    "bacak_ucundan_uca_en_cok": 2.2,
+    "yukseklik_en_cok": 1.1,
+    "bacak_eni": [
+     0.15,
+     0.25
+    ],
+    "bacak_araligi": 0.65,
+    "sayfa": 8
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.66,
+     0.3
+    ],
+    "aralik": 0.65,
+    "iki_sira_merkez_arasi": 1.84,
+    "distan_disa": [
+     2.5,
+     1.6
+    ],
+    "sayfa": 8,
+    "pedler": [
+     [
+      1,
+      -0.92,
+      -0.65,
+      0.66,
+      0.3
+     ],
+     [
+      2,
+      -0.92,
+      0,
+      0.66,
+      0.3
+     ],
+     [
+      3,
+      -0.92,
+      0.65,
+      0.66,
+      0.3
+     ],
+     [
+      4,
+      0.92,
+      0.65,
+      0.66,
+      0.3
+     ],
+     [
+      5,
+      0.92,
+      0,
+      0.66,
+      0.3
+     ],
+     [
+      6,
+      0.92,
+      -0.65,
+      0.66,
+      0.3
+     ]
+    ]
+   },
+   "kicad": "Package_TO_SOT_SMD:SOT-363_SC-70-6 (ped 0,65 × 0,40; x ±0,95; y −0,65 / 0 / +0,65)",
+   "dikkat": [
+    "Kapı kaçağı çok düşük: en çok 0,1 µA (±20 V, s.2-3).",
+    "CJ3439KDW ile bacak bacağa aynı: kart değişmeden yerine takılır.",
+    "LED akımı notlarda SYS 5 V’ta ≈42 mA’ye çıkıyor (v14/parca/parca-secimi.json): bu parçada düşüm en çok 0,42 V (hesap). LED biraz kısılır, devre bozulmaz."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/0a42d8824ea73636558da8b873126b88.pdf?productCode=C383206",
+    "belge": "LBSS8402DW1T1G, Rev.D, Nisan 2019, 8 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C383206",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C383206"
+   }
+  },
+  {
+   "sira": 3,
+   "durum": "yedek (markalı, pahalı)",
+   "parca": "SI1553CDL-T1-GE3",
+   "uretici": "Vishay Siliconix",
+   "lcsc": "C467894",
+   "denetim": "dogrulandi",
+   "stok": {
+    "lcsc": 7610,
+    "jlc": 7630,
+    "jlc_siparis_edilebilir": 7621
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "5": 0.2095,
+    "50": 0.1819
+   },
+   "kilif": "SC-70-6 (SOT-363)",
+   "ust_yazi": "RH",
+   "bacaklar_ustten": {
+    "1": "S1 = N kaynak",
+    "2": "G1 = N kapı",
+    "3": "D2 = P savak",
+    "4": "S2 = P kaynak",
+    "5": "G2 = P kapı",
+    "6": "D1 = N savak",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "        ┌───────────┐",
+    "1 S1 ───┤●  N    N  ├─── 6 D1",
+    "2 G1 ───┤   N    P  ├─── 5 G2",
+    "3 D2 ───┤   P    P  ├─── 4 S2",
+    "        └───────────┘",
+    "● = 1. bacak işareti. N kanal: 1, 2, 6. P kanal: 3, 4, 5."
+   ],
+   "n_kanal": {
+    "esik_v": [
+     0.6,
+     1.5
+    ],
+    "rds_on_en_cok_ohm": {
+     "2,5 V": 0.578,
+     "2,7 V": 0.51,
+     "4,5 V": 0.39
+    },
+    "sayfa": 2
+   },
+   "p_kanal": {
+    "esik_v": [
+     -0.6,
+     -1.5
+    ],
+    "rds_on_en_cok_ohm": {
+     "-2,5 V": 1.48,
+     "-2,7 V": 1.35,
+     "-4,5 V": 0.85
+    },
+    "sayfa": 2
+   },
+   "sinirlar": "VDS ±20 V; VGS ±12 V; 0,7 / −0,5 A (s.1)",
+   "uyuyor_mu": "Evet. İki FET de 2,7 V’ta garantili: en çok 0,51 Ω ve 1,35 Ω.",
+   "olcu_mm": {
+    "govde_en_cok": [
+     2.2,
+     1.35
+    ],
+    "bacak_ucundan_uca_en_cok": 2.4,
+    "yukseklik_en_cok": 1.1,
+    "bacak_eni": [
+     0.15,
+     0.3
+    ],
+    "bacak_araligi": 0.65,
+    "sayfa": "PDF 12"
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.648,
+     0.406
+    ],
+    "aralik": 0.648,
+    "iki_sira_merkez_arasi": 1.791,
+    "distan_disa": [
+     2.438,
+     1.702
+    ],
+    "sayfa": "PDF 15",
+    "pedler": [
+     [
+      1,
+      -0.8955,
+      -0.648,
+      0.648,
+      0.406
+     ],
+     [
+      2,
+      -0.8955,
+      0,
+      0.648,
+      0.406
+     ],
+     [
+      3,
+      -0.8955,
+      0.648,
+      0.648,
+      0.406
+     ],
+     [
+      4,
+      0.8955,
+      0.648,
+      0.648,
+      0.406
+     ],
+     [
+      5,
+      0.8955,
+      0,
+      0.648,
+      0.406
+     ],
+     [
+      6,
+      0.8955,
+      -0.648,
+      0.648,
+      0.406
+     ]
+    ],
+    "not": "Üreticinin “en küçük ped” çizimi."
+   },
+   "kicad": "Package_TO_SOT_SMD:SOT-363_SC-70-6 (ped 0,65 × 0,40; x ±0,95; y −0,65 / 0 / +0,65)",
+   "dikkat": [
+    "Üçü içinde en pahalısı, stoğu en az olanı. Belgesi en açık olan bu.",
+    "Kapı kaçağı en çok ±100 nA (±12 V, s.2)."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/5ff869793afd58b0f89d9a482b66b90f.pdf?productCode=C467894",
+    "belge": "Si1553CDL, belge 67693, S14-1130 Rev.B, 2 Haziran 2014; kılıf 71154; ped notu AN826 (72602)",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C467894",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C467894"
+   }
+  }
+ ],
+ "tvs": [
+  {
+   "sira": 1,
+   "durum": "önerilen",
+   "parca": "ESD56281N05-2/TR",
+   "uretici": "WILLSEMI (OmniVision)",
+   "lcsc": "C5140547",
+   "denetim": "duzeltildi: D_0402 kılıfı daha çok değil biraz daha az yer tutuyor; “≈1 ns” hiçbir grafikten okunamıyor, silindi; tutma gerilimi, uzun darbe ve X-ray notları eklendi. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+   "dogrulanamadi": [
+    "En çok kıskaç gerilimi ve en düşük tutma gerilimi: belgede yok.",
+    "Uzun darbe (10/1000 µs) dayanımı: belgede yok."
+   ],
+   "stok": {
+    "lcsc": 10460,
+    "jlc": 10474,
+    "jlc_siparis_edilebilir": 10302
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "20": 0.037
+   },
+   "kilif": "DFN1006-2L (0402 boyu, bacaksız)",
+   "ust_yazi": "altı çizgili Z + ay harfi",
+   "bacaklar_ustten": {
+    "1": "katot → 5 V hattı",
+    "2": "anot → GND",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "5 V ── 1 [▌      ] 2 ── GND",
+    "▌ = katot çizgisi (1. bacak tarafı)"
+   ],
+   "katot_isareti": "Üstteki koyu çizgi 1. bacak tarafında; o taraf katot (s.1).",
+   "calisma_gerilimi_v": 5.5,
+   "kirilma_v": {
+    "en_az": 5.6,
+    "tipik": 6.4,
+    "en_cok": 7.5,
+    "akim": "1 mA"
+   },
+   "temas_kv": 30,
+   "darbe": "40 A, 350 W (8/20 µs)",
+   "siga_pf": "tipik 160, en çok 170",
+   "kiskac_v": [
+    {
+     "v": 8.8,
+     "kosul": "40 A, 8/20 µs",
+     "tur": "tipik"
+    },
+    {
+     "v": 6.6,
+     "kosul": "16 A, TLP 100 ns",
+     "tur": "tipik"
+    },
+    {
+     "v": 8.0,
+     "kosul": "8 kV ESD",
+     "tur": "tipik"
+    }
+   ],
+   "elektrik_sayfasi": "2-3",
+   "uyuyor_mu": "Evet. İstenen 5,0 V’u kapsar, 5,5 V’a kadar dayanır. 8 kV’ta tipik 8,0 V: sınırın (28 V; belgenin başka yerinde 26 V) çok altında.",
+   "olcu_mm": {
+    "govde_en_cok": [
+     1.05,
+     0.65
+    ],
+    "yukseklik_en_cok": 0.5,
+    "bacak": "altta, dışarı taşmaz; 0,20–0,30 × 0,45–0,55; merkez arası 0,65",
+    "sayfa": 5
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.55,
+     0.6
+    ],
+    "ara_bosluk": 0.3,
+    "merkez_arasi": 0.85,
+    "distan_disa": [
+     1.4,
+     0.6
+    ],
+    "sayfa": 5,
+    "pedler": [
+     [
+      1,
+      -0.425,
+      0,
+      0.55,
+      0.6
+     ],
+     [
+      2,
+      0.425,
+      0,
+      0.55,
+      0.6
+     ]
+    ]
+   },
+   "kicad": "Diode_SMD:D_SOD-882 (ped 0,40 × 0,70; x ±0,35; ped 1 = katot)",
+   "kicad_diger": "Diode_SMD:D_0402_1005Metric de olur (ped 0,59 × 0,64; x ±0,485): üreticinin pedine daha yakın. Boyu 0,26 mm uzun ama dış çerçevesi biraz az: 1,75’e karşı 1,92 mm². Ped 1 = katot.",
+   "dikkat": [
+    "Kıskaç değerleri tipik; “en çok” değeri yazmıyor.",
+    "Tipik parçada tetiklenince ≈6,2 V’a iniyor (s.4 grafiğinden okundu). 5 V’un üstünde kaldığı için hattı kısa devrede tutmaz (yorum). En düşük tutma gerilimi belgede yazmıyor: en kötü parça için güvence yok.",
+    "Belgede 8 kV’un ilk kısa tepesini gösteren grafik yok. ESD5Z5.0T1G ve PESD5V0S1UL grafiklerinde bu tepe ≈38 ve ≈45 V; burada da olabilir, IN kapasitörü şart (yorum).",
+    "Bacaksız: lehimi gözle görünmez. JLC “BGA, QFN ve diğer bacaksız kılıflar” için X-ray ücreti yazıyor (1,64 $/parça); DFN1006’nın adı geçmiyor. JLC’nin bu parçaya ait sayfasında X-ray satırı yok (ESP32-S3 modülünde “Required” yazıyor); kesin ücret teklifte görünür.",
+    "350 W, kısa darbe (8/20 µs) içindir. Bugünkü SMF5.0A 200 W’ı çok daha uzun darbede (10/1000 µs) veriyor (belgesi s.1: https://datasheet.lcsc.com/datasheet/pdf/fa41ee376507916bceb7512729759974.pdf?productCode=C19077497). İki sayı karşılaştırılamaz; uzun darbede yeni diyot daha zayıf olabilir (yorum)."
+   ],
+   "ayni_pede_takilanlar": [
+    {
+     "parca": "PESD5V0S1UL,315",
+     "uretici": "Nexperia",
+     "lcsc": "C85402",
+     "denetim": "duzeltildi: JLC stoğu 250792 değil 250264; ilk tepenin süresi grafikten okunamıyor, “≈1 ns” silindi. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+     "stok": {
+      "lcsc": 250260,
+      "jlc": 250264,
+      "jlc_siparis_edilebilir": 249279
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "20": 0.0211
+     },
+     "neden": "Bilinen marka; “en çok” değerleri yazılı.",
+     "bacaklar_ustten": {
+      "1": "katot (çizgi)",
+      "2": "anot",
+      "sayfa": 2
+     },
+     "calisma_gerilimi_v": 5.0,
+     "temas_kv": 30,
+     "kiskac_v": [
+      {
+       "v": 9,
+       "kosul": "1 A, 8/20 µs",
+       "tur": "en çok"
+      },
+      {
+       "v": 20,
+       "kosul": "15 A, 8/20 µs",
+       "tur": "en çok"
+      }
+     ],
+     "elektrik_sayfasi": "2-3",
+     "olcu_mm": {
+      "govde_en_cok": [
+       1.02,
+       0.62
+      ],
+      "yukseklik_en_cok": 0.5,
+      "sayfa": 8
+     },
+     "lehim_yeri_mm": {
+      "ped": [
+       0.4,
+       0.7
+      ],
+      "merkez_arasi": 0.7,
+      "distan_disa": [
+       1.1,
+       0.7
+      ],
+      "sayfa": 9,
+      "pedler": [
+       [
+        1,
+        -0.35,
+        0,
+        0.4,
+        0.7
+       ],
+       [
+        2,
+        0.35,
+        0,
+        0.4,
+        0.7
+       ]
+      ]
+     },
+     "kicad": "D_SOD-882 ile birebir aynı",
+     "dikkat": [
+      "8 kV denemesinde ilk kısa tepe ≈45 V (s.6 grafiğinden okundu; ölçek 100 ns/bölme, süresi okunamıyor). IN kapasitörü şart."
+     ],
+     "kaynak": {
+      "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/76f946870adfd6faf2e18ffb33c23124.pdf?productCode=C85402",
+      "belge": "PESD5V0S1UL, sürüm 4, 15 Ocak 2020, 12 sayfa",
+      "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C85402",
+      "stok_jlc": "https://jlcpcb.com/partdetail/C85402"
+     }
+    },
+    {
+     "parca": "H5VU10U",
+     "uretici": "R+O (Hongjiacheng)",
+     "lcsc": "C22395519",
+     "denetim": "duzeltildi: JLC sayfasında sınıf “Extended”; “çeşit ücreti yok” gerekçesi kalktı, çünkü kart Standard dizgiye giriyor ve orada her çeşit aynı ücreti ödüyor. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+     "dogrulanamadi": [
+      "“preferred” işareti: yalnız katalog kopyasında var; JLC sayfası “Extended” yazıyor."
+     ],
+     "stok": {
+      "lcsc": 80420,
+      "jlc": 80527,
+      "jlc_siparis_edilebilir": 80477
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "20": 0.0195
+     },
+     "neden": "Aynı pedlere oturan ikinci yedek; dizgi ücretinde yararı yok (kart Standard).",
+     "bacaklar_ustten": {
+      "1": "katot (çizgi)",
+      "2": "anot",
+      "sayfa": 1
+     },
+     "calisma_gerilimi_v": 5.0,
+     "temas_kv": 20,
+     "darbe": "5 A, 55 W (8/20 µs)",
+     "kiskac_v": [
+      {
+       "v": 10,
+       "kosul": "1 A, 8/20 µs",
+       "tur": "en çok"
+      },
+      {
+       "v": 16,
+       "kosul": "5 A, 8/20 µs",
+       "tur": "en çok"
+      }
+     ],
+     "elektrik_sayfasi": "1-2",
+     "olcu_mm": {
+      "govde_en_cok": [
+       1.05,
+       0.65
+      ],
+      "yukseklik_en_cok": 0.45,
+      "sayfa": 3
+     },
+     "lehim_yeri_mm": {
+      "ped": [
+       0.55,
+       0.6
+      ],
+      "ara_bosluk": 0.3,
+      "merkez_arasi": 0.85,
+      "distan_disa": [
+       1.4,
+       0.6
+      ],
+      "sayfa": 3,
+      "pedler": [
+       [
+        1,
+        -0.425,
+        0,
+        0.55,
+        0.6
+       ],
+       [
+        2,
+        0.425,
+        0,
+        0.55,
+        0.6
+       ]
+      ],
+      "not": "J 0,50–0,60; K 0,25–0,35; M 0,55–0,65’in ortası."
+     },
+     "dikkat": [
+      "Veri hattı için yapılmış, darbe gücü düşük. 8 kV’taki kıskaç değeri yazmıyor."
+     ],
+     "kaynak": {
+      "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/c39c364bc61f363e0e429e5dec391fd3.pdf?productCode=C22395519",
+      "belge": "H5VU10U, Rev 2.0, 3 sayfa",
+      "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C22395519",
+      "stok_jlc": "https://jlcpcb.com/partdetail/C22395519",
+      "jlc_sinifi_kopyasi": "https://jlcsearch.tscircuit.com/api/search?q=C22395519&full=true&limit=1"
+     }
+    }
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/e023dd7d20e52e17a02c04d36bf728e0.pdf?productCode=C5140547",
+    "belge": "ESD56281NXX, Rev 1.3, 22 Nisan 2022, 6 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C5140547",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C5140547"
+   }
+  },
+  {
+   "sira": 2,
+   "durum": "yedek (bacağı görünür)",
+   "parca": "ESD5Z5.0T1G",
+   "uretici": "onsemi",
+   "lcsc": "C82044",
+   "denetim": "duzeltildi: JLC stoğu 140181 değil 136973; ilk tepenin süresi grafikten okunamıyor, “≈1 ns” silindi. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+   "stok": {
+    "lcsc": 136960,
+    "jlc": 136973,
+    "jlc_siparis_edilebilir": 135194
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "20": 0.0335
+   },
+   "kilif": "SOD-523 (bacaklı)",
+   "ust_yazi": "ZF",
+   "bacaklar_ustten": {
+    "1": "katot → 5 V hattı",
+    "2": "anot → GND",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "5 V ── 1 [▌      ] 2 ── GND",
+    "▌ = katot çizgisi (1. bacak tarafı)"
+   ],
+   "katot_isareti": "Çizgili uç = 1. bacak = katot (s.5: “PIN 1. CATHODE (POLARITY BAND)”).",
+   "calisma_gerilimi_v": 5.0,
+   "kirilma_v": {
+    "en_az": 6.2,
+    "akim": "1 mA"
+   },
+   "temas_kv": 30,
+   "darbe": "9,4 A, 174 W (8/20 µs)",
+   "siga_pf": "tipik 80",
+   "kiskac_v": [
+    {
+     "v": 11.6,
+     "kosul": "5 A, 8/20 µs",
+     "tur": "tipik"
+    },
+    {
+     "v": 18.6,
+     "kosul": "9,4 A, 8/20 µs",
+     "tur": "en çok"
+    }
+   ],
+   "elektrik_sayfasi": "2-3",
+   "uyuyor_mu": "Evet. En çok kıskaç 18,6 V; 26 V’un da altında.",
+   "olcu_mm": {
+    "govde_en_cok": [
+     1.3,
+     0.9
+    ],
+    "bacak_ucundan_uca_en_cok": 1.7,
+    "yukseklik_en_cok": 0.7,
+    "bacak_eni": [
+     0.25,
+     0.35
+    ],
+    "sayfa": 5
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.48,
+     0.4
+    ],
+    "merkez_arasi": 1.32,
+    "distan_disa": [
+     1.8,
+     0.4
+    ],
+    "sayfa": 5,
+    "pedler": [
+     [
+      1,
+      -0.66,
+      0,
+      0.48,
+      0.4
+     ],
+     [
+      2,
+      0.66,
+      0,
+      0.48,
+      0.4
+     ]
+    ]
+   },
+   "kicad": "Diode_SMD:D_SOD-523 (ped 0,60 × 0,70; x ±0,70; ped 1 = katot)",
+   "dikkat": [
+    "8 kV denemesinde ilk kısa tepe ≈38 V, sonra ≈20 V (s.3, Şekil 1’den okundu; ölçek 40 ns/bölme, süresi okunamıyor). IN kapasitörü şart."
+   ],
+   "ayni_pede_takilanlar": [
+    {
+     "parca": "H5VUD5U",
+     "uretici": "R+O (Hongjiacheng)",
+     "lcsc": "C20617921",
+     "denetim": "duzeltildi: JLC sayfasında sınıf “Extended”; “çeşit ücreti yok” gerekçesi kalktı, çünkü kart Standard dizgiye giriyor ve orada her çeşit aynı ücreti ödüyor. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+     "dogrulanamadi": [
+      "“preferred” işareti: yalnız katalog kopyasında var; JLC sayfası “Extended” yazıyor."
+     ],
+     "stok": {
+      "lcsc": 77620,
+      "jlc": 77630,
+      "jlc_siparis_edilebilir": 76936
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "20": 0.0243
+     },
+     "neden": "Aynı pedlere oturan yedek; bacağı görünür. Dizgi ücretinde yararı yok (kart Standard).",
+     "bacaklar_ustten": {
+      "1": "katot (çizgi)",
+      "2": "anot",
+      "sayfa": "1, 3"
+     },
+     "calisma_gerilimi_v": 5.0,
+     "temas_kv": 20,
+     "darbe": "5 A, 75 W (8/20 µs)",
+     "kiskac_v": [
+      {
+       "v": 10,
+       "kosul": "1 A, 8/20 µs",
+       "tur": "en çok"
+      },
+      {
+       "v": 15,
+       "kosul": "5 A, 8/20 µs",
+       "tur": "en çok"
+      }
+     ],
+     "elektrik_sayfasi": "1-2",
+     "olcu_mm": {
+      "govde_en_cok": [
+       1.3,
+       0.9
+      ],
+      "bacak_ucundan_uca_en_cok": 1.7,
+      "yukseklik_en_cok": 0.7,
+      "sayfa": 3
+     },
+     "lehim_yeri_mm": {
+      "ped": [
+       0.6,
+       0.7
+      ],
+      "merkez_arasi": 1.42,
+      "distan_disa": [
+       2.02,
+       0.7
+      ],
+      "sayfa": 3,
+      "pedler": [
+       [
+        1,
+        -0.71,
+        0,
+        0.6,
+        0.7
+       ],
+       [
+        2,
+        0.71,
+        0,
+        0.6,
+        0.7
+       ]
+      ],
+      "not": "X 0,55–0,65; Y 0,65–0,75; Z 1,37–1,47’nin ortası."
+     },
+     "dikkat": [
+      "s.1 çiziminde 2 solda, 1 sağda; kılıf resminde çizgi solda. Sıraya değil çizgiye bak: çizgi = katot (s.3 “Cathode Band”).",
+      "Belge özensiz: s.3 sipariş tablosunda başka parça adı (H5VLD5BA) yazıyor."
+     ],
+     "kaynak": {
+      "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/53522bbc30e5f2a9d8cc0ec8f6554337.pdf?productCode=C20617921",
+      "belge": "H5VUD5U, Rev 2.1, 3 sayfa",
+      "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C20617921",
+      "stok_jlc": "https://jlcpcb.com/partdetail/C20617921",
+      "jlc_sinifi_kopyasi": "https://jlcsearch.tscircuit.com/api/search?q=C20617921&full=true&limit=1"
+     }
+    }
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/7836f8a2840843608627e5f99ee5ea93.pdf?productCode=C82044",
+    "belge": "ESD5Z2.5T1/D, Rev 13, Aralık 2014, 5 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C82044",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C82044"
+   }
+  },
+  {
+   "sira": 3,
+   "durum": "yedek (bacaklıların en güçlüsü)",
+   "parca": "H5VHD3U",
+   "uretici": "R+O (Hongjiacheng)",
+   "lcsc": "C20617918",
+   "denetim": "duzeltildi: JLC sayfasında sınıf “Extended”; “çeşit ücreti yok” gerekçesi kalktı, çünkü kart Standard dizgiye giriyor ve orada her çeşit aynı ücreti ödüyor. Kod, yön (çizgi = katot), gerilim, kılıf ve pedler belgeyle aynı.",
+   "dogrulanamadi": [
+    "“preferred” işareti: yalnız katalog kopyasında var; JLC sayfası “Extended” yazıyor."
+   ],
+   "stok": {
+    "lcsc": 133040,
+    "jlc": 133049,
+    "jlc_siparis_edilebilir": 129586
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "20": 0.0267
+   },
+   "kilif": "SOD-323 (bacaklı)",
+   "ust_yazi": "D05",
+   "bacaklar_ustten": {
+    "cizgili_uc": "katot → 5 V hattı",
+    "oteki_uc": "anot → GND",
+    "sayfa": 1,
+    "not": "Belgede bacak numarası yok; KiCad’de ped 1 = katot."
+   },
+   "cizim_ustten": [
+    "5 V ── K [▌      ] A ── GND",
+    "▌ = katot çizgisi"
+   ],
+   "katot_isareti": "Çizgili uç = katot (s.1).",
+   "calisma_gerilimi_v": 5.0,
+   "kirilma_v": {
+    "en_az": 6.0,
+    "en_cok": 9.0,
+    "akim": "1 mA"
+   },
+   "temas_kv": 30,
+   "darbe": "25 A, 350 W (8/20 µs)",
+   "siga_pf": "en çok 185",
+   "kiskac_v": [
+    {
+     "v": 7.0,
+     "kosul": "1 A, 8/20 µs",
+     "tur": "en çok"
+    },
+    {
+     "v": 14,
+     "kosul": "25 A, 8/20 µs",
+     "tur": "en çok"
+    }
+   ],
+   "elektrik_sayfasi": "1-2",
+   "uyuyor_mu": "Evet. 25 A’de bile en çok 14 V. Dizgi ücretinde yararı yok (kart Standard).",
+   "olcu_mm": {
+    "govde_en_cok": [
+     1.8,
+     1.4
+    ],
+    "bacak_ucundan_uca_en_cok": 2.8,
+    "yukseklik_en_cok": 1.1,
+    "bacak_eni": [
+     0.25,
+     0.4
+    ],
+    "sayfa": 3
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.7,
+     0.7
+    ],
+    "merkez_arasi": 2.15,
+    "distan_disa": [
+     2.85,
+     0.7
+    ],
+    "sayfa": 3,
+    "pedler": [
+     [
+      1,
+      -1.075,
+      0,
+      0.7,
+      0.7
+     ],
+     [
+      2,
+      1.075,
+      0,
+      0.7,
+      0.7
+     ]
+    ],
+    "not": "X ve Y 0,65–0,75; Z 2,10–2,20’nin ortası."
+   },
+   "kicad": "Diode_SMD:D_SOD-323 (ped 0,60 × 0,45; x ±1,05; ped 1 = katot)",
+   "dikkat": [
+    "Üçü içinde en büyüğü.",
+    "KiCad pedi üreticininkinden küçük: en uzun bacağın ucu 0,05 mm dışarı taşabilir (hesap). Üretici pedini çizmek daha iyi."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/0594d91c1925694d90595a1997b9e778.pdf?productCode=C20617918",
+    "belge": "H5VHD3U, Rev 2.1, 3 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C20617918",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C20617918",
+    "jlc_sinifi_kopyasi": "https://jlcsearch.tscircuit.com/api/search?q=C20617918&full=true&limit=1"
+   }
+  }
+ ],
+ "tus": [
+  {
+   "sira": 1,
+   "durum": "önerilen",
+   "parca": "TS-1088R-02026",
+   "uretici": "XUNPU (Dongguan XunPu) — XKB değil",
+   "lcsc": "C455280",
+   "denetim": "duzeltildi: JLC stoğu 154869 değil 147338; çalışma sıcaklığının yazmadığı ve bugünkü tuşla ömür karşılaştırması eklendi. Kod, kuvvet, boy, bacaklar ve pedler çizimle aynı.",
+   "dogrulanamadi": [
+    "100.000 basış: üretici çiziminde yok, yalnız LCSC ve JLC kataloğunda.",
+    "Çalışma sıcaklığı ve en az akım: hiçbir kaynakta yok."
+   ],
+   "stok": {
+    "lcsc": 142030,
+    "jlc": 147338,
+    "jlc_siparis_edilebilir": 143071
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "10": 0.0549,
+    "100": 0.0447
+   },
+   "kuvvet": {
+    "gf": 260,
+    "tolerans_gf": 50,
+    "N": 2.55,
+    "N_araligi": [
+     2.06,
+     3.04
+    ]
+   },
+   "strok_mm": {
+    "deger": 0.2,
+    "tolerans": 0.1
+   },
+   "yukseklik_mm": 2.0,
+   "dugme": "yuvarlak, Ø1,80 mm; kapak yüksekliği 1,50 mm",
+   "omur_basis": 100000,
+   "omur_notu": "Yalnız LCSC ve JLC kataloğunda yazıyor; üretici çiziminde yok.",
+   "uc_sayisi": 2,
+   "bacaklar_ustten": {
+    "1": "sol uç",
+    "2": "sağ uç",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "1 ▐[   (●)   ]▌ 2",
+    "Basınca 1 ile 2 birleşir. İçeride hazır bağlı çift yok."
+   ],
+   "ic_baglanti": "Yok. 1 ve 2 ayrı; basınca birleşir.",
+   "elektrik": "50 mA, 12 V; değme direnci en çok 100 mΩ; en az akım yazmıyor",
+   "uyuyor_mu": "Evet; ömür için tek dayanak katalog.",
+   "olcu_mm": {
+    "govde": [
+     3.9,
+     3.0
+    ],
+    "govde_en_cok": [
+     4.15,
+     3.25
+    ],
+    "uctan_uca": 5.0,
+    "uctan_uca_en_cok": "5,25 (5,0 tam sınırda; ±0,30 satırı sayılırsa 5,30)",
+    "uc_eni": 1.3,
+    "yukseklik_en_cok": "2,10 (2,0 tam sınırda; ±0,25 satırı sayılırsa 2,25)",
+    "sayfa": 1,
+    "tolerans": "0,5–2 mm: ±0,10; 2–5 mm: ±0,25; 5–10 mm: ±0,30"
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     1.05,
+     2.0
+    ],
+    "ara_bosluk": 3.4,
+    "merkez_arasi": 4.45,
+    "distan_disa": [
+     5.5,
+     2.0
+    ],
+    "sayfa": 1,
+    "pedler": [
+     [
+      1,
+      -2.225,
+      0,
+      1.05,
+      2.0
+     ],
+     [
+      2,
+      2.225,
+      0,
+      1.05,
+      2.0
+     ]
+    ]
+   },
+   "kicad": "Hazır kılıfı yok; yukarıdaki pedlerle çizilmeli. SW_Push_SPST_NO_Alps_SKRK yerine geçmez: pedleri uçla aynı yerde (±2,5) bitiyor, lehim dolgusuna yer kalmıyor.",
+   "dikkat": [
+    "IP sınıfı yok; içinde yalnız toz filmi var. Suyu kasanın zarı tutmalı.",
+    "Bugünkü tuştan 0,3 mm yüksek: iticinin boşluğu yeniden ayarlanmalı.",
+    "Kod çözümü çizimde: 020 = 2,0 mm, 26 = 260 g, R = yer belirleme ayağı yok, C = ayaklı. C’li olanı alma: kartta delik ister (yorum).",
+    "Çalışma sıcaklığı ne çizimde ne katalogda yazıyor. Kardeşi TS-1088-AR02016 için LCSC −30…+80 °C yazıyor.",
+    "Ömür: LCSC bugünkü tuş için de 100.000 yazıyor; ama onun üretici belgesinde 300.000 basış (yüksüz) var (https://datasheet.lcsc.com/datasheet/pdf/ae6ac3b3fc9181a86a2af3fece890944.pdf?productCode=C318889), bunun belgesinde ömür hiç yok."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/d36ef8d43e89de62c59fa43456d00a3f.pdf?productCode=C455280",
+    "belge": "TS-1088R-XXX, REV A, tek sayfa (yazısı resim)",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C455280",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C455280",
+    "jlc_sayfasi": "https://jlcpcb.com/partdetail/XUNPU-TS_1088R02026/C455280",
+    "lcsc_sayfasi": "https://www.lcsc.com/product-detail/C455280.html"
+   }
+  },
+  {
+   "sira": 2,
+   "durum": "yedek (aynı pedlere oturur, ömrü belgeli)",
+   "parca": "SKRKAEE020",
+   "uretici": "ALPS ALPINE",
+   "lcsc": "C115357",
+   "denetim": "duzeltildi: JLC stoğu 49728 değil 47113; JLC’nin “Standard Only” ve “işlemesi zor” uyarısı ile en çok boy notu eksikti, eklendi. Kod, kuvvet, boy, bacaklar ve pedler çizimle aynı.",
+   "dogrulanamadi": [
+    "Kuvvet toleransı: okunan belgelerde yok."
+   ],
+   "stok": {
+    "lcsc": 47110,
+    "jlc": 47113,
+    "jlc_siparis_edilebilir": 46719
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "5": 0.1393,
+    "50": 0.1108
+   },
+   "kuvvet": {
+    "gf": 160,
+    "N": 1.57,
+    "tolerans": "okunan sayfalarda yok"
+   },
+   "strok_mm": {
+    "deger": 0.13
+   },
+   "yukseklik_mm": 2.0,
+   "dugme": "yuvarlak, Ø1,8 mm; kapak yüksekliği 1,5 mm",
+   "omur_basis": 200000,
+   "omur_notu": "5 mA, 5 V’ta (katalog s.230).",
+   "uc_sayisi": 2,
+   "bacaklar_ustten": {
+    "1": "sol uç",
+    "2": "sağ uç",
+    "sayfa": 1
+   },
+   "cizim_ustten": [
+    "1 ▐[   (●)   ]▌ 2",
+    "Basınca 1 ile 2 birleşir. İçeride hazır bağlı çift yok."
+   ],
+   "ic_baglanti": "Yok. 1 ve 2 ayrı; basınca birleşir.",
+   "elektrik": "en çok 50 mA 12 V; en az 10 µA 1 V (katalog s.230); −40…+85 °C (s.192)",
+   "uyuyor_mu": "Evet; kuvvet istenen aralığın en altında (160 gf).",
+   "olcu_mm": {
+    "govde": [
+     3.9,
+     2.9
+    ],
+    "govde_en_cok": [
+     4.2,
+     3.2
+    ],
+    "uctan_uca": 4.8,
+    "uctan_uca_en_cok": 4.9,
+    "uc_eni": 1.4,
+    "yukseklik_en_cok": 2.2,
+    "sayfa": 1,
+    "tolerans": "genel ±0,3; uçtan uca ±0,1; yükseklik ±0,2"
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     0.8,
+     2.0
+    ],
+    "ara_bosluk": 3.4,
+    "merkez_arasi": 4.2,
+    "distan_disa": [
+     5.0,
+     2.0
+    ],
+    "sayfa": 1,
+    "pedler": [
+     [
+      1,
+      -2.1,
+      0,
+      0.8,
+      2.0
+     ],
+     [
+      2,
+      2.1,
+      0,
+      0.8,
+      2.0
+     ]
+    ],
+    "not": "Gövde altında 2,5 × 2 mm alan maskeyle kaplı bakır gösterilmiş."
+   },
+   "kicad": "Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK (birebir aynı). TS-1088R pedlerine de oturur: o pedler bununkini tümüyle kapsar.",
+   "dikkat": [
+    "Su ve toz koruması yok (katalog s.192).",
+    "Su payı 2,55 N’lik tuşa göre az: 0,79 N’un 2 katı (hesap).",
+    "JLC sayfasında “PCBA Type: Standard Only” ve “Assembly Difficulty: High” (işlemesi zor) yazıyor; ek ücret yazmıyor. Kart zaten Standard.",
+    "Boyu 2,0 ± 0,2 mm: en çok 2,2 mm, 1,0 mm karttaki 2,1 mm sınırını aşabilir."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/27dab5d2660953a77669a03c5bf727bb.pdf?productCode=C115357",
+    "belge": "SKRKAEE020 ürün çizimi, 10 Nisan 2015, tek sayfa; SKRK katalog sayfaları 230-231 ve 192",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C115357",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C115357",
+    "katalog": "https://datasheet.lcsc.com/datasheet/pdf/6f82c7a4e58345b25291d7c3a946a3ce.pdf?productCode=C262416"
+   }
+  },
+  {
+   "sira": 3,
+   "durum": "elendi: JLC stoktan vermiyor (en alçak, en küçük)",
+   "parca": "EVPAA202K",
+   "uretici": "Panasonic",
+   "lcsc": "C79147",
+   "denetim": "duzeltildi: JLC stoğu 3270 değil 188; stoktan sipariş edilebilir adet 0, bu yüzden artık yedek sayılmıyor. Kod, kuvvet, boy, bacaklar ve pedler belgeyle aynı.",
+   "dogrulanamadi": [
+    "Kuvvet toleransı: belgede yok."
+   ],
+   "stok": {
+    "lcsc": 185,
+    "jlc": 188,
+    "jlc_siparis_edilebilir": 0
+   },
+   "jlc_sinifi": "extended",
+   "fiyat_usd": {
+    "5": 0.4218,
+    "50": 0.3426
+   },
+   "kuvvet": {
+    "gf": 163,
+    "N": 1.6,
+    "tolerans": "belgede yok"
+   },
+   "strok_mm": {
+    "deger": 0.15,
+    "tolerans": 0.1
+   },
+   "yukseklik_mm": 1.7,
+   "dugme": "2,2 × 1,5 mm, orta kısmı Ø1,8 mm; kapak yüksekliği 1,4 mm",
+   "omur_basis": 200000,
+   "omur_notu": "Belge s.1-2.",
+   "uc_sayisi": 4,
+   "bacaklar_ustten": {
+    "1": "sol üst",
+    "1'": "sağ üst",
+    "2": "sol alt",
+    "2'": "sağ alt",
+    "sayfa": 2
+   },
+   "cizim_ustten": [
+    "1 ─[         ]─ 1'",
+    "   [  (●)    ]",
+    "2 ─[         ]─ 2'",
+    "Basınca üst sıra ile alt sıra birleşir."
+   ],
+   "ic_baglanti": "1–1' içeride bağlı; 2–2' içeride bağlı (s.2).",
+   "elektrik": "10 µA 2 V – 20 mA 15 V; −40…+85 °C (s.1)",
+   "uyuyor_mu": "Ölçüsü ve kuvveti uyar, ama şu an alınamıyor. Boyu bugünkü tuşla aynı (1,7 mm), en az yer tutan bu.",
+   "olcu_mm": {
+    "govde": [
+     3.5,
+     2.9
+    ],
+    "govde_en_cok": [
+     3.7,
+     3.1
+    ],
+    "uctan_uca_en_cok": 4.3,
+    "yukseklik_en_cok": 1.9,
+    "sayfa": 2,
+    "tolerans": "±0,2; uçtan uca 4,3 +0/−0,5; yükseklik 1,7 +0,2/−0,1"
+   },
+   "lehim_yeri_mm": {
+    "ped": [
+     1.15,
+     1.05
+    ],
+    "ara_bosluk": [
+     2.2,
+     0.4
+    ],
+    "distan_disa": [
+     4.5,
+     2.5
+    ],
+    "sayfa": 2,
+    "pedler": [
+     [
+      "1",
+      -1.675,
+      -0.725,
+      1.15,
+      1.05
+     ],
+     [
+      "1'",
+      1.675,
+      -0.725,
+      1.15,
+      1.05
+     ],
+     [
+      "2",
+      -1.675,
+      0.725,
+      1.15,
+      1.05
+     ],
+     [
+      "2'",
+      1.675,
+      0.725,
+      1.15,
+      1.05
+     ]
+    ]
+   },
+   "kicad": "Hazır kılıfı yok; yukarıdaki pedlerle çizilmeli.",
+   "dikkat": [
+    "LCSC’de yalnız 185 adet var. JLC sayfasında 188 görünüyor ama stoktan sipariş edilebilir adet 0: ön sipariş ister. Önermeme nedeni bu ve 1,6 N.",
+    "“Yıkanmaz” yazıyor (s.1)."
+   ],
+   "kaynak": {
+    "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/26e791ae4c9a46f0947dcdf6423ff997.pdf?productCode=C79147",
+    "belge": "EVPAA, Nisan 2016, 3 sayfa",
+    "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C79147",
+    "stok_jlc": "https://jlcpcb.com/partdetail/C79147"
+   }
+  }
+ ],
+ "oneri": {
+  "mosfet": {
+   "secilen": "CJ3439KDW",
+   "lcsc": "C99824",
+   "denetim": "duzeltildi: N kapısındaki 100 kΩ aşağı çekme unutulmuştu, eklendi; “derin uykuda iç çekmeler çalışmıyor” yumuşatıldı; okunmamış SOT-563 seçeneklerinin belgesi okundu. Bağlama, bacaklarla ve bugünkü devreyle uyuşuyor.",
+   "kicad": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+   "neden": "2,5 V kapıda bile en çok 0,45 Ω (N) ve 0,70 Ω (P); 3,3 V’ta payı çok geniş. Baktığım N+P SOT-363’ler içinde stoğu en bol olanlardan. LBSS8402DW1T1G (C383206) aynı bacaklı yedek.",
+   "baglama": {
+    "1 (S1)": "GND",
+    "2 (G1)": "LED’i açan GPIO (notlarda GPIO9); ayrıca GND’ye 100 kΩ",
+    "6 (D1)": "LED tarafı",
+    "4 (S2)": "3,3 V",
+    "5 (G2)": "0/3,3 V denetim ucu (notlarda OKU tuşu hattı); ayrıca 3,3 V’a 10 kΩ",
+    "3 (D2)": "yük (notlarda TPS3422 PB1)"
+   },
+   "cekme_direnci": "N kapısı: GND’ye 100 kΩ koy (bugünkü AO3400A’da da var). GPIO9 açılışta boştadır, iç çekmesi yok (ESP32-S3 veri sayfası v2.2, tablo 2-1, s.16; yerel metin v14/parca/txt/esp32-s3_v2.2.txt:852). Dirençsiz kalırsa LED açılışta kendiliğinden yanabilir (yorum); yeni parçanın eşiği de daha düşük: en az 0,35 V, bugünkünde 0,65 V. P kapısı: tuş hattına dış 10 kΩ yukarı çekme koy. Derin uykuda iç çekme kendiliğinden kalmıyor; yazılım HOLD ile tutabilir ama dış direnç güvenli yol (v14/islemci/OZET.md:95, v14/islemci/CURUTME.md:39). En kötü kapı kaçağı 20 µA × 10 kΩ = 0,2 V, en düşük eşiğin (0,35 V) altında (hesap).",
+   "yer": "Bugün iki SOT-23 (AO3400A + BSS84) 26,2 mm²; tek SOT-363 9,0 mm². Kazanç ≈17,3 mm².",
+   "elenenler": [
+    {
+     "parca": "BSS8402DW-7-F",
+     "uretici": "Diodes",
+     "lcsc": "C156386",
+     "denetim": "duzeltildi: JLC stoğu 14259 değil 14037. Eşik ve direnç satırları belgeyle aynı (s.3).",
+     "stok": {
+      "lcsc": 14035,
+      "jlc": 14037,
+      "jlc_siparis_edilebilir": 13986
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.3073,
+      "50": 0.2417
+     },
+     "neden_onerilmedi": "Görevde adı geçen asıl parça. N eşiği 1,0–2,5 V ve direnci yalnız 5 V / 10 V’ta yazılı (s.3): 3,3 V kapıda ≤10 Ω garantisi yok.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/bdcc68769223e4cf4e246d5b6cc35c4f.pdf?productCode=C156386",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C156386",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C156386"
+    },
+    {
+     "parca": "CJ7252KDW",
+     "uretici": "JSCJ",
+     "lcsc": "C504142",
+     "denetim": "duzeltildi: JLC stoğu 8493 değil 8483. Eşik ve direnç satırları belgeyle aynı (s.2).",
+     "stok": {
+      "lcsc": 8480,
+      "jlc": 8483,
+      "jlc_siparis_edilebilir": 8463
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.0907,
+      "50": 0.0723
+     },
+     "neden_onerilmedi": "N eşiği 1–2,5 V, direnci yalnız 4,5 V / 10 V’ta yazılı (s.2): 3,3 V’ta garanti yok.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/804a0ffc22ee5b641d2c299cb049beae.pdf?productCode=C504142",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C504142",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C504142"
+    }
+   ],
+   "daha_kucuk": "SOT-563, 4,6 mm² (SOT-363’ten 4,4 mm² az). İki seçeneğin bacak sırası da CJ3439KDW ile aynı: 1 S1, 2 G1, 3 D2, 4 S2, 5 G2, 6 D1 (ikisinde de s.1). EM6M2T2R (ROHM, C414246): 2,5 V’ta en çok 1,2 Ω (N) ve 1,5 Ω (P), 200 mA, kapı en çok ±8 V (N); LCSC 13940, JLC 13948 (sipariş edilebilir 13846), 10 adette 0,0793 $. DMC2400UV-7 (Diodes, C177025): 2,5 V’ta en çok 0,7 Ω (N) ve 1,5 Ω (P); LCSC 17229, JLC 17275 (sipariş edilebilir 17223), 10 adette 0,3961 $. Bacak aralığı 0,5 mm: lehimi daha hassas. KiCad: Package_TO_SOT_SMD:SOT-563; üretici ped çizimiyle karşılaştırılmadı.",
+   "daha_kucuk_kaynak": [
+    "https://datasheet.lcsc.com/datasheet/pdf/6d8551580aaa5ed5513b2548664c841f.pdf?productCode=C414246",
+    "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C414246",
+    "https://jlcpcb.com/partdetail/C414246",
+    "https://datasheet.lcsc.com/datasheet/pdf/c27a2434008d7b33e72450ac099c9a16.pdf?productCode=C177025",
+    "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C177025",
+    "https://jlcpcb.com/partdetail/C177025"
+   ]
+  },
+  "tvs": {
+   "secilen": "ESD56281N05-2/TR",
+   "lcsc": "C5140547",
+   "denetim": "duzeltildi: “çeşit ücreti olmasın” gerekçesi kalktı (kart Standard); ilk tepenin yonga sınırını da aştığı açık yazıldı; “kapasitör yutar” kesin değildi. BQ24075 sınırları ve alan hesabı doğru.",
+   "kicad": "Diode_SMD:D_SOD-882",
+   "neden": "En küçüğü ve kıskacı en alçak olanı: 8 kV’ta tipik 8,0 V. 5,5 V’a kadar çalışır, USB’nin üst ucunu da kapsar. Aynı pedlere PESD5V0S1UL ve H5VU10U da oturur.",
+   "ne_zaman_baskasi": "Lehim gözle görülsün istenirse H5VHD3U (C20617918, SOD-323): 25 A’de en çok 14 V, ama 6,1 mm² tutar. Dizgi ücreti farkı yok: kart Standard.",
+   "yer": "Bugün SMF5.0A (SOD-123F) 10,1 mm²; D_SOD-882 1,9 mm². Kazanç ≈8,2 mm². (SOD-523 3,5, SOD-323 6,1 mm².)",
+   "yerlesim": [
+    "Şarj ucunun dibine koy; önce diyot, sonra BQ24075.",
+    "GND ucunu kısa ve geniş bağla, yanına via koy.",
+    "IN kapasitörünü (1–10 µF, BQ24075 veri sayfası (yerel metin: v14/parca/txt/bq24075.txt), s.8) diyodun arkasında bırak: 8 kV × 150 pF = 1,2 µC, 1 µF’ta ≈1,2 V yükselme (hesap). İlk kısa tepeyi azaltması beklenir; ölçülmedi (yorum).",
+    "Siparişte JLC’nin yerleşim önizlemesinde diyot çizgisinin 5 V tarafında olduğuna gözle bak: KiCad ile JLC’nin dönüş açısı farklı olabilir (yorum)."
+   ],
+   "sinir": "BQ24075 IN: sınır tablosu −0,3…28 V (s.10), ama bacak tablosu 26 V diyor (s.8). Güvenli taraf 26 V. Buradaki diyotların tabloda yazılı en yüksek kıskacı 20 V; iki belgenin 8 kV grafiğindeki ilk kısa tepe (≈38 ve ≈45 V) yonganın sınırını da aşıyor. O ölçümde kapasitör yok; IN kapasitörü bu yüzden şart (yorum). Kaynak: BQ24075 veri sayfası (yerel metin: v14/parca/txt/bq24075.txt).",
+   "ortak_uyari": "5 V’luk her TVS yanlış takılan 9–12 V adaptörde sürekli iletir ve yanabilir; yonganın yüksek dayanımı diyodu korumaz (yorum).",
+   "elenenler": [
+    {
+     "parca": "SD05T1G",
+     "uretici": "onsemi",
+     "lcsc": "C233423",
+     "denetim": "duzeltildi: JLC stoğu 53993 değil 53612. ±8 kV ve SOD-323 belgeyle aynı (s.2).",
+     "stok": {
+      "lcsc": 53610,
+      "jlc": 53612,
+      "jlc_siparis_edilebilir": 53503
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.1064,
+      "50": 0.0806
+     },
+     "neden_onerilmedi": "SOD-323; temas dayanımı tam sınırda, ±8 kV (s.2).",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/d952a99f6f994dd366c2b80bfb15faf2.pdf?productCode=C233423",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C233423",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C233423"
+    },
+    {
+     "parca": "CESD5V0D3 ZA",
+     "uretici": "JSCJ",
+     "lcsc": "C22643",
+     "denetim": "duzeltildi: JLC stoğu 925594 değil 917152. ±8 kV ve SOD-323 belgeyle aynı (s.1).",
+     "stok": {
+      "lcsc": 830640,
+      "jlc": 917152,
+      "jlc_siparis_edilebilir": 872980
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "20": 0.0231
+     },
+     "neden_onerilmedi": "SOD-323; temas dayanımı tam sınırda, ±8 kV (s.1).",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/fe262e15a3a140a29b338deafb688685.pdf?productCode=C22643",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C22643",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C22643"
+    }
+   ]
+  },
+  "tus": {
+   "secilen": "TS-1088R-02026",
+   "lcsc": "C455280",
+   "denetim": "duzeltildi: yedek tuşun en çok boyu eklendi; alınamayan EVPAA202K yer karşılaştırmasından çıktı. Kuvvet, su ve alan hesabı doğru.",
+   "kicad": "hazır yok; pedler: [[1, -2.225, 0, 1.05, 2.0], [2, 2.225, 0, 1.05, 2.0]]",
+   "neden": "Kuvveti bugünkü tuşla aynı (260 gf): su basıncına payı korunur. Boyu 2,0 mm, eldeki gövde sınırına sığar. Stoğu çok. Aynı pedlere ALPS SKRKAEE020 de oturur; ömür belgesi istenirse kart değişmeden ona geçilir.",
+   "su_hesabi": "Notlardaki kural: Ø8 delikte su 0,79 N iter, tuş en az 1,18 N olmalı (v14/dersler/DERSLER.md:131). TS-1088R en hafif hâliyle 2,06 N: uygun. 160 ± 50 gf’lik TS-1088-AR02016 en hafif hâliyle 1,08 N: kuralın altında. Su altında deneme yok.",
+   "yukseklik_hesabi": "Notlarda karta lehimli tuş en çok 2,3 mm (0,8 mm kart) ya da 2,1 mm (1,0 mm kart) (v14/dersler/DERSLER.md:155, v13 gövdesi). 2,0 mm sığar; 1,0 mm kartta pay yalnız 0,1 mm, tolerans bunu yiyebilir (SKRKAEE020 en çok 2,2 mm). 2,5 mm’lik tuşlar (SKRP, TS-1145A, TS-1089S) sığmaz. Gövde değişirse yeniden bak.",
+   "yer": "Bugünkü TS-1187A 42,0 mm²; TS-1088R ≈21,0 mm² (0,25 mm payla, hesap). Tuş başına kazanç ≈21,0 mm². (SKRK 18,7 mm².)",
+   "diger_bakilanlar": [
+    {
+     "parca": "SKRPASE010",
+     "uretici": "ALPS ALPINE",
+     "lcsc": "C470427",
+     "denetim": "duzeltildi: JLC stoğu 18745 değil 18539; KiCad ped adlarının belgedekinden farklı olduğu eklendi. Kuvvet, boy, bacaklar ve pedler belgeyle aynı.",
+     "stok": {
+      "lcsc": 14270,
+      "jlc": 18539,
+      "jlc_siparis_edilebilir": 16303
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.1673,
+      "50": 0.1335
+     },
+     "neden_onerilmedi": "Yalnız boyu yüzünden: 2,5 mm. Gövde izin verirse en iyi belgeli seçenek.",
+     "kuvvet": "2,55 N",
+     "strok_mm": 0.2,
+     "yukseklik_mm": 2.5,
+     "omur_basis": 500000,
+     "dugme": "oval 3,0 × 2,2 mm",
+     "olcu": "gövde 4,2 × 3,2; uçtan uca 4,6 (PDF s.2, katalog 223)",
+     "bacaklar_ustten": "1 sol üst, 2 sağ üst, 3 sol alt, 4 sağ alt; 1–2 içeride bağlı, 3–4 içeride bağlı (PDF s.2)",
+     "pedler": [
+      [
+       1,
+       -2.075,
+       -1.075,
+       1.05,
+       0.65
+      ],
+      [
+       2,
+       2.075,
+       -1.075,
+       1.05,
+       0.65
+      ],
+      [
+       3,
+       -2.075,
+       1.075,
+       1.05,
+       0.65
+      ],
+      [
+       4,
+       2.075,
+       1.075,
+       1.05,
+       0.65
+      ]
+     ],
+     "kicad": "Button_Switch_SMD:SW_SPST_PTS810 (ölçüleri aynı; ped adları farklı: KiCad’de üst sıra 1, alt sıra 2)",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/ef8144cb6e7315a8531a8a19727c98e5.pdf?productCode=C470427",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C470427",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C470427"
+    },
+    {
+     "parca": "KMR223GLFG",
+     "uretici": "C&K",
+     "lcsc": "C221678",
+     "denetim": "duzeltildi: JLC stoğu 4313 değil 5271; KiCad ped adlarının belgedekinden farklı olduğu eklendi. Kuvvet, boy, en az akım, bacaklar ve pedler belgeyle aynı.",
+     "stok": {
+      "lcsc": 5271,
+      "jlc": 5271,
+      "jlc_siparis_edilebilir": 4672
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "1": 1.112,
+      "10": 0.928,
+      "30": 0.8278,
+      "100": 0.7145
+     },
+     "neden_onerilmedi": "Pahalı ve en az 1 mA ister (s.1): 3,3 V’ta 10 kΩ çekme 0,33 mA verir, yetmez.",
+     "kuvvet": "2,0 ± 0,5 N",
+     "strok_mm": 0.25,
+     "yukseklik_mm": 1.9,
+     "omur_basis": 200000,
+     "dugme": "oval 2,11 × 1,61 mm",
+     "olcu": "gövde 4,2 × 2,8; uçtan uca 4,6 (s.2); IP40 (s.1)",
+     "bacaklar_ustten": "4 sol üst, 1 sağ üst, 3 sol alt, 2 sağ alt, 5 = GND (üst kenar); 4–1 içeride bağlı, 3–2 içeride bağlı (s.2)",
+     "pedler": [
+      [
+       4,
+       -2.05,
+       -0.8,
+       0.9,
+       1.0
+      ],
+      [
+       1,
+       2.05,
+       -0.8,
+       0.9,
+       1.0
+      ],
+      [
+       3,
+       -2.05,
+       0.8,
+       0.9,
+       1.0
+      ],
+      [
+       2,
+       2.05,
+       0.8,
+       0.9,
+       1.0
+      ],
+      [
+       5,
+       0,
+       -1.425,
+       1.7,
+       0.55
+      ]
+     ],
+     "kicad": "Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG (ölçüleri aynı; ped adları farklı: KiCad’de üst sıra 1, alt sıra 2, toprak SH)",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/b5da7fd4e81211d634f1332fb1486a1f.pdf?productCode=C221678",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C221678",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C221678"
+    },
+    {
+     "parca": "TS-1088-AR02016",
+     "uretici": "XUNPU",
+     "lcsc": "C720477",
+     "denetim": "duzeltildi: JLC stoğu 1224537 değil 1183662; “en ucuz dizgi” gerekçesi kalktı (kart Standard). Kuvvet, boy ve pedler çizimle aynı.",
+     "stok": {
+      "lcsc": 926580,
+      "jlc": 1183662,
+      "jlc_siparis_edilebilir": 1111208
+     },
+     "jlc_sinifi": "basic",
+     "fiyat_usd": {
+      "10": 0.051,
+      "100": 0.0408
+     },
+     "neden_onerilmedi": "160 ± 50 gf: su kuralının altına inebilir. JLC “basic”, ama kart Standard olduğundan dizgide ucuzluk getirmez. Ölçüsü ve pedleri TS-1088R ile aynı.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/0475ac02febf455ca9ddcfb380b0df0d.pdf?productCode=C720477",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C720477",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C720477"
+    },
+    {
+     "parca": "SKRKAGE020",
+     "uretici": "ALPS ALPINE",
+     "lcsc": "C262416",
+     "denetim": "duzeltildi: JLC stoğu 9083 değil 9053. Kuvvet, boy ve çukur düğme belgeyle aynı (s.230-231).",
+     "stok": {
+      "lcsc": 8885,
+      "jlc": 9053,
+      "jlc_siparis_edilebilir": 8958
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.2394,
+      "50": 0.1885
+     },
+     "neden_onerilmedi": "1,5 mm; düğme kapakla aynı hizada (çukurlu), düz itici basamaz. 1,57 N.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/6f82c7a4e58345b25291d7c3a946a3ce.pdf?productCode=C262416",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C262416",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C262416"
+    },
+    {
+     "parca": "TS-1145A-C-A",
+     "uretici": "XKB Connection",
+     "lcsc": "C318903",
+     "denetim": "duzeltildi: JLC stoğu 9542 değil 9399. Kuvvet, boy ve ömrün yazmadığı çizimle aynı.",
+     "stok": {
+      "lcsc": 9390,
+      "jlc": 9399,
+      "jlc_siparis_edilebilir": 9036
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "10": 0.0636,
+      "100": 0.0498
+     },
+     "neden_onerilmedi": "260 gf ama 2,5 mm yüksek; çizimde ömür yok.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/a38d7f03a01464af68a262be1add50ff.pdf?productCode=C318903",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C318903",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C318903"
+    },
+    {
+     "parca": "TS-1089S-02526",
+     "uretici": "XUNPU",
+     "lcsc": "C455282",
+     "denetim": "duzeltildi: JLC stoğu 61904 değil 61544. Kuvvet, ömür ve boy belgeyle aynı.",
+     "stok": {
+      "lcsc": 61540,
+      "jlc": 61544,
+      "jlc_siparis_edilebilir": 60536
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "10": 0.072,
+      "100": 0.0577
+     },
+     "neden_onerilmedi": "2,6 ± 0,5 N, 100 bin basış ama 2,5 mm yüksek.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/09ef5e8afd3ef7177d6a545d12b26cc6.pdf?productCode=C455282",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C455282",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C455282"
+    },
+    {
+     "parca": "PTS820J25KSMTRLFS",
+     "uretici": "C&K",
+     "lcsc": "C255735",
+     "denetim": "duzeltildi: JLC stoğu 2286 değil 2276. Kuvvet, ömür, boy ve ped ölçüsü belgeyle aynı. Serinin 2,0 mm’lik ayaksız sürümü (PTS820J20K) katalog kopyasında çıkmadı.",
+     "stok": {
+      "lcsc": 2276,
+      "jlc": 2276,
+      "jlc_siparis_edilebilir": 2271
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "1": 1.5068,
+      "10": 1.2719,
+      "30": 1.1429,
+      "100": 0.9957
+     },
+     "neden_onerilmedi": "PTS820: 250 ± 50 gf, 100 bin basış; 2,5 mm yüksek, yan toprak pedleriyle 5,1 × 3,8 mm tutar, pahalı.",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/c8a35a4c30b6d678c6c00d448edd8f1b.pdf?productCode=C255735",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C255735",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C255735"
+    },
+    {
+     "parca": "EVPAKE31A",
+     "uretici": "Panasonic",
+     "lcsc": "C569760",
+     "denetim": "duzeltildi: JLC stoğu 16855 değil 12205. IP67 ve yandan basma belgeyle aynı (s.1).",
+     "stok": {
+      "lcsc": 12205,
+      "jlc": 12205,
+      "jlc_siparis_edilebilir": 11918
+     },
+     "jlc_sinifi": "extended",
+     "fiyat_usd": {
+      "5": 0.1735,
+      "50": 0.1401
+     },
+     "neden_onerilmedi": "IP67 ama YANDAN basılıyor (s.1 “Side-operational”).",
+     "veri_sayfasi": "https://datasheet.lcsc.com/datasheet/pdf/a7891932bcda289d71cb31960005913d.pdf?productCode=C569760",
+     "stok_lcsc": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C569760",
+     "stok_jlc": "https://jlcpcb.com/partdetail/C569760"
+    }
+   ]
+  },
+  "toplam_kazanc": "≈67,5 mm² (MOSFET 17,3 + TVS 8,2 + iki tuş 42,0). KiCad dış çerçevelerine göre hesap.",
+  "toplam_kazanc_denetim": "dogrulandi",
+  "ucret": {
+   "metin": "Bu kart JLC’de yalnız Standard dizgiye girer: ESP32-S3-WROOM-1-N16R8 sayfasında “Standard Only” yazıyor. Standard’da basic dahil her çeşit 1,53 $. İki MOSFET tek parçaya indiği için 1,53 $ azalır; TVS ve tuşta çeşit sayısı değişmez. Economic’teki 3,07 $’lık extended ücreti bu kartta geçerli değil; bir parçanın basic ya da preferred olması dizgide kazanç getirmez.",
+   "kaynak": "https://jlcpcb.com/help/article/pcb-assembly-price",
+   "kaynak_modul": "https://jlcpcb.com/partdetail/C2913202",
+   "ek": "Sayfa ücretin çeşit başına mı sipariş başına mı olduğunu açık yazmıyor; çeşit başına sayıldı. X-ray 1–10 adette 1,64 $/adet.",
+   "denetim": "duzeltildi: hesap Economic’e göre yapılmıştı (“en çok 6,14 $ artar”). Kart Standard: sonuç artış değil 1,53 $ azalma. Ücretler JLC sayfasıyla aynı."
+  },
+  "okuma_notu": [
+   "Ölçüler mm; fiyatlar ABD doları (adet: birim fiyat), vergi ve kargo yok.",
+   "olcu ve ped listeleri [en, boy]; pedler [no, x, y, en, boy], merkez 0,0, y aşağı (KiCad yönü), üstten bakış; üretici ölçüsünden hesaplandı.",
+   "LCSC stok ve fiyatı 25 Aralık 2026, 02:03–02:10 arasında okundu; denetimde 02:17–02:19’da yeniden okundu, hepsi aynı. JLC stoğu denetimde JLC’nin kendi parça sayfasından yazıldı (sayfanın gömülü verisi). İlk sürümdeki JLC sayıları 22–24 Aralık’ta güncellenmiş bir kopyadandı; “JLC sayfası stok göstermedi” notu yanlıştı.",
+   "stok.jlc_siparis_edilebilir: JLC’nin stoktan hemen verebileceği en çok adet. 0 ise parça sayfada görünse de ön sipariş ister.",
+   "Yalnız belge okundu. Parça alınmadı, dizilmedi, denenmedi.",
+   "Siparişte JLC yerleşim önizlemesinde MOSFET noktasının 1. bacakta olduğuna gözle bak (yorum)."
+  ]
+ }
+}

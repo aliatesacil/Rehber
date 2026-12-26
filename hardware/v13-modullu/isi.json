@@ -1,0 +1,53 @@
+{
+ "durum": "HESAP. Hiçbir sıcaklık ölçülmedi, kasa basılmadı. Kutu ölçüleri dizme.json'dan gelir; buradaki her girdi [düşük, orta, yüksek].",
+ "sinirlar_c": {"hedef": 40.0, "uzun_dokunma": 43.0, "kisa_dokunma": 48.0,
+  "kaynak": "40: kendi sınırımız. 43: 8 saatten uzun takılan yüzey için IEC 62368-1 aralığının (43–48) alt ucu; 48: 1 dakika ile 8 saat arası değen yüzey. Standardın kendisi okunmadı: docs/verification/STANDARTLAR.md [7], electronics-cooling.com (ikinci el)"},
+ "acik_hava_deneyi": {"oda_c": 25.0, "soguyucusuz_c": 77.9, "soguyuculu_c": 53.5, "obur_soguyucusuz_c": 63.6, "obur_oda_c": 27.0,
+  "kaynak": "Seeed XIAO ESP32-S3 belgesi, Tablo 6-10: ilk örneklerden biri, SVGA görüntü Wi-Fi'den bir saatten uzun, USB 5 V, ölçüm arka ısı yüzeyinde",
+  "celiski": "Seeed wiki, 'XIAO ESP32S3 Sense getting started', soğutucu deneyi: klimalı oda ≈27 °C, kamera web uygulaması bir saat, USB 5 V; aynı yüz soğutucusuz 63,6, iki soğutucuyla 53,5 °C. Hesap yüksek olana (77,9) oturtuldu; öbürüne oturtulunca ne değiştiği isi-sonuc.json 'obur_olcum'da"},
+ "sureler_s": {"canli": 600, "calis": 180, "dinlen": 180, "dongu": 3600, "okuma_ardi": 120, "ard_arda": 1800},
+ "ornek_sayisi": 1000,
+ "akimlar": {
+  "aciklama": "Kip başına güç, yazılıma göre: pilden mA (3,8 V); yalnız istasyon satırları karta giden W. HİÇBİRİ BU SAATTE ÖLÇÜLMEDİ; belgelerden toplandı. Ölçülünce yalnız burası değişir, sonra: v13_heat.py --record. 'onceki': 26 Aralık 2026'dan önceki kod (kamera boşta da akıyordu). 'bugunku': 26 Aralık 2026 kodu (closedCase, firmware/poc/PocRuntime.h); kartta denenmedi",
+  "canli": {"onceki": [120, 155, 245], "bugunku": [120, 155, 245], "kaynak": "155: Seeed wiki, kamera web uygulaması 3,8 V; 120: aynı sayfadaki OV3660 satırı; 245: dizme.json 'guc' kötü okuma bütçesinin ortalaması. OV5640'ın akımı yayımlanmadı"},
+  "uyanik": {"onceki": [100, 125, 155], "bugunku": [28, 33, 93], "kaynak": "bilek kıpırdıyor, iş yok. Önceki: kamera boşta da kare akıtıyordu; 100–155 varsayım (Seeed forumunda bir OV3660'lı kart ≈135 mA). Bugünkü (RestSleep.h, 26 Aralık): kamera ve Wi-Fi kapalı, ama işlemci 80 MHz'te uyanık; dilimli uyku yalnız bilek 5 s durunca. 39,6 (Seeed Tablo 4-6, 'CPU running; wireless RF disabled', OV3660'lı Sense) − 10,9 (ESP32-S3 belgesi Tablo 5-9, WAITI 240 → 80 MHz: 32,9 → 22,0) + 3,8 (MPU6050 ivme + dönme) = 33. 28: aynı satırın kamerasız kartı (35,1). 93 eski üst uçtur, düşürülmedi: Wi-Fi ancak bilek bir kez 30 s durunca kapanır; hiç durmazsa açık kalır ('uyanik_wifi') ve kötü durumda uyuyamaz"},
+  "uyanik_wifi": {"onceki": [100, 125, 155], "bugunku": [33, 37, 93], "kaynak": "bilek kıpırdıyor, iş yok, ama 30 s hiç durmadığı için Wi-Fi hâlâ açık (PocRuntime.h quietMs: hareket ilk dinlenmeyi erteler). 40 / 44 / 99 (Seeed Tablo 4-6 ve wiki) − 10,9 (işlemci 80 MHz) + 3,8 (MPU6050). Pil hesabında 'bilek hiç durmuyor' satırı bunu okur"},
+  "okuma_sonrasi": {"onceki": [100, 125, 155], "bugunku": [36, 40, 96], "kaynak": "okumadan sonraki 2 dakikanın ortalaması, bilek kıpırdarken: 30 s 240 MHz'te (44 / 48 / 103), sonra 80 MHz. Bilek 30 s durmadığı için Wi-Fi açık kalır: 'uyanik_wifi'. Kamera son kareden 15 s sonra kapanır; cevap dinlenirken zaten kapalıdır"},
+  "okuma_sonrasi_duruyor": {"onceki": [100, 125, 155], "bugunku": [18, 20, 37], "kaynak": "aynı 2 dakika, bilek dururken: 30 s uyanık, sonra 'uyku'. Önceki kod 2 dakika bekliyordu"},
+  "dinleme": {"onceki": [125, 150, 180], "bugunku": [48, 69, 113], "kaynak": "ses dinleme (alarm, siren, cam) sürekli açık: işlemci 240 MHz, saat uyumaz. 65 ve 109: Seeed wiki, mikrofon kaydı 3,8 V pilde ortalama ve tepe; 44 modem uykusu; hepsine 3,8 (MPU6050) eklendi. Önceki: 'uyanik' + mikrofonun farkı (65 − 44 = 21) + 3,8"},
+  "uyku": {"onceki": [9, 10, 15], "bugunku": [9, 10, 15], "kaynak": "100 ms'lik dilimlerle hafif uyku: Seeed 3,0 (Tablo 4-6) / 5 (wiki) / 5,5 + MPU6050 3,8–3,9 + dilim arası uyanma 1–4,4; kötüde sensör kartının lambası 1,5"},
+  "istasyon": {"onceki": [0.51, 0.60, 0.72], "bugunku": [0.19, 0.22, 0.26], "kaynak": "W, şarj sürerken karta kalan. Önceki: saat istasyonda uyumuyor, kamerayı da kapatmıyordu: 'uyanik' × 3,8 V + şarj devresinin kaybı ≈0,13 W; varsayım. Bugünkü: 30 s sonra uyur. Seeed Tablo 4-2, uykuda + şarj 111 mA × 5 V, pile giden ≈100 mA × 3,5–3,9 V çıkarıldı, üstüne bu saatin uyku akımının farkı"},
+  "istasyon_uyanik": {"onceki": [0.43, 0.45, 0.47], "bugunku": [0.43, 0.45, 0.47], "kaynak": "W. Karşılaştırma için: saat istasyonda uyanık kalırsa, kamera kapalı. Seeed Tablo 4-2, uyanık + şarj 164 mA; pile giden çıkarıldı"}
+ },
+ "girdiler": {
+  "deney_gucu_w": {"deger": [0.59, 0.70, 0.95], "kaynak": "belge deneydeki akımı yazmıyor. Seeed wiki, kamera web uygulaması: 5 V'ta ortalama ≈140 mA, 3,8 V pilde ≈155 mA; yüksek değer varsayım (+%35)"},
+  "yonga_payi": {"deger": [0.4, 0.6, 0.8], "kaynak": "varsayım: gücün işlemcide ısıya dönen kısmı; kalanı düzenleyici, kamera ve genişletme kartında"},
+  "sogutucu_orani": {"deger": [0.3, 0.5, 0.75], "kaynak": "varsayım: iki 10 × 10 mm kanatlı soğutucunun etkin yüzeyi / kartın açık yüzeyi. Yükseklik Seeed sayfasında yazmıyor"},
+  "sarj_pil_w": {"deger": [0.003, 0.01, 0.05], "kaynak": "varsayım: 100 mA'in pilin iç direncindeki ısısı; yüksek değerde seri diyodun ısısı da pile verildi"},
+  "recine_w_mk": {"deger": [0.25, 0.30, 0.37], "kaynak": "Formlabs: dolgusuz reçine 0,25–0,35; SN Applied Sciences 2022: ELEGOO standart reçine 0,366 (özetinden). Bizim reçinemiz seçilmedi"},
+  "kopuk_w_mk": {"deger": [0.035, 0.05, 0.08], "kaynak": "Köpp EVA ≤0,035–0,04, Rogers PORON 0,050–0,052 (satıcı belgeleri); ezilmiş köpük için 0,08 varsayım. Bizim köpüğümüz seçilmedi"},
+  "hava_yolu": {"deger": [0.6, 1.0, 1.7], "kaynak": "varsayım: kartla kasa ve pil arasındaki hava, tel ve USB yuvası yollarının ölçülerden bulunan toplamının çarpanı"},
+  "oda_h": {"deger": [7.0, 10.5, 15.0], "kaynak": "W/m²K. Durgun havada taşınım 2,68·ΔT^0,25 (Fanger; Starner ve Maguire 1999'da) ≈ 4,8 + ışıma ≈ 5,7; düşük: giysi altında, yüksek: kol sallanırken (varsayım)"},
+  "ust_etkin": {"deger": [0.6, 0.8, 1.0], "kaynak": "varsayım: üst kabuğun ısıyı gerçekten atan payı; reçine ısıyı yana az yayar"},
+  "bilek_h": {"deger": [32, 70, 109], "kaynak": "W/m²K. PLOS ONE 2025, PMC12533852: bilekte 4 cm² için 23–33 K/W, yani 76–109; orta ve düşük değere 0,1 ve 0,5 mm hava eklendi (gevşek kayış, varsayım)"},
+  "bilek_c": {"deger": [31.0, 34.0, 36.0], "kaynak": "aynı çalışma: derinin altındaki sıcaklık 30,6–35,6 °C; sıcak odada 36 varsayım"},
+  "masa_h": {"deger": [3.0, 6.0, 10.0], "kaynak": "varsayım, W/m²K: saat kolda değilken arka yüzü"},
+  "sicak_alan_cm2": {"deger": [0.25, 0.5, 1.0], "kaynak": "varsayım: arka kapakta işlemcinin tam altındaki en sıcak bölge; yonga gövdesi 7 × 7 mm"},
+  "isi_sigasi": {"deger": [0.8, 1.0, 1.3], "kaynak": "çarpan. Kart 4,0 g (Seeed Tablo 7-1), reçine 1,2 g/cm³ ve 1,5–1,9 J/gK (Formlabs), pil ≈10 g ve ≈1,1 J/gK (Lin 2021 ve Chalmers tezi, büyük hücrelerde)"}
+ },
+ "kurallar": {
+  "aciklama": "firmware/poc/PocRuntime.h'deki sınırlar, °C ve s; test ikisini karşılaştırır. islemci: süren iş ilkinde biter, ikincisinin altında yeniden başlar. okuma: tek okuma bu işlemci sıcaklığının altında başlar. tek_hak: dinlenme soğutmazsa her tam dinlenmeden sonra bu sıcaklığın altında bir okuma. saat: işlemci okunamazsa çalışma ve dinlenme",
+  "onceki": {"islemci": [70, 60], "okuma": 70, "tek_hak": 70, "saat": [180, 180]},
+  "bugunku": {"islemci": [50, 42], "okuma": 46, "tek_hak": 60, "saat": [30, 180]}
+ },
+ "pil": {"sarj_ma": 100, "kipirdama_saat": {"beklenen": 8, "kotu": 14}, "kaynak": "bileğin günde kıpırdadığı saat; varsayım, v14 hesabıyla (scripts/hardware/v14_power.py) aynı. Kapasite, kullanılır pay ve okuma bütçesi dizme.json 'guc'tan; akımlar 'akimlar.bugunku': beklenen = orta, kötü = yüksek"},
+ "anahtar": {"acma_c": [35.0, 45.0], "elenmis_c": [37.0, 43.0], "odalar_c": [20, 22, 25, 28, 30, 35],
+  "kaynak": "40 °C'lik KSD9700, payı ±5 °C; bu aralıkta eşit olasılıkla açtığı varsayıldı. elenmis_c: README'deki 37–43 °C kuralıyla seçilen parça"},
+ "onlemler": {
+  "aciklama": "Hesaba katılan önlemler. Hiçbiri uygulanmadı. Hava cebi: arka kapağın içinde, yalnız işlemcinin metal kapağının altında (hava_cebi_denenen: yer x0 y0 x1 y1). ÇİZİLMEDİ: 0,8 mm derini 30 N parmak baskısında tutmuyor (levha.json); ısı hesabı 0,5 mm derini içindir",
+  "hava_cebi_mm": 0.5, "hava_cebi_alani_mm": [10.6, 12.6],
+  "hava_cebi_denenen": {"yer": [36.2, 3.0, 46.8, 15.6], "derinlik_mm": [0.8, 0.5]},
+  "folyo_w_k": {"deger": [0.008, 0.013, 0.03], "kaynak": "varsayım: 0,05 × 18 mm bakır folyo, 20 mm yol (≈0,018 W/K) ve iki ucundaki yapışkan; işlemcinin arkasından üst kabuğa"},
+  "dusuk_guc_ma": 100
+ }
+}

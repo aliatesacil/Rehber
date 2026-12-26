@@ -3,12 +3,16 @@
 
 Checks the wrist model against independent geometry and that the comfort metrics
 rank obviously better shapes as better (flat vs. wrist-shaped underside, rigid dome
-vs. spring-limited sensor island, heavy/high vs. light/low body).
+vs. spring-limited sensor island, heavy/high vs. light/low body). Also checks that the PoC forearm cradle
+model uses the constants of mechanical/v85-poc-ses/poc_ergo_cradle.scad and that the committed
+wear-comfort.json is internally consistent (exact numbers: wear_comfort_check.py --check).
 
-  .tools/placement-python/bin/python tests/placement/wear_comfort_oracle.py
+  .tools/placement-python/bin/python -W error tests/placement/wear_comfort_oracle.py
 """
+import json
 import math
 from pathlib import Path
+import re
 import sys
 
 import numpy as np
@@ -194,6 +198,103 @@ def main():
     assert dk['dock_one_hand_pull_target_N'][1] <= dk['dock_arthritis_pull_limit_N']
     assert dk['dock_one_hand_pull_target_N'][0] > dk['dock_pogo_total_force_N']
     n += 4
+    # 15. LSR compliant skin pad lowers peak pressure on adult and fragile skin in series-spring model.
+    ds_all = []
+    for sz, rad in (('3XS', 27.0), ('XXS', 29.5), ('XS', 33.0), ('S', 38.0), ('M', 44.0), ('L', 47.0), ('XL', 54.0)):
+        d_s = w.synthetic_pod(rad)
+        d_s['size'] = sz
+        ds_all.append(d_s)
+    lsr = w.lsr_skin_interface(ds_all)
+    assert lsr['adult_45_wrists']['with_lsr_worst_peak_kPa'] < lsr['adult_45_wrists']['base_worst_peak_kPa']
+    assert lsr['fragile_skin_1_5N']['with_lsr_within_limit'] >= lsr['fragile_skin_1_5N']['base_within_limit']
+    assert lsr['fragile_skin_1_5N']['with_lsr_worst_peak_kPa'] < lsr['fragile_skin_1_5N']['base_worst_peak_kPa']
+    n += 3
+    # 16. Narrow child chassis eliminates overhang on 115-140 mm wrists and fits all 30 at 1.0 N with strong rock SF.
+    nc = w.narrow_child_chassis_study()
+    assert nc['at_1_5N']['max_overhang_mm'] <= 0.0
+    assert nc['at_1_0N']['max_edge_height_mm'] <= 9.0
+    assert nc['at_1_0N']['within_limit_and_no_overhang'] == nc['at_1_0N']['count']
+    assert nc['at_1_0N']['within_limit_and_no_overhang'] > nc['at_1_5N']['within_limit_and_no_overhang']
+    assert nc['at_1_0N']['min_rock_sf'] >= 10.0 and nc['at_1_0N']['all_islands_in_contact'] is True
+    n += 5
+    # 17. PoC ergonomic forearm cradle lowers peak pressure and raises contact fraction & rock SF on forearm.
+    xs_b, ys_b, bot_b, top_b = w.box_design(70.0, 63.0, 33.0, 5.8, 26.5, 5.0)
+    bare_poc = {
+        'key': 'v82_poc', 'name': 'bare', 'xs': xs_b, 'ys': ys_b, 'bottom': bot_b, 'top': top_b,
+        'pins': [(-37.55, 1.25), (37.55, 1.25)], 'strap_w': 22.0, 'skin_half_x': 35.0,
+        'mass_g': 120.0, 'mass_note': 'test', 'cog': (0.0, 31.5, 14.0), 'strap_center_y': 31.5,
+    }
+    pc = w.poc_ergo_cradle_study([bare_poc])
+    f195 = pc['by_forearm']['forearm_195mm']
+    assert f195['with_cradle']['p_peak_kPa'] < f195['bare_poc']['p_peak_kPa']
+    assert f195['with_cradle']['contact_fraction'] > f195['bare_poc']['contact_fraction']
+    assert f195['with_cradle']['rock_safety_factor'] > f195['bare_poc']['rock_safety_factor']
+    assert f195['with_cradle']['gap_p95_mm'] < 0.25 * f195['bare_poc']['gap_p95_mm']
+    n += 4
+    # 18. The cradle model follows poc_ergo_cradle.scad: constants read from the SCAD text, 64.5 mm bottom
+    #     arch (OUT_Y - 4), ~0.40 mm deep elliptical channels as a recess (not removed area), rounded hull ends.
+    scad = (R / 'mechanical' / 'v85-poc-ses' / 'poc_ergo_cradle.scad').read_text(encoding='utf-8')
+
+    def scad_num(name):
+        return float(re.search(rf'^{name}\s*=\s*([\d.]+);', scad, re.M).group(1))
+
+    cs = w.CRADLE_SCAD
+    for key, name in (('case_x', 'CASE_X'), ('case_y', 'CASE_Y'), ('case_r', 'CASE_R'), ('clr', 'clr'),
+                      ('wall', 'WALL'), ('lip_h', 'LIP_H'), ('base_min_t', 'BASE_MIN_T'), ('arc_hx', 'ARC_HX')):
+        assert cs[key] == scad_num(name), (key, cs[key], scad_num(name))
+    assert w.CRADLE_R_ARM == scad_num('r_arm')
+    assert 'rr2d(2 * ARC_HX, OUT_Y - 4.0, OUT_R)' in scad and cs['arc_len_inset'] == 4.0
+    assert 'translate([0, 0, SEAT_Z - 1.2])' in scad and 'translate([0, 0, -SAG_ARC - 0.5])' in scad
+    assert 'scale([1.4, 0.55, 1])' in scad and tuple(cs['channel_semi_axes_mm']) == (1.4, 0.55)
+    assert 'translate([0, 0, r_arm - 0.15])' in scad and cs['channel_axis_inset_mm'] == 0.15
+    assert 'for (ang = [-20, 0, 20])' in scad and tuple(cs['channel_angles_deg']) == (-20.0, 0.0, 20.0)
+    assert 'rr2d(24.0, 28.0, 4.0)' in scad and tuple(cs['window_mm']) == (24.0, 28.0, 4.0)
+    assert 'slot_w = 23.0' in scad and 'slot_t = 2.6' in scad and 'rotate([0, s * 28, 0])' in scad
+    assert 'assert(r_arm >= 36 && r_arm <= 56' in scad and tuple(cs['r_arm_range_mm']) == (36.0, 56.0)
+    geo = w.cradle_geometry()
+    assert abs(geo['arch_len'] - 64.5) < 1e-9 and abs(geo['out_y'] - 68.5) < 1e-9
+    assert abs(geo['channel_depth'] - 0.40) < 1e-9 and 2.6 < geo['channel_width_at_skin'] < 2.8
+    assert abs(geo['chamfer_deg_from_horizontal'] - 48.97) < 0.01
+    cd, _ = w.poc_ergo_cradle_design()
+    zc = np.sqrt(np.maximum(46.0 ** 2 - cd['xs'] ** 2, 0)) - 46.0
+    j = int(np.argmin(np.abs(cd['ys'] - (34.25 + 25.0))))      # outside the window
+    i0 = int(np.argmin(np.abs(cd['xs'])))
+    i5 = int(np.argmin(np.abs(cd['xs'] - 5.0)))                 # between channels
+    assert abs(cd['bottom'][j, i0] - zc[i0] - 0.40) < 0.01      # channel is a shallow recess, still bottom
+    assert abs(cd['bottom'][j, i5] - zc[i5]) < 1e-9
+    skin = np.isfinite(cd['bottom'])
+    cols = np.where(skin.any(axis=0))[0]
+    assert 28.0 <= cd['xs'][cols[-1]] <= 28.5 and -28.5 <= cd['xs'][cols[0]] <= -28.0
+    ext = w.skin_extents(cd['xs'], cd['ys'], skin, (-26.0, 0.0, 26.0), (0.0,), 34.25)
+    assert 63.0 <= ext['length_y_at_x']['26'] <= 65.0 and 67.5 <= ext['length_y_at_x']['0'] <= 68.5
+    n += 8
+    # 19. The committed wear-comfort.json is internally consistent (LSR pad, narrow chassis, cradle flags).
+    rep = json.loads((R / 'mechanical' / 'v84-hissedilmez' / 'wear-comfort.json').read_text(encoding='utf-8'))
+    ls = rep['lsr_skin_interface']
+    for k in ('adult_45_wrists', 'fragile_skin_1_5N', 'child_30_wrists'):
+        assert ls[k]['with_lsr_worst_peak_kPa'] < ls[k]['base_worst_peak_kPa'], k
+        assert ls[k]['base_within_limit'] <= ls[k]['with_lsr_within_limit'] <= ls[k]['count'], k
+    tf = ls['thermal_first_contact']
+    eff_rep = rep['thermal_and_microclimate']['contact_effusivity_20C_band_on_33_5C_skin']
+    assert eff_rep[tf['pad_proxy_record']]['effusivity_Ws05_m2K'] == tf['pad_proxy_effusivity_Ws05_m2K']
+    assert eff_rep[tf['compared_record']]['effusivity_Ws05_m2K'] == tf['pc_effusivity_Ws05_m2K']
+    assert abs(tf['contact_T_difference_C']
+               - (tf['pad_proxy_initial_contact_T_C'] - tf['pc_initial_contact_T_C'])) <= 0.011
+    assert 0.0 < tf['contact_T_difference_C'] < 0.2
+    nc_rep = rep['narrow_child_chassis']
+    assert nc_rep['at_1_0N']['within_limit_and_no_overhang'] == nc_rep['at_1_0N']['count']
+    for k in ('at_1_5N', 'at_1_0N'):
+        e = nc_rep[k]
+        assert e['within_limit_and_no_overhang'] <= e['within_peak_limit'] <= e['count'] == len(w.CHILD_GRID) * len(w.SHAPE_GRID)
+    pc_rep = rep['poc_ergo_cradle']
+    assert pc_rep['model_geometry']['arch_length_mm'] == 64.5 and pc_rep['model_geometry']['channel_depth_mm'] == 0.4
+    assert abs(pc_rep['mass_g'] - (w.POC_MASS_G + w.CRADLE_PRINTED_MASS_G)) < 1e-9
+    for fk, r in pc_rep['by_forearm'].items():
+        assert r['rock_sf_below_1'] == (r['with_cradle']['rock_safety_factor'] < 1.0), fk
+        b, c_ = r['bare_poc']['p_peak_kPa'], r['with_cradle']['p_peak_kPa']
+        assert r['peak_pressure_reduction_pct'] == round(100.0 * (1.0 - c_ / b), 1), fk
+    assert pc_rep['rock_sf_below_1'] == any(r['rock_sf_below_1'] for r in pc_rep['by_forearm'].values())
+    n += 7
     print(f'wear_comfort_oracle: {n} checks OK')
 
 

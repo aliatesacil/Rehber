@@ -17,7 +17,8 @@ for fp in board.GetFootprints():
  for pad in fp.Pads():
   if pad.GetNumber():actual[(fp.GetReference(),pad.GetNumber())]=pad.GetNetname().lstrip('/')
 expected={}
-for net in ET.parse(folder/(stem+'.net.xml')).findall('.//nets/net'):
+netlist=Path(sys.argv[sys.argv.index('--net')+1]) if '--net' in sys.argv else folder/(stem+'.net.xml')
+for net in ET.parse(netlist).findall('.//nets/net'):
  name=net.get('name').lstrip('/')
  for node in net.findall('node'):
   key=(node.get('ref'),node.get('pin'))

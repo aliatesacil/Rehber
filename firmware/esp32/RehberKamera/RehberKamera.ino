@@ -76,18 +76,39 @@ bool initCamera(){
  c.pin_xclk=10;c.pin_pclk=13;c.pin_vsync=38;c.pin_href=47;c.pin_sccb_sda=40;c.pin_sccb_scl=39;c.pin_pwdn=-1;c.pin_reset=-1;
  c.xclk_freq_hz=20000000;c.pixel_format=PIXFORMAT_JPEG;c.frame_size=FRAMESIZE_UXGA;c.jpeg_quality=12;
  c.fb_count=1;c.fb_location=CAMERA_FB_IN_PSRAM;c.grab_mode=CAMERA_GRAB_WHEN_EMPTY;
- return psramFound() && esp_camera_init(&c)==ESP_OK;
+ if(!psramFound() || esp_camera_init(&c)!=ESP_OK)return false;
+ // The OV3660's driver default is mirrored left-right (printed text comes out reversed), the OV2640's is not.
+ sensor_t* s=esp_camera_sensor_get();
+ if(s && s->id.PID==OV3660_PID)s->set_hmirror(s,REHBER_CAM_OV3660_HMIRROR);
+ return true;
+}
+// Camera on -> one settled frame; nullptr when there is none. The caller returns the buffer.
+camera_fb_t* settledFrame(rehber::poc::frame::FrameStats& stats){
+ static rehber::poc::frame::JpegProbe probe;   // 3 kB of tables: not on the loop task's 8 kB stack
+ rehber_kamera::WarmUp warm;warm.start(millis());
+ while(!cancelled){
+  camera_fb_t* f=esp_camera_fb_get();if(!f)return nullptr;
+  const bool whole=f->format==PIXFORMAT_JPEG && rehber_kamera::acceptPreFlightJpeg(f->buf,f->len,MAX_JPEG);
+  stats={};
+  const int luma=whole && probe.run(f->buf,f->len,stats)?int(stats.meanLuma):-1;
+  const bool done=warm.done(luma,millis());
+  if(done && whole)return f;
+  esp_camera_fb_return(f);
+  if(done)return nullptr;
+ }
+ return nullptr;
 }
 uint8_t performRead(){
  if(!credentialsValid)return CONFIG;
  if(!initCamera())return CAMERA;
- // Discard startup frames so auto exposure can settle before the user image.
- for(int n=0;n<2;n++){camera_fb_t* f=esp_camera_fb_get();if(f)esp_camera_fb_return(f);delay(60);}
- camera_fb_t* photo=esp_camera_fb_get();
- // Local pre-flight gate (<1 ms): reject corrupt or covered-lens (<2500 B) frames BEFORE waking LTE!
- const bool validPreFlight = photo && photo->format==PIXFORMAT_JPEG &&
-   rehber_kamera::acceptPreFlightJpeg(photo->buf, photo->len, MAX_JPEG);
- if(!validPreFlight){if(photo)esp_camera_fb_return(photo);esp_camera_deinit();return CAMERA;}
+ // Frames are dropped until the exposure is steady (0.3-1.5 s). One without JPEG markers, or so dark or so bright that
+ // the server would refuse it, ends here: the LTE modem is never woken for it.
+ rehber::poc::frame::FrameStats stats;
+ camera_fb_t* photo=settledFrame(stats);
+ if(!photo || rehber_kamera::serverWouldRefuse(stats)){
+  if(photo)esp_camera_fb_return(photo);
+  esp_camera_deinit();return cancelled?CANCELLED:CAMERA;
+ }
  // Copy JPEG and release sensor buffers before powering the transmitter.
  size_t jpegSize=photo->len;uint8_t* jpeg=(uint8_t*)heap_caps_malloc(jpegSize,MALLOC_CAP_SPIRAM);
  if(jpeg)memcpy(jpeg,photo->buf,jpegSize);esp_camera_fb_return(photo);esp_camera_deinit();

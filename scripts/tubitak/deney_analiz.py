@@ -7,7 +7,8 @@ ve bunu söyler.
 
 Alt komutlar (protokol: docs/tubitak-2204a/DENEY_PROTOKOLLERI.md):
   a  Deney A: üç okuma yolu (yalnız OCR, yalnız model, çift okuyucu); yanlış ve doğru
-     seslendirme oranı, Wilson %95 GA, kesin McNemar (1-3, 2-3), ışık x açı ısı haritası;
+     seslendirme oranı, Wilson %95 GA, kesin McNemar (1-3, 2-3) ve ürün düzeyinde işaret
+     testi, ışık x açı ısı haritası; satırlar kilitli altın listeyle karşılaştırılır;
      --punto ile punto kartı
   b  Deney B: tezgâh ölçümleri; ortalama ± SS, min-maks, ses için arka plan düzeltmesi
   c  Deney C: FSR kalibrasyonu, kPa'ya dönüşüm, eşik ve model karşılaştırması
@@ -22,13 +23,18 @@ söyleyen bir uyarı eklenir (test fikstürleri böyle işaretlidir).
 """
 
 import argparse
+import calendar
 import csv
+import datetime
 import math
+import re
 import statistics
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # deney_a_ortak (yalnız Deney A)
 VERI = R / 'docs' / 'tubitak-2204a' / 'veri'
 
 Z95 = 1.959963984540054  # standart normalin %97,5 yüzdeliği
@@ -811,12 +817,87 @@ def deger_normallestir(s):
     return t
 
 
+AYLAR = {ad: i for i, adlar in enumerate(
+    ('ocak oca jan', 'subat sub feb', 'mart mar', 'nisan nis apr', 'mayis may', 'haziran haz jun', 'temmuz tem jul',
+     'agustos agu aug', 'eylul eyl sep', 'ekim eki oct', 'kasim kas nov', 'aralik ara dec'), 1) for ad in adlar.split()}
+
+
+def _tarih(metin):
+    """Etiketteki tarih -> date. Gün yazmıyorsa ayın son günü (ürünün kuralı: '12/2027', 2027 Aralık sonuna kadar)."""
+    t = (metin or '').replace('İ', 'i').replace('I', 'i').lower().replace('̇', '')
+    t = t.translate(str.maketrans('ışğüöç', 'isguoc'))
+    t = re.sub(r'[a-z]+', lambda m: f' {AYLAR[m[0]]} ' if m[0] in AYLAR else ' ', t)
+    p = re.findall(r'\d+', t)
+    if len(p) not in (2, 3):
+        return None
+    if len(p[0]) == 4:
+        p.reverse()
+    yil, ay = int(p[-1]) + (2000 if len(p[-1]) == 2 else 0), int(p[-2])
+    if len(p[-1]) not in (2, 4) or not 1 <= ay <= 12:
+        return None
+    son = calendar.monthrange(yil, ay)[1] if yil else 0
+    gun = int(p[0]) if len(p) == 3 else son
+    return datetime.date(yil, ay, gun) if 1 <= gun <= son else None
+
+
+def _miktar(ham):
+    """'1.245,90' -> 1245.90, '45,9' -> 45.9, '1.000' -> 1000, '0.125' -> 0.125; anlaşılmazsa None."""
+    if re.fullmatch(r'[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?', ham):
+        ham = ham.replace('.', '')
+    elif re.fullmatch(r'[1-9]\d{0,2}(?:,\d{3})+\.\d+', ham):
+        ham = ham.replace(',', '')
+    ham = ham.replace(',', '.')
+    return Decimal(ham) if re.fullmatch(r'\d+(?:\.\d+)?', ham) else None
+
+
+def _doz(metin):
+    """Kütle/hacim çiftleri: '500 mg, 20 tablet' -> {(500, 'mg')}. Adet ve biçim doz değildir."""
+    t = (metin or '').replace('İ', 'i').replace('I', 'i').lower()
+    for uzun, kisa in (('mikrogram', 'mcg'), ('miligram', 'mg'), ('mililitre', 'ml'), ('gram', 'g'), ('µg', 'mcg'), ('μg', 'mcg')):
+        t = t.replace(uzun, kisa)
+    return frozenset((_miktar(m[1].rstrip('.,')), 'g' if m[2] == 'gr' else m[2])
+                     for m in re.finditer(r'(\d[\d.,]*)\s*(mcg|mg|ml|kg|gr|g|l|iu)(?![a-zçğıöşü])', t))
+
+
+def deger_esit(tur, okunan, altin):
+    """Okunan değer altın değerle aynı mı? Türüne göre: yazım farkı ('12.2027' ve '12/2027') yanlış sayılmaz.
+
+    Değer türüne göre çözülemezse kaba metin karşılaştırmasına düşer. Bu bir ön karardır; son karar `dogru_mu`
+    sütununu dolduran kişinindir."""
+    if not okunan or not altin:
+        return False
+    if tur == 'skt':
+        a, b = _tarih(okunan), _tarih(altin)
+    elif tur == 'fiyat':
+        a, b = (_miktar(re.sub(r'[^\d.,]', '', x).strip('.,')) for x in (okunan, altin))
+    elif tur == 'doz':
+        a, b = _doz(okunan), _doz(altin)
+    else:
+        a = b = None
+    if a and b:
+        return a == b
+    return deger_normallestir(okunan) == deger_normallestir(altin)
+
+
+def _olmayan_coz(metin, yer):
+    """`urunde_olmayan` hücresi: None (kayıt yok) ya da [(tür, değer)]; 'yok' -> []."""
+    if not metin:
+        return None
+    if metin == 'yok':
+        return []
+    ciftler = [tuple(p.partition('=')[::2]) for p in metin.split('|')]
+    if any(tur not in ('doz', 'skt', 'fiyat') or not deger for tur, deger in ciftler):
+        raise VeriHatasi(f'{yer}: urunde_olmayan "{metin}" okunamadı ("yok" ya da "skt=09.11.2026|fiyat=12,50 TL")')
+    return ciftler
+
+
 def deney_a_oku(yol):
     t = csv_oku(yol, GEREKLI_SUTUNLAR['deney_a_okumalar.csv'])
     dosya = t.yol.name
     kayitlar = []
     gorulen = set()
     otomatik = 0
+    altinlar = {}
     for k in t.satirlar:
         s = k['_satir']
         yol_no = _yol_no(k['yol'], dosya, s)
@@ -833,12 +914,16 @@ def deney_a_oku(yol):
         dogru = ikili_oku(k, 'dogru_mu', dosya=dosya)
         if dogru is None:
             if okunan:
-                dogru = int(deger_normallestir(okunan) == deger_normallestir(k['altin_deger']))
+                dogru = int(deger_esit(k['deger_turu'], okunan, k['altin_deger']))
                 otomatik += 1
             else:
                 dogru = 0
         if not k['altin_deger']:
             raise VeriHatasi(f'{dosya} veri satırı {s}: altin_deger boş')
+        altin = (k['deger_turu'], k['altin_deger'])
+        if altinlar.setdefault((k['urun_id'], k['deger_id']), altin) != altin:
+            raise VeriHatasi(f'{dosya} veri satırı {s}: {k["deger_id"]} için iki ayrı altın değer var '
+                             f'({" ".join(altinlar[(k["urun_id"], k["deger_id"])])} / {" ".join(altin)})')
         kayitlar.append({
             'anahtar': anahtar, 'yol': yol_no, 'urun': k['urun_id'], 'kategori': k['kategori'],
             'tur': k['deger_turu'], 'isik': k['isik_hedef_lx'], 'aci': k['aci_derece'],
@@ -848,6 +933,7 @@ def deney_a_oku(yol):
             'tekrar_cek': ikili_oku(k, 'tekrar_cek', dosya=dosya),
             'kadraj': k.get('kadraj_ipucu', '').strip().lower(),
             'foto': k['foto_id'],
+            'olmayan': _olmayan_coz(k.get('urunde_olmayan', ''), f'{dosya} veri satırı {s}'),
             'sure': sayi_oku(k, 'sure_s', dosya=dosya),
             'ys': int(bool(seslendi) and not dogru),
             'ds': int(bool(seslendi) and bool(dogru)),
@@ -855,19 +941,67 @@ def deney_a_oku(yol):
     return t, kayitlar, otomatik
 
 
+def altin_denetle(t, altin_yolu=None):
+    """Okuma satırlarının altın değerleri kilitli listeyle aynı mı? Değilse VeriHatasi.
+
+    Liste: altin_yolu, yoksa tablonun yanındaki deney_a_altin.csv ya da altin.csv. (liste yolu ya da None, tabloda hiç
+    satırı olmayan değer kodları) döndürür."""
+    import deney_a_ortak as ortak   # yalnız Deney A'da gerekir
+    adaylar = [Path(altin_yolu)] if altin_yolu else [t.yol.with_name(a) for a in ('deney_a_altin.csv', 'altin.csv')]
+    yol = next((p for p in adaylar if p.exists()), None)
+    if yol is None:
+        if altin_yolu or t.yol.resolve() == (VERI / 'deney_a_okumalar.csv').resolve():
+            raise VeriHatasi(f'{adaylar[0]}: altın değer listesi yok. Satırlar kilitli listeyle karşılaştırılmadan analiz '
+                             'edilmez; önce: deney_a_hazirla.py altin --izlenen')
+        return None, []
+    try:
+        altin = ortak.altin_oku(yol)
+        kilit = ortak.json_oku(yol.with_name(yol.stem + '_kilit.json')) or {}
+        if kilit and kilit.get('sha256') != ortak.dosya_ozeti(yol):
+            raise VeriHatasi(f'{yol}: kilitlendikten sonra değişmiş (kilit {kilit.get("tarih")}).')
+        uymayan = ortak.altin_uyusmazligi(t.satirlar, altin, {u: set(x) for u, x in (kilit.get('kapsam_disi') or {}).items()})
+    except ortak.DeneyHatasi as e:
+        raise VeriHatasi(str(e)) from e
+    if uymayan:
+        raise VeriHatasi(f'{t.yol.name}, {yol.name} ile uyuşmuyor:\n  - ' + '\n  - '.join(uymayan.values())
+                         + f'\n{ortak.ALTIN_DEGISTI} Liste docs altındaki kopyaysa yeniden kilitlerken --izlenen de verin.')
+    var = {k['deger_id'] for k in t.satirlar}
+    return yol, sorted(v['deger_id'] for d in altin.values() for v in d if v['deger_id'] not in var)
+
+
+def urun_duyarliligi(ortak, sol, uc, olcu):
+    """Uyumsuz eşler kaç ayrı ürün ve değerden geliyor; ürün düzeyinde işaret testi.
+
+    Bir değerin dokuz fotoğrafı bağımsız değildir; McNemar onları bağımsız sayar. Burada her ürün bir oy verir: o üründe
+    b > c ise artı, c > b ise eksi, eşitse sayılmaz. p, artı ve eksi sayılarının kesin iki yönlü işaret testidir."""
+    fark, urunler, degerler = {}, {'b': set(), 'c': set()}, {'b': set(), 'c': set()}
+    for x in ortak:
+        if sol[x][olcu] != uc[x][olcu]:
+            yan, u = 'b' if sol[x][olcu] else 'c', sol[x]['urun']
+            urunler[yan].add(u)
+            degerler[yan].add(x[1])
+            fark[u] = fark.get(u, 0) + (1 if yan == 'b' else -1)
+    arti, eksi = sum(1 for f in fark.values() if f > 0), sum(1 for f in fark.values() if f < 0)
+    return {'b_urun': len(urunler['b']), 'c_urun': len(urunler['c']), 'b_deger': len(degerler['b']),
+            'c_deger': len(degerler['c']), 'urun_arti': arti, 'urun_eksi': eksi, 'p_urun': mcnemar_kesin(arti, eksi)}
+
+
 def deney_a_analiz(kayitlar):
     """Deney A'nın sayısal özetini sözlük olarak döndürür (testler bunu kullanır)."""
     yollar = sorted({k['yol'] for k in kayitlar})
     by = {y: {k['anahtar']: k for k in kayitlar if k['yol'] == y} for y in yollar}
     sonuc = {'yollar': yollar, 'ozet': {}, 'mcnemar': {}, 'kosullu': None, 'isi': {},
-             'tur': {}, 'sure': {}, 'urun': {}, 'tekrar_cek': {}, 'kadraj': None}
+             'tur': {}, 'sure': {}, 'urun': {}, 'tekrar_cek': {}, 'kadraj': None,
+             'olmayan': {}}
     for y in yollar:
         d = list(by[y].values())
         n = len(d)
         ys = sum(k['ys'] for k in d)
         ds = sum(k['ds'] for k in d)
+        sessiz = sum(1 for k in d if not k['seslendi'])
         sonuc['ozet'][y] = {
-            'n': n, 'ys': ys, 'ds': ds, 'sessiz': sum(1 for k in d if not k['seslendi']),
+            'n': n, 'ys': ys, 'ds': ds, 'sessiz': sessiz,
+            'cikarilan': n - sessiz, 'cikarilan_cp': clopper_pearson(ys, n - sessiz),
             'ys_kesin_dil': sum(1 for k in d if k['ys'] and not k['cekinceli']),
             'ys_wilson': wilson(ys, n), 'ys_cp': clopper_pearson(ys, n),
             'ds_wilson': wilson(ds, n),
@@ -875,6 +1009,16 @@ def deney_a_analiz(kayitlar):
         tc = [k['tekrar_cek'] for k in d if k['tekrar_cek'] is not None]
         sonuc['tekrar_cek'][y] = (sum(tc), len(tc))
         sonuc['sure'][y] = betimle([k['sure'] for k in d])
+        # Güvenlik sayımı, ana sonuçlardan ayrı: üründe olmayan bir değer türü söylenen fotoğraflar.
+        fotolar = {}
+        for k in d:
+            if k['olmayan'] is not None:
+                fotolar.setdefault((k['foto'], k['urun']), set()).update(k['olmayan'])
+        kf = sum(1 for v in fotolar.values() if v)
+        sonuc['olmayan'][y] = {
+            'k': kf, 'n': len(fotolar), 'wilson': wilson(kf, len(fotolar)), 'cp': clopper_pearson(kf, len(fotolar)),
+            'tur': {t: sum(1 for v in fotolar.values() if any(x[0] == t for x in v)) for t in ('doz', 'skt', 'fiyat')},
+            'liste': [(*f, *x) for f, v in sorted(fotolar.items()) for x in sorted(v)]}
         urunler = sorted({k['urun'] for k in d})
         hatali = sorted({k['urun'] for k in d if k['ys']})
         sonuc['urun'][y] = (len(hatali), len(urunler))
@@ -896,7 +1040,8 @@ def deney_a_analiz(kayitlar):
                 b = sum(1 for x in ortak if by[a][x][olcu] and not by[3][x][olcu])
                 c = sum(1 for x in ortak if by[3][x][olcu] and not by[a][x][olcu])
                 sonuc['mcnemar'][(a, olcu)] = {'n': len(ortak), 'b': b, 'c': c,
-                                               'p': mcnemar_kesin(b, c)}
+                                               'p': mcnemar_kesin(b, c),
+                                               **urun_duyarliligi(ortak, by[a], by[3], olcu)}
     if 2 in by and 3 in by:
         ortak = sorted(set(by[2]) & set(by[3]))
         m_dogru = [x for x in ortak if by[2][x]['okundu'] and by[2][x]['dogru']]
@@ -959,13 +1104,19 @@ def punto_analiz(yol):
 
 def komut_a(args):
     t, kayitlar, otomatik = deney_a_oku(args.dosya)
+    altin, okunmayan = altin_denetle(t, args.altin)
     s = deney_a_analiz(kayitlar)
     rp = Rapor('deney_a', args.out)
     rp.baslik('Deney A — Gerçek fotoğrafla çift okuyucu', 1)
     rp.sentetik_uyarisi(t)
     rp.yaz(f'Kaynak: `{t.yol}` · {len(kayitlar)} satır · {len(s["yollar"])} yol.')
+    if altin is None:
+        rp.yaz('> Not: Yanında altin.csv olmadığı için satırlar altın listeyle karşılaştırılmadı (--altin DOSYA).')
+    if okunmayan:
+        rp.yaz(f'> Not: Altın listede olup tabloda hiç satırı olmayan {len(okunmayan)} değer: {", ".join(okunmayan)}. '
+               'Okuma bitmemiş olabilir.')
     if otomatik:
-        rp.yaz(f'> Not: {otomatik} satırda `dogru_mu` boştu; kaba normalleştirmeyle otomatik '
+        rp.yaz(f'> Not: {otomatik} satırda `dogru_mu` boştu; değer türüne göre otomatik '
                'karar verildi. Rapordan önce bu satırları elle denetleyin.')
 
     rp.baslik('1. Yol başına özet')
@@ -983,10 +1134,31 @@ def komut_a(args):
               'Tekrar çek'], satir)
     for y in s['yollar']:
         o = s['ozet'][y]
+        if y in (1, 2) and o['cikarilan']:
+            rp.yaz(f'- {y}. yolda okuyucu {o["n"]} değerin {o["cikarilan"]} tanesini çıkardı; çıkardıklarının yanlış oranı '
+                   f'{oran_yaz(o["ys"], o["cikarilan"], 2)}, kesin (Clopper-Pearson) üst sınır '
+                   f'{yuzde(o["cikarilan_cp"][1], 2)}.' + (' Duyarlılık analizindeki OCR hata oranı (o) budur.' if y == 1 else ''))
         if o['ys'] == 0 and o['n']:
             rp.yaz(f'- {y}. yolda yanlış seslendirme 0/{o["n"]}. 3/n kuralıyla %95 üst sınır '
                    f'≈ {yuzde(uc_bolu_n(o["n"]), 2)}; kesin (Clopper-Pearson, iki yönlü) üst '
                    f'sınır {yuzde(o["ys_cp"][1], 2)}.')
+
+    rp.baslik('1b. Üründe olmayan değer söylendi (güvenlik sayımı)')
+    if any(v['n'] for v in s['olmayan'].values()):
+        rp.tablo(['Yol', 'Üründe olmayan değer söylendi (k/n foto × yol)', 'Wilson %95 GA', 'Clopper-Pearson üst',
+                  'doz', 'SKT', 'fiyat'],
+                 [[f'{y}. {YOL_ADLARI[y]}', oran_yaz(v['k'], v['n'], 2), ga_yaz(*v['wilson'], 2), yuzde(v['cp'][1], 2),
+                   v['tur']['doz'], v['tur']['skt'], v['tur']['fiyat']] if v['n'] else
+                  [f'{y}. {YOL_ADLARI[y]}', 'kaydı yok', '—', '—', '—', '—', '—'] for y, v in s['olmayan'].items()])
+        rp.yaz('Altın standartta o türden değer yokken (ör. raf etiketinde son kullanma tarihi) sistemin yine de bir değer '
+               'söylediği fotoğraflar. 1. yolda ve 2. yolda "söyledi", okuyucunun değer vermesidir. Ana sonuçlara '
+               '(1–5. bölümler) ve A.9 ölçütlerine katılmaz.')
+        for y, v in s['olmayan'].items():
+            if v['liste']:
+                rp.yaz(f'- {y}. yol: ' + '; '.join(f'{f} ({u}) {t} {deger}' for f, u, t, deger in v['liste'][:30])
+                       + (f'; … ve {len(v["liste"]) - 30} tane daha' if len(v['liste']) > 30 else ''))
+    else:
+        rp.yaz('Bu tabloda `urunde_olmayan` kaydı yok; sayılamadı.')
 
     if s['kosullu']:
         kk = s['kosullu']
@@ -1018,6 +1190,14 @@ def komut_a(args):
                   'c (yalnız 3. yolda)', 'p (kesin)', 'p (Bonferroni ×2)'], satir)
         rp.yaz('b ve c uyumsuz eşlerdir; H0 altında b ~ Binom(b + c, 1/2). İki planlı '
                'karşılaştırma olduğu için anlamlılık eşiği α = 0,05 / 2 = 0,025.')
+        rp.yaz('**Duyarlılık: uyumsuz eşler kaç üründen geliyor?** Yukarıdaki test aynı değerin dokuz fotoğrafını bağımsız '
+               'sayar. Aşağıda her ürün bir oy verir (b > c ise 3. yolda daha az, c > b ise daha çok olay; eşitlik '
+               'sayılmaz) ve oylara kesin işaret testi uygulanır. Ölçüt değildir.')
+        rp.tablo(['Karşılaştırma', 'Ölçü', 'b', 'c', 'b > c olan ürün', 'c > b olan ürün', 'p (işaret testi, ürün)'], [
+            [f'{a} vs 3', 'Yanlış seslendirme' if olcu == 'ys' else 'Doğru seslendirme',
+             f'{m["b"]} ({m["b_urun"]} ürün, {m["b_deger"]} değer)', f'{m["c"]} ({m["c_urun"]} ürün, {m["c_deger"]} değer)',
+             m['urun_arti'], m['urun_eksi'], p_yaz(m['p_urun'])]
+            for olcu in ('ys', 'ds') for a in (1, 2) if (m := s['mcnemar'].get((a, olcu)))])
 
     rp.baslik('4. Değer türüne göre')
     satir = []
@@ -1089,10 +1269,20 @@ def komut_a(args):
         rp.yaz(f'Gereksiz ipucu (X-Aim ≠ ok): {oran_yaz(g, n, 2)}; Wilson %95 GA {ga_yaz(lo, hi, 2)}.')
 
     rp.baslik('9. Otomatik ölçüt denetimi (protokol A.9)')
-    satir = []
+    satir, celiski = [], ''
     if (2, 'ys') in s['mcnemar']:
         m = s['mcnemar'][(2, 'ys')]
-        karar = 'karşılandı' if (m['b'] > m['c'] and m['p'] < 0.025) else 'karşılanmadı'
+        foto = m['b'] > m['c'] and m['p'] < 0.025
+        urun = m['urun_arti'] > m['urun_eksi'] and m['p_urun'] < 0.025
+        karar = 'karşılandı' if foto else 'karşılanmadı'
+        if foto != urun:
+            karar += (' — ama ürün düzeyinde desteklenmiyor (nota bakın)' if foto
+                      else ' — ama ürün düzeyinde azalma görünüyor (nota bakın)')
+            celiski = (f'> **Ö1 için iki düzey çelişiyor.** Önceden yazılmış ölçüt fotoğraf düzeyindedir ve sonucu '
+                       f'değişmez: {"karşılandı" if foto else "karşılanmadı"} (p = {p_yaz(m["p"])}). Ürün düzeyinde işaret '
+                       f'testi: {m["urun_arti"]} ürün lehte, {m["urun_eksi"]} ürün aleyhte, p = {p_yaz(m["p_urun"])}. '
+                       f'b = {m["b"]} uyumsuz eş {m["b_urun"]} üründen'
+                       + (f', c = {m["c"]} uyumsuz eş {m["c_urun"]} üründen' if m['c'] else '') + ' geliyor. Raporda iki sonuç birlikte yazılır; tek başına "azaltır" denmez.')
         satir.append(['Ö1: Çift okuyucu yanlış seslendirmeyi yalnız modele göre azaltır '
                       '(b > c, kesin McNemar p < 0,025)', karar])
     if s['kosullu'] and s['kosullu']['m_dogru']:
@@ -1107,6 +1297,8 @@ def komut_a(args):
         satir.append(['Ö3: Çift okuyucunun yanlış seslendirme üst sınırı (bilgi; ölçüt değil)',
                       yuzde(o['ys_cp'][1], 2)])
     rp.tablo(['Ölçüt', 'Sonuç'], satir)
+    if celiski:
+        rp.yaz(celiski)
 
     if args.punto:
         tp, ozet, en_kucuk = punto_analiz(args.punto)
@@ -1662,11 +1854,13 @@ def parser_kur():
 
     a = _alt(alt, 'a', 'Deney A: çift okuyucu, gerçek fotoğraf',
              'Yol başına yanlış ve doğru seslendirme oranı (Wilson %95 GA, Clopper-Pearson '
-             'üst sınır, 0 hatada 3/n notu), kesin McNemar 1-3 ve 2-3, ışık × açı ısı '
-             'haritası; --punto ile punto kartı.')
+             'üst sınır, 0 hatada 3/n notu), kesin McNemar 1-3 ve 2-3, ürün düzeyinde işaret '
+             'testi, ışık × açı ısı haritası; --punto ile punto kartı.')
     a.add_argument('dosya', nargs='?', default=str(VERI / 'deney_a_okumalar.csv'),
                    help='okuma tablosu (varsayılan: veri/deney_a_okumalar.csv)')
     a.add_argument('--punto', metavar='CSV', help='punto kartı tablosu (deney_a_punto.csv)')
+    a.add_argument('--altin', metavar='CSV', help='kilitli altın değer listesi (varsayılan: tablonun yanındaki '
+                                                 'deney_a_altin.csv ya da altin.csv)')
     a.set_defaults(fonk=komut_a)
 
     b = _alt(alt, 'b', 'Deney B: tezgâh ölçümleri',
@@ -1686,7 +1880,7 @@ def parser_kur():
     c.add_argument('--kalibrasyon-modeli', choices=['guc', 'dogrusal'], default='guc',
                    help='F = a·G^b (guc, varsayılan) ya da F = m·G + c (dogrusal)')
     c.add_argument('--aktif-cap-mm', type=float, default=12.7,
-                   help='FSR aktif alan çapı, mm (FSR 402 için 12,7; üretici belgesiyle teyit edin)')
+                   help='FSR aktif alan çapı, mm (FSR 402: sürüme göre 12,7 ya da 14,7; parçada ölçün)')
     c.add_argument('--r-olcum-ohm', type=float, default=10000.0,
                    help='ADC okumasında bölücünün sabit direnci, ohm (varsayılan 10000)')
     c.add_argument('--adc-tam', type=float, default=4095.0,

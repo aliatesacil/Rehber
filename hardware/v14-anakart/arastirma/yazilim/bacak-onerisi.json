@@ -1,0 +1,452 @@
+{
+ "ad": "REHBER_BOARD_V14 bacak önerisi (ESP32-S3-WROOM-1-N16R8)",
+ "tarih": "2026-12-25",
+ "durum": "ÖNERİ. Taslak yazılım yalnız derlendi; kart yok, hiçbir şey denenmedi.",
+ "kaynaklar": {
+  "v13": "firmware/poc/XiaoS3Board.h, firmware/esp32/RehberPoc (7631c7a1 üstünde çalışma kopyası)",
+  "W": "ESP32-S3-WROOM-1/1U veri sayfası v1.8, tablo 3-1 s.11–12, strapping s.13–16",
+  "S": "ESP32-S3 veri sayfası v2.2, tablo 2-1 s.16–18, tablo 5-4 s.65, tablo 5-6 s.66",
+  "H": "ESP Hardware Design Guidelines ESP32-S3 v1.9 (2026-11-27), 1.3.11 ADC, PDF s.21",
+  "IMU": "LSM6DS3TR-C DocID030071 Rev 3, şekil 1 s.18, s.30",
+  "AMP": "MAX98357A/B 19-6779 Rev 7, s.6–7, s.16–17",
+  "SARJ": "BQ24075 SLUS810N, tablo 9-2 s.28–29"
+ },
+ "bacaklar": [
+  {
+   "gpio": 1,
+   "modul_pedi": 39,
+   "ad": "OKU tuşu",
+   "kod_adi": "KEY_READ",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "Tuş GND'ye. Yukarı çekme yazılımda açılır (45 kΩ)",
+   "neden": "Uyandırma bacağı (≤21)",
+   "yazilim": "Basılı = DÜŞÜK"
+  },
+  {
+   "gpio": 2,
+   "modul_pedi": 38,
+   "ad": "DUR tuşu",
+   "kod_adi": "KEY_STOP",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "Tuş GND'ye. Yukarı çekme yazılımda açılır (45 kΩ)",
+   "neden": "Uyandırma bacağı (≤21)",
+   "yazilim": "Basılı = DÜŞÜK"
+  },
+  {
+   "gpio": 3,
+   "modul_pedi": 15,
+   "ad": "İvme sensörü INT1",
+   "kod_adi": "IMU_INT",
+   "yon": "giriş",
+   "v13": "yeni",
+   "dis_parca": "Doğrudan",
+   "neden": "Fabrika ayarında strapping etkisi yok; LSM6DS3TR-C INT1 açılışta düşük",
+   "yazilim": "Bugün hiçbir kod okumuyor; ileride uykudan uyandırmak için"
+  },
+  {
+   "gpio": 4,
+   "modul_pedi": 4,
+   "ad": "Pil ölçümü",
+   "kod_adi": "CELL",
+   "yon": "analog giriş",
+   "v13": "aynı bacak, bölücü değişir",
+   "dis_parca": "Pil → 220 kΩ → bacak → 100 kΩ → GND, bacakta 100 nF (330 kΩ/150 kΩ da aynı oran)",
+   "neden": "ADC1 (Wi-Fi açıkken çalışan tek ADC). 100k/100k ya da 1M/1M konmaz: açılışta bacak 1,4–2,0 V arasında kalamaz",
+   "yazilim": "Çarpan 2 yerine 3,2; 6 dB aralık"
+  },
+  {
+   "gpio": 5,
+   "modul_pedi": 5,
+   "ad": "I2C SDA",
+   "kod_adi": "I2C_SDA",
+   "yon": "iki yönlü",
+   "v13": "aynı",
+   "dis_parca": "2,2–4,7 kΩ → 3,3 V",
+   "neden": "Yazılım 400 kHz sürüyor",
+   "yazilim": "Motor sürücüsü 0x5A, ivme sensörü 0x6A"
+  },
+  {
+   "gpio": 6,
+   "modul_pedi": 6,
+   "ad": "I2C SCL",
+   "kod_adi": "I2C_SCL",
+   "yon": "çıkış",
+   "v13": "aynı",
+   "dis_parca": "2,2–4,7 kΩ → 3,3 V",
+   "neden": "Yazılım 400 kHz sürüyor",
+   "yazilim": ""
+  },
+  {
+   "gpio": 7,
+   "modul_pedi": 7,
+   "ad": "Yükselteç BCLK",
+   "kod_adi": "I2S_BCLK",
+   "yon": "çıkış",
+   "v13": "v13'te MOTOR",
+   "dis_parca": "Doğrudan",
+   "neden": "DRV2605L gelince motor bacağı boşalıyor",
+   "yazilim": "512 kHz"
+  },
+  {
+   "gpio": 8,
+   "modul_pedi": 12,
+   "ad": "İstasyon var",
+   "kod_adi": "DOCK",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "İstasyon 5 V → 10 kΩ → bacak → 18 kΩ → GND",
+   "neden": "Bugünkü kod iç aşağı çekmeyi (45 kΩ) açıyor; büyük dirençli bölücü eşiğin altında kalır. 10k/18k iki ayarda da çalışır",
+   "yazilim": "YÜKSEK = istasyonda; uykuyu bitirir"
+  },
+  {
+   "gpio": 9,
+   "modul_pedi": 17,
+   "ad": "Okuma ışığı",
+   "kod_adi": "LIGHT",
+   "yon": "çıkış",
+   "v13": "aynı",
+   "dis_parca": "MOSFET kapısı + 100 kΩ → GND",
+   "neden": "Yalnız aç/kapa (PWM karede şerit yapar)",
+   "yazilim": "YÜKSEK = yanar"
+  },
+  {
+   "gpio": 10,
+   "modul_pedi": 18,
+   "ad": "Kamera XCLK",
+   "kod_adi": "CAM_XCLK",
+   "yon": "çıkış",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "20 MHz",
+   "yazilim": "LEDC kanal 7 / zamanlayıcı 3"
+  },
+  {
+   "gpio": 11,
+   "modul_pedi": 19,
+   "ad": "Kamera D6",
+   "kod_adi": "CAM_D6",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 12,
+   "modul_pedi": 20,
+   "ad": "Kamera D5",
+   "kod_adi": "CAM_D5",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 13,
+   "modul_pedi": 21,
+   "ad": "Kamera PCLK",
+   "kod_adi": "CAM_PCLK",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 14,
+   "modul_pedi": 22,
+   "ad": "Kamera D4",
+   "kod_adi": "CAM_D4",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 15,
+   "modul_pedi": 8,
+   "ad": "Kamera D0",
+   "kod_adi": "CAM_D0",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 16,
+   "modul_pedi": 9,
+   "ad": "Kamera D3",
+   "kod_adi": "CAM_D3",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 17,
+   "modul_pedi": 10,
+   "ad": "Kamera D1",
+   "kod_adi": "CAM_D1",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 18,
+   "modul_pedi": 11,
+   "ad": "Kamera D2",
+   "kod_adi": "CAM_D2",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 19,
+   "modul_pedi": 13,
+   "ad": "USB D−",
+   "kod_adi": null,
+   "yon": "USB",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "Yükleme ve seri hat",
+   "yazilim": ""
+  },
+  {
+   "gpio": 20,
+   "modul_pedi": 14,
+   "ad": "USB D+",
+   "kod_adi": null,
+   "yon": "USB",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "Yükleme ve seri hat",
+   "yazilim": ""
+  },
+  {
+   "gpio": 21,
+   "modul_pedi": 23,
+   "ad": "Kamera beslemesi",
+   "kod_adi": "CAM_PWR",
+   "yon": "çıkış",
+   "v13": "yeni",
+   "dis_parca": "Kamera regülatörlerinin izin ucuna + 100 kΩ → GND",
+   "neden": "İç çekmesi ve açılış darbesi yok; dış aşağı çekme şart",
+   "yazilim": "YÜKSEK = açık; açtıktan 80 ms sonra kamera başlatılır"
+  },
+  {
+   "gpio": 38,
+   "modul_pedi": 31,
+   "ad": "Kamera VSYNC",
+   "kod_adi": "CAM_VSYNC",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 39,
+   "modul_pedi": 32,
+   "ad": "Kamera SCCB SCL",
+   "kod_adi": "CAM_SCL",
+   "yon": "çıkış",
+   "v13": "aynı",
+   "dis_parca": "4,7 kΩ → kameranın 2,8 V'u",
+   "neden": "Kamera kapalıyken akım kaçmasın",
+   "yazilim": "I2C kapısı 1, 100 kHz"
+  },
+  {
+   "gpio": 40,
+   "modul_pedi": 33,
+   "ad": "Kamera SCCB SDA",
+   "kod_adi": "CAM_SDA",
+   "yon": "iki yönlü",
+   "v13": "aynı",
+   "dis_parca": "4,7 kΩ → kameranın 2,8 V'u",
+   "neden": "Kamera kapalıyken akım kaçmasın",
+   "yazilim": "I2C kapısı 1, 100 kHz"
+  },
+  {
+   "gpio": 41,
+   "modul_pedi": 34,
+   "ad": "Mikrofon DATA",
+   "kod_adi": "MIC_DATA",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "Mikrofonun L/R ucu GND",
+   "neden": "Kod yalnız L/R = GND olanı okuyor",
+   "yazilim": "I2S0 PDM"
+  },
+  {
+   "gpio": 42,
+   "modul_pedi": 35,
+   "ad": "Mikrofon CLK",
+   "kod_adi": "MIC_CLK",
+   "yon": "çıkış",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "2,048 MHz",
+   "yazilim": "I2S0 PDM"
+  },
+  {
+   "gpio": 43,
+   "modul_pedi": 37,
+   "ad": "Yükselteç DIN",
+   "kod_adi": "I2S_DOUT",
+   "yon": "çıkış",
+   "v13": "v13'te ses PWM",
+   "dis_parca": "Deneme pedi (UART0 TX)",
+   "neden": "Açılışta ROM yazısı çıkar; yükselteç kapalı olduğu için duyulmaz",
+   "yazilim": "I2S1"
+  },
+  {
+   "gpio": 44,
+   "modul_pedi": 36,
+   "ad": "Şarj sürüyor (/CHG)",
+   "kod_adi": "CHG_N",
+   "yon": "giriş",
+   "v13": "v13'te AMP_ON",
+   "dis_parca": "4,7 kΩ seri + deneme pedi (UART0 RX)",
+   "neden": "Açılışta zaten yukarı çekili; /CHG açık savaktır",
+   "yazilim": "DÜŞÜK = şarj oluyor; 2 Hz yanıp sönme = süre hatası"
+  },
+  {
+   "gpio": 45,
+   "modul_pedi": 26,
+   "ad": "Yükselteç LRCLK",
+   "kod_adi": "I2S_LRCK",
+   "yon": "çıkış",
+   "v13": "yeni",
+   "dis_parca": "Doğrudan",
+   "neden": "PSRAM'li modülde VDD_SPI eFuse ile sabit; strapping etkisi yok",
+   "yazilim": "16 kHz"
+  },
+  {
+   "gpio": 46,
+   "modul_pedi": 16,
+   "ad": "Yükselteç aç (SD_MODE)",
+   "kod_adi": "AMP_ON",
+   "yon": "çıkış",
+   "v13": "v13'te GPIO44",
+   "dis_parca": "Doğrudan. Dış yukarı çekme KONMAZ",
+   "neden": "Açılışta iç aşağı çekmeli: yükselteç kapalı başlar",
+   "yazilim": "YÜKSEK = açık"
+  },
+  {
+   "gpio": 47,
+   "modul_pedi": 24,
+   "ad": "Kamera HREF",
+   "kod_adi": "CAM_HREF",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  },
+  {
+   "gpio": 48,
+   "modul_pedi": 25,
+   "ad": "Kamera D7",
+   "kod_adi": "CAM_D7",
+   "yon": "giriş",
+   "v13": "aynı",
+   "dis_parca": "",
+   "neden": "",
+   "yazilim": ""
+  }
+ ],
+ "kullanilmayan": [
+  {
+   "gpio": 0,
+   "modul_pedi": 27,
+   "neden": "Yalnız BOOT deneme pedi (10 kΩ → 3,3 V). Tuş ya da büyük kondansatör bağlanmaz"
+  },
+  {
+   "gpio": 35,
+   "modul_pedi": 28,
+   "neden": "Sekizli PSRAM: boş bırakılır"
+  },
+  {
+   "gpio": 36,
+   "modul_pedi": 29,
+   "neden": "Sekizli PSRAM: boş bırakılır"
+  },
+  {
+   "gpio": 37,
+   "modul_pedi": 30,
+   "neden": "Sekizli PSRAM: boş bırakılır"
+  }
+ ],
+ "yedek_gpio": 0,
+ "yer_degistirme_kurallari": [
+  "Aşağıdakilere uyan her takas yalnız kart başlığındaki sabiti değiştirir; başka dosya değişmez.",
+  "Pil ölçümü yalnız GPIO1–10 (ADC1).",
+  "Tuşlar ve istasyon ≤21 kalsın: hafif uyku her bacaktan uyanır, derin uyku yalnız 0–21'den.",
+  "Yükselteç açma, kamera beslemesi ve ışık GPIO43/44'e (açılışta yukarı çekili) ve 18/19/20'ye (açılışta yüksek darbe) konmaz.",
+  "GPIO46'ya yukarı çekmeli hat (I2C, tuş, /CHG) konmaz: indirme kipi düşük ister.",
+  "GPIO0'a işlev verilmez.",
+  "Kamera hatları kendi 14 GPIO'su içinde yeniden sıralanabilir (PocCamera.cpp sabitleri başlıktan alıyor). Komşu ajanın çaprazsız sırası: v14/islemci/bacaklar.json, kamera_sirasi. Bu dosyada görev gereği sıra AYNI bırakıldı."
+ ],
+ "bacak_gerekirse_vazgecme_sirasi": [
+  "CHG_N (44): kaybı yalnız \"Pil dolu.\" sözü",
+  "IMU_INT (3): bugün okuyan kod yok; uzun uyku dilimi için ileride işe yarar",
+  "AMP_ON (46): MAX98357A saat kesilince beklemeye geçer, 340 µA çeker (kapalıyken 0,6 µA)"
+ ],
+ "es_degerli_secenek": "AMP_ON = 21 ve CAM_PWR = 46 (işlemci ajanı yükselteç için 21'i öneriyor). Yazılım için fark yok: iki sabit.",
+ "veriyollari": {
+  "I2C0": {
+   "bacak": [
+    5,
+    6
+   ],
+   "hiz": 400000,
+   "aygit": {
+    "DRV2605L": "0x5A",
+    "LSM6DS3TR-C": "0x6A (SA0 = GND); 0x6B de denenir"
+   }
+  },
+  "I2C1": {
+   "bacak": [
+    40,
+    39
+   ],
+   "hiz": 100000,
+   "aygit": {
+    "kamera SCCB (OV3660 / OV5640)": "0x3C"
+   }
+  },
+  "I2S0": "PDM mikrofon, 16 kHz tek kanal, saat 2,048 MHz (PDM yalnız I2S0'da)",
+  "I2S1": "Yükselteç, Philips, 16 kHz, 2 × 16 bit, BCLK 512 kHz, iki kanala aynı ses",
+  "LEDC": "Yalnız kamera XCLK (kanal 7, zamanlayıcı 3)"
+ },
+ "sabit_baglantilar": {
+  "DRV2605L EN": "3,3 V (uyku I2C STANDBY bitiyle)",
+  "DRV2605L IN/TRIG": "GND",
+  "Kamera PWDN": "10 kΩ → GND (GPIO yok)",
+  "Kamera RESETB": "10 kΩ yukarı + 100 nF (GPIO yok)",
+  "LSM6DS3TR-C SDO/SA0": "GND (0x6A)",
+  "LSM6DS3TR-C CS": "3,3 V (I2C kipi)"
+ },
+ "ivme_sensoru_yonu": {
+  "yazilimin_istegi": "+Y önkol boyunca ele doğru, +Z saatin yüzünden dışarı (ArmGesture.h:29–30, :43–44)",
+  "kicad_ayak_izi": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y, dönüş 0, üst yüz: +X sağa, +Y yukarı (KiCad −y), +Z parçanın üstüne",
+  "parcalar_yuze_bakiyorsa": "Ayak izinin yukarısı ele baksın; yazılımda düzeltme gerekmez",
+  "parcalar_bilege_bakiyorsa": "Ayak izinin yukarısı ele baksın; sürücüde x → −x, z → −z (ivme ve dönü birlikte)",
+  "kural": "Başka her konumda sürücü, determinantı +1 olan bir eksen değişimi yapar"
+ },
+ "taslak": {
+  "baslik": "/tmp/claude-1000/s/308307728502/scratchpad/v14/yazilim/derleme/v14-deneme/firmware/poc/AnaKart14.h",
+  "yama": "/tmp/claude-1000/s/308307728502/scratchpad/v14/yazilim/derleme/v14-taslak.patch",
+  "not": "Yalnız derleme denemesi. Depoya konmadı, karta yüklenmedi."
+ }
+}

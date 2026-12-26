@@ -7,10 +7,21 @@
     <item name="android:colorControlHighlight">@color/ripple</item>
     <item name="android:textColorPrimary">@color/text</item>
     <item name="android:textColorSecondary">@color/text_muted</item>
+    <item name="android:textColorHint">@color/text_muted</item>
+    <item name="android:alertDialogTheme">@style/AppDialog</item>
     <item name="android:windowBackground">@color/bg</item>
     <item name="android:windowLightStatusBar">false</item>
     <item name="android:statusBarColor">@color/bar</item>
     <item name="android:navigationBarColor">@color/nav_bar</item>
     <item name="android:windowActionModeOverlay">true</item>
+  </style>
+  <!-- Dialogs in the app's own colours. The platform's change with the Android version and are only
+       just readable (android-36, light: button 4.54:1, hint 4.61:1 on white, 4.48:1 on the page). -->
+  <style name="AppDialog" parent="android:style/Theme.Material.Dialog.Alert">
+    <item name="android:colorAccent">@color/primary</item>
+    <item name="android:textColorPrimary">@color/text</item>
+    <item name="android:textColorSecondary">@color/text_muted</item>
+    <item name="android:textColorHint">@color/text_muted</item>
+    <item name="android:colorBackgroundFloating">@color/dialog</item>
   </style>
 </resources>

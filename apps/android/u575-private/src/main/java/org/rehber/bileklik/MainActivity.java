@@ -796,7 +796,8 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     hold = false;
     if (locations != null) locations.removeUpdates(this);
     getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-    if (ble != null) ble.send(Protocol.STOP);
+    // Not when only the screen goes dark: STOP would also end the wristband's own fall countdown.
+    if (ble != null && (was || announce)) ble.send(Protocol.STOP);
     if (!reason.isEmpty() && (was || announce)) {
       if (announce) say(reason);
       else status.setText(reason);
@@ -882,7 +883,7 @@ public final class MainActivity extends Activity implements BleLink.Listener, Lo
     visible = false;
     handler.removeCallbacks(pulse);
     if (ble != null) ble.stopScan();
-    if (usbRoute != null) usbRoute.cancel();
+    if (usbRoute != null) usbRoute.pause();
     stopNavigation("Uygulama arka planda. Telefon GPS’iyle takip durdu.", false);
     if (tts != null) tts.stop();
     super.onPause();

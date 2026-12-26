@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """v84 "hissedilmez" eğimli normal kasa doğrulama betiği.
 
-OpenSCAD üzerinden gövde parçalarını (base, top, caps, window, shutter, island)
-tek gövdeli kapalı manifold olarak, 17 çakışma/işlev probunu (0,000 mm³ hedefi)
-doğrular; konfor aracı için giyilen dış yüzü (worn.stl) ve önizleme PNG'lerini
+OpenSCAD üzerinden gövde parçalarını (base, top, caps, window, diffuser, shutter, island,
+seals, pads) kapalı manifold olarak (tek gövdeliler tek gövde), 20 çakışma/işlev probunu
+(0,000 mm³ hedefi) doğrular; konfor aracı için giyilen dış yüzü (worn.stl) ve önizleme PNG'lerini
 üretir; kütle ve ağırlık merkezini STL hacimleri + bileşen tablosundan hesaplar;
 mechanical/v84-hissedilmez/check.json yazar. Sonra wear_comfort_check.py'yi
 çalıştırmak için gerekli zarf bilgisini (kayış pimleri, kayış ekseni) kaydeder.
@@ -106,13 +106,13 @@ def count_bodies(mesh):
     return len({find(i) for i in range(n)})
 
 
-PARTS = ['base', 'top', 'caps', 'window', 'diffuser', 'shutter', 'island', 'worn']
-SINGLE_BODY = {'base', 'top', 'window', 'diffuser', 'shutter', 'island'}   # caps: 2 tuş; worn: gövde + ayrık tuş, kapak, ada
+PARTS = ['base', 'top', 'caps', 'window', 'diffuser', 'shutter', 'island', 'seals', 'pads', 'worn']
+SINGLE_BODY = {'base', 'top', 'window', 'diffuser', 'shutter', 'island'}   # caps: 2 tuş; seals: etek, körük, zar, bant, PSA; pads: 3 ped; worn: gövde + ayrık tuş, kapak, ada
 PROBES = {
     1: 'İki pil hücresi (+%10 şişme) vs kabuk, kart, yongalar, kamera, tuş yığınları',
     2: 'Ana kart vs kabuk, piller, kamera, PPG adası (dinlenme ve basılı)',
     3: 'Üst yüz yongaları (ESP32-S3, nRF9151, hoparlör, LRA, MK1/MK2, Hall) vs kabuk, piller, kamera, tuş yığını, mikrofon botları',
-    4: 'Alt yüz (eSIM, pogo yuvaları) vs kabuk, PPG adası, piller',
+    4: 'Alt yüz (eSIM, şarj yay temasları) vs kabuk, PPG adası ve körüğü, gömülü pedler, piller',
     5: 'Yaylı PPG adası (0 ve 0,7 mm basılı) vs kabuk, kart, alt yongalar, piller',
     6: 'Sabit kamera modülü (6 x 6 x 4,4 mm, 40°) vs kabuk, kart, yongalar, piller, pencere',
     7: 'Kamera görüş konisi (±35°, kapak açık) vs gövde dış yüzü, kapak, tuşlar',
@@ -123,15 +123,17 @@ PROBES = {
     12: '22 mm kayış ucu + yaylı pim vs gövde',
     13: 'Kayış yuvası vs iç boşluk (yuva gövdeyi delmez)',
     14: 'Pasif çelik şarj diskleri vs kabuk, piller, kart',
-    15: 'Mikrofon akustik botları vs kabuk, kart, yongalar, piller',
+    15: 'Mikrofon akustik botları (takılı hâl) vs kabuk, kart, yongalar, piller, tuş yığını ve eteği, ePTFE zarlar',
     16: 'İç optik pencere vs kabuk, kamera, LED difüzörü',
     17: 'Mahremiyet kapağı (açık/kapalı) vs gövde, tuşlar, LED difüzörü',
     18: 'Az ışık / görünürlük SMD LED + buzlu difüzör vs kabuk, kart, yongalar, piller, kamera, pencere, kapak, mikrofon botları',
     19: 'Kamera–LED arası opak optik perde (>= 1,0 mm katı duvar, iç ışık sızması yok)',
+    20: 'Sızdırmazlık parçaları (tuş eteği, PPG körüğü, Gore ve ePTFE zarlar, hoparlör bandı, ek yeri PSA) ve gömülü '
+        'şarj pedleri vs kabuk, kart, yongalar, piller, tuşlar, kamera, pencere, difüzör, ada, yay temaslar, diskler',
 }
 DOCK_PROBES = {
     1: 'Bilek kolu beşiğine oturmuş bileklik (ada dinlenmede) vs beşik',
-    2: 'Sıkışmış 3 pogo pini vs oturmuş bileklik (pinler yuvalara girer, gövdeye değmez)',
+    2: 'Sıkışmış 3 pogo pini vs oturmuş bileklik (pinler gömülü düz pedlere değer, gövdeye girmez)',
     3: 'Pin delikleri vs mıknatıs cepleri',
     4: 'Kayış uçları vs beşik kolu (halka kolun altından serbest geçer)',
 }
@@ -225,8 +227,10 @@ def main():
         ('on_wrist.png', render_scene, ['-D', 'view="wrist"', '--camera=0,17,-6,62,0,28,175']),
         ('on_wrist_end.png', render_scene, ['-D', 'view="wrist"', '--camera=0,-30,-10,90,0,0,150']),
         ('cutaway.png', SCAD, ['-D', 'part="cutaway"', '--camera=0,17,3,50,0,30,110']),
+        # Contalarla montaj ağacı OpenSCAD'in varsayılan 100.000 öğelik normalleştirme sınırını aşıyor;
+        # sınır yükseltilmezse önizleme boş (tek renk) PNG yazar.
         ('privacy_closed.png', SCAD, ['-D', 'part="assembly"', '-D', 'shutter_closed=1',
-                                      '--camera=0,30,6,60,0,160,70']),
+                                      '--csglimit=2000000', '--camera=0,30,6,60,0,160,70']),
         ('dock.png', render_scene, ['-D', 'view="dock"', '--camera=0,15,-20,60,0,215,210']),
         ('dock_seated.png', render_scene, ['-D', 'view="docked"', '--camera=0,15,-16,60,0,215,210']),
     ]
@@ -237,7 +241,9 @@ def main():
         out = PREVIEW / fname
         proc = subprocess.run([openscad, '-o', str(out), *args, '--imgsize=1200,900', '--colorscheme=Cornfield',
                                str(scene)], env=env, capture_output=True, text=True, timeout=900)
-        ok = proc.returncode == 0 and out.exists() and out.stat().st_size > 1000
+        # Boş sahne 1200×900'de ≈6 KB'lık tek renkli PNG olur; gerçek çizimler ≥ 20 KB.
+        ok = (proc.returncode == 0 and out.exists() and out.stat().st_size > 10000
+              and 'resulted in an empty tree' not in proc.stderr)
         render_status[fname] = ok
         all_ok &= ok
 
@@ -255,17 +261,17 @@ def main():
         ('PC üst kapak', m_top, c_top),
         ('Pil hücresi sol', CELL_G, list(cell_l)),
         ('Pil hücresi sağ', CELL_G, list(cell_r)),
-        ('Ana kart 16,6 x 24,2 x 0,8 mm 6K', 0.75, [0.0, 13.5, 3.0]),
+        ('Ana kart 16,6 x 24,4 x 0,8 mm 6K', 0.756, [0.0, 13.5, 3.0]),
         ('Yongalar + pasifler (ESP32-S3, nRF9151, eSIM, PMIC)', 1.50, [-1.0, 15.0, 3.9]),
         ('Hoparlör LS1', 0.80, [5.55, 7.5, 4.9]),
         ('Z-LRA', 0.60, [-1.5, 19.5, 5.4]),
         ('Kamera modülü + pencere + kapak + mıknatıs', 0.70, [0.0, 29.0, 5.0]),
         ('Az ışık SMD LED + buzlu difüzör', 0.06, [-5.2, 30.2, 6.0]),
-        ('Tuş başlıkları + kubbe/destek yığını', 0.50, [0.0, 15.0, 7.0]),
+        ('Tuş başlıkları + LSR etek + kubbe/destek yığını', 0.50, [0.0, 15.0, 7.0]),
         ('Yaylı PPG adası (MAX30101 + PC disk + LSR zar)', 0.40, [0.0, 11.5, 0.4]),
-        ('MK1+MK2 + botlar + ePTFE', 0.12, [0.0, 20.0, 5.0]),
-        ('Pogo yuvaları + 2 çelik disk', 0.15, [0.0, 3.0, 0.8]),
-        ('FPC, anten, PSA conta, havalandırma', 0.80, [0.0, 17.0, 4.0]),
+        ('MK1+MK2 + botlar + ePTFE zarlar', 0.12, [0.0, 20.0, 5.0]),
+        ('Gömülü düz şarj pedleri + yay temaslar + 2 çelik disk', 0.15, [0.0, 3.0, 0.8]),
+        ('FPC, anten, ek yeri PSA, hoparlör bandı, Gore VE80205', 0.80, [0.0, 17.0, 4.0]),
     ]
     total = sum(m for _, m, _ in mass_items)
     cog = [round(sum(m * c[i] for _, m, c in mass_items) / total, 3) for i in range(3)]
@@ -306,13 +312,16 @@ def main():
             'strap_pin_xz': [[round(-pin_r[0], 3), round(pin_r[2], 3)], [round(pin_r[0], 3), round(pin_r[2], 3)]],
             'strap_center_y': L / 2,
             'camera': 'sabit 6 x 6 x 4,4 mm modül, 40° ileri, ±35° görüş; eğimli yen-dostu mahremiyet kapağı + Hall',
-            'low_light_led': '40° burun solunda (-5,2 mm) gömülü parlama-önleyici yuva (2,6 x 2,8 mm, 1,6 mm derin) + buzlu PC difüzör (3,1 x 3,2 mm) + >=1,05 mm tam derinlikli opak kamera perdesi (okuma + VisibilityBeacon)',
+            'low_light_led': '40° burun solunda (-5,2 mm) gömülü parlama-önleyici yuva (2,6 x 2,8 mm, 1,6 mm derin) + buzlu PC difüzör (4,2 x 4,2 mm, R0,8) + >=1,05 mm tam derinlikli opak kamera perdesi (okuma + VisibilityBeacon)',
             'tactile_orientation': 'distal 40° kamera/kapak/LED burnu + proksimal 0,55 mm yuvarlatılmış yön işareti + sol STOP çubuk / sağ READ nokta',
             'sweat_channels': 'alt yüzde 2 yarı-eliptik nefes kanalı (±21°, 1,52 x 0,35 mm, yumuşak cilt kenarı)',
             'battery': ('2 x 401230-sınıfı (4,0 x 12 x 30 mm, ≈2 x 100 mAh)' if SIZE == 'XL' else
                         '2 x 451230-sınıfı (4,5 x 12 x 30 mm, ≈2 x 120 mAh)') + '; tedarikçi değeri doğrulanmalı',
             'ppg': 'yaylı ada, 0,7 mm dışarıda, kuvvet yayla sınırlı (hedef ≈0,15 N)',
             'closure': 'PSA conta + kademeli dudak, vidasız',
+            'sealing': 'IP67 tasarım hedefi (deney yok): Gore VE80205 tavan zarı, hoparlör oturma çerçevesi + bant, '
+                       'mikrofon yatağı + ePTFE zar, LSR tuş eteği, LSR PPG körüğü, iç pencere/difüzör PSA, gömülü düz '
+                       'şarj pedleri, ek yeri PSA; hesap docs/mechanical/IP_HESABI.md',
             'dock_arm_perimeter_mm': round(dock_arm_perim, 1),
             'dock_min_wrist_loop_mm': min_wrist_for_size,
             'dock_loop_clearance_mm': round(min_wrist_for_size - dock_arm_perim, 1),

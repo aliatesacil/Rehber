@@ -25,6 +25,22 @@ public final class SoundAlertMonitor {
     boolean isTtsSpeaking();
 
     void onSoundAlert(SoundAlertDetector.Alert alert);
+
+    /** A sound recognised by the wristband's model (door knock, baby, glass, …); main thread. */
+    default void onModelSound(SoundKind kind) {}
+  }
+
+  /** Wristband sound model (SoundModel); null = rule detector only. Picked up by a running loop. */
+  private volatile SoundModel model;
+  /** Per-sound on/off mask, bit (SoundKind.code - 1); applies to rule and model sounds. */
+  private volatile int mask = SoundKind.DEFAULT_MASK;
+
+  public void setModel(SoundModel m) {
+    model = m;
+  }
+
+  public void setMask(int m) {
+    mask = m;
   }
 
   private final Callback callback;
@@ -79,6 +95,11 @@ public final class SoundAlertMonitor {
               SoundAlertDetector detector = new SoundAlertDetector();
               short[] rawSub = new short[AudioFrontEnd.SUBFRAME_SAMPLES];
               short[] cleanFrame = new short[SoundAlertDetector.FRAME_SAMPLES];
+              // The model was trained on unprocessed audio: it gets the raw frame, not the AGC'd one.
+              short[] rawFrame = new short[SoundAlertDetector.FRAME_SAMPLES];
+              SoundModelDecider decider = null;
+              SoundModelDecider.Pipeline pipeline = null;
+              long lastSpeakingAt = Long.MIN_VALUE / 2;
               int halfIndex = 0;
               int consecutiveErrors = 0;
               try {
@@ -110,6 +131,7 @@ public final class SoundAlertMonitor {
                   long now = SystemClock.elapsedRealtime();
                   boolean speaking = callback.isTtsSpeaking();
                   int outOff = halfIndex * AudioFrontEnd.SUBFRAME_SAMPLES;
+                  System.arraycopy(rawSub, 0, rawFrame, outOff, rawSub.length);
                   frontEnd.processSubFrame(rawSub, 0, cleanFrame, outOff, now, speaking);
                   if (halfIndex == 0) {
                     halfIndex = 1;
@@ -118,8 +140,29 @@ public final class SoundAlertMonitor {
                   halfIndex = 0;
                   SoundAlertDetector.Alert hit =
                       detector.processFrame(cleanFrame, 0, now, speaking);
+                  SoundModel m = model;
+                  if (pipeline == null && m != null) {
+                    decider = new SoundModelDecider(m);
+                    pipeline = new SoundModelDecider.Pipeline(m, decider);
+                  }
+                  int currentMask = mask;
                   if (hit != SoundAlertDetector.Alert.NONE) {
-                    main.post(() -> callback.onSoundAlert(hit));
+                    SoundKind kind = SoundKind.of(hit);
+                    // One cooldown for both sources (a siren heard by rules and model is one alert).
+                    boolean announce =
+                        kind == null
+                            || (decider != null
+                                ? setMaskAndFire(decider, currentMask, kind, now)
+                                : kind.enabledIn(currentMask));
+                    if (announce) main.post(() -> callback.onSoundAlert(hit));
+                  }
+                  if (pipeline != null) {
+                    if (speaking) lastSpeakingAt = now;
+                    decider.setMask(currentMask);
+                    // Our own speech and its echo tail must not be classified as a sound.
+                    SoundKind heard =
+                        pipeline.push(rawFrame, 0, now, speaking || now - lastSpeakingAt < 500);
+                    if (heard != null) main.post(() -> callback.onModelSound(heard));
                   }
                 }
               } finally {
@@ -137,6 +180,12 @@ public final class SoundAlertMonitor {
             "rehber-sound-monitor");
     worker.start();
     return true;
+  }
+
+  private static boolean setMaskAndFire(
+      SoundModelDecider decider, int mask, SoundKind kind, long now) {
+    decider.setMask(mask);
+    return decider.onRuleAlert(kind, now);
   }
 
   public void stop() {

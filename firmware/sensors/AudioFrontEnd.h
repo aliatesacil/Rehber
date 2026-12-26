@@ -12,7 +12,35 @@
 //      up to +18 dB without clipping loud sirens or shouts)
 //   4) Ultra-Fast <= 30 ms Speech VAD + 100 ms RAM Pre-Roll Ring Buffer (never clips the first
 //      syllable of "Oku!" or "Dur!", and ends speech after 240 ms silence for rapid handoff).
+// The AGC and the gate are for VOICE only. The sound recognizer (SoundRecognizer.h) was trained and its
+// rule levels were set on audio without them: give it `linearOut` (high-pass + beam, no gain changes).
+// SpeechConditioner at the bottom is the smaller path for a push-to-talk recording (PocMic).
 namespace rehber::sensors {
+
+// Second-order section (direct form I).
+struct AudioBiquad {
+  float b0 = 1.0f, b1 = 0.0f, b2 = 0.0f, a1 = 0.0f, a2 = 0.0f;
+  float x1 = 0.0f, x2 = 0.0f, y1 = 0.0f, y2 = 0.0f;
+  void clear() { x1 = x2 = y1 = y2 = 0.0f; }
+  float step(float x) {
+    const float y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1;
+    x1 = x;
+    y2 = y1;
+    y1 = y;
+    return y;
+  }
+  // Butterworth high-pass section; k = tan(pi fc / fs).
+  void setHighPass(float k, float q) {
+    const float kOverQ = k / q;
+    const float norm = 1.0f / (1.0f + kOverQ + k * k);
+    b0 = norm;
+    b1 = -2.0f * norm;
+    b2 = norm;
+    a1 = 2.0f * (k * k - 1.0f) * norm;
+    a2 = (1.0f - kOverQ + k * k) * norm;
+  }
+};
 
 struct AudioFrontEndStatus {
   uint16_t rawRms = 0;
@@ -20,7 +48,7 @@ struct AudioFrontEndStatus {
   uint16_t noiseFloorRms = 0;
   float coherence = 1.0f;       // [0..1] dual-mic signal coherence (low -> uncorrelated wind)
   float agcGain = 1.0f;         // Applied linear gain
-  int8_t steerLagSamples = 0;   // -1, 0, +1 delay alignment between MK1 and MK2
+  int8_t steerLagSamples = 0;   // -kMaxSteerLag..+kMaxSteerLag delay alignment between MK1 and MK2
   bool windSuppressed = false;
   bool speechActive = false;
   bool speechStarted = false;   // Rising edge (<= 30 ms from voice onset)
@@ -36,6 +64,15 @@ class AudioFrontEnd {
   static constexpr size_t kPreRollSamples = kPreRollFrames * kSubFrameSamples;
   static constexpr uint8_t kVadOnsetFrames = 3;     // 30 ms speech start detection
   static constexpr uint8_t kVadHangoverFrames = 24; // 240 ms crisp end-of-speech
+  // Sound along the microphone axis arrives 37.3 mm / 343 m/s = 109 us = 1.74 samples apart: +-1 is too
+  // narrow (it leaves 0.74 samples of error, -5.6 dB at 7 kHz), +-2 covers the whole baseline.
+  static constexpr int kMaxSteerLag = 2;
+  static constexpr size_t kLagHistory = 2 * kMaxSteerLag;
+  // Gate: 0.35 (-9 dB) when closed. It opens within one frame and closes over ~100 ms; every gain change
+  // is ramped sample by sample, so neither the gate nor the AGC steps (a step is an audible click).
+  static constexpr float kGateClosed = 0.35f;
+  static constexpr float kGateRelease = 0.10f;      // per 10 ms frame towards kGateClosed
+  static constexpr size_t kGainFallSamples = 32;    // 2 ms ramp when the gain drops (loud onset)
 
   AudioFrontEnd() {
     // Cascaded 4th-order (2x 2nd-order) Butterworth HPF @ fc = 120 Hz, fs = 16000 Hz.
@@ -44,10 +81,10 @@ class AudioFrontEnd {
     const float k = std::tan(kPi * 120.0f / float(kSampleRateHz));
     const float q1 = 0.541196100146197f;  // 4th-order Butterworth stage 1 Q
     const float q2 = 1.3065629648763766f; // 4th-order Butterworth stage 2 Q
-    initHighPass(hp1a_, k, q1);
-    initHighPass(hp1b_, k, q2);
-    initHighPass(hp2a_, k, q1);
-    initHighPass(hp2b_, k, q2);
+    hp1a_.setHighPass(k, q1);
+    hp1b_.setHighPass(k, q2);
+    hp2a_.setHighPass(k, q1);
+    hp2b_.setHighPass(k, q2);
     reset();
   }
 
@@ -58,6 +95,10 @@ class AudioFrontEnd {
     hp2b_.clear();
     noiseRms_ = 95.0f;
     agcGain_ = 1.0f;
+    gateScale_ = 1.0f;
+    appliedGain_ = 1.0f;
+    std::memset(tail1_, 0, sizeof(tail1_));
+    std::memset(tail2_, 0, sizeof(tail2_));
     vadOnCount_ = 0;
     vadOffCount_ = 0;
     speechActive_ = false;
@@ -69,34 +110,47 @@ class AudioFrontEnd {
   }
 
   // Process a 10 ms dual-MEMS stereo sub-frame (MK1 + MK2 -> clean 160-sample mono output).
+  // linearOut (optional, 160 samples): the same signal before the gate and the AGC, for sound recognition.
   AudioFrontEndStatus processDualFrame(const int16_t* mk1, const int16_t* mk2,
                                        int16_t* cleanOut, size_t count, uint32_t nowMs,
-                                       bool speakerActive = false) {
+                                       bool speakerActive = false, int16_t* linearOut = nullptr) {
     AudioFrontEndStatus st{};
     if (!mk1 || !mk2 || !cleanOut || count < kSubFrameSamples) return st;
 
-    float f1[kSubFrameSamples];
-    float f2[kSubFrameSamples];
+    // The beam runs kMaxSteerLag samples (0.125 ms) late, so a steered sample never lies outside the frame:
+    // index kLagHistory + n is sample n of this frame, the part before it is the previous frame's tail.
+    float f1[kLagHistory + kSubFrameSamples];
+    float f2[kLagHistory + kSubFrameSamples];
+    for (size_t n = 0; n < kLagHistory; ++n) {
+      f1[n] = tail1_[n];
+      f2[n] = tail2_[n];
+    }
     float rawPow = 0.0f;
     float e1 = 0.0f;
     float e2 = 0.0f;
     for (size_t n = 0; n < kSubFrameSamples; ++n) {
       const float r1 = float(mk1[n]);
       rawPow += r1 * r1;
-      f1[n] = hp1b_.step(hp1a_.step(r1));
-      f2[n] = hp2b_.step(hp2a_.step(float(mk2[n])));
-      e1 += f1[n] * f1[n];
-      e2 += f2[n] * f2[n];
+      const float y1 = hp1b_.step(hp1a_.step(r1));
+      const float y2 = hp2b_.step(hp2a_.step(float(mk2[n])));
+      f1[kLagHistory + n] = y1;
+      f2[kLagHistory + n] = y2;
+      e1 += y1 * y1;
+      e2 += y2 * y2;
+    }
+    for (size_t n = 0; n < kLagHistory; ++n) {
+      tail1_[n] = f1[kSubFrameSamples + n];
+      tail2_[n] = f2[kSubFrameSamples + n];
     }
     st.rawRms = clampU16(std::sqrt(rawPow / float(kSubFrameSamples)));
 
-    // 1. Cross-channel lag search over {-1, 0, +1} samples (covers full 37.3 mm baseline @ 16 kHz).
+    // 1. Cross-channel lag search over +-kMaxSteerLag samples (the full 37.3 mm baseline @ 16 kHz).
     int bestLag = 0;
     float bestDot = -1e30f;
-    for (int lag = -1; lag <= 1; ++lag) {
+    for (int lag = -kMaxSteerLag; lag <= kMaxSteerLag; ++lag) {
       float dot = 0.0f;
-      for (size_t n = 1; n + 1 < kSubFrameSamples; ++n) {
-        dot += f1[n] * f2[size_t(int(n) + lag)];
+      for (size_t n = 0; n < kSubFrameSamples; ++n) {
+        dot += f1[kMaxSteerLag + n] * f2[size_t(kMaxSteerLag + int(n) + lag)];
       }
       if (dot > bestDot) {
         bestDot = dot;
@@ -136,19 +190,18 @@ class AudioFrontEnd {
 
     float beam[kSubFrameSamples];
     for (size_t n = 0; n < kSubFrameSamples; ++n) {
-      int idx2 = int(n) + bestLag;
-      if (idx2 < 0) idx2 = 0;
-      if (idx2 >= int(kSubFrameSamples)) idx2 = int(kSubFrameSamples) - 1;
-      beam[n] = (w1 * f1[n] + w2 * f2[size_t(idx2)]) * windGain;
+      beam[n] = (w1 * f1[kMaxSteerLag + n] + w2 * f2[size_t(kMaxSteerLag + int(n) + bestLag)]) * windGain;
     }
 
+    if (linearOut) copyLinear(beam, linearOut);
     finishCommonStage(beam, cleanOut, nowMs, speakerActive, st);
     return st;
   }
 
   // Process a 10 ms single-mic mono sub-frame (for single-mic hardware or Android phone mic).
   AudioFrontEndStatus processMonoFrame(const int16_t* mono, int16_t* cleanOut, size_t count,
-                                       uint32_t nowMs, bool speakerActive = false) {
+                                       uint32_t nowMs, bool speakerActive = false,
+                                       int16_t* linearOut = nullptr) {
     AudioFrontEndStatus st{};
     if (!mono || !cleanOut || count < kSubFrameSamples) return st;
 
@@ -162,6 +215,7 @@ class AudioFrontEnd {
     st.rawRms = clampU16(std::sqrt(rawPow / float(kSubFrameSamples)));
     st.coherence = 1.0f;
     st.steerLagSamples = 0;
+    if (linearOut) copyLinear(filtered, linearOut);
     finishCommonStage(filtered, cleanOut, nowMs, speakerActive, st);
     return st;
   }
@@ -179,34 +233,14 @@ class AudioFrontEnd {
   }
 
  private:
-  struct Biquad {
-    float b0 = 1.0f, b1 = 0.0f, b2 = 0.0f, a1 = 0.0f, a2 = 0.0f;
-    float x1 = 0.0f, x2 = 0.0f, y1 = 0.0f, y2 = 0.0f;
-    void clear() { x1 = x2 = y1 = y2 = 0.0f; }
-    float step(float x) {
-      const float y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
-      x2 = x1;
-      x1 = x;
-      y2 = y1;
-      y1 = y;
-      return y;
-    }
-  };
-
-  static void initHighPass(Biquad& bq, float k, float q) {
-    const float kOverQ = k / q;
-    const float norm = 1.0f / (1.0f + kOverQ + k * k);
-    bq.b0 = norm;
-    bq.b1 = -2.0f * norm;
-    bq.b2 = norm;
-    bq.a1 = 2.0f * (k * k - 1.0f) * norm;
-    bq.a2 = (1.0f - kOverQ + k * k) * norm;
-  }
-
   static uint16_t clampU16(float v) {
     if (v <= 0.0f) return 0u;
     if (v >= 65535.0f) return 65535u;
     return uint16_t(v);
+  }
+
+  static void copyLinear(const float* buf, int16_t* out) {
+    for (size_t n = 0; n < kSubFrameSamples; ++n) out[n] = softLimitInt16(buf[n]);
   }
 
   static int16_t softLimitInt16(float x) {
@@ -245,10 +279,10 @@ class AudioFrontEnd {
     constexpr float kMinGain = 0.25f;
     constexpr float kMaxGain = 8.0f;  // +18 dB max boost for arm's-length voice
     float desiredGain = agcGain_;
-    float gateScale = 1.0f;
+    bool gateOpen = true;
 
     if (preRms < noiseRms_ * 1.45f || zcr < 0.015f) {
-      gateScale = 0.35f;  // Gentle downward expansion suppresses hiss and sub-bass wind rumble
+      gateOpen = false;  // Gentle downward expansion suppresses hiss and sub-bass wind rumble
       desiredGain = 1.0f;
     } else {
       desiredGain = kTargetRms / (preRms + 1.0f);
@@ -257,12 +291,17 @@ class AudioFrontEnd {
     }
     const float rate = (desiredGain < agcGain_) ? 0.35f : 0.14f;
     agcGain_ += rate * (desiredGain - agcGain_);
-    const float appliedGain = agcGain_ * gateScale;
-    st.agcGain = appliedGain;
+    gateScale_ = gateOpen ? 1.0f : gateScale_ + kGateRelease * (kGateClosed - gateScale_);
+    const float fromGain = appliedGain_;
+    appliedGain_ = agcGain_ * gateScale_;
+    st.agcGain = appliedGain_;
+    const size_t rampN = appliedGain_ < fromGain ? kGainFallSamples : kSubFrameSamples;
+    const float rampStep = (appliedGain_ - fromGain) / float(rampN);
 
     float outPow = 0.0f;
     for (size_t n = 0; n < kSubFrameSamples; ++n) {
-      const int16_t s = softLimitInt16(buf[n] * appliedGain);
+      const float gain = n + 1u < rampN ? fromGain + rampStep * float(n + 1u) : appliedGain_;
+      const int16_t s = softLimitInt16(buf[n] * gain);
       cleanOut[n] = s;
       outPow += float(s) * float(s);
       preRoll_[preRollWrite_] = s;
@@ -304,12 +343,16 @@ class AudioFrontEnd {
     st.speechActive = speechActive_;
   }
 
-  Biquad hp1a_{};
-  Biquad hp1b_{};
-  Biquad hp2a_{};
-  Biquad hp2b_{};
+  AudioBiquad hp1a_{};
+  AudioBiquad hp1b_{};
+  AudioBiquad hp2a_{};
+  AudioBiquad hp2b_{};
+  float tail1_[kLagHistory]{};   // last filtered samples of the previous dual frame
+  float tail2_[kLagHistory]{};
   float noiseRms_ = 95.0f;
   float agcGain_ = 1.0f;
+  float gateScale_ = 1.0f;
+  float appliedGain_ = 1.0f;   // gain at the end of the previous frame
   uint8_t vadOnCount_ = 0;
   uint8_t vadOffCount_ = 0;
   static constexpr uint32_t kEchoTailMuteMs = 160u;
@@ -319,6 +362,47 @@ class AudioFrontEnd {
   int16_t preRoll_[kPreRollSamples]{};
   size_t preRollWrite_ = 0;
   size_t preRollCount_ = 0;
+};
+
+// Conditioning for a recorded question (push-to-talk): the same 120 Hz high-pass, a fixed gain and a peak
+// limiter, sample by sample. No gate and no AGC: the server's speech recognizer levels the clip itself, and
+// a gate that shuts between words only adds level jumps.
+//   - below the limit (kLimit) the path is linear: output = gain * high-passed input;
+//   - above it the gain drops at once to keep the peak at kLimit and comes back over ~100 ms, so a shouted
+//     word keeps its waveform instead of being cut flat for its whole length as the int16 clip did.
+// Cost: ~25 float operations per sample. Float only, no tables, nothing in IRAM.
+class SpeechConditioner {
+ public:
+  static constexpr float kLimit = 30000.0f;      // -0.8 dBFS
+  static constexpr float kRelease = 0.999375f;   // envelope per sample: tau = 1600 samples = 100 ms
+  static constexpr float kCutoffHz = 120.0f;
+
+  explicit SpeechConditioner(float gain = 1.0f) : gain_(gain) {
+    constexpr float kPi = 3.14159265358979323846f;
+    const float k = std::tan(kPi * kCutoffHz / float(AudioFrontEnd::kSampleRateHz));
+    hpA_.setHighPass(k, 0.541196100146197f);    // 4th-order Butterworth, stage 1 and 2
+    hpB_.setHighPass(k, 1.3065629648763766f);
+  }
+
+  void reset() {
+    hpA_.clear();
+    hpB_.clear();
+    env_ = 0.0f;
+  }
+
+  int16_t step(float x) {
+    const float y = hpB_.step(hpA_.step(x)) * gain_;
+    const float ay = std::fabs(y);
+    env_ *= kRelease;
+    if (ay > env_) env_ = ay;
+    const float o = env_ > kLimit ? y * (kLimit / env_) : y;
+    return int16_t(o >= 0.0f ? o + 0.5f : o - 0.5f);
+  }
+
+ private:
+  AudioBiquad hpA_{}, hpB_{};
+  float gain_;
+  float env_ = 0.0f;
 };
 
 }  // namespace rehber::sensors

@@ -214,6 +214,72 @@ int main() {
            ev.tacton == TactonId::Stopped);
   }
 
+  // 5. Sound alerts go through SoundRecognizer: the rule detector's horn (2/40 caught, 39 false clips on ESC-50)
+  //    no longer preempts anything, the classifier's result arrives on the next audio tick.
+  {
+    static MultimodalRuntime rt;
+    static float scratch[SoundClassifier::kScratchFloats];
+    uint32_t now = 0;
+    auto feed = [&](const std::vector<int16_t>& x, bool classifierTask) {
+      std::vector<MultimodalEvent> got;
+      for (size_t f = 0; f < x.size() / 160; ++f) {
+        rt.onAudioSubframe10ms(x.data() + f * 160, nullptr, 160, now);
+        now += 10;
+        if (classifierTask && rt.soundWindowReady()) assert(rt.classifySound(scratch));
+        MultimodalEvent e{};
+        while (rt.popEvent(e)) {
+          if (e.soundAlert != SoundAlert::None) got.push_back(e);
+        }
+      }
+      return got;
+    };
+    // 420 + 840 Hz blast: the horn rule fires on it (sound_alert_detector_test.cpp, scene 3).
+    auto horn = synthSine(420.0f, 4200.0f, 90 * 160);
+    const auto h2 = synthSine(840.0f, 2200.0f, 90 * 160);
+    for (size_t i = 0; i < horn.size(); ++i) horn[i] = int16_t(horn[i] + h2[i]);
+    SoundAlertDetector rule;
+    bool ruleHorn = false;
+    for (size_t f = 0; f < horn.size() / 320; ++f) {
+      ruleHorn |= rule.processFrame(horn.data() + f * 320, 320, uint32_t(f) * 20).alert == SoundAlert::CarHorn;
+    }
+    assert(ruleHorn);
+    for (const auto& e : feed(horn, false)) assert(e.soundAlert != SoundAlert::CarHorn);
+    assert(rt.stats().safetyPreemptions == 0u);
+
+    // A window waits for the classifier task; without it nothing is lost but the model's sounds.
+    feed(std::vector<int16_t>(30 * 160, 0), false);
+    assert(rt.soundWindowReady() && rt.classifySound(scratch) && !rt.classifySound(scratch));
+
+    // A 1 kHz square wave is a siren to the model (p = 0.87); the votes, the event and the preemption follow.
+    rt.reset();
+    assert(!rt.soundWindowReady());
+    now = 0;
+    rt.recognizer().policy(SoundAlert::Siren).threshold = 0.8f;
+    assert(rt.onVoiceIntent(VoiceIntent::ReadText, now) && rt.visionBusy());
+    std::vector<int16_t> square(250 * 160);
+    for (size_t i = 0; i < square.size(); ++i) square[i] = i % 16 < 8 ? 8000 : -8000;
+    const auto got = feed(square, true);
+    int sirens = 0;
+    for (const auto& e : got) {
+      if (e.soundAlert != SoundAlert::Siren) continue;
+      ++sirens;
+      assert(e.kind == MultimodalEventKind::SafetyPreempt && e.tacton == TactonId::AlertSiren);
+      assert(e.timestampMs >= 1490u && e.timestampMs <= 1600u);  // 2 of 3 windows: the second one, at 1.5 s
+    }
+    assert(sirens == 1 && !rt.visionBusy() && rt.stats().safetyPreemptions == 1u);
+
+    // The recognizer hears the linear signal: a quiet room stays quiet although the voice AGC lifts it.
+    rt.reset();
+    now = 0;
+    uint32_t rng = 99u;
+    std::vector<int16_t> room(1000 * 160);
+    for (auto& v : room) {
+      rng = rng * 1664525u + 1013904223u;
+      v = int16_t(int32_t(rng >> 16) % 31 - 15);
+    }
+    assert(feed(room, true).empty());
+  }
+
   std::printf("multimodal_runtime_test: PASS\n");
   return 0;
 }

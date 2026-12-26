@@ -55,7 +55,7 @@ Gereğini bilgilerinize arz ederiz.
 
 **EKLER:**
 1. Araştırma özeti (1 sayfa) — [MEB_IZIN_HAZIRLIK.md](MEB_IZIN_HAZIRLIK.md) 3. bölümdeki metin
-2. Uygulama protokolü: Deney D, Deney E ve görüşme adımları ⟦DOLDUR: deney protokolleri belgesindeki ilgili bölümler⟧
+2. Uygulama protokolü: Deney D, Deney E ve görüşme adımları (deney protokolleri belgesinin D, E ve F bölümleri; çıktısı eklenir)
 3. Gönüllü Katılım Formu (18 yaş ve üstü) — [GONULLU_KATILIM_FORMU.md](GONULLU_KATILIM_FORMU.md)
 4. Veli Onam Formu (18 yaş altı katılımcı varsa) — [VELI_ONAM_FORMU.md](VELI_ONAM_FORMU.md)
 5. Görüşme Formu — [GORUSME_FORMU.md](GORUSME_FORMU.md)

@@ -24,7 +24,10 @@ kayış gerginliği ve bilek kesiti varsayımdır). Varsayımlar rapora yazılı
 
 Kullanım:
   .tools/placement-python/bin/python scripts/mechanical/wear_comfort_check.py
-Çıktı: mechanical/v84-hissedilmez/wear-comfort.json ve preview/wear_sections.svg
+      Çıktı: mechanical/v84-hissedilmez/wear-comfort.json ve preview/wear_sections.svg
+  .tools/placement-python/bin/python scripts/mechanical/wear_comfort_check.py --check
+      Raporu bellekte yeniden hesaplar, kayıtlı wear-comfort.json ile birebir karşılaştırır; hiçbir dosya
+      yazmaz. Fark varsa ilk farklı anahtarları yazar ve 1 ile çıkar (scripts/check.sh).
 """
 import sys as _rehber_sys
 from pathlib import Path as _RehberPath
@@ -36,6 +39,7 @@ _rehber_sys.path[:0] = [str(_rehber_scripts)] + [
 ]
 from script_paths import script_path as _script_path  # noqa: E402,F401
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -357,6 +361,10 @@ def designs():
     stls = [V83 / 'stl' / n for n in ('base.stl', 'top.stl', 'drum.stl')]
     if all(p.exists() for p in stls):
         xs, ys, bottom, top = load_stl_design(stls, x_shift=-20.5)
+        # PPG penceresi (normal_ergo83.scad, ppg_window) ayrı parçadır ve bu STL'lerde yoktur; kubbeyle aynı hizada durur.
+        # 22 Aralık 2026'ya kadar yeri boş delik sayılıyordu: tepe basınç ≈%4 yüksek çıkıyordu.
+        gx, gy = np.meshgrid(xs, ys)
+        bottom = np.where((np.abs(gx) <= 3.0) & (np.abs(gy - 15.0) <= 1.9), -0.60, bottom)
         chk = json.loads((V83 / 'check.json').read_text(encoding='utf-8'))
         mc = chk['mass_and_cog_estimate']
         out.append({
@@ -401,7 +409,7 @@ def synthetic_pod(r_under, half=23.0, length=35.0, t=9.5, ski=(0.4, 2.5), groove
     ys = np.arange(-1, length + 1.001, GRID)
     gx, gy = np.meshgrid(xs, ys)
     inside = (np.abs(gx) <= half) & (gy >= 0) & (gy <= length)
-    zb = np.sqrt(r_under ** 2 - gx ** 2) - r_under
+    zb = np.sqrt(np.maximum(0.0, r_under ** 2 - gx ** 2)) - r_under
     if ski and ski[0] > 0:
         u0 = np.clip(1 - gy / ski[1], 0, 1)
         u1 = np.clip(1 - (length - gy) / ski[1], 0, 1)
@@ -488,8 +496,8 @@ def size_matched(ds, circumferences=None, allowed=ADULT_SIZES, a_ws=ASSUMPTIONS,
 def child_wrists(ds):
     """Çocuk bilekleri (115-140 mm): yalnız yetişkin bedenleriyle ve çocuk bedenleri eklenince.
 
-    Basınç tek ölçüt değildir: gövdenin alt yüz kirişi (≈46 mm) bileğin genişliğini aşarsa gövde yanlardan
-    taşar; taşan bilekler ayrıca sayılır. Bu bileklerde bileklik önkolun daha geniş yerine takılmalıdır.
+    Basınç tek ölçüt değildir: gövdenin cilde değen alt yüz kirişi (bedene göre 41,8-47,3 mm; 3XS 41,8, XXS 42,7,
+    M 46,0 mm) bileğin genişliğini aşarsa gövde yanlardan taşar; taşan bilekler ayrıca sayılır. Bu bileklerde bileklik önkolun daha geniş yerine takılmalıdır.
     """
     have = {d['size'] for d in ds if d.get('size')}
     if not set(CHILD_SIZES) <= have:
@@ -643,6 +651,42 @@ def wrist_kinematics_analysis(ds):
     }
 
 
+# Isıl efüzivite e = sqrt(k * rho * cp) [W·s^0.5/(m²·K)] — ilk takışta soğukluk algısı.
+# Yalnız bu kayıtlar var; LSR cilt pedi (25-30 Shore A) için ayrı malzeme sabiti girilmedi (40A zar vekil alınır).
+EFFUSIVITY_SKIN = 1200.0
+EFFUSIVITY_T_SKIN_C = 33.5
+EFFUSIVITY_T_MATERIAL_C = 20.0
+EFFUSIVITY_MATERIALS = {
+    'aluminum_6061': {'k': 167.0, 'rho': 2700.0, 'cp': 896.0},
+    'stainless_316L': {'k': 15.0, 'rho': 8000.0, 'cp': 500.0},
+    'polycarbonate_matte_v84': {'k': 0.20, 'rho': 1200.0, 'cp': 1200.0},
+    'lsr_40A_ppg_membrane': {'k': 0.16, 'rho': 1130.0, 'cp': 1460.0},
+    'woven_nylon_sport_loop': {'k': 0.08, 'rho': 600.0, 'cp': 2000.0},
+}
+
+
+def contact_temperature(material_key):
+    """(efüzivite, ilk temas sıcaklığı °C): 20 °C malzeme 33,5 °C cilde değer (iki yarı sonsuz cisim modeli)."""
+    prop = EFFUSIVITY_MATERIALS[material_key]
+    e_m = math.sqrt(prop['k'] * prop['rho'] * prop['cp'])
+    t_contact = (EFFUSIVITY_SKIN * EFFUSIVITY_T_SKIN_C + e_m * EFFUSIVITY_T_MATERIAL_C) / (EFFUSIVITY_SKIN + e_m)
+    return e_m, t_contact
+
+
+def contact_effusivity():
+    """Bütün malzeme kayıtları için ilk temas sıcaklığı ve soğuk şok."""
+    out = {}
+    for mk in EFFUSIVITY_MATERIALS:
+        e_m, t_contact = contact_temperature(mk)
+        out[mk] = {
+            'effusivity_Ws05_m2K': round(e_m, 1),
+            'initial_contact_T_C': round(t_contact, 2),
+            'cold_shock_delta_C': round(t_contact - EFFUSIVITY_T_SKIN_C, 2),
+            'low_cold_shock': (EFFUSIVITY_T_SKIN_C - t_contact) < 4.5,
+        }
+    return out
+
+
 def thermal_and_microclimate():
     """Analitik cilt temas sıcaklığı (Delta-T), ısıl efüzivite (soğuk şok) ve ter mikroiklim modeli.
 
@@ -688,27 +732,7 @@ def thermal_and_microclimate():
             }
         thermal_rows[amb_k] = per
 
-    # Isıl efüzivite e = sqrt(k * rho * cp) [W·s^0.5/(m²·K)] — ilk takışta soğukluk algısı
-    e_skin = 1200.0
-    t_skin_init = 33.5
-    t_mat_init = 20.0
-    materials = {
-        'aluminum_6061': {'k': 167.0, 'rho': 2700.0, 'cp': 896.0},
-        'stainless_316L': {'k': 15.0, 'rho': 8000.0, 'cp': 500.0},
-        'polycarbonate_matte_v84': {'k': 0.20, 'rho': 1200.0, 'cp': 1200.0},
-        'lsr_40A_ppg_membrane': {'k': 0.16, 'rho': 1130.0, 'cp': 1460.0},
-        'woven_nylon_sport_loop': {'k': 0.08, 'rho': 600.0, 'cp': 2000.0},
-    }
-    effusivity = {}
-    for mk, prop in materials.items():
-        e_m = math.sqrt(prop['k'] * prop['rho'] * prop['cp'])
-        t_contact = (e_skin * t_skin_init + e_m * t_mat_init) / (e_skin + e_m)
-        effusivity[mk] = {
-            'effusivity_Ws05_m2K': round(e_m, 1),
-            'initial_contact_T_C': round(t_contact, 2),
-            'cold_shock_delta_C': round(t_contact - t_skin_init, 2),
-            'low_cold_shock': (t_skin_init - t_contact) < 4.5,
-        }
+    effusivity = contact_effusivity()
 
     return {
         'model_note': 'Analitik toplu dirençli (lumped-parameter) ısı ve efüzivite modeli; fiziksel ısıl ölçüm değildir.',
@@ -838,6 +862,369 @@ def fragile_skin(ds):
     return out
 
 
+def lsr_skin_interface(ds):
+    """0,8 mm mikro-kaburgalı yumuşak LSR (25-30 Shore A eşdeğeri) cilt arayüz pedi analizi.
+
+    Seri yay modeli: k_eff = (k_skin * k_pad) / (k_skin + k_pad), k_pad = 30 kPa/mm varsayımı.
+    Dürüstlük notu: analitik seri-yay varsayımıdır; gerçek elastomer basma-sehim testi yapılmamıştır.
+    """
+    k_pad = 30.0
+    have = {d['size'] for d in ds if d.get('size')}
+    if not set(ADULT_SIZES) <= have:
+        return None
+
+    def k_series(k_skin):
+        return (k_skin * k_pad) / (k_skin + k_pad)
+
+    k_adult = k_series(ASSUMPTIONS['tissue_winkler_kPa_per_mm'])
+    k_fragile = k_series(FRAGILE_TISSUE_KPA_PER_MM)
+    a_adult = dict(ASSUMPTIONS, tissue_winkler_kPa_per_mm=k_adult)
+    a_fragile = dict(ASSUMPTIONS, tissue_winkler_kPa_per_mm=k_fragile)
+
+    sm_adult_base = size_matched(ds, SIZE_GRID, ADULT_SIZES, ASSUMPTIONS)
+    sm_adult_lsr = size_matched(ds, SIZE_GRID, ADULT_SIZES, a_adult)
+    sm_frag_base = size_matched(ds, SIZE_GRID, SIZE_ORDER,
+                                dict(ASSUMPTIONS, tissue_winkler_kPa_per_mm=FRAGILE_TISSUE_KPA_PER_MM))
+    sm_frag_lsr = size_matched(ds, SIZE_GRID, SIZE_ORDER, a_fragile)
+
+    out = {
+        'model_note': 'Seri Winkler yay varsayımı (k_pad = 30 kPa/mm mikro-kaburgalı yumuşak LSR); fiziksel basma testi yapılmadı.',
+        'pad_stiffness_kPa_per_mm': k_pad,
+        'adult_45_wrists': {
+            'k_eff_kPa_per_mm': round(k_adult, 2),
+            'base_within_limit': sm_adult_base['within_peak_limit'],
+            'with_lsr_within_limit': sm_adult_lsr['within_peak_limit'],
+            'count': sm_adult_lsr['count'],
+            'base_worst_peak_kPa': sm_adult_base['worst_peak_kPa'],
+            'with_lsr_worst_peak_kPa': sm_adult_lsr['worst_peak_kPa'],
+            'with_lsr_worst_mean_kPa': sm_adult_lsr['worst_mean_kPa'],
+        },
+        'fragile_skin_1_5N': {
+            'k_skin_kPa_per_mm': FRAGILE_TISSUE_KPA_PER_MM,
+            'k_eff_kPa_per_mm': round(k_fragile, 2),
+            'base_within_limit': sm_frag_base['within_peak_limit'],
+            'with_lsr_within_limit': sm_frag_lsr['within_peak_limit'],
+            'count': sm_frag_lsr['count'],
+            'base_worst_peak_kPa': sm_frag_base['worst_peak_kPa'],
+            'with_lsr_worst_peak_kPa': sm_frag_lsr['worst_peak_kPa'],
+            'with_lsr_worst_mean_kPa': sm_frag_lsr['worst_mean_kPa'],
+        },
+    }
+    if set(CHILD_SIZES) <= have:
+        sm_child_base = size_matched(ds, CHILD_GRID, SIZE_ORDER, ASSUMPTIONS)
+        sm_child_lsr = size_matched(ds, CHILD_GRID, SIZE_ORDER, a_adult)
+        out['child_30_wrists'] = {
+            'base_within_limit': sm_child_base['within_peak_limit'],
+            'with_lsr_within_limit': sm_child_lsr['within_peak_limit'],
+            'count': sm_child_lsr['count'],
+            'base_worst_peak_kPa': sm_child_base['worst_peak_kPa'],
+            'with_lsr_worst_peak_kPa': sm_child_lsr['worst_peak_kPa'],
+        }
+    # İlk temasta soğukluk: yeni ped için ısıl sabit yok; var olan 40A LSR zar kaydı vekil alınır, mat PC ile kıyaslanır.
+    pad_key, pc_key = 'lsr_40A_ppg_membrane', 'polycarbonate_matte_v84'
+    e_pad, t_pad = contact_temperature(pad_key)
+    e_pc, t_pc = contact_temperature(pc_key)
+    out['thermal_first_contact'] = {
+        'note': 'Yeni 25-30 Shore A mikro-kaburgalı ped için ayrı ısıl malzeme sabiti girilmedi; '
+                'thermal_and_microclimate içindeki 40 Shore A LSR PPG zarı kaydı vekil alındı ve mat PC alt yüzle '
+                'karşılaştırıldı. İlk temas sıcaklığı farkı ≈0,1 °C: algılanamayacak kadar küçük, ped soğukluk '
+                'açısından PC ile pratikte aynıdır (kazancı basınçtadır). Kaburgalar arasındaki hava modellenmedi.',
+        'pad_proxy_record': pad_key,
+        'compared_record': pc_key,
+        'pad_proxy_effusivity_Ws05_m2K': round(e_pad, 1),
+        'pc_effusivity_Ws05_m2K': round(e_pc, 1),
+        'pad_proxy_initial_contact_T_C': round(t_pad, 2),
+        'pc_initial_contact_T_C': round(t_pc, 2),
+        'contact_T_difference_C': round(t_pad - t_pc, 2),
+    }
+    return out
+
+
+def narrow_child_chassis_study():
+    """Küçük çocuklar (115-140 mm bilek) için ayrı dar gövde kavram çalışması (36 mm cilt kirişi, 31 mm boy).
+
+    v84 3XS/XXS gövdesinin cilde değen alt yüz kirişi ≈42 mm'dir (3XS 41,81, XXS 42,73 mm; check-3XS/XXS.json
+    chord_at_skin; 52,08 mm dış zarf genişliğidir, taşma hesabına girmez) ve 115-125 mm bilekte yanlardan taşar.
+    Bu kavramın kirişi 36 mm'dir. Sentetik kavram, dar gövdenin taşma ve kenar yüksekliğini nasıl düşürdüğünü, ancak küçülen temas
+    alanı nedeniyle 1,5 N yerine hafif çocuk gövdesine uygun 1,0 N kayış gerginliği (ve 4 eğrilik bedeni)
+    gerektirdiğini nicel olarak gösterir.
+    """
+    specs = (('C_XS', 26.0), ('C_S', 30.0), ('C_M', 35.0), ('C_L', 42.0))
+    pods = []
+    for sz, r in specs:
+        d = synthetic_pod(r, half=18.0, length=31.0, t=8.8, ski=(0.35, 2.2), grooves=(-19, 19), groove_w=1.2)
+        d['size'] = sz
+        d['key'] = f'narrow_{sz}'
+        d['name'] = f'Dar çocuk {sz} (R {r:g} mm, kiriş 36 mm)'
+        d['mass_g'] = 13.5
+        d['strap_w'] = 18.0
+        pods.append(d)
+
+    limit = ASSUMPTIONS['pressure_limits_kPa']['kilcal_kapanma_tepe']
+
+    def run_tension(tension_n):
+        rows = []
+        for c in CHILD_GRID:
+            for ratio in SHAPE_GRID:
+                a, b = wrist_from_circumference(c, ratio)
+                ev = {p['size']: evaluate(p, c, ratio, tension_n) for p in pods}
+                best = min(ev, key=lambda k: ev[k]['p_peak_kPa'])
+                e = ev[best]
+                overhang = round(18.0 - a, 1)
+                rows.append({
+                    'wrist_mm': c, 'depth_to_breadth': ratio, 'dorsal_radius_mm': round(a * a / b, 1),
+                    'size': best, 'p_peak_kPa': e['p_peak_kPa'], 'p_mean_kPa': e['p_mean_kPa'],
+                    'body_overhang_mm': overhang, 'height_edge_above_skin_mm': e['height_edge_above_skin_mm'],
+                    'rock_safety_factor': e['rock_safety_factor'],
+                    'spin_safety_factor': e['spin_safety_factor'],
+                    'ppg_island_in_contact': e['ppg_island_in_contact'],
+                })
+        no_overhang = [r for r in rows if r['p_peak_kPa'] <= limit and r['body_overhang_mm'] <= 0.0]
+        return {
+            'tension_N': tension_n,
+            'count': len(rows),
+            'within_peak_limit': sum(1 for r in rows if r['p_peak_kPa'] <= limit),
+            'within_limit_and_no_overhang': len(no_overhang),
+            'worst_peak_kPa': max(r['p_peak_kPa'] for r in rows),
+            'worst_mean_kPa': max(r['p_mean_kPa'] for r in rows),
+            'max_overhang_mm': max(r['body_overhang_mm'] for r in rows),
+            'max_edge_height_mm': max(r['height_edge_above_skin_mm'] for r in rows),
+            'min_rock_sf': min(r['rock_safety_factor'] for r in rows),
+            'min_spin_sf': min(r['spin_safety_factor'] for r in rows),
+            'all_islands_in_contact': all(r['ppg_island_in_contact'] for r in rows),
+        }
+
+    t15 = run_tension(ASSUMPTIONS['strap_tension_N']['rahat'])
+    t10 = run_tension(LOOSE_TENSION_N)
+    return {
+        'model_note': 'Sentetik dar çocuk gövdesi kavramı (36 mm cilt kirişi, 31 mm boy, 13,5 g, 18 mm kayış); CAD/PCB yerleşimi henüz çizilmedi.',
+        'sizes_mm': {sz: r for sz, r in specs},
+        'skin_chord_mm': 36.0,
+        'length_mm': 31.0,
+        'mass_g': 13.5,
+        'at_1_5N': t15,
+        'at_1_0N': t10,
+    }
+
+
+# ---- PoC kavisli önkol beşiği: poc_ergo_cradle.scad ile aynı ölçüler ----
+# Model SCAD'in cilt tarafı geometrisini izler. check_poc_ergo_cradle.py gerçek STL'in alt yüz ölçülerini bu modelle
+# karşılaştırır (> 1 mm fark hata); wear_comfort_oracle.py bu sabitleri SCAD metniyle karşılaştırır.
+CRADLE_SCAD = {
+    'case_x': 70.0, 'case_y': 63.0, 'case_r': 4.0,      # CASE_X, CASE_Y, CASE_R
+    'clr': 0.35, 'wall': 2.4, 'lip_h': 4.8, 'base_min_t': 2.4,
+    'arc_hx': 28.0,                    # ARC_HX: alt kemer yarı genişliği
+    'arc_len_inset': 4.0,              # alt kemer boyu OUT_Y - 4
+    'hull_top_drop': 1.2,              # üst blok SEAT_Z - 1.2'den başlar
+    'hull_bottom_drop': 0.5,           # alt kemer -SAG_ARC - 0.5'ten başlar
+    'channel_angles_deg': (-20.0, 0.0, 20.0),
+    'channel_semi_axes_mm': (1.4, 0.55),   # scale([1.4, 0.55, 1]) cylinder(r = 1.0)
+    'channel_axis_inset_mm': 0.15,         # translate([0, 0, r_arm - 0.15])
+    'window_mm': (24.0, 28.0, 4.0),        # rr2d(24.0, 28.0, 4.0)
+    'slot_mm': (2.6, 23.0, 12.0),          # cube([slot_t, slot_w, 12.0])
+    'slot_tilt_deg': 28.0, 'slot_inset_x': 3.0, 'slot_z_of_sag': 0.55,
+    'r_arm_range_mm': (36.0, 56.0),
+}
+CRADLE_R_ARM = 46.0
+# PrusaSlicer 2.9.2 + REHBER-PETG-0.4mm.ini (%25 gyroid, desteksiz dilim) beşik kütlesi; check_poc_ergo_cradle.py
+# dilimleyip mechanical/v85-poc-ses/cradle-check.json'a yazar ve bu değerle karşılaştırır.
+CRADLE_PRINTED_MASS_G = 24.16
+POC_MASS_G = 120.0
+
+
+def _in_rounded_rect(x, y, w, h, r):
+    """Merkezli, köşeleri r yuvarlatılmış w x h dikdörtgenin içi (OpenSCAD rr2d)."""
+    dx = np.maximum(np.abs(x) - (w / 2 - r), 0.0)
+    dy = np.maximum(np.abs(y) - (h / 2 - r), 0.0)
+    return np.hypot(dx, dy) <= r + 1e-9
+
+
+def cradle_geometry(r_arm=CRADLE_R_ARM, c=CRADLE_SCAD):
+    """SCAD'in türetilmiş ölçüleri (mm, derece)."""
+    out_x = c['case_x'] + 2 * (c['clr'] + c['wall'])
+    out_y = c['case_y'] + 2 * (c['clr'] + c['wall'])
+    sag = r_arm - math.sqrt(max(1.0, r_arm * r_arm - c['arc_hx'] ** 2))
+    z_bot = -sag - c['hull_bottom_drop']
+    z_top = c['base_min_t'] - c['hull_top_drop']
+    ca, cb = c['channel_semi_axes_mm']
+    e = c['channel_axis_inset_mm']
+    return {
+        'out_x': out_x, 'out_y': out_y, 'out_r': c['case_r'] + c['clr'] + c['wall'],
+        'sag': sag, 'z_bot': z_bot, 'z_top': z_top,
+        'arch_len': out_y - c['arc_len_inset'],
+        # Yan pah: üst blok kenarı (OUT_X/2, SEAT_Z-1.2) ile alt kemer kenarı (ARC_HX, -SAG_ARC-0.5) arası
+        'chamfer_deg_from_horizontal': math.degrees(math.atan2(z_top - z_bot, out_x / 2 - c['arc_hx'])),
+        'channel_depth': cb - e,
+        'channel_width_at_skin': 2 * ca * math.sqrt(1 - (e / cb) ** 2),
+    }
+
+
+def poc_ergo_cradle_design(r_arm=CRADLE_R_ARM, c=CRADLE_SCAD):
+    """poc_ergo_cradle.scad'in cilt tarafı (part="cradle": önkol sırtı z=0, kasa Y 0..OUT_Y).
+
+    * Kabuk: alt kemer (56 x 64,5 mm, z = -SAG_ARC-0,5) ile üst blok (75,5 x 68,5 mm, z = SEAT_Z-1,2) arasındaki hull.
+      Aynı köşe yarıçaplı iki yuvarlatılmış dikdörtgenin hull'ü olduğundan alt yüzü kapalı biçimde bulunur.
+    * Cilde bakan yüz: önkol silindirinin (r_arm) kabuğun içinde kalan kısmı. Kemer kenarında (|x| = 28) boyu
+      ≈64,5 mm'dir; ortada silindir tepesi (z = 0) kabuğun dik uç yüzlerine daha geç değdiği için ≈68 mm'ye uzar.
+    * Orta pencere (24 x 28, R4) ve 28° eğik kayış yuvaları açıklıktır (boşluk tanımı gereği hesaba girmez).
+    * Ter kanalları kaldırılmaz: sığ yarı-eliptik oyuktur, alt yüz derinlik profili kadar yükselir (≈0,40 mm).
+    * Yan pahlar ciltten uzaktır (yatayla ≈49°), alt yüze katılmaz (önceki modelle aynı tanım).
+    """
+    g = cradle_geometry(r_arm, c)
+    yc = g['out_y'] / 2.0
+    xs = np.arange(-40.0, 40.001, GRID)
+    ys = np.arange(-1.0, g['out_y'] + 1.001, GRID)
+    gx, gy = np.meshgrid(xs, ys)
+    ly = gy - yc
+    w0, h0 = 2 * c['arc_hx'], g['arch_len']
+
+    def in_hull_at(t):
+        return _in_rounded_rect(gx, ly, w0 + t * (g['out_x'] - w0), h0 + t * (g['out_y'] - h0), g['out_r'])
+
+    in_hull = in_hull_at(1.0)
+    lo = np.zeros_like(gx)
+    hi = np.ones_like(gx)
+    for _ in range(32):
+        mid = 0.5 * (lo + hi)
+        ok = in_hull_at(mid)
+        hi = np.where(ok, mid, hi)
+        lo = np.where(ok, lo, mid)
+    t = np.where(in_hull_at(0.0), 0.0, hi)
+    z_hull = g['z_bot'] + t * (g['z_top'] - g['z_bot'])
+    z_cyl = np.sqrt(np.maximum(r_arm * r_arm - gx * gx, 0.0)) - r_arm
+    skin = in_hull & (z_hull <= z_cyl) & (np.abs(gx) < r_arm)
+    ww, wh, wr = c['window_mm']
+    skin &= ~_in_rounded_rect(gx, ly, ww, wh, wr)
+    st, sw, sl = c['slot_mm']
+    for s in (-1, 1):
+        th = math.radians(s * c['slot_tilt_deg'])
+        dx = gx - s * (c['arc_hx'] - c['slot_inset_x'])
+        dz = z_cyl + g['sag'] * c['slot_z_of_sag']
+        ux = dx * math.cos(th) - dz * math.sin(th)
+        uz = dx * math.sin(th) + dz * math.cos(th)
+        skin &= ~((np.abs(ux) <= st / 2) & (np.abs(ly) <= sw / 2) & (np.abs(uz) <= sl / 2))
+    phi = np.arcsin(np.clip(gx / r_arm, -1.0, 1.0))
+    ca, cb = c['channel_semi_axes_mm']
+    recess = np.zeros_like(gx)
+    for ang in c['channel_angles_deg']:
+        tt = r_arm * np.sin(phi - math.radians(ang))
+        d = cb * np.sqrt(np.clip(1.0 - (tt / ca) ** 2, 0.0, None)) - c['channel_axis_inset_mm']
+        recess = np.maximum(recess, d)
+    zb = z_cyl + np.clip(recess, 0.0, None) / np.cos(phi)
+    case_zone = (np.abs(gx) <= c['case_x'] / 2) & (np.abs(ly) <= c['case_y'] / 2)
+    case_top = c['base_min_t'] + 33.0
+    design = {
+        'key': 'v82_poc_cradle',
+        'name': f'PoC + Kavisli Önkol Beşiği (R {r_arm:g} mm, alçak kayış)',
+        'xs': xs, 'ys': ys,
+        'bottom': np.where(skin, zb, np.nan),
+        'top': np.where(case_zone, case_top, np.where(skin, zb + 6.0, np.nan)),
+        'pins': [(-25.0, -5.2), (25.0, -5.2)],
+        'strap_w': 23.0,
+        'skin_half_x': c['arc_hx'],
+        'mass_g': POC_MASS_G + CRADLE_PRINTED_MASS_G,
+        'mass_note': f"{POC_MASS_G:g} g PoC tahmini + {CRADLE_PRINTED_MASS_G:g} g PETG beşik".replace('.', ',')
+                     + ' (PrusaSlicer, REHBER-PETG-0.4mm.ini %25 gyroid, desteksiz; cradle-check.json)',
+        # Kasa ağırlık merkezi (16,4 mm); beşiğin kendi daha alçak kütlesi yok sayılır (sallanma için ihtiyatlı).
+        'cog': (0.0, yc, 16.4),
+        'strap_center_y': yc,
+    }
+    return design, g
+
+
+def skin_extents(xs, ys, mask, x_stations, y_offsets, y_center):
+    """Cilde bakan yüz maskesinin Y boyu (x istasyonlarında) ve X eni (y_center + y_offsets'te), mm.
+
+    Anahtarlar istasyon konumlarıdır (X eni için kasa merkezine göre y).
+    """
+    out = {'length_y_at_x': {}, 'width_x_at_y': {}}
+    for x0 in x_stations:
+        col = mask[:, int(np.argmin(np.abs(xs - x0)))]
+        rows = np.where(col)[0]
+        out['length_y_at_x'][f'{x0:g}'] = round(float(ys[rows[-1]] - ys[rows[0]] + GRID), 2) if len(rows) else 0.0
+    for dy in y_offsets:
+        row = mask[int(np.argmin(np.abs(ys - (y_center + dy)))), :]
+        cols = np.where(row)[0]
+        out['width_x_at_y'][f'{dy:g}'] = round(float(xs[cols[-1]] - xs[cols[0]] + GRID), 2) if len(cols) else 0.0
+    return out
+
+
+CRADLE_X_STATIONS = (-26.0, -20.0, -14.0, 0.0, 14.0, 20.0, 26.0)
+CRADLE_Y_OFFSETS = (-30.0, -20.0, -8.0, 0.0, 8.0, 20.0, 30.0)   # kasa merkezine göre
+
+
+def poc_ergo_cradle_study(ds):
+    """Mevcut PoC (v82/v85, 70x63 mm düz kutu) için kavisli önkol beşiği (poc_ergo_cradle.scad) karşılaştırması.
+
+    Önkol konumu (bilek çizgisinden 6-8 cm proksimal, çevre 175 ve 195 mm, derinlik/genişlik = 0,78) üzerinde
+    çıplak düz PoC kasası ile kavisli beşikli (R=46 mm, alçak teğet kayış yuvaları) kurulumu kıyaslar.
+    Beşik geometrisi poc_ergo_cradle_design() ile SCAD'den türetilir.
+    """
+    bare = next((d for d in ds if d['key'] == 'v82_poc'), None)
+    if bare is None:
+        return None
+
+    cradle_poc, geo = poc_ergo_cradle_design()
+    skin = np.isfinite(cradle_poc['bottom'])
+    yc = geo['out_y'] / 2.0
+    ext = skin_extents(cradle_poc['xs'], cradle_poc['ys'], skin, CRADLE_X_STATIONS, CRADLE_Y_OFFSETS, yc)
+    lens = ext['length_y_at_x']
+    widths = ext['width_x_at_y']
+
+    forearms = {'forearm_175mm': 175.0, 'forearm_195mm': 195.0}
+    ratio = 0.78  # önkol bileğe göre daha yuvarlaktır
+    rows = {}
+    for fk, fc in forearms.items():
+        b_ev = evaluate(bare, fc, ratio, ASSUMPTIONS['strap_tension_N']['rahat'])
+        c_ev = evaluate(cradle_poc, fc, ratio, ASSUMPTIONS['strap_tension_N']['rahat'])
+        rows[fk] = {
+            'circumference_mm': fc,
+            'depth_to_breadth': ratio,
+            'bare_poc': {k: b_ev[k] for k in ('contact_fraction', 'p_mean_kPa', 'p_peak_kPa',
+                                              'gap_p95_mm', 'rock_safety_factor')},
+            'with_cradle': {k: c_ev[k] for k in ('contact_fraction', 'p_mean_kPa', 'p_peak_kPa',
+                                                 'gap_p95_mm', 'rock_safety_factor')},
+            'peak_pressure_reduction_pct': round(100.0 * (1.0 - c_ev['p_peak_kPa'] / max(b_ev['p_peak_kPa'], 1e-6)), 1),
+            'rock_sf_gain_x': round(c_ev['rock_safety_factor'] / max(b_ev['rock_safety_factor'], 1e-6), 2),
+            'rock_sf_below_1': bool(c_ev['rock_safety_factor'] < 1.0),
+        }
+    below = [fk for fk, r in rows.items() if r['rock_sf_below_1']]
+    return {
+        'model_note': 'PoC (v82/v85) önkol (bilek çizgisinin 6-8 cm üstü, oran 0,78) karşılaştırması; analitik Winkler modeli. '
+                      'Beşiğin cilde bakan yüzü poc_ergo_cradle.scad ölçülerinden türetilir (kabuk hull, yuvarlak köşeler, '
+                      'pencere, kayış yuvaları, ≈0,40 mm sığ ter kanalları).',
+        'cad_file': 'mechanical/v85-poc-ses/poc_ergo_cradle.scad',
+        'stl_file': 'mechanical/v85-poc-ses/stl/poc85-ergo-cradle.stl',
+        'check_file': 'mechanical/v85-poc-ses/cradle-check.json',
+        'model_geometry': {
+            'r_arm_mm': CRADLE_R_ARM,
+            'arch_half_width_mm': CRADLE_SCAD['arc_hx'],
+            'arch_length_mm': round(geo['arch_len'], 2),
+            'outer_mm': [round(geo['out_x'], 2), round(geo['out_y'], 2)],
+            'arch_sag_mm': round(geo['sag'], 3),
+            'chamfer_deg_from_horizontal': round(geo['chamfer_deg_from_horizontal'], 1),
+            'skin_side_length_at_arch_edge_mm': min(lens['-26'], lens['26']),
+            'skin_side_length_at_center_mm': lens['0'],
+            'skin_side_width_mm': widths['0'],
+            'skin_side_area_mm2': round(float(np.sum(skin)) * GRID * GRID, 1),
+            'channel_depth_mm': round(geo['channel_depth'], 3),
+            'channel_width_at_skin_mm': round(geo['channel_width_at_skin'], 2),
+            'channel_angles_deg': list(CRADLE_SCAD['channel_angles_deg']),
+            'extents_note': 'Y boyları x istasyonlarında, X enleri kasa merkezine göre y istasyonlarında; check_poc_ergo_cradle.py STL ile karşılaştırır.',
+            'extents': ext,
+        },
+        'mass_g': round(cradle_poc['mass_g'], 2),
+        'mass_note': cradle_poc['mass_note'],
+        'rock_sf_below_1': bool(below),
+        'rock_note': (f"Sallanma güvenlik katsayısı beşikle de 1'in altında ({', '.join(below)}): modelde yürüyüşün "
+                      f"{ASSUMPTIONS['walking_lateral_accel_m_s2']:g} m/s² yanal ivmesinde kasa beşikle birlikte temas "
+                      f"kenarından kalkabilir. Beşik katsayıyı artırır ama sallanmayı çözmez; asıl neden 33 mm yüksek, "
+                      f"{cradle_poc['mass_g']:.0f} g kasanın yüksek ağırlık merkezidir.")
+                     if below else 'Sallanma güvenlik katsayısı her iki önkolda 1 ve üstünde.',
+        'by_forearm': rows,
+    }
+
+
 def radius_sweep():
     ratio = ASSUMPTIONS['wrist_depth_to_breadth']
     tension = ASSUMPTIONS['strap_tension_N']['rahat']
@@ -895,7 +1282,8 @@ def section_svg(ds, wrist_key='F_P50'):
     return '\n'.join(parts) + '\n'
 
 
-def main():
+def build_report():
+    """Bütün çalışmayı bellekte hesaplar: (rapor sözlüğü, tasarımlar)."""
     ds = designs()
     ratio = ASSUMPTIONS['wrist_depth_to_breadth']
     results = {}
@@ -923,15 +1311,91 @@ def main():
     report = {'assumptions': ASSUMPTIONS, 'designs': results, 'size_matched': size_matched(ds),
               'size_matched_all_sizes': size_matched(ds, SIZE_GRID, SIZE_ORDER),
               'child_wrists': child_wrists(ds), 'fragile_skin': fragile_skin(ds),
+              'lsr_skin_interface': lsr_skin_interface(ds),
+              'narrow_child_chassis': narrow_child_chassis_study(),
+              'poc_ergo_cradle': poc_ergo_cradle_study(ds),
               'wrist_kinematics': wrist_kinematics_analysis(ds),
               'thermal_and_microclimate': thermal_and_microclimate(),
               'haptic_optical_and_dock': haptic_optical_and_dock(ds),
               'underside_radius_sweep': radius_sweep()}
+    return report, ds
+
+
+def report_text(report):
+    """Raporun diske yazılan biçimi (yuvarlama hesapta yapılır; metin her koşumda aynıdır)."""
+    return json.dumps(report, indent=2, ensure_ascii=False) + '\n'
+
+
+def json_differences(a, b, path='', out=None, limit=12):
+    """İki JSON ağacının farklı olduğu ilk anahtar yolları (NaN == NaN sayılır)."""
+    out = [] if out is None else out
+    if len(out) >= limit:
+        return out
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in list(a) + [k for k in b if k not in a]:
+            p = f'{path}.{k}' if path else str(k)
+            if k not in a:
+                out.append(f'{p}: hesapta yok, kayıtta var')
+            elif k not in b:
+                out.append(f'{p}: hesapta var, kayıtta yok')
+            else:
+                json_differences(a[k], b[k], p, out, limit)
+            if len(out) >= limit:
+                break
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            out.append(f'{path}: liste boyu {len(a)} != {len(b)}')
+        else:
+            for i, (x, y) in enumerate(zip(a, b)):
+                json_differences(x, y, f'{path}[{i}]', out, limit)
+                if len(out) >= limit:
+                    break
+    else:
+        both_nan = isinstance(a, float) and isinstance(b, float) and math.isnan(a) and math.isnan(b)
+        if not both_nan and (a != b or type(a) is not type(b)):
+            out.append(f'{path}: hesap {a!r} != kayıt {b!r}')
+    return out
+
+
+def check_committed(report):
+    """Kayıtlı wear-comfort.json ile bellekteki raporu karşılaştırır; dosya yazmaz. 0 = aynı, 1 = farklı."""
+    if not OUT_JSON.exists():
+        print(f'HATA: {OUT_JSON.relative_to(ROOT)} yok; önce argümansız çalıştırın.')
+        return 1
+    fresh = json.loads(report_text(report))
+    saved = json.loads(OUT_JSON.read_text(encoding='utf-8'))
+    diffs = json_differences(fresh, saved)
+    if diffs:
+        print(f'HATA: {OUT_JSON.relative_to(ROOT)} güncel değil; ilk farklar:')
+        for d in diffs:
+            print('  ' + d)
+        print('Düzeltmek için: .tools/placement-python/bin/python scripts/mechanical/wear_comfort_check.py')
+        return 1
+    print(f'wear_comfort_check --check: {OUT_JSON.relative_to(ROOT)} hesapla birebir aynı')
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description='Bileklik giyim konforu karşılaştırması. Argümansız: wear-comfort.json ve '
+                    'preview/wear_sections.svg yeniden yazılır.')
+    ap.add_argument('--check', action='store_true',
+                    help='raporu bellekte yeniden hesaplayıp kayıtlı wear-comfort.json ile karşılaştırır; '
+                         'hiçbir dosya yazmaz, fark varsa 1 ile çıkar')
+    args = ap.parse_args(argv)
+    report, ds = build_report()
+    if args.check:
+        return check_committed(report)
     V84.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    OUT_JSON.write_text(report_text(report), encoding='utf-8')
     OUT_SVG.parent.mkdir(parents=True, exist_ok=True)
     OUT_SVG.write_text(section_svg([d for d in ds if d['key'] in ('v82_poc', 'v83_normal', 'v84_M')]), encoding='utf-8')
+    print_summary(report)
+    return 0
 
+
+def print_summary(report):
+    results = report['designs']
     hdr = f"{'tasarım':18} {'bilek':6} {'g':>6} {'F N':>5} {'temas%':>7} {'pOrt':>6} {'pTepe':>6} " \
           f"{'boşP95':>8} {'Hmax':>6} {'Hkenar':>6} {'sall.':>6} {'distal':>6} {'prox':>5}"
     print(hdr)
@@ -995,7 +1459,26 @@ def main():
     if dk['dock_sizes']:
         print(f"beşik kapalı halka (tüm 7 beden): uygun={dk['all_sizes_fit_closed_loop']} "
               f"(3XS kol {dk['dock_sizes'].get('3XS', {}).get('arm_perimeter_mm')} mm / min 115 mm)")
-    return 0
+    lsr = report.get('lsr_skin_interface')
+    if lsr:
+        fa = lsr['adult_45_wrists']
+        ff = lsr['fragile_skin_1_5N']
+        print(f"LSR yumuşak cilt pedi (k_pad={lsr['pad_stiffness_kPa_per_mm']:g}): yetişkin tepe {fa['base_worst_peak_kPa']:.2f} -> "
+              f"{fa['with_lsr_worst_peak_kPa']:.2f} kPa; ince doku 1,5 N {ff['base_within_limit']}/{ff['count']} -> "
+              f"{ff['with_lsr_within_limit']}/{ff['count']} (en kötü {ff['with_lsr_worst_peak_kPa']:.2f} kPa)")
+    nc = report.get('narrow_child_chassis')
+    if nc:
+        n15, n10 = nc['at_1_5N'], nc['at_1_0N']
+        print(f"dar çocuk gövdesi kavramı (36×31 mm, 13,5 g): 1,5 N'de {n15['within_limit_and_no_overhang']}/{n15['count']} "
+              f"(en kötü {n15['worst_peak_kPa']:.2f} kPa), 1,0 N'de {n10['within_limit_and_no_overhang']}/{n10['count']} "
+              f"(en kötü {n10['worst_peak_kPa']:.2f} kPa, maks kenar {n10['max_edge_height_mm']:.2f} mm, min SF {n10['min_rock_sf']:.1f})")
+    pc = report.get('poc_ergo_cradle')
+    if pc:
+        f195 = pc['by_forearm']['forearm_195mm']
+        print(f"PoC önkol beşiği (195 mm önkol): tepe {f195['bare_poc']['p_peak_kPa']:.2f} -> "
+              f"{f195['with_cradle']['p_peak_kPa']:.2f} kPa (-%{f195['peak_pressure_reduction_pct']}), "
+              f"sallanma SF {f195['bare_poc']['rock_safety_factor']:.2f} -> {f195['with_cradle']['rock_safety_factor']:.2f}"
+              f"{' (< 1: kasa hâlâ devrilebilir)' if f195['rock_sf_below_1'] else ''}")
 
 
 if __name__ == '__main__':

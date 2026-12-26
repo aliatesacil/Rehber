@@ -84,7 +84,13 @@ public final class CellularSetupActivity extends Activity {
   public void onCreate(Bundle state) {
     super.onCreate(state);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-    ui = new Ui(this);
+    // TalkBack names the screen by its window title; the profile's large UI and tremor guard apply.
+    setTitle("Telefonsuz yazı okuma");
+    UserProfile profile =
+        UserProfile.fromName(
+            getSharedPreferences("rehber_prefs", MODE_PRIVATE).getString("user_profile", UserProfile.STANDARD.name()));
+    ui = new Ui(this, profile.highContrastLargeUi);
+    ui.setTremorGuardMs(profile.tremorGuardMs);
 
     LinearLayout screen = ui.column();
     screen.setBackgroundColor(ui.color(R.color.bg));
@@ -92,6 +98,7 @@ public final class CellularSetupActivity extends Activity {
     scrim.setBackgroundColor(ui.color(R.color.hero_start));
     screen.addView(scrim, new LinearLayout.LayoutParams(-1, 0));
 
+    LinearLayout header = ui.screenHeader(screen, ui.backButton(this::finish), "Telefonsuz yazı okuma");
     ScrollView scroll = new ScrollView(this);
     scroll.setFillViewport(true);
     scroll.setClipToPadding(false);
@@ -100,44 +107,22 @@ public final class CellularSetupActivity extends Activity {
     scroll.addView(page);
     screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-    // Gradient header with back action, matching the main screen hero.
-    LinearLayout header = ui.column();
-    header.setBackground(ui.heroBackground(32));
-    LinearLayout appBar = ui.row();
-    ImageButton back = ui.glassIconButton("Geri", R.drawable.ic_back, this::finish);
-    appBar.addView(back, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
-    TextView step = ui.label("KURULUM");
-    step.setTextColor(ui.color(R.color.on_hero_muted));
-    LinearLayout.LayoutParams stepParams = new LinearLayout.LayoutParams(0, -2, 1);
-    stepParams.setMarginStart(ui.dp(14));
-    appBar.addView(step, stepParams);
-    header.addView(appBar);
-    TextView title = ui.heading("Telefonsuz yazı okuma", 29);
-    title.setTypeface(ui.black);
-    title.setTextColor(ui.color(R.color.on_hero));
-    header.addView(title, ui.matchWrap(22));
-    TextView lead =
-        ui.text(
-            "Bilekliğin eSIM ile yazıyı kendisi okutabilsin diye hizmet bilgilerini USB ile"
-                + " aktar.",
-            15,
-            R.color.on_hero_muted);
-    header.addView(lead, ui.matchWrap(8));
-    page.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
     LinearLayout root = ui.column();
     root.setClipChildren(false);
     root.setClipToPadding(false);
     page.addView(root, new LinearLayout.LayoutParams(-1, -2));
-    screen.setOnApplyWindowInsetsListener(
-        (v, in) -> {
-          int l = in.getSystemWindowInsetLeft(), r = in.getSystemWindowInsetRight();
-          scrim.getLayoutParams().height = in.getSystemWindowInsetTop();
+    root.addView(ui.text("Bilekliğin eSIM ile yazıyı kendisi okutabilsin diye hizmet bilgilerini USB ile"
+                + " aktar.", 16, R.color.text_muted), ui.matchWrap(12));
+    ui.onEdges(
+        screen,
+        e -> {
+          int l = e.left, r = e.right;
+          scrim.getLayoutParams().height = e.top;
           scrim.requestLayout();
-          header.setPadding(ui.dp(20) + l, ui.dp(14), ui.dp(22) + r, ui.dp(26));
+          ui.headerEdges(header, e);
           root.setPadding(
-              ui.dp(16) + l, ui.dp(4), ui.dp(16) + r, ui.dp(28) + in.getSystemWindowInsetBottom());
-          return in;
+              ui.dp(16) + l, ui.dp(4), ui.dp(16) + r, ui.dp(28) + e.bottom);
         });
 
     UserProfile activeProfile =
@@ -170,6 +155,8 @@ public final class CellularSetupActivity extends Activity {
     certStatus.setTextColor(ui.color(R.color.text_muted));
     certStatus.setBackground(ui.rounded(ui.color(R.color.surface_variant), 0, 14));
     certStatus.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+    // The chosen certificate's result (or why it was refused) is read out when it changes.
+    certStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     button(
         service,
         "CA sertifikası dosyası seç",
@@ -206,6 +193,16 @@ public final class CellularSetupActivity extends Activity {
             "Bilgiler bu telefonda kalıcı kaydedilmez.",
             R.drawable.ic_info,
             Ui.Tone.NEUTRAL);
+    status.addTextChangedListener(
+        new android.text.TextWatcher() {
+          @Override public void beforeTextChanged(CharSequence t, int a, int b, int c) {}
+          @Override public void onTextChanged(CharSequence t, int a, int b, int c) {}
+
+          @Override
+          public void afterTextChanged(android.text.Editable t) {
+            SelfVoice.tell(CellularSetupActivity.this, t); // this screen has no voice of its own
+          }
+        });
     status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     button(
         transfer,
@@ -228,14 +225,13 @@ public final class CellularSetupActivity extends Activity {
         R.drawable.ic_delete,
         Ui.Style.DANGER_OUTLINE,
         () ->
-            new AlertDialog.Builder(this)
+            SelfVoice.show(new AlertDialog.Builder(this)
                 .setTitle("Hizmet ayarları silinsin mi?")
                 .setMessage(
                     "Telefonsuz yazı okuma yeniden kurulum gerektirir. Kaydedilmiş rota korunur."
                         + " READ basılı olmalı.")
                 .setPositiveButton("Sil", (d, w) -> send(true))
-                .setNegativeButton("Vazgeç", null)
-                .show());
+                .setNegativeButton("Vazgeç", null)));
 
     setContentView(screen);
     link = new UsbRouteLink(this, status::setText);
@@ -245,15 +241,26 @@ public final class CellularSetupActivity extends Activity {
     if(attached.isEmpty()){status.setText("Uyumlu USB bileklik bulunamadı. Veri kablosunu ve telefonun USB host desteğini kontrol et.");return;}
     // Select the device before constructing a credential-bearing byte buffer.
     if(attached.size()>1){String[] names=new String[attached.size()];for(int i=0;i<names.length;i++)names[i]="Bileklik USB "+(i+1)+" • "+attached.get(i).getDeviceName();
-      new AlertDialog.Builder(this).setTitle("Bilekliği seç").setItems(names,(d,n)->sendTo(attached.get(n),clear)).setNegativeButton("Vazgeç",null).show();
+      SelfVoice.show(new AlertDialog.Builder(this).setTitle("Bilekliği seç").setItems(names,(d,n)->sendTo(attached.get(n),clear)).setNegativeButton("Vazgeç",null));
     }else sendTo(attached.get(0),clear);
   }
   private void sendTo(UsbDevice device,boolean clear){
     byte[] bytes=null;
+    for(EditText e:new EditText[]{apn,host,token})e.setError(null);
     try{bytes=clear?CellularSettingsBinary.clear():CellularSettingsBinary.encode(apn.getText().toString(),host.getText().toString(),token.getText().toString(),pem);
       link.sendSettings(device,bytes);
-    }catch(IllegalArgumentException e){status.setText(e.getMessage());}
+    }catch(IllegalArgumentException e){refused(clear?null:wrongField(),e.getMessage());}
     finally{if(bytes!=null)Arrays.fill(bytes,(byte)0);}
+  }
+  /** The field the reason is about; null when it is the certificate or the packet itself. */
+  private EditText wrongField(){
+    if(!CellularSettingsBinary.apnOk(apn.getText().toString()))return apn;
+    if(!CellularSettingsBinary.hostOk(host.getText().toString()))return host;
+    return CellularSettingsBinary.tokenOk(token.getText().toString())?null:token;
+  }
+  private void refused(EditText field,String reason){
+    if(field!=null){field.setError(reason);field.requestFocus();}
+    status.setText(reason);
   }
   @Override protected void onActivityResult(int request,int result,Intent data){
     super.onActivityResult(request,result,data);if(request!=CERTIFICATE||result!=RESULT_OK||data==null||data.getData()==null)return;

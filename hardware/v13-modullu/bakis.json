@@ -1,0 +1,46 @@
+{
+ "durum": "BIRAKILDI (kullanıcı kararı, 23 Aralık); kayıt olarak durur. Deneme tasarımı: kamera içeride yatık, kapağın altındaki küçük ayna kendiliğinden döner. Hesap ve kutu denetimi; hiçbir parça alınmadı, ayna dönmedi, görüntü çekilmedi. Ana diziliş (dizme.json) değişmedi.",
+ "mercek": {
+  "odak_mm": 2.97, "f_sayisi": 2.0, "kosegen_derece": 60, "piksel_um": 1.4, "piksel": [2048, 1536],
+  "bas_mm": 8.5, "bas_boyu_mm": 6.7,
+  "kaynak": "OV3660 modülü satıcı belgesi (docs.m5stack.com, A182). Uzun kablolu modülün merceği alınınca ölçülmeli."
+ },
+ "ayna": {
+  "merkez_uzakligi_mm": 3.8, "eksen_z_mm": 5.1, "yatik_z_mm": 9.7, "yatik_baslangic_mm": 0.3, "kalinlik_mm": 1.1,
+  "pay_mm": 0.3, "kol_mm": 0.6, "pim_yaricap_mm": 0.5, "merkez_x_mm": 60.0,
+  "malzeme": "0,5 mm önden aynalı cam (arkadan aynalı cam çift görüntü verir), reçine taşıyıcı"
+ },
+ "yakin_cami_diyoptri": 2.5,
+ "pencere": {"bant_mm": 1.0, "kenar_mm": 0.5},
+ "kapak_eki_x_mm": [51.1, 52.3],
+ "surucu": {
+  "miknatis_mm": [3.0, 3.0, 2.0], "miknatis_t": 1.17, "miknatis_merkezi_mm": [51.5, 33.3, 8.2],
+  "tel_mm": 0.08, "tel_vernikli_mm": 0.1, "doluluk": 0.6, "sarim_eni_mm": 1.9, "gerilim_v": 3.6,
+  "tutma_g": 2.0, "okuma_g": 1.5, "en_az_pay": 1.5, "tutma_s": 3,
+  "agirlik_moment_g_mm": 0.8, "gpio": 3, "kaynak": "elle sarılacak bobin; bütün değerler hesap"
+ },
+ "dizme_degisikligi": {
+  "ic_x_mm": 66.0,
+  "parcalar": {
+   "kamera": null,
+   "tus_oku": {"kose": [32.2, 26.2, 3.5]},
+   "tus_dur": {"kose": [42.4, 26.2, 3.5]},
+   "led": {"kose": [57.0, 14.9, 4.1], "kapaktan_cikar": false},
+   "sarj": {"kose": [62.5, 0.4, 3.5]},
+   "bobin": {"ad": "Aynayı çeviren bobin (elle sarılmış)", "kose": [48.9, 29.4, 3.5], "boyut": [5.2, 6.4, 2.6], "olcu": "tasarım", "metal": true}
+  }
+ },
+ "yuruyus": {
+  "aciklama": "Canlı bakış: 3 saniyede bir kare, Wi-Fi açık. Ortalama akım varsayımdır, ölçülmedi.",
+  "akim_ma": {"beklenen": 130, "kotu": 220}
+ },
+ "ek_kalemler": [
+  {"ad": "Uzun kablolu (75 mm) 24 uçlu kamera modülü", "fiyat": 350, "fiyat_yuksek": 700},
+  {"ad": "Önden aynalı cam parçası", "fiyat": 80, "fiyat_yuksek": 250},
+  {"ad": "Bobin teli, mıknatıs, pim, MOSFET ve diyot", "fiyat": 120, "fiyat_yuksek": 250},
+  {"ad": "2,5 numara yakın camı ve ikinci pencere", "fiyat": 60, "fiyat_yuksek": 150},
+  {"ad": "Gövdenin büyümesi (baskı)", "fiyat": 80, "fiyat_yuksek": 160},
+  {"ad": "Aynanın montajı ve ayarı (ücretli)", "fiyat": 200, "fiyat_yuksek": 600}
+ ],
+ "ek_kalemler_dayanak": "tahmin: hiçbirinin fiyatı mağazada okunmadı"
+}

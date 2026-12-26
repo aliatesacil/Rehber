@@ -301,4 +301,83 @@ public class BanknoteRecognizerTest {
     // Two corner numerals read on one line are still the note's numeral.
     assertEquals(200, BanknoteRecognizer.recognize("200 2OO", hue(290)).value());
   }
+
+  // ---- light, glare and fingers ---------------------------------------------------------------
+
+  private static final int[] PAPER = {232, 226, 210};
+
+  private static double linear(double v) {
+    v /= 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+
+  private static int channel(double l) {
+    double v = l <= 0.0031308 ? 12.92 * l : 1.055 * Math.pow(l, 1 / 2.4) - 0.055;
+    return (int) Math.round(255 * Math.max(0, Math.min(1, v)));
+  }
+
+  /**
+   * A note's centre as the camera gives it: ink dots over paper under a lamp. {@code gains} are the
+   * lamp's linear R, G, B against daylight, with what the phone's white balance leaves of them.
+   */
+  private static int[] note(int[] ink, double[] gains, double glare, int seed) {
+    java.util.Random r = new java.util.Random(seed);
+    int[] px = new int[900];
+    for (int i = 0; i < px.length; i++) {
+      if (r.nextDouble() < glare) {
+        px[i] = 0xFCFCFA;
+        continue;
+      }
+      double cover = 0.1 + 0.9 * r.nextDouble();
+      int p = 0;
+      for (int c = 0; c < 3; c++)
+        p = p << 8 | channel((linear(PAPER[c]) * (1 - cover) + linear(ink[c]) * cover) * gains[c] * 0.8);
+      px[i] = p;
+    }
+    return px;
+  }
+
+  private static final double[] DAYLIGHT = {1, 1, 1};
+  /** 2700 K bulb, 70 % corrected by the phone. */
+  private static final double[] BULB = {1.24, 0.95, 0.62};
+
+  @Test
+  public void theNotesOwnPaperTakesTheLampsColourOut() {
+    int[][] inks = {{190, 60, 60}, {80, 140, 80}, {225, 130, 55}, {70, 110, 170}, {120, 70, 150}};
+    int[] values = {10, 20, 50, 100, 200};
+    for (int i = 0; i < inks.length; i++)
+      for (double[] light : new double[][] {DAYLIGHT, BULB}) {
+        BanknoteRecognizer.HueSignature h =
+            BanknoteRecognizer.HueSignature.fromRgb(note(inks[i], light, 0, 3));
+        assertEquals(
+            values[i] + (light == BULB ? " under a bulb" : " in daylight"),
+            values[i],
+            BanknoteRecognizer.recognize("" + values[i], h).value());
+      }
+    // Light must not turn one note into another: the bulb used to give every note the 50's hue.
+    BanknoteRecognizer.HueSignature blue = BanknoteRecognizer.HueSignature.fromRgb(note(inks[3], BULB, 0, 3));
+    assertFalse(BanknoteRecognizer.recognize("50", blue).isConfident());
+  }
+
+  @Test
+  public void aReflectionDoesNotMakeAFiftyLookLikeAFive() {
+    int[] orange = {225, 130, 55};
+    for (double[] light : new double[][] {DAYLIGHT, BULB})
+      for (double glare : new double[] {0, 0.12, 0.25}) {
+        BanknoteRecognizer.HueSignature h = BanknoteRecognizer.HueSignature.fromRgb(note(orange, light, glare, 5));
+        assertTrue("" + h.warmRelativeValue, h.warmRelativeValue > BanknoteRecognizer.BROWN_MAX_REL);
+        // "5" is what is left of "50" when its zero is under the reflection.
+        assertFalse(BanknoteRecognizer.recognize("5", h).isConfident());
+      }
+  }
+
+  @Test
+  public void aFrameWithoutPaperIsNotBleached() {
+    // A violet cloth fills the window: its own colour must not be taken for the lamp's.
+    int[] violet = new int[400];
+    Arrays.fill(violet, (160 << 16) | (60 << 8) | 200);
+    BanknoteRecognizer.HueSignature h = BanknoteRecognizer.HueSignature.fromRgb(violet);
+    assertEquals(1f, h.chromaticFraction, 1e-4f);
+    assertEquals(200, BanknoteRecognizer.recognize("200", h).value());
+  }
 }

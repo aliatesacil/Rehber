@@ -27,9 +27,8 @@ public class SpeechErrorHintTest {
   }
 
   @Test
-  public void ownCancelIsSilentAndUnknownCodesNeverCrash() {
-    assertTrue(SpeechErrorHint.isSilent(SpeechErrorHint.CLIENT));
-    assertEquals("", SpeechErrorHint.forError(SpeechErrorHint.CLIENT, true));
+  public void noErrorIsSilentAndUnknownCodesNeverCrash() {
+    for (int error = 1; error <= 15; error++) assertFalse(SpeechErrorHint.forError(error, false).isEmpty());
     assertTrue(SpeechErrorHint.forError(SpeechErrorHint.NO_MATCH, true).contains("anlaşılamadı"));
     assertTrue(SpeechErrorHint.forError(SpeechErrorHint.RECOGNIZER_BUSY, true).contains("meşgul"));
     assertFalse(SpeechErrorHint.forError(99, true).isEmpty());

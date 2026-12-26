@@ -1,17 +1,17 @@
 # Scriptler
 
-1.387 script, çıktı alanına göre sekiz kategoriye ayrılmıştır. `script_paths.py` bütün adları ve yeni yollarını tutar; eski düz `scripts/<ad>` çağrıları bu modülle çözülür.
+1.485 script, çıktı alanına göre sekiz kategoriye ayrılmıştır. `script_paths.py` bütün adları ve yeni yollarını tutar; eski düz `scripts/<ad>` çağrıları bu modülle çözülür.
 
 | Klasör | Yaklaşık adet | Kapsam |
 |---|---:|---|
-| `hardware/` | 917 | KiCad, PCB, yerleşim, elektrik, güç, kamera, araştırma denetimleri |
-| `mechanical/` | 101 | OpenSCAD, STL, baskı, dilimleme, montaj ve PoC kasa denetimleri |
+| `hardware/` | 936 | KiCad, PCB, yerleşim, elektrik, güç, kamera, araştırma denetimleri |
+| `mechanical/` | 119 | OpenSCAD, STL, baskı, dilimleme, montaj ve PoC kasa denetimleri |
 | `release/` | 150 | Paketleme, release denetimi ve teslim zip'leri |
 | `common/` | 87 | Birden fazla alana hizmet eden çözücü/yardımcılar |
-| `firmware/` | 62 | ARM/ESP32/nRF derleme ve firmware denetimleri |
-| `tests/` | 60 | Test derleyip çalıştıran scriptler |
+| `firmware/` | 74 | ARM/ESP32/nRF derleme ve firmware denetimleri |
+| `tests/` | 92 | Test derleyip çalıştıran scriptler |
 | `android/` | 2 | Android kaynak/APK denetimleri |
-| `tubitak/` | 6 | TÜBİTAK 2204-A rapor şekilleri, DOCX/PDF üretimi, EK BELGELER PDF'i, biçim denetimi, Deney A yürütücüsü, deney analizi |
+| `tubitak/` | 15 | TÜBİTAK 2204-A rapor şekilleri, DOCX/PDF üretimi, EK BELGELER PDF'i, biçim denetimi, Deney A yürütücüsü, deney analizi |
 | Kök | — | `env.sh`, `check.sh`, `script_paths.py` |
 
 ## Kullanım

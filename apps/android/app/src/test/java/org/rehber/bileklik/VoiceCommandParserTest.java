@@ -22,6 +22,83 @@ public class VoiceCommandParserTest {
     assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parse("hava güzel"));
   }
 
+  /** The sentence is heard to its end now, so its "kapat" is about the thing it names. */
+  @Test
+  public void turningOneThingOffIsNotStoppingEverything() {
+    for (String said : new String[] {"flaş kapat", "Flaşı kapat", "feneri kapat", "flaşı durdur"})
+      assertEquals(said, VoiceCommandParser.Command.TOGGLE_FLASH, VoiceCommandParser.parse(said));
+    for (String said : new String[] {"sessiz mod kapat", "Sessiz modu kapat", "okul modunu kapat", "sessiz mod iptal"})
+      assertEquals(said, VoiceCommandParser.Command.TOGGLE_QUIET_MODE, VoiceCommandParser.parse(said));
+    for (String said : new String[] {"çevre sesini kapat", "Çevre sesi tanımayı kapat", "alarm dinlemeyi kapat"})
+      assertEquals(said, VoiceCommandParser.Command.TOGGLE_SOUND_MONITOR, VoiceCommandParser.parse(said));
+    for (String said : new String[] {"kapat", "kamerayı kapat", "asistanı kapat", "dur", "iptal et", "sus sessiz mod"})
+      assertEquals(said, VoiceCommandParser.Command.STOP, VoiceCommandParser.parse(said));
+  }
+
+  @Test
+  public void politeHelpIsNotTheHelpMenu() {
+    assertEquals(VoiceCommandParser.Command.INSTANT_READ, VoiceCommandParser.parse("yardım eder misin yazıyı oku"));
+    // A "yardım" that may be a call is asked about first, as on the wristband.
+    assertEquals(VoiceCommandParser.Command.CONFIRM_SOS, VoiceCommandParser.parse("Yardım edebilir misin, saat kaç?"));
+    for (String said : new String[] {"bana yardım eder misin", "yardımcı olur musun"})
+      assertNotEquals(said, VoiceCommandParser.Command.INSTANT_READ, VoiceCommandParser.parse(said));
+  }
+
+  @Test
+  public void opensBraceletSetupByVoice() {
+    for (String phrase :
+        new String[] {
+          "Bileklik kurulumu", "kurulum", "Bilekliği kur", "bileklik ayarları",
+          "kurulum kipini aç", "Bilekliğimi ayarla"
+        }) {
+      assertEquals(phrase, VoiceCommandParser.Command.SETUP_BRACELET, VoiceCommandParser.parse(phrase));
+    }
+    assertEquals(
+        VoiceCommandParser.Command.SETUP_BRACELET,
+        VoiceCommandParser.parsePartial("bileklik kurulumu"));
+    // Neighbouring commands keep their meaning.
+    assertEquals(
+        VoiceCommandParser.Command.FIND_BRACELET, VoiceCommandParser.parse("Bilekliğim nerede"));
+    assertEquals(VoiceCommandParser.Command.STOP, VoiceCommandParser.parse("Kurulumu iptal et"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("bileklik"));
+  }
+
+  @Test
+  public void opensAssistantSettingsByVoice() {
+    for (String phrase :
+        new String[] {
+          "Asistan ayarları", "asistan ayarlarını aç", "Asistanı yönet", "Hesaplarım",
+          "bağlı hesaplar", "Google hesabımı bağla", "hesap bağla", "hafızamı yönet",
+          "talimatlarımı yönet", "asistan kurulumu"
+        }) {
+      assertEquals(phrase, VoiceCommandParser.Command.ASSISTANT_SETTINGS, VoiceCommandParser.parse(phrase));
+    }
+    assertEquals(
+        VoiceCommandParser.Command.ASSISTANT_SETTINGS, VoiceCommandParser.parsePartial("asistan ayarları"));
+    assertEquals(VoiceCommandParser.Command.ASSISTANT_SETTINGS, VoiceCommandParser.parsePartial("hesaplarım"));
+    // Neighbours keep their meaning.
+    assertEquals(VoiceCommandParser.Command.SETUP_BRACELET, VoiceCommandParser.parse("bileklik ayarları"));
+    assertEquals(VoiceCommandParser.Command.SETUP_BRACELET, VoiceCommandParser.parse("kurulum"));
+    assertEquals(VoiceCommandParser.Command.STOP, VoiceCommandParser.parse("asistan ayarlarını kapat"));
+    // "Yardım" alone or to somebody may be a call: asked, as on the wristband.
+    assertEquals(VoiceCommandParser.Command.CONFIRM_SOS, VoiceCommandParser.parse("asistan yardım"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parse("asistan"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("asistan"));
+  }
+
+  @Test
+  public void opensPhoneAssistantByVoice() {
+    for (String phrase :
+        new String[] {"Asistana sor", "asistana bir şey soracağım", "Asistanla konuş", "asistanı aç"}) {
+      assertEquals(phrase, VoiceCommandParser.Command.ASK_ASSISTANT, VoiceCommandParser.parse(phrase));
+    }
+    assertEquals(VoiceCommandParser.Command.ASK_ASSISTANT, VoiceCommandParser.parsePartial("asistana sor"));
+    // Settings, stop and help keep priority; "asistan" alone stays unknown.
+    assertEquals(VoiceCommandParser.Command.ASSISTANT_SETTINGS, VoiceCommandParser.parse("asistan ayarlarını aç"));
+    assertEquals(VoiceCommandParser.Command.STOP, VoiceCommandParser.parse("asistanla konuşmayı durdur"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parse("asistan"));
+  }
+
   @Test
   public void dispatchesUnambiguousPartialsImmediately() {
     assertEquals(VoiceCommandParser.Command.INSTANT_READ, VoiceCommandParser.parsePartial("oku"));
@@ -41,7 +118,7 @@ public class VoiceCommandParserTest {
     assertEquals(VoiceCommandParser.Command.DATE, VoiceCommandParser.parse("Ayın kaçı"));
     assertEquals(VoiceCommandParser.Command.BATTERY, VoiceCommandParser.parse("Pil ne kadar kaldı"));
     assertEquals(VoiceCommandParser.Command.BATTERY, VoiceCommandParser.parse("Şarjım var mı"));
-    assertEquals(VoiceCommandParser.Command.HELP, VoiceCommandParser.parse("Yardım"));
+    assertEquals(VoiceCommandParser.Command.HELP, VoiceCommandParser.parse("Yardım menüsü"));
     assertEquals(VoiceCommandParser.Command.HELP, VoiceCommandParser.parse("Ne yapabilirsin?"));
     assertEquals(
         VoiceCommandParser.Command.FIND_BRACELET, VoiceCommandParser.parse("Bilekliğim nerede"));
@@ -75,7 +152,8 @@ public class VoiceCommandParserTest {
     assertEquals(VoiceCommandParser.Command.REPEAT_SLOW, VoiceCommandParser.parsePartial("yavaş tekrar"));
     assertEquals(VoiceCommandParser.Command.SILENT_CLOCK, VoiceCommandParser.parsePartial("sessiz saat"));
     assertEquals(VoiceCommandParser.Command.TOGGLE_QUIET_MODE, VoiceCommandParser.parsePartial("okul modu"));
-    assertEquals(VoiceCommandParser.Command.SOS_CAREGIVER, VoiceCommandParser.parsePartial("acil yardım"));
+    // It may go on with "istemiyorum" or "nasıl çalışıyor": the whole sentence decides.
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("acil yardım"));
   }
 
   @Test
@@ -99,7 +177,7 @@ public class VoiceCommandParserTest {
     assertEquals(VoiceCommandParser.Command.CHECK_LIGHT, VoiceCommandParser.parsePartial("ışık açık mı"));
     assertEquals(VoiceCommandParser.Command.FIND_LIGHT, VoiceCommandParser.parsePartial("ışığı bul"));
     assertEquals(VoiceCommandParser.Command.LOCATION, VoiceCommandParser.parsePartial("neredeyim"));
-    assertEquals(VoiceCommandParser.Command.HELP, VoiceCommandParser.parsePartial("yardım"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("yardım"));
   }
 
   @Test
@@ -140,5 +218,97 @@ public class VoiceCommandParserTest {
     // SOS and stop keep their priority.
     assertEquals(VoiceCommandParser.Command.SOS_CAREGIVER, VoiceCommandParser.parse("İmdat"));
     assertEquals(VoiceCommandParser.Command.STOP, VoiceCommandParser.parse("112 iptal"));
+  }
+
+  @Test
+  public void howMuchToTakeIsNoDistance() {
+    for (String said : new String[] {"bundan ne kadar içeyim", "çocuğa kaç damla verilir", "kaç hap içmeliyim"})
+      assertEquals(said, VoiceCommandParser.Command.ASK_DOSAGE, VoiceCommandParser.parse(said));
+    assertEquals(VoiceCommandParser.Command.REMAINING, VoiceCommandParser.parse("ne kadar yolum kaldı"));
+  }
+
+  @Test
+  public void pagesAndReadingAreReachedByVoice() {
+    is(VoiceCommandParser.Command.GO_BACK, "geri", "geri dön");
+    is(VoiceCommandParser.Command.GO_HOME, "ana sayfa", "ana sayfaya dön", "başa dön");
+    is(VoiceCommandParser.Command.OPEN_SETTINGS, "ayarlar", "ayarları aç", "ayarlara gir");
+    is(VoiceCommandParser.Command.DESCRIBE_PAGE, "bu sayfada ne var", "ekranda ne var", "hangi sayfadayım");
+    is(VoiceCommandParser.Command.TOUR, "uygulamayı tanıt", "bana uygulamayı anlat");
+    is(VoiceCommandParser.Command.NEXT_SENTENCE, "sonraki cümle", "sonraki cümleyi oku", "devam et");
+    is(VoiceCommandParser.Command.PREVIOUS_SENTENCE, "önceki cümle", "bir önceki cümleyi tekrar oku");
+    is(VoiceCommandParser.Command.SPELL, "harf harf söyle", "harf harf oku", "hecele", "kodla");
+    is(VoiceCommandParser.Command.NAME_THING, "bunun adı biber salçası", "buna tuz de", "bunu siyah gömlek diye kaydet");
+    is(VoiceCommandParser.Command.MY_THINGS, "ad verdiğim eşyalar", "eşyalarımı aç");
+    is(VoiceCommandParser.Command.FASTER, "daha hızlı konuş", "hızlı konuş");
+    is(VoiceCommandParser.Command.SLOWER, "daha yavaş konuş", "yavaş konuş");
+    is(VoiceCommandParser.Command.SCREEN_VOICE, "dokunduğumu söyle");
+  }
+
+  @Test
+  public void theNewWordsTakeNothingFromTheOldOnes() {
+    is(VoiceCommandParser.Command.ASSISTANT_SETTINGS, "asistan ayarları");
+    is(VoiceCommandParser.Command.SETUP_BRACELET, "bileklik ayarları");
+    is(VoiceCommandParser.Command.INSTANT_READ, "bu sayfayı oku", "yazıyı oku");
+    is(VoiceCommandParser.Command.REPEAT_SLOW, "yavaş oku", "yavaş tekrar söyle");
+    is(VoiceCommandParser.Command.NEXT_STEP, "sıradaki adım");
+    is(VoiceCommandParser.Command.LOCATION, "neredeyim");
+    is(VoiceCommandParser.Command.STOP, "geri sayımı durdur");
+    is(VoiceCommandParser.Command.UNKNOWN, "bunun adı ne", "yarın hava nasıl", "gömleği geri verdim");
+    // An emergency is never a page or a name.
+    is(VoiceCommandParser.Command.SOS_CAREGIVER, "acil yardım");
+    assertNotEquals(VoiceCommandParser.Command.NAME_THING, VoiceCommandParser.parse("bunun adı düştüm yardım edin"));
+  }
+
+  @Test
+  public void aHalfHeardSentenceIsNotCutShortByAWordInIt() {
+    assertEquals(VoiceCommandParser.Command.NEXT_SENTENCE, VoiceCommandParser.parsePartial("sonraki cümleyi oku"));
+    assertEquals(VoiceCommandParser.Command.PREVIOUS_SENTENCE, VoiceCommandParser.parsePartial("önceki cümleyi tekrar"));
+    assertEquals(VoiceCommandParser.Command.SPELL, VoiceCommandParser.parsePartial("harf harf oku"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("bunun adı renk"));
+    assertEquals(VoiceCommandParser.Command.UNKNOWN, VoiceCommandParser.parsePartial("buna tekrar"));
+    assertEquals(VoiceCommandParser.Command.INSTANT_READ, VoiceCommandParser.parsePartial("bunu oku"));
+  }
+
+  /** The words of a call as part of a name: the drill, the contacts and the page are commands, a thing is asked about. */
+  @Test
+  public void whatIsOnlyNamedAfterACallIsNoCall() {
+    String[][] said = {
+        {"EMERGENCY_DRILL", "acil yardım tatbikatı yap", "acil yardım tatbikatı", "Acil yardım tatbikatını başlat.", "acil yardım tatbikat yap",
+            "acil durum tatbikatı yap", "imdat tatbikatı yapalım", "lütfen acil yardım tatbikatı yapar mısın", "tatbikat yap"},
+        {"EMERGENCY_CONTACTS", "acil yardım kişilerini göster", "acil yardım kişilerimi oku", "acil yardım kişilerini açar mısın",
+            "bana acil yardım kişilerimi söyle", "acil yardım kişisini sil", "acil kişiler"},
+        {"ADD_EMERGENCY_CONTACT", "acil yardım kişisi ekle", "acil yardım kişilerine ekle", "acil kişi ekle"},
+        {"EMERGENCY_PAGE", "acil yardım menüsünü aç", "acil yardım menüsü", "acil yardım sayfasını aç", "acil yardım ekranını göster", "acil yardım sayfasına git",
+            "acil yardım ayarlarını aç", "acil yardım ayarı", "acil yardım ayarları", "acil durum menüsünü aç"},
+        {"CONFIRM_SOS", "imdat freni yazısını oku", "imdat çekici yazısını oku", "imdat kolu yazısını okur musun", "acil yardım levhasını oku",
+            "acil yardım yazısını oku", "imdat yazısını oku", "acil yardım mesajını oku", "acil yardım çantası"}};
+    StringBuilder wrong = new StringBuilder();
+    for (String[] row : said)
+      for (int i = 1; i < row.length; i++) {
+        String got = VoiceCommandParser.parse(row[i]).name();
+        if (!got.equals(row[0])) wrong.append(row[i]).append(" → ").append(got).append(", not ").append(row[0]).append('\n');
+      }
+    assertEquals("", wrong.toString());
+  }
+
+  /** The same words with anything else beside them stay the call they were. */
+  @Test
+  public void aCallBesideANameStaysACall() {
+    is(VoiceCommandParser.Command.SOS_CAREGIVER, "acil yardım", "imdat", "acil yardım kişilerime haber ver", "acil yardım kişilerine mesaj gönder",
+        "acil yardım kişilerimi ara", "acil yardım kişileri çağır", "acil yardım kişilerimi", "acil yardım tatbikat değil", "acil yardım bu tatbikat değil düştüm", "acil yardım tatbikatı yapıyoruz ama düştüm",
+        "tatbikat yaparken düştüm yardım edin", "imdat kolu sıkıştı", "imdat kapısı açılmıyor", "imdat kapıyı aç", "imdat kapıyı açın", "imdat çıkışı göster",
+        "acil yardım mesajı gönder", "acil yardım menüsünü aç düştüm", "acil yardım göster", "acil yardım aç", "acil yardım oku", "acil yardım ekibi çağır",
+        "acil yardım kişilerini göster düştüm", "imdat freni yazısını oku yardım edin",
+        "bana acil yardım ayarla", "acil yardım ayarlayın", "acil yardım ayarla");
+    is(VoiceCommandParser.Command.STOP, "acil yardım istemiyorum");
+    // While the question is open the name of a page is no yes, and the drill does not hide it.
+    for (String said : new String[] {"acil yardım menüsünü aç", "acil yardım kişilerini göster", "acil yardım tatbikatı yap"})
+      assertEquals(said, SosQuestion.Next.AGAIN, new SosQuestion("göğsüm ağrıyor").hear(said));
+    for (String said : new String[] {"acil yardım", "acil yardım evet", "evet acil yardım gönder"})
+      assertEquals(said, SosQuestion.Next.START, new SosQuestion("göğsüm ağrıyor").hear(said));
+  }
+
+  private static void is(VoiceCommandParser.Command want, String... said) {
+    for (String s : said) assertEquals(s, want, VoiceCommandParser.parse(s));
   }
 }

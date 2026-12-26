@@ -45,19 +45,13 @@ public final class SpeechErrorHint {
         || error == SERVER_DISCONNECTED;
   }
 
-  /** CLIENT follows our own cancel() after an early partial match: never speak it. */
-  public static boolean isSilent(int error) {
-    return error == CLIENT;
-  }
-
   /**
    * Turkish sentence for an error. {@code firstTime} adds the download steps; later repeats stay
-   * short so the user is not lectured on every miss. Empty string means stay silent.
+   * short so the user is not lectured on every miss. CLIENT is spoken like any other: whether it
+   * belongs to this sentence is decided before ({@link VoiceTurn#clientError}).
    */
   public static String forError(int error, boolean firstTime) {
     switch (error) {
-      case CLIENT:
-        return "";
       case NO_MATCH:
       case SPEECH_TIMEOUT:
         return "Sesli komut anlaşılamadı. Tekrar deneyebilirsin.";

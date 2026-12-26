@@ -28,6 +28,9 @@ int main(){
  {++cases;ServoDrum d;CHECK(!d.moveTo(60,0)&&d.motion().fault()==rehber::mechanics::DrumFault::Range);}
  {++cases;ServoDrum d;CHECK(d.moveTo(45,0));uint32_t t=0;for(;t<200000;t+=20000)d.frame(t);d.stop(t);
   float a=d.motion().angleDeg();for(;d.motion().moving();t+=20000)d.frame(t);CHECK(d.motion().angleDeg()<45&&d.motion().angleDeg()>=a);}   // STOP ends short of the target
+ {++cases;for(uint32_t t0:{0u,0u-300000u,0u-400000u}){   // micros() starts over every 71.6 minutes: the same pulses
+  ServoDrum d;CHECK(d.moveTo(45,t0));unsigned pulses=0;for(uint32_t k=0;k<1500000;k+=20000)pulses+=d.frame(t0+k)!=0;
+  static unsigned want=0;if(!want)want=pulses;CHECK(pulses==want&&std::fabs(d.motion().angleDeg()-45)<.05f);}}
  {++cases;ServoMap m;m.sign=-1;m.centerUs=1480;ServoDrum d(m);CHECK(d.pulseForDeg(45)==980&&d.pulseForDeg(-45)==1980);   // reversed + trimmed
   m.usPerDeg=14;ServoDrum e(m);CHECK(e.pulseForDeg(-45)==2100&&e.pulseForDeg(45)==900);}                                   // clamped to the stops
  // ---- key ladder: +/-20 % resistors, +/-60 count ADC noise ----

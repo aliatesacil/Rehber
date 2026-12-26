@@ -140,10 +140,14 @@ public final class BanknoteRecognizer {
       return new HueSignature(copy, chromaticFraction, warmRelativeValue, meanLuma);
     }
 
-    /** Builds the signature from packed 0xRRGGBB samples (e.g. the centre of a camera frame). */
-    public static HueSignature fromRgb(int[] rgb) {
+    /**
+     * Builds the signature from packed 0xRRGGBB samples (e.g. the centre of a camera frame), after
+     * taking the light's own colour out with the note's paper as the reference.
+     */
+    public static HueSignature fromRgb(int[] camera) {
       float[] bins = new float[BINS];
-      if (rgb == null || rgb.length == 0) return new HueSignature(bins, 0f, Float.NaN, 0f);
+      if (camera == null || camera.length == 0) return new HueSignature(bins, 0f, Float.NaN, 0f);
+      int[] rgb = paperWhite(camera);
       float[] values = new float[rgb.length];
       int chromatic = 0;
       int warm = 0;
@@ -154,7 +158,7 @@ public final class BanknoteRecognizer {
         int r = (rgb[i] >> 16) & 0xFF, g = (rgb[i] >> 8) & 0xFF, b = rgb[i] & 0xFF;
         lumaSum += (77L * r + 150L * g + 29L * b) >> 8;
         toHsv(r, g, b, hsv);
-        values[i] = hsv[2];
+        values[i] = clipped(camera[i]) ? 0f : hsv[2];
         if (hsv[1] < 0.18f || hsv[2] < 0.16f) continue;
         chromatic++;
         int bin = Math.min(BINS - 1, (int) (hsv[0] / 10f));
@@ -165,12 +169,78 @@ public final class BanknoteRecognizer {
         }
       }
       if (chromatic > 0) for (int i = 0; i < BINS; i++) bins[i] /= chromatic;
-      float[] sorted = values.clone();
-      Arrays.sort(sorted);
-      float paper = sorted[Math.min(sorted.length - 1, (int) (sorted.length * 0.9f))];
+      // A reflection is brighter than the paper: measured against it an orange 50 looks brown (5).
+      int plain = 0;
+      for (int p : camera) if (!clipped(p)) plain++;
+      Arrays.sort(values);
+      float paper =
+          plain < rgb.length / 2 ? 1f : values[Math.min(rgb.length - 1, rgb.length - plain + (int) (plain * 0.9f))];
       float warmRel = warm == 0 || paper <= 0f ? Float.NaN : (warmSum / warm) / paper;
       return new HueSignature(
           bins, (float) chromatic / rgb.length, warmRel, (float) lumaSum / rgb.length);
+    }
+
+    /**
+     * The brightest twelfth of the samples is the note's paper, which is near white: what tint it
+     * has comes from the lamp. Under a warm bulb (2700 K) the tinted paper used to count as orange,
+     * so on synthetic frames nearly half of the notes looked like a 50; the gains are limited and
+     * a strongly coloured "paper" (no paper in view) changes nothing. Clipped reflections are left
+     * out: they are white under any lamp.
+     */
+    private static int[] paperWhite(int[] rgb) {
+      double[] gains = lampGains(rgb);
+      return gains == null ? rgb : relight(rgb, gains);
+    }
+
+    /** Red, green and blue gains that make the brightest twelfth neutral, or null (see above). */
+    static double[] lampGains(int[] rgb) {
+      int[] count = new int[256];
+      int usable = 0;
+      for (int p : rgb) {
+        if (clipped(p)) continue;
+        count[luma(p)]++;
+        usable++;
+      }
+      if (usable == 0) return null;
+      int cut = 255, seen = count[255];
+      while (cut > 0 && seen < Math.max(1, usable / 12)) seen += count[--cut];
+      double r = 0, g = 0, b = 0;
+      for (int p : rgb) {
+        if (clipped(p) || luma(p) < cut) continue;
+        r += (p >> 16) & 0xFF;
+        g += (p >> 8) & 0xFF;
+        b += p & 0xFF;
+      }
+      double max = Math.max(r, Math.max(g, b)), min = Math.min(r, Math.min(g, b));
+      if (max <= 0 || (max - min) / max > 0.45) return null;
+      double mean = (r + g + b) / 3;
+      return new double[] {
+        limit(mean / r, 0.80, 1.25), limit(mean / g, 0.90, 1.12), limit(mean / Math.max(1, b), 0.80, 1.50)
+      };
+    }
+
+    static int[] relight(int[] rgb, double[] gains) {
+      int[] out = new int[rgb.length];
+      for (int i = 0; i < rgb.length; i++) {
+        int p = rgb[i];
+        out[i] =
+            (int) Math.min(255, ((p >> 16) & 0xFF) * gains[0]) << 16
+                | (int) Math.min(255, ((p >> 8) & 0xFF) * gains[1]) << 8
+                | (int) Math.min(255, (p & 0xFF) * gains[2]);
+      }
+      return out;
+    }
+
+    private static int luma(int p) {
+      return (77 * ((p >> 16) & 0xFF) + 150 * ((p >> 8) & 0xFF) + 29 * (p & 0xFF)) >> 8;
+    }
+
+    private static boolean clipped(int p) {
+      return ((p >> 16) & 0xFF) >= 248 && ((p >> 8) & 0xFF) >= 248 && (p & 0xFF) >= 248;
+    }
+
+    private static double limit(double v, double lo, double hi) {
+      return Math.max(lo, Math.min(hi, v));
     }
 
     static void toHsv(int r, int g, int b, float[] out) {
@@ -203,6 +273,12 @@ public final class BanknoteRecognizer {
       return sum;
     }
   }
+
+  /**
+   * Centre share of the frame (each way) whose colour is taken. A third, not half: the fingers
+   * hold the note at its edges and skin has the hue of the 5 and the 50.
+   */
+  static final float WINDOW = 0.32f;
 
   // Colour cue thresholds.
   static final float MIN_CHROMATIC = 0.12f;

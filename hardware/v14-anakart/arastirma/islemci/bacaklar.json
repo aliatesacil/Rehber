@@ -1,0 +1,1758 @@
+{
+ "aciklama": "ESP32-S3-WROOM-1-N16R8 (ve N8R8) bacak tablosu. Tablo iki belgeden makineyle okundu, 38 GPIO satırı ve 20 darbe satırı karşılaştırıldı, fark yok (kod/bacak_oku.py). WPU/WPD = 45 kΩ iç direnç, IE = giriş açık.",
+ "kaynaklar": {
+  "W": "ESP32-S3-WROOM-1/1U veri sayfası v1.8 — https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf (tablo 3-1 s.11-12, şekil 10-1 s.42, şekil 11-1 s.45)",
+  "S": "ESP32-S3 veri sayfası v2.2 — https://documentation.espressif.com/esp32-s3_datasheet_en.pdf (tablo 2-1 s.16-18, tablo 2-2 s.18-19)",
+  "H": "ESP Hardware Design Guidelines, ESP32-S3, v1.9 (27 Kasım 2026) — https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf (basılı sayfa numarası verilir; PDF sayfası = basılı + 3)"
+ },
+ "ped_ekseni": "mm; başlangıç modülün merkezi, x sağa, y aşağı, anten yukarıda, üstten bakış. KiCad kütüphanesindeki ESP32-S3-WROOM-1.kicad_mod ile fark 0,0 mm.",
+ "modul_olculeri_mm": {
+  "WROOM_1": {
+   "en": 18.0,
+   "boy": 25.5,
+   "yukseklik": 3.1,
+   "tolerans": "en ve boy ±0,2; yükseklik ±0,15",
+   "anten_seridi": [
+    18.0,
+    6.0
+   ],
+   "ekran": [
+    15.8,
+    17.6
+   ],
+   "modul_karti_kalinligi": 0.8,
+   "anten_tasinca_kartta_kalan_boy": 19.5,
+   "anten_besleme_noktasi": "üstten bakışta sağ (40 numaralı bacak tarafı)"
+  },
+  "WROOM_1U": {
+   "en": 18.0,
+   "boy": 19.2,
+   "yukseklik": 3.2,
+   "konnektor": "U.FL / MHF I uyumlu; merkezi sağ kenardan 3,0 mm, üst kenardan 2,46 mm; yüksekliği 1,25 mm"
+  }
+ },
+ "bacaklar": [
+  {
+   "no": 1,
+   "ad": "GND",
+   "gpio": null,
+   "islev": [
+    "GND"
+   ],
+   "durum": "toprak",
+   "not": "",
+   "ped_mm": {
+    "x": -8.75,
+    "y": -5.26,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 2,
+   "ad": "3V3",
+   "gpio": null,
+   "islev": [
+    "Besleme"
+   ],
+   "durum": "besleme",
+   "not": "22 µF + 0,1 µF hemen yanında; modül için en az 0,5 A verebilen 3,3 V",
+   "ped_mm": {
+    "x": -8.75,
+    "y": -3.99,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 3,
+   "ad": "EN",
+   "gpio": null,
+   "islev": [
+    "CHIP_PU (EN): yuksek = acik, dusuk = kapali; bosta birakilmaz"
+   ],
+   "durum": "açma-kapama",
+   "not": "10 kΩ + 1 µF; pilli ya da yavaş beslemede ayrıca yaklaşık 3,0 V gerilim gözetim entegresi",
+   "ped_mm": {
+    "x": -8.75,
+    "y": -2.72,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 4,
+   "ad": "IO4",
+   "gpio": 4,
+   "islev": [
+    "RTC_GPIO4",
+    "GPIO4",
+    "TOUCH4",
+    "ADC1_CH3"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH3",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "pil ölçümü için uygun; ADC açılış kuralına bak (Y3)",
+   "ped_mm": {
+    "x": -8.75,
+    "y": -1.45,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 5,
+   "ad": "IO5",
+   "gpio": 5,
+   "islev": [
+    "RTC_GPIO5",
+    "GPIO5",
+    "TOUCH5",
+    "ADC1_CH4"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH4",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "kısıt yok",
+   "ped_mm": {
+    "x": -8.75,
+    "y": -0.18,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 6,
+   "ad": "IO6",
+   "gpio": 6,
+   "islev": [
+    "RTC_GPIO6",
+    "GPIO6",
+    "TOUCH6",
+    "ADC1_CH5"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH5",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "kısıt yok",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 1.09,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 7,
+   "ad": "IO7",
+   "gpio": 7,
+   "islev": [
+    "RTC_GPIO7",
+    "GPIO7",
+    "TOUCH7",
+    "ADC1_CH6"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH6",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "kısıt yok",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 2.36,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 8,
+   "ad": "IO15",
+   "gpio": 15,
+   "islev": [
+    "RTC_GPIO15",
+    "GPIO15",
+    "U0RTS",
+    "ADC2_CH4",
+    "XTAL_32K_P"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH4",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D0",
+   "not": "32,768 kHz kristal bacağı; kamera kullanınca kristal takılamaz",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 3.63,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 9,
+   "ad": "IO16",
+   "gpio": 16,
+   "islev": [
+    "RTC_GPIO16",
+    "GPIO16",
+    "U0CTS",
+    "ADC2_CH5",
+    "XTAL_32K_N"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH5",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D3",
+   "not": "32,768 kHz kristal bacağı; kamera kullanınca kristal takılamaz",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 4.9,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 10,
+   "ad": "IO17",
+   "gpio": 17,
+   "islev": [
+    "RTC_GPIO17",
+    "GPIO17",
+    "U1TXD",
+    "ADC2_CH6"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH6",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 10,
+   "durum": "dolu",
+   "is": "KAM_D1",
+   "not": "",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 6.17,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 11,
+   "ad": "IO18",
+   "gpio": 18,
+   "islev": [
+    "RTC_GPIO18",
+    "GPIO18",
+    "U1RXD",
+    "ADC2_CH7",
+    "CLK_OUT3"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs + YÜKSEK 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH7",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 10,
+   "durum": "dolu",
+   "is": "KAM_D2",
+   "not": "açılışta kısa YÜKSEK darbe verir",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 7.44,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 12,
+   "ad": "IO8",
+   "gpio": 8,
+   "islev": [
+    "RTC_GPIO8",
+    "GPIO8",
+    "TOUCH8",
+    "ADC1_CH7",
+    "SUBSPICS1"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH7",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "kısıt yok",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 8.71,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 13,
+   "ad": "IO19",
+   "gpio": 19,
+   "islev": [
+    "RTC_GPIO19",
+    "GPIO19",
+    "U1RTS",
+    "ADC2_CH8",
+    "CLK_OUT2",
+    "USB_D-"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "düşük 60 µs + iki kez YÜKSEK 60 µs (toplam 3,2 ms)",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH8",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 40,
+   "durum": "dolu",
+   "is": "USB_D-",
+   "not": "USB; başka işe verme",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 9.98,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 14,
+   "ad": "IO20",
+   "gpio": 20,
+   "islev": [
+    "RTC_GPIO20",
+    "GPIO20",
+    "U1CTS",
+    "ADC2_CH9",
+    "CLK_OUT1",
+    "USB_D+"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "USB_PU",
+   "acilistan_sonra": "USB_PU",
+   "acilis_darbesi": "aşağı çekme 60 µs + iki kez YÜKSEK 60 µs (toplam 2 ms)",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH9",
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 40,
+   "durum": "dolu",
+   "is": "USB_D+",
+   "not": "USB; başka işe verme",
+   "ped_mm": {
+    "x": -8.75,
+    "y": 11.25,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 15,
+   "ad": "IO3",
+   "gpio": 3,
+   "islev": [
+    "RTC_GPIO3",
+    "GPIO3",
+    "TOUCH3",
+    "ADC1_CH2"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "IE",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": "JTAG kaynağı; yalnız EFUSE_STRAP_JTAG_SEL = 1 ise okunur (varsayılan 0)",
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH2",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "açılışta çekmesi yok; özel eFuse yazılmadıkça serbest",
+   "ped_mm": {
+    "x": -6.985,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 16,
+   "ad": "IO46",
+   "gpio": 46,
+   "islev": [
+    "GPIO46"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "WPD, IE",
+   "acilistan_sonra": "WPD, IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": "indirme kipi için 0 olmalı; ROM yazılarının ayarında da kullanılır",
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "açılışta 45 kΩ ile aşağı çekili; dış yukarı çekme koyma, indirme kipi bozulur",
+   "ped_mm": {
+    "x": -5.715,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 17,
+   "ad": "IO9",
+   "gpio": 9,
+   "islev": [
+    "RTC_GPIO9",
+    "GPIO9",
+    "TOUCH9",
+    "ADC1_CH8",
+    "FSPIHD",
+    "SUBSPIHD"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH8",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "kısıt yok",
+   "ped_mm": {
+    "x": -4.445,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 18,
+   "ad": "IO10",
+   "gpio": 10,
+   "islev": [
+    "RTC_GPIO10",
+    "GPIO10",
+    "TOUCH10",
+    "ADC1_CH9",
+    "FSPICS0",
+    "FSPIIO4",
+    "SUBSPICS0"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH9",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_XCLK",
+   "not": "",
+   "ped_mm": {
+    "x": -3.175,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 19,
+   "ad": "IO11",
+   "gpio": 11,
+   "islev": [
+    "RTC_GPIO11",
+    "GPIO11",
+    "TOUCH11",
+    "ADC2_CH0",
+    "FSPID",
+    "FSPIIO5",
+    "SUBSPID"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH0",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D6",
+   "not": "",
+   "ped_mm": {
+    "x": -1.905,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 20,
+   "ad": "IO12",
+   "gpio": 12,
+   "islev": [
+    "RTC_GPIO12",
+    "GPIO12",
+    "TOUCH12",
+    "ADC2_CH1",
+    "FSPICLK",
+    "FSPIIO6",
+    "SUBSPICLK"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH1",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D5",
+   "not": "",
+   "ped_mm": {
+    "x": -0.635,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 21,
+   "ad": "IO13",
+   "gpio": 13,
+   "islev": [
+    "RTC_GPIO13",
+    "GPIO13",
+    "TOUCH13",
+    "ADC2_CH2",
+    "FSPIQ",
+    "FSPIIO7",
+    "SUBSPIQ"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH2",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_PCLK",
+   "not": "",
+   "ped_mm": {
+    "x": 0.635,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 22,
+   "ad": "IO14",
+   "gpio": 14,
+   "islev": [
+    "RTC_GPIO14",
+    "GPIO14",
+    "TOUCH14",
+    "ADC2_CH3",
+    "FSPIWP",
+    "FSPIDQS",
+    "SUBSPIWP"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC2_CH3",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D4",
+   "not": "",
+   "ped_mm": {
+    "x": 1.905,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 23,
+   "ad": "IO21",
+   "gpio": 21,
+   "islev": [
+    "RTC_GPIO21",
+    "GPIO21"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "boşta (çekme yok, giriş kapalı)",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "darbe listesinde yok ve RTC bacağı: yükselteç izni için en uygunu; dış aşağı çekme koy",
+   "ped_mm": {
+    "x": 3.175,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 24,
+   "ad": "IO47",
+   "gpio": 47,
+   "islev": [
+    "SPICLK_P_DIFF",
+    "GPIO47",
+    "SUBSPICLK_P_DIFF"
+   ],
+   "guc_alani": "VDD_SPI/VDD3P3_CPU",
+   "acilis_aninda": "IE",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_HREF",
+   "not": "N16R8/N8R8'de 3,3 V; yalnız N16R16VA'da 1,8 V",
+   "ped_mm": {
+    "x": 4.445,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 25,
+   "ad": "IO48",
+   "gpio": 48,
+   "islev": [
+    "SPICLK_N_DIFF",
+    "GPIO48",
+    "SUBSPICLK_N_DIFF"
+   ],
+   "guc_alani": "VDD_SPI/VDD3P3_CPU",
+   "acilis_aninda": "IE",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_D7",
+   "not": "N16R8/N8R8'de 3,3 V; yalnız N16R16VA'da 1,8 V",
+   "ped_mm": {
+    "x": 5.715,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 26,
+   "ad": "IO45",
+   "gpio": 45,
+   "islev": [
+    "GPIO45"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "WPD, IE",
+   "acilistan_sonra": "WPD, IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": "VDD_SPI gerilimi; PSRAM'li modülde eFuse ile sabit, bacağın düzeyi etkisiz",
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "açılışta 45 kΩ ile aşağı çekili; PSRAM'li modülde çıkış olarak serbest",
+   "ped_mm": {
+    "x": 6.985,
+    "y": 12.5,
+    "en": 0.9,
+    "boy": 1.5
+   }
+  },
+  {
+   "no": 27,
+   "ad": "IO0",
+   "gpio": 0,
+   "islev": [
+    "RTC_GPIO0",
+    "GPIO0"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "WPU, IE",
+   "acilistan_sonra": "WPU, IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": "açılış kipi: 1 = flaştan aç; 0 (ve GPIO46 = 0) = indirme kipi",
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "açılışta yüksek kalmalı; dış 10 kΩ yukarı; büyük kondansatör yok; kullanıcı tuşu bağlanmaz (basılıyken açılırsa indirme kipi)",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 11.25,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 28,
+   "ad": "IO35",
+   "gpio": 35,
+   "islev": [
+    "SPIIO6",
+    "GPIO35",
+    "FSPID",
+    "SUBSPID"
+   ],
+   "guc_alani": "VDD_SPI/VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "YASAK",
+   "not": "N16R8/N8R8'de sekizli PSRAM'e bağlı; boşta bırak",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 9.98,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 29,
+   "ad": "IO36",
+   "gpio": 36,
+   "islev": [
+    "SPIIO7",
+    "GPIO36",
+    "FSPICLK",
+    "SUBSPICLK"
+   ],
+   "guc_alani": "VDD_SPI/VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "YASAK",
+   "not": "N16R8/N8R8'de sekizli PSRAM'e bağlı; boşta bırak",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 8.71,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 30,
+   "ad": "IO37",
+   "gpio": 37,
+   "islev": [
+    "SPIDQS",
+    "GPIO37",
+    "FSPIQ",
+    "SUBSPIQ"
+   ],
+   "guc_alani": "VDD_SPI/VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "YASAK",
+   "not": "N16R8/N8R8'de sekizli PSRAM'e bağlı; boşta bırak",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 7.44,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 31,
+   "ad": "IO38",
+   "gpio": 38,
+   "islev": [
+    "GPIO38",
+    "FSPIWP",
+    "SUBSPIWP"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_VSYNC",
+   "not": "her sürümde 3,3 V; USB-OTG indirme kipinde DÜŞÜK sürülür",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 6.17,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 32,
+   "ad": "IO39",
+   "gpio": 39,
+   "islev": [
+    "MTCK",
+    "GPIO39",
+    "CLK_OUT3",
+    "SUBSPICS1"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE (EFUSE_DIS_PAD_JTAG = 0 ise WPU de var)",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_SCL",
+   "not": "USB-OTG indirme kipinde DÜŞÜK sürülür",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 4.9,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 33,
+   "ad": "IO40",
+   "gpio": 40,
+   "islev": [
+    "MTDO",
+    "GPIO40",
+    "CLK_OUT2"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "KAM_SDA",
+   "not": "USB-OTG indirme kipinde YÜKSEK sürülür",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 3.63,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 34,
+   "ad": "IO41",
+   "gpio": 41,
+   "islev": [
+    "MTDI",
+    "GPIO41",
+    "CLK_OUT1"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "MIK_PDM_DATA",
+   "not": "JTAG varsayılan olarak USB'den; bacak serbest",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 2.36,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 35,
+   "ad": "IO42",
+   "gpio": 42,
+   "islev": [
+    "MTMS",
+    "GPIO42"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "dolu",
+   "is": "MIK_PDM_CLK",
+   "not": "JTAG varsayılan olarak USB'den; bacak serbest",
+   "ped_mm": {
+    "x": 8.75,
+    "y": 1.09,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 36,
+   "ad": "RXD0",
+   "gpio": 44,
+   "islev": [
+    "U0RXD",
+    "GPIO44",
+    "CLK_OUT2"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "WPU, IE",
+   "acilistan_sonra": "WPU, IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "açılışta 45 kΩ ile yukarı çekili: izin/kapı hattı olarak kullanma",
+   "ped_mm": {
+    "x": 8.75,
+    "y": -0.18,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 37,
+   "ad": "TXD0",
+   "gpio": 43,
+   "islev": [
+    "U0TXD",
+    "GPIO43",
+    "CLK_OUT1"
+   ],
+   "guc_alani": "VDD3P3_CPU",
+   "acilis_aninda": "WPU, IE",
+   "acilistan_sonra": "WPU, IE",
+   "acilis_darbesi": "listede yok",
+   "strapping": null,
+   "rtc": false,
+   "derin_uykudan_uyandirir": false,
+   "adc": null,
+   "dokunmatik": false,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş-dikkat",
+   "not": "ROM açılış yazıları buradan çıkar; modülün içinde 499 Ω seri direnç var",
+   "ped_mm": {
+    "x": 8.75,
+    "y": -1.45,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 38,
+   "ad": "IO2",
+   "gpio": 2,
+   "islev": [
+    "RTC_GPIO2",
+    "GPIO2",
+    "TOUCH2",
+    "ADC1_CH1"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "IE",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH1",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "tuş için uygun; derin uyku için dış yukarı çekme",
+   "ped_mm": {
+    "x": 8.75,
+    "y": -2.72,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 39,
+   "ad": "IO1",
+   "gpio": 1,
+   "islev": [
+    "RTC_GPIO1",
+    "GPIO1",
+    "TOUCH1",
+    "ADC1_CH0"
+   ],
+   "guc_alani": "VDD3P3_RTC",
+   "acilis_aninda": "IE",
+   "acilistan_sonra": "IE",
+   "acilis_darbesi": "düşük 60 µs",
+   "strapping": null,
+   "rtc": true,
+   "derin_uykudan_uyandirir": true,
+   "adc": "ADC1_CH0",
+   "dokunmatik": true,
+   "varsayilan_surus_mA": 20,
+   "durum": "boş",
+   "not": "tuş için uygun; derin uyku için dış yukarı çekme",
+   "ped_mm": {
+    "x": 8.75,
+    "y": -3.99,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 40,
+   "ad": "GND",
+   "gpio": null,
+   "islev": [
+    "GND"
+   ],
+   "durum": "toprak",
+   "not": "",
+   "ped_mm": {
+    "x": 8.75,
+    "y": -5.26,
+    "en": 1.5,
+    "boy": 0.9
+   }
+  },
+  {
+   "no": 41,
+   "ad": "EPAD",
+   "gpio": null,
+   "islev": [
+    "GND"
+   ],
+   "durum": "toprak",
+   "not": "lehim zorunlu değil, ısıyı iyileştirir; fazla pasta modülü kaldırır",
+   "ped_mm": {
+    "x": -1.5,
+    "y": 2.46,
+    "en": 3.7,
+    "boy": 3.7,
+    "ek": "9 kare 0,9 x 0,9 mm, ara 0,5 mm; aralarda 12 geçiş"
+   }
+  }
+ ],
+ "istenen_baglantilar": [
+  {
+   "is": "KAM_XCLK",
+   "gpio": 10,
+   "modul_bacagi": 18,
+   "kamera_soketi_ucu": 13,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_SDA",
+   "gpio": 40,
+   "modul_bacagi": 33,
+   "kamera_soketi_ucu": 3,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_SCL",
+   "gpio": 39,
+   "modul_bacagi": 32,
+   "kamera_soketi_ucu": 5,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D7",
+   "gpio": 48,
+   "modul_bacagi": 25,
+   "kamera_soketi_ucu": 12,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D6",
+   "gpio": 11,
+   "modul_bacagi": 19,
+   "kamera_soketi_ucu": 14,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D5",
+   "gpio": 12,
+   "modul_bacagi": 20,
+   "kamera_soketi_ucu": 16,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D4",
+   "gpio": 14,
+   "modul_bacagi": 22,
+   "kamera_soketi_ucu": 18,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D3",
+   "gpio": 16,
+   "modul_bacagi": 9,
+   "kamera_soketi_ucu": 20,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D2",
+   "gpio": 18,
+   "modul_bacagi": 11,
+   "kamera_soketi_ucu": 22,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D1",
+   "gpio": 17,
+   "modul_bacagi": 10,
+   "kamera_soketi_ucu": 21,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_D0",
+   "gpio": 15,
+   "modul_bacagi": 8,
+   "kamera_soketi_ucu": 19,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_VSYNC",
+   "gpio": 38,
+   "modul_bacagi": 31,
+   "kamera_soketi_ucu": 7,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_HREF",
+   "gpio": 47,
+   "modul_bacagi": 24,
+   "kamera_soketi_ucu": 9,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "KAM_PCLK",
+   "gpio": 13,
+   "modul_bacagi": 21,
+   "kamera_soketi_ucu": 17,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "MIK_PDM_CLK",
+   "gpio": 42,
+   "modul_bacagi": 35,
+   "kamera_soketi_ucu": null,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "MIK_PDM_DATA",
+   "gpio": 41,
+   "modul_bacagi": 34,
+   "kamera_soketi_ucu": null,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "USB_D-",
+   "gpio": 19,
+   "modul_bacagi": 13,
+   "kamera_soketi_ucu": null,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  },
+  {
+   "is": "USB_D+",
+   "gpio": 20,
+   "modul_bacagi": 14,
+   "kamera_soketi_ucu": null,
+   "modulden_cikiyor": true,
+   "modul_icinde_baska_ise_ayrilmis": false
+  }
+ ],
+ "serbest_gpio": {
+  "sayi": 15,
+  "kisitsiz": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   21
+  ],
+  "dikkatle": [
+   0,
+   3,
+   43,
+   44,
+   45,
+   46
+  ],
+  "rtc_derin_uykudan_uyandiran": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   21
+  ],
+  "adc1": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "tek_tek": [
+   {
+    "gpio": 0,
+    "modul_bacagi": 27,
+    "rtc": true,
+    "adc": null,
+    "acilis_aninda": "WPU, IE",
+    "acilis_darbesi": "listede yok",
+    "strapping": "açılış kipi: 1 = flaştan aç; 0 (ve GPIO46 = 0) = indirme kipi",
+    "not": "açılışta yüksek kalmalı; dış 10 kΩ yukarı; büyük kondansatör yok; kullanıcı tuşu bağlanmaz (basılıyken açılırsa indirme kipi)"
+   },
+   {
+    "gpio": 1,
+    "modul_bacagi": 39,
+    "rtc": true,
+    "adc": "ADC1_CH0",
+    "acilis_aninda": "IE",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "tuş için uygun; derin uyku için dış yukarı çekme"
+   },
+   {
+    "gpio": 2,
+    "modul_bacagi": 38,
+    "rtc": true,
+    "adc": "ADC1_CH1",
+    "acilis_aninda": "IE",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "tuş için uygun; derin uyku için dış yukarı çekme"
+   },
+   {
+    "gpio": 3,
+    "modul_bacagi": 15,
+    "rtc": true,
+    "adc": "ADC1_CH2",
+    "acilis_aninda": "IE",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": "JTAG kaynağı; yalnız EFUSE_STRAP_JTAG_SEL = 1 ise okunur (varsayılan 0)",
+    "not": "açılışta çekmesi yok; özel eFuse yazılmadıkça serbest"
+   },
+   {
+    "gpio": 4,
+    "modul_bacagi": 4,
+    "rtc": true,
+    "adc": "ADC1_CH3",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "pil ölçümü için uygun; ADC açılış kuralına bak (Y3)"
+   },
+   {
+    "gpio": 5,
+    "modul_bacagi": 5,
+    "rtc": true,
+    "adc": "ADC1_CH4",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "kısıt yok"
+   },
+   {
+    "gpio": 6,
+    "modul_bacagi": 6,
+    "rtc": true,
+    "adc": "ADC1_CH5",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "kısıt yok"
+   },
+   {
+    "gpio": 7,
+    "modul_bacagi": 7,
+    "rtc": true,
+    "adc": "ADC1_CH6",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "kısıt yok"
+   },
+   {
+    "gpio": 8,
+    "modul_bacagi": 12,
+    "rtc": true,
+    "adc": "ADC1_CH7",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "kısıt yok"
+   },
+   {
+    "gpio": 9,
+    "modul_bacagi": 17,
+    "rtc": true,
+    "adc": "ADC1_CH8",
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "düşük 60 µs",
+    "strapping": null,
+    "not": "kısıt yok"
+   },
+   {
+    "gpio": 21,
+    "modul_bacagi": 23,
+    "rtc": true,
+    "adc": null,
+    "acilis_aninda": "boşta (çekme yok, giriş kapalı)",
+    "acilis_darbesi": "listede yok",
+    "strapping": null,
+    "not": "darbe listesinde yok ve RTC bacağı: yükselteç izni için en uygunu; dış aşağı çekme koy"
+   },
+   {
+    "gpio": 43,
+    "modul_bacagi": 37,
+    "rtc": false,
+    "adc": null,
+    "acilis_aninda": "WPU, IE",
+    "acilis_darbesi": "listede yok",
+    "strapping": null,
+    "not": "ROM açılış yazıları buradan çıkar; modülün içinde 499 Ω seri direnç var"
+   },
+   {
+    "gpio": 44,
+    "modul_bacagi": 36,
+    "rtc": false,
+    "adc": null,
+    "acilis_aninda": "WPU, IE",
+    "acilis_darbesi": "listede yok",
+    "strapping": null,
+    "not": "açılışta 45 kΩ ile yukarı çekili: izin/kapı hattı olarak kullanma"
+   },
+   {
+    "gpio": 45,
+    "modul_bacagi": 26,
+    "rtc": false,
+    "adc": null,
+    "acilis_aninda": "WPD, IE",
+    "acilis_darbesi": "listede yok",
+    "strapping": "VDD_SPI gerilimi; PSRAM'li modülde eFuse ile sabit, bacağın düzeyi etkisiz",
+    "not": "açılışta 45 kΩ ile aşağı çekili; PSRAM'li modülde çıkış olarak serbest"
+   },
+   {
+    "gpio": 46,
+    "modul_bacagi": 16,
+    "rtc": false,
+    "adc": null,
+    "acilis_aninda": "WPD, IE",
+    "acilis_darbesi": "listede yok",
+    "strapping": "indirme kipi için 0 olmalı; ROM yazılarının ayarında da kullanılır",
+    "not": "açılışta 45 kΩ ile aşağı çekili; dış yukarı çekme koyma, indirme kipi bozulur"
+   }
+  ]
+ },
+ "olasi_dagilim_onerisi": {
+  "uyari": "ÖNERİ. Çizilmedi, denenmedi. 15 boş bacağın hepsini kullanır, yedek kalmaz.",
+  "dagilim": {
+   "1": "tuş 1",
+   "2": "tuş 2",
+   "3": "kamera besleme anahtarı",
+   "4": "pil ölçümü (ADC1_CH3)",
+   "5": "I2C SDA",
+   "6": "I2C SCL",
+   "7": "titreşim izni",
+   "8": "istasyon/şarj var",
+   "9": "ivme kesmesi ya da ışık",
+   "21": "yükselteç izni (SD_MODE)",
+   "45": "I2S BCLK",
+   "46": "I2S LRCLK",
+   "0": "I2S DIN + deneme pedi",
+   "43": "yalnız deneme pedi (UART0 TX)",
+   "44": "yalnız deneme pedi (UART0 RX)"
+  }
+ },
+ "kamera_sirasi": {
+  "aciklama": "Varsayım: soket modülün alt kenarının altında, aynı yüzde. Çapraz = birbirini kesmek zorunda kalan hat çifti (hesap, çizim değil).",
+  "verilen_harita_capraz_24_uc_solda": 17,
+  "verilen_harita_capraz_1_uc_solda": 74,
+  "yeniden_sirali_harita_24_uc_solda": {
+   "KAM_D2": 15,
+   "KAM_D1": 16,
+   "KAM_D3": 17,
+   "KAM_D0": 18,
+   "KAM_D4": 10,
+   "KAM_PCLK": 11,
+   "KAM_D5": 12,
+   "KAM_D6": 13,
+   "KAM_XCLK": 14,
+   "KAM_D7": 47,
+   "KAM_HREF": 48,
+   "KAM_VSYNC": 38,
+   "KAM_SCL": 39,
+   "KAM_SDA": 40
+  },
+  "yeniden_sirali_capraz": 0,
+  "dayanak": "S veri sayfası s.40: çevre birimi giriş işareti her GPIO'dan alınabilir. Aynı 14 GPIO kullanılır, yalnız yazılımdaki sabitler değişir."
+ },
+ "kamera_soketi_24_uc": {
+  "kaynak": "ESP32-S3-EYE-MB v2.2 şeması s.4 ve Waveshare ESP32-S3-CAM-OVxxxx Rev1.1 şeması; modül çizimiyle ayrıca karşılaştırılmalı",
+  "uclar": {
+   "1": "boş (bazı modüllerde STROBE)",
+   "2": "AGND",
+   "3": "SDA → GPIO40",
+   "4": "AVDD 2,8 V",
+   "5": "SCL → GPIO39",
+   "6": "RESET (düşük etkin)",
+   "7": "VSYNC → GPIO38",
+   "8": "PWDN (yüksek etkin)",
+   "9": "HREF → GPIO47",
+   "10": "DVDD 1,5 V",
+   "11": "DOVDD 2,8 V",
+   "12": "Y9 → D7 GPIO48",
+   "13": "XCLK → GPIO10",
+   "14": "Y8 → D6 GPIO11",
+   "15": "DGND",
+   "16": "Y7 → D5 GPIO12",
+   "17": "PCLK → GPIO13",
+   "18": "Y6 → D4 GPIO14",
+   "19": "Y2 → D0 GPIO15",
+   "20": "Y5 → D3 GPIO16",
+   "21": "Y3 → D1 GPIO17",
+   "22": "Y4 → D2 GPIO18",
+   "23": "boş ya da odak beslemesi: Seeed AF modülünde AF-GND, Waveshare şemasında AF_VDD",
+   "24": "boş ya da odak beslemesi: Seeed AF modülünde AFVDD 2,8 V, Waveshare şemasında AF_GND"
+  }
+ },
+ "sayilar": {
+  "besleme_V": {
+   "en_az": 3.0,
+   "anma": 3.3,
+   "en_cok": 3.6,
+   "mutlak_sinir": 3.6
+  },
+  "modul_beslemesi_en_az_A": 0.5,
+  "tepe_akim_mA": {
+   "wifi_11b_1Mbps_20.5dBm": 355,
+   "wifi_11g_54Mbps": 297,
+   "wifi_11n_HT20": 286,
+   "wifi_11n_HT40": 285,
+   "wifi_alma": [
+    95,
+    97
+   ],
+   "ble_20dBm": 344,
+   "ble_9dBm": 202,
+   "ble_0dBm": 187,
+   "ble_alma": 93
+  },
+  "uyku_uA": {
+   "hafif_uyku": 240,
+   "8MB_sekizli_PSRAM_eki": 140,
+   "derin_uyku_RTC_bellek": 7,
+   "derin_uyku_RTC_bellek_ve_cevre": 8,
+   "EN_dusuk": 1
+  },
+  "EN": {
+   "R_ohm": 10000,
+   "C_F": 1e-06,
+   "yuksek_esik": "0,75 x VDD",
+   "dusuk_esik": "0,25 x VDD",
+   "tSTBL_us": 50,
+   "tRST_us": 50,
+   "gozetim_esigi_V": 3.0
+  },
+  "strapping_bekleme_ms": 3,
+  "GPIO_VIH_en_az_V": 2.475,
+  "GPIO_VIL_en_cok_V": 0.825,
+  "ic_cekme_ohm": 45000,
+  "iz_genisligi_mm": {
+   "ana_3V3": 0.635,
+   "VDD3P3": 0.508,
+   "diger_besleme": 0.254
+  },
+  "katman_degisiminde_gecis_en_az": 2,
+  "USB": {
+   "fark_empedansi_ohm": 90,
+   "tolerans": "±%10",
+   "seri_direnc_ohm": [
+    22,
+    33
+   ],
+   "toprak_kondansatoru": "yer ayır, takma"
+  },
+  "ADC_acilis_kurali": {
+   "sure_ms": 5,
+   "izin": "≤1,4 V ya da >2,0 V",
+   "onerilen_bolme_orani_en_az": 3.1
+  },
+  "anten_mm": {
+   "serit_boyu": 6,
+   "besleme_karsi_yani_bosluk_en_az": 15,
+   "besleme_yani_kart_kenarina_en_cok": 2,
+   "anten_ucu_tasma_en_cok": 1,
+   "kutu_icinde_her_yone_onerilen": 15
+  },
+  "kamera_PCLK_ust_sinir_MHz": 40
+ },
+ "yasaklar": [
+  {
+   "id": "Y1",
+   "kural": "GPIO35, 36, 37 (modül 28, 29, 30) boş kalır",
+   "neden": "sekizli PSRAM'e bağlı",
+   "kaynak": "W s.12 dipnot b"
+  },
+  {
+   "id": "Y2",
+   "kural": "GPIO26-34 kullanılamaz",
+   "neden": "modülden dışarı çıkmıyor",
+   "kaynak": "W tablo 3-1 s.11-12"
+  },
+  {
+   "id": "Y3",
+   "kural": "ADC olarak okunan bacakta, EN 0,75 x VDD'ye çıktıktan sonraki ilk 5 ms gerilim ≤1,4 V ya da >2,0 V olur",
+   "neden": "çipin açılışı bozulabilir; 100k/100k pil bölücüsü 1,5-2,1 V verir, 2,8-4,0 V pilde yasak aralığa düşer",
+   "kaynak": "H s.18 (1.3.11), s.9"
+  },
+  {
+   "id": "Y4",
+   "kural": "GPIO0 açılışta düşük olmaz; büyük kondansatör ve kullanıcı tuşu bağlanmaz",
+   "neden": "çip indirme kipine girer",
+   "kaynak": "H s.15"
+  },
+  {
+   "id": "Y5",
+   "kural": "GPIO46'ya dış yukarı çekme konmaz",
+   "neden": "indirme kipi GPIO0 = 0 ve GPIO46 = 0 ister",
+   "kaynak": "W s.14 tablo 4-3"
+  },
+  {
+   "id": "Y6",
+   "kural": "Yükselteç, motor ya da anahtar izni GPIO43/44'e bağlanmaz",
+   "neden": "açılışta 45 kΩ ile yukarı çekili; 43'ten ROM yazısı çıkar",
+   "kaynak": "S tablo 2-1 s.17; W s.15"
+  },
+  {
+   "id": "Y7",
+   "kural": "GPIO18, 19, 20 ile kapı ya da izin sürülmez",
+   "neden": "açılışta YÜKSEK darbe",
+   "kaynak": "S tablo 2-2 s.19"
+  },
+  {
+   "id": "Y8",
+   "kural": "Kamera beslemesi kapalıyken kamera bacaklarına yüksek sürülmez; SCCB yukarı çekmeleri kameranın kendi 2,8 V'una gider",
+   "neden": "giriş sınırı DOVDD + 1 V; besleme 0 iken 1,0 V",
+   "kaynak": "OV5640 v2.03 tablo 8-1 s.8-1; OV3660 v1.3 tablo 8-1"
+  },
+  {
+   "id": "Y9",
+   "kural": "Kamera RESET ucuna 3,3 V itme-çekme çıkış bağlanmaz",
+   "neden": "iç yukarı çekme üzerinden DOVDD'ye kaçak",
+   "kaynak": "OV5640 Hardware Application Notes R1.0 s.6"
+  },
+  {
+   "id": "Y10",
+   "kural": "Anten şeridinin (18 x 6 mm) altında ve yanında hiçbir katmanda bakır, iz, geçiş, parça olmaz; yakınında metal olmaz (pil ve vida da metaldir)",
+   "neden": "antenin ışıması bozulur",
+   "kaynak": "H s.28-31; ESP-FAQ Hardware Design"
+  },
+  {
+   "id": "Y11",
+   "kural": "Kutu ultrasonik kaynakla kapatılmaz, kart ultrasonik yıkanmaz",
+   "neden": "modülün kristali ve MEMS mikrofon zarar görür",
+   "kaynak": "W s.48; MSM261D3526H1CPM v1.2 s.11"
+  },
+  {
+   "id": "Y12",
+   "kural": "3V3 bacağı 3,0-3,6 V arasında kalır",
+   "neden": "3,6 V aynı zamanda mutlak sınır",
+   "kaynak": "W tablo 6-1, 6-2 s.27"
+  },
+  {
+   "id": "Y13",
+   "kural": "Yazılım USB'yi kapatmaz ve GPIO19/20'yi başka işe vermez",
+   "neden": "USB'den kendiliğinden yükleme kesilir; kutu kapalıyken GPIO0'a ulaşılamaz",
+   "kaynak": "H s.36"
+  },
+  {
+   "id": "Y14",
+   "kural": "Kapalı kutuda çipin dokunmatik tuşlarına güvenilmez",
+   "neden": "üretici CS denemesinden geçmediğini yazıyor",
+   "kaynak": "W s.26; H s.19"
+  }
+ ]
+}

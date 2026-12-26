@@ -1,0 +1,122 @@
+{
+ "durum": "TASARIM TASLAĞI; kart yok, denenmedi",
+ "islemci": "ESP32-S3FH4R2 (QFN56, paket içi 4 MB flash ve 2 MB dört hatlı PSRAM)",
+ "temel": "hardware/v10/research/v63-optimal-build/optimal-build.json bacak haritası",
+ "v63_ten_farklar": [
+  "KEY_READ GPIO0 yerine GPIO15: READ basılıyken sıfırlanan bileklik yükleme kipinde kalmasın.",
+  "I2C_SCL GPIO15 yerine GPIO11; I2S_DOUT GPIO11 yerine GPIO0 (hattın ucunda yalnız yükseltecin girişi var).",
+  "Tambur sürücüsü (TMC_*) ve ERM_PWM çıktı: v84 kamerası sabit, titreşim DRV2605L ile I2C üzerinden.",
+  "Eklenenler: I2S_DIN (14), CHARGE_ALLOW (18), PPG_EN (21), LED_PWM (45), AMP_SD (46), LOG_TXD (43)."
+ ],
+ "kurallar": {
+  "yok": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "paket_ici_bellek": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "acilis_yuksek": [
+   0
+  ],
+  "acilis_dusuk": [
+   45,
+   46
+  ],
+  "acilis_serbest": [
+   3
+  ],
+  "usb": [
+   19,
+   20
+  ],
+  "rtc_uyandirma": [
+   0,
+   21
+  ],
+  "uyandiranlar": [
+   "KEY_READ",
+   "KEY_STOP",
+   "IRQ_SHARED"
+  ],
+  "kaynak": "hardware/v10/research/v63-optimal-build/README.md ve hardware/v10/electrical/mcu-design.json"
+ },
+ "i2c": {
+  "ana_hat": {
+   "hatlar": [
+    "I2C_SCL",
+    "I2C_SDA"
+   ],
+   "adresler": {
+    "BQ25628": "0x6A",
+    "LIS2DW12": "0x19",
+    "TMAG5273": "0x35",
+    "DRV2605L": "0x5A",
+    "MAX30101 (yalnız nabız adası takılırsa)": "0x57"
+   }
+  },
+  "kamera_hatti": {
+   "hatlar": [
+    "CAM_SCL",
+    "CAM_SDA"
+   ],
+   "adresler": {
+    "OV3660": "0x3C"
+   }
+  }
+ },
+ "kamera_fpc": {
+  "yon": "karttan_uzaga",
+  "kanit": "hardware/v12-hissedilmez/kamera-fpc.svg",
+  "aciklama": "yon: FPC'nin açık temaslarının J4'te baktığı taraf (karta ya da karttan_uzaga); scripts/hardware/v84_camera_flex.py v84 geometrisinden hesaplar, elle yazılmaz. kanit: çizimin depodaki yolu. Temas yüzü ve bacak sırası bizim sipariş şartımızdır, satıcı onayı değildir: satıcı çizimi bu çizimle karşılaştırılmadan sipariş verilmez.",
+  "onerilen_modul_sirasi": {"1": "NC", "2": "AGND", "3": "SDA", "4": "AVDD", "5": "DVDD", "6": "VSYNC", "7": "HREF", "8": "D7", "9": "D6", "10": "D5", "11": "PCLK", "12": "XCLK", "13": "NC", "14": "D4", "15": "D3", "16": "D2", "17": "D1", "18": "D0", "19": "PWDN", "20": "DVDD", "21": "DOVDD", "22": "SCL", "23": "DGND", "24": "RESET"}
+ },
+ "bacaklar": [
+  {"gpio": 0, "qfn56": 5, "rev_a": "I2S_DOUT", "rev_b": "I2S_DOUT", "yon": "çıkış", "acilis": "yüksek olmalı", "not": "Hoparlör verisi. Açılış bacağı: düşük kalırsa yükleme kipi. 10 kΩ yukarı çekili; ucu TP5 pedinde. Buraya yalnız yüksek empedanslı giriş bağlanır. Tuş ve I2C bağlanmaz: basılı tuş ya da hattı düşük tutan bir köle, sıfırlanan bilekliği yükleme kipinde bırakır; kullanıcı bunu göremez."},
+  {"gpio": 1, "qfn56": 6, "rev_a": null, "rev_b": "NRF_TXD", "yon": "çıkış", "acilis": "serbest", "not": "Rev B için ayrıldı."},
+  {"gpio": 2, "qfn56": 7, "rev_a": "KEY_STOP", "rev_b": "KEY_STOP", "yon": "giriş", "acilis": "serbest", "not": "Derin uykudan uyandırır; basılı = düşük. Tuşa D2 diyotuyla bağlı: aynı tuş şarj yongasının QON bacağını da çeker (9,0–14,5 s basış = donanım sıfırlaması)."},
+  {"gpio": 3, "qfn56": 8, "rev_a": null, "rev_b": "NRF_CTS", "yon": "giriş", "acilis": "JTAG kaynağı seçimi; boşta kalabilir", "not": "Rev B için ayrıldı."},
+  {"gpio": 4, "qfn56": 9, "rev_a": "CAM_D6", "rev_b": "CAM_D6", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 5, "qfn56": 10, "rev_a": null, "rev_b": "NRF_RXD", "yon": "giriş", "acilis": "serbest", "not": "Rev B için ayrıldı."},
+  {"gpio": 6, "qfn56": 11, "rev_a": null, "rev_b": "NRF_RESET", "yon": "çıkış (açık savak)", "acilis": "serbest", "not": "Rev B için ayrıldı."},
+  {"gpio": 7, "qfn56": 12, "rev_a": "CAM_HREF", "rev_b": "CAM_HREF", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 8, "qfn56": 13, "rev_a": null, "rev_b": "NRF_RTS", "yon": "çıkış", "acilis": "serbest", "not": "Rev B için ayrıldı."},
+  {"gpio": 9, "qfn56": 14, "rev_a": null, "rev_b": "NRF_EN", "yon": "çıkış", "acilis": "serbest", "not": "Rev B için ayrıldı."},
+  {"gpio": 10, "qfn56": 15, "rev_a": "CAM_PWR_EN", "rev_b": "CAM_PWR_EN", "yon": "çıkış", "acilis": "serbest", "not": "2,8 V'u açar; 1,5 V gecikmeyle arkadan gelir. Kapalıyken kameraya giden bütün çıkışlar düşük ya da yüksek empedans olmalı."},
+  {"gpio": 11, "qfn56": 16, "rev_a": "I2C_SCL", "rev_b": "I2C_SCL", "yon": "çıkış (açık savak)", "acilis": "serbest", "not": "4,7 kΩ yukarı çekili. Köleler saati düşük tutabilir; bu yüzden açılış bacağında değildir."},
+  {"gpio": 12, "qfn56": 17, "rev_a": "I2S_LRCK", "rev_b": "I2S_LRCK", "yon": "çıkış", "acilis": "serbest", "not": "Hoparlör ve mikrofonlar ortak saat."},
+  {"gpio": 13, "qfn56": 18, "rev_a": "I2S_BCLK", "rev_b": "I2S_BCLK", "yon": "çıkış", "acilis": "serbest", "not": "Hoparlör ve mikrofonlar ortak saat."},
+  {"gpio": 14, "qfn56": 19, "rev_a": "I2S_DIN", "rev_b": "I2S_DIN", "yon": "giriş", "acilis": "serbest", "not": "İki mikrofon aynı hatta: MK1 sol, MK2 sağ. 100 kΩ aşağı çekili. PDM mikrofon seçilirse PDM verisi."},
+  {"gpio": 15, "qfn56": 21, "rev_a": "KEY_READ", "rev_b": "KEY_READ", "yon": "giriş", "acilis": "serbest", "not": "Derin uykudan uyandırır; basılı = düşük."},
+  {"gpio": 16, "qfn56": 22, "rev_a": "I2C_SDA", "rev_b": "I2C_SDA", "yon": "iki yönlü (açık savak)", "acilis": "serbest", "not": ""},
+  {"gpio": 17, "qfn56": 23, "rev_a": "IRQ_SHARED", "rev_b": "IRQ_SHARED", "yon": "giriş", "acilis": "serbest", "not": "Ortak açık savak kesme: BQ25628, LIS2DW12, TMAG5273 (nabız adası takılırsa MAX30101). Derin uykudan uyandırır."},
+  {"gpio": 18, "qfn56": 24, "rev_a": "CHARGE_ALLOW", "rev_b": "CHARGE_ALLOW", "yon": "çıkış", "acilis": "serbest", "not": "Şarj izni. Düşük ya da yüzer = şarj kapalı."},
+  {"gpio": 19, "qfn56": 25, "rev_a": "USB_DM", "rev_b": "USB_DM", "yon": "iki yönlü", "acilis": "USB", "not": "Servis pedi TP1."},
+  {"gpio": 20, "qfn56": 26, "rev_a": "USB_DP", "rev_b": "USB_DP", "yon": "iki yönlü", "acilis": "USB", "not": "Servis pedi TP2."},
+  {"gpio": 21, "qfn56": 27, "rev_a": "PPG_EN", "rev_b": "PPG_EN", "yon": "çıkış", "acilis": "serbest", "not": "Nabız adası beslemesi; ada yoksa yalnız aşağı çekme direnci."},
+  {"gpio": 33, "qfn56": 38, "rev_a": "CAM_VSYNC", "rev_b": "CAM_VSYNC", "yon": "giriş", "acilis": "serbest", "not": "Paket içi PSRAM dört hatlı olduğu için GPIO33–37 boş."},
+  {"gpio": 34, "qfn56": 39, "rev_a": "CAM_XCLK", "rev_b": "CAM_XCLK", "yon": "çıkış", "acilis": "serbest", "not": ""},
+  {"gpio": 35, "qfn56": 40, "rev_a": "CAM_SDA", "rev_b": "CAM_SDA", "yon": "iki yönlü (açık savak)", "acilis": "serbest", "not": "Kamera ayrı I2C hattında."},
+  {"gpio": 36, "qfn56": 41, "rev_a": "CAM_PWDN", "rev_b": "CAM_PWDN", "yon": "çıkış", "acilis": "serbest", "not": ""},
+  {"gpio": 37, "qfn56": 42, "rev_a": "CAM_PCLK", "rev_b": "CAM_PCLK", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 38, "qfn56": 43, "rev_a": "CAM_D7", "rev_b": "CAM_D7", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 39, "qfn56": 44, "rev_a": "CAM_D5", "rev_b": "CAM_D5", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 40, "qfn56": 45, "rev_a": "CAM_D1", "rev_b": "CAM_D1", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 41, "qfn56": 47, "rev_a": "CAM_D3", "rev_b": "CAM_D3", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 42, "qfn56": 48, "rev_a": "CAM_D2", "rev_b": "CAM_D2", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 43, "qfn56": 49, "rev_a": "LOG_TXD", "rev_b": "LOG_TXD", "yon": "çıkış", "acilis": "açılışta ROM günlüğü basar", "not": "Yalnız servis pedi TP4 (499 Ω seri). PDM mikrofon seçilirse mikrofon saati buraya gelir (tek boş bacak)."},
+  {"gpio": 44, "qfn56": 50, "rev_a": "CAM_SCL", "rev_b": "CAM_SCL", "yon": "çıkış (açık savak)", "acilis": "serbest", "not": ""},
+  {"gpio": 45, "qfn56": 51, "rev_a": "LED_PWM", "rev_b": "LED_PWM", "yon": "çıkış", "acilis": "düşük olmalı", "not": "Açılış bacağı: VDD_SPI gerilimini seçer. Aşağı çekili; LED kapalı başlar."},
+  {"gpio": 46, "qfn56": 52, "rev_a": "AMP_SD", "rev_b": "AMP_SD", "yon": "çıkış", "acilis": "düşük olmalı", "not": "Açılış bacağı. Aşağı çekili; hoparlör sessiz başlar."},
+  {"gpio": 47, "qfn56": 37, "rev_a": "CAM_D4", "rev_b": "CAM_D4", "yon": "giriş", "acilis": "serbest", "not": ""},
+  {"gpio": 48, "qfn56": 36, "rev_a": "CAM_D0", "rev_b": "CAM_D0", "yon": "giriş", "acilis": "serbest", "not": ""}
+ ]
+}

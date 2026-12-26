@@ -41,6 +41,7 @@ Bu deneyler yalnız izin belgesi ve imzalı form alındıktan sonra yapılır ([
 | Göz bandı hijyeni | D/D | Tek kullanımlık bant ya da her katılımcıdan sonra dezenfekte edilen bant kullanılır. Gözünde enfeksiyon ya da rahatsızlık olan katılımcıya bant takılmaz. |
 | Cilt teması ve ısı | D/O | Cihaz, **Deney B'de 30 dakikalık çalışmada yüzey sıcaklığı ≤ 40 °C** ölçülmeden kimsenin bileğine takılmaz. Deneme sırasında ekip üyesi yüzeyi ⟦DOLDUR: termometre⟧ ile her 10 dakikada kontrol eder. Katılımcı ısınma söylerse cihaz hemen çıkarılır. |
 | Alerji ve tahriş | D/O | Bilinen alerji, açık yara ve bilekte his kaybı önceden sorulur; varsa o katılımcı bilekli bölümlere alınmaz. Gövde yüzeyi zımparalanır, boya ya da kaplama sürülmez. Cilde değen metal parça varsa kapatılır. Cilt takmadan önce ve çıkardıktan sonra kontrol edilir. 10 dakikada geçmeyen kızarıklık olursa katılımcının denemesi durdurulur. |
+| Mıknatıs ve kalp pili | D/Y | Hoparlörde mıknatıs var; mıknatıslı şarj ucu ve istasyon kullanılırsa onlarda da. Takmadan önce "Kalp piliniz ya da vücudunuzda başka bir elektronik cihaz var mı?" diye sorulur. Varsa o kişiye cihaz takılmaz, cihaz ve istasyon ondan en az 15 cm uzakta tutulur (FDA önerisi). Cevap yazılmaz. |
 | Hijyen (aynı cihazı birçok kişi takar) | O/D | Kayış ve gövde her katılımcıdan sonra alkollü mendille silinir. Kumaş kayış varsa her katılımcıya ayrı kayış ya da temizlenebilir kayış kullanılır. |
 | Yorgunluk ve cihaz ağırlığı | O/D | 1. prototip yaklaşık 120 g'dır (tahmin). Koşullar arasında cihaz çıkarılır ve mola verilir. Katılımcı istediği an ara verebilir. |
 | Yüksek ses | D/D | Hoparlör ses düzeyi deneme öncesi ayarlanır. Cihaz kulağa yakın tutulmaz. |
@@ -59,10 +60,13 @@ Bu deneyler yalnız izin belgesi ve imzalı form alındıktan sonra yapılır ([
 | Risk | Önlem |
 |---|---|
 | Li-Po pil ve sergi kuralı | 2026 final sergisinde "yanıcı ve patlayıcı" malzemeler, projeyle ilgili olsa bile sergi alanına getirilemiyordu [F26 md.20]. Lityum pil adıyla anılmıyor ama bu kapsama girebilir. **Bölge Koordinatörlüğüne önceden yazılı soruyoruz** (5. bölüm). Yanıt gelene kadar varsayımımız: pil sergiye yalnız izin verilirse ve yanmaz torbada gelir; **sergide şarj yapılmaz.** |
+| Belgesiz cihazın sergilenmesi | Cihaza etiket iliştirilir, yanına aynı metinle büyük puntolu kart konur: **"Deneme prototipidir; yalnız sunum, tanıtım ve uygulamalı anlatım içindir. İlgili yönetmeliklere uygun hâle getirilinceye kadar piyasaya arz edilmeyecek, piyasada bulundurulmayacak, hizmete sunulmayacaktır."** Etiket cihaza sığmazsa kayışa bağlanır ve cihazdan ayrılmaz. (Telsiz Ekipmanları Yönetmeliği m. 11/2; Tıbbi Cihaz Yönetmeliği m. 21/3.) |
+| Telsizin başka cihazları etkilemesi | Telsiz yalnız gösterim sırasında açılır. Modülün anteni ve gücü değiştirilmez. Yakındaki bir cihazda (ör. işitme cihazı, ses düzeni) parazit görülürse hemen kapatılır; kablolu yedek demo kullanılır. (Aynı yönetmelik m. 11/2 bu önlemi ister.) |
+| Mıknatıs ve kalp pili (ziyaretçi) | Cihazı takmak isteyene önce sorulur; kalp pili olan ziyaretçiye takılmaz, 15 cm uzakta tutulur. |
 | Pilsiz yedek demo | Cihaz pilsiz, USB kablosuyla beslenecek şekilde hazırlanır. Prizden beslemek için USB adaptör ve uzatma kablosu getirilir. Standa priz olup olmadığı belgelerde yazmıyor; soruda bunu da soruyoruz. Güç bankası da lityum hücre içerir; ancak izin verilirse kullanılır. |
 | Kabloya takılma | Kablolar masa altından geçirilir ve bantlanır. Yürüme yoluna kablo uzanmaz. |
 | Ziyaretçinin cihazı takması | Cihaz her denemeden sonra alkollü mendille silinir. Ziyaretçiye göz bandı takılmaz, ziyaretçi yürütülmez. Yüzey sıcaklığı gün içinde kontrol edilir. |
-| Kamera ve gizlilik | Demo sırasında cihaz yalnız masadaki ürünlere tutulur, ziyaretçilerin yüzüne doğrultulmaz. Görüntü saklanmaz. Bulut okuma yolu kapalıdır. |
+| Kamera ve gizlilik | Demo sırasında cihaz yalnız masadaki ürünlere tutulur, ziyaretçilerin yüzüne doğrultulmaz. Görüntü saklanmaz ve ekibin bilgisayarından dışarı çıkmaz. |
 | İlaç kutuları | Yalnız boş kutular sergilenir. |
 | Sıcak aletler | Havya, 3B yazıcı ve şarj cihazı sergiye getirilmez. |
 

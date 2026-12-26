@@ -1,0 +1,295 @@
+REHBER SAATİNİN ÖZELLİKLERİ
+===========================
+Tarih: 26 Aralık 2026
+Anlatılan saat: v13, hazır modüllü saat ve şarj istasyonu (yarışmaya sunulacak saat)
+
+
+ÖNCE BUNU OKUYUN
+----------------
+Saat henüz yapılmadı. Kasası çizildi ama basılmadı; parçalar alınmadı, hiçbir şey suya girmedi.
+Aşağıdaki boyut, ağırlık, pil süresi ve fiyat hesap ya da tahmindir.
+Saatin yazılımı yazıldı ve bilgisayarda sınandı, ama bu saatin kartında hiç çalıştırılmadı.
+Görme engelli bir kullanıcıyla deneme yapılmadı.
+
+Özelliklerin yanındaki işaretler:
+  [YAZILDI]   Yazılımı var, bilgisayarda sınandı. Saatte denenmedi.
+  [KAPALI]    Yazılımı var, ama kapalı gelir. İstenirse açılır.
+  [TASARIM]   Çizildi ya da hesaplandı. Yapılmadı.
+  [EKSİK]     Henüz yok.
+
+
+1. SAAT NE İŞE YARAR
+--------------------
+Görme engelli kişi için bileğe takılan bir okuma ve sesli yardım saatidir.
+- Önündeki yazının fotoğrafını çeker, yazıyı Türkçe seslendirir.
+- Soruları dinler ve sesle cevap verir.
+- Sessiz ortamda titreşimle bilgi verir.
+- Günlük kullanımda telefon gerekmez. Telefon ilk kurulumda ve yeni Wi-Fi eklerken gerekir.
+- Okuma ve konuşma, evdeki kendi bilgisayarınızda çalışan yapay zekâ ile yapılır.
+  Bu bilgisayar (sunucu) açık değilse saat okuyamaz ve soru cevaplayamaz.
+
+
+2. BOYUT VE AĞIRLIK  [TASARIM]
+------------------------------
+Gövde                : 59,4 x 40,0 x 14,1 mm (çizim; kayış kulaklarıyla eni 49 mm)
+Kamera çıkıntısında  : 19,8 mm kalınlık (kamera kapağıyla)
+Ağırlık              : yaklaşık 45-50 g, kayışsız (tahmin)
+Gövde malzemesi      : reçine baskı
+Kayış                : 22 mm, esnek, cırtlı, tek elle takılır (henüz seçilmedi)
+
+
+3. İÇİNDEKİ PARÇALAR  [TASARIM]
+-------------------------------
+İşlemci kartı        : Seeed XIAO ESP32-S3 Sense
+Kamera               : kartın kendi kamerası (OV3660 ya da OV5640, gelen karta göre), sabit odaklı
+Mikrofon             : kartın üstünde
+Kablosuz bağlantı    : Wi-Fi (2,4 GHz) ve Bluetooth
+Pil                  : 450 mAh, 3,7 V LiPo, koruma devreli
+Hareket algılayıcı   : MPU6050 (düşme ve kol hareketi)
+Hoparlör             : 24 x 15 mm, 1 W, 8 ohm
+Ses yükselteci       : PAM8403 (yerine MAX98357 de olabilir)
+Titreşim motoru      : 10 x 3 mm
+Okuma ışığı          : 3 mm beyaz LED (az ışıkta)
+Tuşlar               : 2 adet (OKU ve DUR)
+Şarj ucu             : 3 uçlu manyetik konnektör, 17 x 4 x 4 mm
+Sıfırlama anahtarı   : 14 mm, dışarıdan mıknatısla çalışır
+
+Bu saatte OLMAYANLAR : GPS, nabız ölçer, ekran, 4G/SIM kart, engel (mesafe) algılayıcısı.
+
+
+4. TUŞLAR VE KULLANIM  [YAZILDI]
+--------------------------------
+OKU tuşu yuvarlak ve çukur, DUR tuşu çubuk biçiminde ve kabarık olacak. Aralarında 10,7 mm var.
+
+OKU'ya kısa bas            : önündeki yazıyı okur
+OKU'ya iki kez bas         : son cevabı tekrarlar
+OKU'yu basılı tut, konuş   : soru sorar ya da komut verirsin (en çok 15 saniye)
+OKU'ya üç kez bas          : saati titreşimle söyler (bunu açan profillerde)
+DUR'a kısa bas             : her şeyi durdurur
+DUR'u uzun bas             : ses düzeyini değiştirir (3 düzey)
+OKU + DUR, 3 saniye        : acil yardım çağrısı
+Alarm çalarken             : DUR kapatır, OKU 5 dakika erteler
+Açılışta DUR basılı        : kurulum kipi 5 dakika açılır
+
+- Tuşları unutursan "tuşlar nasıl kullanılır" de; saat anlatır.
+
+Tek kolla kullanım  [KAPALI]
+- Öbür elde baston varken bileği iki kez hızlıca çevirmek yeter.
+- Kol aşağıdaysa saat dinler. Kol yukarıda ve elin sırtı yazıya dönükse okur.
+  Saat konuşuyorsa susar.
+- Yapay kol hareketleriyle ölçüldü: istenen hareketin %98,7'si doğru anlaşıldı.
+- Boşuna okuma 10 saatte 1,4-1,8 kez oldu. Sınırımız 1'di, geçemedi.
+- Gerçek bilekte denenmeden açılmayacak.
+- Kol hareketi acil yardımı başlatamaz ve iptal edemez.
+
+
+5. OKUMA ÖZELLİKLERİ  [YAZILDI]
+-------------------------------
+Yazı okuma            : kutu, etiket, kâğıt gibi yerlerdeki basılı Türkçe yazılar
+İlaç ve ürün bilgisi  : son kullanma tarihi, doz, fiyat, alerjen
+Tarih uyarısı         : tarihi geçmişse ya da 30 günden az kaldıysa önce bunu söyler
+İki okuyuculu denetim : doz, tarih ve fiyatı iki ayrı okuyucu aynı görmezse kesin söylemez
+Kadraj yardımı        : "biraz sağa çevir", "yaklaştır" gibi yönlendirir
+Görüntü denetimi      : karanlık, bulanık, parlak ya da parmakla kapalı kareyi haber verir
+Karekod ve barkod     : ilaç karekodu, ürün barkodu, bağlantı, ödeme karekodu
+Sahte karekod uyarısı : ödeme karekodu bozuk ya da değiştirilmişse uyarır; saat ödeme yapmaz
+İlaç ve ürün adı      : barkoddan söyler (bilgisayara ürün listesi yüklenirse)
+Lokanta menüsü        : bölümleri sayar, istenen bölümü okur, "en ucuz tatlı ne" sorusunu cevaplar
+Para                  : "bu kaç lira"
+Renk                  : "bu ne renk"
+Işık                  : "ışık açık mı"; "ışığı bul" deyince sesle ışığın yerini aratır
+Çevreyi anlatma       : "önümde ne var"
+Canlı bakış           : kamera açık kalır, önünde değişeni söyler (en çok 10 dakika)
+Düğme bulma           : cihaz panelinde parmağı istenen düğmeye yönlendirir
+Özet ve tekrar        : son okunanı özetler, tekrarlar ya da yavaş okur
+
+Ölçülenler (bilgisayarda, yapay görüntülerle; gerçek ürün ve saat kamerasıyla değil):
+- Yanlış doz, tarih ya da fiyatın sese ulaşması: 67.500 denemede 10
+- Doğru değerin söylenmesi: %98,4
+- Kesik yazıda doğru yön söyleme: %96,2. Yazı tam kadrajdayken boşuna uyarı: 600'de 0
+- Menü: 173 satırın 168'i doğru, 5'inde "emin değilim", yanlış fiyat 0
+
+
+6. SESLİ YARDIMCI  [YAZILDI]
+----------------------------
+- Türkçe konuşmayı anlar, Türkçe konuşur. Konuşma hızı ve ses düzeyi değişir.
+- "Bunun fiyatı ne?", "ya bu?", "tekrar bak", "geri al" gibi devam sözlerini anlar.
+- Genel bilgi sorularını evdeki yapay zekâ ile cevaplar; yanılabilir.
+- Saat, tarih ve pil durumunu söyler.
+- İki komutu birlikte alır: "Sesi aç ve oku".
+- Yanlış anladığını düşünürse "... mı demek istedin?" diye sorar.
+- Kullanıcıya göre dört profili var: çocuk, standart, yaşlı, uzman.
+
+Hatırlatıcı  : en çok 4 tane, en çok 24 saat sonrası. Wi-Fi olmadan da çalar.
+               Saat yeniden başlarsa silinir.
+Çalar saat   : en çok 6 alarm, tek seferlik ya da haftanın günlerine göre.
+               Wi-Fi olmadan da çalar, saat yeniden başlasa da silinmez.
+               Saati öğrenmesi için açıldıktan sonra bir kez Wi-Fi'ye bağlanması gerekir.
+Hafıza       : "bunu hatırla: ..." denince saklar (en çok 200 bilgi), "kızımın adını unut" gibi
+               bir sözle o bilgiyi siler.
+               Kart, IBAN, kimlik numarası ve parola saklamaz.
+Kalıcı istek : "her zaman kısa söyle" gibi en çok 5 istek
+
+İsteğe bağlı olanlar  [KAPALI]
+- "Rehber" diye seslenince tuşsuz dinleme
+- E-posta okuma ve gönderme, takvim, kişiler, hava durumu, günün özeti
+- Sesle alışveriş: siparişi hazırlar, sesli "evet" olmadan vermez.
+  Kart numarası ve şifre girmez. 1.000 TL'den pahalı siparişi, ilacı, tütünü ve alkolü reddeder.
+  Gerçek mağazada sipariş verilerek denenmedi.
+- Vikipedi'de arama (yalnız arama sözcükleri dışarı gider)
+- Evdeki bilgisayarı sesle kullanma (her adımda onay ister)
+E-posta gönderme, silme ve takvim değiştirme her zaman sesli "evet" ister.
+
+
+7. ACİL YARDIM VE UYARILAR  [YAZILDI]
+-------------------------------------
+Bu saat acil durum cihazı DEĞİLDİR. 112'yi arayamaz.
+
+Acil yardım çağrısı
+- İki tuş 3 saniye basılı tutulunca hemen gönderilir.
+- "İmdat" ya da "acil yardım" denince 5 saniye geri sayar; DUR iptal eder.
+- En çok 3 yakına mesaj gider. Wi-Fi, açık sunucu ve kurulmuş bir mesaj yolu gerekir.
+- Saatte GPS yok. Konum ancak isteğe bağlı Wi-Fi konum hizmeti kurulursa eklenir.
+
+Düşme algılama
+- Düşme algılanınca 30 saniye bekler. DUR'a basılmazsa yakınlara haber verir.
+- Eşikler başlangıç değeridir, gerçek bilekte ayarlanmadı.
+
+Çevre seslerini tanıma ("alarm dinle" denince açılır)
+- 13 ses: duman alarmı, siren, korna, cam kırılması, kapı zili, kapı tıklatma, öksürük,
+  bebek ağlaması, köpek, kedi, akan su, bip sesi, çaydanlık.
+- Ses kaydedilmez ve gönderilmez; tanıma saatin içinde yapılır.
+- 10 ses türünden 400 hazır kaydın 272'sini tanıdı. Bu kayıtlar geliştirirken de kullanıldı;
+  saatin mikrofonuyla denenmedi. Sesleri kaçırabilir ya da karıştırabilir.
+
+Kırık cam arama
+- Kol yere doğru gezdirilir, en çok 3 fotoğraf çekilir, parçanın yönü söylenir.
+- Saydam parçaları kaçırabilir. Saat hiçbir zaman "yer temiz" demez. Doğruluğu ölçülmedi.
+
+Yolda kırmızı ışık
+- "Yola çıkıyorum" denir, elin sırtı karşıya çevrilir; kırmızı ışığı söyler.
+- Yeşil ışığı sorulmadan söylemez. Susması "geç" demek değildir.
+- Çizilmiş 12 kırmızı ışığın 11'ini gördü. Gerçek sokakta denenmedi.
+- Bastonun yerine geçmez. Aniden çıkan engel için yeterince hızlı değildir.
+
+
+8. TİTREŞİM VE SESSİZ KULLANIM  [YAZILDI]
+-----------------------------------------
+- Sessiz kipte saat konuşmaz, bilgiyi titreşimle verir.
+- Titreşimle saat: uzun vuruş 5 saat, kısa vuruş 1 saat. Sonra dakika gelir:
+  uzun 15 dakika, kısa 5 dakika. Örnek: 2:40 = kısa kısa, ara, uzun uzun kısa kısa.
+- Titreşimle yön: yönü saat kadranı gibi verir (12 ön, 3 sağ, 6 arka, 9 sol).
+- Düşme, acil yardım, cam kırılması gibi uyarıların kendi titreşimi vardır.
+- Titreşimler birbirine karışmayacak biçimde seçildi (hesapla; kullanıcıyla denenmedi).
+
+
+9. BAĞLANTI VE KURULUM  [YAZILDI]
+---------------------------------
+Kurulum        : telefondan bir kez, sunucu bilgisi karekodla. Saat bağlantıyı dener, sonucu söyler.
+Wi-Fi          : en çok 3 ağ saklar, sıradakine kendisi geçer. Yalnız 2,4 GHz.
+Evde           : ev Wi-Fi'si yeter.
+Okul ve işte   : oranın Wi-Fi'si. Tarayıcıdan giriş isteyen ağlar olmaz.
+Sokakta        : cepte taşınan bir 4G modem gerekir.
+Ağ yokken      : durum, titreşimle saat, hatırlatıcı ve alarm çalışır.
+                 Okuma, sesli yardımcı ve acil mesaj gönderme çalışmaz.
+Güncelleme     : "saati güncelle" denir, saat istasyondayken Wi-Fi'den kurulur.
+                 İmzasız yazılım kurulmaz; yenisi çalışmazsa eskisine döner.
+
+Telefon uygulaması (Android) isteğe bağlı başka işler de yapar: telefonun kamerasıyla yazı, renk,
+para ve karekod okuma, asistana soru sorma, hesap ve hafıza yönetimi, eşyalara ad verme.
+
+
+10. PİL  [TASARIM]
+------------------
+Hepsi hesaptır, hiçbir akım bu saatte ölçülmedi. Günde 30 okuma, bugünkü yazılım:
+Bilek hep duruyor (saat uyur)           : beklenen 33 saat, kötü durumda 16 saat
+Bilek günde 8 saat (kötü 14) kıpırdıyor : beklenen 20 saat, kötü durumda 4,9 saat
+Ses dinleme hep açık                    : beklenen 5,5 saat, kötü durumda 2,7 saat
+Canlı bakış kesintisiz                  : beklenen 2,5 saat, kötü durumda 1,3 saat
+Şarj süresi (boş pil)                   : yaklaşık 4-5 saat
+- Saat uyurken de düşme algılama, alarm ve tuşlar çalışır. Tam uyku kipi yazılımda yok.
+- Bir şarj tipik günde bir tam günü çıkarmaz. Gece şarj yasak olduğu için saat her gün, uyanıkken
+  ve yanında biri varken yaklaşık 4 saat koldan çıkar; o sürede düşme algılama yoktur.
+- Şarj yalnız gündüz ve biri yanındayken yapılır. Pilin ısısını ölçüp şarjı kesen parça ve
+  ısınma deneyi tamamlanmadan saat gece istasyonda bırakılmaz.
+- Şarj odası en çok 25 °C olur; istasyon yanmaz bir yüzeye (ör. seramik karo) konur.
+- Kamera son kareden 15 saniye sonra kapanır. Saat 30 saniye kullanılmaz ve bilek durursa
+  Wi-Fi de kapanır; düşme algılama, alarm, hatırlatıcı ve tuşlar çalışmayı sürdürür.
+- Sonraki bilek hareketi Wi-Fi'yi açmaz. Tuş, acil yardım, çarpma, alarm, hatırlatıcı ve
+  istasyon açar.
+- Pil %10'a inince saat haber verir; kamera ve sesli yardımcı kapanır. Acil yardım, düşme
+  algılama ve titreşimle saat açık kalır.
+- Canlı bakış pili hızlı bitirir.
+
+
+11. ŞARJ İSTASYONU  [TASARIM]
+-----------------------------
+- Manyetik. Saat, 64 mm yüksekteki kılavuza yaslanıp bırakılır.
+- Taban 62 x 84 mm, ağırlık yaklaşık 307 g.
+- Saat sesle haber verir: "Şarj başladı", "Şarj teması zayıf", "Şarjdan çıktı".
+  Pilin tam dolduğunu bilemez.
+- Saat takılırsa köşesi istasyonun yanındaki yuvarlak çukura değdirilir ve sıfırlanır.
+- Kablosuz (Qi) şarj yok; saate sığmıyor.
+
+
+12. SU DAYANIMI  [TASARIM]
+--------------------------
+Hedef IPX7: 1 metre suda 30 dakika. Yağmur, el yıkama ve kazara suya düşme için.
+(IP67'nin 6'sı toz içindir ve ayrı bir deney ister; planda yok.)
+Deney yapılmadı. Deney geçilmeden saate "su geçirmez" ya da "IPX7" DENMEZ.
+Hedefte olmayanlar: duş, basınçlı su, yüzme, deniz, sıcak ya da sabunlu su.
+
+- USB girişi gövdenin içindedir, dışarıda delik yoktur.
+- Kapak silikonla yapıştırılır. Pil değişimi için silikonun kesilmesi gerekir.
+- Tuşların üstünde silikon zar, hoparlör ve mikrofonda su geçirmez film vardır.
+
+
+13. GİZLİLİK  [YAZILDI]
+-----------------------
+- Fotoğraf ve ses yalnız kendi sunucunuza gider, orada saklanmaz.
+- Yapay zekânın tamamı kendi bilgisayarınızda çalışır; bulut yapay zekâsı kullanılmaz.
+- Fotoğraftaki konum ve cihaz bilgisi, yapay zekâya verilmeden önce silinir.
+- Saat kişileri tanımaz, adlarını söylemez.
+- Kamera kapağı [TASARIM]: elle kaydırılır; açık mı kapalı mı dokunarak anlaşılır.
+  Saat kapağın durumunu bilmez: kapalıyken okuma istenirse kare karanlık çıkar.
+
+
+14. FİYAT (tek saat ve şarj istasyonu)
+--------------------------------------
+Beklenen                       : 10.051 TL
+En pahalı hesap                : 14.968 TL
+Sokak için 4G modem de alınırsa: 14.371 - 20.488 TL, aylık hat ücreti ayrı
+
+Dahil     : parçalar, gövde, istasyon, ücretli montaj, kargo, %20 beklenmedik gider
+Dahil değil: ev bilgisayarı, yazılım emeği, USB şarj adaptörü
+Şart       : işlemci kartını satan mağaza en az 100 $ + KDV'lik (yaklaşık 6.180 TL) sepet ister.
+             Kart 2.342 TL'dir; kalan para başka ürüne gider ve yukarıdaki bedelde yoktur.
+Fiyatların bir bölümü 26 Aralık 2026'da mağazalardan okundu, bir bölümü tahmindir.
+
+
+15. EKSİKLER VE DENENMESİ GEREKENLER
+------------------------------------
+- Parçaların alınması, saatin toplanması ve yazılımın kartta denenmesi
+- Kasanın ve kamera kapağının basılması, parçaların içine gerçekten sığdığının görülmesi
+- Isınma deneyi ve pili koruyan ısı anahtarının sıcaklığının pil belgesine göre seçilmesi
+- Kameranın hem yakını hem uzağı net görüp görmediği (odak sabit)
+- Wi-Fi anteninin gövde içinde menzili (metale 0,8 mm kalıyor, hedef 3 mm)
+- Ses yükselteci ve su filminin sesi ne kadar kıstığı
+- Su deneyi
+- Pil süresinin ölçülmesi
+- Düşme algılama ve kol hareketinin gerçek bilekte ayarlanması
+- Ev dışından, saatin kendisiyle bağlantı denemesi
+- Görme engelli kullanıcılarla, izinli deneme
+
+
+16. SAATİN SINIRLARI
+--------------------
+- Acil durum cihazı değildir.
+- Tıbbi cihaz olarak sunulmaz; ilaç dozu önermez, yalnız etikette yazanı okur.
+- Şarj ucunda ve istasyonda mıknatıs var. Kalp pili gibi vücut içi cihazı olan kişi saati
+  ve istasyonu cihazından en az 15 cm uzakta tutmalı, önce doktoruna sormalıdır.
+- Standartlara göre yalnız masa başında denetlendi (docs/verification/STANDARTLAR.md);
+  hiçbir standart deneyi yapılmadı.
+- Bastonun yerine geçmez.
+- "Yol güvenli" ya da "yer temiz" demez.
+- Yanılabilir. İlaç gibi önemli bilgiler eczacıya ya da bir yakına da sorulmalıdır.

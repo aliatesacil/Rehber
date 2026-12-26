@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the test APK: a speech recogniser that says what the test tells it to (SpeechTurnTest). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <application>
+  <service android:name="org.rehber.bileklik.FakeRecognizer" android:exported="true">
+   <intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter>
+  </service>
+ </application>
+</manifest>

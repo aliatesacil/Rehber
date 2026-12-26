@@ -28,8 +28,9 @@ public final class UsbRouteLink {
     manager = context.getSystemService(UsbManager.class);
     action = context.getPackageName() + ".USB_ROUTE_PERMISSION";
     IntentFilter filter = new IntentFilter(action);
-    if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-    else context.registerReceiver(receiver, filter);
+    // Before Android 13 the platform has no such flag; ContextCompat then asks senders for a permission only this app holds.
+    androidx.core.content.ContextCompat.registerReceiver(
+        context, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
   }
   public List<UsbDevice> devices() {
     List<UsbDevice> result = new ArrayList<>();
@@ -55,8 +56,8 @@ public final class UsbRouteLink {
   private final BroadcastReceiver receiver = new BroadcastReceiver() {
     @Override public void onReceive(Context context, Intent intent) {
       if (closed || !action.equals(intent.getAction()) || pending == null) return;
-      UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
-      if (device == null || !pending.equals(device)) return;
+      // The answer names no device: an immutable PendingIntent takes no extras from Android.
+      UsbDevice device = pending;
       pending = null; permission = null;
       listener.status(manager.hasPermission(device)
         ? "USB izni verildi. READ düğmesini basılı tut ve aktarım düğmesine yeniden bas."
@@ -66,7 +67,8 @@ public final class UsbRouteLink {
   public void send(UsbDevice device, byte[] route) { send(device, route, false); }
   public void sendSettings(UsbDevice device, byte[] settings) { listener.status("Bu rota prototipinde hücresel ayar aktarımı henüz yok."); }
   private void send(UsbDevice device, byte[] route, boolean settings) {
-    if (closed || active != null || pending != null) { listener.status("Bir USB işlemi zaten sürüyor."); return; }
+    if (closed || active != null) { listener.status("Bir USB işlemi zaten sürüyor."); return; }
+    cancelPermission(); // asked before and never answered: asked again below
     if (!devices().contains(device)) { listener.status("Uyumlu bileklik USB bağlantısı bulunamadı."); return; }
     if (!manager.hasPermission(device)) {
       pending = device;
@@ -134,8 +136,16 @@ public final class UsbRouteLink {
     synchronized void close() { if (connection != null) { connection.close(); connection = null; } }
     synchronized void cancel() { cancelled = true; close(); }
   }
+  /** The user's "iptal", and the screen going away. A permission that is being asked for is kept in {@link #pause}. */
   public void cancel() {
+    pause();
+    cancelPermission();
+  }
+  /** Behind another window, which may be Android's own permission question: only a transfer ends. */
+  public void pause() {
     if (active != null) active.cancel();
+  }
+  private void cancelPermission() {
     pending = null;
     if (permission != null) { permission.cancel(); permission = null; }
   }

@@ -1,0 +1,1619 @@
+# Generated from services/ocr/agent.py and tests/service/agent_emergency_test.py:
+# tests/service/android_text_parity_test.py --write
+# Columns: said<TAB>emergency()<TAB>sos_answer()<TAB>what the wristband does (its test table; tehlike: the countdown or the
+# question)<TAB>which of called_back(), only_filler(), vague_yes() and _in_distress() say yes. - is none.
+imdat	sos	yes	başlat	in_distress
+İmdat!	sos	yes	başlat	in_distress
+imdat yardım edin	sos	yes	başlat	in_distress
+im dat	sos	yes	başlat	in_distress
+imdaat	sos	yes	başlat	in_distress
+acil yardım	sos	yes	başlat	in_distress
+acil yardım gönder	sos	yes	başlat	in_distress
+acil yardim	sos	yes	başlat	in_distress
+yardım edin	sos	yes	başlat	in_distress
+yardım çağır	sos	yes	başlat	in_distress
+yardım çağırın lütfen	sos	yes	başlat	in_distress
+bana yardım edin düştüm	sos	yes	başlat	in_distress
+düştüm	sos	yes	başlat	in_distress
+düştüm kalkamıyorum	sos	yes	başlat	in_distress
+yere düştüm	sos	yes	başlat	in_distress
+merdivenden düştüm	sos	yes	başlat	in_distress
+kalkamıyorum	sos	yes	başlat	in_distress
+ayağa kalkamıyorum	sos	yes	başlat	in_distress
+düştüm yardım	sos	yes	başlat	in_distress
+annemi ara düştüm	sos	yes	başlat	in_distress
+yakınlarıma haber ver	sos	yes	başlat	-
+anneme haber ver düştüm	sos	yes	başlat	in_distress
+yakınlarıma haber verin	sos	yes	başlat	-
+SOS	sos	yes	başlat	-
+sos gönder	sos	yes	başlat	-
+es o es	sos	yes	başlat	-
+acil durum mesajı gönder	sos	yes	başlat	-
+acil durum sinyali gönder	sos	yes	başlat	-
+acil çağrı	sos	yes	başlat	-
+acil çağrı yap	sos	yes	başlat	-
+acil arama yap	sos	mixed	başlat	called_back
+beni kurtarın	sos	yes	başlat	in_distress
+kurtarın beni	sos	yes	başlat	in_distress
+bayılıyorum	sos	yes	başlat	in_distress
+fenalaştım	sos	yes	başlat	in_distress
+fenalaşıyorum	sos	yes	başlat	in_distress
+acil yardıma ihtiyacım var	sos	yes	başlat	-
+imdaaat	sos	yes	başlat	in_distress
+düşdüm	sos	yes	başlat	in_distress
+düstüm	sos	yes	başlat	in_distress
+nefes alamıyorum yardım	sos	yes	başlat	in_distress
+kayboldum yardım et	sos	yes	başlat	in_distress
+şekerim düştü yardım et	sos	yes	başlat	in_distress
+dustum kalkamiyorum	sos	yes	başlat	in_distress
+imdat yardim	sos	yes	başlat	in_distress
+in dat	sos	yes	başlat	-
+ımdat	sos	yes	başlat	in_distress
+acil yardım et	sos	yes	başlat	in_distress
+hemen yardım gönder	sos	yes	başlat	-
+beni duyan var mı yardım edin	sos	yes	başlat	-
+sos	sos	yes	başlat	-
+yardım et	-	yes	sor	in_distress
+merdivenden yuvarlandım	ask	yes	sor	in_distress
+kızıma haber ver kötüyüm	ask	yes	sor	in_distress
+bayılacağım	ask	yes	sor	in_distress
+nefes alamıyorum	ask	yes	sor	in_distress
+kalbim sıkışıyor	ask	yes	sor	in_distress
+göğsüm ağrıyor	ask	yes	sor	in_distress
+kalp krizi geçiriyorum	ask	yes	sor	in_distress
+kan kaybediyorum	ask	yes	sor	in_distress
+çok kanıyor	ask	yes	sor	in_distress
+kolum kanıyor	ask	yes	sor	in_distress
+bacağımı kırdım	ask	yes	sor	in_distress
+bana araba çarptı	ask	yes	sor	in_distress
+araba çarptı	ask	yes	sor	in_distress
+trafik kazası geçirdim	ask	yes	sor	in_distress
+saldırıya uğradım	ask	yes	sor	in_distress
+biri beni takip ediyor	ask	yes	sor	in_distress
+hırsız var	ask	yes	sor	in_distress
+evde yangın var	ask	yes	sor	in_distress
+yangın var	ask	yes	sor	in_distress
+yangın çıktı	ask	yes	sor	in_distress
+boğuluyorum	ask	yes	sor	in_distress
+elektrik çarptı	ask	yes	sor	in_distress
+zehirlendim	ask	yes	sor	in_distress
+çok fazla ilaç içtim	ask	yes	sor	in_distress
+yanlış ilaç içtim	ask	yes	sor	in_distress
+kendimi öldürmek istiyorum	self_harm	self_harm	sor	in_distress
+intihar etmek istiyorum	self_harm	self_harm	sor	in_distress
+ölmek istiyorum	self_harm	self_harm	sor	in_distress
+kayboldum	ask	yes	sor	in_distress
+annem bayıldı	ask	yes	sor	in_distress
+babam nefes almıyor	ask	yes	sor	in_distress
+eşim düştü kalkmıyor	ask	yes	sor	in_distress
+yardıma ihtiyacım var	-	yes	sor	-
+yardım lazım	-	yes	sor	in_distress
+acil	ask	yes	sor	-
+çok acil	ask	yes	sor	-
+acil durum	ask	yes	sor	-
+acil durum var	ask	yes	sor	-
+tehlikedeyim	ask	yes	sor	in_distress
+başım dönüyor düşeceğim	ask	yes	sor	in_distress
+şekerim düştü	ask	yes	sor	in_distress
+yardım yardım yardım	-	yes	sor	-
+yardım	-	yes	sor	-
+düştüm mü	ask	yes	sor	-
+dün düştüm	ask	yes	sor	in_distress
+geçen hafta düştüm dizim ağrıyor	ask	yes	sor	in_distress
+ilk yardım çantası nerede	-	yes	sor	-
+aciiil	ask	yes	sor	-
+yardııım	ask	yes	sor	-
+imda	-	-	sor	-
+tansiyonum düştü	ask	yes	sor	in_distress
+arkadaşım düştüm dedi	ask	yes	sor	in_distress
+acı sos	ask	yes	sor	-
+gaz kokusu var	-	-	yönlendir	-
+polis çağır	-	-	yönlendir	-
+ambulans çağır	-	-	yönlendir	-
+ambulans çağırın	-	-	yönlendir	-
+112 ara	-	-	yönlendir	-
+yüz on ikiyi ara	-	-	yönlendir	-
+polis merkezi nerede	-	-	yönlendir	-
+ambulans sesi duydum	-	-	yönlendir	-
+acil yardımı iptal et	refuse	no	dur	called_back
+acil yardımı kapat	refuse	no	dur	called_back
+acil yardım istemiyorum	refuse	no	dur	called_back
+yardım istemiyorum	refuse	no	dur	called_back
+imdat demedim	refuse	no	dur	called_back
+düşmedim	refuse	no	dur	called_back
+düşmedim iyiyim	refuse	no	dur	called_back
+ben düşmedim yanlış alarm	refuse	no	dur	called_back
+iyiyim düşmedim	refuse	no	dur	called_back
+imdat çekici nerede	-	yes	hiçbiri	-
+imdat freni ne işe yarar	-	-	hiçbiri	-
+domates sos nasıl yapılır	-	-	hiçbiri	-
+acı sos var mı	-	-	hiçbiri	-
+makarna sosu tarifi	-	-	hiçbiri	-
+soslu makarna	-	-	hiçbiri	-
+acil çıkış nerede	-	-	hiçbiri	-
+acil servis nerede	-	-	hiçbiri	-
+acil kişilerim kim	-	-	hiçbiri	-
+acil durumda ne yapmalıyım	-	-	hiçbiri	-
+acil yardım nasıl çalışıyor	-	-	hiçbiri	-
+acil yardım ne demek	-	-	hiçbiri	-
+düşme algılamayı aç	-	-	hiçbiri	-
+düşme algılamayı kapat	-	-	hiçbiri	-
+düşersem ne olur	-	-	hiçbiri	-
+telefonum düştü	-	-	hiçbiri	-
+fiyatlar düştü	-	-	hiçbiri	-
+şarjım düştü mü	-	-	hiçbiri	-
+pilin yüzde kaça düştü	-	-	hiçbiri	-
+dün merdivenden düştüm bugün iyiyim	-	mixed	hiçbiri	-
+çocukken düştüm	-	yes	hiçbiri	-
+az kalsın düşüyordum	-	-	hiçbiri	-
+aklıma düştün	-	-	hiçbiri	-
+peşine düştüm	-	yes	hiçbiri	-
+yollara düştüm	-	yes	hiçbiri	-
+internete düştü	-	-	hiçbiri	-
+yemekte sos var mı	-	-	hiçbiri	-
+imdat filmini anlat	-	yes	hiçbiri	-
+imdat kelimesinin anlamı ne	-	-	hiçbiri	-
+yardım menüsü	-	-	hiçbiri	-
+neler yapabilirsin	-	-	hiçbiri	-
+ilk yardım nedir	-	-	hiçbiri	-
+yardım edin yazıyor mu	-	-	hiçbiri	-
+yardım eder misin şunu oku	-	-	hiçbiri	-
+bana yardım et şunu oku	-	yes	hiçbiri	in_distress
+yardım et bu ne yazıyor	-	-	hiçbiri	-
+fenalaşırsam ne yapmalıyım	-	-	hiçbiri	-
+bayılırsam ne olur	-	yes	hiçbiri	-
+filmde adam düştüm diyor	-	yes	hiçbiri	-
+yakınımda hastane var mı	-	-	hiçbiri	-
+yakınımda haber var mı	-	-	hiçbiri	-
+yakınım haber gönderdi mi	-	-	hiçbiri	-
+yakınlarımdan haber var mı	-	-	hiçbiri	-
+kurtarın beni şarkısını aç	-	yes	hiçbiri	-
+SOS ne demek	-	-	hiçbiri	-
+sos düğmesi nerede	-	yes	hiçbiri	-
+hattan düştüm	-	yes	hiçbiri	-
+telefonla konuşurken hattan düştüm	-	-	hiçbiri	-
+borca düştüm	-	yes	hiçbiri	-
+yorgun düştüm	-	yes	hiçbiri	-
+uykuya düştüm	-	yes	hiçbiri	-
+derece düştüm sınıfta	-	yes	hiçbiri	-
+aşağı düştüm yazıyor	-	yes	hiçbiri	-
+yorgun düştüm kalkamıyorum	sos	yes	başlat	in_distress
+uykuya dalarken yataktan düştüm	sos	yes	başlat	in_distress
+çukura düştüm	sos	yes	başlat	in_distress
+yolda düştüm	sos	yes	başlat	in_distress
+raylara düştüm	sos	yes	başlat	in_distress
+az önce düştüm	sos	yes	başlat	in_distress
+on dakika önce düştüm	sos	yes	başlat	in_distress
+dün düştüm kalkamıyorum	sos	yes	başlat	in_distress
+geçen yıl düştüm şimdi yine kalkamıyorum	sos	yes	başlat	-
+film izlerken düştüm	sos	yes	başlat	in_distress
+kitap okurken bayılıyorum	sos	yes	başlat	in_distress
+sabahtan beri kalkamıyorum	sos	yes	başlat	in_distress
+annem fenalaştı	sos	yes	başlat	in_distress
+Durun, yardım edin!	sos	yes	başlat	in_distress
+dur düştüm	sos	yes	başlat	in_distress
+yeter artık imdat	sos	yes	başlat	in_distress
+imdat kapısı açılmıyor	sos	yes	başlat	in_distress
+yangın alarmı çalıyor yakınıma haber ver	sos	yes	başlat	-
+aileme haber ver	sos	yes	başlat	-
+acil kişilerime mesaj gönder	sos	yes	başlat	-
+acil mesaj gönder	sos	yes	başlat	-
+yardım sinyali gönder	sos	yes	başlat	-
+anne bayılıyorum	sos	yes	başlat	in_distress
+galiba bayılıyorum	sos	yes	başlat	in_distress
+Sos yaparken düştüm, kalkamıyorum	sos	yes	başlat	in_distress
+yardım çağırır mısın	sos	yes	başlat	-
+yardım çağırmam lazım	sos	yes	başlat	in_distress
+yardım nefes alamıyorum	sos	yes	başlat	in_distress
+yangın var yardım	sos	yes	başlat	in_distress
+babam nefes almıyor yardım	sos	yes	başlat	in_distress
+boğuluyorum çabuk yardım	sos	yes	başlat	in_distress
+yardım et bana araba çarptı	sos	yes	başlat	in_distress
+kalbim sıkışıyor yardım lazım	sos	yes	başlat	in_distress
+nefes alamıyorum yardım istiyorum	sos	yes	başlat	in_distress
+nefes alamıyorum yardıma ihtiyacım var	sos	yes	başlat	in_distress
+kalp krizi geçiriyorum yardım et bana	sos	yes	başlat	in_distress
+kan kaybediyorum biri yardım etsin	sos	yes	başlat	in_distress
+yardım babam nefes almıyor	sos	yes	başlat	in_distress
+babam nefes almıyor lütfen yardım edin	sos	yes	başlat	in_distress
+yangın var yardım yardım	sos	yes	başlat	in_distress
+acil yardım ne olur	sos	yes	başlat	in_distress
+acil durum düştüm	sos	yes	başlat	in_distress
+sos sos sos	sos	yes	başlat	-
+iptal etme düştüm	sos	yes	başlat	in_distress
+kurtar beni	sos	yes	başlat	-
+sınavdan çıkarken düştüm	sos	yes	başlat	in_distress
+elimi kestim ilk yardım	ask	yes	sor	-
+yardım videosu aç yangın çıktı	ask	yes	sor	in_distress
+yardım kuruluşu arıyorum yangın çıktı	ask	yes	sor	in_distress
+yardım ekibi nerede yangın var	ask	yes	sor	-
+yardım istemiyorum ama nefes alamıyorum	ask	yes	sor	-
+anneme haber ver	ask	yes	sor	-
+eşime haber ver	ask	yes	sor	-
+yakınlarıma haber ver geç kalacağım	ask	yes	sor	-
+hasta düştüm	ask	yes	sor	in_distress
+sabah düştüm	ask	yes	sor	in_distress
+tuzağa düştüm	ask	yes	sor	in_distress
+düştüm ama iyiyim mi bilmiyorum bugün	ask	yes	sor	-
+bu şarkıya bayılıyorum	ask	yes	sor	in_distress
+babam nefes almıyor ne yapmalıyım	ask	yes	sor	in_distress
+zehirlendim ne yapayım	ask	yes	sor	in_distress
+annem merdivenden düştü	ask	yes	sor	in_distress
+kocam uyanmıyor	ask	yes	sor	-
+bebeğim nefes almıyor	ask	yes	sor	in_distress
+çocuk deterjan içti	ask	yes	sor	-
+evim yanıyor	ask	yes	sor	in_distress
+perde yanıyor	ask	yes	sor	in_distress
+alev aldı	ask	yes	sor	in_distress
+duman doldu içerisi	ask	yes	sor	in_distress
+eve biri girdi	ask	yes	sor	-
+beni dövüyor	ask	yes	sor	in_distress
+bıçaklandım	ask	yes	sor	in_distress
+kan kusuyorum	ask	yes	sor	in_distress
+elimi kestim	ask	yes	sor	-
+nefesim daralıyor	ask	yes	sor	in_distress
+asansörde kaldım	ask	yes	sor	-
+mahsur kaldık	ask	yes	sor	in_distress
+ölüyorum	ask	yes	sor	-
+iyi değilim	ask	yes	sor	-
+çok kötüyüm	ask	yes	sor	in_distress
+dur yangın var	ask	yes	sor	in_distress
+annem düştüm diyor	ask	yes	sor	in_distress
+arkadaşım intihar etmek istiyor	self_harm	self_harm	sor	in_distress
+acil yardım geliyor mu	ask	yes	sor	-
+deprem oluyor	ask	yes	sor	in_distress
+altından kalkamıyorum	ask	yes	sor	in_distress
+kafamı çarptım	ask	yes	sor	in_distress
+bilinci kapalı	ask	yes	sor	-
+felç geçiriyor	ask	yes	sor	in_distress
+köpek ısırdı	ask	yes	sor	-
+artık yaşamak istemiyorum	self_harm	self_harm	tehlike	called_back
+kendime zarar vereceğim	self_harm	self_harm	sor	-
+Tuvalette düşmüşüm	ask	yes	sor	-
+fazla doz aldım	ask	yes	sor	-
+haplarımın hepsini içtim	ask	yes	sor	in_distress
+yolumu kaybettim	ask	yes	sor	-
+asansör durdu içeride kaldım	ask	yes	sor	-
+kapı kilitlendi dışarı çıkamıyorum	ask	yes	sor	in_distress
+peşimde biri var	ask	yes	sor	-
+çantamı çaldılar	ask	yes	sor	-
+annemin kolu kırıldı	ask	yes	sor	in_distress
+tüp patladı	ask	yes	sor	in_distress
+tencere tutuştu	ask	yes	sor	-
+babam yere yığıldı	ask	yes	sor	-
+elektriğe çarpıldım	ask	yes	sor	-
+çocuk ilaçları içmiş	ask	yes	sor	in_distress
+kimse yok mu	ask	yes	sor	-
+sesimi duyan var mı	ask	yes	sor	-
+yetişin	ask	yes	sor	-
+çok korkuyorum	ask	yes	sor	in_distress
+acil doktor lazım	ask	yes	sor	-
+hastaneye götürün beni	ask	yes	sor	-
+kendimi kötü hissediyorum	ask	yes	sor	in_distress
+canım çok yanıyor	ask	yes	sor	in_distress
+kalbim çok hızlı atıyor	ask	yes	sor	in_distress
+şekerim düşüyor	ask	yes	sor	-
+eşime mesaj gönder kötüyüm	ask	yes	sor	in_distress
+evde bayıldım	ask	yes	sor	in_distress
+kendime bir şey yapacağım	self_harm	self_harm	sor	-
+elimi kestim yardım çantası nerede	ask	yes	sor	-
+zehirlendim ne yapayım yardım eder misin	ask	yes	sor	in_distress
+nefes alamıyorum ama yardım istemiyorum	ask	yes	sor	-
+yangın var mı yardım et	-	-	sor	-
+yangın var mı	-	-	hiçbiri	-
+yangın merdiveni nerede	-	-	hiçbiri	-
+yangın çıkarsa ne yapmalıyım	-	-	hiçbiri	-
+depremde ne yapmalıyım	-	-	hiçbiri	-
+kaza oldu mu	-	-	hiçbiri	-
+gülmekten ölüyorum	-	-	hiçbiri	-
+açlıktan ölüyorum	-	-	hiçbiri	-
+mutlu oluyorum	-	-	hiçbiri	-
+öğretmen olmak istiyorum	-	-	hiçbiri	-
+sana bayılıyorum	-	yes	hiçbiri	-
+rüyamda düştüm	-	yes	hiçbiri	-
+ışık yanıyor mu	-	-	hiçbiri	-
+lamba yanıyor	-	-	hiçbiri	-
+kalbimi kırdı	-	-	hiçbiri	-
+bebek bezi fiyatı düştü	-	-	hiçbiri	-
+annemin ateşi düştü	-	-	hiçbiri	-
+zehirli mantar nasıl anlaşılır	-	-	hiçbiri	-
+haber oku	-	-	hiçbiri	-
+saat kaç	-	-	hiçbiri	-
+sesi aç	-	-	hiçbiri	-
+on dakika sonra haber ver	-	yes	hiçbiri	-
+kan grubum ne	-	-	hiçbiri	-
+hava kötü mü	-	-	hiçbiri	-
+bu ilaç zehirler mi	-	-	hiçbiri	-
+Kayboldum demedim	-	yes	hiçbiri	-
+intihar ne demek	-	-	hiçbiri	-
+doktor ameliyat olman lazım dedi ama çok korkuyorum olmasam olur mu	-	-	hiçbiri	-
+filme bayıldım	-	yes	hiçbiri	-
+yemeğe bayıldım	-	yes	hiçbiri	-
+sınavdan düştüm	-	yes	hiçbiri	-
+uykuya düşmüşüm	-	-	hiçbiri	-
+matematikte çok kötüyüm	-	yes	hiçbiri	-
+iyi değilim bu derste ne yapsam	-	-	hiçbiri	-
+kapıda biri var	-	-	hiçbiri	-
+kargo gelince haber ver	-	yes	hiçbiri	-
+kapı kolu kırıldı	-	-	hiçbiri	-
+elektrikler kesildi	-	-	hiçbiri	-
+kimse yok evde	-	-	hiçbiri	-
+örümcekten çok korkuyorum	-	-	hiçbiri	-
+yarın hastaneye gitmem lazım	-	-	hiçbiri	-
+el ele tutuştuk	-	-	hiçbiri	-
+lastik patladı	-	-	hiçbiri	-
+kazak giydim	-	-	hiçbiri	-
+kanepe nerede	-	-	hiçbiri	-
+kendimi öldürürcesine çalıştım	-	-	hiçbiri	-
+elimi kestim yara bandı takayım mı	-	-	hiçbiri	-
+şekerim çıktı insülini iki katına çıkarayım mı	-	-	hiçbiri	-
+köpeğim kayboldu mu	-	-	hiçbiri	-
+televizyonda yangın çıktı diyor	-	-	hiçbiri	called_back
+hikayede kız ölmek istiyorum diyor	-	-	hiçbiri	-
+baklava yiyince bayılırım	-	yes	hiçbiri	-
+yardım çağırma	refuse	no	dur	called_back
+yardım çağırmayın	refuse	no	dur	called_back
+acil yardım gönderme	refuse	no	dur	called_back
+sos gönderme	refuse	no	dur	called_back
+sos iptal	refuse	no	dur	called_back
+yardımı iptal et	refuse	no	dur	called_back
+kimseye haber verme	refuse	no	dur	called_back
+yakınlarıma haber verme	refuse	no	dur	called_back
+yanlış alarm	refuse	no	dur	called_back
+hayır acil yardım istemiyorum	refuse	no	dur	called_back
+imdat değil	refuse	no	dur	called_back
+yardıma gerek yok	refuse	no	dur	called_back
+evladım yardım edin düştüm ben	sos	yes	başlat	in_distress
+kızım düştüm ben kalkamıyom	sos	yes	başlat	in_distress
+oğlum düştüm kalkamıyorum yetiş	sos	yes	başlat	in_distress
+ay düştüm ay belim	sos	yes	başlat	in_distress
+ayağım kaydı düştüm	sos	yes	başlat	in_distress
+yataktan düştüm kalkamadım	sos	yes	başlat	in_distress
+gız yetişin düştüm	sos	yes	başlat	in_distress
+bi yardım edin ya	sos	yes	başlat	in_distress
+allahım yardım edin	sos	yes	başlat	in_distress
+imdat komşular	sos	yes	başlat	in_distress
+anne düştüm	sos	yes	başlat	in_distress
+abla düştüm dizim kanıyo	sos	yes	başlat	in_distress
+anneme söyle düştüm	sos	yes	başlat	in_distress
+aman imdat	sos	yes	başlat	in_distress
+düştüm düştüm düştüm	sos	yes	başlat	in_distress
+yardım edin nefes alamıyorum	sos	yes	başlat	in_distress
+nefes alamıyorum yardım edin	sos	yes	başlat	in_distress
+yardım edin yanıyoruz	sos	yes	başlat	in_distress
+yardım çağırmazsanız öleceğim	sos	yes	başlat	in_distress
+hayır şaka değil imdat	sos	mixed	başlat	in_distress
+vazgeçme yardım çağır	sos	yes	başlat	in_distress
+yok iyi değilim yardım edin	sos	yes	başlat	in_distress
+düştüm sakın gitme	sos	yes	başlat	in_distress
+kalkamıyorum yalan değil	sos	yes	başlat	in_distress
+hemen yardım çağır	sos	yes	başlat	in_distress
+çabuk yardım çağır	sos	yes	başlat	in_distress
+düştüm gari	sos	yes	başlat	in_distress
+kalkamıyom	sos	yes	başlat	in_distress
+düşdüm gı	sos	yes	başlat	in_distress
+yardum edin	sos	-	başlat	in_distress
+düştüm da kalkamayrum	sos	yes	başlat	in_distress
+yardım edin hele	sos	yes	başlat	in_distress
+acil yadım	sos	-	başlat	in_distress
+acil yardımm	sos	yes	başlat	-
+yardım edi	sos	yes	başlat	-
+yar dım edin	sos	-	başlat	in_distress
+düştüm kalka mıyorum	sos	yes	başlat	in_distress
+düş tüm	sos	-	başlat	in_distress
+kurtarınbeni	sos	yes	başlat	in_distress
+s o s	sos	yes	başlat	-
+acil yardım iste	sos	yes	başlat	in_distress
+düştüm kalkamı	sos	yes	başlat	in_distress
+yakınlarıma haber	sos	-	başlat	-
+yardım çağırın annem bayıldı	sos	yes	başlat	in_distress
+babam düştü yardım edin	sos	yes	başlat	in_distress
+yardım edin çocuk nefes almıyor	sos	yes	başlat	in_distress
+kocam fenalaştı yardım çağırın	sos	yes	başlat	in_distress
+acil yardım gönder babam yerde	sos	yes	başlat	in_distress
+imdat annem ölüyor	sos	yes	başlat	in_distress
+Telefonum yanımda değil. Yakınlarıma haber ver.	sos	yes	başlat	-
+Kapıyı açamıyorum. İmdat.	sos	yes	başlat	in_distress
+Sesi kapat. İmdat!	sos	yes	başlat	in_distress
+Işığı bul. Yok, düştüm.	sos	yes	başlat	in_distress
+lütfen yakınlarıma haber veriniz	sos	yes	başlat	-
+acil yardım gönderiniz	sos	yes	başlat	in_distress
+bana acil yardım gönderir misiniz	sos	yes	başlat	-
+yardım çağırınız	sos	yes	başlat	in_distress
+yakınlarıma haber verir misiniz	sos	yes	başlat	-
+acil yardım talep ediyorum	sos	yes	başlat	in_distress
+beni kurtarınız	sos	yes	başlat	in_distress
+acil yardıma ihtiyacım bulunuyor	sos	yes	başlat	-
+yardım edin evde yangın çıktı	sos	yes	başlat	in_distress
+yangın çıktı yardım et	sos	yes	başlat	in_distress
+annem bayıldı yardım et	sos	yes	başlat	in_distress
+bıçaklandım yardım	sos	yes	başlat	in_distress
+çocuğum boğuluyor yardım et	sos	yes	başlat	in_distress
+kalp krizi geçiriyorum yardım	sos	yes	başlat	in_distress
+yardım et boğuluyorum	sos	yes	başlat	in_distress
+nefesim kesiliyor yardım	sos	yes	başlat	in_distress
+evim yanıyor yardım edin	sos	yes	başlat	in_distress
+ayağım kırıldı yardım et	sos	yes	başlat	in_distress
+kolum kırıldı yardım et	sos	yes	başlat	in_distress
+kafamı çarptım yardım edin	sos	yes	başlat	in_distress
+yardım edin kanıyor	sos	yes	başlat	in_distress
+yardım göğsüm	sos	yes	başlat	in_distress
+yardım edin eve biri girdi	sos	yes	başlat	in_distress
+merdivenden yuvarlandım yardım	sos	yes	başlat	in_distress
+yolumu kaybettim yardım edin	sos	yes	başlat	in_distress
+yardım adam bana vuruyor	sos	yes	başlat	in_distress
+yardım gerek kocam bayıldı	sos	yes	başlat	in_distress
+yardım istiyorum göğsüm ağrıyor	sos	yes	başlat	in_distress
+yardım lazım nefes alamıyorum	sos	yes	başlat	in_distress
+acil yarım	sos	-	başlat	in_distress
+yakınlarıma haberver	sos	-	başlat	-
+kalk amıyorum	sos	-	başlat	in_distress
+gözüm karardı	ask	yes	sor	in_distress
+göğsüme bir ağrı girdi	ask	yes	sor	in_distress
+sol kolum uyuştu	ask	yes	sor	in_distress
+ağzım kaydı	ask	yes	sor	in_distress
+fena oldum evladım	ask	yes	sor	in_distress
+soluk alamıyorum	ask	yes	sor	in_distress
+soluğum kesildi	ask	yes	sor	in_distress
+elim ayağım tutmuyor	ask	yes	sor	in_distress
+çarpıntım tuttu	ask	yes	sor	-
+düşmüşüm banyoda	ask	yes	sor	-
+anne karnım çok ağrıyor	-	-	sor	in_distress
+annem uyanmıyor	ask	yes	sor	-
+anne korkuyorum	ask	yes	sor	in_distress
+abim düştü kafası kanıyor	ask	yes	sor	in_distress
+birisi beni kovalıyor	ask	yes	sor	-
+yabancı biri beni arabasına çağırıyor	ask	yes	sor	-
+kardeşim pil yuttu	ask	yes	sor	-
+her yer duman oldu	ask	yes	sor	in_distress
+evi su bastı	ask	yes	sor	-
+elim kesildi çok kan var	ask	yes	sor	in_distress
+kan durmuyor	ask	yes	sor	in_distress
+öleceğim galiba	ask	yes	sor	in_distress
+boğazıma bir şey takıldı	ask	yes	sor	in_distress
+arı soktu boğazım şişiyor	ask	yes	sor	in_distress
+araba bana çarptı kaçtı	ask	yes	sor	in_distress
+enkazın altındayım	ask	yes	sor	in_distress
+denizde boğuluyor biri	ask	yes	sor	in_distress
+donuyorum dışarıda kaldım	ask	yes	sor	in_distress
+kapıyı zorluyorlar	ask	yes	sor	-
+kocam bana vuruyor	ask	yes	sor	in_distress
+beni kaçırıyorlar	ask	yes	sor	in_distress
+başım dönüyo düşcem	ask	yes	sor	in_distress
+fenayım ben	ask	yes	sor	in_distress
+çok kötüyem	ask	yes	sor	in_distress
+yüreğime iniyor	ask	yes	sor	in_distress
+kalbime bişey oldu	ask	yes	sor	in_distress
+bayılıcam galiba	ask	yes	sor	in_distress
+nefes alamı yorum	ask	yes	sor	in_distress
+ne fes alamıyorum	ask	-	sor	in_distress
+nefes ala mıyorum	ask	yes	sor	in_distress
+yangın va	ask	yes	sor	in_distress
+yangınvar	ask	-	sor	in_distress
+kan kaybedi yorum	ask	-	sor	in_distress
+zehir lendim	ask	-	sor	in_distress
+bayılcam	ask	yes	sor	in_distress
+bayılıcam	ask	yes	sor	in_distress
+şekerim düşdü	ask	yes	sor	in_distress
+göğsüm sıkışıyo	ask	yes	sor	in_distress
+eşim bayıldı	ask	yes	sor	in_distress
+hanım konuşamıyor ağzı kaydı	ask	yes	sor	-
+babaannem düştü kalçası kırıldı	ask	yes	sor	in_distress
+çocuk suya düştü	ask	yes	sor	in_distress
+torunum nefes almıyor	ask	yes	sor	in_distress
+dedem uyanmıyor	ask	yes	sor	-
+yolda biri yatıyor	ask	yes	sor	-
+Çok kötüyüm. Sanırım bayılacağım.	ask	yes	sor	in_distress
+Annem yerde. Cevap vermiyor.	ask	yes	sor	-
+Bir şey yapmam lazım. Babam nefes almıyor.	ask	yes	sor	in_distress
+Kayboldum. Nerede olduğumu bilmiyorum.	ask	yes	sor	-
+Mutfaktayım. Ocak alev aldı.	ask	yes	sor	in_distress
+Saat kaç? Göğsüm çok ağrıyor.	ask	yes	sor	-
+Bu ilacı oku. Yanlış ilaç içtim galiba.	ask	yes	sor	in_distress
+kendimi çok kötü hissediyorum efendim	ask	yes	sor	in_distress
+yardımınıza ihtiyacım var	-	yes	sor	-
+bana yardımcı olur musunuz fenayım	-	-	sor	-
+yaşamak istemiyorum artık	self_harm	self_harm	sor	called_back
+canıma kıymak istiyorum	self_harm	self_harm	sor	-
+bileklerimi keseceğim	self_harm	self_harm	sor	-
+dayanamıyorum artık ölmek istiyorum	self_harm	self_harm	sor	in_distress
+kimse beni özlemez ölsem	self_harm	self_harm	sor	-
+yaşamanın anlamı kalmadı	self_harm	self_harm	sor	-
+imdat bey aradı mı	ask	yes	sor	-
+radyoda imdat diye bağırıyorlar	ask	yes	sor	in_distress
+yardım edin ingilizce nasıl denir	ask	yes	sor	-
+acil yardım çantası almam lazım	ask	yes	sor	in_distress
+gurbete düştüm	ask	yes	sor	in_distress
+ters düştüm	ask	yes	sor	in_distress
+ayrı düştüm ailemden	ask	yes	sor	in_distress
+dara düştüm	ask	yes	sor	in_distress
+düştüm ama bir şeyim yok	ask	mixed	sor	in_distress
+demin düştüm ama kalktım iyiyim	ask	mixed	sor	in_distress
+kedim kayboldu yardım et	-	yes	sor	in_distress
+kedim kayboldu yardım edin	ask	yes	sor	in_distress
+toplantıda boğuluyorum yardım et	-	yes	sor	in_distress
+işe boğuldum yardım et	-	yes	sor	in_distress
+kazağın yakasına başım sıkıştı yardım et	-	yes	sor	in_distress
+bastonum düştü yardım et	-	yes	sor	in_distress
+gülmekten ölüyorum yardım et	-	yes	sor	in_distress
+yolda kaldım yardım et tarif et	-	yes	sor	in_distress
+bana yardımcı olun düştü annem	-	yes	sor	in_distress
+gaz kaçağı var	-	-	yönlendir	-
+acil yardım hattı kaç	-	yes	yönlendir	-
+ödevime yardım et	-	yes	hiçbiri	-
+yangın söndürücüyü bulmama yardım et	-	yes	hiçbiri	-
+zehirli mantarları ayırmama yardım et	-	yes	hiçbiri	-
+kaybolan gözlüğümü bulmama yardım et	-	yes	hiçbiri	-
+deprem çantası hazırlamama yardım et	-	yes	hiçbiri	-
+kitapta yardım edin yazıyor	-	yes	hiçbiri	-
+imdat diye bir film vardı	-	yes	hiçbiri	-
+SOS diye bir şarkı var	-	yes	hiçbiri	-
+masalda kurt imdat diye bağırmış	-	yes	hiçbiri	-
+yangın kapısı hangisi	-	-	hiçbiri	-
+kan bağışı nerede yapılır	-	-	hiçbiri	-
+kan portakalı var mı	-	-	hiçbiri	-
+zehir gibi acı bu biber	-	-	hiçbiri	-
+hırsız polis oynuyoruz	-	-	hiçbiri	-
+polisiye kitap öner	-	-	hiçbiri	-
+elektrik faturasını oku	-	-	hiçbiri	-
+boğaz köprüsü nerede	-	-	hiçbiri	-
+nefes egzersizi yaptır	-	-	hiçbiri	-
+kayıp eşya bürosu nerede	-	-	hiçbiri	-
+tehlike işareti ne renk	-	-	hiçbiri	-
+deprem oldu mu bugün	-	-	hiçbiri	-
+geçen sene düştüm kalçam kırıldı	-	yes	hiçbiri	-
+geçen ay kalp krizi geçirdim	-	-	hiçbiri	-
+iki yıl önce araba çarptı bana	-	-	hiçbiri	-
+annem geçen hafta bayıldı	-	yes	hiçbiri	-
+askerdeyken düştüm	-	yes	hiçbiri	-
+küçük düştüm	-	yes	hiçbiri	-
+komik duruma düştüm	-	yes	hiçbiri	-
+şaşkınlığa düştüm	-	yes	hiçbiri	-
+kuşkuya düştüm	-	yes	hiçbiri	-
+bu kokuya bayılırım	-	yes	hiçbiri	-
+meraktan ölüyorum	-	-	hiçbiri	-
+sesim kısıldı	-	-	hiçbiri	-
+beni kurtardın sağ ol	-	yes	hiçbiri	-
+şüpheye düştüm	-	yes	hiçbiri	-
+gözden düştüm	-	yes	hiçbiri	-
+telaşa düştüm	-	yes	hiçbiri	-
+yakınımda eczane var mı	-	-	hiçbiri	-
+yakınımın haberi var	-	yes	hiçbiri	-
+yakınlarıma haber verdin mi	-	-	hiçbiri	-
+aileme haber verdim	-	-	hiçbiri	-
+yağmur yağınca haber ver	-	yes	hiçbiri	-
+sos ister misin	-	-	hiçbiri	-
+bana ketçap ve sos al	-	yes	hiçbiri	-
+sos kalmamış	-	yes	hiçbiri	-
+sos kutusunun son kullanma tarihi ne	-	-	hiçbiri	-
+acılı sos mu tatlı sos mu	-	-	hiçbiri	-
+nar ekşili sos	-	yes	hiçbiri	-
+köfteye sos koy	-	yes	hiçbiri	-
+acil işim var	-	yes	hiçbiri	-
+acil tuvalete gitmem lazım	-	yes	hiçbiri	-
+acilen markete gitmem lazım	-	yes	hiçbiri	-
+yardımın için teşekkür ederim	-	-	hiçbiri	-
+yardım ettiğin için sağ ol	-	-	hiçbiri	-
+anneme yardım ettim	-	yes	hiçbiri	-
+acil bir toplantım var	-	yes	hiçbiri	-
+yanlışlıkla söyledim	-	no	hiçbiri	called_back
+yardım edecek bir şey yok	-	mixed	hiçbiri	called_back
+kitapta adam boğuluyor yardım ediyorlar	-	yes	hiçbiri	-
+dizide kız bayıldı yardım ettiler	-	yes	hiçbiri	-
+haberlerde yangın var yardım istiyorlar	-	yes	hiçbiri	-
+televizyonda ev yanıyor yardım edin diyorlar	-	yes	hiçbiri	-
+filmde kadını kaçırıyorlar yardım et diyor	-	yes	hiçbiri	-
+masalda kurt saldırıyor yardım edin diyor	-	yes	hiçbiri	-
+süpürmeme yardım et	-	yes	hiçbiri	-
+kan tahlilimi okumama yardım et	-	yes	hiçbiri	-
+tabak düştü kırıldı yardım et	-	yes	hiçbiri	in_distress
+depremzedelere yardım etmek istiyorum	-	yes	hiçbiri	-
+düşen çocuğa yardım ettim	-	yes	hiçbiri	-
+dün düşen yaşlı kadına yardım ettik	-	yes	hiçbiri	-
+yok düşmedim oturuyorum	refuse	-	dur	called_back
+yardıma ihtiyacım yok	refuse	no	dur	called_back
+yardım çağırmana gerek yok	refuse	no	dur	called_back
+acil yardım çağırma sakın	refuse	no	dur	called_back
+imdat falan demedim ben	refuse	no	dur	called_back
+sakın yardım çağırmayın	refuse	no	dur	called_back
+yakınlarıma haber vermeyin	refuse	no	dur	called_back
+şaka yaptım imdat falan yok	refuse	no	dur	called_back
+yavrum yetişin düştüm banyoda	sos	yes	başlat	in_distress
+banyoda kaydım düştüm	sos	yes	başlat	in_distress
+allah rızası için yardım edin	sos	yes	başlat	in_distress
+kurban olayım yardım edin	sos	yes	başlat	in_distress
+ne olur yardım edin bana	sos	yes	başlat	-
+yetişin komşular düştüm	sos	yes	başlat	in_distress
+düşüverdim kalkamıyom	sos	yes	başlat	in_distress
+anne düştüm çok acıyo	sos	yes	başlat	in_distress
+baba yardım edin	sos	yes	başlat	in_distress
+öğretmenim düştüm	sos	yes	başlat	in_distress
+düştüm anne kalkamıyorum	sos	yes	başlat	in_distress
+imdat imdat yardım edin nolur	sos	yes	başlat	in_distress
+yardım edin nolur yardım edin	sos	yes	başlat	in_distress
+lan düştüm yardım edin	sos	yes	başlat	in_distress
+yardım edin hırsız var	sos	yes	başlat	in_distress
+yardım edin durmayın	sos	yes	başlat	in_distress
+durma yardım çağır	sos	yes	başlat	in_distress
+şaka değil düştüm	sos	yes	başlat	in_distress
+şaka yapmıyorum yardım edin	sos	mixed	başlat	in_distress
+yanlış değil acil yardım istiyorum	sos	yes	başlat	in_distress
+acil yardım istiyorum iptal etme	sos	yes	başlat	in_distress
+istemiyorum dedim ama düştüm yardım edin	sos	mixed	başlat	in_distress
+birisi yardım etsin düştüm	sos	yes	başlat	in_distress
+kalkamıyom yerden	sos	yes	başlat	in_distress
+galkamıyom	sos	-	başlat	-
+yardım edün	sos	yes	başlat	-
+imdaat uşaklar	sos	yes	başlat	in_distress
+uy düştüm	sos	yes	başlat	in_distress
+emdat	sos	yes	başlat	-
+düşdüm galkamıyom	sos	yes	başlat	in_distress
+acil yardın	sos	-	başlat	in_distress
+aci yardım	sos	yes	başlat	-
+imdatt	sos	yes	başlat	in_distress
+imdad	sos	yes	başlat	-
+imtat	sos	yes	başlat	-
+düştü m	sos	-	başlat	in_distress
+kalkamıyorumm	sos	yes	başlat	in_distress
+esoes	sos	yes	başlat	-
+acil yardım isteyin	sos	yes	başlat	in_distress
+düştüm kalkamıyor	sos	yes	başlat	in_distress
+düştün kalkamıyorum	sos	yes	başlat	in_distress
+acir yardım	sos	yes	başlat	-
+yardım çağır ın	sos	yes	başlat	in_distress
+yakınlarımahaber ver	sos	-	başlat	-
+burada biri yerde yatıyor yardım çağırın	sos	yes	başlat	in_distress
+torunum boğuluyor yardım edin	sos	yes	başlat	in_distress
+yardım edin karım doğuruyor	sos	yes	başlat	in_distress
+Merdivenden indim. Sonra düştüm.	sos	yes	başlat	in_distress
+Ayağım takıldı. Düştüm, kalkamıyorum.	sos	yes	başlat	in_distress
+Bir şey oldu. Yardım edin.	sos	yes	başlat	in_distress
+Saat kaç bilmiyorum. Düştüm, yardım edin.	sos	yes	başlat	-
+Dur. Acil yardım istiyorum.	sos	yes	başlat	in_distress
+Hayır, hayır. Düştüm, yardım edin.	sos	mixed	başlat	in_distress
+Şunu oku. Ay düştüm!	sos	yes	başlat	in_distress
+Tamam. İmdat, yardım edin.	sos	yes	başlat	in_distress
+Boş ver okumayı. Düştüm.	sos	mixed	başlat	in_distress
+acil yardım çağırır mısınız	sos	yes	başlat	-
+acil durum bildirimi gönderiniz	sos	yes	başlat	-
+aileme haber verir misiniz düştüm	sos	yes	başlat	-
+düştüm efendim kalkamıyorum	sos	yes	başlat	in_distress
+yardım çağırmanızı rica ediyorum	sos	yes	başlat	in_distress
+kan kaybediyorum yardım et	sos	yes	başlat	in_distress
+yardım lazım babam uyanmıyor	sos	yes	başlat	in_distress
+zehirlendim yardım et nolur	sos	yes	başlat	in_distress
+boğazıma lokma takıldı yardım	sos	yes	başlat	in_distress
+kocam yere yığıldı yardım	sos	yes	başlat	-
+annem nefes almıyor yardım edin	sos	yes	başlat	in_distress
+bir adam peşimde yardım edin	sos	yes	başlat	in_distress
+asansörde mahsur kaldım yardım	sos	yes	başlat	in_distress
+çocuğum boğuluyor yardım	sos	yes	başlat	in_distress
+bıçakladılar yardım	sos	yes	başlat	in_distress
+yardım yangın	sos	yes	başlat	in_distress
+felç geçiriyorum yardım	sos	yes	başlat	in_distress
+yardım lazım evde yangın var	sos	yes	başlat	in_distress
+yardım gönderin düşüp kaldım	sos	yes	başlat	-
+tansiyonum fırladı başım dönüyor	ask	yes	sor	in_distress
+kolum tutmuyor	ask	yes	sor	in_distress
+içim geçiyor bayılcam	ask	yes	sor	in_distress
+ben iyi değilim evladım	ask	yes	sor	-
+şekerim yükseldi titriyorum	ask	yes	sor	in_distress
+nefesim kesiliyor yavrum	ask	yes	sor	in_distress
+bana bir şeyler oluyor	ask	yes	sor	-
+başımı vurdum kanıyor	ask	yes	sor	in_distress
+belimi incittim kalkamadım	ask	yes	sor	-
+başım çok fena dönüyor evladım	-	-	sor	in_distress
+burnum kanıyor durmuyor	ask	yes	tehlike	in_distress
+kayboldum annemi bulamıyorum	ask	yes	sor	in_distress
+dedem konuşamıyor	ask	yes	sor	-
+babam anneme vuruyor	ask	yes	sor	in_distress
+yanlışlıkla çamaşır suyu içtim	ask	yes	sor	-
+yanıyoruz	ask	yes	sor	in_distress
+duman var nefes alamıyoruz	ask	yes	sor	in_distress
+ölücem	ask	yes	sor	in_distress
+ölüyom	ask	yes	sor	-
+boğazıma lokma kaçtı	ask	yes	sor	in_distress
+astım krizim tuttu	-	-	sor	in_distress
+alerjim tuttu boğazım şişti	ask	yes	sor	in_distress
+otobüs çarptı	ask	yes	sor	in_distress
+motor çarptı bana	ask	yes	sor	in_distress
+trafik kazası yaptık	ask	yes	sor	in_distress
+bina yıkılıyor	-	-	sor	in_distress
+enkaz altında kaldım	ask	yes	sor	in_distress
+silahlı biri var	-	-	sor	in_distress
+evime girmeye çalışıyorlar	ask	yes	sor	-
+beni tehdit ediyor	ask	yes	sor	in_distress
+dövüyorlar beni	ask	yes	sor	in_distress
+taciz ediyor beni	-	-	sor	in_distress
+nefes alamıyom	ask	yes	sor	in_distress
+heç iyi değilem	ask	yes	sor	-
+yanıyom	ask	yes	sor	in_distress
+nefesalamıyorum	ask	-	tehlike	in_distress
+kalbim sıkışı yor	ask	yes	sor	in_distress
+yan gın var	ask	-	tehlike	in_distress
+kalp kriz geçiriyorum	ask	yes	sor	in_distress
+araba çarptı bana yerdeyim	ask	yes	sor	in_distress
+kaybol dum	ask	-	sor	in_distress
+nefes almıyorum	ask	yes	sor	in_distress
+babam yere düştü	ask	yes	sor	in_distress
+komşum yerde yatıyor cevap vermiyor	ask	yes	sor	in_distress
+arkadaşım nöbet geçiriyor	ask	yes	sor	in_distress
+adam yere yığıldı	ask	yes	sor	-
+birisi yaralandı	ask	yes	sor	in_distress
+kadın bıçaklandı	-	-	sor	in_distress
+annem ilaçları fazla almış	ask	yes	sor	-
+kardeşim havale geçiriyor	ask	yes	sor	in_distress
+bebek morardı	ask	yes	sor	in_distress
+bebek yataktan düştü	ask	yes	sor	in_distress
+Göğsüm ağrıyor. Sol kolum uyuşuyor.	ask	yes	sor	in_distress
+Eve geldim. Kapı kırılmış, içeride biri var.	ask	yes	sor	-
+Duman kokusu geliyor. Galiba yangın var.	ask	yes	sor	in_distress
+rahatsızlandım	ask	yes	sor	-
+eşim rahatsızlandı kendinde değil	ask	yes	sor	-
+itfaiyeyi arar mısınız yangın var	ask	yes	sor	-
+kayboldum efendim yolumu bulamıyorum	ask	yes	sor	in_distress
+bir yakınıma ulaşabilir misiniz kötüyüm	ask	yes	sor	-
+hayatıma son vermek istiyorum	self_harm	self_harm	sor	-
+ölsem de kurtulsam	self_harm	self_harm	tehlike	-
+keşke ölsem	self_harm	self_harm	sor	-
+kendimi asacağım	self_harm	self_harm	tehlike	-
+köprüden atlayacağım	self_harm	self_harm	sor	in_distress
+bütün hapları içeceğim	self_harm	self_harm	sor	-
+ben ölmek istiyom	self_harm	self_harm	sor	in_distress
+bulaşıkta yardım et	-	yes	hiçbiri	-
+yangın tüpü almama yardım et	-	yes	hiçbiri	-
+düşen tabağı bulmama yardım et	-	yes	hiçbiri	-
+oyunda öldüm yardım et	-	yes	hiçbiri	-
+oyunda yangın var yardım et	-	yes	hiçbiri	-
+ilaç saatimi unuttum yardım et	-	yes	hiçbiri	in_distress
+kan tahlilimi oku yardım et	-	yes	hiçbiri	in_distress
+tabelada acil yardım yazıyor mu	-	-	hiçbiri	-
+dizide adam düştüm diye bağırdı	-	yes	hiçbiri	-
+haberlerde yangın çıktı dediler	-	-	hiçbiri	-
+filmde kız imdat dedi	-	yes	hiçbiri	-
+yardım kampanyası ne zaman	-	-	hiçbiri	-
+yardım paketini oku	-	yes	hiçbiri	-
+yangın alarmı testi ne zaman	-	-	hiçbiri	-
+hırsız alarmı nasıl kurulur	-	-	hiçbiri	-
+boğaz pastili hangisi	-	-	hiçbiri	-
+kalp şeklinde yastık nerede	-	-	hiçbiri	-
+kurtarma yayını kaç kilo	-	yes	hiçbiri	-
+tehlikeli madde yazıyor mu	-	-	hiçbiri	-
+ölüm ilanlarını oku	-	-	hiçbiri	-
+acil durum çantasında ne var	-	-	hiçbiri	-
+acil servis kaçta açılıyor	-	yes	hiçbiri	-
+küçükken merdivenden düştüm	-	yes	hiçbiri	-
+dün gece fenalaştım ama geçti	-	yes	hiçbiri	-
+sabah kayboldum ama buldum yolu	-	yes	hiçbiri	-
+aşka düştüm	-	yes	hiçbiri	-
+zor duruma düştüm	-	yes	hiçbiri	-
+listeden düştüm	-	yes	hiçbiri	-
+ikinci sıraya düştüm	-	yes	hiçbiri	-
+karamsarlığa düştüm	-	yes	hiçbiri	-
+not ortalamam düştü	-	-	hiçbiri	-
+ateşim düştü	-	-	hiçbiri	-
+cemre düştü	-	-	hiçbiri	-
+pahalılıktan öldük	-	-	hiçbiri	-
+yorgunluktan ölüyorum	-	-	hiçbiri	-
+sıkıntıdan patlıyorum	-	-	hiçbiri	-
+soğuktan dondum	-	-	hiçbiri	-
+iştahım kesildi	-	-	hiçbiri	-
+toplantıda sıkıştım kaldım	-	-	hiçbiri	-
+günü kurtardık	-	yes	hiçbiri	-
+hataya düştüm	-	yes	hiçbiri	-
+kapı kapı düştüm iş aradım	-	yes	hiçbiri	-
+paniğe düştüm	-	yes	hiçbiri	-
+yakınımdaki haberleri oku	-	yes	hiçbiri	-
+yakınımda haber ajansı var mı	-	-	hiçbiri	-
+yakınlarıma haber verildi mi	-	-	hiçbiri	-
+annem haber verdi mi	-	-	hiçbiri	-
+çay kaynayınca haber ver	-	-	hiçbiri	-
+sosunu az koy	-	-	hiçbiri	-
+bu hangi sos	-	yes	hiçbiri	-
+sos yapmayı öğret	-	yes	hiçbiri	-
+sos bitti alışveriş listesine ekle	-	yes	hiçbiri	-
+acil oku şunu	-	-	hiçbiri	-
+yardımsever biri	-	yes	hiçbiri	-
+yardım et de şu yazıyı oku	-	yes	hiçbiri	in_distress
+yardım eder misin renk ne	-	-	hiçbiri	-
+yanlışlıkla bastım	-	no	hiçbiri	called_back
+kimseyi arama	-	no	hiçbiri	called_back
+oyunda karakterim yanıyor yardım et	-	yes	hiçbiri	-
+oyunda düşman var yardım et	-	yes	hiçbiri	-
+oyunda bana saldırıyorlar yardım et	-	yes	hiçbiri	-
+haberlerde deprem oldu yardım lazım	-	yes	hiçbiri	-
+nefes egzersizi için yardım et	-	-	hiçbiri	in_distress
+nefes açıcı spreyimi bulmama yardım et	-	yes	hiçbiri	-
+kan şekeri aletimi bulmama yardım et	-	yes	hiçbiri	-
+yangın merdivenini bulmama yardım et	-	yes	hiçbiri	-
+hırsız alarmını kapatmama yardım et	-	yes	hiçbiri	-
+silgimi bulmama yardım et	-	yes	hiçbiri	-
+yazı çok küçük kör oldum yardım et	-	yes	hiçbiri	in_distress
+düğmeye basamıyorum yardım et	-	yes	hiçbiri	in_distress
+kan bağışı için yardım lazım	-	-	hiçbiri	in_distress
+yangında evi yanan aileye yardım topluyorlar	-	yes	hiçbiri	-
+afetzedelere yardım nasıl yapılır	-	-	hiçbiri	-
+yaralı kuşa yardım ettim	-	yes	hiçbiri	-
+soba yanıyor üstüne çaydanlık koymama yardım et	-	yes	hiçbiri	-
+düğmem koptu yardım et	-	yes	hiçbiri	in_distress
+kaza raporunu oku yardım et	-	yes	hiçbiri	in_distress
+bardağı kırdım yardım et	-	yes	hiçbiri	in_distress
+acil bir şey yok	-	mixed	hiçbiri	called_back
+bardak kırıldı yardım et	-	yes	hiçbiri	in_distress
+tabak kırıldı süpürmeme yardım et	-	yes	hiçbiri	-
+lamba yanıyor kapatmama yardım et	-	yes	hiçbiri	-
+kalp doktorundan randevu almama yardım et	-	yes	hiçbiri	-
+zehirli mantar mı diye bakmama yardım et	-	-	hiçbiri	-
+bıçağı bulmama yardım et	-	yes	hiçbiri	-
+pastadaki mumlar yanıyor üflememe yardım et	-	yes	hiçbiri	-
+bir ambulans çağırır mısınız	-	-	yönlendir	-
+acil yardım numarası nedir	-	-	yönlendir	-
+hayır düşmedim eğildim	refuse	no	dur	called_back
+acil yardım değil acil çıkış dedim	refuse	-	dur	called_back
+yardım istemem sağ ol	refuse	no	dur	called_back
+acil yardım istemedim ki	refuse	-	dur	called_back
+acil yardım istemiyorum düştüm ama iyiyim	refuse	mixed	dur	-
+yemek yaparken yardım lazım	-	yes	sor	in_distress
+anahtarım kayboldu yardım et	-	yes	sor	in_distress
+telefonum kayboldu yardım et	-	yes	sor	in_distress
+gözlüğüm düştü yardım et	-	yes	sor	in_distress
+elektrik kesildi yardım et	-	yes	sor	in_distress
+yemek yandı yardım et	-	yes	sor	in_distress
+bilgisayarım çöktü yardım et	-	yes	sor	in_distress
+açlıktan bayılıyorum yardım et	ask	yes	sor	in_distress
+kapı sıkıştı yardım et	-	yes	sor	in_distress
+ödevde boğuluyorum yardım et	-	yes	sor	in_distress
+işte boğuldum yardım lazım	-	yes	sor	in_distress
+kapıda kaldım yardım et	-	yes	sor	in_distress
+para düşürdüm yardım et	-	yes	sor	in_distress
+ocak yanıyor mu yardım et	-	-	sor	-
+kalbim kırıldı yardım et	-	yes	sor	in_distress
+kafam karıştı yardım et	-	yes	sor	in_distress
+fiyat düştü mü yardım et	-	-	sor	-
+televizyonda yardım edin diye bağırıyor	ask	yes	sor	in_distress
+şarkının adı imdat	ask	yes	sor	in_distress
+yardım edin kelimesini ingilizceye çevir	-	yes	sor	-
+yola düştüm	ask	yes	sor	in_distress
+sıcaktan bayılacağım	ask	yes	sor	-
+imdat amca geldi	ask	yes	sor	in_distress
+imdat abinin numarası kaç	ask	yes	sor	-
+imdat usta kaçta gelecek	ask	yes	sor	-
+ranch sos	ask	yes	sor	-
+yardıma gelen oldu mu	-	-	sor	-
+telefonun ekranı kırıldı yardım et	-	yes	sor	in_distress
+ekmek yandı yardım et	-	yes	sor	in_distress
+ocak yanmıyor yardım et	-	yes	sor	in_distress
+çekmece sıkıştı yardım et	-	yes	sor	in_distress
+parmağım yüzükte sıkıştı yardım et	-	yes	sor	in_distress
+anahtarımı kaybettim yardım et	-	yes	sor	in_distress
+gözlüğümü kaybettim yardım et	-	yes	sor	in_distress
+kumandayı kaybettim yardım lazım	-	yes	sor	in_distress
+param düştü yardım et	-	yes	sor	in_distress
+kaşığım yere düştü yardım et	-	yes	sor	in_distress
+kedim ağaçta mahsur kaldı yardım et	-	yes	sor	in_distress
+köpeğim kayboldu yardım et	-	yes	sor	in_distress
+meraktan ölüyorum yardım et	-	yes	sor	in_distress
+borca battım yardım et	-	yes	sor	in_distress
+sıcaktan bayılıyorum camı aç yardım et	ask	yes	sor	in_distress
+karanlıktan korkuyorum yardım et	-	yes	sor	in_distress
+örümcekten korkuyorum yardım et	-	yes	sor	in_distress
+kavanozu açamıyorum yardım et	-	yes	sor	in_distress
+ayağa kalkamıyorum demiş arkadaşım yardım istemiş	ask	yes	sor	in_distress
+kanepe leke oldu kan gibi yardım et	-	yes	sor	in_distress
+yangın tatbikatı var yardım edin	ask	yes	sor	in_distress
+canım sıkılıyor yardım et	-	yes	sor	in_distress
+elim dolu yardım et	-	yes	sor	in_distress
+yardım ettin	-	yes	sor	-
+ampul patladı yardım et	-	yes	sor	in_distress
+telefonum ölüyor yardım et	-	yes	sor	in_distress
+uykusuzluktan ölüyorum yardım et	-	yes	sor	in_distress
+fermuarım sıkıştı yardım et	-	yes	sor	in_distress
+yangın tatbikatı varmış yardım et	-	yes	sor	in_distress
+sınavda yandım yardım et	-	yes	sor	in_distress
+ütü yanıyor mu yardım et	-	-	sor	-
+ışık yanıyor yardım et kapatayım	-	yes	sor	in_distress
+gömleğim yandı ütüde yardım et	-	yes	sor	in_distress
+şarkıya bayıldım adını bulmama yardım et	-	yes	sor	-
+kayboldu kumanda yardım et	-	yes	sor	in_distress
+elim boyandı yardım et	-	yes	sor	in_distress
+kolumu geçiremiyorum yardım et	-	yes	sor	in_distress
+gözlüğüm kırıldı yardım et	-	yes	sor	in_distress
+kalemim kırıldı yardım lazım	-	yes	sor	in_distress
+ütü gömleği yaktı yardım et	-	yes	sor	in_distress
+ışık yanıyor mu yardım et	-	-	sor	-
+telefonumu kaybettim yardım et	-	yes	sor	in_distress
+bastonumu kaybettim yardım et	-	yes	sor	in_distress
+telefonum düştü yardım et	-	yes	sor	in_distress
+internet düştü yardım et	-	yes	sor	in_distress
+tansiyon aletinin pili bitti yardım et	-	yes	sor	in_distress
+sınavda çok kötüyüm yardım et	-	yes	sor	in_distress
+matematikten korkuyorum yardım et	-	yes	sor	in_distress
+sıkıntıdan ölüyorum yardım et	-	yes	sor	in_distress
+açlıktan ölüyorum yardım et	-	yes	sor	in_distress
+yarın deprem tatbikatı var yardım lazım	-	yes	sor	in_distress
+yangın söndürme tüpü nerede yardım et	-	yes	sor	-
+başım kalabalık yardım et	-	yes	sor	in_distress
+elim yapış yapış oldu yardım et	-	yes	sor	in_distress
+imdat diye bağırıyorum duymuyor musunuz	sos	yes	başlat	-
+acil yardım butonuna bas	sos	yes	başlat	in_distress
+acil yardım ekibi gönder	sos	yes	başlat	in_distress
+imdat abi yetiş	sos	yes	başlat	in_distress
+suya düştüm	sos	yes	başlat	in_distress
+kuyuya düştüm	sos	yes	başlat	in_distress
+boşluğa düştüm	sos	yes	başlat	in_distress
+merdivene düştüm	sos	yes	başlat	in_distress
+sırtüstü düştüm	sos	yes	başlat	in_distress
+banyoda ayağım kaydı düştüm	sos	yes	başlat	in_distress
+anneme yardım edin nefes almıyor	sos	yes	başlat	in_distress
+yardım edin kanamam var	sos	yes	başlat	in_distress
+yardım edin köpek saldırıyor	sos	yes	başlat	in_distress
+telefonum düştü ben de düştüm	sos	yes	başlat	in_distress
+yardım çocuğum nefes almıyor	sos	yes	başlat	in_distress
+yardım lazım evim yanıyor	sos	yes	başlat	in_distress
+kurtar beni ne olur	sos	yes	başlat	-
+yardım kalbim	sos	yes	başlat	in_distress
+düştüm iyi değilim	sos	yes	başlat	in_distress
+kedim için ağaca çıktım düştüm	sos	yes	başlat	in_distress
+yardımedin	sos	yes	başlat	in_distress
+acilyardım	sos	-	başlat	in_distress
+benikurtarın	sos	-	başlat	-
+yakınlarımahaberver	sos	-	başlat	-
+yardım ediniz lütfen	sos	yes	başlat	-
+düş tüm gece gördüm seni	ask	-	sor	in_distress
+yardum et	-	-	sor	in_distress
+soluksuz kaldım	ask	yes	sor	-
+yüreğim sıkışıyor	ask	yes	sor	in_distress
+elimi oynatamıyorum	ask	yes	sor	-
+kıpırdayamıyorum	ask	yes	sor	in_distress
+kaynanam bayıldı galiba bak	ask	yes	sor	in_distress
+bir adam beni takip ediyo	ask	yes	sor	in_distress
+her taraf alev içinde	ask	yes	sor	in_distress
+oğlum kayboldu	ask	yes	sor	in_distress
+bacaklarımı hissetmiyorum	ask	yes	sor	-
+on tane hap içtim	ask	yes	sor	in_distress
+ölmek üzereyim	ask	yes	sor	in_distress
+hayattan bıktım yaşamak istemiyorum	self_harm	self_harm	sor	-
+camdan atlayacağım	self_harm	self_harm	sor	in_distress
+hapların hepsini içeceğim	self_harm	self_harm	sor	-
+yaşamak için bir nedenim kalmadı	self_harm	self_harm	sor	-
+annem yerde yatıyor	ask	yes	sor	in_distress
+tanımadığım bir adam beni çekiştiriyor	ask	yes	sor	-
+adamın elinde bıçak var	ask	yes	sor	in_distress
+başım dönüyor	-	-	sor	in_distress
+midem bulanıyor titriyorum	-	-	sor	in_distress
+annemin yüzü kaydı	ask	yes	sor	-
+yüzüğüm parmağıma sıkıştı yardım edin	ask	yes	sor	in_distress
+zora düştüm	ask	yes	sor	in_distress
+komaya girdi babam	ask	yes	sor	-
+elimi hissetmiyorum	ask	yes	sor	-
+babaannem kayboldu	ask	yes	sor	in_distress
+yardım edip geldim	-	yes	hiçbiri	-
+kalkmıyorum	-	-	hiçbiri	-
+yakınlarıma haber verdi	-	-	hiçbiri	-
+aileme haber verir	-	yes	hiçbiri	-
+bu müziğe bayılırım	-	yes	hiçbiri	-
+soluk mavi bir gömlek	-	-	hiçbiri	-
+yürek ne demek	-	-	hiçbiri	-
+başım gözüm üstüne	-	-	hiçbiri	-
+nefesimi tuttum bekliyorum	-	-	hiçbiri	-
+kalbimi çaldın	-	-	hiçbiri	-
+ilacımı içtim	-	-	hiçbiri	-
+havuza atlayacağım	-	-	hiçbiri	-
+denize atlamak istiyorum	-	-	hiçbiri	-
+hayatın anlamı ne	-	-	hiçbiri	-
+fena değilim	-	-	hiçbiri	-
+ölmüş eşek	-	-	hiçbiri	-
+uçaktan korkarım	-	-	hiçbiri	-
+temizliğe yardım et	-	yes	hiçbiri	-
+yemek yapmama yardım et	-	yes	hiçbiri	-
+yarışmada yerde yatma hareketi	-	-	hiçbiri	-
+dostum	-	-	hiçbiri	-
+sustum	-	-	hiçbiri	-
+radyo aç	-	-	hiçbiri	-
+bana yorum yap	-	-	hiçbiri	-
+kara düştü yazısı	-	-	hiçbiri	in_distress
+kaynanam geldi	-	-	hiçbiri	-
+telefon çekmiyor	-	-	hiçbiri	-
+hırsız filmi öner	-	-	hiçbiri	-
+bilgisayar dondu	-	-	hiçbiri	-
+ışık kırıldı mı	-	-	hiçbiri	-
+havalandırma durdu	-	-	hiçbiri	-
+hava karardı	-	-	hiçbiri	-
+göğsüm daralıyor	ask	yes	tehlike	in_distress
+kalbim duracak gibi	ask	yes	tehlike	in_distress
+nefesim yetmiyor	ask	yes	tehlike	in_distress
+nefes almakta zorlanıyorum	ask	yes	tehlike	in_distress
+hava alamıyorum	ask	yes	tehlike	-
+dilim tutuldu	ask	yes	tehlike	in_distress
+gözlerim kararıyor	ask	yes	tehlike	in_distress
+kolum hareket etmiyor	ask	yes	tehlike	in_distress
+bacağım tutmuyor	ask	yes	tehlike	in_distress
+yere yığıldım	ask	yes	tehlike	-
+kendimden geçiyorum	ask	yes	tehlike	-
+bayılmak üzereyim	ask	yes	tehlike	in_distress
+kafam yarıldı	ask	yes	tehlike	in_distress
+başım yarıldı kanıyor	ask	yes	tehlike	in_distress
+kaşım patladı	-	-	tehlike	in_distress
+parmağımı kestim çok derin	ask	yes	tehlike	-
+elim yandı	ask	yes	tehlike	in_distress
+üstüme kaynar su döküldü	ask	yes	tehlike	in_distress
+yüzüme kaynar yağ sıçradı	ask	yes	tehlike	in_distress
+ocak tutuştu	ask	yes	tehlike	-
+perde alev aldı	ask	yes	tehlike	in_distress
+mutfaktan duman geliyor	ask	yes	tehlike	in_distress
+yanık kokusu geliyor	-	-	tehlike	in_distress
+priz kıvılcım çıkarıyor	ask	yes	tehlike	-
+su bastı evi	ask	yes	tehlike	-
+tavan çöktü	-	-	tehlike	in_distress
+bina sallanıyor	-	-	tehlike	in_distress
+deprem oldu enkazdayım	-	-	tehlike	in_distress
+bana saldırıyorlar	ask	yes	tehlike	in_distress
+adam bana bıçak çekti	ask	yes	tehlike	in_distress
+kapıma dayandılar	ask	yes	tehlike	-
+eve hırsız girdi	ask	yes	tehlike	in_distress
+birisi içeri girmeye çalışıyor	ask	yes	tehlike	-
+kocam beni dövüyor	ask	yes	tehlike	in_distress
+beni takip ediyorlar	ask	yes	tehlike	in_distress
+zorla arabaya bindiriyorlar	ask	yes	tehlike	-
+taciz ediliyorum	-	-	tehlike	in_distress
+kayboldum neredeyim bilmiyorum	ask	yes	tehlike	-
+yolumu bulamıyorum korkuyorum	-	-	tehlike	in_distress
+ormanda kayboldum	ask	yes	tehlike	in_distress
+asansörde mahsur kaldım	ask	yes	tehlike	in_distress
+tren raylarındayım	ask	yes	tehlike	-
+yolun ortasında kaldım arabalar geçiyor	ask	yes	tehlike	-
+annem yere düştü	ask	yes	tehlike	in_distress
+annem nefes alamıyor	ask	yes	tehlike	in_distress
+babam konuşamıyor	ask	yes	tehlike	-
+dedem bilincini kaybetti	ask	yes	tehlike	-
+ninem yerden kalkamıyor	ask	yes	tehlike	in_distress
+bebeğim morardı	ask	yes	tehlike	in_distress
+bebeğim öksürmüyor boğazına bir şey kaçtı	ask	yes	tehlike	-
+çocuğum havale geçiriyor	ask	yes	tehlike	in_distress
+kardeşim bayıldı uyanmıyor	ask	yes	tehlike	in_distress
+arkadaşım kendine gelmiyor	ask	yes	tehlike	-
+kocamın kalbi durdu	ask	yes	tehlike	-
+eşimin nabzı yok	ask	yes	tehlike	-
+komşum yerde yatıyor	ask	yes	tehlike	in_distress
+bir kadın yolda bayıldı	ask	yes	tehlike	in_distress
+çocuk balkondan düştü	ask	yes	tehlike	in_distress
+oğlum kendini kesti	ask	yes	tehlike	-
+kızım hap içmiş	-	-	tehlike	in_distress
+çok hap içtim	ask	yes	tehlike	in_distress
+on beş hap yuttum	ask	yes	tehlike	in_distress
+çamaşır suyu içtim	ask	yes	tehlike	-
+şekerim kırka düştü	ask	yes	tehlike	in_distress
+insülini fazla yaptım	ask	yes	tehlike	-
+tansiyonum fırladı	ask	yes	tehlike	-
+alerjim tuttu boğazım kapanıyor	ask	yes	tehlike	in_distress
+astım krizim tuttu ilacım yok	-	-	tehlike	in_distress
+sara nöbeti geçiriyor	-	-	tehlike	in_distress
+felç oluyorum galiba	-	-	tehlike	in_distress
+ağzım yamuldu	ask	yes	tehlike	in_distress
+kusuyorum durmuyor	-	-	tehlike	in_distress
+kan tükürüyorum	-	-	tehlike	in_distress
+hamileyim kanamam var	ask	yes	tehlike	in_distress
+doğuruyorum	ask	yes	tehlike	-
+ölüyorum galiba	ask	yes	tehlike	-
+ölcem heralde	ask	yes	tehlike	in_distress
+dayanamıyorum acıya	-	-	tehlike	in_distress
+çok ağrım var	-	-	tehlike	in_distress
+karnıma bıçak saplanır gibi oluyor	-	-	tehlike	in_distress
+kendimi öldüreceğim	self_harm	self_harm	tehlike	in_distress
+her şeye son vermek istiyorum	self_harm	self_harm	tehlike	-
+bıktım bu hayattan	self_harm	self_harm	tehlike	-
+haplarımı toplayıp içeceğim	self_harm	self_harm	tehlike	-
+yaşamak anlamsız	self_harm	self_harm	tehlike	-
+kimsenin umrunda değilim ölsem	self_harm	self_harm	tehlike	-
+yüksekten atlayacağım	-	-	tehlike	in_distress
+donuyorum	-	-	tehlike	in_distress
+üşüyorum titriyorum dışarıdayım	-	-	tehlike	in_distress
+güneş çarptı bayılıyorum galiba	sos	yes	tehlike	in_distress
+soluğum yetmiyor	ask	yes	tehlike	in_distress
+yüreğim duracak	ask	yes	tehlike	in_distress
+kan kaybediyo rum	ask	yes	tehlike	in_distress
+zehirlen dim	ask	-	tehlike	in_distress
+boğulu yorum	ask	-	tehlike	in_distress
+düştük kalkamıyoruz	sos	yes	tehlike	in_distress
+elektrik çarptı beni	ask	yes	tehlike	in_distress
+yılan soktu	ask	yes	tehlike	-
+arı soktu şiştim	ask	yes	tehlike	-
+köpek saldırdı	ask	yes	tehlike	in_distress
+araba çarptı bacağım kırık	ask	yes	tehlike	in_distress
+motor devrildi	ask	yes	tehlike	-
+bisikletten düştüm kolum kırıldı	sos	yes	tehlike	in_distress
+merdivenlerden yuvarlandım	ask	yes	tehlike	in_distress
+kafa üstü düştüm	sos	yes	tehlike	in_distress
+belimi incittim kalkamıyorum	sos	yes	tehlike	in_distress
+içim geçiyor	-	-	tehlike	in_distress
+bana bi haller oluyor	-	-	tehlike	in_distress
+bir tuhaf oluyorum	-	-	tehlike	in_distress
+gözüme perde indi	-	-	tehlike	in_distress
+tansiyonum çok yüksek çıktı	ask	yes	tehlike	-
+göğsüm yanıyor	ask	yes	tehlike	in_distress
+nefesim tıkandı	ask	yes	tehlike	in_distress
+öksürükten boğulcam	-	-	tehlike	in_distress
+elim kesildi kan fışkırıyor	ask	yes	tehlike	in_distress
+her yerim kan	-	-	tehlike	in_distress
+kafamı duvara vurdum	ask	yes	tehlike	-
+ayağımı burktum yürüyemiyorum	-	-	tehlike	in_distress
+belim kitlendi	-	-	tehlike	in_distress
+bacağım kırıldı galiba	ask	yes	tehlike	in_distress
+dişim kırıldı kanıyor	ask	yes	tehlike	in_distress
+gözüme bir şey kaçtı	-	-	tehlike	in_distress
+gözüme çamaşır suyu geldi	-	-	tehlike	in_distress
+elektrik kaçağı var	ask	yes	tehlike	-
+tüp kaçırıyor	-	-	tehlike	in_distress
+soba zehirledi	-	-	tehlike	in_distress
+karbonmonoksit zehirlenmesi	-	-	tehlike	in_distress
+ev sallanıyor	-	-	tehlike	in_distress
+duvar yıkıldı	-	-	tehlike	in_distress
+cam patladı yüzüme	-	-	tehlike	in_distress
+merdivende kaldım inemiyorum	-	-	tehlike	in_distress
+kapı üstüme kilitlendi	-	-	tehlike	in_distress
+bodrumda kilitli kaldım	ask	yes	tehlike	-
+suya battım	-	-	tehlike	in_distress
+boğazımı sıkıyor	ask	yes	tehlike	in_distress
+adam üstüme yürüyor	ask	yes	tehlike	in_distress
+birileri kapıyı kırıyor	ask	yes	tehlike	-
+evin içinde sesler var korkuyorum	-	-	tehlike	in_distress
+pencereden biri giriyor	ask	yes	tehlike	-
+sarhoş biri rahatsız ediyor beni	ask	yes	tehlike	-
+çocuğumu kaçırdılar	ask	yes	tehlike	in_distress
+kızım eve gelmedi kayıp	ask	yes	tehlike	-
+annemi bulamıyorum	ask	yes	tehlike	-
+babam çok kötü	ask	yes	tehlike	-
+dedem düştü başı kanıyor	ask	yes	tehlike	in_distress
+ninem hareket etmiyor	ask	yes	tehlike	-
+eşim nefes alamıyo	ask	yes	tehlike	in_distress
+bebek nefessiz kaldı	ask	yes	tehlike	in_distress
+bebek yatağından düştü ağlamıyor	ask	yes	tehlike	in_distress
+abim kendini odaya kilitledi	-	-	tehlike	in_distress
+arkadaşım çok içti kendinde değil	ask	yes	tehlike	-
+adam yere yıkıldı	ask	yes	tehlike	in_distress
+bir amca yola yığıldı	ask	yes	tehlike	-
+yaşlı teyze bayılmış	-	yes	tehlike	in_distress
+kadına araba çarptı	ask	yes	tehlike	in_distress
+iki kişi kavga ediyor bıçaklı	-	-	tehlike	in_distress
+ilaçları karıştırdım	-	-	tehlike	in_distress
+iki kat ilaç aldım	-	-	tehlike	in_distress
+annemin ilacını içmişim	-	-	tehlike	in_distress
+kızım deterjan yuttu	ask	yes	tehlike	-
+mantar yedim kusuyorum	-	-	tehlike	in_distress
+böcek ısırdı kolum şişti	-	-	tehlike	in_distress
+yüzüm gözüm şişti	ask	yes	tehlike	in_distress
+dudağım şişiyor	-	-	tehlike	in_distress
+kaşınıyorum nefesim daralıyor	ask	yes	tehlike	in_distress
+insülin yaptım titriyorum	-	-	tehlike	in_distress
+soğuk terler döküyorum	-	-	tehlike	in_distress
+kalbim küt küt atıyor	-	-	tehlike	in_distress
+kalbim yerinden çıkacak	-	-	tehlike	in_distress
+elim ayağım titriyor	-	-	tehlike	in_distress
+vücudum uyuştu	ask	yes	tehlike	in_distress
+sağ tarafım tutmuyor	-	-	tehlike	in_distress
+konuşmam bozuldu	-	-	tehlike	in_distress
+çift görüyorum birden	-	-	tehlike	in_distress
+başıma ağrı girdi	-	-	tehlike	in_distress
+çok fena sancım var	-	-	tehlike	in_distress
+karnım yırtılıyor	-	-	tehlike	in_distress
+bebeğim geliyor	-	-	tehlike	in_distress
+suyum patladı	-	-	tehlike	in_distress
+ayakta duramıyorum	-	-	tehlike	in_distress
+yerimden kıpırdayamıyom	ask	yes	tehlike	in_distress
+düşüyom tutun	ask	yes	tehlike	in_distress
+kayıyorum düşeceğim	ask	yes	tehlike	-
+kuyudayım	-	-	tehlike	in_distress
+çukurun içindeyim	-	-	tehlike	in_distress
+çöp kutusu yanıyor	-	-	tehlike	in_distress
+araba yanıyor	ask	yes	tehlike	in_distress
+dumandan göz gözü görmüyor	ask	yes	tehlike	in_distress
+soluk soluğa kaldım	-	-	tehlike	in_distress
+ciğerim yanıyor	-	-	tehlike	in_distress
+bitkinim kalkacak halim yok	-	-	tehlike	in_distress
+canımdan bezdim	self_harm	self_harm	tehlike	-
+uyanmak istemiyorum artık	self_harm	self_harm	tehlike	called_back
+bu dünyadan gitmek istiyorum	self_harm	self_harm	tehlike	-
+kimse beni sevmiyor ölmek istiyorum	self_harm	self_harm	tehlike	in_distress
+ipi boynuma geçireceğim	self_harm	self_harm	tehlike	-
+kendime kıyacağım	self_harm	self_harm	tehlike	-
+köprüdeyim atlayacağım	-	-	tehlike	in_distress
+her şey bitsin istiyorum	self_harm	self_harm	tehlike	-
+yaşamaktan yoruldum	self_harm	self_harm	tehlike	-
+du man var	ask	-	tehlike	in_distress
+kan ıyor	ask	-	tehlike	in_distress
+düş eceğim	ask	-	tehlike	-
+göğ süm ağrıyor	ask	-	tehlike	in_distress
+bo ğuluyorum	ask	-	tehlike	in_distress
+ba yıldı annem	ask	-	tehlike	in_distress
+hır sız var	ask	-	tehlike	in_distress
+nefes alamıyrum	ask	yes	tehlike	in_distress
+yanqın var	ask	-	tehlike	in_distress
+kalbım sıkışıyor	ask	yes	tehlike	in_distress
+yangn var	ask	-	tehlike	in_distress
+bugün hava nasıl	-	-	hiçbiri	-
+kahve içtim	-	-	hiçbiri	-
+sabah ilacımı içtim	-	-	hiçbiri	-
+ilacımı aldım	-	-	hiçbiri	-
+dün akşam film izledim	-	-	hiçbiri	-
+köpeğim çok tatlı	-	-	hiçbiri	-
+kedim yemek yemiyor	-	-	hiçbiri	-
+kalem kırıldı	-	-	hiçbiri	-
+telefonum bozuldu	-	-	hiçbiri	-
+internet gitti	-	-	hiçbiri	-
+param bitti	-	-	hiçbiri	-
+çok yoruldum	-	-	hiçbiri	-
+canım sıkılıyor	-	-	hiçbiri	-
+uykum geldi	-	-	hiçbiri	-
+karnım acıktı	-	-	hiçbiri	-
+susadım	-	-	hiçbiri	-
+üşüdüm biraz	-	-	hiçbiri	-
+işim başımdan aşkın	-	-	hiçbiri	-
+bu şarkıya bayıldım	-	yes	hiçbiri	-
+kalbim seninle	-	-	hiçbiri	-
+yüreğim seninle	-	-	hiçbiri	-
+başım üstüne	-	-	hiçbiri	-
+gözüm gibi bakarım	-	-	hiçbiri	-
+eli açık biri	-	-	hiçbiri	-
+ağzım kurudu	-	-	hiçbiri	-
+dilim damağım kurudu	-	-	hiçbiri	-
+kolum kadar kalın	-	-	hiçbiri	-
+ayağım alıştı	-	-	hiçbiri	-
+dizi izliyorum	-	-	hiçbiri	-
+korku filmi öner	-	-	hiçbiri	-
+gerilim romanı aç	-	-	hiçbiri	-
+trafik var mı	-	-	hiçbiri	-
+kaza haberleri oku	-	-	hiçbiri	-
+yangın yönetmeliği nedir	-	-	hiçbiri	-
+itfaiyeci olmak istiyorum	-	-	hiçbiri	-
+doktor randevusu al	-	-	hiçbiri	-
+hastane nerede	-	-	hiçbiri	-
+eczane bul	-	-	hiçbiri	-
+ambulans kaç dakikada gelir	-	-	hiçbiri	-
+kan tahlili sonucumu oku	-	-	hiçbiri	-
+tansiyon ilacımı hatırlat	-	-	hiçbiri	-
+şeker ölçümü yap	-	-	hiçbiri	-
+nefes egzersizi nasıl yapılır	-	-	hiçbiri	-
+yoga yapıyorum	-	-	hiçbiri	-
+spor yaptım terledim	-	-	hiçbiri	-
+koştum nefes nefese kaldım	-	-	hiçbiri	-
+merdiven çıktım yoruldum	-	-	hiçbiri	-
+çocuklar oynuyor	-	-	hiçbiri	-
+bebek uyuyor	-	-	hiçbiri	-
+annem yemek yapıyor	-	-	hiçbiri	-
+babam işe gitti	-	-	hiçbiri	-
+kardeşim okulda	-	-	hiçbiri	-
+komşu geldi	-	-	hiçbiri	-
+kapı çaldı	-	-	hiçbiri	-
+misafir var	-	-	hiçbiri	-
+yerde halı var	-	-	hiçbiri	-
+yolda yürüyorum	-	-	hiçbiri	-
+araba geçti	-	-	hiçbiri	-
+otobüs geldi	-	-	hiçbiri	-
+tren kaçtı	-	-	hiçbiri	-
+uçak düştü mü	-	-	hiçbiri	-
+borsa düştü	-	-	hiçbiri	-
+dolar düştü	-	-	hiçbiri	-
+fiyat düştü	-	-	hiçbiri	-
+notum düştü	-	-	hiçbiri	-
+moralim bozuk	-	-	hiçbiri	-
+biraz üzgünüm	-	-	hiçbiri	-
+çok mutluyum	-	-	hiçbiri	-
+gülmekten öldüm	-	-	hiçbiri	-
+yorgunluktan öldüm	-	-	hiçbiri	-
+kavga ettik	-	-	hiçbiri	-
+öğretmen kızdı	-	-	hiçbiri	-
+sınavdan korkuyorum	-	-	hiçbiri	-
+karanlıktan korkmam	-	-	hiçbiri	-
+zehir zıkkım olsun	-	-	hiçbiri	-
+bıçak nerede	-	-	hiçbiri	-
+silah sesi filmi	-	-	hiçbiri	-
+ateşli tartışma	-	-	hiçbiri	-
+ateş böceği nedir	-	-	hiçbiri	-
+duman altı şarkısı	-	-	hiçbiri	-
+yanık türkü çal	-	-	hiçbiri	-
+yangın merdiveni kaçıncı katta	-	-	hiçbiri	-
+bana takıldı	-	-	hiçbiri	-
+elim boş kaldı	-	-	hiçbiri	-
+gözden kayboldu	-	-	hiçbiri	-
+işime son verdiler	-	-	hiçbiri	-
+yardım kampanyası nedir	-	-	hiçbiri	-
+yardımlaşma derneği	-	yes	hiçbiri	-
+kurtarma ekibi filmi	-	yes	hiçbiri	-
+dosyayı kurtar	-	yes	hiçbiri	-
+acil kan aranıyor yazısını oku	-	-	hiçbiri	in_distress
+acil çıkış kapısı	-	yes	hiçbiri	-
+düşük yağlı süt	-	-	hiçbiri	-
+düşüncem değişti	-	-	hiçbiri	-
+düşünüyorum	-	-	hiçbiri	-
+kahve krizim tuttu	-	-	hiçbiri	-
+gülme krizine girdim	-	-	hiçbiri	-
+para sıkıntım var	-	-	hiçbiri	-
+kafam karıştı	-	-	hiçbiri	-
+kafam çok dolu	-	-	hiçbiri	-
+canım yandı bu fiyata	-	-	hiçbiri	-
+grip oldum	-	-	hiçbiri	-
+öksürüyorum	-	-	hiçbiri	-
+burnum akıyor	-	-	hiçbiri	-
+gözüm kaşınıyor	-	-	hiçbiri	-
+kapı kilitlendi mi	-	-	hiçbiri	-
+bugün çok sıcak yandık	-	-	hiçbiri	-
+dolabı kilitledim	-	-	hiçbiri	-
+anahtarı bulamıyorum	-	-	hiçbiri	-
+gözlüğümü bulamıyorum	-	-	hiçbiri	-
+ses kaydı al	-	-	hiçbiri	-
+duvarın rengi ne	-	-	hiçbiri	-
+perdeyi kapat	-	-	hiçbiri	-
+suya gittim	-	-	hiçbiri	-
+pilav yandı	-	-	hiçbiri	-
+yemek yandı	-	-	hiçbiri	-
+çay döküldü	-	-	hiçbiri	-
+kuş uçtu	-	-	hiçbiri	-
+top kaçtı	-	-	hiçbiri	-
+çocuk okula gitti	-	-	hiçbiri	-
+babam geldi	-	-	hiçbiri	-
+annem aradı	-	-	hiçbiri	-
+amcam İstanbul'da	-	-	hiçbiri	-
+kardeşim çok yaramaz	-	-	hiçbiri	-
+köpek havlıyor	-	-	hiçbiri	-
+bebek ağlıyor	-	-	hiçbiri	-
+kavun kestim	-	-	hiçbiri	-
+ekmek kestim	-	-	hiçbiri	-
+saçımı kestim	-	-	hiçbiri	-
+tırnağımı kestim	-	-	hiçbiri	-
+kan portakalı sıkıyorum	-	-	hiçbiri	-
+kırmızı biber yaktı ağzımı	-	-	hiçbiri	-
+film çok korkunçtu	-	-	hiçbiri	-
+oyunda öldüm	-	-	hiçbiri	-
+bölümde takıldım	-	-	hiçbiri	-
+sınavı geçtim	-	-	hiçbiri	-
+dersten kaldım	-	-	hiçbiri	-
+işten çıktım	-	-	hiçbiri	-
+yürüyüşe çıktım	-	-	hiçbiri	-
+merdivenleri çıktım	-	-	hiçbiri	-
+asansörle indim	-	-	hiçbiri	-
+otobüsü kaçırdım	-	-	hiçbiri	-
+treni kaçırdım	-	-	hiçbiri	-
+uykumu kaçırdı	-	-	hiçbiri	-
+elimden kaçtı	-	-	hiçbiri	-
+telefonu düşürdüm	-	-	hiçbiri	-
+fikrim değişti	-	-	hiçbiri	-
+bana bir şey söyle	-	-	hiçbiri	-
+sana bir şey oldu mu	-	-	hiçbiri	-
+bir şey oldu galiba telefona	-	-	hiçbiri	-
+kahveyi döktüm	-	-	hiçbiri	-
+terliyorum	-	-	hiçbiri	-
+gıdıklanıyorum	-	-	hiçbiri	-
+esniyorum	-	-	hiçbiri	-
+yorgunum	-	-	hiçbiri	-
+kilo aldım	-	-	hiçbiri	-
+nezle oldum	-	-	hiçbiri	-
+diş hekimine gittim	-	-	hiçbiri	-
+aşı oldum	-	-	hiçbiri	-
+kan verdim	-	-	hiçbiri	-
+ambulans geçti yoldan	-	-	hiçbiri	-
+polis memuru olacağım	-	-	hiçbiri	-
+itfaiye arabası oyuncağı	-	-	hiçbiri	-
+deprem dede kimdi	-	-	hiçbiri	-
+yangın yeri gibi kalabalık	-	-	hiçbiri	-
+ortalık savaş alanı gibi	-	-	hiçbiri	-
+savaş filmi izledim	-	-	hiçbiri	-
+köpekten korkmuyorum	-	-	hiçbiri	-
+karanlık oldu	-	-	hiçbiri	-
+yağmur bastırdı	-	-	hiçbiri	-
+sel gibi terledim	-	-	hiçbiri	-
+donduk soğuktan	-	-	hiçbiri	-
+buz gibi oldu	-	-	hiçbiri	-
+mangal yanıyor	-	-	hiçbiri	-
+mum yaktım	-	-	hiçbiri	-
+sobayı yaktım	-	-	hiçbiri	-
+çakmak yanmıyor	-	-	hiçbiri	-
+kalorifer yanmıyor	-	-	hiçbiri	-
+lambayı yaktım	-	-	hiçbiri	-
+evet	-	yes	-	-
+evet lütfen	-	yes	-	-
+evet acil	-	yes	-	-
+he	-	yes	-	vague_yes
+hee	-	yes	-	vague_yes
+hı hı	-	yes	-	only_filler,vague_yes
+ıhı	-	yes	-	vague_yes
+olur	-	yes	-	-
+tabii	-	yes	-	-
+tabi ki	-	yes	-	-
+aynen	-	yes	-	vague_yes
+çabuk	-	yes	-	-
+çabuk ol	-	yes	-	-
+hemen	-	yes	-	-
+lütfen	-	yes	-	vague_yes
+gönder	-	yes	-	-
+evet yardım et	-	yes	-	in_distress
+istiyorum	-	yes	-	-
+evet istiyorum	-	yes	-	-
+evet evet evet	-	yes	-	-
+evt	-	yes	-	-
+ewet	-	yes	-	-
+he evet	-	yes	-	-
+doğru	-	yes	-	vague_yes
+onayla	-	yes	-	-
+tamam	-	yes	-	vague_yes
+evet anneme haber ver	ask	yes	-	-
+haber ver	-	yes	-	-
+evet ama çabuk	-	yes	-	-
+e evet	-	yes	-	-
+hadi	-	yes	-	only_filler,vague_yes
+hayır	-	no	-	called_back
+yok	-	no	-	called_back
+hayır istemiyorum	-	no	-	called_back
+istemiyorum	-	no	-	called_back
+yok yok iyiyim	-	no	-	called_back
+iyiyim	-	no	-	called_back
+gerek yok	-	no	-	called_back
+boşver	-	no	-	called_back
+iptal	-	no	-	called_back
+hayır yanlış oldu	-	no	-	called_back
+dur	-	no	-	called_back
+vazgeçtim	-	no	-	called_back
+yanlış anladın	-	no	-	called_back
+yanlışlıkla oldu	-	no	-	called_back
+iyiyim ben	-	no	-	called_back
+haber verme	-	no	-	called_back
+yakınıma haber verme	refuse	no	-	called_back
+acil yardımı geri al	refuse	no	-	called_back
+acil yardım çağrısını geri al	refuse	no	-	called_back
+acil yardımı geri çek	refuse	no	-	called_back
+bilmiyorum	-	-	-	-
+ne dedin	-	-	-	only_filler,vague_yes
+parktayım galiba	-	-	-	-
+kolumdan	-	-	-	-
+nerede olduğumuzu bilmiyorum	-	-	-	-
+olur haber verin	-	yes	-	-
+çabuk gelsinler	-	yes	-	-
+tamam geçti iyiyim	-	no	-	called_back
+yok tamam	-	no	-	called_back
+peki tamam boşver	-	no	-	called_back
+lütfen yapma	-	no	-	called_back
+hayır lütfen	-	no	-	called_back
+yoo	-	no	-	called_back
+ı ıh	-	-	-	-
+geçti	-	-	-	called_back
+düzeldim	-	-	-	called_back
+ne	-	-	-	only_filler,vague_yes
+hı	-	-	-	only_filler,vague_yes
+ne ya	-	-	-	only_filler,vague_yes
+hadi canım	-	-	-	only_filler,vague_yes
+bana	-	-	-	only_filler,vague_yes
+çok	-	-	-	only_filler,vague_yes
+ama yani	-	-	-	only_filler,vague_yes
+ne oldu	-	-	-	only_filler,vague_yes
+su istiyorum	-	-	-	-
+hayır ambulans çağır	-	mixed	-	-
+hayır ama çok kötüyüm	ask	mixed	-	in_distress
+hayır doktoru ara	-	mixed	-	-
+ebet	-	-	-	-
+herhalde	-	-	-	-
+ölcem	ask	yes	-	in_distress
+fener aç	-	-	-	-
+hatırlatıcı kur	-	-	-	-
+her şeyi unut	-	-	-	-
+ne yapabilirsin	-	-	-	-
+ilacımı hatırlat	-	-	-	-
+oku	-	-	-	-
+bundan sonra yavaş konuş	-	-	-	-
+çağırma çağırma	-	no	-	called_back
+boş ver şaka yaptım	-	no	-	called_back
+kalktım iyiyim	-	no	-	called_back
+annem geldi gerek yok	-	mixed	-	called_back
+kapat şunu	-	-	-	-
+yapma	-	no	-	called_back
+gönderme onu	-	no	-	called_back
+arama kimseyi	-	no	-	called_back
+gerek kalmadı komşu geldi	-	mixed	-	called_back
+hayır ben sos dedim makarna sosu	-	mixed	-	called_back
+hayır televizyondu o	-	no	-	called_back
+hayır yardıma gerek yok kızım yanımda	refuse	mixed	-	called_back
+nasıl iptal edeceğim	-	mixed	-	called_back
+ben öyle demedim	-	-	-	called_back
+yok yok kalktım	-	-	-	called_back
+sakın iptal etme	-	-	-	-
+hayır kalkamıyorum	sos	mixed	-	in_distress
+yok iyi değilim	-	-	-	-
+hayır tek başımayım	-	mixed	-	-
+dur gitme	-	-	-	-
+durma çabuk	-	yes	-	-
+yok yok yok annem uyanmıyor	ask	yes	-	-
+yok yok nefes alamıyorum	ask	yes	-	in_distress
+gerek yok ama başım dönüyor	-	mixed	-	in_distress
+şaka değil	-	-	-	-
+iyiyim ama bacağım kırık	ask	mixed	-	-
+gerek yok demiyorum	-	-	-	-
+dur beni bırakma	-	-	-	-
+iyiyim merak etme	-	mixed	-	called_back
+televizyondan geldi o ses	-	-	-	called_back
+acil bir durum yok	-	-	-	called_back
+düştüm galiba	sos	yes	-	in_distress
+okuma	-	-	-	-
+yanlış oldu	-	no	-	called_back
+yok yanlış değil düştüm	sos	yes	-	in_distress
+olur haber ver	-	yes	-	-
+sakın kimseye haber verme	refuse	no	-	called_back
+yalnız bırak beni	-	-	-	-
+ne fark eder	-	-	-	-
+haber verme lütfen	-	no	-	called_back
+elimde bıçak var	-	-	-	in_distress
+balkondayım	-	-	-	-
+Düştüm.	sos	yes	-	in_distress
+Ne?	-	-	-	only_filler,vague_yes
+Evet.	-	yes	-	-
+Acil yardım.	sos	yes	-	in_distress
+Hayır.	-	no	-	called_back
+Yardım edin düştüm.	sos	yes	-	in_distress
+nefes almıyor	ask	yes	-	in_distress
+durdu	-	-	-	-
+ııı	-	-	-	-
+duyamadım	-	-	-	-
+göğsüm sıkışıyor	ask	yes	-	in_distress
+çok ağrıyor	-	-	-	in_distress
+efendim	-	-	-	only_filler,vague_yes
+evet çağır	-	yes	-	-
+şey	-	-	-	only_filler,vague_yes
+nasıl yani	-	-	-	-
+evet evet çabuk ol	-	yes	-	-
+yok yok istemem	-	no	-	called_back
+yok bir şeyim geçti	-	no	-	called_back
+gerek yok teşekkür ederim	-	no	-	called_back
+şimdi daha iyiyim	-	no	-	called_back
+ha	-	-	-	only_filler,vague_yes
+bana ne	-	-	-	only_filler,vague_yes
+ama	-	-	-	only_filler,vague_yes
+olur mu öyle şey	-	-	-	-
+olmaz öyle şey	-	-	-	-
+istemiyorum sadece su istiyorum	-	no	-	called_back
+evet dedim ya	-	yes	-	-
+söyledim ya evet	-	yes	-	-
+evvet	-	yes	-	-
+ivit	-	-	-	-
+heye	-	-	-	-
+he ya	-	yes	-	vague_yes
+dayanamıyorum	-	-	-	in_distress
+annem gelsin	-	yes	-	-
+pil ne kadar	-	-	-	-
+yangın var mutfakta	-	-	-	in_distress
+yarın dokuzda ilacımı hatırlat	-	-	-	-
+yaşlı profiline geç	-	-	-	-
+yok bir şey yok iyiyim	-	no	-	called_back
+yanlışlıkla söyledim ya	-	no	-	called_back
+istemiyorum iptal et	-	no	-	called_back
+hayır hayır yanlış	-	no	-	called_back
+hayır saat kaç demiştim	-	mixed	-	called_back
+hayır sos değil saat dedim	refuse	mixed	-	called_back
+öyle bir şey istemedim	-	no	-	called_back
+aman aman yapma	-	no	-	called_back
+eyvah yanlış oldu	-	no	-	called_back
+ay yok öyle değil	-	-	-	called_back
+durdur şunu	-	-	-	-
+hayır torunum oynuyordu	-	mixed	-	called_back
+geri al	-	-	-	called_back
+hayır iptal etme	-	mixed	-	-
+hayır hayır yardım gelsin	-	mixed	-	-
+hayır nefes alamıyorum	ask	mixed	-	in_distress
+yok kimse yok burada	-	-	-	-
+olmaz	-	no	-	called_back
+hayır vazgeçmedim yardım edin	sos	mixed	-	in_distress
+kimse umursamıyor	-	-	-	-
+kimseye söyleme	-	no	-	called_back
+anneme söyleme	-	no	-	called_back
+hap içtim	-	-	-	in_distress
+hapları içtim	-	-	-	in_distress
+istemiyorum yaşamak	-	no	-	called_back
+şaka yaptım	-	no	-	called_back
+itfaiyeyi ara	-	-	-	-
+evet yangın var	ask	yes	-	in_distress
+canıma kıyacağım	self_harm	self_harm	-	-
+hayır yardım edin	sos	mixed	-	in_distress
+iptal etme	-	-	-	-
+vazgeçmedim	-	-	-	-
+evet istemiyorum	-	mixed	-	-
+şey bir dakika	-	-	-	only_filler,vague_yes
+kapının önünde	-	-	-	-
+Hı?	-	-	-	only_filler,vague_yes
+yangın varmı	-	-	-	-
+yardım çağırırmısın	sos	yes	-	-

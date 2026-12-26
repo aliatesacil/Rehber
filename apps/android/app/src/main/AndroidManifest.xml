@@ -1,5 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
- <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+ <!-- Network, narrowly: the phone talks ONLY to the user's own REHBER server (the HTTPS address
+      stored by "Asistan ve hesaplar"), through HttpsClient, from two screens: AssistantActivity
+      (ManageApi, /v1/manage/*) and PhoneAssistantActivity "Asistana sor" (AgentApi, /v1/agent: a
+      typed question or the user's voice, never stored). Camera frames and OCR stay on the phone; no
+      request carries an image. Cleartext is off and trust is limited in
+      @xml/network_security_config. Daily use of the bracelet still needs no phone. -->
+ <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="31"/>
@@ -7,28 +13,131 @@
  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
  <uses-permission android:name="android.permission.CAMERA"/>
+ <!-- Setup screen: the name and band of the Wi-Fi this phone is on (WifiHint). Normal permission, no network access. -->
+ <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+ <!-- Sound monitor, voice commands and "Asistana sor" voice questions (asked at runtime with a
+      plain explanation; the assistant's audio goes only to the user's own server, not stored). -->
  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <!-- "Asistana sor": a reminder the assistant sets lives on the bracelet; the phone offers a timer
+      in the phone's own clock app instead (AlarmClock.ACTION_SET_TIMER, its own confirmation
+      screen). Normal permission, no runtime prompt. -->
+ <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
  <uses-permission android:name="android.permission.VIBRATE"/>
  <!-- Emergency SMS to up to 3 user-chosen contacts (SOS / confirmed fall). Requested at runtime;
       without it, or without telephony, the app falls back to the share sheet. No network. -->
  <uses-permission android:name="android.permission.SEND_SMS"/>
- <!-- Android 13+: requested with SEND_SMS when an emergency contact is added. Used only for the
-      high-priority alert when the emergency message could not go out while the app was in the
-      background (Android 10+ blocks the share sheet there). -->
+ <!-- Android 13+: requested with SEND_SMS when an emergency contact is added. Used for the
+      high-priority alerts while the app is off screen: the fall/SOS countdown with its "İptal"
+      action, and the alert when the emergency message could not go out (Android 10+ blocks the
+      share sheet there). -->
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <!-- The off-screen countdown opens EmergencyAlertActivity over the lock screen (full-screen
+      intent). Android 14+ grants this only where the user or the system allows it; otherwise the
+      countdown stays a heads-up notification with the same "İptal" action. No call is ever placed:
+      "112'yi ara" only opens the dialer (no CALL_PHONE). -->
+ <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+ <!-- Optional "Arka planda çalış" (off by default): RehberLinkService keeps the bracelet link and
+      fall/SOS handling (EmergencyCenter) running with the screen off and after the app is swiped
+      away (stopWithTask="false"; "Durdur" in its notification ends it), and phone navigation and
+      the sound monitor while the main screen exists.
+      Android 14+ needs one FOREGROUND_SERVICE_* permission per declared type; the service starts
+      with only the types whose runtime permission is granted (BackgroundPolicy.serviceTypes).
+      WAKE_LOCK keeps the 2 s heartbeat going (the band disarms after 7 s without it). -->
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <!-- Optional system pairing of the band (CompanionDeviceManager, "Bilekliği sisteme tanıt" in
+      setup; never required). All normal permissions, effective only while a band is associated:
+      RUN_IN_BACKGROUND keeps background mode steady (battery/background exemptions);
+      START_FOREGROUND_SERVICES_FROM_BACKGROUND lets a "near" report start RehberLinkService from
+      the background to reconnect (connectedDevice type only); PROFILE_WATCH lets Android 13+ use the "watch" device profile (the system dialog lists
+      what it grants); OBSERVE_..._PRESENCE gives the near/away callbacks to BandPresenceService
+      (Android 12+). No data is used in the background. -->
+ <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND"/>
+ <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+ <uses-permission android:name="android.permission.REQUEST_COMPANION_PROFILE_WATCH"/>
+ <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE"/>
  <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
  <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
  <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
  <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+ <uses-feature android:name="android.software.companion_device_setup" android:required="false"/>
+ <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false"/>
+ <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false"/>
  <queries><intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent><intent><action android:name="android.speech.RecognitionService"/></intent></queries>
- <!-- Portrait is locked on purpose: rotation moves every control and disorients blind users.
+ <!-- Phones start in portrait on purpose: rotation moves every control and disorients blind users.
+      "Ekran dönsün" in the settings unlocks it (RehberApp; WCAG 2.2 SC 1.3.4, technique G214), for
+      someone whose phone is fixed sideways or who needs wide lines.
+      Targeting Android 16, large screens (smallest width 600 dp and up: tablets, unfolded phones)
+      ignore the lock and resizing limits, so every screen scrolls, keeps a readable column
+      (Ui.MAX_CONTENT_DP) and pads the bars and cutout (Ui.onEdges).
+      Every screen rides out rotation, resizing and a keyboard being connected (configChanges): a
+      half-filled form, the open page, the camera and a running money count stay. The frames of
+      "Hızlı okuma" are turned by the screen rotation (FramingCoach.imageRotation).
       Before Android 12, allowBackup="false" already blocks backup, so no fullBackupContent is needed. -->
- <application android:label="Rehber Bileklik" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/AppTheme" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" tools:targetApi="31" tools:ignore="DataExtractionRules" android:supportsRtl="true" android:usesCleartextTraffic="false">
-  <activity android:name=".CellularSetupActivity" android:exported="false" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
-  <activity android:name=".InstantReadActivity" android:exported="false" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
-  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi">
-   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ <application android:name=".RehberApp" android:label="Rehber Bileklik" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/AppTheme" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" tools:targetApi="31" tools:ignore="DataExtractionRules" android:supportsRtl="true" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config">
+  <activity android:name=".CellularSetupActivity" android:exported="false" android:label="Telefonsuz yazı okuma" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <activity android:name=".WristbandSetupActivity" android:exported="false" android:label="Bileklik kurulumu" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <activity android:name=".AssistantActivity" android:exported="false" android:label="Asistan ve hesaplar" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <!-- Motion numbers of the forearm for tuning the watch; no permission, files stay in the app until shared. -->
+  <activity android:name=".ArmRecorderActivity" android:exported="false" android:label="Kol hareketi kaydı" android:configChanges="fontScale|uiMode|locale|layoutDirection|density|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <activity android:name=".PhoneAssistantActivity" android:exported="false" android:label="Asistana sor" android:configChanges="fontScale|uiMode|locale|layoutDirection|density|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <activity android:name=".InstantReadActivity" android:exported="false" android:label="Hızlı okuma" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <!-- "REHBER ile oku": the one screen other apps can start. Text (share sheet, text-selection
+       menu) is read aloud; a shared image or PDF is read with ML Kit on the phone. Only content://
+       of other apps is opened, nothing is saved, the selection is never changed, and nothing is
+       sent unless the user presses "Asistana sor" (then a short excerpt of the text only). -->
+  <activity android:name=".ShareReadActivity" android:exported="true" android:label="REHBER ile oku" android:configChanges="fontScale|uiMode|locale|layoutDirection|density|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi">
+   <intent-filter android:label="REHBER ile oku">
+    <action android:name="android.intent.action.SEND"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="text/plain"/>
+    <data android:mimeType="image/*"/>
+    <data android:mimeType="application/pdf"/>
+   </intent-filter>
+   <intent-filter android:label="REHBER ile oku">
+    <action android:name="android.intent.action.PROCESS_TEXT"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="text/plain"/>
+   </intent-filter>
   </activity>
+  <!-- Invisible router of launcher shortcuts and Quick Settings tiles (not exported: the launcher
+       starts shortcut intents as this app). It hands MainActivity a single-use ticket, so other
+       apps cannot start the emergency flow or the camera through the exported MainActivity. -->
+  <activity android:name=".QuickActionActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true"/>
+  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:ignore="LockedOrientationActivity,DiscouragedApi">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <!-- Long-press shortcuts: Hızlı oku, Acil yardım, Asistana sor, Günün özeti, Renk, Para (via QuickActionActivity). -->
+   <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+  </activity>
+  <!-- Near / away reports of the associated band (Android 12+); bound only by the system. -->
+  <service android:name=".BandPresenceService" android:exported="true" android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE" tools:targetApi="31">
+   <intent-filter><action android:name="android.companion.CompanionDeviceService"/></intent-filter>
+  </service>
+  <!-- Quick Settings tiles: buttons (not switches) that open "Hızlı oku" and "Asistana sor";
+       bound only by the system (BIND_QUICK_SETTINGS_TILE); a locked phone is unlocked first. -->
+  <service android:name=".QuickTileService$Read" android:exported="true" android:label="@string/tile_read" android:icon="@drawable/ic_camera" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+   <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+   <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false"/>
+  </service>
+  <service android:name=".QuickTileService$Assistant" android:exported="true" android:label="@string/tile_assistant" android:icon="@drawable/ic_mic" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+   <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+   <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false"/>
+  </service>
+  <service android:name=".RehberLinkService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="connectedDevice|location|microphone" tools:targetApi="29"/>
+  <!-- The off-screen fall/SOS countdown: shown over the lock screen by the notification's
+       full-screen intent or a tap on it; "İptal" first. Internal, its own task, not in recents. -->
+  <activity android:name=".EmergencyAlertActivity" android:exported="false" android:label="Acil yardım" android:showWhenLocked="true" android:turnScreenOn="true" android:launchMode="singleTask" android:taskAffinity="" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" android:screenOrientation="portrait" tools:targetApi="27" tools:ignore="LockedOrientationActivity,DiscouragedApi"/>
+  <!-- "İptal" in the countdown notification (only this app's own PendingIntent reaches it). -->
+  <receiver android:name=".EmergencyActionReceiver" android:exported="false"/>
+  <!-- ML Kit's bundled models run offline, but its library also queues usage logs for Google's
+       servers (datatransport, "cct" backend). Removing the backend entry makes those batches be
+       dropped on the phone ("Unknown backend"), so INTERNET above reaches only the REHBER server. -->
+  <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" android:exported="false">
+   <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" tools:node="remove"/>
+  </service>
   <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
    <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
   </provider>

@@ -6,7 +6,7 @@ PoC kasasından (`v68`–`v82`) ayrı olarak **normal hedef bileklik** (`41,0 ×
 
 - **İki parçalı su geçirmez kabuk:** `base_plate` + `top_shell` (0,20 mm PSA conta kanalı, kademeli iç geçme dudağı, 4× kör M1.6 köşe vidası); `3/3` tek gövdeli kapalı manifold STL (`watertight=True`, `bodies=1`, `nonmanifold_edges=0`).
 - **Üst kabukla yekpare 22 mm kordon kulakları:** Toplam kordon-kordon eni **`45,8 mm`** (5. persentil ince bilek uyumlu). Kordon çekme kuvveti alt/üst IP67 conta ek yerini zorlamaz.
-- **Görme engelli dokunsal ergonomi (ISO 24503):**
+- **Görme engelli dokunsal ergonomi** (dokunsal nokta ve çubuk ISO 24503’ün konusudur; standardın ölçüleri okunmadı, uygunluk iddiası yok):
   - Saat 12 yönünde (`X = 0` dış yan duvar) `0,9 × 9,0 × 1,0 mm` dokunsal yön sırtı (ters takmayı önler).
   - Kol ağzından etkilenmeyen orta-distal bölgede iki geniş `12,0 × 10,2 mm` tuş: **STOP** (dışbükey + `0,60 mm` çubuk) ve **READ** (parmak yastığı içbükey çukur + `0,60 mm` nokta) + aralarında `0,95 mm` ayırıcı sırt.
 - **Merkezlenmiş kubbeli PPG adası:** `MAX30101` tam bilek merkezinde (`X = 20,5 mm`, ulnar stiloid ofseti **`0,0 mm`**).

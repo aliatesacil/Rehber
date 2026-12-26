@@ -1,0 +1,21 @@
+BOOT sketch=RehberBaglantiTest
+EVT reason=201 t_ms=2450
+EVT reason=201 t_ms=4850
+EVT reason=201 t_ms=7250
+EVT reason=201 t_ms=9650
+EVT reason=201 t_ms=12100
+EVT reason=201 t_ms=14500
+RESULT test=nonet reasons=201,201,201,201,201,201 last=201 fail=NoNetwork status=1 connected=0
+READY send: w <ssid>
+EVT reason=15 t_ms=3300
+EVT reason=2 t_ms=4300
+EVT reason=15 t_ms=6150
+EVT reason=2 t_ms=6200
+EVT reason=2 t_ms=7200
+EVT reason=15 t_ms=9100
+EVT reason=2 t_ms=10100
+EVT reason=15 t_ms=12000
+EVT reason=2 t_ms=13000
+EVT reason=15 t_ms=14900
+RESULT test=badpass reasons=15,2,15,2,2,15,2,15,2,15 last=15 fail=BadPassword status=6 connected=0
+END

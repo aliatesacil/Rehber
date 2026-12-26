@@ -1,0 +1,346 @@
+{
+ "status": "V85_POC_ERGO_CRADLE_CHECK",
+ "scad": "mechanical/v85-poc-ses/poc_ergo_cradle.scad",
+ "stl": "mechanical/v85-poc-ses/stl/poc85-ergo-cradle.stl",
+ "criteria": {
+  "extent_tolerance_mm": 1.0,
+  "bottom_z_tolerance_mm": 0.15,
+  "footprint_iou_min": 0.97,
+  "chamfer_tolerance_deg": 0.05,
+  "mass_tolerance_g": 0.5,
+  "overhang_rule": "baskı yönünde yatayla 45°den yatık, tablaya değmeyen aşağı bakan yüz"
+ },
+ "tools": {
+  "openscad": "OpenSCAD version 2021.01",
+  "prusa_slicer": "PrusaSlicer-2.9.2+UNKNOWN based on Slic3r (with GUI support)"
+ },
+ "stl_regeneration": {
+  "regenerated": true,
+  "openscad_rc": 0,
+  "openscad_warnings": [],
+  "chamfer_deg_echo": 48.9679,
+  "geometry_changed": false
+ },
+ "mesh": {
+  "faces": 1104,
+  "bodies": 1,
+  "watertight": true,
+  "winding_consistent": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_mm3": 28513.0,
+  "bbox_min_mm": [
+   -37.75,
+   -34.25,
+   0.0
+  ],
+  "bbox_max_mm": [
+   37.75,
+   34.25,
+   16.909
+  ],
+  "size_mm": [
+   75.5,
+   68.5,
+   16.909
+  ],
+  "print_orientation": {
+   "bed_contact_area_mm2": 510.7,
+   "unsupported_overhang_area_mm2": 3963.5,
+   "unsupported_overhang_z_mm": [
+    4.8
+   ]
+  },
+  "ok": true
+ },
+ "model_vs_stl": {
+  "r_arm_mm": 46.0,
+  "stl_skin_faces": 320,
+  "stl_extents_mm": {
+   "length_y_at_x": {
+    "-26": 63.75,
+    "-20": 66.25,
+    "-14": 67.25,
+    "0": 68.25,
+    "14": 67.25,
+    "20": 66.25,
+    "26": 63.75
+   },
+   "width_x_at_y": {
+    "-30": 54.75,
+    "-20": 56.75,
+    "-8": 56.75,
+    "0": 56.75,
+    "8": 56.75,
+    "20": 56.75,
+    "30": 54.75
+   }
+  },
+  "model_extents_mm": {
+   "length_y_at_x": {
+    "-26": 63.75,
+    "-20": 66.25,
+    "-14": 67.25,
+    "0": 68.25,
+    "14": 67.25,
+    "20": 66.25,
+    "26": 63.75
+   },
+   "width_x_at_y": {
+    "-30": 54.75,
+    "-20": 56.75,
+    "-8": 56.75,
+    "0": 56.75,
+    "8": 56.75,
+    "20": 56.75,
+    "30": 54.75
+   }
+  },
+  "max_extent_difference_mm": 0.0,
+  "stl_skin_area_mm2": 3034.4,
+  "model_skin_area_mm2": 3014.1,
+  "footprint_iou": 0.9928,
+  "max_bottom_z_difference_mm": 0.053,
+  "model_arch_length_mm": 64.5,
+  "model_channel_depth_mm": 0.4,
+  "model_chamfer_deg": 48.97,
+  "ok": true,
+  "scad_chamfer_deg": 48.9679
+ },
+ "r_arm_variants": {
+  "36": {
+   "openscad_rc": 0,
+   "openscad_warnings": [],
+   "chamfer_deg_echo": 57.1024,
+   "mesh": {
+    "faces": 1192,
+    "bodies": 1,
+    "watertight": true,
+    "winding_consistent": true,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 34716.2,
+    "bbox_min_mm": [
+     -37.75,
+     -34.25,
+     0.0
+    ],
+    "bbox_max_mm": [
+     37.75,
+     34.25,
+     20.803
+    ],
+    "size_mm": [
+     75.5,
+     68.5,
+     20.803
+    ],
+    "print_orientation": {
+     "bed_contact_area_mm2": 510.7,
+     "unsupported_overhang_area_mm2": 3963.5,
+     "unsupported_overhang_z_mm": [
+      4.8
+     ]
+    },
+    "ok": true
+   },
+   "model_vs_stl": {
+    "r_arm_mm": 36.0,
+    "stl_skin_faces": 372,
+    "stl_extents_mm": {
+     "length_y_at_x": {
+      "-26": 63.75,
+      "-20": 66.75,
+      "-14": 67.25,
+      "0": 68.25,
+      "14": 67.25,
+      "20": 66.75,
+      "26": 63.75
+     },
+     "width_x_at_y": {
+      "-30": 54.75,
+      "-20": 56.25,
+      "-8": 56.25,
+      "0": 56.25,
+      "8": 56.25,
+      "20": 56.25,
+      "30": 54.75
+     }
+    },
+    "model_extents_mm": {
+     "length_y_at_x": {
+      "-26": 63.75,
+      "-20": 66.75,
+      "-14": 67.25,
+      "0": 68.25,
+      "14": 67.25,
+      "20": 66.75,
+      "26": 63.75
+     },
+     "width_x_at_y": {
+      "-30": 54.75,
+      "-20": 56.25,
+      "-8": 56.25,
+      "0": 56.25,
+      "8": 56.25,
+      "20": 56.25,
+      "30": 54.75
+     }
+    },
+    "max_extent_difference_mm": 0.0,
+    "stl_skin_area_mm2": 3014.5,
+    "model_skin_area_mm2": 2994.0,
+    "footprint_iou": 0.993,
+    "max_bottom_z_difference_mm": 0.043,
+    "model_arch_length_mm": 64.5,
+    "model_channel_depth_mm": 0.4,
+    "model_chamfer_deg": 57.1,
+    "ok": true
+   },
+   "ok": true
+  },
+  "56": {
+   "openscad_rc": 0,
+   "openscad_warnings": [],
+   "chamfer_deg_echo": 43.3455,
+   "mesh": {
+    "faces": 1064,
+    "bodies": 1,
+    "watertight": true,
+    "winding_consistent": true,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 25125.2,
+    "bbox_min_mm": [
+     -37.75,
+     -34.25,
+     0.0
+    ],
+    "bbox_max_mm": [
+     37.75,
+     34.25,
+     14.898
+    ],
+    "size_mm": [
+     75.5,
+     68.5,
+     14.898
+    ],
+    "print_orientation": {
+     "bed_contact_area_mm2": 510.7,
+     "unsupported_overhang_area_mm2": 3963.5,
+     "unsupported_overhang_z_mm": [
+      4.8
+     ]
+    },
+    "ok": true
+   },
+   "model_vs_stl": {
+    "r_arm_mm": 56.0,
+    "stl_skin_faces": 292,
+    "stl_extents_mm": {
+     "length_y_at_x": {
+      "-26": 63.75,
+      "-20": 66.75,
+      "-14": 67.25,
+      "0": 68.25,
+      "14": 67.25,
+      "20": 66.75,
+      "26": 63.75
+     },
+     "width_x_at_y": {
+      "-30": 54.75,
+      "-20": 56.75,
+      "-8": 56.75,
+      "0": 56.75,
+      "8": 56.75,
+      "20": 56.75,
+      "30": 54.75
+     }
+    },
+    "model_extents_mm": {
+     "length_y_at_x": {
+      "-26": 63.75,
+      "-20": 66.25,
+      "-14": 67.25,
+      "0": 67.75,
+      "14": 67.25,
+      "20": 66.25,
+      "26": 63.75
+     },
+     "width_x_at_y": {
+      "-30": 54.75,
+      "-20": 56.75,
+      "-8": 56.75,
+      "0": 56.75,
+      "8": 56.75,
+      "20": 56.75,
+      "30": 54.75
+     }
+    },
+    "max_extent_difference_mm": 0.5,
+    "stl_skin_area_mm2": 3021.2,
+    "model_skin_area_mm2": 2997.1,
+    "footprint_iou": 0.9915,
+    "max_bottom_z_difference_mm": 0.035,
+    "model_arch_length_mm": 64.5,
+    "model_channel_depth_mm": 0.4,
+    "model_chamfer_deg": 43.35,
+    "ok": true
+   },
+   "ok": true
+  },
+  "assert_rejects_r_arm_30": true
+ },
+ "slice": {
+  "config": "REHBER-PETG-0.4mm.ini",
+  "no_support": {
+   "args": [],
+   "rc": 0,
+   "manifold": true,
+   "size_z_mm": 16.909,
+   "warnings": [
+    "print warning: Detected print stability issues:",
+    "Floating bridge anchors, Long bridging extrusions",
+    "Consider enabling supports."
+   ],
+   "layers": 84,
+   "top_z_mm": 16.8,
+   "time": "2h 13m 3s",
+   "time_s": 7983,
+   "filament_g": 24.16,
+   "filament_cm3": 19.02,
+   "fill": "25% gyroid",
+   "support_extrusions": false,
+   "sliced": true
+  },
+  "auto_support": {
+   "args": [
+    "--support-material",
+    "--support-material-auto"
+   ],
+   "rc": 0,
+   "manifold": true,
+   "size_z_mm": 16.909,
+   "warnings": [],
+   "layers": 96,
+   "top_z_mm": 16.8,
+   "time": "2h 18m 42s",
+   "time_s": 8322,
+   "filament_g": 25.45,
+   "filament_cm3": 20.04,
+   "fill": "25% gyroid",
+   "support_extrusions": true,
+   "sliced": true
+  },
+  "printed_mass_g": 24.16,
+  "model_mass_assumption_g": 24.16,
+  "mass_matches_model": true,
+  "needs_support": true,
+  "note": "Baskı yönünde (kasa dudağı tablada) kasa oturma tabanı köprü/tavan kalır; PrusaSlicer desteksiz dilimde kararlılık uyarısı verir. Otomatik destekli dilim uyarısızsa geçer. Parça kütlesi desteksiz dilimin kütlesidir (destek söküldükten sonra kalan).",
+  "ok": true
+ },
+ "all_ok": true,
+ "physical_test": false,
+ "note": "Geometri ve dilim denetimi; baskı, kasaya geçme ve kolda giyim denenmedi. r_arm çeşitleri geçici klasörde üretilir, stl/ altına yazılmaz."
+}

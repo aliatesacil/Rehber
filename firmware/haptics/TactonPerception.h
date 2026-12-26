@@ -121,13 +121,15 @@ enum ContextMask : uint8_t {
 // başına tanınmak zorundadır; diğerleri ya zamanlamadan (onay) ya da hemen ardından gelen
 // konuşmadan (bildirim) anlam alır. Araştırma tek aktüatörde güvenilir tanınan örüntü
 // sayısını ≈5–8 ile sınırlar; 27 ayrı örüntüyü ezberletmek yerine bu sınıflama kullanılır.
+// Patterns recognised without speech are counted per situation (StandAlone below, at most 8 in any
+// situation; tested). Acknowledgements and notices are one class each and are not memorised.
 //
 // Onay: tuşa basınca, okuma kabul edilince, beklerken, rotada "devam". Kendi aralarında
 // tanınmaları gerekmez ama hiçbir uyarı ya da yönle karışmamalıdırlar.
 constexpr bool isAckTacton(TactonId id) {
   return id == TactonId::KeyClick || id == TactonId::ReadAccepted || id == TactonId::WorkingTick ||
          id == TactonId::WaitStageStep || id == TactonId::LightFinderPing ||
-         id == TactonId::ChargeDisconnected || id == TactonId::Straight;
+         id == TactonId::ChargeDisconnected || id == TactonId::Straight || id == TactonId::ScanCaptured;
 }
 
 // Bildirim: "dinle, söyleyeceğim" anlamında tek ortak dokunsal aile; ne olduğunu hemen ardından
@@ -136,7 +138,7 @@ constexpr bool isAckTacton(TactonId id) {
 constexpr bool isSpeechPairedNotice(TactonId id) {
   return id == TactonId::PreTurnLeft || id == TactonId::PreTurnRight || id == TactonId::GpsWeak ||
          id == TactonId::ReadFailed || id == TactonId::ChargeStarted || id == TactonId::ChargeFull ||
-         id == TactonId::ChargePoorContact || id == TactonId::AlertDoorbell;
+         id == TactonId::ChargePoorContact || id == TactonId::AlertDoorbell || id == TactonId::Reminder;
 }
 
 // Alarm ailesi: her zaman sesli alarm/konuşmayla birlikte çalar ve sessiz kipte de susmaz.
@@ -154,6 +156,106 @@ constexpr bool isCoreNavTacton(TactonId id) {
 // Çekirdek çiftler arasında ve alarm ile alarm olmayan (onay dışı) her tacton arasında
 // istenen pay: bir sağlam ipucu + bir yardımcı ipucu.
 constexpr uint16_t kCoreMarginX100 = 150;
+
+// Tek başına tanınması gerekenler (7 Aralık 2026): sessiz kipte (toplu taşıma, ders) hiçbir ses
+// ya da konuşma eşlik etmez, kullanıcı yalnız titreşimden anlamalıdır.
+//  - AlertGlass: cam kırılma alarmı. Alarm ailesi aile içinde sesle ayrışır; bu tacton ise sessiz
+//    kipte de ayrışmalı, bu yüzden alarm ailesi muafiyeti ona uygulanmaz.
+//  - ScanNothing: "bu taramada parça görmedim". Asla "temiz/tamam" sanılmamalı.
+// Bu ikisi için bağlam ve sınıf muafiyeti yoktur: her tactondan (alarmlar, onaylar, bildirimler
+// dahil) en az kCoreMarginX100 uzak olmalıdırlar. Model gevşetilmedi; diğer çiftlerin kuralları aynı.
+//  - SoundHeard (sound recognition): an information sound was heard. In quiet mode and for deafblind
+//    wearers no speech follows, only the sound's number (SoundCode.h), so the cue itself must say
+//    "a sound, not a direction / an alarm / a time". Same rule, no exemption.
+constexpr bool mustStandAlone(TactonId id) {
+  return id == TactonId::AlertGlass || id == TactonId::ScanNothing || id == TactonId::SoundHeard;
+}
+
+// ---- How many patterns the wearer must tell apart without speech (7 Dec 2026) ----
+// The research limit (one wrist actuator: ~5-8 patterns recognised reliably; "Learning Vibes" WHC
+// 2021, Wang et al. 2018) is a limit on the set the wearer chooses from at that moment: absolute
+// identification gets worse with the number of alternatives (Miller 1956; Brown, Brewster & Purchase,
+// WHC 2005: 3 rhythms 93 %, 3 x 3 rhythm-roughness tactons 71 %). The same idea is behind contextsOf().
+// So the stand-alone patterns are listed with the situations they can occur in, and no situation may
+// hold more than kMaxStandAlonePerSituation. The total is a ratchet: adding a pattern is a decision
+// (update the test and firmware/haptics/README.md), never a side effect.
+//
+// The two code markers share one grammar with the haptic clock ("short, then at once long = not a
+// time but a code; after the pause comes a clock number"), so the number part adds nothing to learn.
+// The markers themselves are patterns and are counted: the direction marker . — — . (DirectionCode.h,
+// not a TactonId) and the sound marker . . . — (SoundHeard, SoundCode.h).
+enum Situation : uint8_t {
+  kNavigating = 1u << 0,  // route guidance running: the core direction cues
+  kScanAnswer = 1u << 1,  // the answer to the wearer's own floor scan: ScanNothing or the direction code.
+                          // The runtime holds information sounds (SoundHeard / sound code) until the
+                          // scan, the direction code and the pointer are over; the scan is done standing
+                          // still ("olduğun yerde dur"), not while route guidance turns the wearer.
+  kOtherwise = 1u << 2,   // home, reading, waiting, idle
+};
+constexpr uint8_t kEverySituation = kNavigating | kScanAnswer | kOtherwise;
+constexpr uint8_t kMaxStandAlonePerSituation = 8;
+
+enum class StandAlone : uint8_t {
+  Left,
+  Right,
+  Stopped,
+  Arrived,
+  OffRoute,
+  AlarmFamily,      // — — — and its variants: one pattern; which alarm is said (smoke, siren, horn ...)
+  Glass,            // AlertGlass . . . . .
+  ScanNothing,      // . . — — slow
+  DirectionMarker,  // . — — .  then the clock hour (DirectionCode.h)
+  SoundMarker,      // . . . —  = SoundHeard, then the sound's number in quiet mode (SoundCode.h)
+  Count,            // also "not a stand-alone pattern"
+};
+constexpr uint8_t kStandAloneTotal = uint8_t(StandAlone::Count);
+
+constexpr StandAlone standAloneOf(TactonId id) {
+  switch (id) {
+    case TactonId::Left: return StandAlone::Left;
+    case TactonId::Right: return StandAlone::Right;
+    case TactonId::Stopped: return StandAlone::Stopped;
+    case TactonId::Arrived: return StandAlone::Arrived;
+    case TactonId::OffRoute: return StandAlone::OffRoute;
+    case TactonId::AlertGlass: return StandAlone::Glass;
+    case TactonId::ScanNothing: return StandAlone::ScanNothing;
+    case TactonId::SoundHeard: return StandAlone::SoundMarker;
+    default: return isAlarmFamily(id) ? StandAlone::AlarmFamily : StandAlone::Count;
+  }
+}
+
+constexpr uint8_t situationsOf(StandAlone p) {
+  switch (p) {
+    case StandAlone::Left:
+    case StandAlone::Right:
+    case StandAlone::Arrived:
+    case StandAlone::OffRoute:
+      return kNavigating;
+    case StandAlone::Stopped:
+    case StandAlone::AlarmFamily:
+    case StandAlone::Glass:
+      return kEverySituation;  // can come at any moment
+    case StandAlone::ScanNothing:
+    case StandAlone::DirectionMarker:
+      return kScanAnswer;      // only as the answer to the wearer's own scan
+    case StandAlone::SoundMarker:
+      return kNavigating | kOtherwise;  // unsolicited, but held during a scan answer
+    default:
+      return 0;
+  }
+}
+
+constexpr uint8_t standAloneCountIn(Situation s) {
+  uint8_t n = 0;
+  for (uint8_t i = 0; i < kStandAloneTotal; ++i) {
+    if (situationsOf(StandAlone(i)) & s) ++n;
+  }
+  return n;
+}
+static_assert(standAloneCountIn(kNavigating) <= kMaxStandAlonePerSituation &&
+                  standAloneCountIn(kScanAnswer) <= kMaxStandAlonePerSituation &&
+                  standAloneCountIn(kOtherwise) <= kMaxStandAlonePerSituation,
+              "too many stand-alone patterns in one situation (research limit ~5-8)");
 
 constexpr uint8_t contextsOf(TactonId id) {
   switch (id) {
@@ -173,6 +275,7 @@ constexpr uint8_t contextsOf(TactonId id) {
     case TactonId::ReadFailed:
     case TactonId::WaitStageStep:
     case TactonId::LightFinderPing:
+    case TactonId::ScanCaptured:
       return kRead;
     case TactonId::ChargeStarted:
     case TactonId::ChargeDisconnected:
@@ -188,6 +291,10 @@ constexpr uint8_t contextsOf(TactonId id) {
     case TactonId::SosSent:
     case TactonId::AlertSiren:
     case TactonId::FallWarning:
+    case TactonId::AlertGlass:
+    case TactonId::ScanNothing:
+    case TactonId::SoundHeard:
+    case TactonId::Reminder:   // a timer runs out wherever the wearer is
       return kWalk | kRead | kHome;
     default:
       return 0;
@@ -199,6 +306,7 @@ constexpr uint8_t contextsOf(TactonId id) {
 // bildirimler ve alarmlar kendi aralarında muaftır (anlamı zamanlama ya da ses taşır).
 inline bool mustBeDistinct(TactonId a, TactonId b) {
   if (a == b) return false;
+  if (mustStandAlone(a) || mustStandAlone(b)) return true;
   if (isAckTacton(a) && isAckTacton(b)) return false;
   if (isSpeechPairedNotice(a) && isSpeechPairedNotice(b)) return false;
   if (isAlarmFamily(a) && isAlarmFamily(b)) return false;
@@ -208,6 +316,7 @@ inline bool mustBeDistinct(TactonId a, TactonId b) {
 
 // Çifte uygulanacak en küçük mesafe.
 inline uint16_t requiredDistanceX100(TactonId a, TactonId b) {
+  if (mustStandAlone(a) || mustStandAlone(b)) return kCoreMarginX100;
   if (isCoreNavTacton(a) && isCoreNavTacton(b)) return kCoreMarginX100;
   const bool alarmVsOther = (isAlarmFamily(a) != isAlarmFamily(b)) && !isAckTacton(a) && !isAckTacton(b);
   if (alarmVsOther) return kCoreMarginX100;
@@ -222,7 +331,7 @@ struct Conflict {
 };
 
 constexpr TactonId kFirstTacton = TactonId::Left;
-constexpr TactonId kLastTacton = TactonId::BreakawayAlert;
+constexpr TactonId kLastTacton = TactonId::Reminder;
 
 // Karışan çiftleri bulur; dönen değer toplam çift sayısıdır (out kapasitesinden fazla olabilir).
 inline uint16_t findConflicts(Conflict* out, uint16_t capacity) {

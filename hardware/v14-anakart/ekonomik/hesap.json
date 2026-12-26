@@ -1,0 +1,149 @@
+{
+ "durum": "HESAP. Birim fiyatlar okundu; satıcı payı, sarf malzemesi ve yerel baskı tahmindir. Bu sürüm için teklif alınmadı, hiçbir şey sipariş edilmedi. KDV, istasyon, kargo ve %20 beklenmedik gider dahil; ücretli montaj yok.",
+ "kosul": "5 saat birlikte yapılır, montajı ekip yapar.",
+ "hedef_tl": 10000,
+ "basamaklar": [
+  {
+   "ad": "Bugünkü v14",
+   "fark": "",
+   "saat_tl": {
+    "dusuk": 14412,
+    "beklenen": 16036,
+    "yuksek": 21488
+   }
+  },
+  {
+   "ad": "Montajı ekip yapar",
+   "fark": "Ücretli lehim ve montaj yok; işi ve hata riskini ekip üstlenir.",
+   "saat_tl": {
+    "dusuk": 12012,
+    "beklenen": 13636,
+    "yuksek": 17288
+   }
+  },
+  {
+   "ad": "Sarf malzemesi beş saate bir paket alınır",
+   "fark": "Saatte fark yok. Silikon, epoksi, film, saydam levha, zar, vida ve kablo bir kez alınır.",
+   "saat_tl": {
+    "dusuk": 11186,
+    "beklenen": 12810,
+    "yuksek": 15407
+   }
+  },
+  {
+   "ad": "Konum alıcısı çıkar",
+   "fark": "\"Neredeyim?\" çalışmaz; acil çağrı konumsuz gider.",
+   "saat_tl": {
+    "dusuk": 10321,
+    "beklenen": 11704,
+    "yuksek": 14192
+   }
+  },
+  {
+   "ad": "Nabız ölçer çıkar",
+   "fark": "\"Nabzımı ölç\" çalışmaz; arka kapakta pencere kalmaz.",
+   "saat_tl": {
+    "dusuk": 8877,
+    "beklenen": 9826,
+    "yuksek": 12228
+   }
+  },
+  {
+   "ad": "İki parça çeşidi birleştirilir",
+   "fark": "Kullanıcı için fark yok.",
+   "saat_tl": {
+    "dusuk": 8834,
+    "beklenen": 9770,
+    "yuksek": 12169
+   }
+  }
+ ],
+ "bes_saatin_toplami_tl": 48850,
+ "az_yapilirsa_saat_tl": {
+  "iki saat": {
+   "dusuk": 14101,
+   "beklenen": 15764,
+   "yuksek": 19647
+  },
+  "tek saat": {
+   "dusuk": 23247,
+   "beklenen": 26574,
+   "yuksek": 31319
+  }
+ },
+ "geri_eklenirse_tl": {
+  "konum": 1501,
+  "nabız": 1907
+ },
+ "kamera_kuryeyle_gelirse_tl": {
+  "musavirsiz": 348,
+  "musavirli": 1304
+ },
+ "kart": {
+  "dizilen_parca": 77,
+  "cesit": 32,
+  "rontgenli": 7,
+  "parca_bedeli_usd": 13.596,
+  "siparis_usd": 210.31
+ },
+ "sure": {
+  "isler": {
+   "kasa, yurt dışı baskı": {
+    "gun": [
+     28,
+     40
+    ],
+    "dayanak": "okundu",
+    "nerede": "jlc3dp.com E-POST, 20-28 iş günü"
+   },
+   "kasa, yerel baskı": {
+    "gun": [
+     3,
+     7
+    ],
+    "dayanak": "tahmin",
+    "nerede": "teklif alınmadı"
+   },
+   "dizili kart": {
+    "gun": [
+     20,
+     25
+    ],
+    "dayanak": "okundu",
+    "nerede": "Türkiye'deki satıcı (Elektromall) dizgi süresi"
+   },
+   "kamera": {
+    "gun": [
+     21,
+     28
+    ],
+    "dayanak": "tahmin",
+    "nerede": "uzun kablolu eşinin süresi (Seeed Türkiye, 3-4 hafta); 21 mm'lik modülünki sorulmalı"
+   },
+   "montaj, bugünkü": {
+    "gun": [
+     7,
+     10
+    ],
+    "dayanak": "tahmin",
+    "nerede": "beş saat, silikon ve epoksinin kuruması dahil"
+   },
+   "montaj, ucuz sürüm": {
+    "gun": [
+     4,
+     7
+    ],
+    "dayanak": "tahmin",
+    "nerede": "alttan lehimlenen alıcı, nabız kartı, dört teli ve penceresi yok"
+   }
+  },
+  "bugunku_sira_gun": [
+   56,
+   78
+  ],
+  "hizli_sira_gun": [
+   28,
+   42
+  ]
+ }
+}

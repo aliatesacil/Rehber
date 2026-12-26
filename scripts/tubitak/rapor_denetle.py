@@ -10,7 +10,7 @@ Denetlenenler (kaynak: 2204-A 2027 Proje Rehberi, Çağrı Duyurusu ve Proje Yaz
 - Metin içi atıfların kaynakçada, kaynakçadaki girdilerin metinde bulunması.
 - Kaynakçada "vd." kullanılmaması (APA 7'de 20 yazara kadar hepsi yazılır).
 - Tablo ve şekillerin sıralı numaralanması ve metinde anılması.
-- Doldurulmamış yer tutucular (⟦DOLDUR …⟧): taslakta uyarı, --son ile hata.
+- Doldurulmamış yer tutucular (⟦DOLDUR …⟧) ve "sonra güncellenecek" notları: taslakta uyarı, --son ile hata.
 - PDF verilirse sayfa sayısı ≤ 20.
 
 Kullanım:
@@ -18,6 +18,7 @@ Kullanım:
   python3 scripts/tubitak/rapor_denetle.py --son           # yüklemeden önce: yer tutucu kalmamalı
   python3 scripts/tubitak/rapor_denetle.py --pdf rapor.pdf # sayfa sayısını da denetle
 Çıkış kodu: hata varsa 1, yoksa 0.
+Asıl rapor denetlenirken ekibin veri/ekip_beyani.csv içindeki cevapları işlenmiş metin okunur (rapor_docx.py gibi).
 """
 import argparse
 import re
@@ -25,6 +26,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import ekip_beyani
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / 'docs/tubitak-2204a/PROJE_RAPORU.md'
@@ -87,14 +90,8 @@ def citations_in(text):
     return found
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('rapor', nargs='?', default=str(DEFAULT))
-    ap.add_argument('--son', action='store_true', help='yükleme öncesi kesin denetim (yer tutucu = hata)')
-    ap.add_argument('--pdf', help='üretilmiş PDF; sayfa sayısı denetlenir')
-    args = ap.parse_args()
-
-    text = Path(args.rapor).read_text(encoding='utf-8')
+def denetle(text, son=False, pdf=None):
+    """(hatalar, uyarılar, bilgiler)"""
     errors, warns, infos = [], [], []
 
     head, secs = split_sections(text)
@@ -184,31 +181,63 @@ def main():
             refs_k = len(re.findall(kind + r' ' + str(k) + r'(?!\d)', text))
             if refs_k < 2:  # başlığın kendisi + en az bir atıf
                 warns.append(f'{kind} {k} metinde anılmıyor.')
+        for k in sorted({int(x) for x in re.findall(kind + r' (\d+)', text)} - set(nums)):
+            errors.append(f'{kind} {k} metinde anılıyor ama raporda yok.')
         infos.append(f'{kind} sayısı: {len(nums)}')
 
+    # "Kullanılan aletler:" gibi, arkasındaki liste silinmiş cümle: iki noktadan sonra başlık, nokta ya da dosya sonu gelir.
+    satirlar = [s.strip() for s in text.split('\n')]
+    for i, s in enumerate(satirlar):
+        sonraki = next((x for x in satirlar[i + 1:] if x), '#')
+        if re.search(r':\s*\.$', s) or (s.rstrip('* ').endswith(':') and sonraki.startswith('#')):
+            errors.append(f'{i + 1}. satır yarım kalmış; iki noktadan sonra bir şey yok: "…{s[-60:]}"')
+
+    postponed = re.findall(r'(?i)sonra güncellenecek\w*|sonraki sürüm\w* verilecek\w*', text)
+    if postponed:
+        (errors if son else warns).append(
+            f'Ertelenmiş not: {len(postponed)} yer (ör. "{postponed[0]}"); yüklenen sürümde kalmamalı.')
     holes = re.findall(r'⟦[^⟧]*⟧', text)
     if holes:
-        (errors if args.son else warns).append(f'Doldurulmamış yer tutucu: {len(holes)} adet (ör. {holes[0][:60]}…)')
+        (errors if son else warns).append(f'Doldurulmamış yer tutucu: {len(holes)} adet (ör. {holes[0][:60]}…)')
 
-    if args.pdf:
+    if pdf:
         pdfinfo = shutil.which('pdfinfo')
         if not pdfinfo:
             warns.append('pdfinfo yok; sayfa sayısı denetlenemedi.')
         else:
-            out = subprocess.run([pdfinfo, args.pdf], capture_output=True, text=True).stdout
+            out = subprocess.run([pdfinfo, str(pdf)], capture_output=True, text=True).stdout
             pm = re.search(r'Pages:\s+(\d+)', out)
             pages = int(pm.group(1)) if pm else -1
             (errors if not 2 <= pages <= 20 else infos).append(f'PDF sayfa sayısı {pages} (2–20).')
 
     infos.append(f'Metin uzunluğu ≈ {len(words(re.sub(r"!\[.*?\]\(.*?\)", "", text)))} kelime')
+    return errors, warns, infos
+
+
+def yaz(errors, warns, infos, son=False):
     for s in infos:
         print('BİLGİ  ', s)
     for s in warns:
         print('UYARI  ', s)
     for s in errors:
         print('HATA   ', s)
-    print(f'\nSonuç: {len(errors)} hata, {len(warns)} uyarı' + (' (kesin denetim)' if args.son else ' (taslak denetimi)'))
+    print(f'\nSonuç: {len(errors)} hata, {len(warns)} uyarı' + (' (kesin denetim)' if son else ' (taslak denetimi)'))
     return 1 if errors else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('rapor', nargs='?', default=str(DEFAULT))
+    ap.add_argument('--son', action='store_true', help='yükleme öncesi kesin denetim (yer tutucu = hata)')
+    ap.add_argument('--pdf', help='üretilmiş PDF; sayfa sayısı denetlenir')
+    args = ap.parse_args()
+    rapor = Path(args.rapor)
+    try:
+        text = ekip_beyani.rapor_metni(rapor, ekip_beyani.BEYAN if rapor.resolve() == DEFAULT else None)
+    except ekip_beyani.BeyanHatasi as e:
+        print(f'HATA    {e}')
+        return 1
+    return yaz(*denetle(text, args.son, args.pdf), args.son)
 
 
 if __name__ == '__main__':

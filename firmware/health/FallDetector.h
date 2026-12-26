@@ -56,26 +56,22 @@ class FallDetector {
  public:
   explicit FallDetector(FallConfig cfg = FallConfig::standard()) : c_(cfg) {}
 
-  void setConfig(FallConfig cfg) {
-    c_ = cfg;
-    state_ = FallState::Idle;
-    lowSeen_ = false;
-  }
+  // Only the thresholds: a fall that has begun goes on with the new ones. The phone sends its profile at every connection, and
+  // it may reconnect beside someone who has just fallen: starting over here would lose the alarm without a word.
+  void setConfig(FallConfig cfg) { c_ = cfg; }
   const FallConfig& config() const { return c_; }
 
+  // Off: no new fall is looked for. One that has begun is still brought to its end; only cancel() (the wearer) stops it.
   void setEnabled(bool on) {
     enabled_ = on;
-    if (!on) {
-      state_ = FallState::Idle;
-      lowSeen_ = false;
-    }
+    if (!on && state_ == FallState::Idle) lowSeen_ = false;
   }
   bool enabled() const { return enabled_; }
   FallState state() const { return state_; }
 
   // One accelerometer sample: vector magnitude in milli-g, and whether the band is on the wrist.
   FallEvent update(uint32_t nowMs, uint16_t magnitudeMg, bool worn) {
-    if (!enabled_) return FallEvent::None;
+    if (!enabled_ && state_ == FallState::Idle) return FallEvent::None;
     // Expire stale free-fall timestamps so a 49.7-day uint32 rollover cannot resurrect an old dip.
     if (lowSeen_ && uint32_t(nowMs - lastLowMs_) > c_.freeFallLookbackMs) {
       lowSeen_ = false;
@@ -128,11 +124,12 @@ class FallDetector {
     return FallEvent::None;
   }
 
-  // STOP pressed. Returns Cancelled when a pre-alarm was running, None otherwise.
+  // STOP pressed. Returns Cancelled when a pre-alarm was running. Before it there is nothing to cancel: the wearer has not
+  // been asked yet, and the key may have been hit by the falling wrist itself, so the fall is not forgotten (None).
   FallEvent cancel() {
-    const bool wasAlarm = state_ == FallState::PreAlarm;
+    if (state_ != FallState::PreAlarm) return FallEvent::None;
     state_ = FallState::Idle;
-    return wasAlarm ? FallEvent::Cancelled : FallEvent::None;
+    return FallEvent::Cancelled;
   }
 
   // Seconds left to cancel, for the spoken countdown ("20 saniye içinde yardım çağrılacak").

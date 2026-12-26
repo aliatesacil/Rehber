@@ -129,4 +129,93 @@ public class LightSeekerTest {
     assertEquals(LightSeeker.QualityCode.OK, ok.code);
     assertFalse(ok.torchRecommended);
   }
+
+  /** Print-like page: letters of vertical and level strokes, on a sensor-sized luma plane. */
+  static byte[] page(int w, int h, int letter, int paper, int ink) {
+    byte[] y = new byte[w * h];
+    Arrays.fill(y, (byte) paper);
+    java.util.Random r = new java.util.Random(4);
+    for (int top = h / 4; top + letter < h * 3 / 4; top += letter * 2)
+      for (int left = w / 5; left + letter < w * 4 / 5; left += letter) {
+        int stroke = Math.max(2, letter / 6);
+        boolean bar = r.nextBoolean();
+        for (int yy = 0; yy < letter; yy++)
+          for (int xx = 0; xx < letter * 3 / 4; xx++)
+            if (xx < stroke || (bar && yy < stroke) || (!bar && yy >= letter - stroke))
+              y[(top + yy) * w + left + xx] = (byte) ink;
+      }
+    return y;
+  }
+
+  /** Box blur over {@code n} pixels, along the row or down the column (a shaking hand). */
+  static byte[] shaken(byte[] y, int w, int h, int n, boolean sideways) {
+    byte[] out = new byte[y.length];
+    for (int yy = 0; yy < h; yy++)
+      for (int x = 0; x < w; x++) {
+        int sum = 0;
+        for (int k = 0; k < n; k++)
+          sum += y[sideways ? yy * w + Math.min(w - 1, x + k) : Math.min(h - 1, yy + k) * w + x] & 0xFF;
+        out[yy * w + x] = (byte) (sum / n);
+      }
+    return out;
+  }
+
+  private static float sharp(byte[] y, int w, int h) {
+    return LightSeeker.sharpness(java.nio.ByteBuffer.wrap(y), w, w, h);
+  }
+
+  @Test
+  public void cameraBufferIsJudgedInPlaceLikeACopy() {
+    int w = 640, h = 480, stride = 704;
+    byte[] tight = page(w, h, 24, 200, 40);
+    byte[] padded = new byte[stride * (h - 1) + w]; // the last row of a camera plane has no padding
+    for (int y = 0; y < h; y++) System.arraycopy(tight, y * w, padded, y * stride, w);
+    java.nio.ByteBuffer direct = java.nio.ByteBuffer.allocateDirect(padded.length);
+    direct.put(padded);
+    direct.rewind();
+    LightSeeker.FrameQuality a = LightSeeker.assessYPlane(tight, w, w, h);
+    LightSeeker.FrameQuality b = LightSeeker.assessYPlane(direct, stride, w, h);
+    assertEquals(a.code, b.code);
+    assertEquals(a.meanLuma, b.meanLuma, 0.01f);
+    assertEquals(a.edgeSharpness, b.edgeSharpness, 0.01f);
+    assertEquals("the buffer is left as it was", 0, direct.position());
+    assertEquals(sharp(tight, w, h), LightSeeker.sharpness(direct, stride, w, h), 0.01f);
+    assertEquals(LightSeeker.QualityCode.COVERED, LightSeeker.assessYPlane((java.nio.ByteBuffer) null, w, w, h).code);
+    assertEquals(0f, LightSeeker.sharpness(null, w, w, h), 0f);
+  }
+
+  @Test
+  public void sharpnessSeesBlurInEitherDirection() {
+    int w = 640, h = 480;
+    byte[] crisp = page(w, h, 24, 200, 40);
+    float sharp = sharp(crisp, w, h);
+    for (boolean sideways : new boolean[] {true, false}) {
+      byte[] soft = shaken(crisp, w, h, 13, sideways);
+      assertTrue(sharp + " > 2 x " + sharp(soft, w, h), sharp > 2f * sharp(soft, w, h));
+      // The coarse grid (samples 16 px apart) still calls the smeared page fine.
+      assertEquals(LightSeeker.QualityCode.OK, LightSeeker.assessYPlane(soft, w, w, h).code);
+    }
+    byte[] wall = new byte[w * h];
+    Arrays.fill(wall, (byte) 180);
+    assertTrue(sharp(wall, w, h) < LightSeeker.BlurGate.FLAT);
+  }
+
+  @Test
+  public void blurGateWaitsForASharperFrameButNeverForLong() {
+    LightSeeker.BlurGate gate = new LightSeeker.BlurGate();
+    assertFalse(gate.skip(80f, 0));
+    assertTrue("half as sharp as a moment ago", gate.skip(30f, 140));
+    assertFalse("sharp again", gate.skip(78f, 280));
+    // The whole scene stays soft (small contrast, dim light): read it anyway, at least twice a second.
+    long lastRead = 280;
+    for (long t = 313; t < 6000; t += 33) {
+      if (!gate.skip(30f, t)) lastRead = t;
+      assertTrue("starved at " + t, t - lastRead <= LightSeeker.BlurGate.MAX_SKIP_MS + 66);
+    }
+    // ...and after two seconds it is the new normal: nothing is skipped any more.
+    assertFalse(gate.skip(30f, 6000));
+    assertFalse(gate.skip(30f, 6033));
+    // A blank wall has no print to read.
+    assertTrue(gate.skip(3f, 9000));
+  }
 }

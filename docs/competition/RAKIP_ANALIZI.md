@@ -24,7 +24,7 @@ Kaynaklar 5 Aralık 2026'da tarandı. Fiyatlar listedeki ya da çıkıştaki fiy
 - **REHBER'in zayıf yanları:**
   - Fiziksel prototip ve kullanıcı denemesi yok.
   - Baş hizasındaki engeller bilekten neredeyse hiç görülmüyor (benzetimde %7–12).
-  - Yüz tanıma yok. Bu bilinçli bir seçim.
+  - Yüz tanıma yalnız masa prototipinde ve isteğe bağlı: varsayılan kapalı, yalnız açık rızasıyla kaydedilen kişiler. Giyilebilir cihazda yok, kullanıcıyla denenmedi.
   - Kameranın bilekten hedeflenmesi kanıtlanmadı.
 - **Bu çalışmada yapılan tasarım değişiklikleri** [4. bölümde](#4-bu-çalışmada-yapılan-tasarım-değişiklikleri). Kısaca:
   - Çift okuyuculu yapay zekâ açıklaması.
@@ -78,14 +78,14 @@ Sıra, kullanıcıya etkisine göredir. "Durum" sütunu bu çalışmadan sonraki
 | 2 | Türkçe sığ | Lookout, Meta, Google Maps ayrıntılı rehber, Aira | Türk kullanıcılar Meta gözlüğü Türkçe yok diye almıyor ([forum](https://communityforums.atmeta.com/discussions/ai-captures/turkish-language-support-for-rayban-meta/1367142)) | Bütün sesli komutlar, okuma ve cevaplar Türkçe; SKT, doz, fiyat, otobüs hattı ayıklayıcıları Türkçe etiketlere göre | Var |
 | 3 | Kendinden emin yanlış cevap | Bütün bulut modelleri | %22,2 yanlış cevap ([arXiv 2602.13469](https://arxiv.org/abs/2602.13469)); hiçbir ticari araç güven bilgisi vermiyor ([ASSETS'24](https://arxiv.org/html/2408.06546v1)) | **Çift okuyucu:** doz, SKT, fiyat, banknot, hat numarası iki bağımsız okuyucu (model + OCR) uyuşmadan söylenmez; doz hiç tahmin edilmez | Bu çalışmada |
 | 4 | Kamerayı hedefleme | Be My AI (14 kullanıcının 8'i insana döndü), OrCam (baş ile hedefleme) | [arXiv 2502.16098](https://arxiv.org/html/2502.16098v1) | Bilekten el hizasıyla hedefleme, çekim öncesi kalite kapısı, ışık/bulanıklık koçu | Kısmen var; bilekten hedefleme denenmedi |
-| 5 | Buluta bağımlılık ve gecikme | Be My AI, Ally, Meta, Gemini; GPT-4V tarif başına 8,78 sn ([WorldScribe](https://arxiv.org/html/2408.06627v1)) | | Saat/tarih/pil/konum ağsız; telefon uygulamasında **internet izni yok**; renk, ışık, para, yazı telefonda | Var; bulut yalnız açık rızayla |
+| 5 | Buluta bağımlılık ve gecikme | Be My AI, Ally, Meta, Gemini; GPT-4V tarif başına 8,78 sn ([WorldScribe](https://arxiv.org/html/2408.06627v1)) | | Saat/tarih/pil/konum ağsız; telefon uygulaması internete **yalnız kendi sunucumuzu yönetmek için** çıkar, kamera karesi göndermez; renk, ışık, para, yazı telefonda | Var; okuma ve görüntü modeli kendi sunucumuzda, internet gerekmez (sunucu GPU ister) |
 | 6 | Güvenilmez yön tarifi | GPS şehirde 5 m–onlarca m sapar; WeWALK'ta 180° hata | [StreetNav](https://par.nsf.gov/servlets/purl/10608646) | Önceden yürünüp doğrulanmış rota; 12 m'den kötü konum, eski fix ya da hızda durup bekleme | Var (telefon); bileklikte kısmen |
-| 7 | Ses yükü | Be My AI cevapları sorudan 10 kat uzun ([CHI 2026](https://www.arxiv.org/pdf/2602.16930)) | Dokunsal yönlendirme sesliden daha doğru, gürültüde fark kapanıyor ([Bharadwaj 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930908)) | Yön titreşimle; yapay zekâ cevabı profile göre en fazla 2 kısa cümle; bilgi cümlenin başında | Bu çalışmada (sınır) |
-| 8 | Mahremiyet | Be My AI görüntü saklıyor; kameralı gözlük çevredekileri rahatsız ediyor | [arXiv 2210.12232](https://arxiv.org/pdf/2210.12232) | Telefonda ağ yok; bulut isteği başına rıza, EXIF silinir, görüntü saklanmaz, yüz tanıma yok; kamerada dokunsal kapak | Bu çalışmada |
-| 9 | Pil | OrCam ≈ 2 sa, Envision 5–6 sa | | Hedef 72 sa (500 mAh, ortalama < 5,56 mA) | Hedef; ölçülmedi |
+| 7 | Ses yükü | Be My AI cevapları sorudan 10 kat uzun ([CHI 2026](https://www.arxiv.org/pdf/2602.16930)) | Sessiz ortamda titreşimli kemer sesli yönlendirmeden biraz daha yavaş ve hatalı; sokak gürültüsünde süre farkı azalıyor (12 görme engelli kişi, [Bharadwaj 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930908)) | Yön titreşimle; yapay zekâ cevabı profile göre en fazla 2 kısa cümle; bilgi cümlenin başında | Bu çalışmada (sınır) |
+| 8 | Mahremiyet | Be My AI görüntü saklıyor; kameralı gözlük çevredekileri rahatsız ediyor | [arXiv 2210.12232](https://arxiv.org/pdf/2210.12232) | Görüntü yalnız kendi sunucumuzda işlenir, bulut servisine gitmez; EXIF silinir, görüntü saklanmaz; yüz tanıma varsayılan kapalı, yalnız açık rızayla kaydedilen kişiler, şablon yalnız cihazda, fotoğraf yok; kamerada dokunsal kapak | Bu çalışmada |
+| 9 | Pil | OrCam ≈ 2 sa, Envision 5–6 sa | | Hedef 72 sa. v84 gövdesindeki 240 mAh ile hesap: günde 30 okuma ve arada derin uyku → beklenen 158, kötü 52 sa; sürekli dinleme 4,3 sa ([hesap](../../hardware/v12-hissedilmez/README.md)) | Hesap; ölçülmedi |
 | 10 | Güvenlik ve sağlık izleme yok | Taranan görme engelli ürünlerinin hiçbiri | Görme kaybı olan yaşlılarda düşme olasılığı 3,49 kat ([PMC8855581](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8855581/)) | Önce soran düşme algılama; acil kişilere konumlu SMS; 112 için çevirme ekranı | Bu çalışmada |
 | 11 | Ürünler kayboluyor | Sunu Band, Soundscape, Glass EE2 | | Hazır modüller, açık tasarım, yerelde onarım | Var |
-| 12 | Abonelik birikiyor | WeWALK, Envision, Ally Pro, Aira | | Abonelik yok; bulut yapay zekâ isteğe bağlı, kendi sunucusunda | Var |
+| 12 | Abonelik birikiyor | WeWALK, Envision, Ally Pro, Aira | | Abonelik yok; yapay zekâ yerel, kendi sunucusunda (GPU'lu bilgisayar gerekir) | Var |
 | 13 | Baş hizası engeller | Bilekteki kamera görmez; baston kaçırır | Görme engellilerin %40'tan fazlası baş hizası kazası bildiriyor ([GuideTouch](https://arxiv.org/html/2601.13813v2)) | **Bilekte ToF "dokunsal sonar"**: kol kaldırılınca ileriyi tarar. Bastonun yerine değil, yanında | **Benzetimde ölçüldü:** duvar %96, göğüs hizası %88,5, baş hizası yalnız %7–12, direk %43, cam %0. Baş hizası ve direk için ikinci sensör ya da farklı yer gerekir |
 
 ## 3. Araştırmadan çıkan tasarım kuralları
@@ -113,7 +113,7 @@ Ayrıntılar ve doğrulama sonuçları [5 Aralık rakip-üstünlüğü raporunda
 
 | Alan | Değişiklik | Kapattığı boşluk |
 |---|---|---|
-| Yapay zekâ | Açık uçlu görüntü sorusu ("Önümde ne var?") için Claude tabanlı tarif; çift okuyucu, güvenlik süzgeci, rıza, ağsız geri dönüş | 3, 5, 7, 8 |
+| Yapay zekâ | Açık uçlu görüntü sorusu ("Önümde ne var?") için yerel Gemma tabanlı tarif (11 Aralık 2026'ya kadar Claude); çift okuyucu, güvenlik süzgeci, rıza, ağsız geri dönüş | 3, 5, 7, 8 |
 | Titreşim | Algısal karışma modeli (`TactonPerception.h`) ve yeniden tasarlanan sözlük: karışan çift 55 → 0 | 7 |
 | Cihaz yazılımı | ESP32-CAM PoC için ilk gerçek hedef: tuş, okuma, bekleme, düşme, titreşim | Kanıtlanabilirlik |
 | Engel algılama | Bilekte ToF dokunsal sonar modülü ve parça seçimi | 13 |
@@ -122,9 +122,9 @@ Ayrıntılar ve doğrulama sonuçları [5 Aralık rakip-üstünlüğü raporunda
 ## 5. REHBER'in zayıf olduğu yerler
 
 - **Kanıt düzeyi.** Fiziksel prototip, lehim, baskı ve kullanıcı denemesi yok. Rakiplerin hepsi gerçek kullanıcıların elinde. Bu en büyük açık.
-- **Açık uçlu yapay zekâ bulutta.** Gözlüklerdeki gibi sürekli canlı tarif yok. REHBER'in tarifi tek kare ve istek üzerine çalışıyor; ağ ve rıza gerekiyor.
+- **Açık uçlu yapay zekâ sunucuya bağlı.** Sahne tarifi ve serbest soru, GPU'lu bir sunucudaki yerel Gemma ile çalışıyor; bileklik o sunucuya ulaşamazsa çalışmaz. Gözlüklerdeki gibi internetten her yerde kullanılan hazır bir hizmet yok.
 - **Baş hizası ve direkler.** Benzetimde bilekteki ToF baş hizasındaki engellerin yalnız %7–12'sini, ince/koyu direklerin %43'ünü zamanında bildirdi; camı hiç görmedi. WeWALK (yukarı bakan ultrasonik) ve Ara bu konuda üstün. Çözüm donanımdadır: ikinci sensör ya da farklı takma yeri.
-- **Yüz tanıma yok.** Bilinçli bir mahremiyet seçimi; OrCam ve Envision'da var.
+- **Yüz tanıma sınırlı.** OrCam ve Envision'da cihazda var. REHBER'de yalnız masa prototipinde, varsayılan kapalı ve yalnız açık rızasıyla kaydedilen kişiler için ([RehberUsbRead](../../firmware/esp32/RehberUsbRead/README.md)); tanımadığı kişiye ad koymaz. Giyilebilir cihazda yok; tanıma eşiği bu kamerada ayarlanmadı, kullanıcıyla denenmedi.
 - **Harita rotası yok.** Yalnız önceden yürünmüş rotalar çalışıyor; adres arama ve yeniden rota çizme yok.
 - **Kamera bilekte.** Kol açısı ve hedefleme kullanıcıda denenmedi.
 

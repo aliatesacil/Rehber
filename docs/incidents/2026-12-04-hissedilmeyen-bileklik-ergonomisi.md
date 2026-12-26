@@ -50,6 +50,8 @@ Kaynak: [wear-comfort.json](../../mechanical/v84-hissedilmez/wear-comfort.json),
 
 ### 3.1 v83 ile karşılaştırma (aynı gövde, M bedeni)
 
+> **Düzeltme (22 Aralık 2026):** Model, v83'ün nabız penceresini boş delik sayıyordu. Pencere yerine konunca v83'ün ortalama basıncı 5,3–6,0, tepe basıncı 13,1–14,3 (sıkı kayışta 17,5–19,5) kPa, alt yüz boşluğu 5,3–7,3 mm oldu. v84'ün sayıları ve sonuç değişmedi. Aşağıdaki tablo 4 Aralık'taki hâlidir.
+
 Aralıklar dört bilek bedeni içindir (kadın P5 … erkek P95, derinlik/genişlik 0,70).
 
 | Ölçü | PoC v82 | v83 | v84 M |

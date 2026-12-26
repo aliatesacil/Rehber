@@ -1,0 +1,327 @@
+{
+ "durum": "Tasarım. Kart yok, hiçbir şey çalıştırılmadı.",
+ "modul": "ESP32-S3-WROOM-1-N16R8 (GPIO35, 36, 37 modülün belleğine bağlı, kullanılmaz)",
+ "sabit": {
+  "USB_DM": 19,
+  "USB_DP": 20,
+  "BOOT_N": 0
+ },
+ "ortak": {
+  "GPS_TX": {
+   "hat": "BOOT_N",
+   "not": "Konum alıcısına giden yazı, yükleme düğmesinin hattından; boşta ve uykuda yüksek kalır"
+  }
+ },
+ "kurallar": {
+  "tus": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    15,
+    16
+   ],
+   "neden": "Uykudan uyandırabilsin diye 0–21 arasında; 0 ve 3 açılış ayarı, 18 açılışta kısa yüksek darbe verir."
+  },
+  "olcum": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "neden": "Wi-Fi açıkken ölçebilen tek çevirici ADC1 (GPIO1–10)."
+  },
+  "kapali_baslar": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    15,
+    16,
+    41,
+    42,
+    45
+   ],
+   "neden": "Açılışta kendiliğinden yükselen bacak ışığı, sesi ya da kamerayı istemeden açar."
+  },
+  "yukari_cekmeli": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    15,
+    16,
+    18,
+    38,
+    39,
+    40,
+    41,
+    42,
+    47,
+    48
+   ],
+   "neden": "45 ve 46 açılışta düşük kalmalı; 43 ve 44 deneme uçlarıdır."
+  },
+  "cikis": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    15,
+    16,
+    18,
+    39,
+    40,
+    41,
+    42,
+    45,
+    47,
+    48
+   ],
+   "neden": "Yüksek dirençli girişi sürer; açılıştaki kısa darbe zararsız."
+  },
+  "giris": {
+   "gpio": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    15,
+    16,
+    41,
+    42
+   ],
+   "neden": "Karşı taraf bu hattı sürer. 18 açılışta, 38-40 USB ile yüklemede kendiliğinden sürülür; 45 ve 46 açılışta düşük kalmalı; 43 ve 44 deneme uçlarıdır."
+  },
+  "kamera": {
+   "gpio": [
+    17,
+    8,
+    3,
+    46,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    21,
+    47,
+    48,
+    38
+   ],
+   "neden": "Kamera konnektöründeki sırayla aynı sıradalar: yollar birbirini kesmez. 18 kullanılmaz: açılışta kısa süre yükselir, kapalı kameraya akım basardı."
+  },
+  "deneme_tx": {
+   "gpio": [
+    43
+   ],
+   "neden": "J7 deneme ucunun TX ucu. Açılışta işlemci bu ucu kısa süre kendisi sürer: karşısındaki çıkışla arasında direnç bulunur."
+  },
+  "deneme_rx": {
+   "gpio": [
+    44
+   ],
+   "neden": "J7 deneme ucunun RX ucu; yüklemede dışarıdan sürülebilir. Açılışta zaten yukarı çekili: karşısında yalnız giriş bulunur."
+  }
+ },
+ "sinyaller": {
+  "KEY_READ_N": {
+   "gpio": 4,
+   "kural": "tus",
+   "yon": "giriş",
+   "not": "OKU tuşu; basılı = düşük"
+  },
+  "KEY_STOP_N": {
+   "gpio": 6,
+   "kural": "tus",
+   "yon": "giriş",
+   "not": "DUR tuşu; basılı = düşük"
+  },
+  "CELL": {
+   "gpio": 2,
+   "kural": "olcum",
+   "yon": "analog",
+   "not": "Pil ölçümü; 220 k / 100 k bölücü, çarpan 3,2"
+  },
+  "I2C_SDA": {
+   "gpio": 40,
+   "kural": "yukari_cekmeli",
+   "yon": "iki yönlü",
+   "not": "Titreşim sürücüsü 0x5A, hareket algılayıcısı 0x6A"
+  },
+  "I2C_SCL": {
+   "gpio": 39,
+   "kural": "yukari_cekmeli",
+   "yon": "çıkış",
+   "not": "400 kHz"
+  },
+  "MIC_CLK_M": {
+   "gpio": 18,
+   "kural": "cikis",
+   "yon": "çıkış",
+   "not": "PDM saati 2,048 MHz (I2S0)"
+  },
+  "MIC_DATA": {
+   "gpio": 5,
+   "kural": "giris",
+   "yon": "giriş",
+   "not": "PDM verisi; mikrofonun L/R ucu GND"
+  },
+  "CAM_EN": {
+   "gpio": 16,
+   "kural": "kapali_baslar",
+   "yon": "çıkış",
+   "not": "Kamera beslemesi; yüksek = açık"
+  },
+  "DOCK": {
+   "gpio": 1,
+   "kural": "olcum",
+   "yon": "analog",
+   "not": "Ölçülür: 1,5 V altı istasyonda değil, 1,5-2,7 V şarj sürüyor, 2,7 V üstü şarj sürmüyor (dolu ya da durdu)"
+  },
+  "LIGHT": {
+   "gpio": 15,
+   "kural": "kapali_baslar",
+   "yon": "çıkış",
+   "not": "Okuma ışığı; yüksek = yanar"
+  },
+  "IMU_INT": {
+   "gpio": 7,
+   "kural": "tus",
+   "yon": "giriş",
+   "not": "Hareket algılayıcısının uyandırma ucu"
+  },
+  "AMP_SD": {
+   "gpio": 41,
+   "kural": "kapali_baslar",
+   "yon": "çıkış",
+   "not": "Ses yükselteci; yüksek = açık"
+  },
+  "I2S_BCLK": {
+   "gpio": 45,
+   "kural": "cikis",
+   "yon": "çıkış",
+   "not": "I2S1 saat"
+  },
+  "I2S_LRCLK": {
+   "gpio": 42,
+   "kural": "cikis",
+   "yon": "çıkış",
+   "not": "I2S1 kanal"
+  },
+  "I2S_DIN": {
+   "gpio": 44,
+   "kural": "deneme_rx",
+   "yon": "çıkış",
+   "not": "I2S1 veri; RX deneme ucu"
+  },
+  "GPS_RX": {
+   "gpio": 43,
+   "kural": "deneme_tx",
+   "yon": "giriş",
+   "not": "Konum alıcısından gelen yazı (UART1); TX deneme ucu"
+  },
+  "CAM_D2": {
+   "gpio": 17,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D1": {
+   "gpio": 8,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D3": {
+   "gpio": 3,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D0": {
+   "gpio": 46,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D4": {
+   "gpio": 9,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_PCLK_M": {
+   "gpio": 10,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D5": {
+   "gpio": 11,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_D6": {
+   "gpio": 12,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_XCLK_M": {
+   "gpio": 13,
+   "kural": "kamera",
+   "yon": "çıkış",
+   "not": "Kamera"
+  },
+  "CAM_D7": {
+   "gpio": 14,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_HREF": {
+   "gpio": 21,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_VSYNC": {
+   "gpio": 47,
+   "kural": "kamera",
+   "yon": "giriş",
+   "not": "Kamera"
+  },
+  "CAM_SCL": {
+   "gpio": 48,
+   "kural": "kamera",
+   "yon": "çıkış",
+   "not": "Kamera"
+  },
+  "CAM_SDA": {
+   "gpio": 38,
+   "kural": "kamera",
+   "yon": "iki yönlü",
+   "not": "Kamera"
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "durum": "HESAP; hiçbir akım ölçülmedi, kart yok",
+ "pil_mah": 450,
+ "girdiler": {
+  "beklenen": {
+   "kullanilir_pay": 0.85,
+   "uyanik_saat": 8,
+   "uyanik_islemci_ma": 44,
+   "uykuda_islemci_ma": 3.0,
+   "okuma_ma_s": [
+    [
+     200,
+     3
+    ],
+    [
+     110,
+     2
+    ],
+    [
+     120,
+     20
+    ]
+   ],
+   "okuma": 30,
+   "konum": 3,
+   "konum_s": 30,
+   "nabiz": 3,
+   "alici_uyku_ma": 0.047
+  },
+  "kotu": {
+   "kullanilir_pay": 0.7,
+   "uyanik_saat": 14,
+   "uyanik_islemci_ma": 60,
+   "uykuda_islemci_ma": 6.0,
+   "okuma_ma_s": [
+    [
+     300,
+     6
+    ],
+    [
+     150,
+     5
+    ],
+    [
+     250,
+     30
+    ]
+   ],
+   "okuma": 30,
+   "konum": 10,
+   "konum_s": 60,
+   "nabiz": 10,
+   "alici_uyku_ma": 0.1
+  }
+ },
+ "kaynak": {
+  "uyanik_islemci_ma": "Wi-Fi bağlı, modem uykusunda 44 mA: aynı yonganın kartı, wiki.seeedstudio.com/xiao_esp32s3_getting_started; kötü değer tahmin",
+  "uykuda_islemci_ma": "Hafif uyku 0,24 mA (ESP32-S3-WROOM-1 v1.8) + her 100 ms'de birkaç ms uyanma; tahmin",
+  "uyanik_saat": "Bileğin kıpırdadığı saatler; tahmin, ölçülmüş kullanıcı yok",
+  "okuma_ma_s": "v13 dizme.json ile aynı bütçe (pilden, mA × saniye)",
+  "IMU_MA": "LSM6DS3TR-C, ivme + dönme, yüksek başarım 0,90 mA",
+  "GNSS_MA": "MAX-M10S, UBX-22028884: arama 13,8 mA, uyku 46 µA",
+  "NABIZ_MA": "MAX30101: 0,6 mA + ışık 34 mA × 411 µs × 100/s, pilden; boştaki yükselteç 2,4 mA"
+ },
+ "beklenen": {
+  "uyanik_ma": 42.8,
+  "uykuda_ma": 3.8,
+  "gunluk_mah": {
+   "uyanik": 342.53,
+   "uykuda": 60.67,
+   "okuma": 26.83,
+   "konum": 0.33,
+   "nabiz": 0.11,
+   "alici_uykuda": 1.07
+  },
+  "toplam_mah": 431.6,
+  "pilden_alinan_mah": 382.5,
+  "saat": 21.3
+ },
+ "kotu": {
+  "uyanik_ma": 58.0,
+  "uykuda_ma": 6.6,
+  "gunluk_mah": {
+   "uyanik": 812.64,
+   "uykuda": 66.48,
+   "okuma": 83.75,
+   "konum": 2.19,
+   "nabiz": 0.37,
+   "alici_uykuda": 2.28
+  },
+  "toplam_mah": 967.7,
+  "pilden_alinan_mah": 315.0,
+  "saat": 7.8
+ },
+ "acil_cagrida_10_dakika_arama_mah": 2.19,
+ "alici_hep_acik_mah": 315.2
+}

@@ -1,0 +1,11 @@
+# REHBER PoC (v82 and the voice PoC): huge_app with a larger LittleFS for the wristband's own sentences.
+# The app needs ~2.15 MB (voice build, 9 Dec 2026) of 2.625 MB; the prompt pack (firmware/poc/PromptPack.h) grew
+# past the 896 KiB of huge_app. NVS stays where it was, so stored settings survive the change. Every PoC sketch
+# that may share the board with RehberPoc carries this same file (RehberSesPaketiTest, RehberPocKasaTest);
+# scripts/firmware/poc_prompt_clips.py reads the spiffs line from here.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x2A0000,
+spiffs,   data, spiffs,  0x2B0000, 0x140000,
+coredump, data, coredump,0x3F0000, 0x10000,

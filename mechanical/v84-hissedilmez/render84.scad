@@ -13,6 +13,7 @@ module pod() {
     color([0.65, 0.88, 0.96]) import("stl/window.stl");
     color([0.98, 0.94, 0.82]) import("stl/diffuser.stl");
     color([0.10, 0.12, 0.14]) import("stl/island.stl");
+    color([0.85, 0.72, 0.25]) import("stl/pads.stl");
 }
 if (view != "dock") pod();
 if (view == "dock" || view == "docked") color([0.82, 0.82, 0.80]) import("stl/dock.stl");

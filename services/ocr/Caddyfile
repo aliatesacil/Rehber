@@ -2,6 +2,9 @@
     # EG800Q commissioning client selects TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256.
     tls {
         key_type rsa2048
+        # Let's Encrypt only (no ZeroSSL fallback): the wristband pins one root CA, and the phone's setup
+        # screen fills in ISRG Root X1 for this server (setup_qr.py "c=le", RootCerts.java).
+        issuer acme
     }
     request_body {
         # Same 2 * 1024 * 1024 byte limit as MAX_JPEG in app.py (2MB would be 2,000,000).

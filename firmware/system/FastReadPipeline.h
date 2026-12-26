@@ -29,7 +29,7 @@ struct FrameCandidate {
   uint16_t width = 1280;
   uint16_t height = 960;
   uint16_t clippedWhitePermille = 0;  // 0..1000 fraction of saturated pixels (>=245) for glare
-  uint16_t sharpnessScore = 0;        // 0 = not computed (fallback to JPEG size); else edge metric
+  uint16_t sharpnessScore = 0;        // 0 = not computed (fallback to JPEG size); else edge metric (poc/FrameSharpness.h)
 };
 
 enum class GateVerdict : uint8_t {
@@ -100,23 +100,25 @@ inline const char* gateCoachingTurkish(GateVerdict verdict) {
 }
 
 // Selects the sharpest valid frame from a short camera burst (2-3 frames).
-// At fixed JPEG quantization, sharper text edges produce higher DCT entropy -> larger byte size.
+// With a measured sharpnessScore (poc/FrameSharpness.h) the higher score wins. A frame without one only wins when no
+// frame has one: the probe measures every intact camera JPEG, so a missing score next to a measured one is a damaged
+// frame. Without any score the byte size decides: at fixed JPEG quantization sharper text edges give a larger file,
+// but so does sensor noise, so it only compares frames taken at the same gain.
 // Returns index in [0, count) or count if no candidate passes the gate.
 inline size_t selectSharpestBurst(const FrameCandidate* frames, size_t count,
                                   FastJpegGateConfig cfg = {},
                                   GateVerdict* lastFailure = nullptr) {
   size_t bestIdx = count;
-  size_t bestBytes = 0;
   GateVerdict failure = GateVerdict::InvalidJpeg;
   for (size_t i = 0; i < count; ++i) {
     const GateVerdict v = evaluateFrame(frames[i], cfg);
-    if (v == GateVerdict::Ok) {
-      if (bestIdx == count || frames[i].bytes > bestBytes) {
-        bestIdx = i;
-        bestBytes = frames[i].bytes;
-      }
-    } else {
+    if (v != GateVerdict::Ok) {
       failure = v;
+      continue;
+    }
+    if (bestIdx == count || frames[i].sharpnessScore > frames[bestIdx].sharpnessScore ||
+        (frames[i].sharpnessScore == frames[bestIdx].sharpnessScore && frames[i].bytes > frames[bestIdx].bytes)) {
+      bestIdx = i;
     }
   }
   if (lastFailure) *lastFailure = (bestIdx == count) ? failure : GateVerdict::Ok;

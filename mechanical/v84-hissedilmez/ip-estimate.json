@@ -1,0 +1,1094 @@
+{
+ "tasarim": "v84-hissedilmez (M beden)",
+ "standart": "IEC 60529",
+ "tarih": "2026-12-15",
+ "uyari": "Hesap ve geometri denetimidir; IP sınıfı yalnız deneyle kazanılır.",
+ "varsayimlar": {
+  "psa_land_rule_mm": {
+   "deger": 0.8,
+   "kaynak": "Proje kuralı: docs/incidents/2026-11-28-normal-kasa-incelemesi.md (kesintisiz ≥ 0,80 mm IP67 yapışma bandı)"
+  },
+  "psa_allow_kpa": {
+   "deger": 85.0,
+   "kaynak": "Akrilik köpük PSA için kısa süreli tasarım gerilimi ≈ 12 psi (3M VHB tasarım kılavuzlarında geçen dinamik yük değeri). 15 Ara 2026'da 3m.com 403 verdi; değer doğrulanmadı, varsayımdır."
+  },
+  "contact_angle_pc_deg": {
+   "deger": 82.0,
+   "kaynak": "PC/PETG yüzeyde su temas açısı 75–85° aralığında alınır (varsayım; ter ve sabun açıyı düşürür)."
+  },
+  "contact_angle_coated_deg": {
+   "deger": 150.0,
+   "kaynak": "Süper su itici kaplama için en iyi durum (varsayım)."
+  },
+  "dome_trip_n": {
+   "deger": [
+    1.0,
+    1.6,
+    2.5
+   ],
+   "kaynak": "1,0 N: Panasonic EVPBB1AAE000 adayı (hardware/v10/research/tactile-evpbb-candidate); 1,6 N: yaygın metal kubbe; 2,5 N: v53 kaldıraçlı tuş. v84 kubbesi seçilmedi."
+  },
+  "island_spring_n": {
+   "deger": 0.15,
+   "kaynak": "mechanical/v84-hissedilmez/README.md: yaylı PPG adası hedef kuvveti ≈0,15 N."
+  }
+ },
+ "parca_dayanimlari": {
+  "gore_ve8_ic": {
+   "parca": "GORE VE8 serisi yapışkan basınç dengeleme zarı (içten montaj)",
+   "listelenen": [
+    "IP64",
+    "IP67"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "hardware/v10/research/v57-decisions/sources/gore-ptv-adhesive-series-datasheet-en.pdf, s. 2 (VE8 içten: IP64 ve IP67 işaretli; IP65, IP66, IP68 işaretsiz)."
+  },
+  "gore_ve7_ve9_ic": {
+   "parca": "GORE VE7/VE9 serisi (içten montaj)",
+   "listelenen": [
+    "IP64",
+    "IP67",
+    "IP68"
+   ],
+   "derinlik_m": 2.0,
+   "sure_dk": 60,
+   "kaynak": "Aynı veri sayfası s. 2–3 (IP68: 2 m, 1 sa). Daha az hava geçirir (290/1150 ml/dk/cm²)."
+  },
+  "pui_as01208": {
+   "parca": "PUI AS01208MS-SC12-WP-R hoparlör",
+   "listelenen": [
+    "IPX8"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "PUI veri sayfası: IPX8; \"1 m'den derin suda 30 dk, doğru monte edilirse\"; ön yüz çift taraflı bantla monte edilir (api.puiaudio.com/filename/AS01208MS-SC12-WP-R.pdf, 15 Ara 2026)."
+  },
+  "akustik_zar": {
+   "parca": "ePTFE akustik zar (mikrofon portu; parça seçilmedi)",
+   "listelenen": [
+    "IP67"
+   ],
+   "derinlik_m": 1.0,
+   "sure_dk": 30,
+   "kaynak": "Varsayım: GORE akustik zar ailesinden IP67 sınıfı bir parça (docs/mechanical/KASA_KORDON.md). Seçilen parçanın veri sayfasıyla değiştirilmeli."
+  }
+ },
+ "geometri": {
+  "beden": "M",
+  "param": {
+   "WALL": 1,
+   "FLOOR": 1,
+   "SEAM": 0.2,
+   "SPLIT": 4.6,
+   "R_REF": 44,
+   "L": 35,
+   "PCB_Z1": 3.4,
+   "KEY_W": 8.6,
+   "KEY_L": 10,
+   "KEY_CLR": 0.25,
+   "ISL_D": 10,
+   "ISL_OPEN": 11.2,
+   "POGO_XS": [
+    -5,
+    0,
+    5
+   ],
+   "POGO_Y": 4.5,
+   "CAM_O": [
+    0,
+    32.11,
+    8.1
+   ],
+   "CAM_TILT": 40,
+   "LED_X": -5.2,
+   "LED_AP_W": 2.6,
+   "LED_AP_H": 2.8,
+   "LED_DIF_W": 4.2,
+   "LED_DIF_Y": [
+    -2,
+    2.2
+   ],
+   "LED_DIF_R": 0.8,
+   "WIN_W": 5.6,
+   "WIN_H": 5.6,
+   "WIN_R": 0.8,
+   "WIN_T": 0.7,
+   "SEAL_LAND": 0.8,
+   "SPK_O": [
+    2.6,
+    1.6
+   ],
+   "SPK_SZ": [
+    5.5,
+    12,
+    3
+   ],
+   "SPK_TAPE": 0.15,
+   "SPK_SEAT_Z": 6.55,
+   "SPK_SEAT_X1": 7.64,
+   "GRILLE_X": [
+    3.4,
+    6.84
+   ],
+   "GRILLE_Y0": 2.6,
+   "GRILLE_N": 6,
+   "GRILLE_P": 1.7,
+   "GRILLE_W": 0.75,
+   "MIC_XY": [
+    [
+     -6.975,
+     23.25
+    ],
+    [
+     6.975,
+     16.75
+    ]
+   ],
+   "MIC_PORT_XY": [
+    [
+     -6.975,
+     23.25
+    ],
+    [
+     6.2,
+     16.75
+    ]
+   ],
+   "MIC_PORT_D": 0.9,
+   "MIC_SEAT_Z": 7.3,
+   "MIC_MEM_D": 2.5,
+   "MIC_MEM_T": 0.12,
+   "MIC_BOOT_SQUEEZE": 0.3,
+   "VENT_XY": [
+    -4.25,
+    5.6
+   ],
+   "VENT_D": 1.2,
+   "VENT_SEAT_Z": 7.4,
+   "VENT_SEAT_D": 6.5,
+   "VENT_MEM_D": 5,
+   "VENT_MEM_T": 0.31,
+   "KEY_SKIN_T": 0.3,
+   "ISL_SEAL_T": 0.2,
+   "ISL_SEAL_IN": 4.1,
+   "ISL_SEAL_OUT": 6.4,
+   "PAD_D": 2.4,
+   "PAD_STEM_D": 1.2
+  },
+  "kapalilik": {
+   "tum_acikliklar_tikali_ic_bosluk_mm3": 10444.43,
+   "kabuklar": [
+    {
+     "hacim_mm3": -10444.43,
+     "kapali": true,
+     "sinir_mm": [
+      [
+       -24.71,
+       0.99,
+       -5.13
+      ],
+      [
+       24.71,
+       34.01,
+       8.71
+      ]
+     ]
+    },
+    {
+     "hacim_mm3": 15697.24,
+     "kapali": true,
+     "sinir_mm": [
+      [
+       -26.04,
+       -0.0,
+       -6.5
+      ],
+      [
+       26.04,
+       35.01,
+       10.0
+      ]
+     ]
+    }
+   ],
+   "tum_kapaticilar_cizimde_ic_bosluk_mm3": 10064.37,
+   "kapaticili_kabuklar": [
+    {
+     "hacim_mm3": -10064.37,
+     "kapali": true,
+     "sinir_mm": [
+      [
+       -24.71,
+       0.99,
+       -5.13
+      ],
+      [
+       24.71,
+       34.01,
+       8.71
+      ]
+     ]
+    },
+    {
+     "hacim_mm3": 15240.54,
+     "kapali": true,
+     "sinir_mm": [
+      [
+       -26.04,
+       -0.0,
+       -6.5
+      ],
+      [
+       26.04,
+       35.01,
+       9.5
+      ]
+     ]
+    }
+   ],
+   "aciklik_basina": {
+    "seam_slab": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "key_openings": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "speaker_grille": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "mic_ports": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "vent_port": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "island_open": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "pads": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "cam_opening": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    },
+    "led_opening": {
+     "tek_basina_acik_birakilinca_ic_bosluk_kapali": false,
+     "cizimdeki_kapaticiyla_ic_bosluk_kapali": true
+    }
+   }
+  },
+  "speaker": {
+   "yarik_adet": 6,
+   "yarik_uzun_mm": 3.44,
+   "yarik_gen_mm": 0.75,
+   "bant_kalinligi_mm": 0.15,
+   "olcum_nokta": 592,
+   "tavan_boslugu_min_mm": 0.0,
+   "tavan_boslugu_max_mm": 0.0,
+   "bant_min_mm": 0.8
+  },
+  "mic": {
+   "port_d_mm": 0.9,
+   "zar_d_mm": 2.5,
+   "zar_t_mm": 0.12,
+   "bant_mm": 0.8,
+   "bot_sikistirma_mm": 0.3,
+   "mk2_port_kaymasi_mm": 0.775,
+   "tavan_boslugu_min_mm": 0.0,
+   "tavan_boslugu_max_mm": 0.0
+  },
+  "vent": {
+   "d_mm": 1.2,
+   "xy_mm": [
+    -4.25,
+    5.6
+   ],
+   "yatak_z_mm": 7.4,
+   "isin_toplam": 450,
+   "acik_oran": 1.0,
+   "ice_acik": true,
+   "yatak_d_mm": 5,
+   "oturma_d_mm": 6.5,
+   "yatak_boslugu_min_mm": 0.0,
+   "yatak_boslugu_max_mm": 0.0,
+   "yatak_duzlugu_mm": 0.0
+  },
+  "seam": {
+   "bosluk_mm": 0.2,
+   "bant_mm": 0.99,
+   "cevre_mm": 166.6,
+   "psa_alani_mm2": 164.9,
+   "tum_yuz_alani_mm2": 322.8,
+   "kapali_alan_mm2": 1770.8
+  },
+  "keys": {
+   "bosluk_mm": 0.25,
+   "acik_alan_mm2": 90.397,
+   "etek_t_mm": 0.3,
+   "etek_bant_mm": 0.8
+  },
+  "island": {
+   "acik_d_mm": 11.2,
+   "ada_d_mm": 10,
+   "bosluk_mm": 0.6,
+   "zar_alani_mm2": 98.52,
+   "koruk_t_mm": 0.2,
+   "korukte_disk_bandi_mm": 0.9,
+   "korukte_taban_bandi_mm": 0.8
+  },
+  "pads": {
+   "adet": 3,
+   "ped_d_mm": 2.4,
+   "govde_d_mm": 1.2,
+   "delik": false
+  },
+  "window": {
+   "acik_x_mm": 4.0,
+   "acik_y_mm": 4.0,
+   "parca_x_mm": 5.6,
+   "parca_y_mm": 5.6,
+   "parca_r_mm": 0.8,
+   "bant_mm": {
+    "sol": 0.8,
+    "sağ": 0.8,
+    "üst": 0.8,
+    "alt": 0.8
+   },
+   "cep_ustu_tavan_mm": 0.742,
+   "temas_nokta": 152,
+   "temas_boslugu_min_mm": 0.0,
+   "temas_boslugu_max_mm": 0.0
+  },
+  "diffuser": {
+   "acik_x_mm": 2.6,
+   "acik_y_mm": 2.8,
+   "parca_x_mm": 4.2,
+   "parca_y_mm": 4.2,
+   "parca_r_mm": 0.8,
+   "bant_mm": {
+    "sol": 0.8,
+    "sağ": 0.8,
+    "üst": 0.6,
+    "alt": 0.8
+   },
+   "cep_ustu_tavan_mm": 0.777,
+   "temas_nokta": 197,
+   "temas_boslugu_min_mm": 0.0,
+   "temas_boslugu_max_mm": 0.0
+  }
+ },
+ "sonuc": {
+  "cizildigi_haliyle": {
+   "kod": "IP67",
+   "birinci_hane": "6 (toz deneyi gerekir)",
+   "ikinci_hane": "7",
+   "neden": [
+    "Çizimde açık su yolu yok: 9 açıklığın her biri çizimdeki kapatıcısıyla kapanıyor ve hepsi birlikte iç boşluğu kapalı bir hacim yapıyor.",
+    "İkinci hane belgeli parçaların üst sınırı: 7. Birinci hane 5 ve 6 yalnız toz deneyiyle verilir.",
+    "Bu bir üst sınırdır: hiçbir numune suya ya da toz odasına girmedi.",
+    "Kural dışı (bant < 0,8 mm): led_difuzoru. Yol kapalı ve durgun suda pay yeterli, ama proje kuralı karşılanmadan IP67 deneyine girilmemeli."
+   ],
+   "sonda_gecen": [],
+   "kural_disi": [
+    "led_difuzoru"
+   ]
+  },
+  "kapalilik": {
+   "envanter_tam": true,
+   "ic_bosluk_mm3": 10444.43,
+   "ice_acilan": [
+    "seam_slab",
+    "key_openings",
+    "speaker_grille",
+    "mic_ports",
+    "vent_port",
+    "island_open",
+    "pads",
+    "cam_opening",
+    "led_opening"
+   ],
+   "ice_acilmayan": [],
+   "cizimdeki_kapaticilarla_ic_bosluk_mm3": 10064.37,
+   "aciklama": "9 açıklık tıkanınca iç boşluk 10444 mm³'lük kapalı bir hacim oluyor: listede olmayan bir su yolu yok. Her açıklık tek tek açık bırakılınca 9 tanesi iç boşluğu dışarıya bağlıyor. Tıkaçlar yerine yalnız çizimdeki kapatıcılar konunca iç boşluk 10064 mm³'lük kapalı bir hacim: çizimde açık su yolu yok."
+  },
+  "gerekli_contalarla": {
+   "kod": "IP67",
+   "birinci_hane": "6 (toz deneyi gerekir)",
+   "ikinci_hane": "7",
+   "not": "IEC 60529'a göre 7 ve 8, 5 ve 6'yı kapsamaz; jet dayanımı ayrı denenip çift kodla (ör. IP65/IP67) yazılır.",
+   "kosullar": [
+    "Çizimdeki contalar ve zarlar belgedeki gibi takılır; hoparlör, Gore ve akustik zar veri sayfalarıyla doğrulanır (Gore IP67 için üreticiye danışılmasını istiyor).",
+    "Dar bantlar (led_difuzoru) ≥ 0,8 mm'ye çıkar, ya da parça 2K kalıplanır ya da dıştan, basınçla yuvasına oturan yöne alınır.",
+    "Kubbe en az 2,5 N seçilir ya da su altında tuş olayları yok sayılır."
+   ],
+   "belgeli_kapsam": {
+    "ipx7": true,
+    "ipx8_2m": false,
+    "ipx5": false,
+    "ipx6": false
+   },
+   "desteklenmeyen": [
+    "IPX5",
+    "IPX6",
+    "IPX8 (2 m)"
+   ],
+   "en_zayif_parca": {
+    "ipx7": {
+     "parca": "hoparlor",
+     "pay": 1.0
+    },
+    "ipx7_soguk": {
+     "parca": "hoparlor",
+     "pay": 0.622
+    },
+    "yuzme": {
+     "parca": "hoparlor",
+     "pay": 0.948
+    },
+    "ipx8_2m": {
+     "parca": "hoparlor",
+     "pay": 0.5
+    },
+    "ipx5": {
+     "parca": "kamera_penceresi",
+     "pay": 3.53
+    },
+    "ipx6": {
+     "parca": "kamera_penceresi",
+     "pay": 0.85
+    }
+   }
+  },
+  "deney_yapildi": false,
+  "acikliklar": [
+   {
+    "id": "hoparlor_izgarasi",
+    "yuz": "üst",
+    "adet": 6,
+    "olcu": "6 × 3,44 × 0,75 mm yarık",
+    "ic_teget_mm": 0.75,
+    "kapatici": "PUI AS01208MS-SC12-WP-R ön yüz bandı + oturma çerçevesi",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "mikrofon_portlari",
+    "yuz": "üst",
+    "adet": 2,
+    "olcu": "2 × Ø0,9 mm",
+    "ic_teget_mm": 0.9,
+    "kapatici": "ePTFE akustik zar (düz yatakta) + silikon bot",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "basinc_deligi",
+    "yuz": "üst",
+    "adet": 1,
+    "olcu": "Ø1,2 mm",
+    "ic_teget_mm": 1.2,
+    "kapatici": "GORE VE80205 içten yapışkan zar (düz yatakta)",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "kamera_penceresi",
+    "yuz": "burun",
+    "adet": 1,
+    "olcu": "4,0 × 4,0 mm (parça 5,6 × 5,6 mm, R0,8)",
+    "ic_teget_mm": 4.0,
+    "kapatici": "iç PC pencere (içten PSA)",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "led_difuzoru",
+    "yuz": "burun",
+    "adet": 1,
+    "olcu": "2,6 × 2,8 mm (parça 4,2 × 4,2 mm, R0,8)",
+    "ic_teget_mm": 2.6,
+    "kapatici": "buzlu PC difüzör (içten PSA)",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "tus_bosluklari",
+    "yuz": "üst",
+    "adet": 2,
+    "olcu": "tuş çevresinde 0,25 mm (açıklık 90,4 mm²)",
+    "ic_teget_mm": 0.25,
+    "kapatici": "LSR tuş eteği (başlığa kalıplı, tavana yapışık)",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "ppg_adasi",
+    "yuz": "alt",
+    "adet": 1,
+    "olcu": "Ø11,2 mm açıklıkta Ø10 mm yüzer ada (0,60 mm halka)",
+    "ic_teget_mm": 0.6,
+    "kapatici": "LSR körük (PC diske ve tabana yapışık)",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "sarj_pedleri",
+    "yuz": "alt",
+    "adet": 3,
+    "olcu": "3 × Ø2,4 mm ped (Ø1,2 mm gövde)",
+    "ic_teget_mm": 0.0,
+    "kapatici": "gömülü kalıplanmış düz şarj pedleri",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   },
+   {
+    "id": "ek_yeri",
+    "yuz": "çevre",
+    "adet": 1,
+    "olcu": "0,2 mm PSA ek yeri",
+    "ic_teget_mm": 0.2,
+    "kapatici": "ek yeri PSA contası",
+    "kapatici_cizimde": true,
+    "conta_degiyor": true,
+    "ice_acik_cizimde": false
+   }
+  ],
+  "parcalar": [
+   {
+    "id": "hoparlor",
+    "tur": "zar",
+    "rating": "pui_as01208",
+    "bulgu": [
+     "Ön yüz 0,15 mm çift taraflı bantla tavanın altındaki düz oturma çerçevesine yapışıyor: bant ile çerçeve arası 0,000–0,000 mm (592 noktada).",
+     "Izgara izinin çevresinde bant en az 0,80 mm (kural ≥ 0,8 mm).",
+     "Çizimdeki hoparlör bandı yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ],
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.8,
+    "bant_kurali_gecer": true,
+    "belgeli_kpa": 9.789,
+    "listelenen": [
+     "IPX8"
+    ],
+    "yukler": {
+     "ipx7": {
+      "pay": 1.0,
+      "belgeli": true
+     },
+     "ipx7_soguk": {
+      "pay": 0.622,
+      "belgeli": false
+     },
+     "yuzme": {
+      "pay": 0.948,
+      "belgeli": false
+     },
+     "ipx8_2m": {
+      "pay": 0.5,
+      "belgeli": false
+     },
+     "ipx5": {
+      "belgeli": false
+     },
+     "ipx6": {
+      "belgeli": false
+     }
+    }
+   },
+   {
+    "id": "mikrofon",
+    "tur": "zar",
+    "rating": "akustik_zar",
+    "bulgu": [
+     "ePTFE akustik zar (Ø2,5 × 0,12 mm) tavanın altındaki düz yatağa yapışık: zar ile yatak arası 0,000–0,000 mm. Yapışma bandı 0,80 mm (kural ≥ 0,8 mm).",
+     "Silikon bot takılı hâliyle zara değiyor; serbest boyu 0,3 mm uzun (sıkıştırma payı). MK2'nin tavan portu, READ tuşunun eteğine yer bırakmak için 0,775 mm içeride; bottaki eğik kanal iki portu birleştirir.",
+     "Çizimdeki akustik zar yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ],
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.8,
+    "bant_kurali_gecer": true,
+    "belgeli_kpa": 9.789,
+    "listelenen": [
+     "IP67"
+    ],
+    "yukler": {
+     "ipx7": {
+      "pay": 1.0,
+      "belgeli": true
+     },
+     "ipx7_soguk": {
+      "pay": 0.622,
+      "belgeli": false
+     },
+     "yuzme": {
+      "pay": 0.948,
+      "belgeli": false
+     },
+     "ipx8_2m": {
+      "pay": 0.5,
+      "belgeli": false
+     },
+     "ipx5": {
+      "belgeli": false
+     },
+     "ipx6": {
+      "belgeli": false
+     }
+    }
+   },
+   {
+    "id": "basinc_deligi",
+    "tur": "zar",
+    "rating": "gore_ve8_ic",
+    "bulgu": [
+     "Delik tavandan (x -4,25, y 5,6) iç boşluğa iniyor: kesitin %100,0'i açık (450 ışın). İlk çizimde delik ek yerinin üstündeydi, taban dudağı kesitin %99,7'sini kapatıyordu.",
+     "Zarın yapışacağı Ø5 mm iç yüz düz: zar ile yatak arası 0,000–0,000 mm, düzlük 0,000 mm. Yatak Ø6,5 mm (Gore hedef alanı: dış çap + 1,5 mm).",
+     "Çizimdeki Gore zarı yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ],
+    "cizimde_kapali": true,
+    "calisiyor": true,
+    "belgeli_kpa": 9.789,
+    "listelenen": [
+     "IP64",
+     "IP67"
+    ],
+    "yukler": {
+     "ipx7": {
+      "pay": 1.0,
+      "belgeli": true
+     },
+     "ipx7_soguk": {
+      "pay": 0.622,
+      "belgeli": false
+     },
+     "yuzme": {
+      "pay": 0.948,
+      "belgeli": false
+     },
+     "ipx8_2m": {
+      "pay": 0.5,
+      "belgeli": false
+     },
+     "ipx5": {
+      "belgeli": false
+     },
+     "ipx6": {
+      "belgeli": false
+     }
+    }
+   },
+   {
+    "id": "kamera_penceresi",
+    "tur": "yapistirma",
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.8,
+    "bant_kurali_gecer": true,
+    "bant_kenar_mm": {
+     "sol": 0.8,
+     "sağ": 0.8,
+     "üst": 0.8,
+     "alt": 0.8
+    },
+    "acik_alan_mm2": 16.0,
+    "bant_alani_mm2": 14.811,
+    "cep_ustu_tavan_mm": 0.742,
+    "bulgu": [
+     "Kamera penceresi içten yapışık: su basıncı parçayı yuvasından iter, bant çekmeye çalışır.",
+     "Bant genişliği kenarlarda sol 0,80, sağ 0,80, üst 0,80, alt 0,80 mm (kural ≥ 0,8 mm): geçer.",
+     "Bant alanı 14,81 mm², açıklık 16,00 mm² (oran 1,08).",
+     "Parça burun iç düzlemine değiyor: yapışma bandında boşluk 0,000–0,000 mm (152 noktada).",
+     "Üst kenar için tavanda açılan cebin üstünde en az 0,74 mm PC kalıyor (düşey).",
+     "Çizimdeki kamera penceresi yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ],
+    "yukler": {
+     "ipx7": {
+      "bant_gerilimi_kpa": 10.58,
+      "pay": 8.04
+     },
+     "ipx7_soguk": {
+      "bant_gerilimi_kpa": 17.01,
+      "pay": 5.0
+     },
+     "yuzme": {
+      "bant_gerilimi_kpa": 11.16,
+      "pay": 7.62
+     },
+     "ipx8_2m": {
+      "bant_gerilimi_kpa": 21.15,
+      "pay": 4.02
+     },
+     "ipx5": {
+      "bant_gerilimi_kpa": 24.08,
+      "pay": 3.53
+     },
+     "ipx6": {
+      "bant_gerilimi_kpa": 99.45,
+      "pay": 0.85
+     }
+    }
+   },
+   {
+    "id": "led_difuzoru",
+    "tur": "yapistirma",
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.6,
+    "bant_kurali_gecer": false,
+    "bant_kenar_mm": {
+     "sol": 0.8,
+     "sağ": 0.8,
+     "üst": 0.6,
+     "alt": 0.8
+    },
+    "acik_alan_mm2": 7.28,
+    "bant_alani_mm2": 9.811,
+    "cep_ustu_tavan_mm": 0.777,
+    "bulgu": [
+     "LED difüzörü içten yapışık: su basıncı parçayı yuvasından iter, bant çekmeye çalışır.",
+     "Bant genişliği kenarlarda sol 0,80, sağ 0,80, üst 0,60, alt 0,80 mm (kural ≥ 0,8 mm): üst kenarı dar. Bu kenar dış köşede tavanın iç eğrisine çarpıyor; daha geniş bant tavanı pencere cebinin üstündekinden (0,74 mm) daha çok inceltir.",
+     "Bant alanı 9,81 mm², açıklık 7,28 mm² (oran 0,74).",
+     "Parça burun iç düzlemine değiyor: yapışma bandında boşluk 0,000–0,000 mm (197 noktada).",
+     "Üst kenar için tavanda açılan cebin üstünde en az 0,78 mm PC kalıyor (düşey).",
+     "Çizimdeki led difüzörü yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ],
+    "yukler": {
+     "ipx7": {
+      "bant_gerilimi_kpa": 7.26,
+      "pay": 11.7
+     },
+     "ipx7_soguk": {
+      "bant_gerilimi_kpa": 11.68,
+      "pay": 7.27
+     },
+     "yuzme": {
+      "bant_gerilimi_kpa": 7.67,
+      "pay": 11.09
+     },
+     "ipx8_2m": {
+      "bant_gerilimi_kpa": 14.53,
+      "pay": 5.85
+     },
+     "ipx5": {
+      "bant_gerilimi_kpa": 16.54,
+      "pay": 5.14
+     },
+     "ipx6": {
+      "bant_gerilimi_kpa": 68.31,
+      "pay": 1.24
+     }
+    }
+   },
+   {
+    "id": "tuslar",
+    "tur": "elastomer",
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.8,
+    "bant_kurali_gecer": true,
+    "kubbe": [
+     {
+      "kubbe_n": 1.0,
+      "gereken_kpa": 11.062,
+      "derinlik_m": 1.13,
+      "kendiliginden_basilan": [
+       "ipx7_soguk",
+       "ipx8_2m"
+      ]
+     },
+     {
+      "kubbe_n": 1.6,
+      "gereken_kpa": 17.7,
+      "derinlik_m": 1.808,
+      "kendiliginden_basilan": [
+       "ipx8_2m"
+      ]
+     },
+     {
+      "kubbe_n": 2.5,
+      "gereken_kpa": 27.656,
+      "derinlik_m": 2.825,
+      "kendiliginden_basilan": []
+     }
+    ],
+    "bulgu": [
+     "LSR etek (0,3 mm) başlığa kalıplı, açıklık çevresinde tavanın iç yüzüne 0,8 mm bantla yapışık; eski PC tutma flanşının yerine başlığı da tutuyor.",
+     "Çizimdeki tuş eteği yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim.",
+     "Etek su basıncını başlığa aktarır: 1,0 N kubbe 1,13 m'de kendiliğinden basılır; 1,6 N kubbe 1,81 m'de kendiliğinden basılır; 2,5 N kubbe 2,83 m'de kendiliğinden basılır."
+    ]
+   },
+   {
+    "id": "ppg_adasi",
+    "tur": "elastomer",
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.8,
+    "bant_kurali_gecer": true,
+    "ice_basilma_kpa": 1.523,
+    "ice_basilma_m": 0.156,
+    "bulgu": [
+     "LSR körük (0,2 mm) PC diske 0,9 mm, tabana 0,8 mm bantla yapışık; yay biçimli kıvrım adanın 0,7 mm yolunu alır (çizim dinlenme hâli).",
+     "Çizimdeki PPG körüğü yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim.",
+     "Su altında ada 16 cm derinlikte yayı yener ve tam içeri basılır (yay 0,15 N, alan 98,5 mm²); tam basılıda karta 0,25 mm kaldığı için zarar beklenmez, su altında nabız okuması anlamsızdır."
+    ]
+   },
+   {
+    "id": "sarj_pedleri",
+    "tur": "gomulu",
+    "cizimde_kapali": true,
+    "bulgu": [
+     "Pedler tabana gömülü kalıplanmış altın kaplı ek parça: tabanda açık delik yok, ped boşluğu tam doldurur (v57 kararı: deliksiz düz ped). Karttaki yay temas pedin iç ucuna basar.",
+     "Çizimdeki gömülü ped yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+    ]
+   },
+   {
+    "id": "ek_yeri",
+    "tur": "yapistirma",
+    "cizimde_kapali": true,
+    "bant_min_mm": 0.99,
+    "bant_kurali_gecer": true,
+    "psa_alani_mm2": 164.9,
+    "kapali_alan_mm2": 1770.8,
+    "yukler": {
+     "ucak": {
+      "bant_gerilimi_kpa": 279.84,
+      "pay": 0.304,
+      "cekme_n": 46.15
+     },
+     "sicak_dus": {
+      "bant_gerilimi_kpa": 74.24,
+      "pay": 1.145,
+      "cekme_n": 12.24
+     }
+    },
+    "bulgu": [
+     "PSA contası çizildi. Bant genişliği en dar yerde 0,99 mm (kural ≥ 0,8 mm): geçer. Hesap yalnız 167 mm'lik duvar halkasını (165 mm²) alır; kayış yuvası takviyelerinin tepesi de yapıştırılırsa yüz 323 mm²'ye çıkar.",
+     "Çizimdeki PSA contası yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim.",
+     "Dıştan su basıncı kapağı tabana bastırır (bant sıkışır, iyi yön).",
+     "Basınç deliği çalıştığı için uçakta ve sıcak duşta içteki hava kapağı itmez. Delik tıkanırsa içteki hava kapağı dışarı iter: Uçak kabini 2438 m (8000 ft), basınç deliği çalışmıyorsa: 46,15 N, bantta 279,84 kPa (pay 0,304); Sıcak duş: 20 → 40 °C, basınç deliği çalışmıyorsa: 12,24 N, bantta 74,24 kPa (pay 1,145)."
+    ]
+   }
+  ],
+  "bulgular": [
+   {
+    "parca": "hoparlor",
+    "bulgu": "Ön yüz 0,15 mm çift taraflı bantla tavanın altındaki düz oturma çerçevesine yapışıyor: bant ile çerçeve arası 0,000–0,000 mm (592 noktada)."
+   },
+   {
+    "parca": "hoparlor",
+    "bulgu": "Izgara izinin çevresinde bant en az 0,80 mm (kural ≥ 0,8 mm)."
+   },
+   {
+    "parca": "hoparlor",
+    "bulgu": "Çizimdeki hoparlör bandı yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "mikrofon",
+    "bulgu": "ePTFE akustik zar (Ø2,5 × 0,12 mm) tavanın altındaki düz yatağa yapışık: zar ile yatak arası 0,000–0,000 mm. Yapışma bandı 0,80 mm (kural ≥ 0,8 mm)."
+   },
+   {
+    "parca": "mikrofon",
+    "bulgu": "Silikon bot takılı hâliyle zara değiyor; serbest boyu 0,3 mm uzun (sıkıştırma payı). MK2'nin tavan portu, READ tuşunun eteğine yer bırakmak için 0,775 mm içeride; bottaki eğik kanal iki portu birleştirir."
+   },
+   {
+    "parca": "mikrofon",
+    "bulgu": "Çizimdeki akustik zar yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "basinc_deligi",
+    "bulgu": "Delik tavandan (x -4,25, y 5,6) iç boşluğa iniyor: kesitin %100,0'i açık (450 ışın). İlk çizimde delik ek yerinin üstündeydi, taban dudağı kesitin %99,7'sini kapatıyordu."
+   },
+   {
+    "parca": "basinc_deligi",
+    "bulgu": "Zarın yapışacağı Ø5 mm iç yüz düz: zar ile yatak arası 0,000–0,000 mm, düzlük 0,000 mm. Yatak Ø6,5 mm (Gore hedef alanı: dış çap + 1,5 mm)."
+   },
+   {
+    "parca": "basinc_deligi",
+    "bulgu": "Çizimdeki Gore zarı yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Kamera penceresi içten yapışık: su basıncı parçayı yuvasından iter, bant çekmeye çalışır."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Bant genişliği kenarlarda sol 0,80, sağ 0,80, üst 0,80, alt 0,80 mm (kural ≥ 0,8 mm): geçer."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Bant alanı 14,81 mm², açıklık 16,00 mm² (oran 1,08)."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Parça burun iç düzlemine değiyor: yapışma bandında boşluk 0,000–0,000 mm (152 noktada)."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Üst kenar için tavanda açılan cebin üstünde en az 0,74 mm PC kalıyor (düşey)."
+   },
+   {
+    "parca": "kamera_penceresi",
+    "bulgu": "Çizimdeki kamera penceresi yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "LED difüzörü içten yapışık: su basıncı parçayı yuvasından iter, bant çekmeye çalışır."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "Bant genişliği kenarlarda sol 0,80, sağ 0,80, üst 0,60, alt 0,80 mm (kural ≥ 0,8 mm): üst kenarı dar. Bu kenar dış köşede tavanın iç eğrisine çarpıyor; daha geniş bant tavanı pencere cebinin üstündekinden (0,74 mm) daha çok inceltir."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "Bant alanı 9,81 mm², açıklık 7,28 mm² (oran 0,74)."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "Parça burun iç düzlemine değiyor: yapışma bandında boşluk 0,000–0,000 mm (197 noktada)."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "Üst kenar için tavanda açılan cebin üstünde en az 0,78 mm PC kalıyor (düşey)."
+   },
+   {
+    "parca": "led_difuzoru",
+    "bulgu": "Çizimdeki led difüzörü yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "tuslar",
+    "bulgu": "LSR etek (0,3 mm) başlığa kalıplı, açıklık çevresinde tavanın iç yüzüne 0,8 mm bantla yapışık; eski PC tutma flanşının yerine başlığı da tutuyor."
+   },
+   {
+    "parca": "tuslar",
+    "bulgu": "Çizimdeki tuş eteği yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "tuslar",
+    "bulgu": "Etek su basıncını başlığa aktarır: 1,0 N kubbe 1,13 m'de kendiliğinden basılır; 1,6 N kubbe 1,81 m'de kendiliğinden basılır; 2,5 N kubbe 2,83 m'de kendiliğinden basılır."
+   },
+   {
+    "parca": "ppg_adasi",
+    "bulgu": "LSR körük (0,2 mm) PC diske 0,9 mm, tabana 0,8 mm bantla yapışık; yay biçimli kıvrım adanın 0,7 mm yolunu alır (çizim dinlenme hâli)."
+   },
+   {
+    "parca": "ppg_adasi",
+    "bulgu": "Çizimdeki PPG körüğü yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "ppg_adasi",
+    "bulgu": "Su altında ada 16 cm derinlikte yayı yener ve tam içeri basılır (yay 0,15 N, alan 98,5 mm²); tam basılıda karta 0,25 mm kaldığı için zarar beklenmez, su altında nabız okuması anlamsızdır."
+   },
+   {
+    "parca": "sarj_pedleri",
+    "bulgu": "Pedler tabana gömülü kalıplanmış altın kaplı ek parça: tabanda açık delik yok, ped boşluğu tam doldurur (v57 kararı: deliksiz düz ped). Karttaki yay temas pedin iç ucuna basar."
+   },
+   {
+    "parca": "sarj_pedleri",
+    "bulgu": "Çizimdeki gömülü ped yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "ek_yeri",
+    "bulgu": "PSA contası çizildi. Bant genişliği en dar yerde 0,99 mm (kural ≥ 0,8 mm): geçer. Hesap yalnız 167 mm'lik duvar halkasını (165 mm²) alır; kayış yuvası takviyelerinin tepesi de yapıştırılırsa yüz 323 mm²'ye çıkar."
+   },
+   {
+    "parca": "ek_yeri",
+    "bulgu": "Çizimdeki PSA contası yolu kapatıyor: öteki açıklıklar tıkalıyken yalnız bu kapatıcıyla iç boşluk kapalı bir hacim."
+   },
+   {
+    "parca": "ek_yeri",
+    "bulgu": "Dıştan su basıncı kapağı tabana bastırır (bant sıkışır, iyi yön)."
+   },
+   {
+    "parca": "ek_yeri",
+    "bulgu": "Basınç deliği çalıştığı için uçakta ve sıcak duşta içteki hava kapağı itmez. Delik tıkanırsa içteki hava kapağı dışarı iter: Uçak kabini 2438 m (8000 ft), basınç deliği çalışmıyorsa: 46,15 N, bantta 279,84 kPa (pay 0,304); Sıcak duş: 20 → 40 °C, basınç deliği çalışmıyorsa: 12,24 N, bantta 74,24 kPa (pay 1,145)."
+   }
+  ],
+  "yukler": [
+   {
+    "id": "ipx7",
+    "ad": "IPX7 deneyi: en alt nokta 1 m, 30 dk",
+    "inward_kpa": 9.789,
+    "sure_dk": 30,
+    "iec": "X7",
+    "not": "IEC 60529: su sıcaklığı cihazınkinden en çok 5 K farklı; ısıl vakum denemeye girmez.",
+    "esdeger_derinlik_m": 1.0
+   },
+   {
+    "id": "ipx7_soguk",
+    "ad": "Bilekten (33 °C) 15 °C suya, 1 m",
+    "inward_kpa": 15.746,
+    "sure_dk": 30,
+    "iec": null,
+    "not": "İçteki hava soğuyunca vakum oluşur; su altında zar hava geçirmez, basınç dengelenmez.",
+    "esdeger_derinlik_m": 1.609
+   },
+   {
+    "id": "yuzme",
+    "ad": "Havuzda yüzme: 0,5 m + kol hızı 2,5 m/s + 33→26 °C",
+    "inward_kpa": 10.331,
+    "sure_dk": 60,
+    "iec": null,
+    "not": "Kol hızı ve su sıcaklığı varsayım; yük her kulaçta tekrarlanır (yorulma hesaba girmedi).",
+    "esdeger_derinlik_m": 1.055
+   },
+   {
+    "id": "ipx8_2m",
+    "ad": "2 m, 1 sa (Gore'un IP68 deneme koşulu)",
+    "inward_kpa": 19.578,
+    "sure_dk": 60,
+    "iec": "X8",
+    "not": "IPX8 derinliği üretici ile kullanıcı arasında anlaşılır; burada Gore'un yayımladığı koşul alındı.",
+    "esdeger_derinlik_m": 2.0
+   },
+   {
+    "id": "ipx5",
+    "ad": "IPX5 lüle çıkışı (12,5 L/dk, Ø6,3 mm)",
+    "inward_kpa": 22.293,
+    "sure_dk": 3,
+    "iec": "X5",
+    "not": "Çıkış hızı 6,68 m/s; denemede lüle 2,5–3 m uzakta, yük bundan küçük ama kısa ve yerel.",
+    "esdeger_derinlik_m": 2.277
+   },
+   {
+    "id": "ipx6",
+    "ad": "IPX6 lüle çıkışı (100 L/dk, Ø12,5 mm)",
+    "inward_kpa": 92.059,
+    "sure_dk": 3,
+    "iec": "X6",
+    "not": "Çıkış hızı 13,58 m/s; aynı uyarı.",
+    "esdeger_derinlik_m": 9.404
+   },
+   {
+    "id": "ucak",
+    "ad": "Uçak kabini 2438 m (8000 ft), basınç deliği çalışmıyorsa",
+    "outward_kpa": 26.059,
+    "sure_dk": 600,
+    "iec": null,
+    "not": "Deniz seviyesinde kapanmış hava; ISA atmosferi.",
+    "esdeger_derinlik_m": 2.662
+   },
+   {
+    "id": "sicak_dus",
+    "ad": "Sıcak duş: 20 → 40 °C, basınç deliği çalışmıyorsa",
+    "outward_kpa": 6.913,
+    "sure_dk": 15,
+    "iec": null,
+    "not": "",
+    "esdeger_derinlik_m": 0.706
+   }
+  ]
+ }
+}

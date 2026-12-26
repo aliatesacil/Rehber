@@ -62,6 +62,7 @@ Gönderim tarihi: ⟦DOLDUR⟧ · Yanıt tarihi ve özeti: ⟦DOLDUR⟧
 |---|---|
 | 7 Ara (Pzt) | Danışman ve okul idaresi bu paketi okur, `⟦DOLDUR⟧` alanları doldurulur. Bölge Koordinatörlüğüne yazılı soru gönderilir. |
 | 7–9 Ara | MEB başvurusu yapılır ([MEB_IZIN_HAZIRLIK.md](MEB_IZIN_HAZIRLIK.md)). Derneğe dilekçe verilir ([KURUM_IZIN_DILEKCESI.md](KURUM_IZIN_DILEKCESI.md)). |
+| **26 Ara** | Yukarıdaki iki satır için depoda **kayıt yok**. Yapıldıysa tarihini yazın. Yapılmadıysa ilk iş günü (28 Ara Pzt) gönderilir; izin bu başvuru için değil, Ocak'taki insanlı deneyler için gerekir. |
 | 14 ve 21 Ara | Başvuru durumuna bakılır. Dernekten yanıt yoksa nazik bir hatırlatma yapılır. |
 | 3 Oca (Paz) | TYBS'ye yükleme (bir gün tampon). Gelen izin belgeleri PDF olarak eklenir. |
 | **4 Oca 2027 (Pzt) 17:30** | **Sistem kendiliğinden kapanır.** |
@@ -88,7 +89,8 @@ Gönderim tarihi: ⟦DOLDUR⟧ · Yanıt tarihi ve özeti: ⟦DOLDUR⟧
 - [ ] Bölge Koordinatörlüğüne etik kurul ve Li-Po soruları yazılı gönderildi, yanıt saklandı.
 - [ ] MEB başvurusu yapıldı. Başvuru numarası: ⟦DOLDUR⟧
 - [ ] Kurum dilekçesi verildi. Evrak tarihi/sayısı: ⟦DOLDUR⟧
-- [ ] Formlar danışman ve okul idaresince okundu, `⟦DOLDUR⟧` alanları dolduruldu.
+- [ ] Formlar danışman ve okul idaresince okundu, `⟦DOLDUR⟧` alanları dolduruldu. **Veri sorumlusunu ve hukuki sebebi okul idaresi yazar.**
+- [ ] Aydınlatma metni ile açık rıza ayrı bölümde ve **ayrı imzayla** alınıyor; ikisi tek imzada birleştirilmedi (Aydınlatma Tebliği m. 5/1-f).
 - [ ] Formların büyük punto (en az 18 pt) basılı kopyası hazır, sesli okuma provası yapıldı. Braille kopyayı basacak kişi/kurum: ⟦DOLDUR⟧
 - [ ] Ölçeklerin (SUS, ham NASA-TLX) Türkçe sürüm kaynağı ve kullanım koşulları kontrol edildi [R s.62].
 - [ ] Katılımcı kodu listesi ve kilitli dolap hazır ([VERI_YONETIMI_VE_KVKK.md](VERI_YONETIMI_VE_KVKK.md)).

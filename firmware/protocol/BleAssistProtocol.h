@@ -8,8 +8,8 @@
 //   - Event packet   (Wristband -> Phone, 8 bytes): [version=1, evt, seq, batLo, batHi, flags, result, crc]
 //   - Checksum: 0xA5 XOR over all preceding bytes.
 //   - Opcodes 0..7 are original v1 commands; opcode 8 is reserved local-only WAIT_FIX;
-//     extended opcodes 9..22 add waiting feedback, environmental sound alert relay, silent haptic
-//     clock, quiet mode, all-ages user profiles, and ambient light check.
+//     extended opcodes 9..24 add waiting feedback, environmental sound alert relay, silent haptic
+//     clock, quiet mode, all-ages user profiles, ambient light check, and what became of the phone's SOS message.
 namespace rehber::protocol {
 
 constexpr uint8_t kBleVersion = 1;
@@ -39,6 +39,8 @@ enum class BleCommand : uint8_t {
   ProfileSenior = 20,
   ProfileExpert = 21,
   LightCheck = 22,
+  SosSent = 23,     // the phone knows that its SOS message left for at least one contact
+  SosFailed = 24,   // it reached nobody (no contact, permission or SIM, a limit, a send error)
 };
 
 enum class BleEvent : uint8_t {
@@ -58,6 +60,8 @@ enum class BleEvent : uint8_t {
   LightState = 13,     // result: 0=Dark, 1=Dim, 2=Bright, 3=Glare/VeryBright
   ThermalState = 14,   // result: 0=Normal, 1=Warm, 2=Hot, 3=Critical, 4=Fault
   FitAdvice = 15,      // result: 0=Unknown, 1=Good, 2=Loose, 3=Tight
+  SetupResult = 16,    // first setup over BLE (docs/architecture/TELEFONSUZ_AJAN.md section 3): 0 saved,
+                       // 1 window closed, 2 frame, 3 CRC, 4 invalid field, 5 too big, 6 storage
 };
 
 constexpr uint8_t bleChecksum(const uint8_t* p, size_t n) {
@@ -69,7 +73,7 @@ constexpr uint8_t bleChecksum(const uint8_t* p, size_t n) {
 constexpr bool isKnownBleCommand(uint8_t op) {
   return op <= static_cast<uint8_t>(BleCommand::StopAll) ||
          (op >= static_cast<uint8_t>(BleCommand::WaitAck) &&
-          op <= static_cast<uint8_t>(BleCommand::LightCheck));
+          op <= static_cast<uint8_t>(BleCommand::SosFailed));
 }
 
 constexpr bool isUrgentAlertCommand(BleCommand cmd) {
@@ -84,7 +88,7 @@ constexpr bool isValidBleCommandPacket(const uint8_t* p, size_t n) {
 
 constexpr bool isValidBleEventPacket(const uint8_t* p, size_t n) {
   return p != nullptr && n == 8u && p[0] == kBleVersion &&
-         p[1] <= static_cast<uint8_t>(BleEvent::FitAdvice) && p[7] == bleChecksum(p, 7u);
+         p[1] <= static_cast<uint8_t>(BleEvent::SetupResult) && p[7] == bleChecksum(p, 7u);
 }
 
 inline void packBleCommand(BleCommand cmd, uint8_t seq, uint8_t out[4]) {

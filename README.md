@@ -2,6 +2,14 @@
 
 REHBER; bilekten yazı okuyan, Türkçe seslendiren ve önceden yürünüp doğrulanmış rotada titreşimle yönlendiren giyilebilir bir prototip projesidir. Android uygulaması, bileklik firmware'i, KiCad donanımı, 3B baskı kasaları ve OCR/ses servisi aynı depoda geliştirilir.
 
+**Telefon yalnız ilk kurulumda gerekir.** Kurulumda eşleştirme, Wi-Fi, sunucu, profil ve acil kişiler aktarılır. Günlük kullanım bileklikten yapılır: iki tuş ve bas-konuş yapay zekâ ajanı (bas-konuş için mikrofonlu PoC farkı gerekir). Okuma, soru sorma, renk, para, ışık, ayarlar ve acil yardım telefon olmadan çalışır. [Kullanım](docs/guides/TELEFONSUZ_KULLANIM.md), [sözleşme](docs/architecture/TELEFONSUZ_AJAN.md).
+
+**Cam kırılması ve sessiz yön (geliştiriliyor).** Bileklik cam kırılma sesini tanıyıp uyarır. Kol taramasıyla kırık parçaların saat yönünü ve uzaklığını bulur. Yönü toplu taşıma gibi yerlerde konuşmadan, Taptic tarzı keskin titreşimlerle verir. Donanımda ve kullanıcıyla denenmedi. [Tasarım ve durum](docs/architecture/CAM_PARCASI_VE_SESSIZ_YON.md).
+
+**Ses tanıma (geliştiriliyor).** Apple'ın Ses Tanıma özelliği gibi bileklik kapı tıklatma, öksürük, bebek ağlaması, köpek, kedi, akan su, cihaz uyarısı, çaydanlık, kapı zili ve alarmları kendi içinde tanır; ses kaydetmez. Hangi seslerin bildirileceği ajana söylenir. Sessiz kipte ses, numaralı bir titreşim koduyla verilir. Donanımda ve bilek mikrofonunda denenmedi. [Tasarım ve ölçülenler](docs/architecture/SES_TANIMA.md).
+
+> **Yapay zekâ yalnız yerelde (11 Aralık 2026).** Üründeki bütün model işleri ekibin kendi bilgisayarında çalışır: görsel dil modeli ve ajan Gemma 4 E4B (Ollama), konuşma tanıma Whisper, seslendirme Piper, yazı okuma Tesseract. Bulut modeli ve API anahtarı yoktur. Gemma yaklaşık 6,6 GB bellek kaplar; ölçümler 8 GB'lık bir ekran kartıyla yapıldı.
+
 > **Durum:** Fiziksel üretim, lehimleme, PCB/RF/ısıl ölçüm, sızdırmazlık, düşme ve insan katılımlı saha testi yapılmadı. Bu depodaki sonuçlar yazılım, CAD, simülasyon ve statik doğrulama kanıtlarıdır.
 
 ## Güncel hatlar
@@ -10,9 +18,11 @@ REHBER; bilekten yazı okuyan, Türkçe seslendiren ve önceden yürünüp doğr
 |---|---|---|
 | PoC / ESP32-CAM | Mekanik v82, Android 0.4/0.5, PoC kasası ve dilimlenmiş STL'ler | [mechanical/v82-poc-dilimlenmis](mechanical/v82-poc-dilimlenmis/README.md) |
 | Normal hedef | Mekanik v84: bileğe oturan eğik gövde, 7 alt yüz bedeni (2 çocuk: 3XS, XXS; 5 yetişkin: XS–XL) + beden tarağı, 35 mm önkol boyu, sabit kamera, yaylı PPG adası; v83/v64/v66 önceki hedefler | [mechanical/v84-hissedilmez](mechanical/v84-hissedilmez/README.md) |
+| **Sunulacak saat (v13)** | Hazır modüllü, şarj istasyonlu saat: kasa, kamera kapağı, su ve bedel hesabı çizildi. Parça alınmadı, basılmadı, denenmedi | [hardware/v13-modullu](hardware/v13-modullu/README.md) |
+| Tek kartlı saat (v14) | v13'ten sonraki adım: kart, kasa ve üretim dosyaları çizildi. Hiçbiri üretilmedi | [hardware/v14-anakart](hardware/v14-anakart/README.md) |
 | Gelişmiş donanım | v0.11 fit PCB, v0.10 araştırma konuları, STM32U575/nRF9151 hedefleri | [hardware/README.md](hardware/README.md) |
-| OCR/yapay zekâ servisi | JPEG → Türkçe OCR → MP3; rızayla açık uçlu görüntü sorusu (Claude, çift okuyuculu kritik sayı doğrulaması), kadraj koçu | [services/ocr/README.md](services/ocr/README.md) |
-| PoC cihaz yazılımı | ESP32-CAM `RehberPoc`: tuşlar, okuma, bekleme, düşme, titreşim sözlüğü, ToF engel uyarısı, BLE | [firmware/poc/README.md](firmware/poc/README.md) |
+| OCR/yapay zekâ servisi | JPEG → Türkçe OCR → MP3; açık uçlu görüntü sorusu (yerel Gemma 4 E4B, çift okuyuculu kritik sayı doğrulaması), kadraj koçu; bileklik ajanı (`/v1/agent`: ses → yazı → hızlı Türkçe kalıp / yerel Gemma → sesli cevap + cihaz eylemleri), telefonsuz SOS (`/v1/sos`) | [services/ocr/README.md](services/ocr/README.md) |
+| PoC cihaz yazılımı | ESP32-CAM `RehberPoc`: tuşlar, okuma, bekleme, düşme, titreşim sözlüğü, ToF engel uyarısı, BLE; bas-konuş ajanı (mikrofonlu fark `REHBER_POC_VOICE`), BLE ile tek seferlik kurulum, telefonsuz SOS | [firmware/poc/README.md](firmware/poc/README.md) |
 
 ## Rakiplere göre konum
 
@@ -48,10 +58,10 @@ Script kategorileri: [scripts/README.md](scripts/README.md).
 | `archive/` | Aktif olmayan kaynak kopyaları |
 | `docs/` | Kurulum, mimari, doğrulama, sürüm kayıtları, TÜBİTAK 2204-A dosyaları |
 | `firmware/` | ESP32, nRF52, nRF91, STM32U575 hedefleri ve ortak başlıklar |
-| `hardware/` | v02–v11 KiCad projeleri ve 239 konuluk araştırma indeksi |
-| `mechanical/` | 73 mekanik sürüm klasörü; güncel PoC v82, normal hedef v84 |
+| `hardware/` | v02–v11 KiCad projeleri, v12–v14 saat tasarımları ve 239 konuluk araştırma indeksi |
+| `mechanical/` | 74 mekanik sürüm klasörü; güncel PoC v82, normal hedef v84 |
 | `services/ocr/` | OCR + MP3 servisi, Docker/Caddy yapılandırması |
-| `scripts/` | 1.381 script; hardware/mechanical/firmware/release/tests/common/android |
+| `scripts/` | 1.400'den fazla script; hardware/mechanical/firmware/release/tests/tubitak/common/android |
 | `tests/` | Hedef ve konuya göre gruplanmış testler + stub'lar |
 | `tools/` | Devlog ve yardımcı araçlar |
 | `release/` | Üretilmiş paketler, firmware/APK ve raporlar (git dışı) |
@@ -72,6 +82,7 @@ Rapor, başvuru alanları, yol haritası, deney protokolleri, etik formlar, jür
 - [docs/tubitak-2204a/README.md](docs/tubitak-2204a/README.md) — başlangıç noktası
 - [docs/tubitak-2204a/YOL_HARITASI.md](docs/tubitak-2204a/YOL_HARITASI.md) — son başvuru 4 Ocak 2027
 - [docs/tubitak-2204a/PROJE_RAPORU.md](docs/tubitak-2204a/PROJE_RAPORU.md)
+- [docs/tubitak-2204a/KALAN_ISLER.md](docs/tubitak-2204a/KALAN_ISLER.md) — doldurulacak yerler ve ekip onayları
 
 ## Katkı ve düzen
 

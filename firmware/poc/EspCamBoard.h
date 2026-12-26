@@ -29,16 +29,40 @@ constexpr uint8_t AUDIO=2;                 // LEDC PWM -> 2-stage RC (1 k / 10 n
 constexpr uint8_t RESERVED[]={0,5,18,19,21,22,23,25,26,27,32,34,35,36,39, 16, 1,3, 6,7,8,9,10,11};
 constexpr uint8_t USED[]={I2C_SDA,I2C_SCL,SERVO,ERM,AUDIO,GPS_RX};
 constexpr bool pinFree(uint8_t p){for(uint8_t r:RESERVED)if(r==p)return false;return true;}
-constexpr bool allFreeAndDistinct(){
- for(unsigned i=0;i<sizeof USED;++i){if(!pinFree(USED[i]))return false;
-  for(unsigned j=i+1;j<sizeof USED;++j)if(USED[i]==USED[j])return false;}
+template<unsigned N>constexpr bool freeAndDistinct(const uint8_t(&u)[N]){
+ for(unsigned i=0;i<N;++i){if(!pinFree(u[i]))return false;
+  for(unsigned j=i+1;j<N;++j)if(u[i]==u[j])return false;}
  return true;}
+constexpr bool allFreeAndDistinct(){return freeAndDistinct(USED);}
 static_assert(allFreeAndDistinct(),"PoC pin map collides with a pin the ESP32-CAM already uses");
 // ESP32 strapping pins: 0, 2, 5, 12, 15. A GPS TX idles HIGH, so its input must not be one of them,
 // and the servo line (driven only after boot) is kept off them too.
 constexpr bool strapping(uint8_t p){return p==0||p==2||p==5||p==12||p==15;}
 static_assert(!strapping(GPS_RX),"GPS TX idles high: it would change the boot mode on a strapping pin");
 static_assert(!strapping(SERVO),"servo signal must not sit on a strapping pin");
+// ---- voice PoC (firmware built with REHBER_POC_VOICE=1; docs/architecture/TELEFONSUZ_AJAN.md section 2) ----
+// The GY-NEO6MV2 and the BC337 ERM stage come off. GPIO13/12 carry a 3.3 V PDM MEMS microphone (MP34DT05 /
+// SPH0641 class, L/R select pin to GND = left slot) and the same ERM is driven by a DRV2605L on the shared I2C
+// bus (VDD from Pil_SW, EN tied high, IN/TRIG to GND). Declared in every build so the host test checks both maps.
+namespace voice{
+constexpr uint8_t MIC_CLK=13;      // PDM clock OUT: I2S0 in PDM RX mode, 128 x 16 kHz = 2.048 MHz while recording,
+                                   // driven low otherwise. Not a strapping pin.
+constexpr uint8_t MIC_DATA=12;     // PDM data IN on MTDI (strapping: must be LOW at reset). Allowed only because it is
+                                   // an input and a PDM mic leaves DATA high-Z while it has no clock (none before the
+                                   // first recording), so the same 10 k GPIO12 -> GND resistor as in the v82 build
+                                   // keeps MTDI low (~0.5 V against the board's 47 k pull-up). Never drive it.
+constexpr uint8_t HAPTIC_ADDR=0x5A;  // DRV2605L: ERM, open loop, real-time playback (RTP)
+constexpr uint8_t USED[]={I2C_SDA,I2C_SCL,SERVO,AUDIO,MIC_CLK,MIC_DATA};
+constexpr uint8_t I2C_ADDRS[]={0x48,0x68,0x57,0x29,HAPTIC_ADDR};   // ADS1115, MPU6050, MAX30102, VL53L1X, DRV2605L
+template<unsigned N>constexpr bool distinct(const uint8_t(&a)[N]){
+ for(unsigned i=0;i<N;++i)for(unsigned j=i+1;j<N;++j)if(a[i]==a[j])return false;
+ return true;}
+}
+static_assert(freeAndDistinct(voice::USED),"voice PoC pin map collides with a pin the ESP32-CAM already uses");
+static_assert(!strapping(voice::MIC_CLK),"PDM clock is an output: it must not sit on a strapping pin");
+static_assert(!strapping(voice::MIC_DATA)||voice::MIC_DATA==12,
+              "PDM data may only use MTDI (GPIO12), whose 10 k pull-down holds it low while the mic is high-Z");
+static_assert(voice::distinct(voice::I2C_ADDRS),"DRV2605L address collides with another device on the PoC I2C bus");
 // ---- ADS1115 (single-ended, PGA +/-4.096 V: 125 uV per count) ----
 constexpr uint8_t ADS_KEYS=0,ADS_CELL=1;   // AIN0: key ladder node; AIN1: switched battery Pil_SW through 100 k / 100 k divider (0 uA off-state ESD leakage)
 constexpr int32_t adsMicroVoltsPerCount=125;

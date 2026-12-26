@@ -1,0 +1,1797 @@
+{
+ "durum": "HESAP; kart üretilmedi, hiçbir değer ölçülmedi",
+ "geometri_kaynagi": "mechanical/v84-hissedilmez/hissedilmez84.scad",
+ "olcu_kaynaklari": {
+  "v64": "mechanical/v64-esp32-host/host64_bodies.scad (KiCad ayak izinden); seçilen pasiflerin yüksekliği parca-secimi.json",
+  "v10": "hardware/v10/power/RehberPower.pretty avlusu; yükseklik hardware/v10/power/README.md",
+  "drv": "RehberSupervisor.pretty/TI_DRV0006 avlusu; yükseklik TI SBVS050 (WSON-6 en çok 0,8 mm)",
+  "kicad": "KiCad 9 ayak izi kütüphanesi avlusu; yükseklik teyit edilmedi",
+  "v84": "mechanical/v84-hissedilmez/hissedilmez84.scad gövdesi + çevresine 0,2 mm",
+  "coilcraft": "KiCad L_0402 avlusu; gövde Coilcraft Doc 1153-1 (en çok 1,11 × 0,66 × 0,65 mm)",
+  "harwin": "Harwin S7271-45R çizimi (yayın 3, 10.04.20); gövdenin çevresine 0,15 mm",
+  "tahmin": "parça ya da bağlantı seçilmedi; alan tahmindir, teyit edilmedi"
+ },
+ "yukseklik": {
+  "ust_yuz_en_az_mm": 3.44,
+  "ust_yuz_orta_mm": 5.1,
+  "alt_yuz_en_az_mm": {
+   "3XS": 1.6,
+   "XXS": 1.6,
+   "XS": 1.6,
+   "S": 1.6,
+   "M": 1.6,
+   "L": 1.6,
+   "XL": 1.6
+  },
+  "alt_yuz_kenar_mm": {
+   "3XS": 2.86,
+   "XXS": 2.75,
+   "XS": 2.63,
+   "S": 2.49,
+   "M": 2.37,
+   "L": 2.32,
+   "XL": 2.23
+  },
+  "nabiz_adasi_korugu_mm": 0.85,
+  "nabiz_algilayicisi_ustu_mm": 0.25,
+  "bosluk_kurali_mm": 0.2
+ },
+ "cizimdeki_sorunlar": [
+  "nRF9151 avlusu LS1 avlusuna 1.5 mm² giriyor",
+  "nRF9151 avlusu MK1 avlusuna 1.9 mm² giriyor",
+  "nRF9151 avlusu MK2 avlusuna 1.9 mm² giriyor",
+  "nRF9151 avlusu U9 avlusuna 4.4 mm² giriyor",
+  "TMAG5273 gövdesi kart kenarını 0.15 mm aşıyor; nRF9151 ile kenar arası 2.75 mm, parça 2.80 mm: kaydırınca nRF9151 gövdesine girer, ancak nRF9151 çizimden çıkınca düzelir",
+  "nRF9151 kart kenarına kadar uzanıyor: kamera FPC’sinin geri kıvrımına yer bırakmıyor (hesap: kamera-fpc.json)",
+  "iki mikrofonun gövdesi kart kenarına sıfır",
+  "kamera konnektörü (14,59 mm) üst yüzün uzak kenarında mikrofon ile Hall arasına (11.3 mm) sığmıyor; alt yüze konmalı"
+ ],
+ "surumler": {
+  "A": {
+   "alan": {
+    "kart_yuzu_mm2": 405.0,
+    "parca_sayisi": 116,
+    "avlu_toplami_mm2": 642.7,
+    "kullanilabilir_mm2": 787.9,
+    "doluluk": 0.816,
+    "kamera_fpc_payi_mm2": 13.2,
+    "doluluk_fpc_payi_dusulunce": 0.83,
+    "yuksek_parca_avlusu_mm2": 441.2,
+    "yuksek_parca_alani_mm2": 681.4,
+    "yuksek_parca_dolulugu": 0.647,
+    "sinir": 0.7,
+    "sinira_inmek_icin_kart_uzamasi_mm": 3.9,
+    "sonuc": "RİSK"
+   },
+   "yukseklik": {
+    "ust_yuz_siniri_mm": 3.24,
+    "alt_yuz_siniri_mm": 1.4,
+    "yalniz_uste_sigan": [
+     "LS1",
+     "MK1",
+     "MK2",
+     "M1",
+     "U9"
+    ],
+    "sigmayan": [],
+    "sonuc": "PASS"
+   },
+   "kutle": {
+    "yonga_ve_pasif_g": 0.49,
+    "v84_tablosundaki_pay_g": 1.5,
+    "govde_tahmini_M_g": 15.9,
+    "v84_govde_M_g": 16.91,
+    "durum": "yoğunluklar teyit edilmedi; tartım yok",
+    "sonuc": "PASS"
+   },
+   "yerlesim_kaniti": {
+    "dosya": "placement-revA.json",
+    "hatalar": [],
+    "sonuc": "PASS"
+   },
+   "mekanik_sonuc": "RİSK"
+  },
+  "A+N": {
+   "alan": {
+    "kart_yuzu_mm2": 405.0,
+    "parca_sayisi": 124,
+    "avlu_toplami_mm2": 681.4,
+    "kullanilabilir_mm2": 787.9,
+    "doluluk": 0.865,
+    "kamera_fpc_payi_mm2": 13.2,
+    "doluluk_fpc_payi_dusulunce": 0.88,
+    "yuksek_parca_avlusu_mm2": 454.1,
+    "yuksek_parca_alani_mm2": 681.4,
+    "yuksek_parca_dolulugu": 0.666,
+    "sinir": 0.7,
+    "sinira_inmek_icin_kart_uzamasi_mm": 5.6,
+    "sonuc": "RİSK"
+   },
+   "yukseklik": {
+    "ust_yuz_siniri_mm": 3.24,
+    "alt_yuz_siniri_mm": 1.4,
+    "yalniz_uste_sigan": [
+     "LS1",
+     "MK1",
+     "MK2",
+     "M1",
+     "U9"
+    ],
+    "sigmayan": [],
+    "sonuc": "PASS"
+   },
+   "kutle": {
+    "yonga_ve_pasif_g": 0.53,
+    "v84_tablosundaki_pay_g": 1.5,
+    "govde_tahmini_M_g": 15.9,
+    "v84_govde_M_g": 16.91,
+    "durum": "yoğunluklar teyit edilmedi; tartım yok",
+    "sonuc": "PASS"
+   },
+   "mekanik_sonuc": "RİSK"
+  },
+  "B": {
+   "alan": {
+    "kart_yuzu_mm2": 405.0,
+    "parca_sayisi": 139,
+    "avlu_toplami_mm2": 867.1,
+    "kullanilabilir_mm2": 787.9,
+    "doluluk": 1.101,
+    "kamera_fpc_payi_mm2": 13.2,
+    "doluluk_fpc_payi_dusulunce": 1.119,
+    "yuksek_parca_avlusu_mm2": 626.8,
+    "yuksek_parca_alani_mm2": 681.4,
+    "yuksek_parca_dolulugu": 0.92,
+    "sinir": 0.7,
+    "sinira_inmek_icin_kart_uzamasi_mm": 13.6,
+    "sonuc": "FAIL"
+   },
+   "yukseklik": {
+    "ust_yuz_siniri_mm": 3.24,
+    "alt_yuz_siniri_mm": 1.4,
+    "yalniz_uste_sigan": [
+     "LS1",
+     "MK1",
+     "MK2",
+     "U9",
+     "U12"
+    ],
+    "sigmayan": [],
+    "sip_ve_titresim_motoru_mm": 3.04,
+    "yer_mm": 3.24,
+    "sonuc": "PASS"
+   },
+   "kutle": {
+    "yonga_ve_pasif_g": 1.08,
+    "v84_tablosundaki_pay_g": 1.5,
+    "govde_tahmini_M_g": 16.5,
+    "v84_govde_M_g": 16.91,
+    "durum": "yoğunluklar teyit edilmedi; tartım yok",
+    "sonuc": "PASS"
+   },
+   "mekanik_sonuc": "FAIL"
+  }
+ },
+ "guc": {
+  "pil": "2 × 120 mAh (XL 2 × 100 mAh); hücre seçilmedi, kapasite teyit edilmedi",
+  "kullanilabilir_pay": 0.8,
+  "profiller": [
+   {
+    "profil": "Bekleme, derin uyku (tuşla uyanır, Wi-Fi kapalı)",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     0.8,
+     1.2,
+     3.1
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      5818.2,
+      4000.0,
+      1476.9
+     ],
+     "XL": [
+      4848.5,
+      3333.3,
+      1230.8
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "PASS",
+    "sonuc": "PASS"
+   },
+   {
+    "profil": "Bekleme, Wi-Fi bağlı, modem uykusu (bugünkü Arduino yazılımı)",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     468.8,
+     529.2,
+     965.5
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      9.8,
+      8.7,
+      4.8
+     ],
+     "XL": [
+      8.2,
+      7.3,
+      4.0
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "FAIL"
+   },
+   {
+    "profil": "Bekleme, Wi-Fi bağlı, otomatik hafif uyku (ESP-IDF gerekir)",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     23.1,
+     60.0,
+     195.1
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      199.4,
+      76.9,
+      23.6
+     ],
+     "XL": [
+      166.1,
+      64.1,
+      19.7
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "PASS",
+    "sonuc": "AÇIK"
+   },
+   {
+    "profil": "Günde 30 okuma, arada derin uyku",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     9.1,
+     29.1,
+     88.5
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      508.7,
+      158.4,
+      52.1
+     ],
+     "XL": [
+      423.9,
+      132.0,
+      43.4
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "PASS",
+    "sonuc": "AÇIK"
+   },
+   {
+    "profil": "Günde 30 okuma, Wi-Fi hep bağlı, modem uykusu",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     477.1,
+     557.1,
+     1050.9
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      9.7,
+      8.3,
+      4.4
+     ],
+     "XL": [
+      8.0,
+      6.9,
+      3.7
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "FAIL"
+   },
+   {
+    "profil": "Günde 30 okuma, Wi-Fi hep bağlı, otomatik hafif uyku",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     31.4,
+     87.9,
+     280.5
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      146.9,
+      52.4,
+      16.4
+     ],
+     "XL": [
+      122.4,
+      43.7,
+      13.7
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "AÇIK"
+   },
+   {
+    "profil": "Günde 30 okuma + 2 saat eller serbest (bileklikte), otomatik hafif uyku",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     89.5,
+     172.9,
+     444.3
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      51.5,
+      26.7,
+      10.4
+     ],
+     "XL": [
+      42.9,
+      22.2,
+      8.6
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "FAIL"
+   },
+   {
+    "profil": "Sürekli eller serbest (bileklikte)",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     720.0,
+     1080.0,
+     2160.0
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      6.4,
+      4.3,
+      2.1
+     ],
+     "XL": [
+      5.3,
+      3.6,
+      1.8
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "FAIL"
+   },
+   {
+    "profil": "Sürekli eller serbest (ses sunucuya akar)",
+    "surum": "A",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     1920.0,
+     2640.0,
+     3600.0
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      2.4,
+      1.7,
+      1.3
+     ],
+     "XL": [
+      2.0,
+      1.5,
+      1.1
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "FAIL"
+   },
+   {
+    "profil": "Günde 30 okuma, LTE ile",
+    "surum": "B",
+    "gunluk_mah_dusuk_beklenen_yuksek": [
+     60.5,
+     210.3,
+     470.0
+    ],
+    "sure_saat_iyi_beklenen_kotu": {
+     "3XS-L": [
+      76.2,
+      21.9,
+      9.8
+     ],
+     "XL": [
+      63.5,
+      18.3,
+      8.2
+     ]
+    },
+    "hedef_saat": 72.0,
+    "beklenen_degerle": "FAIL",
+    "sonuc": "AÇIK"
+   }
+  ],
+  "akimlar_ma": {
+   "derin_uyku_islemci": {
+    "dusuk_beklenen_yuksek": [
+     0.008,
+     0.008,
+     0.02
+    ],
+    "kaynak": "hardware/v10/research/v62-cost-down/README.md: ≈8 µA",
+    "durum": "depoda kaynak var"
+   },
+   "derin_uyku_digerleri": {
+    "dusuk_beklenen_yuksek": [
+     0.025,
+     0.04,
+     0.11
+    ],
+    "kaynak": "algılayıcı, güç yolu ve kaçak payı; içinde gerilim denetçisi ≈0,010 mA; parça toplamı yapılmadı",
+    "durum": "teyit edilmedi"
+   },
+   "wifi_modem_uykusu": {
+    "dusuk_beklenen_yuksek": [
+     19.5,
+     22.0,
+     40.1
+    ],
+    "kaynak": "ESP32-S3 veri sayfası v2.2 Tablo 5-9: 80 MHz boşta 22,0 mA; ESP-IDF Wi-Fi düşük güç tablosu: frekans düşürme ile 19,5 (DTIM 10), 160 MHz sabit 40,1 (DTIM 1). Bugünkü PoC bu kipte: Arduino çekirdeğinde CONFIG_PM_ENABLE kapalı",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "wifi_hafif_uyku": {
+    "dusuk_beklenen_yuksek": [
+     0.93,
+     2.45,
+     8.0
+    ],
+    "kaynak": "ESP-IDF Wi-Fi düşük güç tablosu, otomatik hafif uyku: DTIM 10 0,93, DTIM 1 2,45 mA (yalnız yonga, ekranlı kutu). Kötü değer kalabalık ev ağı için tahmin. ESP-IDF ile derlenmiş yazılım gerekir",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "dinleme_bileklikte": {
+    "dusuk_beklenen_yuksek": [
+     30.0,
+     45.0,
+     90.0
+    ],
+    "kaynak": "işlemci ve iki mikrofon sürekli açık; bileklikte uyandırma sözcüğü yazılımı yok",
+    "durum": "teyit edilmedi"
+   },
+   "dinleme_sunucuya_akis": {
+    "dusuk_beklenen_yuksek": [
+     80.0,
+     110.0,
+     150.0
+    ],
+    "kaynak": "ses sürekli Wi-Fi ile sunucuya gider (bugünkü masa köprüsünün yolu)",
+    "durum": "teyit edilmedi"
+   },
+   "goruntu_ve_gonderme": {
+    "dusuk_beklenen_yuksek": [
+     150.0,
+     200.0,
+     300.0
+    ],
+    "kaynak": "OV3660 modülü 98 mA (camera-protected-power) + Wi-Fi etkin; toplamı ölçülmedi",
+    "durum": "teyit edilmedi"
+   },
+   "cevap_bekleme": {
+    "dusuk_beklenen_yuksek": [
+     80.0,
+     110.0,
+     150.0
+    ],
+    "kaynak": "Wi-Fi etkin, ölçülmedi",
+    "durum": "teyit edilmedi"
+   },
+   "konusma": {
+    "dusuk_beklenen_yuksek": [
+     60.0,
+     120.0,
+     250.0
+    ],
+    "kaynak": "v08 ses 60 mA; ESIM.md 120 mA; LoadArbiter.h 250 mA",
+    "durum": "depoda kaynak var"
+   },
+   "titresim": {
+    "dusuk_beklenen_yuksek": [
+     60.0,
+     60.0,
+     90.0
+    ],
+    "kaynak": "ESIM.md 60 mA; LoadArbiter.h 90 mA",
+    "durum": "depoda kaynak var"
+   },
+   "lte_gonderme": {
+    "dusuk_beklenen_yuksek": [
+     200.0,
+     450.0,
+     500.0
+    ],
+    "kaynak": "ESIM.md 450 mA; nRF9151 tepe ≈500 mA (Nordic nwp_056)",
+    "durum": "depoda kaynak var"
+   },
+   "lte_bagli_bekleme": {
+    "dusuk_beklenen_yuksek": [
+     1.5,
+     3.0,
+     6.0
+    ],
+    "kaynak": "v08 boşta 1,5–3 mA; ESIM.md taban 3 mA",
+    "durum": "depoda kaynak var"
+   }
+  },
+  "okuma_sureleri_s": {
+   "goruntu_ve_gonderme": {
+    "dusuk_beklenen_yuksek": [
+     2.0,
+     3.0,
+     6.0
+    ],
+    "kaynak": "bağlanma dahil; ölçülmedi"
+   },
+   "cevap_bekleme": {
+    "dusuk_beklenen_yuksek": [
+     1.0,
+     2.0,
+     5.0
+    ],
+    "kaynak": "services/ocr/README.md ajan 0,6–2,6 s (duman denemesi)"
+   },
+   "konusma": {
+    "dusuk_beklenen_yuksek": [
+     8.0,
+     20.0,
+     30.0
+    ],
+    "kaynak": "ESIM.md okuma başına 20 s ses"
+   },
+   "lte_gonderme": {
+    "dusuk_beklenen_yuksek": [
+     10.0,
+     30.0,
+     60.0
+    ],
+    "kaynak": "ESIM.md okuma başına 30 s LTE"
+   }
+  }
+ },
+ "tepe_akim": {
+  "olaylar": {
+   "A: çekim + Wi-Fi gönderme": {
+    "pil_akimi_ma": 643,
+    "c_orani": 2.68,
+    "islemci_bacagi_v": [
+     3.141,
+     3.108,
+     2.98
+    ],
+    "gereken_pil_v": [
+     3.459,
+     3.492,
+     3.62
+    ],
+    "sonuc": [
+     "PASS",
+     "PASS",
+     "FAIL"
+    ]
+   },
+   "A: Wi-Fi + hoparlör azami": {
+    "pil_akimi_ma": 689,
+    "c_orani": 2.87,
+    "islemci_bacagi_v": [
+     3.135,
+     3.1,
+     2.963
+    ],
+    "gereken_pil_v": [
+     3.465,
+     3.5,
+     3.637
+    ],
+    "sonuc": [
+     "PASS",
+     "PASS",
+     "FAIL"
+    ]
+   },
+   "A: Wi-Fi + titreşim": {
+    "pil_akimi_ma": 595,
+    "c_orani": 2.48,
+    "islemci_bacagi_v": [
+     3.147,
+     3.117,
+     2.998
+    ],
+    "gereken_pil_v": [
+     3.453,
+     3.483,
+     3.602
+    ],
+    "sonuc": [
+     "PASS",
+     "PASS",
+     "FAIL"
+    ]
+   },
+   "A: hepsi birden (yazılım yasaklar)": {
+    "pil_akimi_ma": 917,
+    "c_orani": 3.82,
+    "islemci_bacagi_v": [
+     3.106,
+     3.06,
+     2.877
+    ],
+    "gereken_pil_v": [
+     3.494,
+     3.54,
+     3.723
+    ],
+    "sonuc": [
+     "PASS",
+     "PASS",
+     "FAIL"
+    ]
+   },
+   "B: LTE gönderme + taban": {
+    "pil_akimi_ma": 590,
+    "c_orani": 2.46
+   },
+   "B: LTE gönderme + hoparlör azami (yasaklanmalı)": {
+    "pil_akimi_ma": 774,
+    "c_orani": 3.23
+   }
+  },
+  "hucre_ohm_sirasi": [
+   0.1,
+   0.2,
+   0.6
+  ],
+  "pil_bos_devre_v": 3.6,
+  "dusurucu_yuku_ma": 505.0,
+  "dusurucu_siniri_ma": 750.0,
+  "dusurucu": "PASS",
+  "islemci_gerilimi": {
+   "olcut_v": 3.0,
+   "hedef_v": 3.05,
+   "kosulsuz": "FAIL",
+   "eski_kesmeyle": {
+    "pil_v": 3.6,
+    "en_dusuk_v": 2.997,
+    "sonuc": "FAIL"
+   },
+   "tek_degisiklik": [
+    {
+     "degisiklik": "Pil kesme gerilimi",
+     "gereken": "3,66 V",
+     "yeter": true,
+     "bedel": "yalnız yazılım; kesme anındaki doluluk ≈%5 yerine ≈%8 (kalibre edilmemiş eğri), pil hesabında zaten kullanılmayan %20 payın içinde"
+    },
+    {
+     "degisiklik": "Hücre iç direnci (soğukta)",
+     "gereken": "≤ 0,34 Ω",
+     "yeter": true,
+     "bedel": "hücre seçimini daraltır; soğuk değeri ölçülmeden bilinmez"
+    },
+    {
+     "degisiklik": "Wi-Fi gönderirken kamera, LED, hoparlör ve titreşim kapalı",
+     "gereken": "3,057 V verir",
+     "yeter": true,
+     "bedel": "cevap sunucudan akarken çalınamaz; okuma yavaşlar"
+    },
+    {
+     "degisiklik": "Hat gerilimi",
+     "gereken": "etkisiz",
+     "yeter": false,
+     "bedel": "zayıf pilde düşürücü %100 kipte; hattı pil belirler. 3,2 V üstü ayrıca kamera girişini bozar"
+    },
+    {
+     "degisiklik": "Düşürücü bobini L2",
+     "gereken": "≤ 0,011 Ω",
+     "yeter": false,
+     "bedel": "bugünkü parça 0,116 Ω; bu kadar düşük dirençli 2,2 µH parça aranmadı, beklenmiyor"
+    }
+   ],
+   "kosullarla": "PASS",
+   "kosullarla_en_dusuk_v": 3.057,
+   "kosullar": [
+    "Yazılım: kamera (LED dahil), hoparlör ve titreşimden yalnız biri Wi-Fi gönderimiyle aynı anda çalışır.",
+    "Hücre: iç direnç soğukta da en çok 0,50 Ω (hücre başına, 2 hücre paralel).",
+    "Yazılım: boştaki pil 3,66 V altındaysa okuma ve Wi-Fi başlatılmaz; yalnız Wi-Fi kapalıyken konuşma sürer (SOS ayrı)."
+   ],
+   "dahil_degil": "Kondansatörlerin (C113, C210) kısa darbeleri yumuşatması, kart izlerinin direnci, düşürücü anahtarının 3,6 V altında artan direnci (0,60 Ω 3,6 V içindir; ikisi için bkz. yerlesim-denemesi/) ve pil ölçümünün hatası"
+  },
+  "hucre_sinifi": {
+   "1C sınıfı (depodaki benzer ince hücreler)": "FAIL",
+   "3C sınıfı (aranacak)": "PASS"
+  },
+  "gereken_en_az_c": 2.9,
+  "sonuc": "FAIL",
+  "neden": "zayıf ya da soğuk pilde işlemci bacağı 3,0 V altına iniyor; koşullar sağlanırsa geçer. Hücre seçilip iç direnci ölçülmeli",
+  "degerler": {
+   "esp_wifi_ma": {
+    "deger": 500.0,
+    "kaynak": "ESP32-S3 veri sayfası v2.2: besleme en az 500 mA verebilmeli (gönderme tepesi 340 mA)",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "hat_digerleri_ma": {
+    "deger": 5.0,
+    "kaynak": "3,2 V hattındaki mikrofon, algılayıcı ve çekme dirençleri",
+    "durum": "teyit edilmedi"
+   },
+   "kamera_ma": {
+    "deger": 98.0,
+    "kaynak": "camera-protected-power: OV3660 modülü 98 mA; LDO üzerinden VSYS hattından",
+    "durum": "depoda kaynak var"
+   },
+   "led_ma": {
+    "deger": 40.0,
+    "kaynak": "az ışık LED’i, kesme gerilimindeki pilde (3,66 − 2,78) V / 22 Ω; LED eğrisi Cree CLJ-DS44 (JB2016); dolu pilde ≈61 mA",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "titresim_ma": {
+    "deger": 90.0,
+    "kaynak": "LoadArbiter.h Haptic; DRV2605L VSYS hattından",
+    "durum": "depoda kaynak var"
+   },
+   "modem_ma": {
+    "deger": 500.0,
+    "kaynak": "nRF9151 ≈ 500 mA tepe, 3,7 V (battery-source-screen.json)",
+    "durum": "depoda kaynak var"
+   },
+   "taban_ma": {
+    "deger": 90.0,
+    "kaynak": "LoadArbiter.h Base",
+    "durum": "depoda kaynak var"
+   },
+   "hoparlor_w": {
+    "deger": 0.5,
+    "kaynak": "hardware/v10/research/compact-speaker/README.md azami güç; 3 dB kazançta yükselteç ≈0,41 W verebilir",
+    "durum": "depoda kaynak var"
+   },
+   "yukselteç_verimi": {
+    "deger": 0.8,
+    "kaynak": "D sınıfı verim",
+    "durum": "teyit edilmedi"
+   },
+   "dusuk_vsys_v": {
+    "deger": 3.4,
+    "kaynak": "yükseltecin akımı bu gerilimde hesaplanır",
+    "durum": "teyit edilmedi"
+   },
+   "dusurucu_sinir_ma": {
+    "deger": 750.0,
+    "kaynak": "TPS62840 çıkış akımı",
+    "durum": "depoda kaynak var"
+   },
+   "dusurucu_anahtar_ohm": {
+    "deger": 0.6,
+    "kaynak": "tps62840.txt: DLC kılıfı üst anahtar RDS(on) en çok, VIN 3,6 V",
+    "durum": "depoda kaynak var"
+   },
+   "bobin_ohm": {
+    "deger": 0.116,
+    "kaynak": "DFE201612E-2R2M DC direnci en çok (dağıtıcı kayıtları)",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "radyo_bobini_ohm": {
+    "deger": 0.035,
+    "kaynak": "L100: Coilcraft 0402DC-2N0, DC direnci en çok 35 mΩ (25 °C), Doc 1153-2, 11/09/23, https://www.coilcraft.com/pdfs/0402dc.pdf. ESP32-S3 akımının hepsi üzerinden geçiyor sayıldı: radyo bacaklarının payı yayımlanmıyor",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "islemci_en_az_v": {
+    "deger": 3.0,
+    "kaynak": "ESP32-S3 veri sayfası v2.2: VDD en az 3,0 V",
+    "durum": "üretici belgesinden okundu, depoda kopyası yok"
+   },
+   "pil_bos_devre_v": {
+    "deger": 3.6,
+    "kaynak": "zayıf pil; CellGauge.h genel eğrisinde ≈%5 doluluk",
+    "durum": "teyit edilmedi"
+   },
+   "hucre_ohm": {
+    "deger": [
+     0.1,
+     0.2,
+     0.6
+    ],
+    "kaynak": "hücre seçilmedi; üst değer soğuk hava için",
+    "durum": "teyit edilmedi"
+   },
+   "koruma_ohm": {
+    "deger": 0.05,
+    "kaynak": "koruma devresi, hücre başına",
+    "durum": "teyit edilmedi"
+   },
+   "yol_ohm": {
+    "deger": 0.05,
+    "kaynak": "güç yolu, kablo ve lehim",
+    "durum": "teyit edilmedi"
+   }
+  }
+ },
+ "parcalar": [
+  {
+   "ref": "U1",
+   "name": "ESP32-S3FH4R2 QFN56",
+   "qty": 1,
+   "w": 8.29,
+   "h": 8.29,
+   "z": 0.9,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "Y1",
+   "name": "40 MHz kristal 2016",
+   "qty": 1,
+   "w": 2.69,
+   "h": 3.09,
+   "z": 0.55,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C100",
+   "name": "işlemci besleme deposu (0603)",
+   "qty": 1,
+   "w": 3.05,
+   "h": 1.55,
+   "z": 1.05,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C101-C103",
+   "name": "RF beslemesi, VDD_SPI, EN (0402)",
+   "qty": 3,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C113",
+   "name": "RF bobini çıkışı 10 µF (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.7,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C114-C115",
+   "name": "RF bobini girişi, VDDA (0402)",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C104-C107",
+   "name": "besleme bacakları (0201)",
+   "qty": 4,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C112",
+   "name": "VDD_SPI yüksek frekans (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "L100",
+   "name": "0402DC-2N0XJRW RF besleme bobini (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.65,
+   "src": "coilcraft",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R100-R113",
+   "name": "EN, I2C, IRQ, tuşlar, açılış bacakları, günlük, gerilim eşiği (0201)",
+   "qty": 14,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U14",
+   "name": "TPS3808G01 gerilim denetçisi WSON-6",
+   "qty": 1,
+   "w": 2.85,
+   "h": 2.55,
+   "z": 0.8,
+   "src": "drv",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C116-C117",
+   "name": "gerilim denetçisi (0201)",
+   "qty": 2,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C108-C111",
+   "name": "kristal ve anten uyumu (0201)",
+   "qty": 4,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "L101",
+   "name": "anten uyumu, seri (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J5",
+   "name": "Wi-Fi/BLE anten konnektörü (MHF4)",
+   "qty": 1,
+   "w": 5.04,
+   "h": 3.24,
+   "z": 1.4,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "TP1-TP5",
+   "name": "servis pedi 1 mm",
+   "qty": 5,
+   "w": 2.09,
+   "h": 2.09,
+   "z": 0.05,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U2",
+   "name": "BQ25628 şarj ve güç yolu",
+   "qty": 1,
+   "w": 3.9,
+   "h": 3.5,
+   "z": 1.0,
+   "src": "v10",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "L1",
+   "name": "1 µH XGL3512",
+   "qty": 1,
+   "w": 3.85,
+   "h": 4.15,
+   "z": 1.2,
+   "src": "v10",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C200-C203",
+   "name": "PMID, SYS, BAT (0603)",
+   "qty": 4,
+   "w": 3.05,
+   "h": 1.55,
+   "z": 1.05,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C204",
+   "name": "VBUS (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C205",
+   "name": "REGN 4,7 µF (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.7,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C206-C207",
+   "name": "BTST, PMID yüksek frekans (0201)",
+   "qty": 2,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R200-R206",
+   "name": "ILIM, NTC bölücü, CE, kapı (0201)",
+   "qty": 7,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "Q1",
+   "name": "şarj izni N-MOSFET SOT-883",
+   "qty": 1,
+   "w": 1.49,
+   "h": 1.09,
+   "z": 0.5,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "D1",
+   "name": "5 V girişi koruma diyodu SOD-882",
+   "qty": 1,
+   "w": 1.6,
+   "h": 1.2,
+   "z": 0.5,
+   "src": "kicad",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "D2",
+   "name": "STOP tuşu ile şarj yongası arası Schottky SOD-882",
+   "qty": 1,
+   "w": 1.6,
+   "h": 1.2,
+   "z": 0.53,
+   "src": "kicad",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U3",
+   "name": "TPS62840 3,2 V düşürücü",
+   "qty": 1,
+   "w": 2.4,
+   "h": 2.5,
+   "z": 1.0,
+   "src": "v10",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "L2",
+   "name": "2,2 µH DFE201612E",
+   "qty": 1,
+   "w": 2.9,
+   "h": 2.3,
+   "z": 1.2,
+   "src": "v10",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C210",
+   "name": "3,2 V çıkış (0603)",
+   "qty": 1,
+   "w": 3.05,
+   "h": 1.55,
+   "z": 1.05,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C211",
+   "name": "3,2 V düşürücü girişi 4,7 µF (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.7,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R210",
+   "name": "gerilim ayarı 102 kΩ (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J1",
+   "name": "şarj yay teması",
+   "qty": 3,
+   "w": 3.8,
+   "h": 1.8,
+   "z": 2.0,
+   "src": "harwin",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J2-J3",
+   "name": "pil lehim pedleri (artı, eksi, NTC)",
+   "qty": 2,
+   "w": 5.0,
+   "h": 2.5,
+   "z": 0.6,
+   "src": "tahmin",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J4",
+   "name": "24 pin kamera konnektörü 503480-2400",
+   "qty": 1,
+   "w": 14.59,
+   "h": 4.94,
+   "z": 1.2,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U4-U5",
+   "name": "kamera LDO X2SON 2,8 V ve 1,5 V",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.59,
+   "z": 0.4,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C400-C403",
+   "name": "kamera beslemesi (0402)",
+   "qty": 4,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C405-C406",
+   "name": "kamera RESET gecikmesi ve analog besleme (0402)",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C404",
+   "name": "1,5 V gecikmesi (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "FB400",
+   "name": "analog besleme ferriti (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R400-R404",
+   "name": "SCCB ve RESET çekme, XCLK seri, 1,5 V gecikmesi (0201)",
+   "qty": 5,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "LS1",
+   "name": "hoparlör AS01208MS-SC12-WP-R",
+   "qty": 1,
+   "w": 5.9,
+   "h": 12.4,
+   "z": 3.0,
+   "src": "v84",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U6",
+   "name": "MAX98357A ses yükselteci WLP",
+   "qty": 1,
+   "w": 2.05,
+   "h": 1.96,
+   "z": 0.64,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C600",
+   "name": "yükselteç besleme deposu (0603)",
+   "qty": 1,
+   "w": 3.05,
+   "h": 1.55,
+   "z": 1.05,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C601",
+   "name": "yükselteç besleme (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R600-R604",
+   "name": "SD çekme, saat seri, kazanç, mikrofon hattı (0201)",
+   "qty": 5,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "MK1",
+   "name": "mikrofon (üstten portlu, seçilecek)",
+   "qty": 1,
+   "w": 3.16,
+   "h": 4.0,
+   "z": 1.1,
+   "src": "kicad",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "MK2",
+   "name": "mikrofon (üstten portlu, seçilecek)",
+   "qty": 1,
+   "w": 3.16,
+   "h": 4.0,
+   "z": 1.1,
+   "src": "kicad",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C610-C611",
+   "name": "mikrofon besleme (0201)",
+   "qty": 2,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U7",
+   "name": "DRV2605L titreşim sürücüsü DSBGA-9",
+   "qty": 1,
+   "w": 3.48,
+   "h": 3.48,
+   "z": 0.65,
+   "src": "kicad",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C700-C701",
+   "name": "sürücü beslemesi ve REG (0402)",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J7",
+   "name": "titreşim motoru telleri",
+   "qty": 1,
+   "w": 3.6,
+   "h": 1.8,
+   "z": 0.6,
+   "src": "tahmin",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "M1",
+   "name": "Z ekseni titreşim motoru Ø7 (kart üstünde)",
+   "qty": 1,
+   "w": 7.4,
+   "h": 7.4,
+   "z": 2.0,
+   "src": "v84",
+   "variants": [
+    "A",
+    "A+N"
+   ]
+  },
+  {
+   "ref": "U8",
+   "name": "LIS2DW12 ivmeölçer",
+   "qty": 1,
+   "w": 2.69,
+   "h": 2.69,
+   "z": 0.7,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U9",
+   "name": "TMAG5273 kapak Hall algılayıcısı",
+   "qty": 1,
+   "w": 3.49,
+   "h": 4.19,
+   "z": 1.1,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C800-C802",
+   "name": "algılayıcı beslemesi (0201)",
+   "qty": 3,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "Q2",
+   "name": "aydınlatma LED anahtarı SOT-883",
+   "qty": 1,
+   "w": 1.49,
+   "h": 1.09,
+   "z": 0.5,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R800",
+   "name": "LED akım direnci (0402)",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "R801",
+   "name": "LED kapı direnci (0201)",
+   "qty": 1,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J6",
+   "name": "tuş ve LED esnek devresi lehim pedleri",
+   "qty": 1,
+   "w": 5.0,
+   "h": 3.0,
+   "z": 0.6,
+   "src": "tahmin",
+   "variants": [
+    "A",
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "J8",
+   "name": "nabız adası esnek devresi lehim pedleri",
+   "qty": 1,
+   "w": 5.0,
+   "h": 3.0,
+   "z": 0.6,
+   "src": "tahmin",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U10",
+   "name": "MAX30101 için 1,8 V LDO X2SON",
+   "qty": 1,
+   "w": 1.91,
+   "h": 1.59,
+   "z": 0.4,
+   "src": "v64",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C900-C901",
+   "name": "1,8 V (0402)",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U11",
+   "name": "nabız LED beslemesi yükselticisi (seçilecek)",
+   "qty": 1,
+   "w": 2.5,
+   "h": 2.5,
+   "z": 0.8,
+   "src": "tahmin",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "L3",
+   "name": "yükseltici bobini (seçilecek)",
+   "qty": 1,
+   "w": 2.9,
+   "h": 2.3,
+   "z": 1.2,
+   "src": "tahmin",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "C902-C903",
+   "name": "yükseltici giriş ve çıkış (0402)",
+   "qty": 2,
+   "w": 1.91,
+   "h": 1.01,
+   "z": 0.6,
+   "src": "v64",
+   "variants": [
+    "A+N",
+    "B"
+   ]
+  },
+  {
+   "ref": "U12",
+   "name": "nRF9151 SiP",
+   "qty": 1,
+   "w": 12.74,
+   "h": 11.74,
+   "z": 1.04,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  },
+  {
+   "ref": "U13",
+   "name": "ST4SIM-200M eSIM MFF2",
+   "qty": 1,
+   "w": 6.89,
+   "h": 5.89,
+   "z": 0.9,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  },
+  {
+   "ref": "J9-J10",
+   "name": "LTE ve GNSS anten konnektörü (MHF4)",
+   "qty": 2,
+   "w": 5.04,
+   "h": 3.24,
+   "z": 1.4,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  },
+  {
+   "ref": "C950",
+   "name": "modem besleme deposu (0603)",
+   "qty": 1,
+   "w": 3.05,
+   "h": 1.55,
+   "z": 1.05,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  },
+  {
+   "ref": "C951-C955",
+   "name": "modem ve SIM beslemesi (0201)",
+   "qty": 5,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  },
+  {
+   "ref": "Z1-Z6",
+   "name": "LTE ve GNSS anten uyumu (0201)",
+   "qty": 6,
+   "w": 1.49,
+   "h": 0.79,
+   "z": 0.33,
+   "src": "v64",
+   "variants": [
+    "B"
+   ]
+  }
+ ]
+}

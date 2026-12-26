@@ -8,7 +8,7 @@
 //  6) Ultra-fast Q&A: PreWarmCoordinator (touch + wrist-raise), FastJpegGate glare/blur rejection,
 //     RehberKamera PreFlightGate, <50 ms LocalFastPath, MultimodalRuntime local answers + barge-in
 //  7) Stage-driven AnswerWait + LowLightAssist SoftLedRamp (glare backoff + thermal duty cap) + AmbientLightFinder
-//  8) BLE v1 extended protocol (opcodes 0..7 + 9..22, events 0..15, WAIT_FIX=8 rejected) & unified WristbandAssistRuntime
+//  8) BLE v1 extended protocol (opcodes 0..7 + 9..24, events 0..15, WAIT_FIX=8 rejected; nRF52 up to 22) & unified WristbandAssistRuntime
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -556,16 +556,16 @@ void testBleProtocolAndUnifiedRuntime() {
   using namespace protocol;
   using namespace system;
 
-  // 1. BLE v1 extended packet validation (0..7 & 9..22 valid; local WAIT_FIX=8 REJECTED!).
+  // 1. BLE v1 extended packet validation (0..7 & 9..24 valid; local WAIT_FIX=8 REJECTED!). The nRF52 stops at 22.
   uint8_t pkt[4]{};
-  for (uint8_t op = 0; op <= 22; ++op) {
+  for (uint8_t op = 0; op <= 25; ++op) {
     pkt[0] = kBleVersion;
     pkt[1] = op;
     pkt[2] = op;
     pkt[3] = bleChecksum(pkt, 3);
-    const bool expectValid = (op != kBleLocalWaitFix);
+    const bool expectValid = (op != kBleLocalWaitFix) && op <= 24;
     assert(isValidBleCommandPacket(pkt, 4) == expectValid);
-    assert(rehber::valid(pkt, 4) == expectValid);
+    assert(rehber::valid(pkt, 4) == (expectValid && op <= 22));
   }
 
   // 2. nRF52 Controller extended commands: urgent alerts bypass 2 s nav rate limit, mask never == 3.
@@ -592,6 +592,14 @@ void testBleProtocolAndUnifiedRuntime() {
   assert(nrf.accept(pkt, 4, 820) && nrf.clockRequested);
   packBleCommand(BleCommand::LightCheck, 7, pkt);
   assert(nrf.accept(pkt, 4, 830) && nrf.lightCheckRequested);
+  // SOS_SENT / SOS_FAILED (23 / 24): the nRF52 has no SOS and does not know them. Refused, and nothing moves; the next
+  // command, also with the same number, is taken as if they had never come.
+  for (const BleCommand op : {BleCommand::SosSent, BleCommand::SosFailed}) {
+    packBleCommand(op, 40, pkt);
+    assert(!nrf.accept(pkt, 4, 840) && nrf.haptic.mask == 0u && nrf.quietMode && nrf.profileCode == 2u);
+  }
+  packBleCommand(BleCommand::Heartbeat, 40, pkt);
+  assert(nrf.accept(pkt, 4, 850));
 
   // nRF52 preemption protection: non-urgent cues MUST NOT cut off an active life-safety alarm,
   // and WAIT_TICK must never preempt an active haptic cue.
@@ -737,6 +745,8 @@ void testBleProtocolAndUnifiedRuntime() {
   sf.accelMagMg = 2600;  // Senior sensitive impact (>= 2300 mg)
   rt.step(ft, false, false, sf);
   sf.accelMagMg = 1000;  // still after impact (1.5 s settle + 3.0 s still = 4.5 s)
+  rt.triggerBargeInStop(ft + 5);  // the key, hit by the falling wrist: not asked yet, so nothing is cancelled
+  assert(rt.fallDetector().state() == health::FallState::Settling);
   bool sawFallSuspected = false;
   for (uint32_t dt = 20; dt <= 5000; dt += 20) {
     auto fs = rt.step(ft + dt, false, false, sf);
@@ -747,6 +757,16 @@ void testBleProtocolAndUnifiedRuntime() {
     }
   }
   assert(sawFallSuspected && rt.fallDetector().state() == health::FallState::PreAlarm);
+  // The phone's route STOP (5) is not the wearer's word: it must never cancel a fall countdown.
+  packBleCommand(BleCommand::Stop, 15, pkt);
+  assert(rt.onBleCommand(pkt, 4, ft + 10));
+  assert(rt.fallDetector().state() == health::FallState::PreAlarm);
+  // Nor does its profile, which it sends at every connection, also one without fall detection.
+  for (const BleCommand op : {BleCommand::ProfileSenior, BleCommand::ProfileStandard, BleCommand::ProfileSenior}) {
+    packBleCommand(op, uint8_t(pkt[2] + 1), pkt);
+    assert(rt.onBleCommand(pkt, 4, ft + 15));
+    assert(rt.fallDetector().state() == health::FallState::PreAlarm);
+  }
   // Single STOP press immediately cancels fall pre-alarm!
   rt.step(ft + 20, false, true, sf);
   assert(rt.fallDetector().state() == health::FallState::Idle);
@@ -757,6 +777,54 @@ void testBleProtocolAndUnifiedRuntime() {
     if (evPkt[1] == static_cast<uint8_t>(BleEvent::FallCancelled)) sawFallCancelEvt = true;
   }
   assert(sawFallSuspEvt && sawFallCancelEvt);
+
+  // 4. STOP (5) takes back the phone's own direction cue and nothing else; STOP_ALL (7) stops everything, whatever its sequence
+  // number (docs/architecture/PROTOKOL.md).
+  RecordingMotor motor2;
+  WristbandAssistRuntime w(motor2);
+  w.begin(0, UserProfileKind::Senior);
+  uint32_t at = 0;
+  uint8_t n = 60;
+  auto idle = [&](uint32_t ms) { for (const uint32_t end = at + ms; at < end; at += 20) w.step(at, false, false, sf); };
+  auto phone = [&](BleCommand op) { packBleCommand(op, ++n, pkt); return w.onBleCommand(pkt, 4, at); };
+  auto stoppedEvents = [&] {
+    int k = 0;
+    while (w.popBleEvent(evPkt)) k += evPkt[1] == static_cast<uint8_t>(BleEvent::Stopped);
+    return k;
+  };
+  idle(4000);
+  assert(w.wearMonitor().worn());
+  w.startQuestionWait(WaitTask::Answer, at);
+  assert(phone(BleCommand::LightCheck) && w.lightFinderActive());
+  assert(phone(BleCommand::Stop));
+  assert(w.answerWait().active() && w.lightFinderActive() && stoppedEvents() == 0);
+  assert(phone(BleCommand::StopAll));
+  assert(!w.answerWait().active() && !w.lightFinderActive() && stoppedEvents() == 1);
+  w.startQuestionWait(WaitTask::Answer, at);
+  assert(w.onBleCommand(pkt, 4, at) && !w.answerWait().active() && stoppedEvents() == 1);   // the same packet again
+  idle(4000);
+  for (const BleCommand cue : {BleCommand::Left, BleCommand::Right, BleCommand::Straight, BleCommand::Arrived}) {
+    assert(phone(cue) && w.tactons().busy());
+    idle(40);
+    assert(phone(BleCommand::Stop) && !w.tactons().busy() && motor2.current == 0);
+    idle(4000);
+  }
+  for (const BleCommand other : {BleCommand::AlertSmoke, BleCommand::AlertHorn, BleCommand::Find}) {
+    assert(phone(other));
+    idle(20);
+    const auto playing = w.tactons().active();
+    assert(w.tactons().busy() && phone(BleCommand::Stop));
+    assert(w.tactons().busy() && w.tactons().active() == playing);
+    idle(8000);
+  }
+  assert(stoppedEvents() == 0);
+  // The two-button SOS chord held while the phone connects and sends its profile is still one press.
+  bool sos = false;
+  for (int i = 0; i < 160; ++i, at += 20) {
+    if (i == 100) assert(phone(BleCommand::ProfileStandard));
+    sos |= w.step(at, true, true, sf).buttonAction == UserAction::SosTrigger;
+  }
+  assert(sos);
 }
 
 }  // namespace

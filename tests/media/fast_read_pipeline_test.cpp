@@ -180,6 +180,36 @@ int main() {
     assert(picked == 2);  // Picked sharpest (56 KB) frame automatically!
   }
 
+  // 3b. A measured sharpness (poc/FrameSharpness.h) decides before the byte size. The board's own frames of one box
+  // (19 Dec 2026): 127 kB dim and noisy, 61 kB with the LED on and clean, so the bigger JPEG was the worse picture.
+  {
+    auto noisy = makeJpegBuf(127000);
+    auto clean = makeJpegBuf(61000);
+    FrameCandidate burst[] = {{noisy.data(), noisy.size(), 46, 1600, 1200}, {clean.data(), clean.size(), 139, 1600, 1200}};
+    assert(selectSharpestBurst(burst, 2) == 0);   // nothing measured: the byte size, as before
+    burst[0].sharpnessScore = 40;
+    burst[1].sharpnessScore = 90;
+    assert(selectSharpestBurst(burst, 2) == 1);
+    burst[1].sharpnessScore = 0;                  // the probe could not read this one: damaged
+    assert(selectSharpestBurst(burst, 2) == 0);
+    burst[1].sharpnessScore = 40;                 // a tie goes to the bigger file, then to the first
+    assert(selectSharpestBurst(burst, 2) == 0);
+    // A blown-out frame loses to one that is not, however sharp; two blown-out frames fail the gate.
+    burst[0].sharpnessScore = 200;
+    burst[0].clippedWhitePermille = 400;
+    assert(selectSharpestBurst(burst, 2) == 1);
+    burst[1].clippedWhitePermille = 400;
+    GateVerdict verdict = GateVerdict::Ok;
+    assert(selectSharpestBurst(burst, 2, {}, &verdict) == 2 && verdict == GateVerdict::GlareDetected);
+    // Three frames: an unmeasured one does not hide the sharper of the two measured ones.
+    auto mid = makeJpegBuf(80000);
+    FrameCandidate three[] = {{noisy.data(), noisy.size(), 46, 1600, 1200}, {mid.data(), mid.size(), 100, 1600, 1200},
+                              {clean.data(), clean.size(), 139, 1600, 1200}};
+    three[0].sharpnessScore = 40;
+    three[2].sharpnessScore = 90;
+    assert(selectSharpestBurst(three, 3) == 2);
+  }
+
   // 4. Cellular framing latency savings model: fastV83 vs v10Baseline
   {
     const auto base = FastLinkProfile::v10Baseline();

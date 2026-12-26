@@ -38,6 +38,9 @@ struct BlindUxConfig {
   uint16_t tremorBounceGuardMs = 0;// Post-release lockout preventing tremor bounce from firing Repeat
   bool tripleTapClock = false;     // Optional 3x short READ -> silent HapticClock
   bool accidentalShieldWhenOffWrist = false; // Ignore READ when not worn (STOP/SOS always active)
+  // Push-to-talk (wristband with a microphone): READ held this long emits AskVoice instead of
+  // waiting for the long-press SpeakStatus; the caller records until READ is released. 0 = off.
+  uint16_t talkHoldMs = 0;
 
   // Low-latency preset: speculative camera pre-warm + snappy 280 ms double-tap window.
   static constexpr BlindUxConfig ultraFast(bool zeroReleaseDelay = false) {
@@ -103,10 +106,8 @@ class BlindButtonUx {
     lastTickMs_ = 0;
   }
 
-  void setConfig(BlindUxConfig cfg) {
-    cfg_ = cfg;
-    reset();
-  }
+  // Only the times: a key or the SOS chord that is being held (the phone sends its profile at every connection) stays held.
+  void setConfig(BlindUxConfig cfg) { cfg_ = cfg; }
   const BlindUxConfig& config() const { return cfg_; }
 
   // Call periodically with debounced physical button states (true = pressed).
@@ -175,6 +176,11 @@ class BlindButtonUx {
           readHandled_ = false;
           if (cfg_.emitPreWarm && pendingTaps_ == 0u) action = UserAction::PreWarmCamera;
         }
+      } else if (readPressed && !readHandled_ && cfg_.talkHoldMs > 0u &&
+                 uint32_t(nowMs - readDownAt_) >= cfg_.talkHoldMs) {
+        readHandled_ = true;
+        pendingTaps_ = 0;
+        action = UserAction::AskVoice;
       } else if (readPressed && !readHandled_ && uint32_t(nowMs - readDownAt_) >= cfg_.longPressMs) {
         readHandled_ = true;
         pendingTaps_ = 0;

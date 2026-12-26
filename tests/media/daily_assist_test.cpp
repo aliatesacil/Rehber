@@ -184,6 +184,13 @@ void testFallDetector() {
     assert(r.suspected == 1 && r.cancelled == 1 && r.confirmed == 0);
     assert(d.cancel() == health::FallEvent::None);  // nothing left to cancel
   }
+  // 2b. The falling wrist hits the key: before the question is asked there is nothing to cancel, and the fall is not forgotten.
+  for (int at = 3300 / 20; at < (3300 + 5400) / 20; at += 10) {
+    Trace tr; tr.walk(3000); tr.fall(); tr.still(45000);
+    FallDetector d;
+    const FallRun r = runFall(d, tr, 0, true, at);
+    assert(r.cancelled == 0 && r.suspected == 1 && r.confirmed == 1);
+  }
   // 3. Across a uint32 clock wrap.
   {
     Trace tr; tr.walk(3000); tr.fall(); tr.still(45000);
@@ -252,6 +259,42 @@ void testFallDetector() {
     assert(left > 20 && left <= 30);
     assert(std::strlen(health::promptFor(health::FallEvent::Suspected)) > 0);
     assert(std::strlen(health::promptFor(health::FallEvent::CountdownTick)) == 0);
+  }
+  // 11. New thresholds, or the detector switched off, in the middle of a fall: the fall that has begun is brought to its end.
+  // The phone sends its profile at every connection, also to someone who has just fallen beside it. (Until 26 Dec 2026 both
+  // threw the fall away without a word.)
+  {
+    Trace tr; tr.walk(1000); tr.fall(); tr.still(45000);
+    for (const bool off : {false, true}) {
+      for (const int at : {40, 60, 75, 120, 250, 400, 900}) {   // before it, the free fall, the bounce, stillness, countdown
+        FallDetector d(FallConfig::sensitive());
+        FallRun r;
+        bool changedInFall = false;
+        for (size_t i = 0; i < tr.mg.size(); ++i) {
+          if (int(i) == at) {
+            changedInFall = d.state() != health::FallState::Idle;
+            if (off) d.setEnabled(false);
+            else d.setConfig(FallConfig::sensitive());
+          }
+          switch (d.update(uint32_t(i) * 20u, tr.mg[i], true)) {
+            case health::FallEvent::Suspected: ++r.suspected; break;
+            case health::FallEvent::Confirmed: ++r.confirmed; break;
+            default: break;
+          }
+        }
+        assert(changedInFall == (at >= 75));
+        assert(r.confirmed == (!off || changedInFall ? 1 : 0) && r.suspected == r.confirmed);
+      }
+    }
+    // switched off: the running one can still be cancelled, and no new one starts after it
+    FallDetector d;
+    runFall(d, tr, 0, true, 100000);
+    Trace again; again.walk(1000); again.fall(); again.still(9000);
+    const FallRun first = runFall(d, again, 100000, true);
+    assert(first.suspected == 1 && d.state() == health::FallState::PreAlarm);
+    d.setEnabled(false);
+    assert(!d.enabled() && d.cancel() == health::FallEvent::Cancelled);
+    assert(runFall(d, tr, 200000, true).suspected == 0);
   }
 }
 

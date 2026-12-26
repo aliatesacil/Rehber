@@ -8,15 +8,21 @@ import java.util.UUID;
  * <p>Commands are 4 bytes: {@code [VERSION=1, opcode, seq, crc]}. Events are 8 bytes:
  * {@code [VERSION=1, eventId, seq, batteryLo, batteryHi, flags, result, crc]}.
  * Legacy opcodes {@code 0..7} are unchanged; {@code 8} ({@code WAIT_FIX}) is firmware-local;
- * extended opcodes {@code 9..22} and events {@code 7..15} match firmware v1 extensions cleanly.
+ * extended opcodes {@code 9..24} and events {@code 7..16} match firmware v1 extensions cleanly.
+ *
+ * <p>First setup (docs/architecture/TELEFONSUZ_AJAN.md §3) writes {@link SetupBlob} frames to the
+ * {@link #SETUP} characteristic; the bracelet answers with event {@link #EVT_SETUP_RESULT}, an
+ * ordinary 8-byte event whose result byte is a {@code SetupBlob.RESULT_*} code.
  */
 public final class Protocol {
   public static final UUID SERVICE = UUID.fromString("b87a0000-1e75-4bd0-a6f5-2d7b739a1000"),
       CMD = UUID.fromString("b87a0001-1e75-4bd0-a6f5-2d7b739a1000"),
       EVENT = UUID.fromString("b87a0002-1e75-4bd0-a6f5-2d7b739a1000"),
+      /** Write with response, encrypted bond required (like {@link #CMD}). */
+      SETUP = UUID.fromString("b87a0003-1e75-4bd0-a6f5-2d7b739a1000"),
       CCC = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
 
-  // Phone -> Wristband command opcodes (0..7 legacy, 8 firmware-local, 9..22 extended).
+  // Phone -> Wristband command opcodes (0..7 legacy, 8 firmware-local, 9..24 extended).
   public static final int HEARTBEAT = 0,
       LEFT = 1,
       RIGHT = 2,
@@ -39,9 +45,12 @@ public final class Protocol {
       PROFILE_STANDARD = 19,
       PROFILE_SENIOR = 20,
       PROFILE_EXPERT = 21,
-      LIGHT_CHECK = 22;
+      LIGHT_CHECK = 22,
+      /** The result of the wristband's own SOS or confirmed fall, see {@link WristCall}. Older firmware ignores both. */
+      SOS_SENT = 23,
+      SOS_FAILED = 24;
 
-  // Wristband -> Phone event IDs (0..7 existing, 8..15 extended).
+  // Wristband -> Phone event IDs (0..7 existing, 8..16 extended).
   public static final int EVT_STATUS = 0,
       EVT_ACK = 1,
       EVT_READ = 2,
@@ -57,7 +66,8 @@ public final class Protocol {
       EVT_SOS_TRIGGERED = 12,
       EVT_LIGHT_STATE = 13,
       EVT_THERMAL_STATE = 14,
-      EVT_FIT_ADVICE = 15;
+      EVT_FIT_ADVICE = 15,
+      EVT_SETUP_RESULT = 16;
 
   // Event result encodings aligned with firmware.
   public static final int LIGHT_DARK = 0, LIGHT_DIM = 1, LIGHT_BRIGHT = 2, LIGHT_GLARE = 3;
@@ -80,6 +90,7 @@ public final class Protocol {
     return p;
   }
 
+  /** Any event id passes framing; ids up to {@link #EVT_SETUP_RESULT} are known. */
   public static boolean validEvent(byte[] p) {
     return p != null && p.length == 8 && p[0] == 1 && p[7] == crc(p, 7);
   }
@@ -89,7 +100,7 @@ public final class Protocol {
   }
 
   public static boolean isExtendedCommand(int op) {
-    return op >= WAIT_ACK && op <= LIGHT_CHECK;
+    return op >= WAIT_ACK && op <= SOS_FAILED;
   }
 
   public static boolean isUrgentCommand(int op) {
@@ -115,9 +126,92 @@ public final class Protocol {
     }
   }
 
+  // EVT_CAMERA_RESULT result codes: 0..9 as in firmware/esp32/RehberKamera, 10..15 PoC additions
+  // (firmware/poc/PocRuntime.h ReadResult; 14 and 15 since 11 Dec 2026).
+  public static final int CAM_OK = 0,
+      CAM_CONFIG = 1,
+      CAM_CAMERA = 2,
+      CAM_MODEM = 3,
+      CAM_NETWORK = 4,
+      CAM_CLOCK = 5,
+      CAM_HTTP = 6,
+      CAM_MEMORY = 7,
+      CAM_AUDIO = 8,
+      CAM_CANCELLED = 9,
+      CAM_TIMEOUT = 10,
+      CAM_DARK = 11,
+      CAM_PHONE = 12,
+      CAM_UNAVAILABLE = 13,
+      CAM_THERMAL = 14,
+      CAM_BATTERY = 15;
+
+  /** Short name of an event id for the diagnostics readout ("düşme onayı", "bilinmeyen 42"). */
+  public static String eventName(int eventId) {
+    switch (eventId) {
+      case EVT_STATUS: return "durum";
+      case EVT_ACK: return "onay";
+      case EVT_READ: return "okuma tuşu";
+      case EVT_REPEAT: return "tekrar tuşu";
+      case EVT_STOPPED: return "durdurma";
+      case EVT_LINK_LOST: return "bağlantı kaybı";
+      case EVT_LOW_BATTERY: return "düşük pil";
+      case EVT_CAMERA_RESULT: return "kamera sonucu";
+      case EVT_ASK_VOICE: return "sesli soru";
+      case EVT_FALL_SUSPECTED: return "düşme şüphesi";
+      case EVT_FALL_CONFIRMED: return "düşme onayı";
+      case EVT_FALL_CANCELLED: return "düşme iptali";
+      case EVT_SOS_TRIGGERED: return "acil yardım";
+      case EVT_LIGHT_STATE: return "ışık";
+      case EVT_THERMAL_STATE: return "sıcaklık";
+      case EVT_FIT_ADVICE: return "takma uyarısı";
+      case EVT_SETUP_RESULT: return "kurulum sonucu";
+      default: return "bilinmeyen " + eventId;
+    }
+  }
+
   /** Human-readable Turkish announcement for extended wristband events (empty if silent). */
   public static String describeExtendedEvent(int eventId, int result) {
     switch (eventId) {
+      case EVT_LOW_BATTERY:
+        return "Bileklik pili azaldı. Titreşimler kapanabilir; bilekliği şarja tak.";
+      case EVT_CAMERA_RESULT:
+        switch (result) {
+          case CAM_OK:
+            return ""; // the wristband plays the answer itself
+          case CAM_CONFIG:
+            return "Bileklik okuma için ayarlı değil. Bileklik kurulumunu yap.";
+          case CAM_CAMERA:
+            return "Bileklik kamerası çalışmadı. Bilekliği kapatıp aç, sonra yeniden dene.";
+          case CAM_MODEM:
+            return "Bileklik mobil ağa bağlanamadı. Açık alanda yeniden dene.";
+          case CAM_NETWORK:
+            return "Bileklik okuma sırasında bağlantıyı kaybetti. Yeniden dene.";
+          case CAM_CLOCK:
+            return "Bileklik saati henüz ayarlı değil. Biraz bekleyip yeniden dene.";
+          case CAM_HTTP:
+            return "Okuma sunucusu cevap vermedi. Yeniden dene.";
+          case CAM_MEMORY:
+            return "Bileklik belleği yetmedi. Yeniden dene.";
+          case CAM_AUDIO:
+            return "Bileklik cevabı çalamadı. Hoparlörü kontrol et.";
+          case CAM_CANCELLED:
+            return "Bileklikteki okuma iptal edildi.";
+          case CAM_TIMEOUT:
+            return "Bileklikteki okuma zaman aşımına uğradı. Yeniden dene.";
+          case CAM_DARK:
+            return "Ortam çok karanlık, bileklik okuyamadı. Işığı aç.";
+          case CAM_PHONE:
+            return "Bileklik okumayı telefon kamerasına bıraktı.";
+          case CAM_UNAVAILABLE:
+            return "Sunucunun ses tanıma hizmeti şu an kapalı. Daha sonra yeniden dene.";
+          case CAM_THERMAL:
+            // Warm, or worked for long: the wristband sends one code for both (ReadResult::Thermal).
+            return "Kamera biraz dinleniyor. Birkaç dakika sonra yeniden dene.";
+          case CAM_BATTERY:
+            return "Bileklik pil tasarrufunda: kamera kapalı, acil yardım ve düşme algısı açık. Bilekliği şarja tak.";
+          default:
+            return "Bileklikteki okuma başarısız oldu (kod " + result + ").";
+        }
       case EVT_FALL_SUSPECTED:
         return result > 0
             ? "Düştün mü? İyiysen Durdur'a bas. " + result + " saniye içinde yardım çağrılacak."
@@ -154,6 +248,8 @@ public final class Protocol {
           default:
             return "";
         }
+      case EVT_SETUP_RESULT:
+        return SetupBlob.resultMessage(result);
       case EVT_FIT_ADVICE:
         switch (result) {
           case FIT_GOOD:

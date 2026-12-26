@@ -1,0 +1,362 @@
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/Config.h v14-deneme/firmware/esp32/RehberPoc/Config.h
+--- v14-ozgun/firmware/esp32/RehberPoc/Config.h	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/Config.h	2026-12-25 01:10:10.649734445 +0300
+@@ -27,6 +27,13 @@
+ // Module watch (hardware/v13-modullu): Seeed XIAO ESP32-S3 Sense, pins in poc/XiaoS3Board.h. A key per pin, battery on
+ // the chip's own ADC, dock detection, a reading light, a switched amplifier, the module's microphone; no servo, GPS,
+ // ADS1115, DRV2605L, distance or skin sensor. Build: README.md. Compiles; not tried on a board yet.
++#ifndef REHBER_BOARD_V14
++#define REHBER_BOARD_V14 0
++#endif
++#if REHBER_BOARD_V14
++#undef REHBER_BOARD_V13
++#define REHBER_BOARD_V13 1          // the same family: a key per pin, dock, reading light, switched amplifier, rest mode
++#endif
+ #ifndef REHBER_BOARD_V13
+ #define REHBER_BOARD_V13 0
+ #endif
+@@ -66,7 +73,7 @@
+ #define REHBER_POC_VOICE 0
+ #endif
+ // The motor behind a DRV2605L (voice PoC) or behind a transistor (v82 and the module watch).
+-#define REHBER_POC_DRV2605 (REHBER_POC_VOICE && !REHBER_BOARD_V13)
++#define REHBER_POC_DRV2605 (REHBER_POC_VOICE && (!REHBER_BOARD_V13 || REHBER_BOARD_V14))
+ // Voice build: a recorded question goes through a 120 Hz high-pass and a peak limiter (AudioFrontEnd.h,
+ // SpeechConditioner). 0 = the older 13 Hz DC filter and int16 clip.
+ #ifndef REHBER_POC_SPEECH_FRONTEND
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/PocAudio.cpp v14-deneme/firmware/esp32/RehberPoc/PocAudio.cpp
+--- v14-ozgun/firmware/esp32/RehberPoc/PocAudio.cpp	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/PocAudio.cpp	2026-12-25 01:12:27.360495788 +0300
+@@ -10,6 +10,9 @@
+ #include "mp3dec.h"   // libhelix-mp3, part of the esp32 core's IDF libraries (used by ESP_I2S::playMP3)
+ #include "../../poc/PromptPack.h"
+ #include "PocBoard.h"
++#if REHBER_BOARD_V14
++#include <driver/i2s_std.h>
++#endif
+ 
+ namespace poc_audio {
+ namespace {
+@@ -26,7 +29,11 @@
+ 
+ constexpr uint32_t kRate = 16000;
+ constexpr uint32_t kRing = 4096;                        // 256 ms of samples
++#if REHBER_BOARD_V14
++constexpr uint16_t kIdle = 0;                           // the ring holds signed samples here
++#else
+ constexpr uint16_t kIdle = 1u << (board::AUDIO_BITS - 1);
++#endif
+ constexpr size_t kMaxClip = 96 * 1024;
+ 
+ uint16_t ring_[kRing];
+@@ -58,6 +65,47 @@
+   uint32_t gen;
+ };
+ 
++#if REHBER_BOARD_V14
++i2s_chan_handle_t tx_ = nullptr;
++volatile bool clocks_ = false;
++
++// The ring -> I2S1 (MAX98357A, both slots the same). DMA holds at most 32 ms and sends zeros when it runs dry.
++void feeder(void*) {
++  int16_t out[2 * 64];
++  for (;;) {
++    if (flush_) {
++      tail_ = head_;
++      flush_ = false;
++    }
++    size_t n = 0;
++    while (clocks_ && n < 64 && tail_ != head_) {
++      out[2 * n] = out[2 * n + 1] = int16_t(ring_[tail_]);
++      tail_ = (tail_ + 1u) % kRing;
++      ++n;
++    }
++    size_t sent = 0;
++    if (n) i2s_channel_write(tx_, out, n * 4, &sent, pdMS_TO_TICKS(50));
++    else vTaskDelay(1);
++  }
++}
++
++bool openI2s() {
++  i2s_chan_config_t cc = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_MASTER);   // I2S0 is the PDM microphone's
++  cc.dma_desc_num = 4;
++  cc.dma_frame_num = 128;
++  cc.auto_clear_after_cb = true;
++  if (i2s_new_channel(&cc, &tx_, nullptr) != ESP_OK) return false;
++  i2s_std_config_t sc{};
++  sc.clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(kRate);
++  sc.slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
++  sc.gpio_cfg.mclk = I2S_GPIO_UNUSED;
++  sc.gpio_cfg.bclk = gpio_num_t(board::I2S_BCLK);
++  sc.gpio_cfg.ws = gpio_num_t(board::I2S_LRCK);
++  sc.gpio_cfg.dout = gpio_num_t(board::I2S_DOUT);
++  sc.gpio_cfg.din = I2S_GPIO_UNUSED;
++  return i2s_channel_init_std_mode(tx_, &sc) == ESP_OK;
++}
++#else
+ void onTick() {
+   if (flush_) {
+     tail_ = head_;
+@@ -73,10 +121,15 @@
+   ledc_set_duty(kLedcMode, ledc_channel_t(channel_ % 8u), d);
+   ledc_update_duty(kLedcMode, ledc_channel_t(channel_ % 8u));
+ }
++#endif
+ 
+ // Blocks while the ring is full; false when the request was stopped.
+ bool push(int16_t s, uint32_t gen) {
++#if REHBER_BOARD_V14
++  const uint16_t d = uint16_t(int16_t(int32_t(s) * int32_t(gainQ8_) / 256));
++#else
+   const uint16_t d = board::audioDuty(s, gainQ8_);
++#endif
+   for (;;) {
+     if (gen != gen_) return false;
+     const uint32_t next = (head_ + 1u) % kRing;
+@@ -232,7 +285,20 @@
+ 
+ #if REHBER_BOARD_V13
+ board::AmpPower amp_;   // audio task only
+-void ampStep(bool sounding) { digitalWrite(board::AMP_ON, amp_.on(sounding, millis()) ? HIGH : LOW); }
++void ampStep(bool sounding) {
++  const bool on = amp_.on(sounding, millis());
++#if REHBER_BOARD_V14   // clocks before the amplifier, the amplifier off before the clocks stop
++  if (on && !clocks_) clocks_ = i2s_channel_enable(tx_) == ESP_OK;
++#endif
++  digitalWrite(board::AMP_ON, on ? HIGH : LOW);
++#if REHBER_BOARD_V14
++  if (!on && clocks_) {
++    clocks_ = false;
++    vTaskDelay(pdMS_TO_TICKS(60));   // the feeder's last write has ended
++    i2s_channel_disable(tx_);
++  }
++#endif
++}
+ // Feeds the amplifier and waits until it can be heard: the first syllable must not be lost.
+ void ampWake() {
+   do {
+@@ -296,19 +362,28 @@
+   pinMode(board::AMP_ON, OUTPUT);
+   digitalWrite(board::AMP_ON, LOW);
+ #endif
++#if REHBER_BOARD_V14
++  (void)pin;
++  if (!openI2s()) return false;
++#else
+   // 80 MHz / 2^10 = 78.125 kHz: the carrier the RC filter removes (EspCamBoard.h).
+   if (!ledcAttachChannel(pin, 80000000u >> board::AUDIO_BITS, board::AUDIO_BITS, ledcChannel)) return false;
+   ledcWriteChannel(ledcChannel, kIdle);
++#endif
+   fsOk_ = LittleFS.begin(false);
+   answerLock_ = xSemaphoreCreateMutex();
+   q_ = xQueueCreate(12, sizeof(Req));
+   if (!answerLock_ || !q_) return false;
+   if (xTaskCreatePinnedToCore(task, "poc_audio", 6144, nullptr, 2, nullptr, 1) != pdPASS) return false;
++#if REHBER_BOARD_V14
++  return xTaskCreatePinnedToCore(feeder, "poc_i2s", 3072, nullptr, 3, nullptr, 1) == pdPASS;
++#else
+   timer_ = timerBegin(16000000u);             // 16 MHz tick, alarm every 1000 ticks = 16 kHz
+   if (!timer_) return false;
+   timerAttachInterrupt(timer_, &onTick);
+   timerAlarm(timer_, 1000, true, 0);
+   return true;
++#endif
+ }
+ 
+ void prompt(Prompt p) { enqueue(Req{Kind::Prompt, uint8_t(p), false, {}, gen_}); }
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/PocBoard.h v14-deneme/firmware/esp32/RehberPoc/PocBoard.h
+--- v14-ozgun/firmware/esp32/RehberPoc/PocBoard.h	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/PocBoard.h	2026-12-25 01:10:10.657734372 +0300
+@@ -3,7 +3,10 @@
+ #include "Config.h"
+ #include "../../poc/EspCamBoard.h"
+ #include "../../poc/XiaoS3Board.h"
+-#if REHBER_BOARD_V13
++#include "../../poc/AnaKart14.h"
++#if REHBER_BOARD_V14
++namespace poc_board = rehber::poc::anakart14;
++#elif REHBER_BOARD_V13
+ namespace poc_board = rehber::poc::xiaos3;
+ #else
+ namespace poc_board = rehber::poc::espcam;
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/PocBus.cpp v14-deneme/firmware/esp32/RehberPoc/PocBus.cpp
+--- v14-ozgun/firmware/esp32/RehberPoc/PocBus.cpp	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/PocBus.cpp	2026-12-25 01:12:27.360495788 +0300
+@@ -94,6 +94,38 @@
+   return true;
+ }
+ 
++// ---------------- LSM6DS3TR-C ----------------
++bool Lsm6ds3trc::begin() {
++  ok_ = false;
++  for (const uint8_t a : {uint8_t(0x6A), uint8_t(0x6B)}) {   // SA0 low / high
++    addr_ = a;
++    if (readReg8(addr_, 0x0F, &who_, 1) && who_ == 0x6A) break;
++    who_ = 0;
++  }
++  if (who_ != 0x6A || !writeReg8(addr_, 0x12, 0x01)) return false;   // CTRL3_C SW_RESET
++  delay(10);
++  ok_ = writeReg8(addr_, 0x12, 0x44) &&   // BDU | IF_INC
++        writeReg8(addr_, 0x10, 0x4C) &&   // CTRL1_XL: 104 Hz, +/-8 g
++        writeReg8(addr_, 0x11, 0x44);     // CTRL2_G: 104 Hz, +/-500 dps
++  delay(35);                              // turn-on time
++  return ok_;
++}
++
++bool Lsm6ds3trc::read(ImuReading& out) {
++  uint8_t b[12];   // OUTX_L_G 0x22 .. OUTZ_H_XL 0x2D, little endian
++  if (!readReg8(addr_, 0x22, b, sizeof b)) return false;
++  auto v = [&](int i) { return int16_t((uint16_t(b[i + 1]) << 8) | b[i]); };
++  out.gxDps = v(0) * 0.0175f;
++  out.gyDps = v(2) * 0.0175f;
++  out.gzDps = v(4) * 0.0175f;
++  out.gyroDps = sqrtf(out.gxDps * out.gxDps + out.gyDps * out.gyDps + out.gzDps * out.gzDps);
++  out.axMg = int16_t(int32_t(v(6)) * 244 / 1000);
++  out.ayMg = int16_t(int32_t(v(8)) * 244 / 1000);
++  out.azMg = int16_t(int32_t(v(10)) * 244 / 1000);
++  out.tempC = NAN;   // offset +/-15 degC: no use as a temperature
++  return true;
++}
++
+ // ---------------- MAX30102 ----------------
+ bool Max30102Bus::write(uint8_t reg, const uint8_t* data, size_t n) {
+   Wire.beginTransmission(kAddr);
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/PocBus.h v14-deneme/firmware/esp32/RehberPoc/PocBus.h
+--- v14-ozgun/firmware/esp32/RehberPoc/PocBus.h	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/PocBus.h	2026-12-25 01:12:27.360495788 +0300
+@@ -48,6 +48,20 @@
+   uint8_t who_ = 0;
+ };
+ 
++// LSM6DS3TR-C (ST DocID030071 rev 3): +/-8 g (0.244 mg/LSB), +/-500 dps (17.5 mdps/LSB), 104 Hz inside, read at 50 Hz.
++// The runtime wants +Y towards the hand and +Z out of the watch face: turn the axes here if the part sits otherwise.
++class Lsm6ds3trc {
++ public:
++  bool begin();
++  bool read(ImuReading& out);
++  bool ok() const { return ok_; }
++  uint8_t whoAmI() const { return who_; }
++
++ private:
++  bool ok_ = false;
++  uint8_t who_ = 0, addr_ = 0x6A;
++};
++
+ // MAX30102 register access for firmware/health/Max30102Wear.h (same interface as Max30101.h). Loop task only, like
+ // every other device on this bus.
+ class Max30102Bus final : public rehber::health::Max30101Bus {
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/PocCamera.cpp v14-deneme/firmware/esp32/RehberPoc/PocCamera.cpp
+--- v14-ozgun/firmware/esp32/RehberPoc/PocCamera.cpp	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/PocCamera.cpp	2026-12-25 01:12:27.360495788 +0300
+@@ -111,6 +111,13 @@
+   c.pin_vsync = poc_board::CAM_VSYNC;
+   c.pin_href = poc_board::CAM_HREF;
+   c.pin_pclk = poc_board::CAM_PCLK;
++#if REHBER_BOARD_V14
++  // OV5640 DS 2.03 section 2.7: PWDN low >= 5 ms after the rails, RESETB >= 1 ms later, SCCB >= 20 ms after that.
++  if (digitalRead(poc_board::CAM_PWR) == LOW) {
++    digitalWrite(poc_board::CAM_PWR, HIGH);
++    vTaskDelay(pdMS_TO_TICKS(30));
++  }
++#endif
+ #else
+   // AI-Thinker ESP32-CAM (the pins EspCamBoard.h reserves). XCLK on LEDC channel 7 / timer 3,
+   // away from the servo, ERM and audio channels 0..2 (timers 0..2).
+@@ -731,6 +738,9 @@
+   // OV2640 PWDN (AI-Thinker GPIO32) high: sensor power-down. esp_camera_init() drives it low again before the probe.
+   pinMode(32, OUTPUT);
+   digitalWrite(32, HIGH);
++#elif REHBER_BOARD_V14
++  for (const uint8_t p : poc_board::CAMERA_PINS) pinMode(p, INPUT);   // nothing drives the sensor without its supply
++  digitalWrite(poc_board::CAM_PWR, LOW);
+ #endif
+   xSemaphoreGive(camMtx_);
+   return true;
+diff -ruN v14-ozgun/firmware/esp32/RehberPoc/RehberPoc.ino v14-deneme/firmware/esp32/RehberPoc/RehberPoc.ino
+--- v14-ozgun/firmware/esp32/RehberPoc/RehberPoc.ino	2026-12-25 01:09:52.033903118 +0300
++++ v14-deneme/firmware/esp32/RehberPoc/RehberPoc.ino	2026-12-25 01:21:27.490867600 +0300
+@@ -68,7 +68,11 @@
+ constexpr uint16_t GPS_ACC_M = 25;     // no fresh usable GGA (HDOP): the old fixed estimate for a wrist in town
+ 
+ poc_hw::Ads1115 ads;
++#if REHBER_BOARD_V14
++poc_hw::Lsm6ds3trc imu;
++#else
+ poc_hw::Mpu6050 imu;
++#endif
+ Vl53l1x tof;
+ poc_hw::Max30102Bus ppgBus;
+ rehber::health::Max30102Wear wearSensor(ppgBus);   // 4 Hz IR bursts + die temperature every 10 s
+@@ -956,11 +960,23 @@
+ #if REHBER_BOARD_V13
+   pinMode(board::KEY_READ, INPUT_PULLUP);
+   pinMode(board::KEY_STOP, INPUT_PULLUP);
++#if REHBER_BOARD_V14
++  pinMode(board::DOCK, INPUT);     // the divider pulls it down; the chip's own 45 k would halve its voltage
++  analogSetAttenuation(ADC_6db);   // the cell is the only analogue input: +/-10 mV instead of +/-50 mV
++#else
+   pinMode(board::DOCK, INPUT_PULLDOWN);
++#endif
+   pinMode(board::LIGHT, OUTPUT);
+   digitalWrite(board::LIGHT, LOW);
++#if REHBER_BOARD_V14
++  pinMode(board::CAM_PWR, OUTPUT);
++  digitalWrite(board::CAM_PWR, LOW);
++  pinMode(board::CHG_N, INPUT_PULLUP);
++  pinMode(board::IMU_INT, INPUT);
++#else
+   ledcAttachChannel(board::MOTOR, ERM_HZ, ERM_BITS, CH_ERM);
+   ledcWriteChannel(CH_ERM, 0);
++#endif
+ #elif REHBER_POC_VOICE
+   // GPIO12 is the mic's DATA input (MTDI strapping pin, held low by its 10 k); no clock on GPIO13 yet.
+   pinMode(board::voice::MIC_DATA, INPUT);
+@@ -984,7 +1000,11 @@
+   serverOk = agent::serverConfigured(st);
+ 
+   logHeap("boot");
++#if REHBER_BOARD_V14
++  const bool audioOk = poc_audio::begin(board::I2S_DOUT, CH_AUDIO);
++#else
+   const bool audioOk = poc_audio::begin(board::AUDIO, CH_AUDIO);
++#endif
+   const bool busOk = poc_hw::busBegin(board::I2C_SDA, board::I2C_SCL, 400000);
+ #if REHBER_BOARD_V13
+   const bool adsOk = true;   // the chip's own ADC and pins
+diff -ruN v14-ozgun/firmware/poc/AnaKart14.h v14-deneme/firmware/poc/AnaKart14.h
+--- v14-ozgun/firmware/poc/AnaKart14.h	1970-01-01 02:00:00.000000000 +0200
++++ v14-deneme/firmware/poc/AnaKart14.h	2026-12-25 01:21:27.490867600 +0300
+@@ -0,0 +1,33 @@
++#pragma once
++#include <cstdint>
++#include "XiaoS3Board.h"
++// DRAFT, compile check only: one main board (ESP32-S3-WROOM-1-N16R8). Camera, microphone, keys, battery, I2C, dock and
++// light keep the module watch's pins; the PWM voice, the transistor motor and their pins are gone. NOT TRIED ON A BOARD.
++namespace rehber::poc::anakart14 {
++using xiaos3::KEY_READ;using xiaos3::KEY_STOP;using xiaos3::CELL;using xiaos3::I2C_SDA;using xiaos3::I2C_SCL;
++using xiaos3::DOCK;using xiaos3::LIGHT;using xiaos3::MIC_CLK;using xiaos3::MIC_DATA;
++namespace voice{using xiaos3::MIC_CLK;using xiaos3::MIC_DATA;}
++using xiaos3::CAM_XCLK;using xiaos3::CAM_SDA;using xiaos3::CAM_SCL;using xiaos3::CAM_D7;using xiaos3::CAM_D6;
++using xiaos3::CAM_D5;using xiaos3::CAM_D4;using xiaos3::CAM_D3;using xiaos3::CAM_D2;using xiaos3::CAM_D1;
++using xiaos3::CAM_D0;using xiaos3::CAM_VSYNC;using xiaos3::CAM_HREF;using xiaos3::CAM_PCLK;using xiaos3::CAMERA_PINS;
++constexpr uint8_t IMU_INT=3;                        // LSM6DS3TR-C INT1 (low at reset); no code reads it yet
++constexpr uint8_t I2S_BCLK=7,I2S_LRCK=45,I2S_DOUT=43;   // MAX98357A on I2S1 (the PDM microphone needs I2S0)
++constexpr uint8_t AMP_ON=46;                        // SD_MODE: weak pull-down at reset, so the amplifier starts off
++constexpr uint8_t CHG_N=44;                         // charger /CHG, open drain: LOW = charging
++constexpr uint8_t CAM_PWR=21;                       // camera supplies on = HIGH; external pull-down
++constexpr uint8_t USED[]={KEY_READ,KEY_STOP,IMU_INT,CELL,I2C_SDA,I2C_SCL,I2S_BCLK,DOCK,LIGHT,CAM_PWR,I2S_DOUT,CHG_N,I2S_LRCK,AMP_ON};
++// Free on the module once camera, microphone, USB (19/20), octal PSRAM (35..37) and the BOOT pad (0) are taken.
++constexpr bool pinFree(uint8_t p){return (p>=1&&p<=9)||p==21||(p>=43&&p<=46);}
++constexpr bool allFreeAndDistinct(){
++ for(unsigned i=0;i<sizeof USED;++i){if(!pinFree(USED[i]))return false;
++  for(unsigned j=i+1;j<sizeof USED;++j)if(USED[i]==USED[j])return false;
++  for(uint8_t c:CAMERA_PINS)if(USED[i]==c)return false;}
++ return true;}
++static_assert(allFreeAndDistinct(),"main board pin map collides");
++static_assert(sizeof USED==14,"every free pin is spoken for");
++static_assert(xiaos3::wakes(KEY_READ)&&xiaos3::wakes(KEY_STOP)&&xiaos3::wakes(DOCK)&&xiaos3::wakes(IMU_INT)&&xiaos3::onAdc1(CELL),"wake pins and ADC1");
++// 220k/100k, not the module watch's 100k/100k: an ADC pad must stay <= 1.4 V (or > 2.0 V) for the first 5 ms after
++// CHIP_PU (ESP Hardware Design Guidelines, ESP32-S3, 1.3.11); 4.35 V -> 1.36 V. Read with 6 dB attenuation (0..1.6 V).
++constexpr uint16_t cellMilliVolts(uint32_t padMv){return uint16_t(padMv*16u/5u);}
++using xiaos3::AmpPower;using xiaos3::AMP_WAKE_MS;using xiaos3::AMP_HOLD_MS;
++}

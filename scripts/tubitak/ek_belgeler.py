@@ -16,6 +16,7 @@ Kullanım:
 """
 import csv
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -76,9 +77,11 @@ def separator(n, title, note=''):
 
 def ek3():
     out = [separator(3, 'Hesaplamalı deneylerin tohum bazında ham sonuçları',
-                     'Görüntüler sentetiktir; OCR gerçek açık kaynak motorla çalıştırılmıştır; bulut modelinin hataları '
+                     'Görüntüler sentetiktir; OCR gerçek açık kaynak motorla çalıştırılmıştır; görsel dil modelinin hataları '
                      'benzetilmiştir. Tohum 1, 3, 4, 5 geliştirmede kullanılmış; raporlanan sonuçlar 6–8 ve 12–13 '
-                     'tohumlarından, yeniden üretim 21 ve 22 tohumlarındandır.')]
+                     'tohumlarından, yeniden üretim 21 ve 22 tohumlarındandır. Asıl ölçümden sonra eklenen iki kural '
+                     'kendi görülmemiş tohumlarında ölçülmüş ve en sonda ayrı verilmiştir: ikinci OCR okuması 43, 45, '
+                     '47, 48, 49 ve 50; "yaklaş" kuralı 44. Kod bu tohumlar arasında değişmiştir.')]
     out.append('**Çift okuyucu, tohum bazında**\n')
     out.append('| Tohum | Görüntü | Yanlış okuma | Sese ulaşan | Doğru okuma | Söylenen doğru | OCR süresi (s) |')
     out.append('| :-: | :-: | :-: | :-: | :-: | :-: | :-: |')
@@ -121,7 +124,19 @@ def ek3():
             part = txt.split('## Duyarlılık analizi (çift okuyucu)')[1].split('\n## ')[0]
             out.append('**En kötü durum duyarlılık analizi (tam tablo)**\n')
             out.append(part.strip())
+        for title in ('Modelsiz yolda ikinci OCR okuması', 'Kelime kutusu yokken'):
+            for part in txt.split('\n## ')[1:]:
+                if part.startswith(title):
+                    head, body = part.split('\n', 1)
+                    out.append(f'\n**{head.strip()}**\n')
+                    out.append(body.strip())
     return '\n'.join(out) + '\n'
+
+
+# 26 sütun A4'e sığmaz: ekte sonucu gösteren sütunlar basılır, tamamı CSV'de kalır.
+EK4_SUTUNLAR = {'deney_a_okumalar': ('foto_id', 'deger_turu', 'altin_deger', 'isik_hedef_lx', 'aci_derece', 'yol',
+                                     'okunan_deger', 'seslendirildi_mi', 'dogru_mu', 'dogrulama_durumu')}
+EK4_SATIR = 200
 
 
 def ek4():
@@ -135,17 +150,43 @@ def ek4():
             continue
         found = True
         out.append(f'**{f.stem}** ({len(rows) - 1} satır)\n')
+        keep = [rows[0].index(c) for c in EK4_SUTUNLAR.get(f.stem, rows[0]) if c in rows[0]]
+        if len(keep) < len(rows[0]):
+            out.append(f'{len(rows[0])} sütunun sonucu gösteren {len(keep)} tanesi basıldı; tam tablo ham veri dosyasındadır.\n')
+        rows = [[r[j] if j < len(r) else '' for j in keep] for r in rows]
         head = rows[0]
         out.append('| ' + ' | '.join(head) + ' |')
         out.append('|' + ' --- |' * len(head))
-        for r in rows[1:200]:
+        for r in rows[1:EK4_SATIR + 1]:
             out.append('| ' + ' | '.join(c.replace('|', '/') for c in r) + ' |')
-        if len(rows) > 201:
-            out.append(f'\n(ilk 200 satır gösterildi; toplam {len(rows) - 1})')
+        if len(rows) > EK4_SATIR + 1:
+            out.append(f'\n(ilk {EK4_SATIR} satır gösterildi; toplam {len(rows) - 1})')
         out.append('')
     if not found:
-        out.append('⟦DOLDUR: Deney A, B ve C verileri henüz girilmedi (docs/tubitak-2204a/veri/*.csv).⟧')
+        out.append('Başvuru tarihine kadar Deney A, B ve C ölçümü yapılmadı; bu yüzden ham veri tablosu yoktur.')
     return '\n'.join(out) + '\n'
+
+
+# wear-comfort.json 'assumptions' anahtarları -> ekte basılan Türkçe ad; yeni anahtar kendi adıyla basılır
+VARSAYIM = {
+    'wrist_circumference_mm': 'Bilek çevresi (mm)', 'wrist_depth_to_breadth': 'Bilek derinlik/genişlik oranı',
+    'wrist_depth_to_breadth_sensitivity': 'Duyarlılık için taranan derinlik/genişlik sınırları',
+    'tissue_winkler_kPa_per_mm': 'Doku sertliği, Winkler modeli (kPa/mm)', 'strap_tension_N': 'Kayış gerginliği (N)',
+    'walking_lateral_accel_m_s2': 'Yürürken yanal ivme (m/s²)', 'skin_strap_friction': 'Cilt–kayış sürtünme katsayısı',
+    'strap_center_proximal_to_wrist_crease_mm': 'Kayış ortasının bilek çizgisine uzaklığı (mm)',
+    'finger_width_clearance_mm': 'Bir parmak eni boşluk (mm)', 'finger_rule_note': 'Parmak eni kuralı',
+    'pressure_limits_kPa': 'Basınç sınırları (kPa)', 'height_definition': 'Yükseklik tanımı', 'gap_definition': 'Boşluk tanımı',
+    'F_P5': 'kadın %5', 'F_P50': 'kadın %50', 'M_P50': 'erkek %50', 'M_P95': 'erkek %95', 'source': 'kaynak',
+    'siki': 'sıkı', 'gunluk_hedef_ortalama': 'günlük hedef, ortalama', 'kilcal_kapanma_tepe': 'kılcal kapanma, tepe',
+}
+
+
+def deger(v):
+    if isinstance(v, dict):
+        return '; '.join(f'{VARSAYIM.get(k, k)}: {deger(x)}' for k, x in v.items())
+    if isinstance(v, list):
+        return ' ve '.join(deger(x) for x in v)
+    return str(v).replace('.', ',') if isinstance(v, float) else str(v)
 
 
 def ek5():
@@ -155,7 +196,7 @@ def ek5():
     if a:
         out.append('**Varsayımlar**\n')
         for k, v in list(a.items())[:20]:
-            out.append(f'- {k}: {json.dumps(v, ensure_ascii=False)[:300]}')
+            out.append(f'- {VARSAYIM.get(k, k)}: {deger(v)}')
         out.append('')
     out.append('**Bedenle eşleşmiş tepe basınç ve herkese tek beden (M) karşılaştırması (rahat kayış)**\n')
     out.append('| Bilek çevresi (mm) | Derinlik/genişlik | Sırt yarıçapı (mm) | Seçilen beden | Tepe (kPa) | Ortalama (kPa) | Sıkı kayış tepe (kPa) | Tek beden M tepe (kPa) |')
@@ -167,14 +208,25 @@ def ek5():
     return '\n'.join(out) + '\n'
 
 
+def blank_fields(text):
+    """Formun doldurulacak yeri ekte boş alan gibi görünür: ⟦DOLDUR: tarih⟧ -> [……… (tarih)]; koşullu cümle yalnız köşeli parantez alır."""
+    def field(m):
+        todo, note = m[1] or not m[2], m[2].strip()
+        return f'[……… ({note})]' if todo and note else '[………]' if todo else f'[{note}]'
+    return re.sub(r'⟦(DOLDUR)?:?([^⟧]*)⟧', field, text)
+
+
 def ek6():
     out = [separator(6, 'Görüşme formu, gönüllü katılım ve veli onam formu şablonları',
                      'Şablonlardır; izin alındıktan sonra doldurulur. Alınan izin belgeleri bu ekin sonuna eklenir.')]
     for name in ('GORUSME_FORMU.md', 'GONULLU_KATILIM_FORMU.md', 'VELI_ONAM_FORMU.md'):
         p = DOCS / 'etik' / name
         if p.exists():
-            body = p.read_text(encoding='utf-8')
+            body = re.sub(r'\[([^\]\n]+)\]\([^)\n]+\)', r'\1', p.read_text(encoding='utf-8'))   # bağlantı basılı kâğıtta işe yaramaz
+            body = re.sub(r'\n(?=\*\*[^*\n]+:\*\*)', '\n\n', blank_fields(body))   # "**Yürütenler:**" kendi satırında kalsın
             body = '\n'.join(('## ' + ln[2:]) if ln.startswith('# ') else ln for ln in body.split('\n'))
+            if len(out) > 1:
+                out.append('---\n')   # her form yeni sayfada
             out.append(body)
             out.append('')
     return '\n'.join(out) + '\n'
@@ -184,7 +236,11 @@ def ek7():
     p = DOCS / 'PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md'
     txt = p.read_text(encoding='utf-8')
     part = txt.split('## 2. Karar günlüğü')[1] if '## 2. Karar günlüğü' in txt else txt
-    part = '\n'.join(ln for ln in part.split('\n')[1:])
+    rows = part.split('\n')[1:]
+    empty = [ln for ln in rows if ln.startswith('|') and '⟦' in ln]
+    if empty:
+        print(f'UYARI: günlükte doldurulmamış {len(empty)} satır var; Ek 7\'ye konmadı.')
+    part = '\n'.join(ln for ln in rows if ln not in empty)
     return separator(7, 'Proje günlüğünden seçilmiş tasarım kararları') + part + '\n'
 
 

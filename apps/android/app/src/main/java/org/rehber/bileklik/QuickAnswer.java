@@ -148,14 +148,15 @@ public final class QuickAnswer {
         + " renk. Işık açık mı. Işığı bul. Yazıyı oku. Bu kaç lira. Karekodu oku. Son kullanma"
         + " tarihi ne. Fiyatı ne kadar. Acil kişiler."
         + " Son okunanı özetle. Yavaş tekrar. Sessiz saat. Sessiz mod. Takma rehberi. Tekrar."
-        + " Bilekliğimi bul. Susturmak için Durdur de.";
+        + " Bilekliğimi bul. Bileklik kurulumu. Asistana sor. Asistan ayarları. Susturmak için"
+        + " Durdur de.";
   }
 
   /** Spoken when a question is understood as speech but matches nothing we can answer. */
   public static String unknown(String spoken) {
     String s = spoken == null ? "" : spoken.trim();
     return (s.isEmpty() ? "Anlayamadım." : "Bunu anlayamadım: " + s + ".")
-        + " Neler sorabileceğini duymak için Yardım de.";
+        + " Neler sorabileceğini duymak için Ne yapabilirsin de.";
   }
 
   private QuickAnswer() {}

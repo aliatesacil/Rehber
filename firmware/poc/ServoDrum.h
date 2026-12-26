@@ -13,11 +13,11 @@ struct ServoMap {
  uint32_t settleMs=250;                     // keep pulsing after the move so the servo arrives
 };
 class ServoDrum {
- rehber::mechanics::DrumMotion m_;ServoMap s_;uint32_t lastMoveMs_=0;bool active_=false;
+ rehber::mechanics::DrumMotion m_;ServoMap s_;uint32_t lastMoveUs_=0;bool active_=false;
  public:
  explicit ServoDrum(ServoMap s={}):s_(s){}
  const rehber::mechanics::DrumMotion& motion()const{return m_;}
- bool moveTo(float deg,uint32_t nowUs){if(!m_.moveTo(deg,nowUs))return false;active_=true;lastMoveMs_=nowUs/1000;return true;}
+ bool moveTo(float deg,uint32_t nowUs){if(!m_.moveTo(deg,nowUs))return false;active_=true;lastMoveUs_=nowUs;return true;}
  void stop(uint32_t nowUs){m_.stop(nowUs);}
  uint16_t pulseForDeg(float deg)const{float us=s_.centerUs+s_.sign*deg*s_.usPerDeg;
   if(us<s_.minUs)us=s_.minUs;
@@ -26,8 +26,8 @@ class ServoDrum {
  // Call once per servo frame (20 ms at 50 Hz). Returns the pulse width, or 0 = no pulse (idle).
  uint16_t frame(uint32_t nowUs){
   m_.poll(nowUs);
-  if(m_.moving()){lastMoveMs_=nowUs/1000;active_=true;}
-  else if(active_&&nowUs/1000-lastMoveMs_>=s_.settleMs)active_=false;
+  if(m_.moving()){lastMoveUs_=nowUs;active_=true;}
+  else if(active_&&nowUs-lastMoveUs_>=s_.settleMs*1000u)active_=false;   // in us: right across the counter's overflow
   return active_?pulseForDeg(m_.angleDeg()):0;}
 };
 }

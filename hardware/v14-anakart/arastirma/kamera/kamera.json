@@ -1,0 +1,1878 @@
+{
+ "tarih": "2026-12-25",
+ "konu": "24 uclu 0,5 mm DVP kamera modulu (OV5640 AF / OV3660)",
+ "durum": "Belge okumasi ve hesap. Hicbir modul elde degil, olcum yok.",
+ "bacaklar": [
+  {
+   "uc": 1,
+   "ad": "NC/STROBE",
+   "ag": "-",
+   "yon": "-",
+   "baglanti": "bos birak",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 2,
+   "ad": "AGND",
+   "ag": "GND",
+   "yon": "guc",
+   "baglanti": "GND; AVDD kondansatorunun topragi",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 3,
+   "ad": "SDA (SIOD)",
+   "ag": "CAM_SDA",
+   "yon": "iki yon",
+   "baglanti": "4,7k ile anahtarli 2V8'e",
+   "gpio_xiao_sense": 40
+  },
+  {
+   "uc": 4,
+   "ad": "AVDD",
+   "ag": "CAM_AVDD_2V8",
+   "yon": "guc",
+   "baglanti": "2,8 V; ferrit + 2,2-4,7 uF + 100 nF",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 5,
+   "ad": "SCL (SIOC)",
+   "ag": "CAM_SCL",
+   "yon": "giris",
+   "baglanti": "4,7k ile anahtarli 2V8'e",
+   "gpio_xiao_sense": 39
+  },
+  {
+   "uc": 6,
+   "ad": "RESET (dusukte sifirlar)",
+   "ag": "CAM_RST",
+   "yon": "giris",
+   "baglanti": "10k ile 2V8'e (GPIO baglanacaksa acik kollektor)",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 7,
+   "ad": "VSYNC",
+   "ag": "CAM_VSYNC",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 38
+  },
+  {
+   "uc": 8,
+   "ad": "PWDN (yuksekte uyur)",
+   "ag": "CAM_PWDN",
+   "yon": "giris",
+   "baglanti": "10k ile GND'ye",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 9,
+   "ad": "HREF/HSYNC",
+   "ag": "CAM_HREF",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 47
+  },
+  {
+   "uc": 10,
+   "ad": "DVDD",
+   "ag": "CAM_1V5",
+   "yon": "guc",
+   "baglanti": "dis 1,5 V (en son acilir); 4,7 uF + 100 nF",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 11,
+   "ad": "DOVDD",
+   "ag": "CAM_2V8",
+   "yon": "guc",
+   "baglanti": "2,8 V; 4,7 uF + 100 nF",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 12,
+   "ad": "Y9 (D7)",
+   "ag": "CAM_D7",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 48
+  },
+  {
+   "uc": 13,
+   "ad": "XCLK/MCLK",
+   "ag": "CAM_XCLK",
+   "yon": "giris",
+   "baglanti": "6-27 MHz",
+   "gpio_xiao_sense": 10
+  },
+  {
+   "uc": 14,
+   "ad": "Y8 (D6)",
+   "ag": "CAM_D6",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 11
+  },
+  {
+   "uc": 15,
+   "ad": "DGND",
+   "ag": "GND",
+   "yon": "guc",
+   "baglanti": "GND",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 16,
+   "ad": "Y7 (D5)",
+   "ag": "CAM_D5",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 12
+  },
+  {
+   "uc": 17,
+   "ad": "PCLK",
+   "ag": "CAM_PCLK",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 13
+  },
+  {
+   "uc": 18,
+   "ad": "Y6 (D4)",
+   "ag": "CAM_D4",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 14
+  },
+  {
+   "uc": 19,
+   "ad": "Y2 (D0)",
+   "ag": "CAM_D0",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 15
+  },
+  {
+   "uc": 20,
+   "ad": "Y5 (D3)",
+   "ag": "CAM_D3",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 16
+  },
+  {
+   "uc": 21,
+   "ad": "Y3 (D1)",
+   "ag": "CAM_D1",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 17
+  },
+  {
+   "uc": 22,
+   "ad": "Y4 (D2)",
+   "ag": "CAM_D2",
+   "yon": "cikis",
+   "baglanti": "",
+   "gpio_xiao_sense": 18
+  },
+  {
+   "uc": 23,
+   "ad": "AF ucu ya da NC",
+   "ag": "CAM_P23",
+   "yon": "guc",
+   "baglanti": "secici: A ailesi GND, B ailesi AF_2V8, sabit odak bos",
+   "gpio_xiao_sense": null
+  },
+  {
+   "uc": 24,
+   "ad": "AF ucu ya da NC",
+   "ag": "CAM_P24",
+   "yon": "guc",
+   "baglanti": "secici: A ailesi AF_2V8, B ailesi GND, sabit odak bos",
+   "gpio_xiao_sense": null
+  }
+ ],
+ "bacak_kaynaklari": [
+  "SEEED_EXP10",
+  "SEEED_EXP12",
+  "MJY",
+  "OV8225",
+  "OV3660MOD",
+  "S3EYE_SCH",
+  "WS_CAM10",
+  "WS_CAM11",
+  "WS_ETH",
+  "ST_A02",
+  "ST_A05",
+  "ADA",
+  "DCX",
+  "STK",
+  "CAMT",
+  "WS_BOARD (numara ters)",
+  "AIT (numara ters)"
+ ],
+ "farkli_siralama": "OV5640_AN s.5'teki 24 uclu ornek konnektorun sirasi piyasadaki modullerden tamamen farkli; KOPYALANMAZ",
+ "af": {
+  "A_ailesi": {
+   "uc23": "AF-GND ya da NC",
+   "uc24": "AF +2,8 V",
+   "ornek": [
+    "Seeed 114993115 = MJY5OAF-F3M-V1",
+    "ST HDF5640-AF-V2.0 (23 NC)",
+    "Waveshare OV5640 Camera Board (2017)"
+   ],
+   "kaynak": [
+    "MJY",
+    "SEEED_EXP10",
+    "SEEED_EXP12",
+    "ST_A02",
+    "ST_A05",
+    "WS_BOARD"
+   ]
+  },
+  "B_ailesi": {
+   "uc23": "AF +2,8 V (bazi kartlar 3,3 V veriyor)",
+   "uc24": "AF-GND ya da NC",
+   "ornek": [
+    "DCX-5640-AF 21 mm (Adafruit 5840)",
+    "Supertek ST-OV5640-DVP (24 NC)",
+    "Waveshare ESP32-S3-CAM"
+   ],
+   "kaynak": [
+    "DCX",
+    "ADA",
+    "STK",
+    "WS_CAM10",
+    "WS_CAM11"
+   ]
+  },
+  "sabit_odak": {
+   "uc1": "NC",
+   "uc23": "NC",
+   "uc24": "NC",
+   "kaynak": [
+    "OV8225",
+    "OV3660MOD",
+    "S3EYE_SCH",
+    "CAMT"
+   ]
+  },
+  "devre": "Dort adet 0402 0 ohm yeri, hepsi fabrikadan BOS: 24-AF_2V8 ve 23-GND (A cifti); 23-AF_2V8 ve 24-GND (B cifti). Yalniz bir cift takilir.",
+  "besleme": "Ayri acilip kapanan, akim sinirli 2,8 V; en az 100 mA (surucunun ust siniri); 1-2,2 uF + 100 nF; ST gibi ferrit konabilir",
+  "olcum": "Modul kartta degilken 23-15 ve 24-15 arasi olculur: yaklasik 0 ohm olan AF-GND'dir, digeri AF+ olur. Ikisi de acik cikarsa uretici cizimi olmadan AF takilmaz.",
+  "ters_takilirsa": "AF +2,8 V modulun topragina biner: dogrudan kisa devre (hesap degil, cizimden cikarim)"
+ },
+ "yon": {
+  "temas_yuzu": "Temaslar mercegin TERS yuzunde; sertlestirici (PI) mercek yuzunde",
+  "modul": "Mercege bakarken, kafa yukarida: 1. uc solda, 24. uc sagda. Arkadan bakinca 24 solda, 1 sagda",
+  "kural_alt": "Konnektor agzi kuzeyde, mercek karttan uzaga (temas karta): BATI ucu = kamera 1, DOGU ucu = kamera 24 (alttan temasli konnektor)",
+  "kural_ust": "Agiz kuzeyde, mercek karta (temas yukari): BATI ucu = kamera 24, DOGU ucu = kamera 1 (ustten temasli konnektor)",
+  "numara": {
+   "1. ped batida + temas alt": "n = n",
+   "1. ped doguda + temas alt": "n = 25-n",
+   "1. ped batida + temas ust": "n = 25-n",
+   "1. ped doguda + temas ust": "n = n"
+  },
+  "mercek_nereye_bakar": {
+   "alt temasli (temas karta bakar, mercek yuzu ustte)": {
+    "duz": "yukari",
+    "90 yukari": "iceri (karta dogru yatay)",
+    "90 asagi": "disari (kart kenarindan ileri)",
+    "180 yukari (kafa kartin ustunde)": "asagi (karta dogru, KULLANILMAZ)",
+    "180 asagi (kafa kartin altinda)": "asagi (karttan uzaga)"
+   },
+   "ust temasli (temas yukari, mercek yuzu altta)": {
+    "duz": "asagi",
+    "90 yukari": "disari (kart kenarindan ileri)",
+    "90 asagi": "iceri (karta dogru yatay)",
+    "180 yukari (kafa kartin ustunde)": "yukari (karttan uzaga)",
+    "180 asagi (kafa kartin altinda)": "yukari (karta dogru, KULLANILMAZ)"
+   }
+  },
+  "kaynak": [
+   "MJY",
+   "DCX",
+   "OV8225",
+   "OV3660MOD",
+   "STK",
+   "S3EYE_PCB",
+   "AFC01",
+   "AFC05",
+   "FH34"
+  ]
+ },
+ "konnektorler": [
+  {
+   "lcsc": "C262276",
+   "parca": "JUSHUO AFC01-S24FCC-00",
+   "temas": "alt",
+   "yukseklik_mm": 2.0,
+   "kilit": "one acilan kapak",
+   "uretici_1_uc_agiz_kuzeyde": "dogu",
+   "easyeda_1_ped_agiz_kuzeyde": "bati",
+   "akim": "0,5 A (LCSC)",
+   "stok_25_12_2026": 3832,
+   "fiyat_usd_1_49": 0.0938,
+   "not_": "Seeed Exp Board'un parcasi. EasyEDA numarasi URETICI CIZIMINE TERS",
+   "kaynak": [
+    "AFC01",
+    "EASYEDA",
+    "JLCMIRROR"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = n"
+  },
+  {
+   "lcsc": "C262669",
+   "parca": "JUSHUO AFC01-S24FCA-00",
+   "temas": "alt",
+   "yukseklik_mm": 2.0,
+   "kilit": "one acilan kapak",
+   "uretici_1_uc_agiz_kuzeyde": "dogu",
+   "easyeda_1_ped_agiz_kuzeyde": "dogu",
+   "akim": "0,5 A (LCSC)",
+   "stok_25_12_2026": 71848,
+   "fiyat_usd_1_49": 0.121,
+   "not_": "C262276 ile ayni govde, numara ters",
+   "kaynak": [
+    "AFC01",
+    "EASYEDA",
+    "JLCMIRROR"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = 25-n"
+  },
+  {
+   "lcsc": "C561390",
+   "parca": "JUSHUO AFC05-S24FIA-00",
+   "temas": "alt",
+   "yukseklik_mm": 1.0,
+   "kilit": "one acilan kapak (acikken +0,97 mm)",
+   "uretici_1_uc_agiz_kuzeyde": "dogu",
+   "easyeda_1_ped_agiz_kuzeyde": "dogu",
+   "akim": "0,4 A",
+   "stok_25_12_2026": 3362,
+   "fiyat_usd_1_49": 0.2026,
+   "not_": "govde 13,77 mm; derinlik 3,35+0,56 mm; kablo 2,32 +-0,15 mm girer, temas noktasi uctan 1,24 mm; kabloda en az 3,0 mm temas ve 4,0 mm sertlestirici istiyor (MJY temasi 2,5 +-0,1 mm); disarida kalan sert uc MJY 1,7 mm, DCX 2,2 mm",
+   "kaynak": [
+    "AFC05",
+    "EASYEDA",
+    "JLCMIRROR"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = 25-n"
+  },
+  {
+   "lcsc": "C512913",
+   "parca": "XFCN F0502-B-24-10G-R",
+   "temas": "alt",
+   "yukseklik_mm": 1.0,
+   "kilit": "one acilan kapak",
+   "uretici_1_uc_agiz_kuzeyde": "isaret yok",
+   "easyeda_1_ped_agiz_kuzeyde": "bati",
+   "akim": "0,5 A",
+   "stok_25_12_2026": 4558,
+   "fiyat_usd_1_49": 0.2151,
+   "not_": "AFC05 ile ayni olculer, EasyEDA numarasi ters",
+   "kaynak": [
+    "F0502B",
+    "EASYEDA",
+    "JLCMIRROR"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = n"
+  },
+  {
+   "lcsc": "C11057",
+   "parca": "JUSHUO AFC07-S24FCC-00",
+   "temas": "alt",
+   "yukseklik_mm": 2.0,
+   "kilit": "surgulu",
+   "uretici_1_uc_agiz_kuzeyde": "isaret yok",
+   "easyeda_1_ped_agiz_kuzeyde": "bati",
+   "akim": "0,4 A",
+   "stok_25_12_2026": 10723,
+   "fiyat_usd_1_49": null,
+   "not_": "KiCad'in AFC07-S24FCA-00 ayak izinde 1. ped DOGUDA",
+   "kaynak": [
+    "AFC07",
+    "EASYEDA",
+    "KICAD"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = n"
+  },
+  {
+   "lcsc": "C262643",
+   "parca": "JUSHUO AFC07-S24ECA-00",
+   "temas": "ust",
+   "yukseklik_mm": 2.0,
+   "kilit": "surgulu",
+   "uretici_1_uc_agiz_kuzeyde": "cizimi okunmadi",
+   "easyeda_1_ped_agiz_kuzeyde": "dogu",
+   "akim": "okunmadi",
+   "stok_25_12_2026": 62046,
+   "fiyat_usd_1_49": null,
+   "not_": "ustten temasli",
+   "kaynak": [
+    "EASYEDA"
+   ],
+   "easyeda_numarasiyla_temas_ust": "n = n"
+  },
+  {
+   "lcsc": "C2842527",
+   "parca": "JUSHUO AFC34-S24FIA-00",
+   "temas": "cift",
+   "yukseklik_mm": 1.2,
+   "kilit": "arkaya acilan kapak (acikken 2,3 mm)",
+   "uretici_1_uc_agiz_kuzeyde": "dogu",
+   "easyeda_1_ped_agiz_kuzeyde": "dogu",
+   "akim": "okunmadi",
+   "stok_25_12_2026": null,
+   "fiyat_usd_1_49": null,
+   "not_": "cift temas: ters takilan kablo da temas eder",
+   "kaynak": [
+    "AFC34",
+    "EASYEDA"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = 25-n",
+   "easyeda_numarasiyla_temas_ust": "n = n"
+  },
+  {
+   "lcsc": "C262683",
+   "parca": "JUSHUO AFC24-S24FIA-00",
+   "temas": "cift",
+   "yukseklik_mm": 2.0,
+   "kilit": "arkaya acilan kapak (acikken 3,1 mm)",
+   "uretici_1_uc_agiz_kuzeyde": "dogu",
+   "easyeda_1_ped_agiz_kuzeyde": "dogu",
+   "akim": "0,5 A",
+   "stok_25_12_2026": 45921,
+   "fiyat_usd_1_49": null,
+   "not_": "cift temas",
+   "kaynak": [
+    "AFC24",
+    "EASYEDA"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = 25-n",
+   "easyeda_numarasiyla_temas_ust": "n = n"
+  },
+  {
+   "lcsc": "C324726",
+   "parca": "Hirose FH34SRJ-24S-0.5SH(50)",
+   "temas": "cift",
+   "yukseklik_mm": 1.0,
+   "kilit": "arkaya acilan kapak",
+   "uretici_1_uc_agiz_kuzeyde": "bati",
+   "easyeda_1_ped_agiz_kuzeyde": "bati",
+   "akim": "0,5 A (hepsi yukluyse %70)",
+   "stok_25_12_2026": 35228,
+   "fiyat_usd_1_49": 0.249,
+   "not_": "cift temas; derinlik 3,8 mm",
+   "kaynak": [
+    "FH34",
+    "EASYEDA"
+   ],
+   "easyeda_numarasiyla_temas_alt": "n = n",
+   "easyeda_numarasiyla_temas_ust": "n = 25-n"
+  }
+ ],
+ "semalardaki_konnektorler": [
+  {
+   "kart": "Seeed Exp Board v1.0/v1.2",
+   "parca": "AFC01-S24FCC-00",
+   "temas": "alt"
+  },
+  {
+   "kart": "ST MB1379",
+   "parca": "FPC05024-03200",
+   "temas": "okunmadi"
+  },
+  {
+   "kart": "Waveshare ESP32-S3-CAM V1",
+   "parca": "0.5-24pin arkaya acilan kapak 2.0H",
+   "temas": "yazmiyor"
+  },
+  {
+   "kart": "ESP32-S3-EYE",
+   "parca": "FPC_24P_CAM (genel ad)",
+   "temas": "PCB cizimine gore mercek ustte, temas kartta"
+  }
+ ],
+ "cift_temas_tehlikesi": {
+  "25-n eslesmesi": {
+   "10 DVDD 1,5 V": "15 DGND",
+   "4 AVDD 2,8 V": "21 Y3",
+   "11 DOVDD 2,8 V": "14 Y8",
+   "2 AGND": "23"
+  },
+  "sonuc": "Tek yuzu temasli konnektorde ters kablo temas etmez; cift temaslida guc topraga gider"
+ },
+ "gerilim": {
+  "ov5640": {
+   "AVDD_V": [
+    2.6,
+    2.8,
+    3.0
+   ],
+   "DVDD_V": [
+    1.425,
+    1.5,
+    1.575
+   ],
+   "DOVDD_V": [
+    1.71,
+    1.8,
+    3.0
+   ],
+   "mutlak_en_cok_V": {
+    "AVDD": 4.5,
+    "DVDD": 3.0,
+    "DOVDD": 4.5,
+    "IO": "DOVDD+1"
+   },
+   "SCCB_VIH_en_cok_V": 3.0,
+   "kaynak": [
+    "OV5640_203 Tablo 8-3",
+    "OV5640_21 Tablo 8-3",
+    "OV5640_AN"
+   ]
+  },
+  "ov3660": {
+   "AVDD_V": [
+    2.6,
+    2.8,
+    3.0
+   ],
+   "DVDD_V": [
+    1.425,
+    1.5,
+    1.575
+   ],
+   "DOVDD_V": [
+    1.71,
+    1.8,
+    3.0
+   ],
+   "kaynak": [
+    "OV3660_DS Tablo 8-3"
+   ]
+  },
+  "kartlar": [
+   {
+    "kart": "Seeed Exp Board v1.0",
+    "AVDD": 2.8,
+    "DOVDD": 2.8,
+    "DVDD": 1.3,
+    "AF": "24 <- 2,8 V (D6 diyotu), 23 GND"
+   },
+   {
+    "kart": "Seeed Exp Board v1.2",
+    "AVDD": 2.8,
+    "DOVDD": 2.8,
+    "DVDD": 1.5,
+    "AF": "ayni"
+   },
+   {
+    "kart": "ESP32-S3-EYE MB V2.2",
+    "AVDD": 2.8,
+    "DOVDD": 2.8,
+    "DVDD": 1.5,
+    "AF": "yok"
+   },
+   {
+    "kart": "Waveshare ESP32-S3-CAM V1 / Rev1.1",
+    "AVDD": 2.8,
+    "DOVDD": 2.8,
+    "DVDD": 1.5,
+    "AF": "23 <- 3,3 V; 24 GND / Rev1.1'de acik"
+   },
+   {
+    "kart": "Waveshare ESP32-S3-ETH",
+    "AVDD": 2.8,
+    "DOVDD": 2.8,
+    "DVDD": 1.5,
+    "AF": "23, 24 bagli degil"
+   },
+   {
+    "kart": "ST MB1379",
+    "AVDD": 2.8,
+    "DOVDD": "1,8 / 2,8",
+    "DVDD": "1,5 dis ya da ic",
+    "AF": "24 <- 2,8 V ferritli, 23 acik"
+   },
+   {
+    "kart": "Waveshare OV5640 Camera Board",
+    "AVDD": 2.8,
+    "DOVDD": "3,3 (veri sayfasi disi)",
+    "DVDD": 1.5,
+    "AF": "24 <- 2,8 V, 23 GND"
+   },
+   {
+    "kart": "Adafruit OVxxxx rev B",
+    "AVDD": 2.8,
+    "DOVDD": "3,3 (veri sayfasi disi)",
+    "DVDD": 1.5,
+    "AF": "23 <- 3,3 V (kopru), 24 acik"
+   },
+   {
+    "kart": "AI-Thinker ESP32-CAM V1.6",
+    "AVDD": 2.8,
+    "DOVDD": "3,3 (veri sayfasi disi)",
+    "DVDD": "1,2 (veri sayfasi disi)",
+    "AF": "yok"
+   }
+  ],
+  "oneri": {
+   "AVDD": "2,8 V, >=40 mA, ferrit",
+   "DOVDD": "2,8 V, >=12 mA (dis 1,5 V varken; ic regulatorle 140 mA)",
+   "DVDD": "dis 1,5 V, >=125 mA",
+   "AF": "2,8 V, >=100 mA, ayri anahtar",
+   "neden_1V8_degil": "ESP32-S3 VIH en az 0,75 x 3,3 = 2,475 V; OV5640 1,8 V'ta en az 1,62 V verir"
+  },
+  "acilis": [
+   "DOVDD",
+   "AVDD",
+   "DVDD (dis 1,5 V, en son)",
+   ">=5 ms sonra PWDN dusuk",
+   ">=1 ms sonra RESET yuksek",
+   ">=20 ms sonra SCCB",
+   "XCLK SCCB'den >=1 ms once (OV3660 >=2 ms), 6-27 MHz",
+   "her yukselis <5 ms"
+  ],
+  "kapanis": [
+   "XCLK dusuk",
+   "DVDD",
+   "AVDD",
+   "DOVDD",
+   "PWDN/RESET dusuk"
+  ],
+  "kapaliyken": "IO siniri DOVDD+1 V: kameranin gucu kesikken ESP32 bacaklari dusuk ya da yuksek empedans olmali, SDA/SCL direncleri anahtarli 2V8'e baglanmali (cikarim)",
+  "akim_mA": {
+   "OV5640 5MP15 JPG, dis 1,5 V (tipik/en cok)": {
+    "AVDD": [
+     30,
+     40
+    ],
+    "DVDD": [
+     98,
+     125
+    ],
+    "DOVDD": [
+     9,
+     12
+    ]
+   },
+   "OV5640 5MP15 JPG, ic regulator": {
+    "AVDD": [
+     30,
+     40
+    ],
+    "DOVDD": [
+     110,
+     140
+    ]
+   },
+   "OV5640 VGA30, ic regulator": {
+    "AVDD": [
+     30,
+     40
+    ],
+    "DOVDD": [
+     58,
+     72
+    ]
+   },
+   "OV5640 bekleme": "20 uA tipik, 50 uA en cok (dis 1,5 V'ta daha yuksek; guc kesilir)",
+   "OV3660 dis 1,5 V, 2,8 V IO (tipik)": {
+    "AVDD": 28,
+    "DVDD": 64,
+    "DOVDD": 6
+   },
+   "OV3660 bekleme": "20-40 uA",
+   "AF motoru": "en cok 100 mA (surucu siniri); gercek akim okunmadi"
+  },
+  "guc_mW": {
+   "OV5640 ic regulator": 392,
+   "OV5640 dis 1,5 V": 256,
+   "OV3660 dis 1,5 V": 191,
+   "not": "tipik akimlardan hesap"
+  }
+ },
+ "mekanik": [
+  {
+   "modul": "MJY5OAF-F3M-V1 (Seeed 114993115) AF",
+   "bas_mm": "8,5 x 8,5 +-0,2",
+   "yukseklik_mm": "5,5 +-0,2 (0,5 sunger dahil); sungersiz govde 5,0, makroda 5,2",
+   "boy_mm": "70,5 +-0,2",
+   "kablo_eni_mm": "6 +-0,1",
+   "kablo_kalinlik_mm": "0,12 +-0,03",
+   "uc_mm": "12,5 en, 4 sertlestirici, 2,5 temas, 0,3 kalin",
+   "kaynak": "MJY"
+  },
+  {
+   "modul": "DCX-5640-AF 21 mm AF",
+   "bas_mm": "8,5 x 8,5 +-0,2 (arka 8,7, celik arka GND'ye bagli)",
+   "yukseklik_mm": "5,1 +-0,2, makroda 5,25",
+   "boy_mm": "21 +-0,2",
+   "kablo_eni_mm": "okunmadi",
+   "kablo_kalinlik_mm": "okunmadi",
+   "uc_mm": "12,5 en, 4,5 sertlestirici, 0,3 kalin",
+   "kaynak": "DCX"
+  },
+  {
+   "modul": "Supertek ST-OV5640-DVP AF",
+   "bas_mm": "8,5 x 8,5",
+   "yukseklik_mm": "okunamadi",
+   "boy_mm": "50",
+   "kablo_eni_mm": "7",
+   "kablo_kalinlik_mm": "0,15",
+   "uc_mm": "12,5 en, 5 sertlestirici",
+   "kaynak": "STK"
+  },
+  {
+   "modul": "OV5640-8225N-120 sabit odak",
+   "bas_mm": "8,5 x 8,5",
+   "yukseklik_mm": "4,29 / 3,99",
+   "boy_mm": "21,25",
+   "kablo_eni_mm": "6,5",
+   "uc_mm": "12,5 en, 4,0 sertlestirici, 3,0 temas",
+   "kaynak": "OV8225"
+  },
+  {
+   "modul": "OV3660 (Seeed) sabit odak",
+   "bas_mm": "8,0 x 8,0, mercek capi 6,2",
+   "yukseklik_mm": "5,30 / 5,00",
+   "boy_mm": "21,20",
+   "kablo_eni_mm": "6,50",
+   "uc_mm": "12,5 en, 4,0 sertlestirici, 3,0 temas, 0,30 kalin",
+   "kaynak": "OV3660MOD"
+  },
+  {
+   "modul": "CamThink OV5640 sabit odak",
+   "bas_mm": "8,5 x 8,5 +-0,1",
+   "yukseklik_mm": "6,6 +-0,2",
+   "boy_mm": "38,5 +-0,2",
+   "kablo_eni_mm": "7,0",
+   "kaynak": "CAMT"
+  }
+ ],
+ "bukme": {
+  "uretici_degeri": "Hicbir modul belgesinde bukme yaricapi yok",
+  "kural": "Genel FPC kurali: bir kez bukmede kalinligin 10 kati; 0,12-0,15 mm kablo icin 1,2-1,8 mm",
+  "kullan": "ic yaricap >=1,5 mm (yer varsa 2 mm), sertlestiriciden >=0,5 mm uzakta, tek sefer",
+  "duz_boyun_mm": {
+   "DCX 21 mm": 8.0,
+   "8225N": 8.75,
+   "OV3660": 9.2,
+   "Supertek 50 mm": 36.5,
+   "MJY 70,5 mm": 58
+  },
+  "gereken_mm": {
+   "90 derece R1,5": 2.5,
+   "180 derece R1,5": 4.9
+  },
+  "olmaz": "Kablo kendi duzleminde yana bukulemez; egik katlama ve burma icin uretici izni okunmadi",
+  "kaynak": "https://jlcpcb.com/capabilities/flex-pcb-capabilities , https://jlcpcb.com/blog/flex-pcb-bend-radius"
+ },
+ "optik": {
+  "formuller": {
+   "gorus": "2*atan(en/(2f))",
+   "buyutme": "m = f/(d-f)",
+   "piksel_mm": "m/p",
+   "bulaniklik": "c = (f/N)*|v_s-v_d|/v_d ; v = f*d/(d-f)",
+   "mercek_yolu": "f^2/(d-f)",
+   "hiperfokal": "H = f^2/(N*c)+f",
+   "p_mm": 0.0014
+  },
+  "hesap": {
+   "A_MJY5OAF_AF": {
+    "f": 3.29,
+    "N": 2.8,
+    "w": 2592,
+    "h": 1944,
+    "af": true,
+    "fov_d": 69.16178442474342,
+    "fov_h": 57.752536383037096,
+    "fov_v": 44.941640003543526,
+    "kirinim_um": 3.7576,
+    "kirinim_px": 2.684,
+    "hiper_mm_2px": 1383.915,
+    "yakin_sinir_mm_2px": 691.9575,
+    "pxmm_100": 24.299451969806643,
+    "pxmm_150": 16.017994683389,
+    "pxmm_200": 11.946520258248182,
+    "pxmm_300": 7.920191432712076,
+    "pxmm_5000": 0.4703094636270666,
+    "pxmm_10000": 0.23507734044500642,
+    "2mm_300_tam": 15.840382865424152,
+    "2mm_300_uxga": 9.778014114459353,
+    "1.2mm_300_tam": 9.504229719254491,
+    "2mm_150_tam": 32.035989366778,
+    "1.2mm_150_tam": 19.2215936200668,
+    "2mm_100_tam": 48.59890393961329,
+    "alan_300_mm": [
+     327.2648170212766,
+     245.44861276595745
+    ],
+    "mercek_yolu_um": {
+     "57": 201.5285794079315,
+     "70": 162.2560335781742,
+     "85": 132.46970994982254,
+     "100": 111.92327577292937,
+     "150": 73.77888351168973,
+     "300": 36.48040173907182,
+     "600": 18.13963231720601,
+     "1000": 10.859828836873312,
+     "5000": 2.1662453894662685
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 18.61,
+      "0.15m": 9.31,
+      "0.2m": 4.65,
+      "0.3m": 0.0,
+      "0.5m": 3.72,
+      "1.0m": 6.51,
+      "2.0m": 7.91,
+      "5.0m": 8.75,
+      "10.0m": 9.03
+     },
+     "0.6m": {
+      "0.1m": 23.14,
+      "0.15m": 13.88,
+      "0.2m": 9.25,
+      "0.3m": 4.63,
+      "0.5m": 0.93,
+      "1.0m": 1.85,
+      "2.0m": 3.24,
+      "5.0m": 4.07,
+      "10.0m": 4.35
+     },
+     "1m": {
+      "0.1m": 24.93,
+      "0.15m": 15.7,
+      "0.2m": 11.08,
+      "0.3m": 6.46,
+      "0.5m": 2.77,
+      "1.0m": 0.0,
+      "2.0m": 1.39,
+      "5.0m": 2.22,
+      "10.0m": 2.49
+     },
+     "1.4m": {
+      "0.1m": 25.7,
+      "0.15m": 16.47,
+      "0.2m": 11.86,
+      "0.3m": 7.25,
+      "0.5m": 3.56,
+      "1.0m": 0.79,
+      "2.0m": 0.59,
+      "5.0m": 1.42,
+      "10.0m": 1.7
+     },
+     "4m": {
+      "0.1m": 26.94,
+      "0.15m": 17.73,
+      "0.2m": 13.13,
+      "0.3m": 8.52,
+      "0.5m": 4.84,
+      "1.0m": 2.07,
+      "2.0m": 0.69,
+      "5.0m": 0.14,
+      "10.0m": 0.41
+     },
+     "sonsuz": {
+      "0.1m": 27.61,
+      "0.15m": 18.41,
+      "0.2m": 13.81,
+      "0.3m": 9.2,
+      "0.5m": 5.52,
+      "1.0m": 2.76,
+      "2.0m": 1.38,
+      "5.0m": 0.55,
+      "10.0m": 0.28
+     }
+    },
+    "100mm_5m_tam": 47.03094636270666,
+    "100mm_5m_uxga": 29.031448372041144,
+    "200mm_5m_tam": 94.06189272541332,
+    "200mm_5m_uxga": 58.06289674408229,
+    "300mm_5m_tam": 141.09283908811997,
+    "300mm_5m_uxga": 87.09434511612345,
+    "100mm_10m_tam": 23.50773404450064,
+    "100mm_10m_uxga": 14.510946941049777,
+    "200mm_10m_tam": 47.01546808900128,
+    "200mm_10m_uxga": 29.021893882099555,
+    "300mm_10m_tam": 70.52320213350193,
+    "300mm_10m_uxga": 43.532840823149336
+   },
+   "B_DCX5640_AF": {
+    "f": 3.5,
+    "N": 2.4,
+    "w": 2592,
+    "h": 1944,
+    "af": true,
+    "fov_d": 65.88647493233474,
+    "fov_h": 54.804446886220816,
+    "fov_v": 42.49216292849716,
+    "kirinim_um": 3.2208,
+    "kirinim_px": 2.3005714285714287,
+    "hiper_mm_2px": 1826.4166666666667,
+    "yakin_sinir_mm_2px": 913.2083333333334,
+    "pxmm_100": 25.906735751295336,
+    "pxmm_150": 17.064846416382252,
+    "pxmm_200": 12.72264631043257,
+    "pxmm_300": 8.431703204047217,
+    "pxmm_5000": 0.5003502451716201,
+    "pxmm_10000": 0.2500875306357225,
+    "2mm_300_tam": 16.863406408094434,
+    "2mm_300_uxga": 10.409510128453354,
+    "1.2mm_300_tam": 10.11804384485666,
+    "2mm_150_tam": 34.129692832764505,
+    "1.2mm_150_tam": 20.477815699658702,
+    "2mm_100_tam": 51.81347150259067,
+    "alan_300_mm": [
+     307.4112,
+     230.5584
+    ],
+    "mercek_yolu_um": {
+     "57": 228.97196261682242,
+     "70": 184.21052631578945,
+     "85": 150.30674846625766,
+     "100": 126.94300518134716,
+     "150": 83.61774744027304,
+     "300": 41.31534569983136,
+     "600": 20.536462699077955,
+     "1000": 12.293025589563472,
+     "5000": 2.451716201340939
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 24.59,
+      "0.15m": 12.3,
+      "0.2m": 6.15,
+      "0.3m": 0.0,
+      "0.5m": 4.92,
+      "1.0m": 8.61,
+      "2.0m": 10.45,
+      "5.0m": 11.56,
+      "10.0m": 11.93
+     },
+     "0.6m": {
+      "0.1m": 30.56,
+      "0.15m": 18.34,
+      "0.2m": 12.22,
+      "0.3m": 6.11,
+      "0.5m": 1.22,
+      "1.0m": 2.44,
+      "2.0m": 4.28,
+      "5.0m": 5.38,
+      "10.0m": 5.75
+     },
+     "1m": {
+      "0.1m": 32.93,
+      "0.15m": 20.73,
+      "0.2m": 14.63,
+      "0.3m": 8.54,
+      "0.5m": 3.66,
+      "1.0m": 0.0,
+      "2.0m": 1.83,
+      "5.0m": 2.93,
+      "10.0m": 3.29
+     },
+     "1.4m": {
+      "0.1m": 33.94,
+      "0.15m": 21.76,
+      "0.2m": 15.66,
+      "0.3m": 9.57,
+      "0.5m": 4.7,
+      "1.0m": 1.04,
+      "2.0m": 0.78,
+      "5.0m": 1.88,
+      "10.0m": 2.25
+     },
+     "4m": {
+      "0.1m": 35.58,
+      "0.15m": 23.41,
+      "0.2m": 17.33,
+      "0.3m": 11.25,
+      "0.5m": 6.39,
+      "1.0m": 2.74,
+      "2.0m": 0.91,
+      "5.0m": 0.18,
+      "10.0m": 0.55
+     },
+     "sonsuz": {
+      "0.1m": 36.46,
+      "0.15m": 24.31,
+      "0.2m": 18.23,
+      "0.3m": 12.15,
+      "0.5m": 7.29,
+      "1.0m": 3.65,
+      "2.0m": 1.82,
+      "5.0m": 0.73,
+      "10.0m": 0.36
+     }
+    },
+    "100mm_5m_tam": 50.03502451716201,
+    "100mm_5m_uxga": 30.885817603186425,
+    "200mm_5m_tam": 100.07004903432401,
+    "200mm_5m_uxga": 61.77163520637285,
+    "300mm_5m_tam": 150.10507355148602,
+    "300mm_5m_uxga": 92.65745280955927,
+    "100mm_10m_tam": 25.008753063572247,
+    "100mm_10m_uxga": 15.43750189109398,
+    "200mm_10m_tam": 50.01750612714449,
+    "200mm_10m_uxga": 30.87500378218796,
+    "300mm_10m_tam": 75.02625919071674,
+    "300mm_10m_uxga": 46.31250567328194
+   },
+   "C_Supertek_AF": {
+    "f": 3.4,
+    "N": 2.8,
+    "w": 2592,
+    "h": 1944,
+    "af": true,
+    "fov_d": 67.4112402517999,
+    "fov_h": 56.172959208054856,
+    "fov_v": 43.626060810577805,
+    "kirinim_um": 3.7576,
+    "kirinim_px": 2.684,
+    "hiper_mm_2px": 1477.8897959183673,
+    "yakin_sinir_mm_2px": 738.9448979591837,
+    "pxmm_100": 25.140490979000298,
+    "pxmm_150": 16.565971545507697,
+    "pxmm_200": 12.352855689580004,
+    "pxmm_300": 8.188035834698006,
+    "pxmm_5000": 0.4860447961756852,
+    "pxmm_10000": 0.2429397423695485,
+    "2mm_300_tam": 16.376071669396012,
+    "2mm_300_uxga": 10.108686215676551,
+    "1.2mm_300_tam": 9.825643001637607,
+    "2mm_150_tam": 33.131943091015394,
+    "1.2mm_150_tam": 19.879165854609237,
+    "2mm_100_tam": 50.280981958000595,
+    "alan_300_mm": [
+     316.55943529411763,
+     237.41957647058823
+    ],
+    "mercek_yolu_um": {
+     "57": 215.67164179104475,
+     "70": 173.57357357357355,
+     "85": 141.66666666666666,
+     "100": 119.6687370600414,
+     "150": 78.85402455661664,
+     "300": 38.9750505731625,
+     "600": 19.376466644317798,
+     "1000": 11.599438089504314,
+     "5000": 2.313573229796261
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 19.89,
+      "0.15m": 9.94,
+      "0.2m": 4.97,
+      "0.3m": 0.0,
+      "0.5m": 3.98,
+      "1.0m": 6.96,
+      "2.0m": 8.45,
+      "5.0m": 9.35,
+      "10.0m": 9.64
+     },
+     "0.6m": {
+      "0.1m": 24.71,
+      "0.15m": 14.83,
+      "0.2m": 9.89,
+      "0.3m": 4.94,
+      "0.5m": 0.99,
+      "1.0m": 1.98,
+      "2.0m": 3.46,
+      "5.0m": 4.35,
+      "10.0m": 4.65
+     },
+     "1m": {
+      "0.1m": 26.63,
+      "0.15m": 16.77,
+      "0.2m": 11.84,
+      "0.3m": 6.9,
+      "0.5m": 2.96,
+      "1.0m": 0.0,
+      "2.0m": 1.48,
+      "5.0m": 2.37,
+      "10.0m": 2.66
+     },
+     "1.4m": {
+      "0.1m": 27.45,
+      "0.15m": 17.6,
+      "0.2m": 12.67,
+      "0.3m": 7.74,
+      "0.5m": 3.8,
+      "1.0m": 0.84,
+      "2.0m": 0.63,
+      "5.0m": 1.52,
+      "10.0m": 1.82
+     },
+     "4m": {
+      "0.1m": 28.78,
+      "0.15m": 18.94,
+      "0.2m": 14.02,
+      "0.3m": 9.1,
+      "0.5m": 5.17,
+      "1.0m": 2.21,
+      "2.0m": 0.74,
+      "5.0m": 0.15,
+      "10.0m": 0.44
+     },
+     "sonsuz": {
+      "0.1m": 29.49,
+      "0.15m": 19.66,
+      "0.2m": 14.74,
+      "0.3m": 9.83,
+      "0.5m": 5.9,
+      "1.0m": 2.95,
+      "2.0m": 1.47,
+      "5.0m": 0.59,
+      "10.0m": 0.29
+     }
+    },
+    "100mm_5m_tam": 48.60447961756852,
+    "100mm_5m_uxga": 30.00276519602995,
+    "200mm_5m_tam": 97.20895923513704,
+    "200mm_5m_uxga": 60.0055303920599,
+    "300mm_5m_tam": 145.81343885270556,
+    "300mm_5m_uxga": 90.00829558808985,
+    "100mm_10m_tam": 24.29397423695485,
+    "100mm_10m_uxga": 14.996280393182007,
+    "200mm_10m_tam": 48.5879484739097,
+    "200mm_10m_uxga": 29.992560786364013,
+    "300mm_10m_tam": 72.88192271086454,
+    "300mm_10m_uxga": 44.988841179546014
+   },
+   "D_8225N_120_FF": {
+    "f": 2.1,
+    "N": 2.2,
+    "w": 2592,
+    "h": 1944,
+    "af": false,
+    "fov_d": 94.40519632353161,
+    "fov_h": 81.654031047841,
+    "fov_v": 65.88647493233475,
+    "kirinim_um": 2.9524000000000004,
+    "kirinim_px": 2.1088571428571434,
+    "hiper_mm_2px": 718.0090909090909,
+    "yakin_sinir_mm_2px": 359.00454545454545,
+    "pxmm_100": 15.321756894790603,
+    "pxmm_150": 10.141987829614605,
+    "pxmm_200": 7.579585649317837,
+    "pxmm_300": 5.035246727089628,
+    "pxmm_5000": 0.30012605294223577,
+    "pxmm_10000": 0.15003150661638945,
+    "2mm_300_tam": 10.070493454179257,
+    "2mm_300_uxga": 6.21635398406127,
+    "1.2mm_300_tam": 6.042296072507554,
+    "2mm_150_tam": 20.28397565922921,
+    "1.2mm_150_tam": 12.170385395537526,
+    "2mm_100_tam": 30.643513789581206,
+    "alan_300_mm": [
+     514.7711999999999,
+     386.07839999999993
+    ],
+    "mercek_yolu_um": {
+     "57": 80.32786885245902,
+     "70": 64.94845360824742,
+     "85": 53.19662243667069,
+     "100": 45.04596527068437,
+     "150": 29.817444219066935,
+     "300": 14.803625377643506,
+     "600": 7.3758153537380835,
+     "1000": 4.419280489026957,
+     "5000": 0.8823705956501731
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 9.61,
+      "0.15m": 4.81,
+      "0.2m": 2.4,
+      "0.3m": 0.0,
+      "0.5m": 1.92,
+      "1.0m": 3.36,
+      "2.0m": 4.09,
+      "5.0m": 4.52,
+      "10.0m": 4.66
+     },
+     "0.6m": {
+      "0.1m": 11.97,
+      "0.15m": 7.18,
+      "0.2m": 4.79,
+      "0.3m": 2.39,
+      "0.5m": 0.48,
+      "1.0m": 0.96,
+      "2.0m": 1.68,
+      "5.0m": 2.11,
+      "10.0m": 2.25
+     },
+     "1m": {
+      "0.1m": 12.91,
+      "0.15m": 8.13,
+      "0.2m": 5.74,
+      "0.3m": 3.35,
+      "0.5m": 1.43,
+      "1.0m": 0.0,
+      "2.0m": 0.72,
+      "5.0m": 1.15,
+      "10.0m": 1.29
+     },
+     "1.4m": {
+      "0.1m": 13.32,
+      "0.15m": 8.54,
+      "0.2m": 6.15,
+      "0.3m": 3.76,
+      "0.5m": 1.84,
+      "1.0m": 0.41,
+      "2.0m": 0.31,
+      "5.0m": 0.74,
+      "10.0m": 0.88
+     },
+     "4m": {
+      "0.1m": 13.97,
+      "0.15m": 9.19,
+      "0.2m": 6.8,
+      "0.3m": 4.42,
+      "0.5m": 2.51,
+      "1.0m": 1.07,
+      "2.0m": 0.36,
+      "5.0m": 0.07,
+      "10.0m": 0.21
+     },
+     "sonsuz": {
+      "0.1m": 14.32,
+      "0.15m": 9.55,
+      "0.2m": 7.16,
+      "0.3m": 4.77,
+      "0.5m": 2.86,
+      "1.0m": 1.43,
+      "2.0m": 0.72,
+      "5.0m": 0.29,
+      "10.0m": 0.14
+     }
+    },
+    "100mm_5m_tam": 30.012605294223576,
+    "100mm_5m_uxga": 18.52629956433554,
+    "200mm_5m_tam": 60.02521058844715,
+    "200mm_5m_uxga": 37.05259912867108,
+    "300mm_5m_tam": 90.03781588267073,
+    "300mm_5m_uxga": 55.57889869300662,
+    "100mm_10m_tam": 15.003150661638944,
+    "100mm_10m_uxga": 9.261204112122805,
+    "200mm_10m_tam": 30.00630132327789,
+    "200mm_10m_uxga": 18.52240822424561,
+    "300mm_10m_tam": 45.009451984916836,
+    "300mm_10m_uxga": 27.783612336368414
+   },
+   "E_OV3660_FF": {
+    "f": 1.63,
+    "N": 2.2,
+    "w": 2048,
+    "h": 1536,
+    "af": false,
+    "fov_d": 95.42080160680598,
+    "fov_h": 82.66385079455452,
+    "fov_v": 66.82023529326277,
+    "kirinim_um": 2.9524000000000004,
+    "kirinim_px": 2.1088571428571434,
+    "hiper_mm_2px": 432.944935064935,
+    "yakin_sinir_mm_2px": 216.4724675324675,
+    "pxmm_100": 11.835780362770299,
+    "pxmm_150": 7.847177423237273,
+    "pxmm_200": 5.869263065411676,
+    "pxmm_300": 3.902154084813199,
+    "pxmm_5000": 0.23293307904091018,
+    "pxmm_10000": 0.1164475523796093,
+    "2mm_300_tam": 7.804308169626398,
+    "2mm_300_uxga": 6.097115757520624,
+    "1.2mm_300_tam": 4.682584901775838,
+    "2mm_150_tam": 15.694354846474546,
+    "1.2mm_150_tam": 9.416612907884728,
+    "2mm_100_tam": 23.671560725540598,
+    "alan_300_mm": [
+     524.8383214723926,
+     393.62874110429453
+    ],
+    "mercek_yolu_um": {
+     "57": 47.984468123532594,
+     "70": 38.86061137925991,
+     "85": 31.868777737795366,
+     "100": 27.009250787841818,
+     "150": 17.907258879827456,
+     "300": 8.904715621543719,
+     "600": 4.440229289569999,
+     "1000": 2.661237817642758,
+     "5000": 0.531553286371357
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 5.78,
+      "0.15m": 2.89,
+      "0.2m": 1.45,
+      "0.3m": 0.0,
+      "0.5m": 1.16,
+      "1.0m": 2.02,
+      "2.0m": 2.46,
+      "5.0m": 2.72,
+      "10.0m": 2.8
+     },
+     "0.6m": {
+      "0.1m": 7.21,
+      "0.15m": 4.32,
+      "0.2m": 2.88,
+      "0.3m": 1.44,
+      "0.5m": 0.29,
+      "1.0m": 0.58,
+      "2.0m": 1.01,
+      "5.0m": 1.27,
+      "10.0m": 1.36
+     },
+     "1m": {
+      "0.1m": 7.78,
+      "0.15m": 4.9,
+      "0.2m": 3.46,
+      "0.3m": 2.02,
+      "0.5m": 0.86,
+      "1.0m": 0.0,
+      "2.0m": 0.43,
+      "5.0m": 0.69,
+      "10.0m": 0.78
+     },
+     "1.4m": {
+      "0.1m": 8.02,
+      "0.15m": 5.14,
+      "0.2m": 3.7,
+      "0.3m": 2.26,
+      "0.5m": 1.11,
+      "1.0m": 0.25,
+      "2.0m": 0.19,
+      "5.0m": 0.44,
+      "10.0m": 0.53
+     },
+     "4m": {
+      "0.1m": 8.41,
+      "0.15m": 5.54,
+      "0.2m": 4.1,
+      "0.3m": 2.66,
+      "0.5m": 1.51,
+      "1.0m": 0.65,
+      "2.0m": 0.22,
+      "5.0m": 0.04,
+      "10.0m": 0.13
+     },
+     "sonsuz": {
+      "0.1m": 8.63,
+      "0.15m": 5.75,
+      "0.2m": 4.31,
+      "0.3m": 2.88,
+      "0.5m": 1.73,
+      "1.0m": 0.86,
+      "2.0m": 0.43,
+      "5.0m": 0.17,
+      "10.0m": 0.09
+     }
+    },
+    "100mm_5m_tam": 23.29330790409102,
+    "100mm_5m_uxga": 18.19789680007111,
+    "200mm_5m_tam": 46.58661580818204,
+    "200mm_5m_uxga": 36.39579360014222,
+    "300mm_5m_tam": 69.87992371227305,
+    "300mm_5m_uxga": 54.593690400213326,
+    "100mm_10m_tam": 11.64475523796093,
+    "100mm_10m_uxga": 9.097465029656975,
+    "200mm_10m_tam": 23.28951047592186,
+    "200mm_10m_uxga": 18.19493005931395,
+    "300mm_10m_tam": 34.93426571388279,
+    "300mm_10m_uxga": 27.292395088970927
+   },
+   "F_CamThink60_FF": {
+    "f": 3.97,
+    "N": 2.4,
+    "w": 2592,
+    "h": 1944,
+    "af": false,
+    "fov_d": 59.47732793938101,
+    "fov_h": 49.123427886035515,
+    "fov_v": 37.840433201964466,
+    "kirinim_um": 3.2208,
+    "kirinim_px": 2.3005714285714287,
+    "hiper_mm_2px": 2349.342023809524,
+    "yakin_sinir_mm_2px": 1174.671011904762,
+    "pxmm_100": 29.529462519153245,
+    "pxmm_150": 19.4187104411031,
+    "pxmm_200": 14.465715888967432,
+    "pxmm_300": 9.579144970828247,
+    "pxmm_5000": 0.567593526402821,
+    "pxmm_10000": 0.28368405113973105,
+    "2mm_300_tam": 19.158289941656495,
+    "2mm_300_uxga": 11.826104902257095,
+    "1.2mm_300_tam": 11.494973964993896,
+    "2mm_150_tam": 38.8374208822062,
+    "1.2mm_150_tam": 23.30245252932372,
+    "2mm_100_tam": 59.05892503830649,
+    "alan_300_mm": [
+     270.5878246851385,
+     202.94086851385387
+    ],
+    "mercek_yolu_um": {
+     "57": 297.2072411842354,
+     "70": 238.6930183250038,
+     "85": 194.50697272615082,
+     "100": 164.1247526814537,
+     "150": 107.92919263165105,
+     "300": 53.240887747863404,
+     "600": 26.443132057111224,
+     "1000": 15.823720169071215,
+     "5000": 3.1546848197468793
+    },
+    "blur_px": {
+     "0.3m": {
+      "0.1m": 31.69,
+      "0.15m": 15.85,
+      "0.2m": 7.92,
+      "0.3m": 0.0,
+      "0.5m": 6.34,
+      "1.0m": 11.09,
+      "2.0m": 13.47,
+      "5.0m": 14.89,
+      "10.0m": 15.37
+     },
+     "0.6m": {
+      "0.1m": 39.35,
+      "0.15m": 23.61,
+      "0.2m": 15.74,
+      "0.3m": 7.87,
+      "0.5m": 1.57,
+      "1.0m": 3.15,
+      "2.0m": 5.51,
+      "5.0m": 6.93,
+      "10.0m": 7.4
+     },
+     "1m": {
+      "0.1m": 42.38,
+      "0.15m": 26.69,
+      "0.2m": 18.84,
+      "0.3m": 10.99,
+      "0.5m": 4.71,
+      "1.0m": 0.0,
+      "2.0m": 2.35,
+      "5.0m": 3.77,
+      "10.0m": 4.24
+     },
+     "1.4m": {
+      "0.1m": 43.68,
+      "0.15m": 28.0,
+      "0.2m": 20.16,
+      "0.3m": 12.32,
+      "0.5m": 6.05,
+      "1.0m": 1.34,
+      "2.0m": 1.01,
+      "5.0m": 2.42,
+      "10.0m": 2.89
+     },
+     "4m": {
+      "0.1m": 45.78,
+      "0.15m": 30.13,
+      "0.2m": 22.3,
+      "0.3m": 14.48,
+      "0.5m": 8.22,
+      "1.0m": 3.52,
+      "2.0m": 1.17,
+      "5.0m": 0.23,
+      "10.0m": 0.7
+     },
+     "sonsuz": {
+      "0.1m": 46.91,
+      "0.15m": 31.27,
+      "0.2m": 23.45,
+      "0.3m": 15.64,
+      "0.5m": 9.38,
+      "1.0m": 4.69,
+      "2.0m": 2.35,
+      "5.0m": 0.94,
+      "10.0m": 0.47
+     }
+    },
+    "100mm_5m_tam": 56.7593526402821,
+    "100mm_5m_uxga": 35.036637432272904,
+    "200mm_5m_tam": 113.5187052805642,
+    "200mm_5m_uxga": 70.07327486454581,
+    "300mm_5m_tam": 170.2780579208463,
+    "300mm_5m_uxga": 105.1099122968187,
+    "100mm_10m_tam": 28.368405113973104,
+    "100mm_10m_uxga": 17.511361181464878,
+    "200mm_10m_tam": 56.73681022794621,
+    "200mm_10m_uxga": 35.022722362929755,
+    "300mm_10m_tam": 85.10521534191932,
+    "300mm_10m_uxga": 52.53408354439464
+   }
+  },
+  "netlik_duraklari": {
+   "A_MJY f3.29 F2.8": {
+    "0.15 m": {
+     "<=2px": [
+      0.136,
+      0.168
+     ],
+     "<=3px": [
+      0.129,
+      0.178
+     ],
+     "mercek_yolu_um": 73.8
+    },
+    "0.20 m": {
+     "<=2px": [
+      0.175,
+      0.233
+     ],
+     "<=3px": [
+      0.165,
+      0.254
+     ],
+     "mercek_yolu_um": 55.0
+    },
+    "0.30 m": {
+     "<=2px": [
+      0.247,
+      0.382
+     ],
+     "<=3px": [
+      0.227,
+      0.443
+     ],
+     "mercek_yolu_um": 36.5
+    },
+    "0.40 m": {
+     "<=2px": [
+      0.311,
+      0.561
+     ],
+     "<=3px": [
+      0.28,
+      0.703
+     ],
+     "mercek_yolu_um": 27.3
+    },
+    "0.50 m": {
+     "<=2px": [
+      0.368,
+      0.781
+     ],
+     "<=3px": [
+      0.325,
+      1.086
+     ],
+     "mercek_yolu_um": 21.8
+    },
+    "0.70 m": {
+     "<=2px": [
+      0.465,
+      1.413
+     ],
+     "<=3px": [
+      0.398,
+      2.88
+     ],
+     "mercek_yolu_um": 15.5
+    },
+    "1.38 m": {
+     "<=2px": [
+      0.692,
+      "sonsuz"
+     ],
+     "<=3px": [
+      0.554,
+      "sonsuz"
+     ],
+     "mercek_yolu_um": 7.8
+    },
+    "sonsuz": {
+     "<=2px": [
+      1.381,
+      "sonsuz"
+     ],
+     "<=3px": [
+      0.92,
+      "sonsuz"
+     ],
+     "mercek_yolu_um": 0
+    }
+   },
+   "B_DCX f3.5 F2.4": {
+    "0.15 m": {
+     "<=2px": [
+      0.139,
+      0.163
+     ],
+     "<=3px": [
+      0.134,
+      0.171
+     ],
+     "mercek_yolu_um": 83.6
+    },
+    "0.20 m": {
+     "<=2px": [
+      0.181,
+      0.224
+     ],
+     "<=3px": [
+      0.172,
+      0.239
+     ],
+     "mercek_yolu_um": 62.3
+    },
+    "0.30 m": {
+     "<=2px": [
+      0.258,
+      0.358
+     ],
+     "<=3px": [
+      0.241,
+      0.397
+     ],
+     "mercek_yolu_um": 41.3
+    },
+    "0.40 m": {
+     "<=2px": [
+      0.329,
+      0.511
+     ],
+     "<=3px": [
+      0.302,
+      0.594
+     ],
+     "mercek_yolu_um": 30.9
+    },
+    "0.50 m": {
+     "<=2px": [
+      0.393,
+      0.687
+     ],
+     "<=3px": [
+      0.355,
+      0.845
+     ],
+     "mercek_yolu_um": 24.7
+    },
+    "0.70 m": {
+     "<=2px": [
+      0.506,
+      1.133
+     ],
+     "<=3px": [
+      0.445,
+      1.64
+     ],
+     "mercek_yolu_um": 17.6
+    },
+    "1.83 m": {
+     "<=2px": [
+      0.913,
+      "sonsuz"
+     ],
+     "<=3px": [
+      0.731,
+      "sonsuz"
+     ],
+     "mercek_yolu_um": 6.7
+    },
+    "sonsuz": {
+     "<=2px": [
+      1.823,
+      "sonsuz"
+     ],
+     "<=3px": [
+      1.215,
+      "sonsuz"
+     ],
+     "mercek_yolu_um": 0
+    }
+   }
+  },
+  "okunan": [
+   {
+    "modul": "MJY AF",
+    "f": 3.29,
+    "F": 2.8,
+    "kosegen": 69,
+    "odak_araligi": "100 cm-sonsuz (cizimde)"
+   },
+   {
+    "modul": "DCX AF",
+    "f": 3.5,
+    "F": 2.4,
+    "kosegen": 68
+   },
+   {
+    "modul": "Supertek AF",
+    "f": 3.4,
+    "F": 2.8,
+    "kosegen": 70.8,
+    "odak_araligi": "60 cm-sonsuz (cizimde)"
+   },
+   {
+    "modul": "SincereFirst SF4V564085AFBY-ESP AF",
+    "F": 2.8,
+    "kosegen": 68.7,
+    "odak_araligi": "10 cm-sonsuz (satici)"
+   },
+   {
+    "modul": "8225N sabit",
+    "f": 2.1,
+    "F": 2.2,
+    "kosegen": 120,
+    "yatay": 90
+   },
+   {
+    "modul": "OV3660 sabit",
+    "f": 1.63,
+    "F": 2.2,
+    "kosegen": 102,
+    "yatay": 85
+   },
+   {
+    "modul": "CamThink sabit 60",
+    "f": 3.97,
+    "F": 2.4,
+    "odak": "15 ya da 400 cm"
+   },
+   {
+    "modul": "CamThink sabit 120",
+    "f": 1.79,
+    "F": 2.0,
+    "odak": "8 ya da 300 cm"
+   }
+  ]
+ },
+ "yazilim": {
+  "surucu": "esp32-camera v2.2.0 (2026-11-24); AF v2.1.5'ten beri (PR #831, 2026-02-13)",
+  "sccb": "0x3C (7 bit), 0x78/0x79 (8 bit)",
+  "cozunurluk": {
+   "OV5640": "en cok QSXGA 2560x1920 JPEG",
+   "OV3660": "en cok QXGA 2048x1536 JPEG",
+   "tam 2592x1944": "yalniz taslak PR #877"
+  },
+  "af_kconfig": "CAMERA_AF_SUPPORT varsayilan kapali; aciksa AF yazilimi 0x8000 adresine SCCB'den yuklenir, ek paket gerekmez",
+  "arduino_3_3_11": "CONFIG_CAMERA_AF_SUPPORT kapali; esp_camera_af_* islevleri hep 0x106 (ESP_ERR_NOT_SUPPORTED) dondurur",
+  "yollar": [
+   "ESP-IDF bileseni olarak CAMERA_AF_SUPPORT=y ile derlemek",
+   "0015/ESP32-OV5640-AF (MIT, yalniz surekli AF, v0.1.1)",
+   "AF yazilimi olmadan 0x3603[5:0]=D[9:4], 0x3602[7:4]=D[3:0] ile mercegi sabit duraklara surmek (kapatma biti 0x3603[7]); denenmedi, her modulde ayar ister"
+  ],
+  "jpeg_bellek_kB": {
+   "QSXGA": 960,
+   "UXGA": 375,
+   "not": "surucu en*boy/5 ayirir (1 kB = 1024 bayt: 4915200/5=983040 bayt=960 kB; 1920000/5=384000 bayt=375 kB)"
+  },
+  "isinma": [
+   "Seeed wiki: surekli yayinda >70 C; 0x302C[7:6] 11->00 ile ~54 C",
+   "Arduino forumu: dis 1,5 V + 0x3031=0x08 ile ~5 C dusus (tek kullanici)",
+   "Veri sayfasi: 2,8 V IO'da dis 1,5 V ve bosken gucu kesme"
+  ]
+ },
+ "satis": [
+  {
+   "yer": "Seeed Turkiye",
+   "urun": "OV5640 AF modulu 114993115 (A ailesi)",
+   "fiyat": "1.237,00 TL + KDV (=1.484,40 TL, %20 ile hesap)",
+   "stok": "sayfada yazmiyor",
+   "teslim": "3-4 hafta",
+   "kosul": "en az siparis 100 $ + KDV",
+   "adres": "https://www.seeedturkiye.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html"
+  },
+  {
+   "yer": "Seeed (genel)",
+   "urun": "ayni modul",
+   "fiyat": "11,99 $",
+   "stok": "sayfada yazmiyor",
+   "kosul": "kargo ve gumruk okunmadi",
+   "adres": "https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html"
+  },
+  {
+   "yer": "Robotistan",
+   "urun": "Waveshare OV5640 Camera Board (C) AF",
+   "fiyat": "2.057,11 TL KDV dahil",
+   "stok": "yok"
+  },
+  {
+   "yer": "Robotistan",
+   "urun": "ESP32-CAM + OV5640",
+   "fiyat": "1.028,24 TL KDV dahil",
+   "stok": "tukendi"
+  },
+  {
+   "yer": "Electropeak",
+   "urun": "OV3660 24 uclu",
+   "fiyat": "5,99 $",
+   "stok": "var",
+   "adres": "https://electropeak.com/ov3660-3mp-24pin-camera-module-suitable-for-esp32-cam"
+  },
+  {
+   "yer": "Adafruit 5840",
+   "urun": "OV5640 AF kart (DCX modullu, B ailesi)",
+   "fiyat": "9,95 $",
+   "stok": "yok"
+  },
+  {
+   "yer": "LCSC / JLCPCB",
+   "urun": "24 uclu hazir OV5640 / OV3660 modulu",
+   "stok": "bulunamadi; yalniz ciplak algilayici C5182161 (stok yok)"
+  },
+  {
+   "yer": "Shenzhen Weinan (Made-in-China)",
+   "urun": "WN-OV5640-VD V3, OV5640 AF, 68 derece, 24 uc, 21 x 12,5 mm, boyun 8,5 mm (B ailesi: fotograftan cikarim)",
+   "fiyat": "10 $",
+   "kosul": "en az 1 adet; kargo ve gumruk okunmadi; bas yuksekligi yazmiyor",
+   "adres": "https://weinan8888.en.made-in-china.com/product/triRYzEgIPhd/China-5MP-1-4-0-Inch-Ov5640-Autofocus-24pin-Dvp-Camera-Module.html"
+  },
+  {
+   "yer": "Alibaba (chenyusmart)",
+   "urun": "OV5640 21 mm FPC, 68/120/160 derece ya da otomatik odak secenekli",
+   "fiyat": "3,50-9,50 $",
+   "kosul": "en az 10 adet",
+   "adres": "https://chinese.alibaba.com/product-detail/Module-de-cam%C3%A9ra-1-4-Ov5640-1601000495685.html"
+  }
+ ],
+ "kaynaklar": {
+  "SEEED_EXP10": "Seeed XIAO ESP32S3 Expansion Board SCH v1.0 (2023-03-24) https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_SCH.pdf",
+  "SEEED_EXP12": "Seeed XIAO ESP32S3 Exp Board SCH v1.2 (2026-08-10) https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf",
+  "MJY": "Mingjiaying MJY5OAF-F3M-V1 modul belgesi V1 (2023-06-20), s.5 https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf",
+  "OV8225": "OV5640-8225N-120 modul belgesi https://files.seeedstudio.com/wiki/xiaos3-sscma/OV5640-8225N-120.pdf",
+  "OV3660MOD": "OV3660 modul belgesi (Seeed) https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf",
+  "S3EYE_SCH": "Espressif ESP32-S3-EYE MB V2.2 SCH (2021-12-01), s.2 ve s.4 https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-EYE-MB_20211201_V2.2.pdf",
+  "S3EYE_PCB": "Espressif ESP32-S3-EYE MB V2.2 PCB https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-EYE_MB_V2.2_20211201.pdf",
+  "WS_CAM10": "Waveshare ESP32-S3-CAM-OVxxxx SCH V1 (2026-02-28) https://files.waveshare.com/wiki/ESP32-S3-CAM-OVxxxx/ESP32-S3-CAM-XXXX-schematic.pdf",
+  "WS_CAM11": "Waveshare ESP32-S3-CAM-OVxxxx SCH Rev1.1 (2026-09-24) https://files.waveshare.com/wiki/ESP32-S3-CAM-OVxxxx/ESP32-S3-CAM-OVxxxx_Rev1.1.pdf",
+  "WS_ETH": "Waveshare ESP32-S3-ETH SCH (2024-12-21) https://files.waveshare.com/wiki/ESP32-S3-ETH/ESP32-S3-ETH-Schematic.pdf",
+  "WS_BOARD": "Waveshare OV5640 Camera Board SCH (2017-12) https://files.waveshare.com/upload/1/1e/OV5640-Camera-Board-Schematic.pdf",
+  "ST_A02": "ST MB1379 2V8 A-02 (2018-04-19), s.2 https://www.st.com/resource/en/schematic_pack/mb1379-2v8-a02-schematic.pdf",
+  "ST_A05": "ST MB1379 2V8 A-05 (2020-08-19), s.2 https://www.st.com/resource/en/schematic_pack/mb1379-2v8-a05-schematic.pdf",
+  "ADA": "Adafruit OVxxxx breakout rev B (2023-01-31) https://cdn-learn.adafruit.com/assets/assets/000/118/304/original/adafruit_products_cam_schem.png",
+  "DCX": "DCX FD5640 500W-V11 / DCX-5640-AF 21 mm (Adafruit 5840 urun dosyasi) https://cdn-shop.adafruit.com/product-files/5840/C19940-001+datasheet+DCX-5640-AF+21mm.pdf",
+  "STK": "Supertek ST-OV5640-DVP V2.11 (2018-09-29), s.2 https://www.supertekmodule.com/wp-content/uploads/2018/11/ST-OV5640-DVP-Datasheet-V2.11.pdf",
+  "AIT": "AI-Thinker ESP32-CAM V1.6 (2018-01-30) https://raw.githubusercontent.com/SeeedDocument/forum_doc/master/reg/ESP32_CAM_V1.6.pdf",
+  "CAMT": "CamThink OV5640 modul sayfasi https://wiki.camthink.ai/docs/hardware-dev-resources/camera-module-ov5640/",
+  "OV5640_203": "OmniVision OV5640 veri sayfasi v2.03 (2011-05-26) https://cdn.sparkfun.com/datasheets/Sensors/LightImaging/OV5640_datasheet.pdf",
+  "OV5640_21": "OmniVision OV5640 veri sayfasi v2.1 (2011-07-29) https://www.jcxcamera.com/uploads/47368/files/Esp32cam-OV5640.pdf?rnd=954",
+  "OV5640_AN": "OmniVision OV5640 AF Camera Module Application Notes rev 2.13 https://cdn.arducam.com/downloads/modules/OV5640/OV5640_Software_app_note_parallel.pdf",
+  "OV3660_DS": "OmniVision OV3660 veri sayfasi v1.3 on surum (2011-05) https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf",
+  "S3_DS": "Espressif ESP32-S3 veri sayfasi v2.2, Tablo 5-4 https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+  "AFC01": "JUSHUO AFC01-S**F**-00 cizimi Rev A (2011-03-23) https://atta.szlcsc.com/upload/public/pdf/source/20190816/C413942_2A72D1AC756EAE17EEDF756A339D4500.pdf",
+  "AFC05": "JUSHUO AFC05-S**FIA-00 cizimi Rev A (2011-08-17) https://atta.szlcsc.com/upload/public/pdf/source/20200527/C561383_8AFCBACE3C63F43D94593C077702CFB2.pdf",
+  "F0502B": "XFCN F0502-B-xx-10G-R cizimi Rev A1 (2026-08-17), baglanti https://item.szlcsc.com/528194.html",
+  "AFC07": "JUSHUO 0.5K-AX-nPWB (AFC07 alttan temasli) cizimi Rev A (2004-06-16) https://atta.szlcsc.com/upload/public/pdf/source/20190717/C405328_807FA67B3F1B55207D2BA590F8028B61.pdf",
+  "AFC34": "JUSHUO AFC34 cizimi Rev A (2016-04-15) https://atta.szlcsc.com/upload/public/pdf/source/20210625/C2842522_304827EECBF4FCC65631E85A89FB6478.pdf",
+  "AFC24": "JUSHUO AFC24-S**FIA-00 onay belgesi, s.2, baglanti https://item.szlcsc.com/253942.html",
+  "FH34": "Hirose FH34SRJ katalog (Agu 2019), s.3-4 https://atta.szlcsc.com/upload/public/pdf/source/20190903/C424660_13F2CCC518A089E10A5EDDF0ACBC803F.pdf",
+  "EASYEDA": "EasyEDA resmi kitaplik ayak izi verisi https://easyeda.com/api/products/<LCSC kodu>/components?version=6.4.19.5 (PAD satirlari, 25.12.2026)",
+  "KICAD": "KiCad Connector_FFC-FPC: Hirose_FH12-24S, Jushuo_AFC07-S24FCA-00 https://gitlab.com/kicad/libraries/kicad-footprints",
+  "JLCMIRROR": "jlcsearch.tscircuit.com (resmi olmayan JLCPCB stok aynasi), 25.12.2026",
+  "CAMDRV": "espressif/esp32-camera v2.2.0 (2026-11-24) https://github.com/espressif/esp32-camera",
+  "CORE3311": "yerel dosya /home/garipadam/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11 (sdkconfig satir 3358-3386, lib/libespressif__esp32-camera.a)"
+ }
+}

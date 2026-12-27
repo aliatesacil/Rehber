@@ -39,6 +39,7 @@ Kalem kalem kayıt: [maliyet.json](maliyet.json). Hesap: `python3 scripts/hardwa
 - **Seeed Türkiye'nin en az sepeti:** mağaza 100 $ + KDV'nin (≈6.180 TL) altında sipariş almıyor, kart 2.342 TL. Kalan ≈3.840 TL ile başka ürün alınması gerekir. Bu para da sayılırsa toplam 14.659–20.320 TL olur ve **üst değer sınırı aşar**. İki saat yapılırsa ya da yedek kart alınırsa sepet kendiliğinden dolar.
 - **Belgeli ses zarı da alınırsa** (aşağıda): 12.211–18.928 TL.
 - **Sokakta telefonsuz internet için cep modemi de alınırsa** ([aşağıda](#telefonsuz-internetten)): 14.371–20.488 TL, aylık hat ücreti ayrı. Üst değer sınırı aşar.
+- **Sağ yan motoru da takılırsa** ([sola sol, sağa sağ titreşim](YON_TITRESIMI.md)): 10.811–16.288 TL. Üst değer sınırı aşar; montajı ekip prototipin aletleriyle yaparsa 8.051–11.368 TL.
 - **İstasyona yer nasıl açıldı:** 100 gramlık lehim makarası ve büyük pasta yerine küçük tüp ve küçük pasta (≈315 TL az).
 - **Okunan fiyat:** modüller, şarj konnektörü ve küçük parçaların çoğu. Hepsinin fiyatı ve stoğu 26 Aralık'ta ürün sayfalarından yeniden okundu; hepsi stoktaydı. Pil mağazasının kargo ücreti de sayfada yazıyor.
 - **Tahmin:** işçilik, baskı, kayış, öbür üç mağazanın kargosu, silikon, film, pencere, epoksi, ısı pedi, istasyonun dolgusu ve USB kablosu. Teklif alınmadı.
@@ -52,6 +53,7 @@ En pahalı parça işlemci ve kamera kartıdır (Seeed XIAO ESP32-S3 Sense, 1.95
 |---|---|---|
 | Şarja koymak | [Şarj istasyonu](#şarj-istasyonu): kılavuza yaslayıp bırakmak yeter | Çizildi, denenmedi |
 | Şarj olduğunu bilmek | Titreşim ve "Şarj başladı"; kötü oturursa "Şarj teması zayıf" | Yazılım bu karta uyarlandı; kartta denenmedi |
+| Yol tarifinde solu sağdan ayırmak | Bugün yalnız ritim: sol `. .`, sağ `. —`. İsteğe bağlı ek: [kayışta sağ yan motoru](YON_TITRESIMI.md) | Çizildi, yapılmadı, denenmedi |
 | Tuşları ayırmak | OKU yuvarlak ve çukur, DUR çubuk biçiminde ve kabarık; üstlerinde nokta ve çubuk işareti; ortaları arası 10,7 mm | [Çizildi](#tuşlar), basılmadı, denenmedi |
 | Öbür elde baston varken kullanmak | Saatin takılı olduğu kol yeter: [bileği iki kez çevirmek](#tek-kolla-kullanım) dinletir, okutur, susturur | Yazılımı prototipte var, kapalı duruyor; yalnız benzetimle ölçüldü |
 | Takmak | 22 mm esnek, cırtlı kayış; tek elle. Mıknatıslı kayış olmaz, içerideki sıfırlama anahtarını tetikler | Kayış seçilmedi |
@@ -251,7 +253,7 @@ Kaynak: [dizme.json](dizme.json); yazılım aynı bacakları kullanır ([`XiaoS3
 | Ses | D6 | 43 | RC süzgecinden yükseltece |
 | Yükselteç anahtarı | D7 | 44 | MOSFET; 10 kΩ ile kapalı tutulur |
 | Titreşim motoru | D8 | 7 | Transistörle |
-| Boş | D2 | 3 | Bağlanmaz |
+| Boş | D2 | 3 | Bağlanmaz. İsteğe bağlı [sağ yan motoru](YON_TITRESIMI.md) buraya gelir: 1 kΩ, transistör, 10 kΩ ile kapalı tutulur |
 
 - **Neden değişti?** Kart, D9 ve D10'u SD kart için 4,7 kΩ ile 3,3 V'a bağlıyor ([üretici şeması](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf)). İstasyon algısı D9'dayken saat kendini hep istasyonda sanıyordu: düşme algılama kapalı kalır, saat hiç uyumazdı. Tuşlar zaten boşta 3,3 V'ta durur; bu iki bacak onlara uygundur.
 - **Isı anahtarı:** şarj ucunun +5 V'u, istasyon algısının ayrıldığı noktadan **sonra** ve diyottan **önce** ısı anahtarından geçer. Pil ısınınca şarj kesilir, saat istasyonda olduğunu bilmeye devam eder; şarjın kesildiğini ancak pil geriliminden, geç anlar ([ısı](#isı)). Ne zaman yeniden bağlayacağı kesin değil (geri kapanma payı 15 °C'ye kadar). **USB-C'den şarj bu anahtarı atlar:** kartın kendi girişidir. Kapak kapandıktan sonra USB'ye zaten ulaşılamaz.
@@ -522,3 +524,5 @@ Kartı ters çevirmek olmuyor: kamera kablosu yetmiyor (≈9 mm boş, ≈17 mm g
 [Rev A numune listesi](../v12-hissedilmez/SIPARIS_LISTESI.md) bu saat için gerekmez.
 
 16. **Pil ≈20 saat gidiyor (hesap):** bilek kıpırdarken Wi-Fi kapalı ama işlemci uyanık. O sırada da kısa dilimlerle uyusa ≈33 saat olur; ama düşme algılama her ölçümü istiyor. Kartta sınanmadan yapılmaz.
+
+17. **Sağ yan motoru (27 Aralık, isteğe bağlı):** çizimi ve hesabı [YON_TITRESIMI.md](YON_TITRESIMI.md)'de. Kasa basılmadan önce karar verilmeli, çünkü duvarda iki tel deliği ister. Önce [masa denemesi](YON_TITRESIMI.md#masa-denemesi) yapılır; solu sağdan ayırmaya yardım etmiyorsa takılmaz.

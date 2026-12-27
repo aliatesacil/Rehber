@@ -1,5 +1,6 @@
 """Optional on-disk state for the server (REHBER_STATE_DB): reminder words, the SOS limits, the
-user's standing instructions and what the user asked to be remembered (memory.MemoryStore, §4.13).
+user's standing instructions, what the user asked to be remembered (memory.MemoryStore, §4.13) and the home the user
+saved for the walking route (walk_route.Homes, YOL_TARIFI.md).
 
 Without it a server restart forgets what the wristband's reminders were for (the wristband keeps
 the timers, so at the due time it only hears "Hatırlatma zamanı."), resets the hourly SOS limit and
@@ -13,7 +14,8 @@ random number of each and which channel did not answer: never who it is), and at
 instructions (the user's own words, each at most 160 characters, kept only after they said "evet") and
 at most 200 memory items (§4.13: the user's own "bunu hatırla: …" words, each at most 200 characters; never
 card, IBAN, ID numbers or passwords). Read text, audio, images, locations, contacts and the conversation are
-never written. What an alarm was set for (§4.17, the user's own words, at most 60 characters) is kept until that
+never written, with one exception: the one point the user saved with "burayı ev olarak kaydet" (latitude and longitude,
+no name, no address, no time). It stays until "ev adresimi sil", "unut" or "hafızanı tamamen sil" deletes it. What an alarm was set for (§4.17, the user's own words, at most 60 characters) is kept until that
 alarm is deleted. Reminder and SOS rows older than 24 hours are dropped on every write; instructions and memory
 items stay until the user deletes them ("talimatları sil", "X'i unut", "hafızanı tamamen sil"). Times are
 wall-clock (epoch seconds) on disk and monotonic in RAM; conversion happens here. The file is created 0600
@@ -43,6 +45,7 @@ _SCHEMA = (
     'at REAL NOT NULL)',
     'CREATE TABLE IF NOT EXISTS alarm_labels (key TEXT NOT NULL, spec INTEGER NOT NULL, label TEXT NOT NULL, '
     'PRIMARY KEY (key, spec))',
+    'CREATE TABLE IF NOT EXISTS homes (key TEXT PRIMARY KEY, lat REAL NOT NULL, lon REAL NOT NULL)',
 )
 
 
@@ -125,6 +128,26 @@ class StateStore:
         for key, spec, label in rows:
             out.setdefault(key, {})[spec] = label
         return out
+
+    # --- the saved home (YOL_TARIFI.md §3.1) ---------------------------------------------------
+    def save_home(self, key, lat, lon):
+        with self._lock, self._db:
+            self._db.execute('BEGIN')
+            self._db.execute('INSERT OR REPLACE INTO homes VALUES (?, ?, ?)', (key, float(lat), float(lon)))
+            self._db.execute('COMMIT')
+
+    def delete_home(self, key):
+        """True when there was one."""
+        with self._lock, self._db:
+            self._db.execute('BEGIN')
+            gone = self._db.execute('DELETE FROM homes WHERE key = ?', (key,)).rowcount > 0
+            self._db.execute('COMMIT')
+        return gone
+
+    def load_homes(self):
+        """{key: (lat, lon)}"""
+        with self._lock:
+            return {key: (lat, lon) for key, lat, lon in self._db.execute('SELECT key, lat, lon FROM homes').fetchall()}
 
     # --- SOS gate ---------------------------------------------------------------------------
     def record_sos(self, key, kind, mono, delivered):

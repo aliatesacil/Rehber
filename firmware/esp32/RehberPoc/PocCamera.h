@@ -15,7 +15,7 @@
 // (after the agent upload, while the reply plays), so a following "look" or read works.
 namespace poc_cam {
 
-enum class ResultKind : uint8_t { Preview = 0, CaptureDone, Answer, AgentReply, Sos, ScanFrame, Glass, Ping, LiveFrame, Live, Update };
+enum class ResultKind : uint8_t { Preview = 0, CaptureDone, Answer, AgentReply, Sos, ScanFrame, Glass, Ping, LiveFrame, Live, Update, Route };
 struct Result {
   ResultKind kind;
   uint8_t luma;                          // Preview
@@ -31,6 +31,9 @@ struct Result {
   bool urgent;                           // Live: X-Live-Urgent: 1
   bool asksHelp;                         // AgentReply: "Acil yardım mı istiyorsun?"
   uint16_t nextMs;                       // Live: X-Live-Next-Ms (0 = absent)
+  rehber::poc::agent::NavStatus nav;     // Route (Ok only): X-Nav-Status
+  uint8_t* route;                        // Route: the checked packet (heap_caps, ownership as for mp3) or nullptr
+  size_t routeLen;
   union {
     char actions[poc_net::kActionsCap];  // AgentReply, Answer (a look), Live: raw X-Agent-Actions
     char targets[poc_net::kActionsCap];  // Glass: raw X-Glass-Targets
@@ -87,6 +90,8 @@ void requestSos(const SosInfo& s, const Meta& m);
 bool requestPing(const Meta& m);
 // Wireless update (PocUpdate.h) -> Result Update; cancel() ends it.
 bool requestUpdate(const Meta& m);
+// Walking route (YOL_TARIFI.md) -> Result Route; cancel() ends it. False: the job queue was full (no result follows).
+bool requestRoute(int32_t latE7, int32_t lonE7, uint16_t accM, bool again, const Meta& m);
 // Floor scan. One SVGA JPEG into scan slot `index` (0..2; 0 starts a new set) -> Result ScanFrame; the same camera
 // rules as requestCapture (the caller frees I2S0 first). A frame over kMaxScanJpeg, or one that would take the set
 // past poc_net::kGlassMaxBody, is reported as failed. False: the job queue was full (no result follows).

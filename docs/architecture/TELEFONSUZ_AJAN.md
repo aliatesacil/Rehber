@@ -27,6 +27,7 @@ Bir alan burada yoksa o alan sözleşmede yoktur.
 | Tekrar, yavaş tekrar, son okumanın özeti | Gerekmez | Cihazda tekrar; yavaş tekrar ve özet sunucudaki kısa süreli bellekten (§4.4) |
 | SOS ve düşme sonrası haber | Gerekmez (telefon bağlıysa ek yol olarak yine SMS atar) | Bileklik `POST /v1/sos` → sunucu bildirimi (§4.3) |
 | Konum ("neredeyim") | Gerekmez | GPS'li PoC'de NMEA konumu. Mikrofonlu PoC'de GPS yok; Wi-Fi erişim noktalarıyla isteğe bağlı sunucu konumlaması (§4.3) |
+| Yol tarifi ("beni eczaneye götür") | v13'te cepte durur: konum ondan gelir. Alıcılı kartlarda (v14, v82) gerekmez | Yolu sunucu haritadan çizer, bileklik titreşimle götürür (§4.21) |
 | Ses tanıma (kapı tıklatma, öksürük, bebek, köpek, kedi, akan su, bip, çaydanlık …) | Gerekmez | Bileklikte; hangi seslerin bildirileceği ajana söylenir (`sounds`, §5). Tasarım: [SES_TANIMA.md](SES_TANIMA.md) |
 | Cam kırılması uyarısı, kırık parça arama, sessiz yön | Gerekmez | Kırılma sesi bileklikte duyulur (mikrofonlu PoC). Parçalar kol taramasıyla `POST /v1/glass`'ta bulunur (§4.6). Yön, konuşmaya ek olarak titreşimle verilir (`dir`, §5). Tasarım: [CAM_PARCASI_VE_SESSIZ_YON.md](CAM_PARCASI_VE_SESSIZ_YON.md) |
 
@@ -295,6 +296,7 @@ ASCII, `anahtar=değer` çiftleri `;` ile ayrılır, ≤ 320 karakter (24 Aralı
 | `ble` | 0/1 (telefon bağlı mı) |
 | `gps` | `0` konum yok, `1` konum var, `2` uydu alıcısı var ama konumu yok (§4.20) |
 | `lage` | Yalnız konum 10 saniyeden eskiyse: yaşı, saniye (§4.20) |
+| `nav` | `0` yol gösterebilir, `1` şimdi gösteriyor ([YOL_TARIFI.md](YOL_TARIFI.md)). Anahtar yoksa bileklik yol tarifi bilmiyor. |
 | `hr` | `1`: nabız ölçer var (§4.20). Ölçülen sayı **hiçbir zaman** gönderilmez. |
 | `loc` | `enlem,boylam,doğruluk_m` (6 ondalık); isteğe bağlı |
 | `clock` | 0/1 (saat biliniyor mu) |
@@ -587,7 +589,7 @@ Host testleri: `firmware_update_test` (C++ ve Python).
   - İlk çağrı kimseye ulaşmadıysa ek ileti tam çağrı olarak gider.
   - Yakınlar konumu "biliyor" sayılması için ilk çağrıdaki konum en çok 60 saniyelik ve uydudan olmalıdır. Eski konumla giden çağrı taze konumu engellemez.
 
-Alıcı **yol geçerken ya da yön bulurken kullanılmaz**: bilekte hata onlarca metre olabilir. Bina içinde çoğu zaman konum çıkmaz. Adres servisi varsayılan olarak kapalıdır; o kapalıyken cevap koordinat ve doğruluktur.
+Konum **karşıya geçerken kullanılmaz**: bilekte hata onlarca metre olabilir. 25 Aralık'taki "yön bulmada da kullanılmaz" kararı 27 Aralık'ta kullanıcının isteğiyle değişti (§4.21). Bina içinde çoğu zaman konum çıkmaz. Adres servisi varsayılan olarak kapalıdır; o kapalıyken cevap koordinat ve doğruluktur.
 
 **Nabız.** Yalnız "Nabzımı ölç" denince, en çok 30 saniye. Sayı ancak son beş saniyede oynamıyorsa ve iki ayrı hesap aynı sonucu veriyorsa söylenir; yoksa "Nabzını ölçemedim." denir.
 - Sayı kaydedilmez; telefona, sunucuya, hafızaya ya da Gemma'ya gitmez. Bileklik "Nabzın dakikada … " cümlesini kendi seslerinden kurar.
@@ -596,6 +598,10 @@ Alıcı **yol geçerken ya da yön bulurken kullanılmaz**: bilekte hata onlarca
 - Ölçerken bileklik susar ve titreşmez; tuşa basmak, düşme, alarm sesi ya da acil çağrı ölçümü bırakır.
 
 Testler: `gnss_receiver_test`, `locate_flow_test`, `pulse_flow_test`, `pulse_gate_test`, `pulse_meter_test`, `ana_kart14_test` (C++), `pulse_locate_test` (Python).
+
+### 4.21 Yol tarifi (`POST /v1/nav/route`)
+
+27 Aralık 2026. "Beni X'e götür" denince sunucu yolu ücretsiz harita servislerinden çizer, bileklik yolu kendisi izler ve dönüşleri titreşimle verir. Sözleşmenin tamamı: [YOL_TARIFI.md](YOL_TARIFI.md). Gerçek sokakta ve kartta denenmedi.
 
 ## 5. Ajan eylemleri (`X-Agent-Actions`)
 
@@ -643,6 +649,8 @@ Cihaz bilinmeyen adı ve geçersiz değeri atlar; diğerlerini uygular.
 | `speed` | `fast` `careful` | ayar | Cevap hızı (§4.11); sunucuya `spd` |
 | `pulse` | — | akış | Nabzı bir kez ölç, bileklik kendi sesiyle söyle (§4.20). Ajan modeline sunulmaz. |
 | `locate` | — | akış | Uydu alıcısını uyandır, konum bulununca "Neredeyim?" sorusunu yeniden gönder (§4.20). Ajan modeline sunulmaz. |
+| `nav` | `start` | akış | Konumu bul, yolu iste, titreşimle götür (§4.21). Ajan modeline sunulmaz: sunucu kullanıcının cümlesinden çıkarır. |
+| `nav` | `stop` | hemen | Yol göstermeyi bitir |
 | `forget` | — | akış | Bileklikteki saklı son cevabı (tekrar, sessiz kipte saklanan cevap) sil (§4.11) |
 
 ## 6. Bileklik davranışı (PoC)

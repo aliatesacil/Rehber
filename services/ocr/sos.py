@@ -283,15 +283,18 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class UrllibTransport:
-    """HTTPS-only JSON client (certificate verification on, redirects refused)."""
+    """HTTPS-only JSON client (certificate verification on, redirects refused). `max_bytes`: the longest answer that is
+    read; `plain_http(url)`: which http:// addresses are allowed too (walk_maps.py: a map server of one's own; default none)."""
 
-    def __init__(self):
+    def __init__(self, max_bytes=MAX_RESPONSE_BYTES, plain_http=None):
         self._opener = urllib.request.build_opener(_NoRedirect())
+        self._max_bytes, self._plain_http = max_bytes, plain_http
 
     def request(self, method, url, payload=None, headers=None, timeout=6.0):
         """Returns (status, parsed JSON or None). Raises OutcomeUnknown when the request went out and no status came back,
         TransportError for every other network failure."""
-        if not str(url).lower().startswith('https://'):
+        if not str(url).lower().startswith('https://') and not (self._plain_http and str(url).startswith('http://') and
+                                                                self._plain_http(url)):
             raise TransportError('https_required')
         data = None
         all_headers = {'Accept': 'application/json'}
@@ -304,7 +307,7 @@ class UrllibTransport:
             with self._opener.open(req, timeout=timeout) as resp:
                 status, raw = resp.status, b''
                 with contextlib.suppress(OSError, http.client.HTTPException):   # the status alone is an answer
-                    raw = resp.read(MAX_RESPONSE_BYTES)
+                    raw = resp.read(self._max_bytes)
         except urllib.error.HTTPError as error:
             status, raw = error.code, b''
         except (urllib.error.URLError, http.client.InvalidURL, ValueError) as error:   # urllib wraps what fails up to the last byte sent

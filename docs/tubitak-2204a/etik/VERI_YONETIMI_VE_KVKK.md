@@ -162,3 +162,23 @@ Masa prototipinin sayfasında **Konuş** (S tuşu) ve isteğe bağlı **Eller se
 - **Kol hareketi kaydı** (Android, `ArmRecorderActivity`). Yalnız ivme ve dönme sayıları kaydedilir; ses, görüntü, konum ve ad yoktur. Kayıt telefonda durur, kullanıcı paylaşmadan çıkmaz, depoya eklenmez. Ekip dışından biriyle kayıt alınırsa bölüm 2'deki katılımcı kodu ve onay kuralları geçerlidir.
 - **İnternetten sunucu** (Tailscale Funnel). Açıkken kullanıcının sunucusuna internetten ulaşılır; istekler belirteç ister, belirteçsiz istek reddedilir. Trafik uçtan uca şifrelidir, Tailscale içeriği görmez; sunucunun adresi ise herkese açık sertifika kayıtlarında görünür. Kullanılmadığında kapatılır. 24 Aralık'ta kapalıdır.
 - **İnsanlı deneylerde kapalı.** Sesle sipariş, yolda kamera ve internetten sunucu Deney D, Deney E ve görüşmelerde açılmaz.
+
+## 14. Titreşimle yol tarifi (konum verisi)
+
+27 Aralık 2026'da eklendi ([YOL_TARIFI.md](../../architecture/YOL_TARIFI.md)). "Beni Taksim Meydanı'na götür" denince bileklik yürüyüş yolunu titreşimle gösterir. Yolu bulmak için **konum sunucudan dışarı çıkar**; bu, projenin öteki özelliklerinden farklıdır. Kurallar:
+
+- **Ne gider, kime gider.** Yalnız kullanıcı yol isteyince ve yoldan çıkınca:
+
+  | Giden veri | Alan | Ne için |
+  |---|---|---|
+  | Bulunulan konum, aranan yerin adı ya da türü ("eczane") | Photon (komoot, Almanya); cevap vermezse ya da yakında bulamazsa Nominatim (OpenStreetMap Vakfı, Birleşik Krallık) | Yeri bulmak |
+  | Bulunulan konum ve varış yerinin koordinatı | Valhalla; cevap vermezse OSRM (ikisi de FOSSGIS derneği, Almanya) | Yolu çizmek |
+
+- **Ne gitmez.** Ad, ses, görüntü, cihaz belirteci, bileklik numarası ve kullanıcının görme engelli olduğu gitmez. Servisler sunucunun IP adresini ve isteğin saatini görür. Sunucu evdeyse IP adresi o eve aittir; konumla birlikte kişiyi belli edebilir. FOSSGIS'in yol sunucusu, isteğin günlük dosyasına yazıldığını kendi sayfasında bildirir ([routing.openstreetmap.de](https://routing.openstreetmap.de/about.html), 27 Aralık 2026'da okundu); ötekilerin ne kadar kayıt tuttuğunu bilmiyoruz.
+- **Yurt dışına aktarım.** Servisler yurt dışındadır. Gerçek kullanıcılarla kullanılmadan önce bunun KVKK m. 9 açısından ne gerektirdiği okul idaresiyle teyit edilir. Bu bölüm de hukuki görüş değildir.
+- **"Eve götür".** Evin konumu yalnız kullanıcı "burayı ev olarak kaydet" derse saklanır: kullanıcının kendi sunucusunda, cihaz belirtecinin özetine bağlı (`REHBER_STATE_DB` verilmişse SQLite dosyasında, 0600; verilmemişse yalnız RAM'de). Yol istenince evin koordinatı yol servisine varış noktası olarak gider; ev olduğu yazılmaz.
+- **Saklama.** Varış yeri yalnız RAM'de, en çok 3 saat durur; diske yazılmaz. Koordinat, yer adı ve ev günlüğe yazılmaz. Yürünen yol kaydedilmez.
+- **Silme.** "Ev adresimi sil" evi siler. "Her şeyi unut", "hafızanı tamamen sil" ve telefondaki unut düğmesi evi ve varış yerini birlikte siler.
+- **Kapatma.** Sunucuda `REHBER_NAV=0`: hiçbir harita servisine istek gitmez. Kitaplıkta varsayılan kapalıdır; ekibin sunucu betiği (`scripts/hardware/run_server.py`) açar, sergi kipinde kapalı tutar.
+- **Dışarı hiç çıkmasın istenirse** dört servisin adresi kendi sunucumuza çevrilebilir (`REHBER_NAV_PHOTON_URL`, `REHBER_NAV_NOMINATIM_URL`, `REHBER_NAV_VALHALLA_URL`, `REHBER_NAV_OSRM_URL`).
+- **İnsanlı deneylerde kapalı.** Deney D, Deney E ve görüşmelerde açılmaz. Sokakta bir katılımcıyla denenecekse bu ayrı bir çalışmadır: etik kurul onayı, ayrı izin ve yanında gören bir refakatçi gerekir. Bölüm 3'teki "konum ve GPS kaydı toplanmaz" kuralı değişmez.

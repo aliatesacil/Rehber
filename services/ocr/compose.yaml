@@ -75,6 +75,14 @@ services:
       # Opt-in text-only Wikipedia lookup (TELEFONSUZ_AJAN.md §4.16): 1 = on; only filtered search words leave.
       REHBER_WEB: ${REHBER_WEB:-0}
       REHBER_CONNECTOR_DIR: ${REHBER_CONNECTOR_DIR:-}
+      # Walking route by vibration (docs/architecture/YOL_TARIFI.md): 1 = on. The position and the place that is looked
+      # for go to free OpenStreetMap services; the four addresses point them to servers of your own (https://, or http://
+      # on your own network). Empty = the public ones.
+      REHBER_NAV: ${REHBER_NAV:-0}
+      REHBER_NAV_PHOTON_URL: ${REHBER_NAV_PHOTON_URL:-}
+      REHBER_NAV_NOMINATIM_URL: ${REHBER_NAV_NOMINATIM_URL:-}
+      REHBER_NAV_VALHALLA_URL: ${REHBER_NAV_VALHALLA_URL:-}
+      REHBER_NAV_OSRM_URL: ${REHBER_NAV_OSRM_URL:-}
       # Wireless update of the module watch (TELEFONSUZ_AJAN.md §4.19): folder with modullu.rfw. Empty = off.
       REHBER_FIRMWARE_DIR: ${REHBER_FIRMWARE_DIR:-}
       # Phone management /v1/manage/* (TELEFONSUZ_AJAN.md §4.15): memory, instructions, accounts, status, with the

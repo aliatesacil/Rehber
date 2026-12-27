@@ -31,6 +31,7 @@
 #include "EspCamBoard.h"
 #include "KeyChord.h"
 #include "LinkCheck.h"
+#include "WalkGuide.h"
 // PoC (v82 case, AI-Thinker ESP32-CAM) runtime: everything the device decides, with no Arduino
 // dependency, so the whole behaviour runs in a host test. RehberPoc.ino only moves bytes:
 // it reads the ADS1115 / MPU6050 / VL53L1X, calls step() every ~10 ms, reports camera, network
@@ -558,10 +559,17 @@ struct PocPrefs {
   bool fastAnswers = false;                        // answer speed (section 4.11): "speed=fast"; sent as "spd"
 };
 
+// Which motor carries a cue. A watch with one motor has only Main, and the rhythm alone tells left from right; with a motor
+// on each side of the wrist the place says it too (docs/architecture/YOL_TARIFI.md section 2). Left and right are those of an
+// arm held forward with the palm down. They do not depend on the wrist: the lid is up and the camera looks to the fingers on
+// both, so the same side of the case is left on both (hardware/v13-modullu/yon-motoru.json).
+enum class MotorSpot : uint8_t { Main = 0, Left, Right };
+
 // What the sketch must do. Called from step() and the on*() reports, always on the loop task.
 struct PocIo {
   virtual ~PocIo() = default;
   virtual void motor(uint16_t drivePermille) = 0;                    // every step: final ERM drive
+  virtual void motorAt(uint16_t drivePermille, MotorSpot where) { (void)where; motor(drivePermille); }   // what step() calls
   virtual void requestPreview() = 0;                                  // one frame -> onPreview(luma)
   virtual void requestCapture(const system::CapturePlan& plan, UploadTarget target) = 0;  // JPEG -> onCaptureDone, upload -> onAnswer
   virtual void cancelRead() = 0;                                      // abort capture / upload
@@ -631,6 +639,12 @@ struct PocIo {
   // ---- position: wake the receiver -> PocSensors::loc*. false = no receiver. stopLocate: back to sleep ----
   virtual bool startLocate() { return false; }
   virtual void stopLocate() {}
+  // ---- walking route (YOL_TARIFI.md) ----
+  // A watch without a receiver asks the phone: Bluetooth on (it is off in daily use) -> PocSensors::phoneConnected, pos.
+  virtual bool startPhonePosition() { return false; }
+  virtual void stopPhonePosition() {}
+  // POST /v1/nav/route -> onRoute(). again: the same destination from here.
+  virtual void requestRoute(const walk::Fix& from, bool again) { (void)from; (void)again; }
 };
 
 struct PocConfig {
@@ -643,6 +657,9 @@ struct PocConfig {
   bool pulsePresent = false;      // the PPG answered at boot
   uint32_t pulseMaxMs = 30000;    // then "ölçemedim"
   uint32_t locateMaxMs = 60000;   // then "bulamadım"
+  bool phonePosition = false;     // no receiver here, but the phone's position can be had over Bluetooth (walking route)
+  bool twoMotors = false;         // left and right have a motor each: a route begins with a tap on both, so a broken cable shows
+  uint32_t navLocateMaxMs = 90000;   // walking route: this long for the phone or the satellites, then "bulamadım"
   uint32_t sosLocateMaxMs = 600000;   // after an SOS without a position: how long a later fix is still sent
   bool micPresent = false;        // voice PoC (REHBER_POC_VOICE): push-to-talk agent
   bool provisioned = true;        // server URL + token + CA known; false keeps the setup window open
@@ -780,6 +797,8 @@ struct PocSensors {
   int32_t latE7 = 0, lonE7 = 0;
   uint16_t accM = 0;
   uint16_t locAgeS = 0;            // age of the position (0 = fresh)
+  bool posFresh = false;           // walking route: a new position came in this step ...
+  walk::Fix pos{};                 // ... from the receiver or from the phone
   uint16_t pulseBpm = 0;           // a measured pulse that passed the quality rule; 0 = not yet
   bool pulseLost = false;          // the sensor stopped answering while it measured
   int8_t wifiRssi = 0;             // 0 = not associated
@@ -820,6 +839,7 @@ enum class ReadState : uint8_t {
   Updating,      // the new program is being loaded (section 4.19)
   Pulse,         // the pulse is measured: no motor, no speech, no camera
   Locating,      // the receiver looks for satellites: no camera, no request
+  Routing,       // walking route: the way is being asked for (YOL_TARIFI.md)
 };
 
 constexpr bool isGlassState(ReadState r) {
@@ -949,6 +969,16 @@ class PocRuntime {
 
   // ---- main tick (every 5..20 ms) ----
   void step(uint32_t nowMs, const PocSensors& s) {
+    // The loop was held up (Bluetooth starts and stops for some tenths of a second). The players take such a gap for a
+    // stuck motor and never play again, not even the SOS: an alarm begins anew, anything else is over.
+    if (uint32_t(nowMs - lastStepMs_) > 90u) {
+      if (player_.busy()) {
+        const haptics::TactonId cut = player_.active();
+        player_.stop(nowMs);
+        if (haptics::isSafetyAlarmTacton(cut)) playTacton(cut, nowMs);
+      }
+      if (clock_.active()) clock_.stop();
+    }
     lastStepMs_ = nowMs;
     s_ = s;
 
@@ -1019,6 +1049,7 @@ class PocRuntime {
     updateStep(nowMs);
     pulseStep(nowMs);
     locateStep(nowMs);
+    navStep(nowMs);
     alarmStep(nowMs);
     reminderStep(nowMs);
     linkCheckStep(nowMs);
@@ -1026,7 +1057,7 @@ class PocRuntime {
     player_.poll(nowMs);
     clock_.poll(nowMs);
     lastDrive_ = mux(nowMs);
-    io_.motor(lastDrive_);
+    io_.motorAt(lastDrive_, motorSpot_);
     cpuStep(nowMs);
   }
 
@@ -1211,6 +1242,7 @@ class PocRuntime {
       }
       if (agent::isSetting(a.kind)) changed |= applySetting(a, nowMs);
       else if (a.kind == agent::ActionKind::Remind) applyReminder(int16_t(a.value), nowMs);
+      else if (a.kind == agent::ActionKind::NavStop) endNav(nowMs);
       else if (agent::isImmediate(a.kind)) applyAlarm(a, nowMs);
       else pending_[pendCount_++] = a;
     }
@@ -1224,6 +1256,44 @@ class PocRuntime {
       io_.stopAudio();
       io_.playAnswer(false);
     }
+  }
+
+  // The reply to requestRoute(): X-Nav-Status, the route packet (nullptr without one) and whether the sketch adopted a reply
+  // MP3 as the answer. Anything but a route leaves the way that is being walked as it is.
+  void onRoute(ReadResult r, agent::NavStatus st, const uint8_t* route, size_t len, bool hasAudio, uint32_t nowMs) {
+    if (read_ != ReadState::Routing) return;
+    load_.modemBurst(false);
+    wait_.cancel(nowMs);
+    read_ = ReadState::Idle;
+    const bool first = navNew_;
+    const bool held = navHeld();   // "did you fall?" is being asked: nobody talks into it
+    if (r == ReadResult::Ok && st == agent::NavStatus::Ok && guide_.load(route, len, nowMs)) {
+      nav_ = Nav::Walk;
+      navTold_ = false;
+      if (first && cfg_.twoMotors) navSides_ = 3;
+      navNew_ = false;
+    } else {
+      const bool told = r == ReadResult::Ok && st != agent::NavStatus::Ok && hasAudio;   // its words say why
+      if (held) {   // asked once more when the wearer can listen
+        navAsk_ = true;
+        return;
+      }
+      if (!first && navTold_) return;   // the old way stays; why there is no new one is said once, not every half minute
+      if (!first) navTold_ = told;
+      if (first) endNav(nowMs);
+      if (!told) {
+        if (first) navFailed(r == ReadResult::Config ? Prompt::AgentNoLink : Prompt::AgentFailed, nowMs);
+        return;
+      }
+    }
+    if (!hasAudio) return;
+    haveAnswer_ = true;
+    lastReadViaPhone_ = false;
+    if (held || (!first && prefs_.quietMode)) return;
+    read_ = ReadState::AgentPlaying;
+    load_.request(system::Load::Speech);
+    io_.stopAudio();
+    io_.playAnswer(false);
   }
 
   // The result of startUpdate(): ok = the new program is in place and the next start runs it.
@@ -1427,6 +1497,7 @@ class PocRuntime {
       io_.stopAudio();
       endAlarm();
     }
+    endNav(nowMs);
     alarms_.clear();
     alarmMissed_ = false;
     io_.saveAlarms(alarms_.table());
@@ -1581,6 +1652,7 @@ class PocRuntime {
     d.accM = s_.accM;
     d.locAgeS = s_.locAgeS;
     d.gpsPresent = cfg_.gpsPresent;
+    d.nav = !canGuide() ? int8_t(-1) : int8_t(nav_ != Nav::Off);
     d.pulse = cfg_.pulsePresent;
     d.contacts = cfg_.contacts;
     d.reminders = remindCount_;
@@ -1659,7 +1731,8 @@ class PocRuntime {
         break;
       default: {
         const haptics::TactonId t = protocol::tactonForBleCommand(cmd);
-        if (t == haptics::TactonId::None || !playTacton(t, nowMs)) result = 1;
+        // One guide at a time: while the watch follows its own route, the app's left and right would contradict it.
+        if (t == haptics::TactonId::None || (nav_ != Nav::Off && isRouteCue(cmd)) || !playTacton(t, nowMs)) result = 1;
         else routeCue_ = isRouteCue(cmd) ? t : haptics::TactonId::None;
         break;
       }
@@ -1710,6 +1783,9 @@ class PocRuntime {
   uint8_t liveFailures() const { return liveFails_; }
   bool fastAnswers() const { return cfg_.fastAnswers; }
   // ---- wear, comfort, battery, CPU, trace, calibration (11 Dec 2026) ----
+  bool guiding() const { return nav_ != Nav::Off; }    // a walking route is being asked for or followed
+  const walk::WalkGuide& guide() const { return guide_; }
+  MotorSpot motorSpot() const { return motorSpot_; }
   bool docked() const { return dock_.isDocked(); }
   bool worn() const { return worn_; }   // true also while unknown (no sensor, lost sensor, first readings)
   health::WearState wearState() const { return wear_.wear(); }
@@ -1761,7 +1837,7 @@ class PocRuntime {
   uint32_t idleMs() const { return coolingDown() ? 3000u : cfg_.cpuIdleMs; }   // this long quiet: rest
   // (Listening for alarms in the room counts as work: it is never quiet.)
   // In the station only the closed case rests: awake, the charge heats the cell too much. Others stay reachable there.
-  bool restAllowed() const { return (cfg_.chipGuard || !dock_.isDocked()) && !s_.phoneConnected && !setupSeen_; }
+  bool restAllowed() const { return (cfg_.chipGuard || !dock_.isDocked()) && !s_.phoneConnected && !setupSeen_ && nav_ == Nav::Off && !navPhone_; }
   // A restart on purpose (mode change, new program, back to the old one) wipes the memory without a word. It waits for all that
   // runs, for a key that is held (three seconds make an SOS), for the answer to "Acil yardım mı istiyorsun?" and for the
   // phone that may still say SOS_FAILED on this link; then for the last words to end.
@@ -1871,17 +1947,27 @@ class PocRuntime {
     return el % period < tapPulse_.onMs ? tapLevel_ : uint16_t(0);
   }
 
+  static constexpr MotorSpot spotOf(haptics::TactonId id) {
+    using haptics::TactonId;
+    if (id == TactonId::Left || id == TactonId::PreTurnLeft) return MotorSpot::Left;
+    return id == TactonId::Right || id == TactonId::PreTurnRight ? MotorSpot::Right : MotorSpot::Main;
+  }
+
   uint16_t mux(uint32_t nowMs) {
     const bool tacBusy = player_.busy();
     const bool safety = tacBusy && haptics::isSafetyAlarmTacton(player_.active());
     const bool obs = obstacleDrive_ > 0 && int32_t(nowMs - obstacleUntil_) < 0;
     uint16_t d = 0;
+    motorSpot_ = MotorSpot::Main;
+    if (!tacBusy) tapSide_ = MotorSpot::Main;
     const uint16_t tapD = tapDrive(nowMs);
     if (safety) d = tactonLatch_.drive;
     else if (calib_ != CalibPhase::Off) d = calib_ == CalibPhase::Pulse ? calibLevel_ : uint16_t(0);   // raw: the test
     else if (obs && obstacleUrgent_) d = obstacleDrive_;
-    else if (tacBusy) d = tactonLatch_.drive;
-    else if (clock_.active()) d = clockLatch_.drive;
+    else if (tacBusy) {
+      d = tactonLatch_.drive;
+      motorSpot_ = player_.active() == haptics::TactonId::Straight ? tapSide_ : spotOf(player_.active());
+    } else if (clock_.active()) d = clockLatch_.drive;
     else if (tapD > 0) d = tapD;
     else if (obs) d = obstacleDrive_;
     if (!obs) obstacleDrive_ = 0;
@@ -1921,6 +2007,8 @@ class PocRuntime {
     }
     if (read_ == ReadState::Pulse && a != UserAction::None && a != UserAction::StopAll && a != UserAction::SosTrigger) return;
     if (read_ == ReadState::Locating && a != UserAction::None && a != UserAction::StopAll) endLocate();   // any key: the wearer comes first
+    // Who is lost and holds READ to ask for help must not wait for the map: the way is asked for again afterwards.
+    if (read_ == ReadState::Routing && a != UserAction::None && a != UserAction::PreWarmCamera && a != UserAction::StopAll) postponeRoute(nowMs);
     switch (a) {
       case UserAction::StopAll: stopAll(nowMs); break;
       case UserAction::PreWarmCamera: playTacton(haptics::TactonId::KeyClick, nowMs); break;
@@ -2067,8 +2155,10 @@ class PocRuntime {
     const bool late = lateOn_ && dropLate;
     if (late) {
       endLate();
-      if (sosLocate_) io_.stopLocate();
-      sosLocate_ = false;   // no position after it either
+      if (sosLocate_) {   // no position after it either
+        sosLocate_ = false;
+        releaseLocate();
+      }
     }
     if (late || sos_ == SosState::Countdown || (sos_ == SosState::Idle && sosQueued())) {
       sos_ = SosState::Idle;
@@ -2077,6 +2167,9 @@ class PocRuntime {
     }
     pendCount_ = pendHead_ = 0;
     menuOpen_ = false;
+    if (dropLate) endNav(nowMs);   // the key stops the way too; two turns of the arm only what is running
+    else if (read_ == ReadState::Routing) dropRequest(nowMs);
+    navTell_ = false;
     glassOffer_ = false;
     glassGuidePending_ = pointerPending_ = pointerOn_ = false;
     pointer_.stop();
@@ -2261,8 +2354,13 @@ class PocRuntime {
   void handleWaitCue(system::WaitCue cue, uint32_t nowMs) {
     using system::WaitCue;
     if (cue == WaitCue::None) return;
-    const bool agentWait = read_ == ReadState::AgentWait || read_ == ReadState::GlassUpload;
+    const bool agentWait = read_ == ReadState::AgentWait || read_ == ReadState::GlassUpload || read_ == ReadState::Routing;
     if (cue == WaitCue::Timeout) {
+      if (read_ == ReadState::Routing) {   // only the first request has these cues
+        endNav(nowMs);
+        navFailed(Prompt::AgentFailed, nowMs);
+        return;
+      }
       if (read_ == ReadState::GlassUpload) {
         failGlass(Prompt::GlassScanFailed, nowMs);
         return;
@@ -2539,6 +2637,7 @@ class PocRuntime {
     if (pendHead_ >= pendCount_ || read_ != ReadState::Idle || s_.audioBusy || sos_ == SosState::Countdown ||
         fall_.state() == health::FallState::PreAlarm || calib_ != CalibPhase::Off)
       return;
+    if (pending_[pendHead_].kind == agent::ActionKind::NavStart && (player_.busy() || clock_.active())) return;   // Bluetooth holds the loop up
     const agent::Action a = pending_[pendHead_++];
     if (pendHead_ >= pendCount_) pendHead_ = pendCount_ = 0;
     using agent::ActionKind;
@@ -2576,6 +2675,7 @@ class PocRuntime {
       case ActionKind::Update: startUpdate(nowMs); break;
       case ActionKind::Pulse: startPulse(nowMs); break;
       case ActionKind::Locate: startLocate(nowMs); break;
+      case ActionKind::NavStart: startNav(nowMs); break;
       default: break;
     }
   }
@@ -2617,15 +2717,19 @@ class PocRuntime {
     locateSinceMs_ = nowMs;
   }
   void endLocate() {
-    if (!sosLocate_) io_.stopLocate();
     read_ = ReadState::Idle;
+    releaseLocate();
+  }
+  // The receiver serves the question, an SOS and the walking route: the last one that needs it lets it sleep.
+  void releaseLocate() {
+    if (cfg_.gpsPresent && !sosLocate_ && nav_ == Nav::Off && read_ != ReadState::Locating) io_.stopLocate();
   }
   void locateStep(uint32_t nowMs) {
     if (sosLocate_ && sos_ == SosState::Idle) {   // the alert went out without a position: once more with it
       const bool found = s_.locValid, late = uint32_t(nowMs - sosSentAtMs_) >= cfg_.sosLocateMaxMs;
       if (late || (found && (lateOn_ ? !lateSending_ : canSendSos()))) {
         sosLocate_ = false;
-        io_.stopLocate();
+        releaseLocate();
         if (found && !late && !lateOn_) {   // in the slow phase the next try takes it along
           ++sosReq_;
           io_.followSos(sosKind_);   // the result finds SosState::Idle: no words, no retry
@@ -2643,6 +2747,187 @@ class PocRuntime {
       io_.prompt(Prompt::LocateFailed);
     }
   }
+
+  // ---------------- walking route (docs/architecture/YOL_TARIFI.md) ----------------
+  // The server draws the way once, WalkGuide follows it here: "get ready" and the turn itself are felt on the side to turn to.
+  // The network is needed for the first request and for a new way after leaving the old one. It never says when to cross.
+  bool canGuide() const { return cfg_.gpsPresent || cfg_.phonePosition; }
+
+  bool holdPosition(uint32_t nowMs) {
+    if (cfg_.gpsPresent) return io_.startLocate();
+    if (!cfg_.phonePosition) return false;
+    if (navPhone_) return true;
+    navPhone_ = io_.startPhonePosition();
+    navWanted_ = false;
+    navWantMs_ = nowMs;
+    return navPhone_;
+  }
+
+  void startNav(uint32_t nowMs) {
+    if (read_ != ReadState::Idle || refuseHeavy(false, nowMs)) return;
+    if (!canGuide() || dock_.isDocked() || !holdPosition(nowMs)) {
+      endNav(nowMs);
+      navFailed(Prompt::LocateFailed, nowMs);
+      return;
+    }
+    guide_.stop();   // another destination takes the old one's place
+    nav_ = Nav::Locate;
+    navAsk_ = navNew_ = true;
+    navTell_ = navTold_ = false;
+    navSinceMs_ = navTickMs_ = navStepMs_ = nowMs;
+  }
+
+  void navFailed(Prompt why, uint32_t nowMs) {
+    playTacton(haptics::TactonId::ReadFailed, nowMs);
+    io_.prompt(why);
+    if (why == Prompt::AgentNoLink) sayWifiProblem();
+  }
+
+  void postponeRoute(uint32_t nowMs) {
+    wait_.cancel(nowMs);
+    io_.cancelRead();
+    load_.modemBurst(false);
+    read_ = ReadState::Idle;
+    navAsk_ = true;
+  }
+
+  // The running request ends. The first one: there is no way yet, so nothing is left to follow.
+  void dropRequest(uint32_t nowMs) {
+    wait_.cancel(nowMs);
+    io_.cancelRead();
+    load_.modemBurst(false);
+    read_ = ReadState::Idle;
+    if (navNew_) endNav(nowMs);
+  }
+
+  void endNav(uint32_t nowMs) {
+    if (nav_ == Nav::Off) return;
+    nav_ = Nav::Off;
+    if (read_ == ReadState::Routing) dropRequest(nowMs);
+    guide_.stop();
+    navAsk_ = navNew_ = navHaveFix_ = false;
+    navSides_ = 0;
+    navFix_ = walk::Fix{};
+    navEndMs_ = nowMs;
+    if (navWanted_) event(protocol::BleEvent::LocationWanted, 0);
+    navWanted_ = false;
+    releaseLocate();
+  }
+
+  // Something more urgent speaks or vibrates, or a picture is being taken: the cue waits.
+  bool navHeld() const {
+    return sos_ != SosState::Idle || fall_.state() != health::FallState::Idle || alarmRinging() || calib_ != CalibPhase::Off ||
+           camera_ || s_.drumMoving || clock_.active();
+  }
+
+  void navStep(uint32_t nowMs) {
+    // Bluetooth goes off again once the phone has heard "no longer" and nothing else is waiting for it (an SOS may be).
+    if (navPhone_ && nav_ == Nav::Off && uint32_t(nowMs - navEndMs_) >= 2000u && !player_.busy() && !clock_.active() && !restartHeld(nowMs)) {
+      navPhone_ = false;
+      io_.stopPhonePosition();
+    }
+    if (navTell_ && (uint32_t(nowMs - navEndMs_) >= 10000u || prefs_.quietMode)) navTell_ = false;
+    // A pause first: the question's own click right behind "arrived" (. — .) would make another rhythm of it.
+    if (navTell_ && uint32_t(nowMs - navEndMs_) >= 2000u && read_ == ReadState::Idle && !player_.busy() && !s_.audioBusy && !navHeld() && !survival_ && online()) {
+      navTell_ = false;
+      askAgentText(agent::kNavArrivedText, nowMs);
+    }
+    if (nav_ == Nav::Off) return;
+    if (dock_.isDocked()) {
+      endNav(nowMs);
+      return;
+    }
+    if (navPhone_) {
+      if (!s_.phoneConnected) {
+        navWanted_ = false;   // back again: it is asked at once
+      } else if (!navWanted_ || uint32_t(nowMs - navWantMs_) >= kNavWantMs) {
+        navWanted_ = true;
+        navWantMs_ = nowMs;
+        event(protocol::BleEvent::LocationWanted, 1);
+      }
+    }
+    if (s_.posFresh) {
+      navFix_ = s_.pos;
+      navFixMs_ = nowMs;
+      navHaveFix_ = true;
+      guide_.fix(navFix_, nowMs);
+    }
+    const bool held = navHeld();
+    if (held || read_ == ReadState::Routing) navSinceMs_ += uint32_t(nowMs - navStepMs_);   // an alarm's time is not the search's
+    navStepMs_ = nowMs;
+    if (nav_ == Nav::Walk && !held && guide_.lostMs(nowMs) >= kNavLostMs) {   // indoors, or the phone is gone: it does not run on unseen
+      endNav(nowMs);
+      navFailed(Prompt::LocateFailed, nowMs);
+      return;
+    }
+    if (nav_ == Nav::Locate && read_ != ReadState::Routing) {
+      const bool link = navFixGood(nowMs);   // it knows where: then only the network is missing, or something else is running
+      if (uint32_t(nowMs - navSinceMs_) >= cfg_.navLocateMaxMs && !held && !(link && online())) {
+        endNav(nowMs);
+        navFailed(link ? Prompt::AgentNoLink : Prompt::LocateFailed, nowMs);
+        return;
+      }
+      if (uint32_t(nowMs - navTickMs_) >= kNavTickMs && !held) {   // still looking
+        navTickMs_ = nowMs;
+        playTacton(haptics::TactonId::WorkingTick, nowMs);
+      }
+    }
+    if (navAsk_ && !navNew_ && !guide_.offRoute()) navAsk_ = false;   // found the way back alone
+    if (navAsk_ && read_ == ReadState::Idle && !held && !s_.audioBusy && !menuOpen_ && online() && navFixGood(nowMs)) {
+      navAsk_ = false;
+      navAskedMs_ = nowMs;
+      read_ = ReadState::Routing;
+      load_.modemBurst(true);
+      io_.requestRoute(navFix_, !navNew_);
+      if (navNew_) {
+        handleWaitCue(wait_.start(nowMs, system::WaitStage::Analyzing), nowMs);
+        wait_.extend(kNavPatienceMs);   // the server asks two map services, one after the other
+      }
+    }
+    if (read_ == ReadState::Routing && uint32_t(nowMs - navAskedMs_) >= kNavReplyMs) {
+      const bool first = navNew_;
+      dropRequest(nowMs);
+      if (first) navFailed(Prompt::AgentFailed, nowMs);
+    }
+    if (nav_ == Nav::Walk && !held && !player_.busy()) {
+      if (navSides_) showSides(nowMs);
+      else giveCue(guide_.due(nowMs), nowMs);
+    }
+  }
+
+  // Two motors, before the first cue: one tap on the left, one on the right, a pause. The watch cannot tell that the cable
+  // of the second motor is broken; who feels only one tap knows.
+  void showSides(uint32_t nowMs) {
+    if (navSides_ < 3 && uint32_t(nowMs - navSideMs_) < 900u) return;   // far apart: not the quick ". ." of "left"
+    if (navSides_ > 1) {
+      if (!playTacton(haptics::TactonId::Straight, nowMs)) return;
+      tapSide_ = navSides_ == 3 ? MotorSpot::Left : MotorSpot::Right;
+    }
+    navSideMs_ = nowMs;
+    --navSides_;
+  }
+
+  bool navFixGood(uint32_t nowMs) const {
+    if (!navHaveFix_ || uint32_t(nowMs - navFixMs_) > 5000u || !(navFix_.accM > 0.0f)) return false;
+    return navFix_.accM <= 25.0f || (nav_ == Nav::Locate && uint32_t(nowMs - navSinceMs_) >= 20000u && navFix_.accM <= 60.0f);
+  }
+
+  void giveCue(walk::Cue c, uint32_t nowMs) {
+    using haptics::TactonId;
+    static constexpr TactonId kFelt[] = {TactonId::None,  TactonId::PreTurnLeft, TactonId::PreTurnRight, TactonId::Left,   TactonId::Right,
+                                         TactonId::Straight, TactonId::OffRoute, TactonId::GpsWeak,      TactonId::Arrived};
+    if (c == walk::Cue::None || !playTacton(kFelt[uint8_t(c)], nowMs)) return;   // not felt: it stays, or the guide replaces it
+    guide_.taken(nowMs);
+    routeCue_ = TactonId::None;   // the app's STOP cuts only its own
+    // The same soft "— —" as "get ready": the words tell them apart (TactonPerception.h, isSpeechPairedNotice).
+    if (c == walk::Cue::Weak && !prefs_.quietMode) io_.prompt(Prompt::LocateFailed);
+    if (c == walk::Cue::OffRoute && uint32_t(nowMs - navAskedMs_) >= kNavAgainMs) navAsk_ = true;
+    if (c == walk::Cue::Arrived) {
+      endNav(nowMs);
+      navTell_ = true;   // then the server says the name of the place
+    }
+  }
+
   // 1..199 from the clips: "yüz" "yirmi" "üç" (never "bir yüz")
   void sayNumber(uint16_t n) {
     if (n >= 200) return;
@@ -3587,6 +3872,7 @@ class PocRuntime {
     }
     if (read_ == ReadState::Pulse) endPulse();   // an alarm never waits for the pulse
     if (read_ == ReadState::Locating) endLocate();
+    if (read_ == ReadState::Routing) postponeRoute(nowMs);   // asked again after the alarm
     if (read_ == ReadState::Idle || read_ == ReadState::Listening) return;
     const bool glass = isGlassState(read_);
     const bool reading = read_ != ReadState::Playing && read_ != ReadState::AgentPlaying &&
@@ -4020,6 +4306,7 @@ class PocRuntime {
   // The sketch also parks the camera and lowers the CPU clock (survival(), cpuMhz()).
   void enterSurvival(uint32_t nowMs) {
     survival_ = true;
+    endNav(nowMs);   // the receiver or Bluetooth would use up what the fall alarm and the SOS need
     glassOffer_ = false;
     cancelCalibration(false, nowMs);
     if (cfg_.soundWatch && cfg_.micPresent) io_.setSoundWatch(false);   // the stored choice is kept
@@ -4044,7 +4331,7 @@ class PocRuntime {
   }
   bool restartHeld(uint32_t nowMs) const {
     const bool phoneDue = sosStarted_ && !sosTaken_ && !phoneAnswered_ && phoneSos_ == PhoneSos::Delivered && s_.phoneConnected;
-    return working() || lateSending_ || keys_.read || keys_.stop || (helpOpen_ && uint32_t(nowMs - helpAskedMs_) < agent::kHelpAnswerMs) ||
+    return working() || nav_ != Nav::Off || lateSending_ || keys_.read || keys_.stop || (helpOpen_ && uint32_t(nowMs - helpAskedMs_) < agent::kHelpAnswerMs) ||
            (phoneDue && uint32_t(nowMs - phoneSosAtMs_) <= kPhoneSosResultMs);
   }
 
@@ -4062,7 +4349,7 @@ class PocRuntime {
     const bool work = working();
     const bool watching = cfg_.soundWatch && cfg_.micPresent && !survival_;
     if (user || work || watching) lastBusyMs_ = nowMs;
-    const bool woken = keys_.read || keys_.stop || dockEvent || work || watching;
+    const bool woken = keys_.read || keys_.stop || dockEvent || work || watching || nav_ != Nav::Off || navPhone_;
     if (woken || !restAllowed()) rested_ = false;
     if (woken || (user && !rested_)) quietFromMs_ = nowMs;
     else if (restAllowed() && uint32_t(nowMs - quietFromMs_) >= idleMs()) rested_ = true;
@@ -4357,6 +4644,22 @@ class PocRuntime {
   static constexpr uint32_t kUpdateMaxMs = 600000;    // then the load is given up; no alarm may be due before
   uint32_t updateSinceMs_ = 0, pulseSinceMs_ = 0, locateSinceMs_ = 0;
   bool sosLocate_ = false;
+  // walking route
+  enum class Nav : uint8_t { Off = 0, Locate, Walk };
+  static constexpr uint32_t kNavWantMs = 20000, kNavTickMs = 5000, kNavPatienceMs = 15000, kNavReplyMs = 45000, kNavAgainMs = 25000;
+  static constexpr uint32_t kNavLostMs = 600000;   // no good position for this long: the way is over
+  Nav nav_ = Nav::Off;
+  bool navAsk_ = false, navNew_ = false;       // a request is due; it is (or the running one is) the first for this destination
+  bool navPhone_ = false, navWanted_ = false;  // Bluetooth is on for the phone's position; the phone was asked for it
+  bool navHaveFix_ = false, navTell_ = false;  // navTell_: arrived, the name is still to be said
+  bool navTold_ = false;     // why there is no new way was said
+  uint32_t navStepMs_ = 0;
+  uint32_t navSinceMs_ = 0, navTickMs_ = 0, navAskedMs_ = 0, navWantMs_ = 0, navFixMs_ = 0, navEndMs_ = 0;
+  walk::Fix navFix_{};
+  walk::WalkGuide guide_{};
+  MotorSpot motorSpot_ = MotorSpot::Main, tapSide_ = MotorSpot::Main;
+  uint8_t navSides_ = 0;   // showSides(): 3 left, 2 right, 1 pause, 0 done
+  uint32_t navSideMs_ = 0;
   bool restartPending_ = false;
   static constexpr uint32_t kRemindFetchMs = 12000;   // the words must come before the moment has passed
   uint32_t heardAtMs_ = 0, pendingSoundMs_ = 0, soundCalmUntilMs_ = 0;

@@ -77,6 +77,18 @@ struct LiveReply {
 rehber::poc::ReadResult postLive(const uint8_t* jpeg, size_t len, const Meta& m, CancelFn cancelled, LiveReply& out,
                                  char* actions);
 
+// Walking route (docs/architecture/YOL_TARIFI.md section 3.2): POST /v1/nav/route, empty body, with the wearer's position.
+// Ok: `status` is X-Nav-Status. With NavStatus::Ok `body` (heap_caps, the caller owns it) begins with a checked route packet
+// of `routeLen` bytes, and the speech follows it; the others carry speech only. A packet that is not whole -> Http.
+// The position goes to the server alone and is never logged.
+struct RouteReply {
+  uint8_t* body = nullptr;
+  size_t routeLen = 0, mp3Len = 0;
+  rehber::poc::agent::NavStatus status = rehber::poc::agent::NavStatus::Unknown;
+};
+rehber::poc::ReadResult postRoute(int32_t latE7, int32_t lonE7, uint16_t accM, bool again, const Meta& m, CancelFn cancelled,
+                                  RouteReply& out);
+
 // Wireless update (firmware/poc/FirmwareUpdate.h): POST /v1/firmware with "X-Firmware: <board> <build>"; the package goes
 // to `sink` as it arrives. Ok = all of it was taken. HTTP 204 (nothing newer) -> Http; a sink that refuses -> Http.
 using SinkFn = bool (*)(void* to, const uint8_t* p, size_t n);

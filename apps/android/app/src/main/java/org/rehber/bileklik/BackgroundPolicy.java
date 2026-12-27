@@ -80,6 +80,31 @@ public final class BackgroundPolicy {
     return t;
   }
 
+  /**
+   * Whether the service takes the location type while the app is on screen. For a wristband that may
+   * ask for the phone's position it must be there before it asks: Android 14+ refuses to add the
+   * type once the app is off screen (SecurityException), Android 11–13 add it without access.
+   */
+  public static boolean wantsLocation(boolean navigating, boolean recording, boolean bandAsksPosition) {
+    return navigating || recording || bandAsksPosition;
+  }
+
+  /** {@code savedBand}: the last wristband seen with the {@link Protocol#LOC} characteristic. */
+  public static boolean bandAsksPosition(String savedBand, String band) {
+    return CompanionPairing.sameBand(savedBand, band);
+  }
+
+  /**
+   * The types without the main screen: no microphone, and a location type only if it is already
+   * {@code held} and the wristband may ask for the position. Leaving a type out is allowed off
+   * screen, adding one is not.
+   */
+  public static int typesWithoutScreen(
+      int sdk, boolean bluetoothGranted, boolean locationGranted, boolean bandAsksPosition, int held) {
+    boolean keep = bandAsksPosition && (held & TYPE_LOCATION) != 0;
+    return serviceTypes(sdk, bluetoothGranted, locationGranted, false, keep, false);
+  }
+
   /** On API 29+ a foreground service needs at least one type it is allowed to use. */
   public static boolean canStart(int sdk, int types) {
     return sdk < 29 || types != 0;

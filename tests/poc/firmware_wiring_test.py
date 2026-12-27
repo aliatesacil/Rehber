@@ -201,7 +201,7 @@ class BluetoothTest(unittest.TestCase):
         # property flags count (BLECharacteristic.cpp of core 3.3.11); there the setup took unencrypted writes until 26 Dec 2026.
         ble = code(POC / 'PocBle.cpp')
         made = re.findall(r'(\w+)\s*=\s*svc->createCharacteristic\(\w+,(.*?)\);', ble, re.DOTALL)
-        self.assertEqual(len(made), 3)
+        self.assertEqual(len(made), 4)   # commands, events, setup, and the phone's position
         for name, flags in made:
             name = name.split()[-1]
             self.assertRegex(ble, rf'\b{name}->setAccessPermissions\(ESP_GATT_PERM_\w+_ENCRYPTED\)')
@@ -223,7 +223,8 @@ class BluetoothTest(unittest.TestCase):
         self.assertRegex(begin, r'= [^;]*BLEDevice::init\(name\);')
         self.assertLess(begin.index('if (!started) return false;'), begin.index('BLEDevice::setMTU('))
         for name, call in (('server', 'createServer()'), ('svc', 'createService('), ('cmd', 'createCharacteristic(kCmd'),
-                           ('event_', 'createCharacteristic(kEvent'), ('setup', 'createCharacteristic(kSetup')):
+                           ('event_', 'createCharacteristic(kEvent'), ('setup', 'createCharacteristic(kSetup'),
+                           ('loc', 'createCharacteristic(kLoc')):
             made = begin.index(call)
             check = re.search(rf'if \([^)]*!{name}\b[^)]*\) return false;', begin)
             self.assertTrue(check and made < check.start(), name)
@@ -243,12 +244,41 @@ class BluetoothTest(unittest.TestCase):
         self.assertEqual(steps, sorted(steps))
         self.assertRegex(begin, r'keepHangs\([^;]*\+ 1\)\) && start\(name\)')       # no start that is not counted
         self.assertNotIn('return', begin[steps[1]:steps[4]])                       # and none that leaves the watchdog on
-        self.assertRegex(other, r'bool begin\(const char\* name\) \{ return start\(name\); \}')          # ESP32: as it was
+        self.assertRegex(other, r'bool begin\(const char\* name, bool\) \{ return start\(name\); \}')          # ESP32: as it was
         self.assertRegex(other, r'uint8_t hangs\(\) \{ return 0; \}')
         ino = code(POC / 'RehberPoc.ino')
         self.assertIn('bluetoothStart(configured, setupAtBoot || setupBoot, poc_ble::hangs())', ino)
         self.assertIn('bleMode = plan.on || !configured;', ino)
         self.assertIn('const bool bleOk = plan.on && poc_ble::begin("Rehber PoC");', ino)
+
+    def test_the_walking_route_turns_bluetooth_on_and_off_again(self):
+        # Module watch, YOL_TARIFI.md section 5: on only while it shows the way. The daily mode of the other boards gives
+        # Bluetooth's memory back for good; here it must stay, or the second start is refused by the library.
+        ino = code(POC / 'RehberPoc.ino')
+        self.assertRegex(ino, r'#if REHBER_POC_BLE && !REHBER_POC_PHONE_POS\s*if \(!bleMode\) esp_bt_controller_mem_release\(')
+        self.assertRegex(code(POC / 'Config.h'), r'#define REHBER_POC_PHONE_POS \(REHBER_BOARD_V13 && !REHBER_POC_GPS\)')
+        self.assertIn('if (!bleMode) poc_ble::end();', body(ino, 'void Io::stopPhonePosition()'))   # not under the setup's feet
+        end = body(code(POC / 'PocBle.cpp'), 'void end()')
+        steps = [end.index(x) for x in ('ending_ = true;', 'event_ = nullptr;', 'server->disconnect(', 'BLEDevice::deinit(false);', 'delete c')]
+        self.assertEqual(steps, sorted(steps))
+        # a position is neither printed nor stored
+        for name in ('void phonePositionStep(', 'void Io::requestRoute('):
+            self.assertNotRegex(body(ino, name), r'Serial|Preferences|poc_settings')
+        self.assertNotIn('Serial', body(code(POC / 'PocNet.cpp'), 'ReadResult postRoute('))
+
+    def test_on_the_street_only_a_phone_that_was_paired_before(self):
+        # Pairing asks nobody here: a passer-by could write a false position (a wrong side) or end the way.
+        ino, ble = code(POC / 'RehberPoc.ino'), code(POC / 'PocBle.cpp')
+        self.assertIn('poc_ble::begin("Rehber PoC", true)', body(ino, 'bool Io::startPhonePosition()'))
+        self.assertEqual(ino.count('poc_ble::begin("Rehber PoC")'), 1)   # the setup takes a new phone
+        for name in ('CmdCb', 'SetupCb', 'LocCb'):
+            self.assertIn(f'class {name} : public WriteCb', ble)
+        self.assertRegex(ble, r'if \(!stranger\(d\)\) onWrite\(c\);')
+        self.assertRegex(ble, r'if \(\(value & 1\) && !stranger\(desc\)\) sub_ = desc->conn_handle;')
+        done = body(ble, 'void onAuthenticationComplete(')
+        self.assertLess(done.index('ble_store_util_delete_peer('), done.index('ble_gap_terminate('))   # not "known" next time
+        for gone in ('sensors.pos = ', 'sensors.latE7 = sensors.lonE7 = 0;'):
+            self.assertIn(gone, body(ino, 'void Io::stopPhonePosition()'))
 
     def test_a_phone_is_an_encrypted_link_that_asked_for_events(self):
         # NimBLE's BLE2902::getNotifications() is only the characteristic's NOTIFY property: true for every stranger.

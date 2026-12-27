@@ -1,0 +1,70 @@
+{
+ "durum": "TASARIM ve hesap; isteğe bağlı ek. Hiçbir parça alınmadı, kapsül basılmadı, delik açılmadı, kimse solu sağı ayırmayı denemedi. dizme.json, kasa.scad ve maliyet.json'daki kalemler değişmedi.",
+ "yer": {
+  "aciklama": "Eksen kasanınki: iç boşluğun köşesi sıfır; x parmağa, y başparmaktan uzağa (sol bilek), z deriden dışarı (mm). Kamera ucu parmağa bakar, avuç yere: küçük y her iki bilekte de sağdır.",
+  "sol": "kasadaki motor (D8, GPIO7): serçe parmak yarısında; aynı zamanda ana motor",
+  "sag": "kayıştaki kapsül (D2, GPIO3): sol bilekte başparmak yanında",
+  "bilek_cevresi_mm": [140, 200],
+  "en_az_ara_mm": 38.0,
+  "ara_kaynagi": "38 mm: Dobbelstein 2016'nın kullandığı bilek ayırt etme sınırı (Weinstein'dan)"
+ },
+ "kapsul": {
+  "aciklama": "Kendi ekseni: x kayışın enine (0…en), y kayış boyunca (0 orta, + saate doğru), z deriden dışarı (0 deri). Motor ve teller deri yüzünden girer, düz kapak oradan yapışır: kayışın geçtiği köprü üstten takmaya izin vermez.",
+  "en": 26.0, "boy": 15.0, "ust_et": 1.0, "kose_r": 3.0, "deri_pahi": 0.6,
+  "motor_x": 7.5, "motor_yuvasi": [10.4, 3.4], "motor": [10.0, 3.0],
+  "kapak": [23.0, 12.0, 1.0], "kapak_kose_r": 2.5, "kapak_boslugu": 0.1,
+  "tel_gecisi": [1.5, 2.8],
+  "epoksi_odasi": [13.8, 23.7, 4.0, 3.4], "kablo_girisi": [2.2, 2.9, 22.6],
+  "kayis_yuvasi": [23.0, 2.4], "kopru": [8.0, 1.2],
+  "kayis": [22.0, 2.0],
+  "not": "kablo_girisi: çap, yükseklik, x. Kablo kayışın üstünden gelir, parmak yanındaki kenarından dolanıp kayışın altındaki kapsüle girer. kayis: 22 mm esnek kayış, tek kat 2,0 mm VARSAYIM. Kayış seçilmedi; iki kat geçiyorsa yuva büyütülür."
+ },
+ "gecis": {
+  "aciklama": "Kasanın başparmak duvarında iki delik, her tele biri. Telin kılıfı deliğin içinde soyulur, lehimlenir, çevresi epoksiyle dolar: su telin içinden kasaya yürüyemez.",
+  "x": [27.0, 30.0], "z": 9.2, "cap": 1.5, "epoksi_yastigi": [3.0, 1.0], "soyulan_mm": 3.0,
+  "dis_silikon": [8.0, 4.0, 1.5]
+ },
+ "dis_kablo": {"cap": 1.8, "kasa_payi": 8.0, "bolluk": 14.0, "not": "iki çok telli ince silikon kablo, Ø2 mm makaron içinde; tek telli 30 AWG bükülmekten kopar. Ölçü varsayım."},
+ "kart": {
+  "ad": "Yan motorun küçük kartı: BC817-40, 1N4148WS, 1 kΩ, 10 kΩ",
+  "kose": [33.0, 12.9, 8.9], "boyut": [5.0, 4.4, 1.9],
+  "olcu": "tasarım: 0,8 mm kart + SOT-23 (1,1 mm). Üst kapağa yapışır, kamera şeridinin yanında durur",
+  "metal": true, "kapaga_yapisik": true
+ },
+ "kablolar": {
+  "yon_d2": {"ad": "D2: delikten köşeye", "adet": 1, "teller": ["D2"], "kesit_mm": [0.6, 0.6, 0.6], "yer": "kabuk", "iner": "xiao", "pedler": ["D2"], "bulusur": ["kose_yeri", "isik_teli"],
+   "yol": [[45.5, 16.96, 2.1], [45.5, 16.96, 3.4], [48.0, 16.96, 3.4]]},
+  "yon_d2_ust": {"ad": "D2: duvar tellerinden ayrılıp tuş tellerinin üstünden küçük karta", "adet": 1, "teller": ["D2"], "kesit_mm": [0.6, 0.6, 0.6], "yer": "kabuk", "icinden": ["yan_kart"], "bulusur": ["duvar_teli"],
+   "yol": [[49.4, 18.75, 9.1], [36.8, 18.75, 9.1], [36.8, 17.0, 9.1]]},
+  "yon_besleme": {"ad": "motorun artısı ve eksi: besleme tellerinden küçük karta", "adet": 2, "teller": ["besleme", "eksi"], "kesit_mm": [1.2, 0.6, 0.6], "yer": "kabuk", "icinden": ["yan_kart"], "bulusur": ["besleme_teli"],
+   "yol": [[35.0, 18.75, 6.9], [35.0, 18.75, 9.1], [35.0, 17.0, 9.1]]},
+  "yon_motor": {"ad": "kapsüle giden iki tel: ısı anahtarının üstünden, yan yana, duvardaki iki deliğe", "adet": 2, "teller": ["kapsül +", "kapsül −"], "kesit_mm": [1.2, 1.2, 0.6], "yer": "kabuk", "icinden": ["yan_kart"],
+   "yol": [[33.2, 14.0, 10.3], [28.5, 14.0, 10.3], [28.5, 1.7, 10.3], [28.5, 1.4, 9.4]]}
+ },
+ "eklenen_teller": {"duvar_teli": ["D2"]},
+ "elektrik": {
+  "bacak": {"gpio": 3, "ped": "D2", "etkin": "yuksek"},
+  "r_baz_ohm": 1000, "r_toprak_ohm": 10000,
+  "transistor": {"ad": "BC817-40 (SOT-23, NPN)", "hfe_en_az": 250, "ic_en_cok_ma": 500, "vbe_en_cok_v": 1.2, "belge": "https://www.diodes.com/assets/Datasheets/ds11107.pdf", "not": "PoC'deki BC337'nin yüzeye takılan eşi. Belge Diodes Inc.'in; mağazadaki parçanın markası okunmadı."},
+  "diyot": {"ad": "1N4148WS (SOD-323)", "if_ma": 150, "yon": "çizgili ucu (katot) motorun artısına", "kaynak": "150 mA: mağazanın ürün adı"},
+  "motor": {"ad": "Ø10 × 3 mm, 3 V", "calisma_ma": 60, "kalkis_en_cok_ma": 120, "kaynak": "robotistan.com ürün sayfası"},
+  "bacak_kacagi_ua": 0.05, "voh_en_az_pay": 0.8, "vdd_v": 3.3, "vbe_acma_v": 0.5,
+  "sd_cekme_ohm": 4700, "sd_cekme_takili": false,
+  "yazi": "GPIO3: açılışta içeride çekme direnci yok (boşta). Fabrika ayarında JTAG kaynağını seçmez; o seçim ancak STRAP_JTAG_SEL eFuse'u yakılırsa olur. Önyüklemeyi GPIO0 ve GPIO46 belirler.",
+  "kaynak": ["ESP32-S3 belgesi v2.2, Tablo 3-1 ve 3-5: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+             "XIAO ESP32S3 Sense genişletme kartı şeması v1.2: D2, SD kartın CS hattına R11 ile gider; R11 takılı değil (DNP), CS GPIO21'dedir: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf"],
+  "ikisi_birden": false, "donus_basina_s": 2.0, "gunluk_donus": 40
+ },
+ "malzeme": {"basinc_parmak_mpa": 0.33, "yogunluk_g_cm3": 1.2, "poisson": 0.35},
+ "deney": {"kisi": 5, "deneme": 40, "en_az_dogru": 36, "guven": 0.95},
+ "kalemler": [
+  {"ad": "İkinci titreşim motoru, Ø10 × 3 mm", "adet": 1, "fiyat": 30.77, "kdv_dahil": true, "satici": "Robotistan", "dayanak": "magaza", "adres": "https://www.robotistan.com/saftsiz-titresim-motoru-10x3mm-50mm-kablo-boyu", "okundu": "2026-12-27", "stok": "var"},
+  {"ad": "BC817-40 transistör (biri yedek)", "adet": 2, "fiyat": 1.88, "kdv_dahil": true, "satici": "Robotistan", "dayanak": "magaza", "adres": "https://www.robotistan.com/bc81740-npn-genel-amacli-smd-transistor", "okundu": "2026-12-27", "stok": "var"},
+  {"ad": "1N4148WS diyot (biri yedek)", "adet": 2, "fiyat": 1.05, "kdv_dahil": false, "satici": "Motorobit", "dayanak": "magaza", "adres": "https://www.motorobit.com/1n4148ws-7-f-75v-150ma-smd-sod-323-diyot", "okundu": "2026-12-27", "stok": "var"},
+  {"ad": "Makaron Ø2 mm, 1 m", "adet": 1, "fiyat": 5.25, "kdv_dahil": false, "satici": "Motorobit", "dayanak": "magaza", "adres": "https://www.motorobit.com/isi-ile-daralan-makaron-2mm-1-metre", "okundu": "2026-12-27", "stok": "var"},
+  {"ad": "1 kΩ ve 10 kΩ direnç, küçük ince kart", "adet": 1, "fiyat": 10.0, "fiyat_yuksek": 25.0, "kdv_dahil": true, "satici": "Robotistan", "dayanak": "tahmin"},
+  {"ad": "Çok telli ince silikon kablo, 1 m", "adet": 1, "fiyat": 30.0, "fiyat_yuksek": 60.0, "kdv_dahil": true, "satici": "yerel", "dayanak": "tahmin"},
+  {"ad": "Kapsül baskısı, reçine (gövde ve kapak; biri boş su deneyi için)", "adet": 2, "fiyat": 125.0, "fiyat_yuksek": 180.0, "kdv_dahil": true, "satici": "yerel baskı", "dayanak": "tahmin"}
+ ],
+ "iscilik": {"ad": "Kapsülün lehimi, montajı ve epoksisi, ücretli yaptırılırsa", "fiyat": 300.0, "fiyat_yuksek": 600.0, "dayanak": "tahmin"}
+}

@@ -5,7 +5,7 @@ Bu klasör konuya göre düzenlenmiştir. Tarihli inceleme raporları `incidents
 | Klasör | İçerik | Giriş |
 |---|---|---|
 | `guides/` | Kurulum, derleme ve ilk kullanım | [KURULUM.md](guides/KURULUM.md) |
-| `architecture/` | BLE protokolü, GPS ve eSIM mimarisi | [PROTOKOL.md](architecture/PROTOKOL.md), [GPS.md](architecture/GPS.md), [ESIM.md](architecture/ESIM.md) |
+| `architecture/` | BLE protokolü, GPS ve eSIM mimarisi | [PROTOKOL.md](architecture/PROTOKOL.md), [GPS.md](architecture/GPS.md), [YOL_TARIFI.md](architecture/YOL_TARIFI.md), [ESIM.md](architecture/ESIM.md) |
 | `verification/` | Doğrulama matrisi ve kabul planı | [DOGRULAMA.md](verification/DOGRULAMA.md) |
 | `competition/` | Rakip analizi, pazardaki boşluklar ve ölçülebilir üstünlük hedefleri | [RAKIP_ANALIZI.md](competition/RAKIP_ANALIZI.md) |
 | `references/` | Teknik kaynaklar ve sürüm kayıtları | [KAYNAKLAR.md](references/KAYNAKLAR.md) |

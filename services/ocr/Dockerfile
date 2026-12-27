@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir piper-tts==1.9.0 && mkdir -p /voices \
 # with piper-tts and faster-whisper; the model file is mounted read-only (REHBER_LINE_MODEL, README "Üçüncü okuyucu").
 ENV REHBER_TTS_ENGINE=piper REHBER_PIPER_MODEL=/voices/tr_TR-dfki-medium.onnx
 COPY alarms.py shop_order.py shop_page.js browser_drive.py ./
-COPY app.py label_values.py line_reader.py scene.py agent.py dialogue.py reminders.py glass.py stt.py sos.py qr.py gs1.py product_db.py local_vlm.py memory.py state_store.py metrics.py setup_qr.py tr_speech.py tts.py live_look.py menu.py second_look.py cut_frame.py asked.py firmware_update.py token_guard.py service.py panel_guide.py bridge_settings.py assistant_tools.py tr_dates.py tr_facts.py desk_control.py desk_task.py manage.py web_lookup.py ./
+COPY app.py label_values.py line_reader.py scene.py agent.py dialogue.py reminders.py glass.py stt.py sos.py qr.py gs1.py product_db.py local_vlm.py memory.py state_store.py metrics.py setup_qr.py tr_speech.py tts.py live_look.py menu.py second_look.py cut_frame.py asked.py firmware_update.py token_guard.py walk_words.py walk_path.py walk_maps.py walk_route.py service.py panel_guide.py bridge_settings.py assistant_tools.py tr_dates.py tr_facts.py desk_control.py desk_task.py manage.py web_lookup.py ./
 COPY connectors/ ./connectors/
 USER 10001
 EXPOSE 8000

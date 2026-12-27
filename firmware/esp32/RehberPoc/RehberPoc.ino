@@ -68,6 +68,7 @@ using rehber::poc::ReadState;
 // LEDC: channels 0..2 in the high-speed group, each on its own timer; the camera XCLK uses
 // low-speed channel 7 / timer 3 (PocCamera.cpp). The voice PoC does not use CH_ERM.
 constexpr uint8_t CH_SERVO = 0, CH_ERM = 1, CH_AUDIO = 2;
+constexpr uint8_t CH_ERM_RIGHT = 0;   // two motors: the module watch has no servo, and channels 0 and 1 share the motor's timer
 constexpr uint8_t SERVO_BITS = 16, ERM_BITS = 10;
 constexpr uint32_t ERM_HZ = 20000;     // above hearing; the felt tone is the motor's own speed
 
@@ -90,6 +91,7 @@ rehber::poc::ServoDrum drum(drumMap());
 uint16_t cellMv = 0;
 float drumTarget = 0.0f;
 uint32_t lastErmDuty = 0xFFFFFFFFu;
+bool motorAtRight = false;   // two motors (REHBER_POC_TWO_MOTORS): the one that runs now
 
 void servoWriteUs(uint16_t us) {
 #if REHBER_BOARD_V13
@@ -114,7 +116,11 @@ class Io final : public rehber::poc::PocIo {
     const uint16_t mv = cellMv >= 3000 ? cellMv : 4200;   // unknown / USB: assume a full cell (lowest duty cap)
     const uint32_t duty = uint32_t(rehber::poc::ermDutyPermille(drive, mv)) * ((1u << ERM_BITS) - 1u) / 1000u;
     if (duty != lastErmDuty) {
+#if REHBER_POC_TWO_MOTORS
+      ledcWriteChannel(motorAtRight ? CH_ERM_RIGHT : CH_ERM, duty);
+#else
       ledcWriteChannel(CH_ERM, duty);
+#endif
       lastErmDuty = duty;
     }
 #if REHBER_POC_VOICE
@@ -122,6 +128,17 @@ class Io final : public rehber::poc::PocIo {
 #endif
 #endif
   }
+#if REHBER_POC_TWO_MOTORS
+  // One motor at a time: the cell and the load budget (LoadArbiter) are those of one.
+  void motorAt(uint16_t drive, rehber::poc::MotorSpot where) override {
+    const bool right = where == rehber::poc::MotorSpot::Right;
+    if (right != motorAtRight) {
+      motor(0);
+      motorAtRight = right;
+    }
+    motor(drive);
+  }
+#endif
   void requestPreview() override;
   void requestCapture(const rehber::system::CapturePlan&, rehber::poc::UploadTarget target) override;
   void cancelRead() override { poc_cam::cancel(); }
@@ -171,6 +188,11 @@ class Io final : public rehber::poc::PocIo {
   bool startLocate() override;
   void stopLocate() override;
 #endif
+#if REHBER_POC_PHONE_POS
+  bool startPhonePosition() override;
+  void stopPhonePosition() override;
+#endif
+  void requestRoute(const rehber::poc::walk::Fix& from, bool again) override;
 #if REHBER_POC_PULSE
   bool startPulse() override;
   void stopPulse() override;
@@ -204,6 +226,7 @@ bool agentFailPending = false;   // the recording could not be handed to the net
 bool scanFailPending = false;    // a scan frame / the glass upload could not be queued: the runtime hears "failed"
 bool glassFailPending = false;
 bool liveFailPending = false;    // a live frame could not be queued: the runtime hears "no frame"
+bool routeFailPending = false;   // the question for the way could not be queued
 
 
 // Request headers from the runtime's state now (built on the loop task, copied into the job).
@@ -277,6 +300,51 @@ void Io::stopLocate() {
 #endif
 }
 #endif
+
+#if REHBER_POC_PHONE_POS
+// ---------------- the phone's position, while the watch shows the way (YOL_TARIFI.md section 5) ----------------
+uint32_t phonePosMs = 0;   // the last one; 0 = none
+
+bool Io::startPhonePosition() {
+  if (bleMode) return true;   // the setup mode has it already
+  motor(0);                   // both wait for the Bluetooth host, some tenths of a second: no vibration may stand meanwhile
+  logHeap("nav");
+  const bool on = poc_ble::begin("Rehber PoC", true);
+  logHeap("nav ble");
+  return on;
+}
+
+void Io::stopPhonePosition() {
+  motor(0);
+  if (!bleMode) poc_ble::end();
+  phonePosMs = 0;
+  sensors.pos = rehber::poc::walk::Fix{};   // where the wearer was is nobody's business once the way is over
+  sensors.latE7 = sensors.lonE7 = 0;
+  sensors.accM = 0;
+}
+
+void phonePositionStep(uint32_t now) {
+  rehber::protocol::PhonePosition q;
+  if (poc_ble::popPosition(q) && q.ageDs <= 30 && rt.guiding()) {
+    phonePosMs = now ? now : 1;
+    sensors.posFresh = true;
+    sensors.pos = rehber::poc::walk::Fix{q.latE7, q.lonE7, float(q.accDm) * 0.1f, q.speedValid && q.courseValid,
+                                         float(q.speedCms) * 0.01f, float(q.courseDeci) * 0.1f};
+    sensors.latE7 = q.latE7;
+    sensors.lonE7 = q.lonE7;
+    sensors.accM = uint16_t((q.accDm + 9u) / 10u);
+  }
+  // "ne kadar kaldı?" and an SOS on the way carry it too; it is gone when the way ends.
+  sensors.locValid = phonePosMs && now - phonePosMs <= 30000u;
+  sensors.locAgeS = sensors.locValid ? uint16_t((now - phonePosMs) / 1000u) : uint16_t(0);
+}
+#endif
+
+void Io::requestRoute(const rehber::poc::walk::Fix& from, bool again) {
+  const float acc = ceilf(from.accM);
+  if (!poc_cam::requestRoute(from.latE7, from.lonE7, uint16_t(acc < 1.0f ? 1.0f : acc > 999.0f ? 999.0f : acc), again, makeMeta()))
+    routeFailPending = true;
+}
 
 #if REHBER_POC_PULSE
 // ---------------- pulse (health/PulseMeter.h; v14 board) ----------------
@@ -568,6 +636,12 @@ void Io::alert(agent::SosKind kind, bool follow) {
     s.accM = at.accM;
     s.ageS = uint16_t(at.ageMs(millis()) / 1000u);
   }
+#elif REHBER_POC_PHONE_POS
+  s.locValid = sensors.locValid;   // only while the watch shows the way
+  s.latE7 = sensors.latE7;
+  s.lonE7 = sensors.lonE7;
+  s.accM = sensors.accM;
+  s.ageS = sensors.locAgeS;
 #endif
   poc_cam::requestSos(s, makeMeta());
 }
@@ -613,7 +687,7 @@ rehber::poc::KeyPair keysNow() {   // a key pulls its pin to GND
 #endif
 
 void readSensors(uint32_t now) {
-  sensors.keyFresh = sensors.imuFresh = sensors.tofFresh = sensors.cellFresh = sensors.wearFresh = false;
+  sensors.keyFresh = sensors.imuFresh = sensors.tofFresh = sensors.cellFresh = sensors.wearFresh = sensors.posFresh = false;
 #if REHBER_BOARD_V13
   if (bootKeyHeld && !keysNow().read && !keysNow().stop) bootKeyHeld = false;   // as below: not a key press as well
   sensors.keysDirect = true;
@@ -761,6 +835,15 @@ void readSensors(uint32_t now) {
     sensors.accM = at.accM;
     sensors.locAgeS = uint16_t(at.ageMs(now) / 1000u);
   }
+  static uint32_t posMs = 0;
+  if (at.have && at.atMs != posMs) {   // a new one: the walking route follows it
+    posMs = at.atMs;
+    sensors.posFresh = true;
+    sensors.pos = rehber::poc::walk::Fix{at.latE7, at.lonE7, float(at.accM), at.moving, float(at.speedCms) * 0.01f,
+                                         float(at.courseDeci) * 0.1f};
+  }
+#elif REHBER_POC_PHONE_POS
+  phonePositionStep(now);
 #endif
   const time_t t = time(nullptr);
   sensors.clockValid = t > 1767225600;
@@ -806,6 +889,17 @@ void handleCameraResults(uint32_t now) {
         rt.onPingResult(r.ping, now);
         break;
       case poc_cam::ResultKind::Update: rt.onUpdateResult(r.ok, now); break;
+      case poc_cam::ResultKind::Route: {
+        const bool waited = rt.readState() == ReadState::Routing;
+        if (waited && r.mp3) poc_audio::adoptAnswer(r.mp3, r.mp3Len);
+        else if (r.mp3) heap_caps_free(r.mp3);
+        if (waited) rt.onRoute(r.answer, r.nav, r.route, r.routeLen, r.mp3 != nullptr, now);
+        if (r.route) {
+          memset(r.route, 0, r.routeLen);   // the way holds where the wearer is and goes
+          heap_caps_free(r.route);
+        }
+        break;
+      }
       case poc_cam::ResultKind::LiveFrame: rt.onLiveFrame(r.ok, now); break;
       case poc_cam::ResultKind::Live:
         if (rt.readState() == ReadState::LiveUpload) {
@@ -841,6 +935,10 @@ void handleCameraResults(uint32_t now) {
   if (liveFailPending) {   // the runtime ignores it unless a live frame is outstanding
     liveFailPending = false;
     rt.onLiveFrame(false, now);
+  }
+  if (routeFailPending) {
+    routeFailPending = false;
+    rt.onRoute(ReadResult::Memory, agent::NavStatus::Unknown, nullptr, 0, false, now);
   }
   if (glassFailPending) {
     glassFailPending = false;
@@ -1137,6 +1235,10 @@ void setup() {
 #else
   ledcAttachChannel(board::MOTOR, ERM_HZ, ERM_BITS, CH_ERM);
   ledcWriteChannel(CH_ERM, 0);
+#if REHBER_POC_TWO_MOTORS
+  ledcAttachChannel(board::MOTOR_RIGHT, ERM_HZ, ERM_BITS, CH_ERM_RIGHT);
+  ledcWriteChannel(CH_ERM_RIGHT, 0);
+#endif
 #endif
 #elif REHBER_POC_VOICE
   // GPIO12 is the mic's DATA input (MTDI strapping pin, held low by its 10 k); no clock on GPIO13 yet.
@@ -1188,7 +1290,7 @@ void setup() {
   const auto plan = rehber::poc::bluetoothStart(configured, setupAtBoot || setupBoot, poc_ble::hangs());
   if (plan.refused) poc_ble::keepHangs(0);   // switched off and on, it is tried again
   bleMode = plan.on || !configured;
-#if REHBER_POC_BLE
+#if REHBER_POC_BLE && !REHBER_POC_PHONE_POS   // for good, until a restart: not where the walking route needs Bluetooth later
   if (!bleMode) esp_bt_controller_mem_release(ESP_BT_MODE_BTDM);
 #endif
   bool tofOk = false;
@@ -1233,6 +1335,8 @@ void setup() {
   cfg.tofPresent = tofOk;
   cfg.obstacleWanted = st.obstacle != 0;
   cfg.gpsPresent = REHBER_POC_GPS;
+  cfg.twoMotors = REHBER_POC_TWO_MOTORS;
+  cfg.phonePosition = REHBER_POC_PHONE_POS && REHBER_POC_BLE && !plan.refused;
   cfg.pulsePresent = pulseOk;
   cfg.micPresent = micOk;
   cfg.provisioned = serverOk;

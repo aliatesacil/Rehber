@@ -22,9 +22,12 @@ const char* kService = "b87a0000-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kCmd = "b87a0001-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kEvent = "b87a0002-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kSetup = "b87a0003-1e75-4bd0-a6f5-2d7b739a1000";
+const char* kLoc = "b87a0004-1e75-4bd0-a6f5-2d7b739a1000";
 constexpr uint8_t kEvReady = 0x40, kEvError = 0x80;
 QueueHandle_t rx_ = nullptr;
 QueueHandle_t setupQ_ = nullptr;      // kEvReady, or kEvError | SetupCode
+QueueHandle_t locQ_ = nullptr;        // one place: a newer position replaces the one that was not read
+volatile bool ending_ = false;        // end(): a link that closes now is not to start the advertising again
 SemaphoreHandle_t setupMtx_ = nullptr;
 agent::SetupAssembler setup_;         // 3 kB blob buffer; guarded by setupMtx_
 BLECharacteristic* event_ = nullptr;
@@ -35,8 +38,43 @@ volatile bool accepted_ = false;      // the last notification left
 // The stack keeps the 0x2902 descriptor itself, and BLE2902 is no help: its value there is always "on". What counts is the
 // SUBSCRIBE event (also given again when a bonded phone comes back) and that link's encryption at the moment of asking.
 volatile uint16_t sub_ = BLE_HS_CONN_HANDLE_NONE;
+bool up_ = false;                     // the stack runs
+BLECharacteristic* made_[4] = {};     // what end() has to free: the library forgets them with its server
 void forgetPhone() { sub_ = BLE_HS_CONN_HANDLE_NONE; }
+
+// On the street (begin(..., true)) only a phone that was paired before may write, listen or stay: pairing here asks nobody,
+// and a passer-by's "position" would turn the wearer the wrong way. A watch that never had a phone takes the first one.
+// Known by its identity address, which a determined attacker can copy: "Just Works" promises no more. NOT TRIED ON A BOARD.
+bool knownOnly_ = false;
+ble_addr_t known_[CONFIG_BT_NIMBLE_MAX_BONDS];
+int knownN_ = 0;
+bool stranger(const ble_gap_conn_desc* d) {
+  if (!knownOnly_ || knownN_ == 0) return false;
+  for (int i = 0; i < knownN_; ++i)
+    if (ble_addr_cmp(&known_[i], &d->peer_id_addr) == 0) return false;
+  return true;
+}
+class AuthCb : public BLESecurityCallbacks {
+  void onAuthenticationComplete(ble_gap_conn_desc* d) override {   // the link's encryption changed
+    if (!d->sec_state.encrypted) return;
+    if (stranger(d)) {
+      ble_store_util_delete_peer(&d->peer_id_addr);   // else it would be "paired before" the next time
+      ble_gap_terminate(d->conn_handle, BLE_ERR_REM_USER_CONN_TERM);
+      Serial.println("ble: unknown phone refused");
+    } else if (knownOnly_ && knownN_ == 0) {
+      known_[knownN_++] = d->peer_id_addr;
+    }
+  }
+};
+AuthCb authCb_;
+struct WriteCb : BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic* c, ble_gap_conn_desc* d) override {
+    if (!stranger(d)) onWrite(c);
+  }
+  void onWrite(BLECharacteristic*) override = 0;
+};
 #else
+using WriteCb = BLECharacteristicCallbacks;
 BLE2902* ccc_ = nullptr;              // its write asks for encryption, but its value outlives the link
 volatile bool link_ = false;
 void forgetPhone() {
@@ -54,7 +92,7 @@ class ServerCb : public BLEServerCallbacks {
   }
   void onDisconnect(BLEServer* s) override {
     forgetPhone();
-    s->startAdvertising();
+    if (!ending_) s->startAdvertising();
   }
 };
 
@@ -62,13 +100,13 @@ class EventCb : public BLECharacteristicCallbacks {
   void onStatus(BLECharacteristic*, Status s, uint32_t) override { accepted_ = s == Status::SUCCESS_NOTIFY; }   // inside notify()
 #if defined(CONFIG_NIMBLE_ENABLED)
   void onSubscribe(BLECharacteristic*, ble_gap_conn_desc* desc, uint16_t value) override {
-    if (value & 1) sub_ = desc->conn_handle;
+    if ((value & 1) && !stranger(desc)) sub_ = desc->conn_handle;
     else if (sub_ == desc->conn_handle) forgetPhone();
   }
 #endif
 };
 
-class CmdCb : public BLECharacteristicCallbacks {
+class CmdCb : public WriteCb {
   void onWrite(BLECharacteristic* c) override {
     String v = c->getValue();
     if (v.length() != 4 || !rx_) return;
@@ -78,7 +116,7 @@ class CmdCb : public BLECharacteristicCallbacks {
   }
 };
 // Every write is one frame. The frames never reach the log: they carry passwords and the token.
-class SetupCb : public BLECharacteristicCallbacks {
+class SetupCb : public WriteCb {
   void onWrite(BLECharacteristic* c) override {
     if (!setupQ_ || !setupMtx_) return;
     xSemaphoreTake(setupMtx_, portMAX_DELAY);   // the loop holds it only while it parses a finished blob
@@ -92,16 +130,25 @@ class SetupCb : public BLECharacteristicCallbacks {
     xQueueSend(setupQ_, &ev, 0);
   }
 };
+class LocCb : public WriteCb {
+  void onWrite(BLECharacteristic* c) override {
+    rehber::protocol::PhonePosition q;
+    if (locQ_ && rehber::protocol::parsePhonePosition(c->getData(), c->getLength(), q)) xQueueOverwrite(locQ_, &q);
+  }
+};
 ServerCb serverCb_;
+LocCb locCb_;
 EventCb eventCb_;
 CmdCb cmdCb_;
 SetupCb setupCb_;
 
 bool start(const char* name) {
-  rx_ = xQueueCreate(8, 4);
-  setupQ_ = xQueueCreate(4, 1);
-  setupMtx_ = xSemaphoreCreateMutex();
-  if (!rx_ || !setupQ_ || !setupMtx_) return false;
+  if (!rx_) rx_ = xQueueCreate(8, 4);
+  if (!setupQ_) setupQ_ = xQueueCreate(4, 1);
+  if (!setupMtx_) setupMtx_ = xSemaphoreCreateMutex();
+  if (!locQ_) locQ_ = xQueueCreate(1, sizeof(rehber::protocol::PhonePosition));
+  if (!rx_ || !setupQ_ || !setupMtx_ || !locQ_) return false;
+  ending_ = false;
 #if defined(CONFIG_BLUEDROID_ENABLED)
   // BLE only. The core starts the controller in dual mode (BR/EDR + BLE) and keeps Classic Bluetooth's reserved
   // DRAM; with the camera's DMA buffers taken first, Bluedroid then failed to allocate and the board crashed in a boot
@@ -120,6 +167,11 @@ bool start(const char* name) {
   const bool started = BLEDevice::init(name);
 #endif
   if (!started) return false;
+#if defined(CONFIG_NIMBLE_ENABLED)
+  knownN_ = 0;
+  if (knownOnly_ && ble_store_util_bonded_peers(known_, &knownN_, CONFIG_BT_NIMBLE_MAX_BONDS) != 0) knownN_ = 0;
+  BLEDevice::setSecurityCallbacks(&authCb_);
+#endif
   BLEDevice::setMTU(247);   // DATA frame: 3 + 240 bytes; ATT write payload = MTU - 3
   BLESecurity::setAuthenticationMode(ESP_LE_AUTH_REQ_SC_BOND);   // bonded, no MITM claim (no display / keys)
   BLESecurity::setCapability(ESP_IO_CAP_NONE);
@@ -139,6 +191,13 @@ bool start(const char* name) {
   BLECharacteristic* setup =
       svc->createCharacteristic(kSetup, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_ENC);
   if (!cmd || !event_ || !setup) return false;
+#if REHBER_POC_PHONE_POS   // only a watch that asks for it: the phone keeps its position permission ready for whoever has LOC
+  BLECharacteristic* loc =
+      svc->createCharacteristic(kLoc, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_ENC);
+  if (!loc) return false;
+  loc->setAccessPermissions(ESP_GATT_PERM_WRITE_ENCRYPTED);
+  loc->setCallbacks(&locCb_);
+#endif
   cmd->setAccessPermissions(ESP_GATT_PERM_WRITE_ENCRYPTED);
   cmd->setCallbacks(&cmdCb_);
   event_->setAccessPermissions(ESP_GATT_PERM_READ_ENCRYPTED);
@@ -150,6 +209,12 @@ bool start(const char* name) {
 #endif
   setup->setAccessPermissions(ESP_GATT_PERM_WRITE_ENCRYPTED);
   setup->setCallbacks(&setupCb_);
+#if defined(CONFIG_NIMBLE_ENABLED)
+  made_[0] = cmd, made_[1] = event_, made_[2] = setup;
+#if REHBER_POC_PHONE_POS
+  made_[3] = loc;
+#endif
+#endif
   svc->start();
   BLEAdvertising* adv = BLEDevice::getAdvertising();
   adv->addServiceUUID(kService);   // the app scans with a service-UUID filter
@@ -180,17 +245,39 @@ bool keepHangs(uint8_t n) {
 
 // The library waits for its Bluetooth host without a limit, and the core watches the loop task only when asked. The task
 // watchdog (5 s and a restart in this core's build) ends the wait, the count ends the restarts.
-bool begin(const char* name) {
+bool begin(const char* name, bool knownOnly) {
+  knownOnly_ = knownOnly;
   if (esp_task_wdt_add(nullptr) != ESP_OK) return false;
   const uint32_t t0 = millis();
   const bool ok = keepHangs(uint8_t(hangs() + 1)) && start(name);
+  up_ = ok;
+  if (!ok) BLEDevice::deinit(false);   // half a start keeps no memory
   keepHangs(0);
   esp_task_wdt_delete(nullptr);
   Serial.printf("ble: start %d in %lu ms (watchdog 5000)\n", ok, (unsigned long)(millis() - t0));
   return ok;
 }
 
+void end() {
+  if (!up_) return;
+  up_ = false;
+  ending_ = true;
+  forgetPhone();
+  event_ = nullptr;          // the library deletes its server and what hangs on it ...
+  BLEDevice::stopAdvertising();
+  BLEServer* server = BLEDevice::getServer();
+  if (server && server->getConnectedCount()) {   // ... so nobody may still write to it: the phone goes first
+    server->disconnect(server->getConnId());
+    for (int i = 0; i < 50 && server->getConnectedCount(); ++i) delay(10);
+  }
+  BLEDevice::deinit(false);  // false: the memory stays, so that it can start again
+  for (BLECharacteristic*& c : made_) delete c, c = nullptr;   // (the service itself cannot be freed: some 300 bytes a route)
+  if (locQ_) xQueueReset(locQ_);
+  Serial.println("ble: off");
+}
+
 bool connected() {
+  if (!up_) return false;
   const uint16_t h = sub_;
   ble_gap_conn_desc desc;
   return h != BLE_HS_CONN_HANDLE_NONE && ble_gap_conn_find(h, &desc) == 0 && desc.sec_state.encrypted;
@@ -198,7 +285,8 @@ bool connected() {
 #else
 uint8_t hangs() { return 0; }
 bool keepHangs(uint8_t) { return true; }
-bool begin(const char* name) { return start(name); }
+bool begin(const char* name, bool) { return start(name); }
+void end() {}   // the ESP32 changes its mode with a restart
 bool connected() { return link_ && ccc_ && ccc_->getNotifications(); }
 #endif
 bool accepted() { return accepted_; }
@@ -211,6 +299,8 @@ void send(const uint8_t p[8]) {
   event_->setValue(const_cast<uint8_t*>(p), 8);
   if (connected()) event_->notify();
 }
+
+bool popPosition(rehber::protocol::PhonePosition& out) { return locQ_ && xQueueReceive(locQ_, &out, 0) == pdTRUE; }
 
 SetupEvent popSetup(agent::SetupCode& code) {
   uint8_t ev = 0;
@@ -240,11 +330,13 @@ void unlockSetupBlob() {
 namespace poc_ble {
 uint8_t hangs() { return 0; }
 bool keepHangs(uint8_t) { return true; }
-bool begin(const char*) { return false; }
+bool begin(const char*, bool) { return false; }
 bool connected() { return false; }
 bool accepted() { return false; }
 bool popCommand(uint8_t*) { return false; }
 void send(const uint8_t*) {}
+bool popPosition(rehber::protocol::PhonePosition&) { return false; }
+void end() {}
 SetupEvent popSetup(rehber::poc::agent::SetupCode&) { return SetupEvent::None; }
 bool lockSetupBlob(const uint8_t*&, size_t&) { return false; }
 void unlockSetupBlob() {}

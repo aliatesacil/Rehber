@@ -69,6 +69,7 @@ import panel_guide
 import reminders
 import tr_dates
 import tr_facts
+import walk_words
 import web_lookup
 from scene import (
     _DIGIT_YEAR_RE,
@@ -212,15 +213,16 @@ SETTING_VALUES = {
     'speed': ('fast', 'careful'),  # answer speed (§4.11); the wristband reports it back as `spd`
 }
 FLOW_ACTIONS = ('read', 'look', 'light', 'seek', 'repeat', 'clock', 'status', 'sos', 'setup', 'glass', 'dir',
-                'remind', 'live', 'forget', 'alarm', 'alarmoff', 'snooze', 'update', 'pulse', 'locate')
+                'remind', 'live', 'forget', 'alarm', 'alarmoff', 'snooze', 'update', 'pulse', 'locate', 'nav')
 # Flow actions that carry a value (CAM_PARCASI_VE_SESSIZ_YON.md §4.3); every other flow action is
 # valueless. `dir`: the clock direction (1-12) the wristband vibrates after the answer. `remind`
 # (§4.8): whole minutes from now, 1-1440, for a reminder the wristband keeps; 0 deletes them all
 # (the wristband applies it the moment the reply arrives, so STOP over the answer keeps it).
 # `live` (§4.10): the live look or panel guide loop the wristband starts after the answer.
+# `nav` (YOL_TARIFI.md): the walking route; `start` after the answer, `stop` the moment the reply arrives.
 FLOW_VALUES = {'dir': tuple(str(hour) for hour in range(1, 13)),
                'remind': tuple(str(minutes) for minutes in range(0, reminders.MAX_MINUTES + 1)),
-               'live': ('look', 'panel'),
+               'live': ('look', 'panel'), 'nav': ('start', 'stop'),
                # §4.17: an alarm the wristband keeps and rings (alarms.py pack); alarmoff 0 = all, 1 = the ringing one
                'alarm': _AlarmValues(), 'alarmoff': _AlarmValues('0', '1'),
                'snooze': tuple(str(minutes) for minutes in range(1, alarms.SNOOZE_MAX + 1))}
@@ -347,7 +349,8 @@ def parse_actions(header):
 
 
 # --- §4.5 X-Device-State --------------------------------------------------------------------
-_STATE_BOOLS = ('usb', 'low', 'quiet', 'fall', 'cloud', 'alerts', 'ble', 'gps', 'clock', 'last', 'mic', 'live', 'ring', 'hr')
+_STATE_BOOLS = ('usb', 'low', 'quiet', 'fall', 'cloud', 'alerts', 'ble', 'gps', 'clock', 'last', 'mic', 'live', 'ring', 'hr',
+                'nav')   # YOL_TARIFI.md §4: absent = no walking guide in its firmware, 1 = guiding now
 _STATE_SPEEDS = {'f': 'fast', 'c': 'careful'}   # `spd` (§4.11): stored as the `speed` action's value
 _STATE_INTS = {'bat': (0, 6000), 'vol': (0, 2), 'rate': (MIN_RATE, MAX_RATE), 'wifi': (-127, 0),
                'contacts': (0, 3), 'rem': (0, reminders.MAX_PER_KEY), 'lage': (0, 86400)}
@@ -2524,6 +2527,11 @@ def match_intent(text, state=None):
         if urgent == 'self_harm' or danger_topic(norm) is None:   # "göğsüm ağrıyor, beklesem mi?": the fixed warning
             return 'help', {'urgent': urgent}
 
+    # The walking route (YOL_TARIFI.md §3.1), before "bitir" (stop), "tarif et" (the camera) and "adres" (the location).
+    walk = walk_words.understand(text, guiding=bool(state.get('nav')))
+    if walk is not None and (walk[0] != 'arrived' or 'nav' in state):
+        return ('crossing', {}) if walk[0] == 'cross' else ('nav', {'kind': walk[0], 'goal': walk[1]})
+
     # 1. Settings that name what they change ("sessiz modu kapat" is not STOP). Named sounds come
     # first: "su sesini kapat" is the water sound, not the volume; "yalnız alarmları dinle" a mask.
     sound = _sound_intent(text, norm)
@@ -2980,7 +2988,7 @@ def geocoder_from_env(transport=None):
 # The model never sets a reminder: the minutes and the words are taken from the user's sentence here.
 # Nor `live`, `speed` or `forget` (§4.10, §4.11): the server takes them from the user's own sentence.
 NOT_FOR_LLM = ('look', 'dir', 'remind', 'live', 'speed', 'forget', 'alarm', 'alarmoff', 'snooze', 'update',
-               'pulse', 'locate')
+               'pulse', 'locate', 'nav')
 LLM_ACTIONS = tuple(name for name in ACTION_NAMES if name not in NOT_FOR_LLM)
 LLM_LOOK_MODES = ('none',) + LOOK_MODES
 LLM_STATUSES = (
@@ -5070,6 +5078,7 @@ class Agent:
         self.live = live if live is not None else LiveStore()
         self.menus = menu_mod.MenuStore()
         self.firmware = None         # firmware_update.install(): the watch's new program (§4.19)
+        self.walk = None             # walk_route.install(): the walking route (YOL_TARIFI.md)
         self.menu_ready = False      # menu.install(): the service answers a camera turn of mode 'menu'
         self.vision = vision if vision is not None else LiveVision()
         self.instructions = instructions if instructions is not None else InstructionStore()
@@ -5385,7 +5394,7 @@ class Agent:
     _DESK_NEVER = ('stop', 'sos', 'contacts', 'call112', 'setup', 'glass', 'crossing', 'gas', 'danger', 'volume', 'louder', 'quiet', 'profile',
                    'rate', 'speed', 'obstacle', 'fall', 'cloud', 'alerts', 'sounds', 'sound_list', 'sound_heard',
                    'sounds_no_mic', 'remind', 'alarm', 'help', 'live_off', 'live_status', 'forget', 'instruction_add',
-                   'instruction_list', 'instruction_clear', 'pulse')
+                   'instruction_list', 'instruction_clear', 'pulse', 'nav')
     # Heard before the memory commands and the connector tools (§4.13, §4.14): the device, safety and settings
     # commands, reminders, help, live look controls, "unut" and the standing instructions.
     _OWN_COMMANDS = _DESK_NEVER + ('live_look', 'live_panel')
@@ -5672,18 +5681,18 @@ class Agent:
     def _fast_forget(self, params, text, ctx):
         kept = (_say(ctx, ' Hatırlamamı istediklerin de kalır.', ' Hatırlamamı istedikleriniz de kalır.')
                 if self.memories.count(ctx.key) else '')
+        what = 'Konuşma geçmişini, son okumaları ve kayıtlı evi' if self._has_home(ctx) else 'Konuşma geçmişini ve son okumaları'
         reply = self._reply(_say(
-            ctx, 'Konuşma geçmişini ve son okumaları sileyim mi? Ayarlar, hatırlatıcılar ve talimatlar kalır.' + kept +
-                 ' Evet ya da hayır de.',
-            'Konuşma geçmişini ve son okumaları sileyim mi? Ayarlar, hatırlatıcılar ve talimatlar kalır.' + kept +
-            ' Evet ya da hayır deyin.'), intent='confirm_forget')
+            ctx, what + ' sileyim mi? Ayarlar, hatırlatıcılar ve talimatlar kalır.' + kept + ' Evet ya da hayır de.',
+            what + ' sileyim mi? Ayarlar, hatırlatıcılar ve talimatlar kalır.' + kept + ' Evet ya da hayır deyin.'),
+                            intent='confirm_forget')
         reply.pending = {'kind': 'forget'}
         return reply
 
     def _forget_now(self, ctx):
         """"Evet" to "unut": the conversation (§4.7 and the 30 min context of §4.13), the read memory, the live session,
-        pending turns, a computer task (its words may hold spoken secrets) and what the connector tools keep for
-        "ikincisi" go; settings, reminders, instructions and the long-term memory stay ("hafızanı tamamen sil" deletes
+        pending turns, a computer task (its words may hold spoken secrets), where the wearer walks and the saved home
+        (YOL_TARIFI.md) and what the connector tools keep for "ikincisi" go; settings, reminders, instructions and the long-term memory stay ("hafızanı tamamen sil" deletes
         that).
         `forget` also clears the answer the wristband keeps for "tekrar"."""
         self.dialogue.forget(ctx.key)
@@ -5698,11 +5707,17 @@ class Agent:
                 self.router.forget(key=ctx.key)
             except Exception:  # noqa: BLE001 - forgetting never fails because of a connector
                 pass
+        home = self.walk is not None and self.walk.forget(ctx.key)
         kept = (_say(ctx, " Hatırlamamı istediklerin duruyor; onları 'hafızanı tamamen sil' siler.",
                      " Hatırlamamı istedikleriniz duruyor; onları 'hafızanı tamamen sil' siler.")
                 if self.memories.count(ctx.key) else '')
-        return self._reply('Unuttum. Konuşma geçmişi ve son okumalar silindi; ayarlar, hatırlatıcılar ve talimatlar '
-                           'duruyor.' + kept, [('forget', None)], intent='forget')
+        gone = 'Konuşma geçmişi, son okumalar ve kayıtlı ev silindi' if home else 'Konuşma geçmişi ve son okumalar silindi'
+        # a route that is being walked ends too: its destination is forgotten here and could not be asked for again
+        return self._reply(f'Unuttum. {gone}; ayarlar, hatırlatıcılar ve talimatlar duruyor.' + kept,
+                           [('forget', None)] + ([('nav', 'stop')] if ctx.state.get('nav') else []), intent='forget')
+
+    def _has_home(self, ctx):
+        return self.walk is not None and self.walk.homes.get(ctx.key) is not None
 
     # Confirm questions only an explicit, spoken, clearly heard "evet" answers (§4.12-§4.14): their intent.
     _STRICT_CONFIRMS = {'desk': 'confirm_desk', 'tool': 'confirm_tool', 'memory_clear': 'confirm_memory_clear'}
@@ -5755,7 +5770,9 @@ class Agent:
             return self._forget_now(ctx)
         if kind == 'memory_clear':
             count = self.memories.clear(ctx.key)
-            return self._reply(memory_mod.cleared_speech(count, tr_number), intent='memory_cleared')
+            home = self.walk is not None and self.walk.forget(ctx.key)
+            speech = memory_mod.cleared_speech(count, tr_number) if count or not home else 'Hafıza silindi.'
+            return self._reply(speech + (' Kayıtlı ev de silindi.' if home else ''), intent='memory_cleared')
         if kind == 'tool':
             return self._tool_execute(pending.get('confirm'), ctx)
         return self._desk_execute(pending.get('confirm') or {}, ctx)
@@ -6109,6 +6126,8 @@ class Agent:
             return params.get('on') == 0 or params.get('value') == 0
         if intent in ('remind', 'alarm'):
             return params.get('kind') == 'cancel'
+        if intent == 'nav':
+            return params.get('kind') in ('home_save', 'home_drop')   # a wrong route is only stopped; the home is overwritten
         return False
 
     def _confirm(self, match, text, ctx):
@@ -6338,10 +6357,13 @@ class Agent:
             removed = self.memories.remove(ctx.key, command['query'])
             return self._reply(memory_mod.forgot_speech(removed, tr_number), intent='memory_forgot')
         count = self.memories.count(ctx.key)   # forget_all: asked first, a spoken "evet" deletes
-        if not count:
+        home = self._has_home(ctx)
+        if not count and not home:
             return self._reply(memory_mod.list_speech([]), intent='memory_list')
-        reply = self._reply(memory_mod.clear_question(count, ctx.profile == 'yasli', tr_number),
-                            intent='confirm_memory_clear')
+        question = memory_mod.clear_question(count, ctx.profile == 'yasli', tr_number) if count else \
+            _say(ctx, 'Kayıtlı evi kalıcı olarak sileyim mi? Evet ya da hayır de.',
+                 'Kayıtlı evi kalıcı olarak sileyim mi? Evet ya da hayır deyin.')
+        reply = self._reply(('Kayıtlı ev de silinir. ' if count and home else '') + question, intent='confirm_memory_clear')
         reply.pending = {'kind': 'memory_clear'}
         return reply
 
@@ -7660,6 +7682,15 @@ class Agent:
             return self._reply('Bu bileklikte nabız ölçer yok.')
         return self._reply('Nabzını ölçüyorum. Kolunu kıpırdatma.' if ctx.profile != 'yasli' else
                            'Nabzınızı ölçüyorum. Kolunuzu kıpırdatmayın.', [('pulse', None)])
+
+    def _fast_nav(self, params, text, ctx):
+        """YOL_TARIFI.md §3.1: walk_route.Guide answers; the wristband asks for the route itself and follows it."""
+        kind = params['kind']
+        if kind == 'arrived' and ctx.heard_logprob is not None and not (self.walk is not None and self.walk.at_the_end(ctx)):
+            return self._confirm(('sos', {}), text, ctx)   # spoken, and nowhere near: "Yardım!" is heard as "Vardım"
+        if self.walk is None:
+            return self._reply('Yol tarifi bu sunucuda açık değil.')
+        return self._reply(*self.walk.answer(kind, params['goal'], text, ctx, self.llm_allowed(ctx)))
 
     def _fast_location(self, params, text, ctx):
         loc = ctx.state.get('loc')

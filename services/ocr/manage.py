@@ -639,8 +639,13 @@ class Manager:
                 payload = {'ok': False, 'error': 'not_found', 'speech': 'Bu bilgi hafızada yok.'}
         elif op == 'clear':
             payload['removed'] = store.clear(key)
+            self._forget_walk(key)        # as "hafızanı tamamen sil" on the wristband
         payload['items'] = self._memory_items(key)
         return OK, payload, ()
+
+    def _forget_walk(self, key):
+        walk = getattr(self.agent, 'walk', None)
+        return walk is not None and walk.forget(key)
 
     # --- standing instructions (§4.11) ------------------------------------------------------------------------
     def _instructions(self, key, body):
@@ -675,6 +680,7 @@ class Manager:
         if body.get('what') != 'conversation':
             return _bad_op()
         cleared = self.agent.conversation.clear(key)
+        home = self._forget_walk(key)     # where the wearer walks and the saved home, as "unut" on the wristband
         dialogue = getattr(self.agent, 'dialogue', None)
         if dialogue is not None:
             dialogue.forget(key)      # a pending "evet" question goes with its conversation
@@ -685,7 +691,8 @@ class Manager:
             except Exception:  # noqa: BLE001 - forgetting never fails because of a connector
                 pass
         return OK, {'ok': True, 'cleared': cleared,
-                    'speech': 'Konuşma geçmişi silindi. Hatırlamamı istedikleriniz duruyor.'}, ()
+                    'speech': ('Konuşma geçmişi ve kayıtlı ev silindi.' if home else 'Konuşma geçmişi silindi.') +
+                              ' Hatırlamamı istedikleriniz duruyor.'}, ()
 
     # --- connectors (§4.14) -----------------------------------------------------------------------------------
     def _connectors(self, key, body):

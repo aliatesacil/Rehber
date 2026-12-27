@@ -39,7 +39,8 @@
  <!-- Optional "Arka planda çalış" (off by default): RehberLinkService keeps the bracelet link and
       fall/SOS handling (EmergencyCenter) running with the screen off and after the app is swiped
       away (stopWithTask="false"; "Durdur" in its notification ends it), and phone navigation and
-      the sound monitor while the main screen exists.
+      the sound monitor while the main screen exists. A band without a receiver also borrows the
+      phone's position through it (PhonePosition), only while the band asks.
       Android 14+ needs one FOREGROUND_SERVICE_* permission per declared type; the service starts
       with only the types whose runtime permission is granted (BackgroundPolicy.serviceTypes).
       WAKE_LOCK keeps the 2 s heartbeat going (the band disarms after 7 s without it). -->

@@ -23,7 +23,9 @@ public final class Diagnostics {
     }
 
     public void add(long atMs, int eventId, int result) {
-      if (eventId == Protocol.EVT_STATUS || eventId == Protocol.EVT_ACK) return;
+      // Routine packets would push the ones that matter out.
+      if (eventId == Protocol.EVT_STATUS || eventId == Protocol.EVT_ACK || eventId == Protocol.EVT_LOCATION_WANTED)
+        return;
       items.addFirst(new long[] {atMs, eventId, result});
       while (items.size() > capacity) items.removeLast();
     }

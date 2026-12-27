@@ -81,6 +81,21 @@
 #ifndef REHBER_POC_GPS
 #define REHBER_POC_GPS (!REHBER_POC_VOICE || REHBER_BOARD_V14)
 #endif
+// A second motor on the module watch, so that a left turn is felt on the left and a right turn on the right (YOL_TARIFI.md
+// section 2). 0 = one motor: left and right are then told apart by their rhythm alone. 1 = the second one is soldered to
+// xiaos3::MOTOR_RIGHT and sits on the strap's right side; the one in the case is then "left" and the general one.
+#ifndef REHBER_POC_TWO_MOTORS
+#define REHBER_POC_TWO_MOTORS 0
+#endif
+#if REHBER_POC_TWO_MOTORS && (!REHBER_BOARD_V13 || REHBER_BOARD_V14)
+#error "REHBER_POC_TWO_MOTORS: only the module watch (REHBER_BOARD_V13) has a drawn place for the second motor"
+#endif
+// Walking route on the module watch (docs/architecture/YOL_TARIFI.md): it has no satellite receiver, so while it shows the way
+// Bluetooth is on and the phone in the pocket gives the position. ESP32-S3 only. NOT TRIED ON A BOARD: camera, Wi-Fi and
+// Bluetooth together have not been seen to fit into its memory; 0 takes the feature out and gives Bluetooth's memory back.
+#ifndef REHBER_POC_PHONE_POS
+#define REHBER_POC_PHONE_POS (REHBER_BOARD_V13 && !REHBER_POC_GPS)
+#endif
 // Pulse, only when asked for (health/PulseMeter.h): the v14 board's skin-side MAX30101. The number is spoken and forgotten:
 // it is not logged, stored or sent anywhere.
 #ifndef REHBER_POC_PULSE

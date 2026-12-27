@@ -21,6 +21,8 @@ struct GnssPosition {
   int32_t latE7 = 0, lonE7 = 0;
   uint16_t accM = 0;
   uint32_t atMs = 0;
+  bool moving = false;   // speed and course below come from the receiver
+  uint16_t speedCms = 0, courseDeci = 0;
   uint32_t ageMs(uint32_t nowMs) const { return uint32_t(nowMs - atMs); }
   bool fresh(uint32_t nowMs, uint32_t maxAgeMs) const { return have && ageMs(nowMs) <= maxAgeMs; }
 };
@@ -73,7 +75,8 @@ class GnssReceiver {
     }
     if (utc_.posValid && usable_ && uint32_t(nowMs - accMs_) < 5000) {
       if (good_ < 255) ++good_;
-      if (good_ >= settle_) pos_ = GnssPosition{true, utc_.latE7, utc_.lonE7, accM_, nowMs};
+      if (good_ >= settle_) pos_ = GnssPosition{true, utc_.latE7, utc_.lonE7, accM_, nowMs, utc_.speedValid && utc_.courseValid,
+                                                 utc_.speedCms, utc_.courseDeci};
     } else {
       good_ = 0;
     }

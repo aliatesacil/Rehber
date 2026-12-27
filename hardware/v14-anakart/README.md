@@ -35,7 +35,8 @@ Eksen: iç boşluğun köşesi sıfır, x parmağa, y başparmaktan uzağa, mm.
 ## Konum ve nabız
 
 - **"Neredeyim?"** denince alıcı uyanır, konumu bulur, yeniden uyur. Acil çağrıda önce çağrı gider; konum sonra bulunursa ek ileti gider.
-- **Yol tarifi, karşıya geçme ve yön için kullanılmaz:** sokakta metrelerce yanılır.
+- **Karşıya geçme için kullanılmaz:** sokakta metrelerce yanılır.
+- **Yol tarifi** (27 Aralık 2026 kullanıcı kararı): dönüşler titreşimle verilir, tek motor olduğu için sol ve sağ ritimle ayrılır. Sokakta ve kartta denenmedi: [YOL_TARIFI.md](../../docs/architecture/YOL_TARIFI.md). Sağ yana ikinci motor için kartta ne değişeceği: [öneri](../v13-modullu/YON_TITRESIMI.md#v14-için-öneri), çizilmedi.
 - **"Nabzımı ölç"** 30 saniye sürer, yalnız sorulunca çalışır. Tıbbi cihaz olarak sunulmaz: sayıyı yorumlamaz, kaydetmez, hiçbir yere göndermez, acil çağrı başlatmaz. Yayımlanmış denemelerde bu tür algılayıcının hatası bilekte %4,6–9,3, parmakta %0,9–1,3.
 - Konum bulma süresi, anten ve nabız hatası bu saatte **ölçülmedi**. Sözleşme: [TELEFONSUZ_AJAN.md §4.20](../../docs/architecture/TELEFONSUZ_AJAN.md).
 

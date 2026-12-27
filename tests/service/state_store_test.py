@@ -118,7 +118,8 @@ class Restart(unittest.TestCase):
         # memories: what the user asked to be remembered (§4.13, memory_test.py)
         # alarm_labels: what an alarm was set for (§4.17, alarm_agent_test.py)
         # sos_events: the wristband's repeats of one alert (PROTOKOL.md): random number, kind, times, counts; no person, no place
-        self.assertEqual(tables, {'reminders', 'sos_sends', 'sos_last', 'sos_events', 'instructions', 'memories', 'alarm_labels'})
+        # homes: the home the wearer asked to be saved (YOL_TARIFI.md §3.1, walk_route_test.py); destinations are never written
+        self.assertEqual(tables, {'reminders', 'sos_sends', 'sos_last', 'sos_events', 'instructions', 'memories', 'alarm_labels', 'homes'})
         self.assertEqual(os.stat(self.path).st_mode & 0o777, 0o600)   # only its owner reads it
 
     def test_create_app_uses_the_file_when_set(self):

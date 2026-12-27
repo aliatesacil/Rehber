@@ -9,9 +9,9 @@ import java.util.*;
 
 /**
  * All state is confined to the main looper. Only one GATT operation is in flight: the MTU
- * exchange after connecting, a command write, or one first-setup frame (§3 of
- * docs/architecture/TELEFONSUZ_AJAN.md). Queued commands go first, then the end of the wristband's call for help
- * ({@link WristCall}), then pending setup frames.
+ * exchange after connecting, a command write, one first-setup frame (§3 of
+ * docs/architecture/TELEFONSUZ_AJAN.md) or one position. Queued commands go first, then the end of the wristband's
+ * call for help ({@link WristCall}), then pending setup frames, then the phone's position ({@link PositionLane}).
  */
 @SuppressLint("MissingPermission")
 public final class BleLink {
@@ -42,6 +42,11 @@ public final class BleLink {
   // After "saved" the bracelet tries Wi-Fi (up to 45 s) and the server (up to 50 s), then sends one more
   // SETUP_RESULT (16..25). The listener is kept that long for it.
   private static final long LINK_RESULT_TIMEOUT_MS = 110000;
+  /**
+   * A wristband that was waited for connects while the phone sleeps: awake for the pairing check and,
+   * if that fails, until the pulse waits again ({@link BandPresence#shouldWait}).
+   */
+  static final long AWAKE_MS = 40_000L;
 
   /**
    * After its SOS or confirmed fall the wristband says "telefona gönderildi" only when the phone has written
@@ -56,7 +61,7 @@ public final class BleLink {
   private final WristCall call;
   private final Handler h = new Handler(Looper.getMainLooper());
   private BluetoothGatt gatt;
-  private BluetoothGattCharacteristic cmd, evt, setup;
+  private BluetoothGattCharacteristic cmd, evt, setup, loc;
   private BluetoothLeScanner scanner;
   private boolean ready = false,
       busy = false,
@@ -64,6 +69,15 @@ public final class BleLink {
       configuring = false,
       receiverRegistered = false,
       mtuPending = false;
+  /** {@link #gatt} comes from {@link #awaitAddress}; written on the main looper, also read by Android's callback. */
+  private volatile boolean awaited = false;
+  /** … and the wristband has not come yet. */
+  private boolean waiting = false;
+  /** elapsedRealtime when a wristband that was waited for came last; 0 when none did. */
+  private long cameAt = 0;
+  private final PowerManager.WakeLock awake;
+  private final PositionLane position = new PositionLane();
+  private final BandRest rest = new BandRest();
   private int mtu = SetupBlob.DEFAULT_MTU;
   private int sequence = 0;
   private int lastSentOpcode = -1;
@@ -114,6 +128,11 @@ public final class BleLink {
   private final BroadcastReceiver bonds =
       new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
+          if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(i.getAction())) {
+            // Android forgets a waiting connection without a word when Bluetooth goes off; the pulse waits again.
+            if (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, 0) != BluetoothAdapter.STATE_ON) stopWaiting();
+            return;
+          }
           BluetoothDevice d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
           if (gatt == null || d == null || !d.equals(gatt.getDevice())) return;
           int state = i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, 10);
@@ -127,7 +146,11 @@ public final class BleLink {
     context = c;
     listener = l;
     call = w;
+    PowerManager pm = c.getSystemService(PowerManager.class);
+    awake = pm == null ? null : pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "rehber:bileklik-geliyor");
+    if (awake != null) awake.setReferenceCounted(false);
     IntentFilter f = new IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
+    f.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
     if (Build.VERSION.SDK_INT >= 33) c.registerReceiver(bonds, f, Context.RECEIVER_EXPORTED);
     else c.registerReceiver(bonds, f);
     receiverRegistered = true;
@@ -269,6 +292,48 @@ public final class BleLink {
     }
   }
 
+  /**
+   * Waits for a paired wristband that switches its Bluetooth on only for a walk: one pending
+   * connection that Android's Bluetooth completes by itself when the wristband advertises, also while
+   * the phone sleeps. No scan, no time limit and no status text; false when it cannot begin.
+   */
+  public boolean awaitAddress(String address) {
+    if (gatt != null || scanning || !mayConnect() || CompanionPairing.normalize(address) == null) return false;
+    BluetoothManager manager = context.getSystemService(BluetoothManager.class);
+    BluetoothAdapter a = manager == null ? null : manager.getAdapter();
+    try {
+      if (a == null || !a.isEnabled()) return false;
+      BluetoothDevice d = a.getRemoteDevice(CompanionPairing.normalize(address));
+      if (d.getBondState() != BluetoothDevice.BOND_BONDED) return false;
+      awaited = waiting = true;
+      gatt = d.connectGatt(context, true, callback, BluetoothDevice.TRANSPORT_LE);
+    } catch (SecurityException e) {
+      gatt = null; // the permission was withdrawn meanwhile
+    }
+    if (gatt == null) awaited = waiting = false;
+    return gatt != null;
+  }
+
+  /** Linked, connecting, waiting for a wristband or scanning: nothing else may begin by itself. */
+  public boolean isBusy() {
+    return gatt != null || scanning;
+  }
+
+  /** Since a wristband that was waited for came last, whatever became of it; Long.MAX_VALUE when none did. */
+  public long msSinceItCame() {
+    return cameAt == 0 ? Long.MAX_VALUE : SystemClock.elapsedRealtime() - cameAt;
+  }
+
+  /** This wristband may go silent now, see {@link BandRest}. */
+  public boolean rests() {
+    return ready && rest.resting(SystemClock.elapsedRealtime());
+  }
+
+  /** Background mode is over: a wristband that has not come yet is not waited for any more. */
+  public void stopWaiting() {
+    if (waiting) disconnect();
+  }
+
   public String connectedAddress() {
     return gatt != null && gatt.getDevice() != null ? gatt.getDevice().getAddress() : null;
   }
@@ -284,6 +349,10 @@ public final class BleLink {
     evt = s.getCharacteristic(Protocol.EVENT);
     // Optional: older firmware has no SETUP characteristic and keeps working for commands.
     setup = s.getCharacteristic(Protocol.SETUP);
+    // Optional too: only a wristband without a receiver takes the phone's position.
+    // Known before the events are on: its first request may overtake Android's answer to that.
+    loc = s.getCharacteristic(Protocol.LOC);
+    rest.linked(loc != null);
     if (cmd == null || evt == null || evt.getDescriptor(Protocol.CCC) == null) {
       fail("Bileklik yazılımı uyumsuz.");
       return;
@@ -315,13 +384,22 @@ public final class BleLink {
       new BluetoothGattCallback() {
         @Override
         public void onConnectionStateChange(BluetoothGatt g, int status, int state) {
+          // Here, not after the post: the phone may fall asleep again in between.
+          if (awaited && state == BluetoothProfile.STATE_CONNECTED && awake != null) awake.acquire(AWAKE_MS);
           h.post(
               () -> {
                 if (g != gatt) return;
                 if (status != BluetoothGatt.GATT_SUCCESS
                     || state == BluetoothProfile.STATE_DISCONNECTED) {
-                  fail("Bileklik bağlantısı kesildi. Yönlendirme durdu.");
+                  if (ready && rest.normalEnd(status, SystemClock.elapsedRealtime())) fail(BandRest.CLOSED);
+                  else if (!ready && awaited) fail(BandRest.NOT_REACHED);
+                  else fail("Bileklik bağlantısı kesildi. Yönlendirme durdu.");
                   return;
+                }
+                if (waiting) {
+                  waiting = false;
+                  cameAt = SystemClock.elapsedRealtime();
+                  h.postDelayed(timeout, PAIRING_TIMEOUT_MS);
                 }
                 if (state == BluetoothProfile.STATE_CONNECTED && !g.discoverServices())
                   fail("Servisler okunamadı.");
@@ -397,11 +475,13 @@ public final class BleLink {
         public void onCharacteristicWrite(
             BluetoothGatt g, BluetoothGattCharacteristic c, int status) {
           boolean setupWrite = c != null && Protocol.SETUP.equals(c.getUuid());
+          boolean positionWrite = c != null && Protocol.LOC.equals(c.getUuid());
           h.post(
               () -> {
                 if (g != gatt) return;
                 // A setup that was cancelled meanwhile is not repeated: its frames hold passwords.
-                boolean wanted = !setupWrite || setupListener != null;
+                // Nor is a position: the next one is better, and the next heartbeat asks for the pairing.
+                boolean wanted = setupWrite ? setupListener != null : !positionWrite;
                 if (status != 0 && wanted && repeated(status)) return;
                 bond.accepted();
                 h.removeCallbacks(timeout);
@@ -410,6 +490,11 @@ public final class BleLink {
                 if (setupWrite) setupInFlight = null;
                 int command = writing;
                 writing = -1;
+                if (positionWrite) {
+                  position.done(); // refused or not: it is not worth the link
+                  pump();
+                  return;
+                }
                 if (status != 0) {
                   if (setupWrite) {
                     // Keep the link: commands still work; the user can retry the setup.
@@ -449,6 +534,7 @@ public final class BleLink {
           lastReceive = SystemClock.elapsedRealtime();
           stopEcho.received(copy);
           profileSync.received(copy, lastReceive);
+          rest.received(copy, lastReceive);
           if ((copy[1] & 255) == Protocol.EVT_FALL_SUSPECTED) call.newAlarm();
           // Every packet, also one that is repeated during a countdown: whoever listens decides about that.
           if (EmergencyFlow.startsEmergency(copy[1] & 255))
@@ -511,7 +597,7 @@ public final class BleLink {
     if (!ready) return;
     // Coalesce low-priority heartbeats and waiting ticks so they never overflow or starve cues.
     if ((opcode == Protocol.HEARTBEAT || opcode == Protocol.WAIT_TICK)
-        && (busy || !queue.isEmpty())) {
+        && position.leaveOut(busy, !queue.isEmpty())) {
       return;
     }
     if (opcode == Protocol.STOP || opcode == Protocol.STOP_ALL) {
@@ -533,6 +619,22 @@ public final class BleLink {
   /** {@link WristCall} has something to write: now, after what is being written, or when the link is back. */
   void sendCallResult() {
     pump();
+  }
+
+  /** True when the wristband can take the phone's position. */
+  boolean takesPosition() {
+    return loc != null;
+  }
+
+  /** Writes {@link Protocol#position} when nothing else is left to write; a newer one takes its place. */
+  void sendPosition(byte[] packet) {
+    if (!takesPosition()) return;
+    position.offer(packet);
+    pump();
+  }
+
+  void forgetPosition() {
+    position.forget();
   }
 
   private void requestMtu(BluetoothGatt g) {
@@ -647,7 +749,7 @@ public final class BleLink {
     if (!ready || busy || gatt == null) return;
     byte[] packet = nextCommand();
     if (packet == null) {
-      pumpSetup();
+      if (!pumpSetup()) pumpPosition();
       return;
     }
     lastSentOpcode = writing = packet[1] & 255;
@@ -668,6 +770,11 @@ public final class BleLink {
     c.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
     busy = true;
     if (!gatt.writeCharacteristic(c)) {
+      if (c == loc) {
+        position.done();
+        busy = false;
+        return;
+      }
       fail("Bluetooth yazma işlemi başlatılamadı.");
       return;
     }
@@ -675,8 +782,14 @@ public final class BleLink {
     h.postDelayed(timeout, answerMs);
   }
 
-  private void pumpSetup() {
-    if (setup == null) return;
+  private void pumpPosition() {
+    byte[] packet = position.next();
+    if (packet != null) write(loc, packet, 4000);
+  }
+
+  /** False when no setup frame is left. */
+  private boolean pumpSetup() {
+    if (setup == null) return false;
     if (setupBlob != null) {
       // Split only now: the MTU exchange has finished (or timed out) because busy was clear.
       setupFrames.addAll(SetupBlob.frames(setupBlob, SetupBlob.dataPayloadForMtu(mtu)));
@@ -684,9 +797,10 @@ public final class BleLink {
       setupBlob = null;
     }
     byte[] frame = setupFrames.pollFirst();
-    if (frame == null) return;
+    if (frame == null) return false;
     setupInFlight = frame;
     write(setup, frame, SETUP_WRITE_TIMEOUT_MS);
+    return true;
   }
 
   /**
@@ -715,6 +829,9 @@ public final class BleLink {
     h.removeCallbacks(callAnswer);
     bond.reset();
     queue.clear();
+    position.forget();
+    position.done();
+    awaited = waiting = false;
     // Once COMMIT has left the phone the bracelet may already have saved.
     boolean committed =
         awaitingSetupResult
@@ -737,6 +854,7 @@ public final class BleLink {
     cmd = null;
     evt = null;
     setup = null;
+    loc = null;
     BluetoothGatt old = gatt;
     gatt = null;
     if (old != null) {
@@ -755,6 +873,7 @@ public final class BleLink {
 
   public void close() {
     disconnect();
+    if (awake != null && awake.isHeld()) awake.release();
     if (receiverRegistered) {
       receiverRegistered = false;
       try {

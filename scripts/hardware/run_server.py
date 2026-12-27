@@ -93,7 +93,8 @@ def environment(env, secret, root=ROOT):
             out.setdefault(name, str(path))
     for name, value in (('REHBER_SCENE_ENABLED', '1'), ('REHBER_AGENT_LLM', '1'), ('REHBER_STT_ENGINE', 'whisper'),
                         ('REHBER_WHISPER_MODEL', 'small'), ('REHBER_OLLAMA_URL', 'http://127.0.0.1:11434'),
-                        ('REHBER_TTS_ENGINE', 'piper' if 'REHBER_PIPER_MODEL' in out else 'espeak'), ('REHBER_WARMUP', '1')):
+                        ('REHBER_TTS_ENGINE', 'piper' if 'REHBER_PIPER_MODEL' in out else 'espeak'), ('REHBER_WARMUP', '1'),
+                        ('REHBER_NAV', '1')):      # YOL_TARIFI.md: konum ve aranan yer ücretsiz harita servislerine gider
         out.setdefault(name, value)
     out['REHBER_DESK'] = '0'      # internete açılan sunucu bilgisayarı kullanamaz
     return out
@@ -101,9 +102,9 @@ def environment(env, secret, root=ROOT):
 
 def fair(env):
     """Sergi kipi: ortamdaki bütün REHBER ayarları (acil kişi, hesaplar, web, adres, ölçüm dosyası, cihaz listesi) atılır;
-    yalnız belirteç kalır. Hafıza, talimat ve hatırlatıcılar RAM'dedir; kapanınca silinir."""
+    yalnız belirteç kalır. Yol tarifi de kapalıdır: ziyaretçinin konumu harita servislerine gitmesin. Hafıza, talimat ve hatırlatıcılar RAM'dedir; kapanınca silinir."""
     return {k: v for k, v in env.items() if not k.startswith('REHBER_') or k == 'REHBER_TOKEN'} | {
-        'REHBER_STATE_DB': '', 'REHBER_FIRMWARE_DIR': '', 'REHBER_MANAGE': '0', 'HF_HUB_OFFLINE': '1'}
+        'REHBER_STATE_DB': '', 'REHBER_FIRMWARE_DIR': '', 'REHBER_MANAGE': '0', 'REHBER_NAV': '0', 'HF_HUB_OFFLINE': '1'}
 
 
 def sos_notice(configured, sergi):

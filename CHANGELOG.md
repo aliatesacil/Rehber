@@ -4,6 +4,19 @@ Bu dosya, 28 Kasım 2026 öncesi README içindeki geliştirme günlüğünü kor
 
 ---
 
+Dışarıda titreşimle yol tarifi — 27 Aralık 2026. Kullanıcı: "saat dışardayken kullanıcıyı titreşimle yönlendirebilmeli. sola dönmesi için sola titremeli sağa dönmesi için sağa. Ücretsiz bir harita api'ından nereye gideceğine ve anlık konumuna bakıp yönlendirebilmeli." Sunucu, telefon ve ikinci motor alt ajanlara bölündü. **Sokakta, gerçek kartta ve gerçek telefonla denenmedi.** Sözleşme: [YOL_TARIFI.md](docs/architecture/YOL_TARIFI.md).
+
+- **Karar değişti:** 25 Aralık'taki "konum yön için kullanılmaz" kararının yerine bu istek geçti. Karşıya geçme hâlâ yasak: hiçbir söz "şimdi geç" demez.
+- **Sunucu** (`services/ocr/walk_words.py`, `walk_maps.py`, `walk_path.py`, `walk_route.py`): "Beni eczaneye götür" sözünden yeri bulur, yaya yolunu ücretsiz ve anahtarsız OpenStreetMap servislerinden alır (Photon ya da Nominatim, Valhalla ya da OSRM), sadeleştirip saate tek pakette yollar. Haritaya yalnız konum ve aranan yer gider. Bu bilgisayarın dışına konum çıkmasın istenirse `REHBER_NAV=0`; sergi kipinde ve deneylerde zaten kapalı.
+- **Saat** (`firmware/poc/WalkGuide.h`, `PocRuntime.h`) yolu kendisi izler, internet yalnız yol alınırken gerekir: dönüşe ≈25 m kala hazırlar, dönüşte sola `. .`, sağa `. —` titrer; yoldan çıkınca yeni yol ister, varınca haber verir. STOP her şeyi durdurur; SOS ve düşme uyarısı yolun önündedir.
+- **Konum:** v82 ve v14 kendi alıcısından, v13 modüllü saat telefondan alır. Bluetooth yalnız yol gösterirken açılır.
+- **İkinci motor** ([YON_TITRESIMI.md](hardware/v13-modullu/YON_TITRESIMI.md)): kasaya ikinci motor sığmıyor; sağ yan için kayışta kapalı bir kapsül çizildi, fiyatlandı, sınandı (hesapla). Yazılımda bayrağı kapalı: kapsül takılana dek sol ve sağ tek motorda **ritimle** ayrılır.
+- **Bağımsız inceleme saat yazılımında sekiz açık buldu, hepsi önce testle gösterilip düzeltildi** (kartta denenmedi). En ağırı: Bluetooth açılırken bir titreşim çalıyorsa motor saat yeniden başlayana dek susuyordu, SOS titreşimi bile. Ötekiler: konum kaybolunca ya da pil bitmeye yakınken yol sürüyordu; yeni yol beklenirken konuşma tuşu ≈45 saniye çalışmıyordu; gelen yolun sözü "Düştün mü?" sorusunun üstüne konuşuyordu; harita servisi kapalıyken aynı cümle yarım dakikada bir yineleniyordu; uzun süren SOS'tan sonra yol yanlış nedenle bitiyordu; yolda yoldan geçen bir telefon saate bağlanabiliyordu; "konum zayıf" "hazırlan" ile aynı hissediliyordu (artık sesle de söyleniyor).
+- **Denemeler:** benzetilmiş kasabada 1500 yürüyüşün 1500'ü vardı, yanlış yerde "vardın" yok. Gerçek harita servislerinden herkese açık yerler için alınan yollar saatin izleyicisinden geçirildi, dönüşlerin hepsi doğru yandan titredi. Konum 5 m yanlışken, başlangıçtan 7 m sonraki ilk dönüşün titreşimi kaçabiliyor; düz giden kişi 24 denemenin 24'ünde en geç 19 m'de doğru yandan uyarıldı. Dört kart derlendi. İlk gerçek denemenin planı: [YOL_TARIFI.md, 7. bölüm](docs/architecture/YOL_TARIFI.md#7-ilk-gerçek-deneme).
+- **Yapamadıkları:** v82'de mikrofon yok, yol sesle başlatılamaz; mikrofonlu ESP32-CAM'de alıcı ve Bluetooth yeri yok, yol tarifi yok. Modüllü saatte "burayı ev olarak kaydet" yalnız yol sürerken çalışır (saatin kendi alıcısı yok). Sessiz kipte "hazırlan" ile "konum zayıf" ayrılmaz.
+
+---
+
 Kararların sınanması ve yarışma provası — 27 Aralık 2026. Kullanıcı: "Çözümlerin en optimal olduklarını doğrula, daha fazla hata ve yarışmadan önce ve civarında olabilcek sorunları düzelt. Herşeyin üstünden geç ve cilala." İş beş alt ajana dosya sahipliğiyle bölündü. Fiziksel ölçüm yok; gerçek kart, gerçek ürün ve insan sesiyle deneme yok.
 
 - **Kararlar sınandı** ([KARAR_DENETIMI.md](docs/verification/KARAR_DENETIMI.md)): çoğu, kısıtlar içinde en iyi seçenek. Değişmesi önerilenler: yarışma saatinin montajını ekibin yapması (en çok 10.768 TL; dışarıya yaptırınca 15.000 TL sınırına 32 TL kalıyor), Deney A'dan sonra susma kuralı, SOS'un yolu, stant düzeni.

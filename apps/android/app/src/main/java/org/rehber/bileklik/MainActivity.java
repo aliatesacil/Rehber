@@ -1369,6 +1369,9 @@ public final class MainActivity extends Activity
       ble.profileSync().connected(SystemClock.elapsedRealtime());
       sendProfile.run();
       ble.send(quietMode ? Protocol.QUIET_ON : Protocol.QUIET_OFF);
+      // A wristband that has just shown that it borrows the phone's position: the service needs the
+      // location type now, off screen Android does not give it any more.
+      if (visible && backgroundMode && PhonePosition.mayAsk(this, lastBleAddress)) syncBackgroundService();
     } else {
       armed = false;
       if (navigating) stopNavigation("Bağlantı yok. Yönlendirme durdu.", true);
@@ -3981,7 +3984,8 @@ public final class MainActivity extends Activity
           boolean connecting = !ble.isReady() && ble.connectedAddress() != null;
           boolean observed =
               BandPresence.observing(Build.VERSION.SDK_INT, companionAddress, lastBleAddress);
-          if (BandPresence.shouldReconnect(
+          boolean borrows = PhonePosition.mayAsk(MainActivity.this, lastBleAddress);
+          if (!borrows && BandPresence.shouldReconnect(
               background,
               ble.isReady(),
               connecting,
@@ -3994,16 +3998,25 @@ public final class MainActivity extends Activity
           }
           if (ble.isReady()) {
             if (now - ble.lastReceive() > 12000) {
+              boolean rests = ble.rests();
               ble.disconnect();
-              say("Bileklikten yanıt yok. Yeniden bağlan.");
+              if (!rests) say("Bileklikten yanıt yok. Yeniden bağlan.");
             } else ble.send(Protocol.HEARTBEAT);
           }
           if (navigating && now - lastGps > 10000)
             stopNavigation("Güncel konum alınamıyor. Yönlendirme durdu.", true);
+          if (borrows) waitForBand();
           if (background) RehberLinkService.update(backgroundState());
           handler.postDelayed(this, 2000);
         }
       };
+
+  /** Off or out of reach between walks: Android links it when it is back ({@link BandPresence#shouldWait}). */
+  private void waitForBand() {
+    boolean mode = backgroundMode && RehberLinkService.isRunning();
+    if (BandPresence.shouldWait(mode, ble.isReady(), ble.isBusy(), true, ble.msSinceItCame()))
+      ble.awaitAddress(lastBleAddress);
+  }
 
   /**
    * The system says the associated band came near or went away. Near while REHBER runs in the
@@ -4080,7 +4093,10 @@ public final class MainActivity extends Activity
         .putBoolean(BackgroundPolicy.PREF_KEY, on)
         .apply();
     refreshRows();
-    if (!on) RehberLinkService.stop(this);
+    if (!on) {
+      if (ble != null) ble.stopWaiting();
+      RehberLinkService.stop(this);
+    }
   }
 
   /** Foreground only: starts or re-types the service for what runs now; false if refused. */
@@ -4094,7 +4110,8 @@ public final class MainActivity extends Activity
             has(Manifest.permission.ACCESS_FINE_LOCATION)
                 || has(Manifest.permission.ACCESS_COARSE_LOCATION),
             has(Manifest.permission.RECORD_AUDIO),
-            navigating || recording,
+            BackgroundPolicy.wantsLocation(
+                navigating, recording, PhonePosition.mayAsk(this, lastBleAddress)),
             soundMonitorDesired);
     if (!BackgroundPolicy.canStart(sdk, types)) return false;
     return RehberLinkService.start(this, types, backgroundState());

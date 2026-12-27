@@ -1,5 +1,7 @@
 # Bilekliğin bağımsız GPS’i — v0.2
 
+> Bu belge v0.2'nin elle yüklenen rotasını anlatır. Bugünkü saatlerde (v13, v14, v82) yol ücretsiz haritadan gelir: [YOL_TARIFI.md](YOL_TARIFI.md).
+
 Konumu SAM-M10Q-00B bulur; Android konumu veya internet gerekmez. Bilekliğin işlemcisi flash hafızadaki rotayı takip eder. Telefon kamerasıyla yazı okuma ayrı bir işlev olarak devam eder. Otomatik adres/harita arama, engel tespiti, pusula ve yeniden rota hesaplama bulunmaz.
 
 ## İki kartın montajı

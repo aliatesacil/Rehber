@@ -3,6 +3,7 @@
 Servis: `b87a0000-1e75-4bd0-a6f5-2d7b739a1000`
 Komut karakteristiği: `b87a0001-1e75-4bd0-a6f5-2d7b739a1000` — Write with response, 4 bayt.
 Olay karakteristiği: `b87a0002-1e75-4bd0-a6f5-2d7b739a1000` — Read/Notify, 8 bayt.
+Konum karakteristiği (yalnız konumu telefondan isteyen modüllü saatte): `b87a0004-1e75-4bd0-a6f5-2d7b739a1000` — Write with response, 18 bayt ([YOL_TARIFI.md §5](YOL_TARIFI.md)).
 Standart CCCD: `00002902-0000-1000-8000-00805f9b34fb`.
 
 Her ikisi de BLE şifreli bağlantı ister. Android sistem eşleştirmesi/bonding kullanılır. Ekransız bileklikte **Just Works** vardır; MITM koruması iddia edilmez. CRC kimlik doğrulama değildir. İlk eşleştirme kontrollü ortamda yapılmalı. Bağlantıdan sonra motorlar için yerel iki-düğme etkinleştirmesi gerekir; bu, kriptografik kullanıcı doğrulamasının yerine geçmez. Prototip eşleştirilmiş telefonlar için kalıcı tek-sahip beyaz listesi uygulamaz. Unutulmuş/eski eşleşmeleri temizlemek için telefon Bluetooth ayarları ve kartın bond belleği yönetimi/yeniden programlanması gerekir.
@@ -66,12 +67,14 @@ STOP_ALL her zaman durdurur. Diğer komutlarda son görülen sırayla aynı sır
 | Bayt | İçerik |
 |---|---|
 | 0 | Sürüm 1 |
-| 1 | 0 durum, 1 ACK, 2 oku, 3 tekrarla, 4 fiziksel durdur, 5 heartbeat kaybı, 6 düşük pil (ayrılmış), 7 kamera sonucu, 8 sesli soru, 9 düşme şüphesi (sonuç = kalan sn), 10 düşme onaylandı, 11 düşme iptal, 12 SOS, 13 ışık durumu (0 karanlık … 3 parlama), 14 ısıl durum, 15 oturuş önerisi |
+| 1 | 0 durum, 1 ACK, 2 oku, 3 tekrarla, 4 fiziksel durdur, 5 heartbeat kaybı, 6 düşük pil (ayrılmış), 7 kamera sonucu, 8 sesli soru, 9 düşme şüphesi (sonuç = kalan sn), 10 düşme onaylandı, 11 düşme iptal, 12 SOS, 13 ışık durumu (0 karanlık … 3 parlama), 14 ısıl durum, 15 oturuş önerisi, 16 kurulum sonucu ([TELEFONSUZ_AJAN.md §3](TELEFONSUZ_AJAN.md)), 17 konum isteği (sonuç 1 = iste, 0 = bırak; [YOL_TARIFI.md §5](YOL_TARIFI.md)) |
 | 2 | ACK için komut sırası; diğerleri için olay sayacı |
 | 3–4 | Pil mV, little endian |
 | 5 | bit0 USB, bit1 düşük pil, bit2 telefonlu mod etkin (titreşim hazır), bit3 GPS beslemesi açık, bit4 kullanılabilir GPS konumu, bit5 bağımsız mod, bit6 hafızada rota, bit7 bağımsız mod bekliyor. Tek tanım: `protocol::kFlag*` sabitleri. Uygulama yön komutunu yalnız bit2 varken yollar; bu yüzden bir hedef bu bitleri başka anlamla kullanamaz (5 Aralık 2026'da `WristbandAssistRuntime` bit2'yi "takılı", bit3'ü "sessiz kip" yazıyordu; düzeltildi ve testle kilitlendi). |
 | 6 | ACK sonucu: 0 kabul, 1 reddedildi; diğer olaylarda 0 |
 | 7 | `0xA5 XOR ilk yedi bayt` |
+
+**Saat kendi yolunu gösterirken** (27 Aralık 2026) 1, 2, 3 ve 4 numaralı komutlar ACK sonucu 1 ile reddedilir: iki ayrı yol aynı bileği yönetmez. 5 yalnız telefonun başlattığı titreşimi keser, saatinkini kesmez. 7 saatin yolunu da bitirir.
 
 Düşük pil bu sürümde durum bayrağından bildirilir; olay 6 üretilmez. Status her 5 saniyede; pil/USB ölçümü her saniye. Telefon ekranı açıkken heartbeat her 2 saniyede. Telefonlu modda son geçerli/yenilenmemiş komuttan 7 saniye sonra firmware telefonlu yön titreşimini durdurur ve yerel etkinleştirmeyi kaldırır. Telefon, 12 saniye olay alamazsa bağlantıyı kapatır. GATT işlemi 4 saniyede tamamlanmazsa bağlantı kapatılır. Motor desenlerinin süresi heartbeat'ten bağımsız olarak sınırlıdır.
 

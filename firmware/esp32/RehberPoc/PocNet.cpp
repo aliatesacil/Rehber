@@ -33,6 +33,8 @@ char glassTargets_[kActionsCap];
 char liveStatus_[16];
 char liveUrgent_[4];
 char liveNext_[8];
+char navStatus_[16];
+long navRoute_ = 0;                  // X-Nav-Route: bytes of the route packet at the start of the body
 // Deney B trace (RehberPoc.ino "ttfa:"): millis() when the last request body was written / its reply head came.
 volatile uint32_t sentMs_ = 0, headMs_ = 0;
 uint32_t mark_ = 0;                  // agent::serverMark() of url_'s server
@@ -105,6 +107,8 @@ class Session {
     glassStatus_[0] = 0;
     glassTargets_[0] = 0;
     liveStatus_[0] = liveUrgent_[0] = liveNext_[0] = 0;
+    navStatus_[0] = 0;
+    navRoute_ = 0;
   }
   ~Session() { tls_.stop(); }
 
@@ -167,6 +171,8 @@ class Session {
   const char* liveStatus() const { return liveStatus_; }
   const char* liveUrgent() const { return liveUrgent_; }
   const char* liveNext() const { return liveNext_; }
+  const char* navStatus() const { return navStatus_; }
+  long navRoute() const { return navRoute_; }
 
   // Exactly n body bytes into PSRAM; Ok hands the buffer to the caller.
   ReadResult readBody(size_t n, CancelFn cancelled, uint8_t*& out, size_t& outLen) {
@@ -300,6 +306,8 @@ class Session {
       else if (!strcasecmp(line, "X-Live-Status")) copyField(liveStatus_, sizeof liveStatus_, v);
       else if (!strcasecmp(line, "X-Live-Urgent")) copyField(liveUrgent_, sizeof liveUrgent_, v);
       else if (!strcasecmp(line, "X-Live-Next-Ms")) copyField(liveNext_, sizeof liveNext_, v);   // > 7 digits: cut, still bad
+      else if (!strcasecmp(line, "X-Nav-Status")) copyField(navStatus_, sizeof navStatus_, v);
+      else if (!strcasecmp(line, "X-Nav-Route")) navRoute_ = atol(v);
     }
   }
 
@@ -468,6 +476,40 @@ rehber::poc::link::Ping ping(const Meta& m, CancelFn cancelled) {
   // 2026: a wrong token was reported as a server error). Only a 200 must carry our id.
   const Ping p = rehber::poc::link::fromHttp(s.code());
   return p == Ping::Ok && !s.idOk() ? Ping::ServerError : p;
+}
+
+ReadResult postRoute(int32_t latE7, int32_t lonE7, uint16_t accM, bool again, const Meta& m, CancelFn cancelled, RouteReply& out) {
+  using rehber::poc::walk::kMaxRouteBytes;
+  using rehber::poc::walk::Route;
+  out = RouteReply{};
+  char lat[16], lon[16], extra[96];
+  agent::detail::formatE7(lat, sizeof lat, latE7);
+  agent::detail::formatE7(lon, sizeof lon, lonE7);
+  snprintf(extra, sizeof extra, "X-Nav-Loc: %s,%s,%u\r\nX-Nav-Mode: %s\r\n", lat, lon, unsigned(accM), again ? "again" : "new");
+  Session s;
+  const ReadResult r = s.post("/v1/nav/route", "application/octet-stream", nullptr, 0, m, nullptr, false, cancelled, extra);
+  if (r != ReadResult::Ok) return r;
+  if (s.code() == 401 || s.code() == 403) return ReadResult::Denied;
+  if (s.code() == 503) return ReadResult::Unavailable;
+  if (s.code() != 200 || !s.idOk() || !s.navStatus()[0]) return ReadResult::Http;
+  out.status = agent::parseNavStatus(s.navStatus());
+  const long size = s.size(), route = s.navRoute();
+  const bool ok = out.status == agent::NavStatus::Ok;
+  if (size < 0 || route < 0 || route > long(kMaxRouteBytes) || route > size || size - route > long(kMaxAudio) || ok != (route > 0) ||
+      (size > route && !s.mp3()))
+    return ReadResult::Http;
+  if (!size) return ReadResult::Ok;
+  size_t got = 0;
+  const ReadResult b = s.readBody(size_t(size), cancelled, out.body, got);
+  if (b != ReadResult::Ok) return b;
+  if (ok && !Route::valid(out.body, size_t(route))) {   // here, so that its words are not spoken either
+    heap_caps_free(out.body);
+    out.body = nullptr;
+    return ReadResult::Http;
+  }
+  out.routeLen = size_t(route);
+  out.mp3Len = got - out.routeLen;
+  return ReadResult::Ok;
 }
 
 ReadResult postFirmware(uint8_t board, uint32_t build, const Meta& m, CancelFn cancelled, SinkFn sink, void* to) {

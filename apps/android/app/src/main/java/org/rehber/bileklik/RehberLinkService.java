@@ -42,8 +42,14 @@ import androidx.core.content.ContextCompat;
  *
  * <p>Its types: {@code connectedDevice}, plus {@code location} / {@code microphone} only while
  * MainActivity's phone navigation / sound monitor run (those keep while-in-use access with the
- * screen off); without the screen only {@code connectedDevice}. A partial wake lock keeps the
- * heartbeat alive per {@link BackgroundPolicy#needsWakeLock}.
+ * screen off). For a wristband that borrows the phone's position ({@link PhonePosition}) it has
+ * {@code location} from the start and keeps it without the screen, because Android does not give it
+ * later; started by a "near" report from the background it cannot have it. Otherwise only {@code
+ * connectedDevice} is left without the screen. A partial wake lock keeps the heartbeat alive per
+ * {@link BackgroundPolicy#needsWakeLock}.
+ *
+ * <p>Such a wristband has its Bluetooth off between walks: the pulse then does not try again and
+ * again but leaves one waiting connection with Android ({@link BleLink#awaitAddress}) and sleeps.
  *
  * <p>Main thread only; same process as MainActivity.
  */
@@ -102,11 +108,21 @@ public final class RehberLinkService extends Service {
           // BleLink reports ready(false) before the status that says why.
           dropToSay = !r && linked;
           linked = r;
-          if (driver() == HeadlessPolicy.Driver.SERVICE) refreshOwnState();
+          if (driver() != HeadlessPolicy.Driver.SERVICE) return;
+          if (r) refreshOwnState();
+          else handler.post(linkEnded);
         }
 
         @Override
         public void found(BluetoothDevice d) {}
+      };
+
+  /** Waits for the wristband again before the wake lock goes; posted, because the link is still closing. */
+  private final Runnable linkEnded =
+      () -> {
+        if (driver() != HeadlessPolicy.Driver.SERVICE || link == null) return;
+        waitForBand();
+        refreshOwnState();
       };
 
   private final Runnable pulse =
@@ -123,7 +139,7 @@ public final class RehberLinkService extends Service {
           String companion = CompanionPairing.normalize(p.getString(CompanionPairing.PREF_ADDRESS, ""));
           boolean ready = link.isReady();
           boolean connecting = !ready && link.connectedAddress() != null;
-          if (HeadlessPolicy.serviceReconnect(
+          if (!PhonePosition.mayAsk(RehberLinkService.this, band) && HeadlessPolicy.serviceReconnect(
               bluetoothGranted(RehberLinkService.this),
               ready,
               connecting,
@@ -136,9 +152,11 @@ public final class RehberLinkService extends Service {
           }
           switch (HeadlessPolicy.beat(link.isReady(), now - link.lastReceive())) {
             case DROP:
+              boolean rests = link.rests();
               link.disconnect();
               dropToSay = false; // said here, not again by a later status
-              EmergencyCenter.get(RehberLinkService.this).speakHeadless(HeadlessPolicy.SILENT_BAND_SPEECH);
+              if (!rests)
+                EmergencyCenter.get(RehberLinkService.this).speakHeadless(HeadlessPolicy.SILENT_BAND_SPEECH);
               break;
             case HEARTBEAT:
               link.send(Protocol.HEARTBEAT);
@@ -146,6 +164,7 @@ public final class RehberLinkService extends Service {
             default:
               break;
           }
+          waitForBand();
           refreshOwnState();
           handler.postDelayed(this, PULSE_MS);
         }
@@ -269,6 +288,11 @@ public final class RehberLinkService extends Service {
         || c.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED;
   }
 
+  private static boolean locationGranted(Context c) {
+    return c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        || c.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+  }
+
   private HeadlessPolicy.Driver driver() {
     return HeadlessPolicy.linkDriver(screenDriving, running == this);
   }
@@ -342,6 +366,14 @@ public final class RehberLinkService extends Service {
     apply(true); // the notification line says whether alerts are handled without the screen
   }
 
+  /** {@link BandPresence#shouldWait}; the service runs only in background mode. */
+  private void waitForBand() {
+    String band = getSharedPreferences(PREFS, MODE_PRIVATE).getString("last_ble_address", "");
+    if (BandPresence.shouldWait(
+        true, link.isReady(), link.isBusy(), PhonePosition.mayAsk(this, band), link.msSinceItCame()))
+      link.awaitAddress(band); // false while Bluetooth is off or the pairing is gone: the next pulse looks again
+  }
+
   /** The band came near while the service runs. */
   private void presence(String address, boolean near) {
     if (link == null) return;
@@ -364,13 +396,16 @@ public final class RehberLinkService extends Service {
   }
 
   /**
-   * Without the screen the location / microphone types have no user any more: keep only
-   * connectedDevice (narrowing is allowed from the background; widening is not).
+   * Without the screen the microphone type has no user any more, and the location type only a
+   * wristband that borrows the position (narrowing is allowed from the background; widening is not).
    */
   private void narrowTypes() {
     if (!foreground) return;
     int sdk = Build.VERSION.SDK_INT;
-    int narrow = BackgroundPolicy.serviceTypes(sdk, bluetoothGranted(this), false, false, false, false);
+    String band = getSharedPreferences(PREFS, MODE_PRIVATE).getString("last_ble_address", "");
+    int narrow =
+        BackgroundPolicy.typesWithoutScreen(
+            sdk, bluetoothGranted(this), locationGranted(this), PhonePosition.mayAsk(this, band), types);
     if (narrow == types || !BackgroundPolicy.canStart(sdk, narrow)) return;
     try {
       ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), narrow);
@@ -444,6 +479,7 @@ public final class RehberLinkService extends Service {
   @Override
   public void onDestroy() {
     handler.removeCallbacks(pulse);
+    handler.removeCallbacks(linkEnded);
     pulsing = false;
     foreground = false;
     releaseWakeLock();

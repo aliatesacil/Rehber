@@ -62,6 +62,8 @@ enum class BleEvent : uint8_t {
   FitAdvice = 15,      // result: 0=Unknown, 1=Good, 2=Loose, 3=Tight
   SetupResult = 16,    // first setup over BLE (docs/architecture/TELEFONSUZ_AJAN.md section 3): 0 saved,
                        // 1 window closed, 2 frame, 3 CRC, 4 invalid field, 5 too big, 6 storage
+  LocationWanted = 17, // docs/architecture/YOL_TARIFI.md section 5: 1 = write your position to LOC, 0 = no longer.
+                       // Repeated every 20 s while it is wanted; without it the phone stops by itself after 60 s
 };
 
 constexpr uint8_t bleChecksum(const uint8_t* p, size_t n) {
@@ -88,7 +90,7 @@ constexpr bool isValidBleCommandPacket(const uint8_t* p, size_t n) {
 
 constexpr bool isValidBleEventPacket(const uint8_t* p, size_t n) {
   return p != nullptr && n == 8u && p[0] == kBleVersion &&
-         p[1] <= static_cast<uint8_t>(BleEvent::SetupResult) && p[7] == bleChecksum(p, 7u);
+         p[1] <= static_cast<uint8_t>(BleEvent::LocationWanted) && p[7] == bleChecksum(p, 7u);
 }
 
 inline void packBleCommand(BleCommand cmd, uint8_t seq, uint8_t out[4]) {
@@ -119,6 +121,38 @@ inline void packBleEvent(BleEvent evt, uint8_t seq, uint16_t batteryMv, uint8_t 
   out[5] = flags;
   out[6] = result;
   out[7] = bleChecksum(out, 7u);
+}
+
+// The phone's position for a watch without a satellite receiver (characteristic LOC, YOL_TARIFI.md section 5): one 18-byte
+// write a second while LOCATION_WANTED stands.
+constexpr size_t kPhonePositionBytes = 18;
+struct PhonePosition {
+  int32_t latE7 = 0, lonE7 = 0;
+  uint16_t accDm = 0;
+  bool speedValid = false, courseValid = false;
+  uint16_t speedCms = 0, courseDeci = 0;
+  uint8_t ageDs = 0;   // 0.1 s; 255 = older
+};
+inline bool parsePhonePosition(const uint8_t* p, size_t n, PhonePosition& out) {
+  if (!p || n != kPhonePositionBytes || p[0] != 1 || (p[1] & ~3u) || p[17] != bleChecksum(p, 17u)) return false;
+  const auto u32 = [p](size_t i) {
+    return uint32_t(p[i]) | uint32_t(p[i + 1]) << 8 | uint32_t(p[i + 2]) << 16 | uint32_t(p[i + 3]) << 24;
+  };
+  const auto u16 = [p](size_t i) { return uint16_t(p[i] | p[i + 1] << 8); };
+  PhonePosition q;
+  q.latE7 = int32_t(u32(2));
+  q.lonE7 = int32_t(u32(6));
+  q.accDm = u16(10);
+  q.speedValid = p[1] & 1u;
+  q.courseValid = p[1] & 2u;
+  q.speedCms = q.speedValid ? u16(12) : uint16_t(0);
+  q.courseDeci = q.courseValid ? u16(14) : uint16_t(0);
+  q.ageDs = p[16];
+  if (q.latE7 < -900000000 || q.latE7 > 900000000 || q.lonE7 < -1800000000 || q.lonE7 > 1800000000 || !q.accDm ||
+      q.courseDeci > 3599)
+    return false;
+  out = q;
+  return true;
 }
 
 constexpr haptics::TactonId tactonForBleCommand(BleCommand cmd) {

@@ -65,4 +65,10 @@ int main(){
   auto say=[&](const std::string&s){for(char c:s)r.feed(uint8_t(c),1000);};
   say(gga(6,5)+rmc('A','E'));CHECK(!r.position().have);say(gga(1,3)+rmc('A','A'));CHECK(!r.position().have);
   say(gga(1,6)+rmc('A','D'));CHECK(r.position().have);}
+ {struct P:GnssPort{void send(const uint8_t*,size_t)override{}}p;GnssReceiver r(p,1);   // walking: speed and course come with the position
+  auto say=[&](const std::string&s,uint32_t at){for(char c:s)r.feed(uint8_t(c),at);};
+  const auto step=[&](const char*sec,const char*way,uint32_t at){say(gga(1,9)+nmea(std::string("GNRMC,1235")+sec+",A,4100.0000,N,02900.0000,E,"+way+",251226,,,A,V"),at);};
+  for(int i=0;i<6;++i)step(("1"+std::to_string(i)).c_str(),"2.4,271.5",1000u+1000u*unsigned(i));
+  CHECK(r.position().have&&r.position().moving&&r.position().speedCms==123&&r.position().courseDeci==2715&&r.position().atMs==6000);
+  step("16","0.05,",7000);CHECK(r.position().atMs==7000&&!r.position().moving);}
  std::printf("gnss_receiver_test: %u checks, %u failed\n",checks,bad);return bad!=0;}

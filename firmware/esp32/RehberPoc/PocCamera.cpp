@@ -26,7 +26,7 @@ using rehber::poc::ReadResult;
 using rehber::poc::UploadTarget;
 namespace agent = rehber::poc::agent;
 
-enum class Job : uint8_t { Preview = 0, Capture, Agent, AgentText, Resume, ScanFrame, Glass, Ping, Live, Update };
+enum class Job : uint8_t { Preview = 0, Capture, Agent, AgentText, Resume, ScanFrame, Glass, Ping, Live, Update, Route };
 struct JobMsg {
   Job kind;
   UploadTarget target;   // Capture
@@ -38,7 +38,14 @@ struct JobMsg {
   size_t pcmLen;
   char* glassHdr;        // Glass (owned by the job, PSRAM): X-Glass-Pose value, NUL, X-Glass-Camera value, NUL
   Meta meta;
-  char text[poc_net::kAgentTextMax + 1];   // AgentText (no microphone: the agent menu's question)
+  union {
+    char text[poc_net::kAgentTextMax + 1];   // AgentText (no microphone: the agent menu's question)
+    struct {
+      int32_t latE7, lonE7;
+      uint16_t accM;
+      bool again;
+    } from;                                  // Route
+  };
 };
 
 constexpr size_t kMaxJpeg = 512 * 1024, kMinJpeg = 2500, kMaxAps = 8;
@@ -84,7 +91,9 @@ bool cancelled() { return runGen_ != gen_; }
 bool sosWaits() { return sosPending_; }
 
 void post(const Result& r) {
-  if (xQueueSend(results_, &r, pdMS_TO_TICKS(200)) != pdTRUE && r.mp3) heap_caps_free(r.mp3);
+  if (xQueueSend(results_, &r, pdMS_TO_TICKS(200)) == pdTRUE) return;
+  if (r.mp3) heap_caps_free(r.mp3);
+  if (r.route) heap_caps_free(r.route);
 }
 
 Result blank(ResultKind k) {
@@ -725,6 +734,27 @@ void doPing(const JobMsg& j) {
   post(r);
 }
 
+void doRoute(const JobMsg& j) {
+  poc_net::RouteReply rep;
+  Result r = blank(ResultKind::Route);
+  r.answer = poc_net::postRoute(j.from.latE7, j.from.lonE7, j.from.accM, j.from.again, j.meta, &cancelled, rep);
+  r.nav = rep.status;
+  if (r.answer == ReadResult::Ok && rep.mp3Len) {   // the player owns its buffer: the speech gets one of its own
+    r.mp3 = static_cast<uint8_t*>(heap_caps_malloc(rep.mp3Len, MALLOC_CAP_SPIRAM));
+    if (r.mp3) {
+      memcpy(r.mp3, rep.body + rep.routeLen, rep.mp3Len);
+      r.mp3Len = rep.mp3Len;
+    }
+  }
+  if (r.answer == ReadResult::Ok && rep.routeLen) {
+    r.route = rep.body;
+    r.routeLen = rep.routeLen;
+  } else if (rep.body) {
+    heap_caps_free(rep.body);
+  }
+  post(r);
+}
+
 void doUpdate(const JobMsg& j) {
   Result r = blank(ResultKind::Update);
   r.ok = poc_update::load(j.meta, &cancelled);
@@ -791,6 +821,10 @@ void task(void*) {
         break;
       case Job::Update:
         if (!stale) doUpdate(j);
+        break;
+      case Job::Route:
+        if (!stale) doRoute(j);
+        memset(&j.from, 0, sizeof j.from);
         break;
       case Job::Glass:
         if (!stale) doGlass(j);
@@ -933,6 +967,15 @@ bool requestPing(const Meta& m) {
   return queue(j);
 }
 
+bool requestRoute(int32_t latE7, int32_t lonE7, uint16_t accM, bool again, const Meta& m) {
+  JobMsg j{};
+  j.kind = Job::Route;
+  j.gen = gen_;
+  j.meta = m;
+  j.from = {latE7, lonE7, accM, again};
+  return queue(j);
+}
+
 bool requestUpdate(const Meta& m) {
   JobMsg j{};
   j.kind = Job::Update;
@@ -1004,6 +1047,7 @@ bool poll(Result& out) {
   while (results_ && xQueueReceive(results_, &out, 0) == pdTRUE) {
     if (out.kind == ResultKind::Sos || out.kind == ResultKind::Ping || out.gen == gen_) return true;
     if (out.mp3) heap_caps_free(out.mp3);   // stale: the runtime has already left that state
+    if (out.route) heap_caps_free(out.route);
   }
   return false;
 }

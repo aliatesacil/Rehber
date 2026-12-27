@@ -96,6 +96,22 @@ final class BandPresence {
     return msSinceLastTry >= NEAR_RETRY_MS;
   }
 
+  /**
+   * Begin to wait for a wristband that keeps its Bluetooth off between walks ({@link
+   * BleLink#awaitAddress}), instead of the attempts above. Also on screen, but only in background
+   * mode: without the service the process, and the waiting with it, may end any moment. {@code
+   * busy}: waiting already, connecting or scanning. The 30 s after it came last hold back a pairing
+   * that is broken; nothing else does, for example Bluetooth switched off and on.
+   */
+  static boolean shouldWait(
+      boolean backgroundMode, boolean linkReady, boolean busy, boolean bandAsksPosition, long msSinceItCame) {
+    return backgroundMode
+        && !linkReady
+        && !busy
+        && bandAsksPosition
+        && msSinceItCame >= BackgroundPolicy.RECONNECT_EVERY_MS;
+  }
+
   /** The band just appeared: connect now, without waiting for the next retry slot. */
   static boolean connectOnAppear(boolean inBackground, boolean linkReady, boolean connecting, boolean knownBand) {
     return inBackground && !linkReady && !connecting && knownBand;

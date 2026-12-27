@@ -744,7 +744,7 @@ class StartWarningTest(unittest.TestCase):
         with patch.dict('os.environ', {'REHBER_TOKEN': secrets.token_hex(32)}), patch.object(service.app, 'create_app', lambda: application), \
                 patch.object(service.second_look, 'install', lambda a: a), patch.object(service.menu, 'install', lambda a: a), \
                 patch.object(service.cut_frame, 'install', lambda a: a), patch.object(service.asked, 'install', lambda a: a), \
-                patch.object(service.firmware_update, 'install', lambda a: a), \
+                patch.object(service.firmware_update, 'install', lambda a: a), patch.object(service.walk_route, 'install', lambda a: a), \
                 patch.object(service.token_guard, 'install', lambda a: a), self.assertLogs('rehber.sos', 'WARNING'):
             self.assertIs(service.create_app(), application)
         self.assertEqual(application._dispatch({}, lambda status, headers: (status, headers)),

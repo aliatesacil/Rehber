@@ -8,11 +8,15 @@ import java.util.UUID;
  * <p>Commands are 4 bytes: {@code [VERSION=1, opcode, seq, crc]}. Events are 8 bytes:
  * {@code [VERSION=1, eventId, seq, batteryLo, batteryHi, flags, result, crc]}.
  * Legacy opcodes {@code 0..7} are unchanged; {@code 8} ({@code WAIT_FIX}) is firmware-local;
- * extended opcodes {@code 9..24} and events {@code 7..16} match firmware v1 extensions cleanly.
+ * extended opcodes {@code 9..24} and events {@code 7..17} match firmware v1 extensions cleanly.
  *
  * <p>First setup (docs/architecture/TELEFONSUZ_AJAN.md §3) writes {@link SetupBlob} frames to the
  * {@link #SETUP} characteristic; the bracelet answers with event {@link #EVT_SETUP_RESULT}, an
  * ordinary 8-byte event whose result byte is a {@code SetupBlob.RESULT_*} code.
+ *
+ * <p>A wristband without a satellite receiver asks for the phone's position with event {@link
+ * #EVT_LOCATION_WANTED}; the phone writes {@link #position} packets to {@link #LOC}
+ * (docs/architecture/YOL_TARIFI.md §5).
  */
 public final class Protocol {
   public static final UUID SERVICE = UUID.fromString("b87a0000-1e75-4bd0-a6f5-2d7b739a1000"),
@@ -20,6 +24,8 @@ public final class Protocol {
       EVENT = UUID.fromString("b87a0002-1e75-4bd0-a6f5-2d7b739a1000"),
       /** Write with response, encrypted bond required (like {@link #CMD}). */
       SETUP = UUID.fromString("b87a0003-1e75-4bd0-a6f5-2d7b739a1000"),
+      /** Optional, write with response, encrypted bond required: the phone's position. */
+      LOC = UUID.fromString("b87a0004-1e75-4bd0-a6f5-2d7b739a1000"),
       CCC = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
 
   // Phone -> Wristband command opcodes (0..7 legacy, 8 firmware-local, 9..24 extended).
@@ -50,7 +56,7 @@ public final class Protocol {
       SOS_SENT = 23,
       SOS_FAILED = 24;
 
-  // Wristband -> Phone event IDs (0..7 existing, 8..16 extended).
+  // Wristband -> Phone event IDs (0..7 existing, 8..17 extended).
   public static final int EVT_STATUS = 0,
       EVT_ACK = 1,
       EVT_READ = 2,
@@ -67,7 +73,9 @@ public final class Protocol {
       EVT_LIGHT_STATE = 13,
       EVT_THERMAL_STATE = 14,
       EVT_FIT_ADVICE = 15,
-      EVT_SETUP_RESULT = 16;
+      EVT_SETUP_RESULT = 16,
+      /** Result 1: the wristband wants the phone's position (again every 20 s); 0: no more. */
+      EVT_LOCATION_WANTED = 17;
 
   // Event result encodings aligned with firmware.
   public static final int LIGHT_DARK = 0, LIGHT_DIM = 1, LIGHT_BRIGHT = 2, LIGHT_GLARE = 3;
@@ -90,9 +98,57 @@ public final class Protocol {
     return p;
   }
 
-  /** Any event id passes framing; ids up to {@link #EVT_SETUP_RESULT} are known. */
+  /** Any event id passes framing; ids up to {@link #EVT_LOCATION_WANTED} are known. */
   public static boolean validEvent(byte[] p) {
     return p != null && p.length == 8 && p[0] == 1 && p[7] == crc(p, 7);
+  }
+
+  /** 1 or 0 for a {@link #EVT_LOCATION_WANTED} packet that says so, -1 for every other packet. */
+  public static int locationWanted(byte[] p) {
+    if (!validEvent(p) || (p[1] & 255) != EVT_LOCATION_WANTED) return -1;
+    int result = p[6] & 255;
+    return result <= 1 ? result : -1;
+  }
+
+  public static final int POSITION_BYTES = 18;
+  /** Faster than this no receiver is right about someone with a wristband on. */
+  private static final double MAX_SPEED_MPS = 100;
+
+  /**
+   * The {@link #LOC} packet, or null for a position that must not be sent: coordinates that are not
+   * on the earth or exactly 0, 0, and an accuracy that is unknown (NaN, zero or less, infinite).
+   *
+   * <p>Little-endian. Coordinates, speed (cm/s) and bearing (0.1°, 0..3599) go to the nearest step;
+   * accuracy (dm, 1..65535) and age (0.1 s, 255 = older) go up, so that rounding never makes a
+   * position better than it is. A speed outside 0..100 m/s and a bearing that is NaN or infinite
+   * are marked as not valid and written as 0.
+   */
+  public static byte[] position(
+      double latDeg, double lonDeg, double accuracyM, double speedMps, double bearingDeg, long ageMs) {
+    if (!(Math.abs(latDeg) <= 90) || !(Math.abs(lonDeg) <= 180)) return null; // NaN too
+    if (!(accuracyM > 0) || Double.isInfinite(accuracyM)) return null;
+    int lat = (int) Math.round(latDeg * 1e7), lon = (int) Math.round(lonDeg * 1e7);
+    if (lat == 0 && lon == 0) return null;
+    boolean speed = speedMps >= 0 && speedMps <= MAX_SPEED_MPS;
+    boolean bearing = !Double.isNaN(bearingDeg) && !Double.isInfinite(bearingDeg);
+    // The small step back: 8.3f is 8.30000019 as a double and still 83 dm.
+    int dm = (int) Math.max(1, Math.min(65_535, Math.ceil(accuracyM * 10 - 1e-3)));
+    int age = ageMs <= 0 ? 0 : ageMs > 25_400 ? 255 : (int) ((ageMs + 99) / 100);
+    byte[] p = new byte[POSITION_BYTES];
+    p[0] = 1;
+    p[1] = (byte) ((speed ? 1 : 0) | (bearing ? 2 : 0));
+    put(p, 2, 4, lat);
+    put(p, 6, 4, lon);
+    put(p, 10, 2, dm);
+    put(p, 12, 2, speed ? Math.round(speedMps * 100) : 0);
+    put(p, 14, 2, bearing ? Math.floorMod(Math.round(bearingDeg % 360 * 10), 3_600L) : 0);
+    p[16] = (byte) age;
+    p[17] = crc(p, 17);
+    return p;
+  }
+
+  private static void put(byte[] p, int at, int bytes, long value) {
+    for (int i = 0; i < bytes; i++) p[at + i] = (byte) (value >> 8 * i);
   }
 
   public static boolean isLegacyCommand(int op) {
@@ -165,6 +221,7 @@ public final class Protocol {
       case EVT_THERMAL_STATE: return "sıcaklık";
       case EVT_FIT_ADVICE: return "takma uyarısı";
       case EVT_SETUP_RESULT: return "kurulum sonucu";
+      case EVT_LOCATION_WANTED: return "konum isteği";
       default: return "bilinmeyen " + eventId;
     }
   }

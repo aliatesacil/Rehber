@@ -34,6 +34,16 @@ constexpr bool allFreeAndDistinct(){
   for(unsigned j=i+1;j<sizeof USED;++j)if(USED[i]==USED[j])return false;}
  return true;}
 static_assert(allFreeAndDistinct(),"module watch pin map collides with a pin the XIAO already uses");
+// The second motor (REHBER_POC_TWO_MOTORS, Config.h; docs/architecture/YOL_TARIFI.md section 2) takes GPIO3 (pad D2), the last
+// free pad. The chip looks at that pin at reset only to choose a debug port, and only if a fuse was burnt for it; the
+// transistor's pull-down keeps it low then and the motor still. Not in USED: a watch with one motor leaves the pad empty.
+// It sits on the right side (hardware/v13-modullu/yon-motoru.json); the motor in the case, on MOTOR, is in the left half.
+constexpr uint8_t MOTOR_RIGHT=3;
+constexpr bool motorRightFree(){
+ for(uint8_t p:USED)if(p==MOTOR_RIGHT)return false;
+ for(uint8_t p:CAMERA_PINS)if(p==MOTOR_RIGHT)return false;
+ return MOTOR_RIGHT!=MIC_CLK&&MOTOR_RIGHT!=MIC_DATA;}
+static_assert(motorRightFree(),"module watch: the second motor's pin is taken");
 constexpr bool pulledUp(uint8_t p){return p==8||p==9;}
 constexpr bool restsHigh(uint8_t p){return p==KEY_READ||p==KEY_STOP||p==I2C_SDA||p==I2C_SCL;}
 constexpr bool pulledUpPadsRestHigh(){

@@ -92,6 +92,18 @@ int main() {
     CHECK(parseRmc(s.c_str(), s.size(), u) && u.year == 2026 && u.posValid == (std::strchr("ADFR", m[0]) != nullptr));
   }
 
+  // RMC: speed (knots) and course (degrees) for the walking route; empty at a standstill, never without a position
+  struct { const char* f; bool speed; int cms; bool course; int deci; } way[] = {
+      {"A,4807.038,N,01131.000,E,2.33,084.46", true, 120, true, 844}, {"A,4807.038,N,01131.000,E,0.02,", true, 1, false, 0},
+      {"A,4807.038,N,01131.000,E,,", false, 0, false, 0},            {"A,4807.038,N,01131.000,E,022.4,360.0", true, 1152, true, 0},
+      {"A,4807.038,N,01131.000,E,-1.0,-5.0", false, 0, false, 0},    {"A,4807.038,N,01131.000,E,x,361.0", false, 0, false, 0},
+      {"A,,,,,2.33,084.4", false, 0, false, 0}};
+  for (const auto& c : way) {
+    NmeaUtc u;
+    const std::string s = withSum(std::string("$GNRMC,123519,") + c.f + ",251226,,,A,V");
+    CHECK(parseRmc(s.c_str(), s.size(), u) && u.speedValid == c.speed && u.speedCms == c.cms && u.courseValid == c.course && u.courseDeci == c.deci);
+  }
+
   // accuracy rule: HDOP x 5 m, rounded up, clamped to 5..250 m
   CHECK(accuracyFromHdop(0) == 5 && accuracyFromHdop(100) == 5 && accuracyFromHdop(120) == 6);
   CHECK(accuracyFromHdop(500) == 25 && accuracyFromHdop(2000) == 100 && accuracyFromHdop(9999) == 250);

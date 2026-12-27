@@ -32,6 +32,17 @@ public final class LinkHub implements BleLink.Listener {
     void safetyEvent(byte[] packet, long msSincePhoneStop);
   }
 
+  /**
+   * Hears, exactly once and before any listener, what the phone's position depends on: a link that
+   * begins or ends, and the wristband that asks for the position or lets go ({@link
+   * Protocol#EVT_LOCATION_WANTED}). {@link PhonePosition}; unlike a listener it holds no link open.
+   */
+  interface PositionSink {
+    void linked(boolean up);
+
+    void wanted(boolean want);
+  }
+
   private static LinkHub instance;
 
   private final Backend backend;
@@ -39,6 +50,7 @@ public final class LinkHub implements BleLink.Listener {
   private BleLink link;
   private boolean open;
   private SafetySink safety;
+  private PositionSink position;
 
   LinkHub(Backend backend) {
     this.backend = backend;
@@ -61,6 +73,7 @@ public final class LinkHub implements BleLink.Listener {
                   if (l != null) l.close();
                 }
               });
+      instance.setPositionSink(new PhonePosition(app, instance));
     }
     return instance;
   }
@@ -112,8 +125,30 @@ public final class LinkHub implements BleLink.Listener {
     safety = s;
   }
 
+  void setPositionSink(PositionSink s) {
+    position = s;
+  }
+
+  boolean takesPosition() {
+    return link != null && link.takesPosition();
+  }
+
+  String connectedAddress() {
+    return link == null ? null : link.connectedAddress();
+  }
+
+  void sendPosition(byte[] packet) {
+    if (link != null) link.sendPosition(packet);
+  }
+
+  void forgetPosition() {
+    if (link != null) link.forgetPosition();
+  }
+
   @Override
   public void event(byte[] p) {
+    int want = Protocol.locationWanted(p);
+    if (want >= 0 && position != null) position.wanted(want == 1);
     SafetySink s = safety;
     if (s != null && p != null && p.length > 1 && EmergencyFlow.isSafetyEvent(p[1] & 255)) {
       BleLink l = link;
@@ -132,6 +167,7 @@ public final class LinkHub implements BleLink.Listener {
 
   @Override
   public void ready(boolean r) {
+    if (position != null) position.linked(r);
     for (BleLink.Listener l : snapshot()) l.ready(r);
   }
 

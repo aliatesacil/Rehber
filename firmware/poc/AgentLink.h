@@ -58,13 +58,16 @@ enum class ActionKind : uint8_t {
   Pulse,
   // position (append only): wake the receiver; the device asks "Neredeyim?" again once it has a fix
   Locate,
+  // walking route (append only, 27 Dec 2026, docs/architecture/YOL_TARIFI.md): NavStart is a flow step (find the position, ask
+  // for the route), NavStop ends the guidance the moment the reply arrives
+  NavStart, NavStop,
 };
 
 constexpr bool isSetting(ActionKind k) {
   return (k >= ActionKind::Quiet && k <= ActionKind::Alerts) || k == ActionKind::Sounds || k == ActionKind::Speed;
 }
 constexpr bool isImmediate(ActionKind k) {
-  return k == ActionKind::Remind || (k >= ActionKind::Alarm && k <= ActionKind::Snooze);
+  return k == ActionKind::Remind || (k >= ActionKind::Alarm && k <= ActionKind::Snooze) || k == ActionKind::NavStop;
 }
 constexpr bool isFlow(ActionKind k) {
   return k >= ActionKind::Read && k != ActionKind::Sounds && k != ActionKind::Speed && !isImmediate(k);
@@ -103,6 +106,18 @@ inline uint16_t parseLiveNextMs(const char* s) {
   }
   return uint16_t(v < kLiveNextMinMs ? kLiveNextMinMs : v > kLiveNextMaxMs ? kLiveNextMaxMs : v);
 }
+
+// ---------------- walking route (YOL_TARIFI.md section 3.2) ----------------
+// X-Nav-Status. Only Ok carries a route; the others are told by the reply's speech.
+enum class NavStatus : uint8_t { Ok = 0, NoDest, NotFound, TooFar, NoRoute, NoLocation, Unavailable, Unknown };
+inline NavStatus parseNavStatus(const char* s) {
+  static constexpr const char* kNames[] = {"ok", "no_dest", "not_found", "too_far", "no_route", "no_location", "unavailable"};
+  for (uint8_t i = 0; s && i < sizeof kNames / sizeof kNames[0]; ++i)
+    if (!std::strcmp(s, kNames[i])) return NavStatus(i);
+  return NavStatus::Unknown;
+}
+// X-Agent-Text the device sends once it has arrived; the server answers with the name of the place.
+constexpr const char* kNavArrivedText = "Vardım";
 
 // ---------------- reminders (TELEFONSUZ_AJAN.md section 4.8) ----------------
 constexpr int16_t kRemindMaxMinutes = 1440;   // 24 h: the timer is relative; a restart on purpose keeps it, a reset does not
@@ -264,6 +279,12 @@ inline bool parseAction(const char* name, size_t nn, const char* val, size_t vn,
     out = {ActionKind::Live, v};
     return true;
   }
+  if (eq(name, nn, "nav")) {
+    if (eq(val, vn, "start")) out = {ActionKind::NavStart, 0};
+    else if (eq(val, vn, "stop")) out = {ActionKind::NavStop, 0};
+    else return false;
+    return true;
+  }
   if (eq(name, nn, "speed")) {
     if (eq(val, vn, "fast")) v = kSpeedFast;
     else if (eq(val, vn, "careful")) v = kSpeedCareful;
@@ -349,6 +370,8 @@ struct DeviceState {
   bool gpsPresent = false;
   bool pulse = false;
   uint16_t locAgeS = 0;
+  // YOL_TARIFI.md section 4: -1 no guidance on this device (key left out), 0 able to, 1 guiding now
+  int8_t nav = -1;
 };
 
 constexpr const char* profileStateName(uint8_t p) {
@@ -397,6 +420,11 @@ inline size_t formatDeviceState(const DeviceState& d, char* out, size_t cap) {
   }
   if (d.pulse) {
     const int m = std::snprintf(out + len, cap - len, ";hr=1");
+    if (m < 0 || size_t(m) >= cap - len) { out[len] = 0; return len; }
+    len += size_t(m);
+  }
+  if (d.nav >= 0) {
+    const int m = std::snprintf(out + len, cap - len, ";nav=%d", d.nav ? 1 : 0);
     if (m < 0 || size_t(m) >= cap - len) { out[len] = 0; return len; }
     len += size_t(m);
   }

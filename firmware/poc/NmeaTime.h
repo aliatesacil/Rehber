@@ -13,6 +13,10 @@ struct NmeaUtc {
   uint8_t month = 0, day = 0, hour = 0, minute = 0, second = 0;
   bool posValid = false;
   int32_t latE7 = 0, lonE7 = 0;
+  // Speed and course over the ground, for the walking route (WalkGuide.h). Receivers leave the course empty at a standstill.
+  bool speedValid = false, courseValid = false;
+  uint16_t speedCms = 0;      // cm/s
+  uint16_t courseDeci = 0;    // 0.1 degree, 0..3599, true north
 };
 
 namespace nmea_detail {
@@ -47,6 +51,32 @@ inline bool coordE7(const char* f, size_t degDigits, char hemi, int32_t maxDeg, 
   if (hemi == 'S' || hemi == 'W') e7 = -e7;
   else if (hemi != 'N' && hemi != 'E') return false;
   out = int32_t(e7);
+  return true;
+}
+// "[-]digits[.digits]" up to the next ',' or '*' -> value x 10^decimals (extra decimals cut, missing ones 0).
+// False for an empty or malformed field or a value beyond +-2e9.
+inline bool fixedPoint(const char* f, unsigned decimals, int32_t& out) {
+  bool neg = false;
+  if (*f == '-') { neg = true; ++f; }
+  int64_t v = 0;
+  bool digits = false;
+  while (*f >= '0' && *f <= '9') {
+    v = v * 10 + (*f++ - '0');
+    digits = true;
+    if (v > 2000000000) return false;
+  }
+  unsigned d = 0;
+  if (*f == '.') {
+    ++f;
+    while (*f >= '0' && *f <= '9') {
+      if (d < decimals) { v = v * 10 + (*f - '0'); ++d; digits = true; }
+      ++f;
+    }
+  }
+  if (!digits || (*f != ',' && *f != '*')) return false;
+  for (; d < decimals; ++d) v *= 10;
+  if (v > 2000000000) return false;
+  out = int32_t(neg ? -v : v);
   return true;
 }
 }  // namespace nmea_detail
@@ -90,6 +120,16 @@ inline bool parseRmc(const char* line, size_t len, NmeaUtc& out) {
   if (u.posValid) {
     u.latE7 = lat;
     u.lonE7 = lon;
+    int32_t v = 0;   // fields 7, 8: knots, degrees
+    if (field[6][0] != ',' && fixedPoint(field[6], 2, v) && v >= 0 && v <= 100000) {
+      u.speedValid = true;
+      const int64_t cms = (int64_t(v) * 51444 + 50000) / 100000;   // 0.01 knot = 0.51444 cm/s
+      u.speedCms = uint16_t(cms > 65535 ? 65535 : cms);
+    }
+    if (field[7][0] != ',' && fixedPoint(field[7], 1, v) && v >= 0 && v <= 3600) {
+      u.courseValid = true;
+      u.courseDeci = uint16_t(v % 3600);
+    }
   }
   out = u;
   return true;
@@ -120,32 +160,6 @@ inline bool checksumOk(const char* line, size_t len, size_t& star) {
   if (star == 0 || star + 3 > len) return false;
   const int hi = hex(line[star + 1]), lo = hex(line[star + 2]);
   return hi >= 0 && lo >= 0 && uint8_t(hi * 16 + lo) == sum;
-}
-// "[-]digits[.digits]" up to the next ',' or '*' -> value x 10^decimals (extra decimals cut, missing ones 0).
-// False for an empty or malformed field or a value beyond +-2e9.
-inline bool fixedPoint(const char* f, unsigned decimals, int32_t& out) {
-  bool neg = false;
-  if (*f == '-') { neg = true; ++f; }
-  int64_t v = 0;
-  bool digits = false;
-  while (*f >= '0' && *f <= '9') {
-    v = v * 10 + (*f++ - '0');
-    digits = true;
-    if (v > 2000000000) return false;
-  }
-  unsigned d = 0;
-  if (*f == '.') {
-    ++f;
-    while (*f >= '0' && *f <= '9') {
-      if (d < decimals) { v = v * 10 + (*f - '0'); ++d; digits = true; }
-      ++f;
-    }
-  }
-  if (!digits || (*f != ',' && *f != '*')) return false;
-  for (; d < decimals; ++d) v *= 10;
-  if (v > 2000000000) return false;
-  out = int32_t(neg ? -v : v);
-  return true;
 }
 }  // namespace nmea_detail
 

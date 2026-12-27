@@ -436,6 +436,8 @@ public final class AssistantActivity extends Activity implements SelfVoice.Speak
               + " telefona gelmez, hiçbir cevapta geri dönmez.",
           "Kamera: telefonun kamerasından hiçbir görüntü sunucuya gönderilmez. Telefondaki okuma"
               + " telefonda kalır.",
+          "Konum: yol tarifinde bileklik isterse telefonun konumu Bluetooth ile bilekliğe gider; telefon"
+              + " onu saklamaz. Bileklik yol ararken konumu sunucuna, sunucun da harita servisine yollar.",
           "Bu telefonda: yalnız sunucu adresi ve şifrelenmiş belirteç, “Bu telefondan yönet”"
               + " dediysen. Yedeklenmez."
         }) {

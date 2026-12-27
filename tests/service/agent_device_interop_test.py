@@ -29,7 +29,8 @@ CPP = r'''
 using namespace rehber::poc::agent;
 static const char* kName[] = {"stop", "quiet", "volume", "profile", "rate", "obstacle", "fall", "cloud", "alerts",
                               "read", "look", "light", "seek", "repeat", "clock", "status", "sos", "setup",
-                              "glass", "dir", "sounds", "remind", "live", "speed", "forget", "alarm", "alarmoff", "snooze", "update", "pulse", "locate"};
+                              "glass", "dir", "sounds", "remind", "live", "speed", "forget", "alarm", "alarmoff", "snooze", "update", "pulse", "locate",
+                              "nav-start", "nav-stop"};
 int main(int argc, char** argv) {
   if (argc > 1 && std::string(argv[1]) == "due") {   // what a wristband sends when a reminder runs out
     std::puts(kReminderDueText);
@@ -37,6 +38,10 @@ int main(int argc, char** argv) {
   }
   if (argc > 1 && std::string(argv[1]) == "closed") {   // ... and when the wearer closes an alarm
     std::printf("%s %d\n", kAlarmClosedText, 183360);
+    return 0;
+  }
+  if (argc > 1 && std::string(argv[1]) == "arrived") {   // ... and at the end of a walking route (YOL_TARIFI.md)
+    std::puts(kNavArrivedText);
     return 0;
   }
   if (argc > 1 && std::string(argv[1]) == "menu") {   // the agent menu of a wristband without a mic
@@ -49,7 +54,7 @@ int main(int argc, char** argv) {
     d.batteryMv = 3820; d.profile = 2; d.quiet = true; d.volume = 2; d.rateWpm = 140; d.obstacle = -1; d.fall = true;
     d.cloud = false; d.alerts = true; d.wifiRssi = -61; d.clockValid = true; d.haveAnswer = true; d.mic = true;
     d.contacts = 2; d.reminders = 3; d.locValid = true; d.latE7 = 410123456; d.lonE7 = 289765432; d.accM = 25;
-    d.fw = "poc-0.6"; d.fast = true; d.live = true;
+    d.fw = "poc-0.6"; d.fast = true; d.live = true; d.nav = 1;
     d.alarmCount = 2; d.alarms[0] = 186210; d.alarms[1] = 183360; d.ringing = true;
     char out[kStateCap];
     formatDeviceState(d, out, sizeof out);
@@ -113,7 +118,9 @@ class AgentDeviceInteropTest(unittest.TestCase):
     def expect(self, actions):
         out = []
         for name, value in actions:
-            if (name, value) in DEVICE_VALUE:
+            if name == 'nav':             # two kinds without a value on the device
+                name, device = f'nav-{value}', 0
+            elif (name, value) in DEVICE_VALUE:
                 device = DEVICE_VALUE[(name, value)]
             elif name == 'sounds':
                 device = int(value, 16)   # the sound mask travels as hex
@@ -142,6 +149,7 @@ class AgentDeviceInteropTest(unittest.TestCase):
         self.assertTrue(state['live'])
         # §4.17: the alarm numbers mean the same on both sides
         self.assertEqual((state['alm'], state['ring']), ((186210, 183360), True))
+        self.assertTrue(state['nav'])        # YOL_TARIFI.md §3.1: a route is being followed
         keys = {pair.split('=')[0] for pair in header.split(';')}
         self.assertEqual(keys - set(state), set())   # nothing the firmware sends is dropped
 
@@ -158,6 +166,10 @@ class AgentDeviceInteropTest(unittest.TestCase):
             with self.subTest(actions=actions):
                 self.assertEqual(skipped, 0)
                 self.assertEqual(got, self.expect(actions))
+
+    def test_the_end_of_a_route_is_understood(self):
+        text = subprocess.run([str(self.exe), 'arrived'], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(agent.match_intent(text, {'nav': False}), ('nav', {'kind': 'arrived', 'goal': None}))
 
     def test_key_menu_texts_reach_the_intended_agent_command(self):
         # firmware/poc/PocRuntime.h kAgentMenu: what a wristband without a mic sends as X-Agent-Text

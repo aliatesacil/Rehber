@@ -79,6 +79,8 @@ final class CriticalValueLock {
     final Analysis analysis;
     /** Fields that must not be answered from this text later. */
     final Set<Field> unconfirmed;
+    /** One of them was left out for where it stands in a photograph ({@link #ofTwoReadings}). */
+    boolean unsurePlace;
 
     private Decision(Action action, Hint hint, String text, Analysis analysis, Set<Field> unconfirmed) {
       this.action = action;
@@ -299,19 +301,28 @@ final class CriticalValueLock {
 
   /**
    * One photograph read twice (as taken and rescaled): the same rule for a picture that has no next
-   * frame. Values the two readings do not share are left out.
+   * frame. Values the two readings do not share are left out, and so are those that {@code
+   * cutWords} ({@link FramingCoach#edgeWords}, {@link FramingCoach#notTheTotal}) hold: both readings
+   * make the same mistake there.
    */
-  static Decision ofTwoReadings(String first, String second, LocalDate today) {
+  static Decision ofTwoReadings(String first, String second, Collection<String> cutWords, LocalDate today) {
     CriticalValueLock lock = new CriticalValueLock(QuestionIntent.FULL);
     lock.onTap(0);
-    Decision d = lock.onFrame(first, today, null, false, 0);
+    Decision d = lock.onFrame(first, today, cutWords, false, 0);
     if (d.done()) return d;
-    lock.onFrame(second, today, null, false, MIN_GAP_MS);
+    lock.onFrame(second, today, cutWords, false, MIN_GAP_MS);
     // The first reading is the one shown: it is the photo as it was taken.
     lock.lastText = first.trim();
     lock.otherText = second;
     lock.lastAnalysis = SmartTextAnalyzer.analyze(lock.lastText, today);
-    return lock.finish(Action.READ);
+    Analysis read = lock.lastAnalysis;
+    d = lock.finish(Action.READ);
+    for (Field f : d.unconfirmed) d.unsurePlace |= cut(read, f, cutWords);
+    return d;
+  }
+
+  static Decision ofTwoReadings(String first, String second, LocalDate today) {
+    return ofTwoReadings(first, second, null, today);
   }
 
   private static boolean present(Analysis a, Field f) {

@@ -56,7 +56,9 @@ uint16_t sensorPid_ = 0;               // camMtx_: sensor PID from the last init
 int bootGainCeiling_ = -1;             // camMtx_: sensor->status.gainceiling right after the last init
 int bootAec2_ = 0;                     // camMtx_: sensor->status.aec2 right after the last init
 framesize_t size_ = FRAMESIZE_INVALID;  // sensor output size now (camMtx_); INVALID = unknown, set it again
-bool needInit_ = false;                // camera was taken down for the microphone
+bool needInit_ = false;                // camera was taken down for the microphone, was silent, or did not start
+bool silent_ = false;                  // camMtx_: the last frame did not come within kSilentMs
+constexpr uint32_t kSilentMs = 1500;   // UXGA frames come every 70-500 ms
 volatile bool micHold_ = false;        // the microphone owns I2S0 right now
 volatile bool parked_ = false;         // SOS survival mode: the camera stays off until unpark()
 #define CAMERA_STANDBY (REHBER_BOARD_V13 && !REHBER_BOARD_V14)   // v14 switches the sensor's supplies instead
@@ -212,12 +214,30 @@ void applyLowLight(bool on) {
 // camMtx_ held. The next frame; nullptr when an SOS waits or the camera stays silent. The driver alone would hold this task
 // for 4 s, and this task also sends the SOS. What is left: a frame lies ready, but it is a damaged JPEG. The driver throws it
 // away and waits for the next good one inside its own call, at most those 4 s; an SOS given just then waits that long. Its
-// public functions have no way out of that wait (esp32-camera, cam_hal.c cam_take()).
-camera_fb_t* nextFrame() {
+// public functions have no way out of that wait (esp32-camera, cam_hal.c cam_take()). stoppable: STOP and the runtime's
+// time limit end it too. No frame for kSilentMs: the next camera job starts the sensor again (resumeCamera()).
+camera_fb_t* nextFrame(bool stoppable = false) {
   for (const uint32_t t0 = millis();; vTaskDelay(pdMS_TO_TICKS(2))) {
-    if (sosWaits() || millis() - t0 >= 4000) return nullptr;
-    if (esp_camera_available_frames()) return esp_camera_fb_get();
+    const uint32_t waited = millis() - t0;
+    if (sosWaits() || waited >= 4000 || (stoppable && cancelled())) {
+      if (waited >= kSilentMs) silent_ = true;   // a job that ends sooner says nothing about the camera
+      return nullptr;
+    }
+    if (esp_camera_available_frames()) {
+      camera_fb_t* fb = esp_camera_fb_get();
+      silent_ = !fb;
+      return fb;
+    }
   }
+}
+
+void cameraDown() {   // camMtx_ held
+  esp_camera_deinit();
+  camOk_ = standby_ = silent_ = false;
+  needInit_ = true;
+#if REHBER_BOARD_V14
+  cameraOff();
+#endif
 }
 
 // camMtx_ held, camera on. Switches the sensor's output size (the frame buffers were sized for UXGA at init, so a
@@ -230,8 +250,12 @@ bool useSize(framesize_t fs) {
   if (!s || s->set_framesize(s, fs) != 0) return false;
   size_ = fs;
   for (int i = 0; i < 2; ++i) {
-    camera_fb_t* fb = nextFrame();
-    if (fb) esp_camera_fb_return(fb);
+    camera_fb_t* fb = nextFrame(true);
+    if (!fb) {
+      size_ = FRAMESIZE_INVALID;
+      return false;
+    }
+    esp_camera_fb_return(fb);
   }
   return true;
 }
@@ -268,11 +292,6 @@ bool settle() {
   return true;
 }
 
-void cameraDown() {   // camMtx_ held
-  esp_camera_deinit();
-  camOk_ = standby_ = false;
-  needInit_ = true;
-}
 #endif
 
 // After the microphone: camera back unless the mic holds I2S0 again. Two frames are dropped so exposure
@@ -280,6 +299,7 @@ void cameraDown() {   // camMtx_ held
 // camera job starts the camera then.
 void resumeCamera() {
   xSemaphoreTake(camMtx_, portMAX_DELAY);
+  if (silent_ && camOk_) cameraDown();   // it gave no frame the last time: from the beginning, below
 #if CAMERA_STANDBY
   if (standby_ && !parked_) {
     standby_ = false;
@@ -295,6 +315,7 @@ void resumeCamera() {
     for (int i = 0; camOk_ && i < 2; ++i) {
       camera_fb_t* fb = nextFrame();
       if (fb) esp_camera_fb_return(fb);
+      else if (silent_) cameraDown();
     }
 #endif
   }
@@ -349,9 +370,10 @@ int meanLuma(const camera_fb_t* fb) {
 
 // Returns a fresh frame: with GRAB_LATEST the first buffer may predate the drum move. camMtx_ held.
 camera_fb_t* freshFrame() {
-  camera_fb_t* fb = nextFrame();
-  if (fb) esp_camera_fb_return(fb);
-  return nextFrame();
+  camera_fb_t* fb = nextFrame(true);
+  if (!fb) return nullptr;
+  esp_camera_fb_return(fb);
+  return nextFrame(true);
 }
 
 #if REHBER_POC_READ_BURST
@@ -432,12 +454,16 @@ void doCapture(const JobMsg& j) {
   camera_fb_t* fb = nullptr;
   if (cameraUp() && useSize(kReadSize)) {
     // Let the auto exposure follow the new ceiling before the read frame (SensorGain.h kSettleFrames).
-    for (int i = 0; boost && i < rehber::poc::camgain::kSettleFrames; ++i) {
-      camera_fb_t* settle = nextFrame();
+    bool comes = true;
+    for (int i = 0; boost && comes && i < rehber::poc::camgain::kSettleFrames; ++i) {
+      camera_fb_t* settle = nextFrame(true);
+      comes = settle != nullptr;
       if (settle) esp_camera_fb_return(settle);
     }
-    waitForStill();
-    fb = freshFrame();
+    if (comes) {
+      waitForStill();
+      fb = freshFrame();
+    }
 #if REHBER_POC_READ_BURST
     fb = sharperOfTwo(fb);
 #endif
@@ -671,6 +697,7 @@ void doSos(const SosInfo& in, const Meta& m) {
   static char json[4096];   // the contract's limit is 4 KiB
   agent::SosRequest req;
   req.kind = in.kind;
+  req.id = in.id;
   req.profileApi = m.profile;
   req.batteryMv = in.batteryMv;
   req.usb = in.usb;
@@ -782,9 +809,7 @@ bool queue(const JobMsg& j) { return jobs_ && xQueueSend(jobs_, &j, 0) == pdTRUE
 bool begin(bool camera) {
   camMtx_ = xSemaphoreCreateMutex();
   camOk_ = camera && initCamera();
-#if REHBER_BOARD_V14
-  needInit_ = camera && !camOk_;   // its supply can be switched: the next picture tries again
-#endif
+  needInit_ = camera && !camOk_;   // the next picture tries again
   // setup / phone mode: no camera, the job task still carries the network jobs
   jobs_ = xQueueCreate(4, sizeof(JobMsg));
   results_ = xQueueCreate(6, sizeof(Result));

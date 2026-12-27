@@ -24,9 +24,9 @@ Sketch, `RehberPoc` ile aynı `partitions.csv`'yi taşır; ses bölümü `0x2B00
 
 ```bash
 B=/tmp/rehber-sespaket
-.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam --warnings all \
+.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam --warnings all \
   --output-dir $B firmware/esp32/RehberSesPaketiTest
-BA=/tmp/rehber-v03-tools/data/packages/esp32/hardware/esp32/3.3.2/tools/partitions/boot_app0.bin
+BA=~/.arduino15/packages/esp32/hardware/esp32/3.3.11/tools/partitions/boot_app0.bin
 $ESPT --chip esp32 -p /dev/ttyUSB0 -b 921600 write-flash 0x1000 $B/RehberSesPaketiTest.ino.bootloader.bin \
   0x8000 $B/RehberSesPaketiTest.ino.partitions.bin 0xe000 $BA 0x10000 $B/RehberSesPaketiTest.ino.bin \
   0x2B0000 release/poc-prompts/rehber-poc-prompts.littlefs.bin

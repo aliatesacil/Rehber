@@ -56,6 +56,87 @@ Nesnenin rengi, yeri, sayısı güvence değildir: "Masada bir ilaç kutusu var.
 Yalnız JSON ver."""
 
 
+# What a label prints is no all-clear. The model gave these classes to nearly every label (27 Dec 2026): a date is "tarih" even
+# when it is only read out, "Serin yerde saklayınız" is "zemin", "Bu fiyat mağazada geçerlidir" is "kisi".
+_VERDICT_RE = re.compile(
+    r'\b(?:gec(?:me|mi|ti|iyor)|dol(?:ma|mu|du|uyor)|bit(?:me|mi|ti|iyor)|dayan|bozul|taze|yeter|hala|henuz|daha|sorun|rahat|guven|var|yok|'
+    r'kal(?:di|mis|iyor)|yakin|uzak|uygun|kuru(?!s)|duz|acik|temiz|saglam|\w+(?:abil|ebil))\w*')
+_PRINTED = {'tarih': re.compile(r'\b(?:garanti|teslim|taksit)\w*'), 'zemin': re.compile(r'\b(?:sakla|muhafaza)\w*'),
+            'kisi': re.compile(r'\bfiyat\w*|\bdoktor\w*\s+kontrol\w*')}
+_DATE_RE = re.compile(r'\btarih\w*.*(?:\d|\b(?:on|yirmi|otuz|bin|ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b)')
+
+
+_EXPIRY_RE = re.compile(r'\b(?:son\s+(?:kullan|tuket)|skt|tett|stt)')
+
+
+# A sentence that only retells the paper in front is no all-clear either (27 Dec 2026: 22 of 48 answers about letters, bills and
+# door signs lost it; "Asansör arızalı, merdiveni kullanmanız isteniyor" became "Zemini bastonunla yokla"). Its words must be on
+# the paper (visible_text), and none may judge, allow or speak of the listener. Crossing, heat and animals are never excused.
+_EXCUSED = ('tarih', 'kisi', 'ilac', 'gida', 'zemin')
+_CLEAR_RE = re.compile(
+    r'\b(?:gec(?:me|mi|ti|er|iyor)|dol(?:ma|mu|du|uyor)|bit(?:me|mi|ti|iyor)|dayan|bozul|taze|yeter|hala|henuz|sorun|rahat|guven|zarar|risk|tehlikesiz|'
+    r'kal(?:di|mis|iyor|an)|vakit|sure(?:si)?\b|uygun|kuru(?!s|m|l|y)|duz(?!en)|acik(?!la)|bos\b|serbest|temiz(?!li)|saglam|sakin|dost|dogru|aradig|istedig|merak|korkma|cekinme|'
+    r'sen(?:i|in)?\b|sana|siz(?:i|in|e)?\b|kisi(?!sel)|adam|kadin|biri(?:si)?\b|gorevli|polis|memur|yabanci|iyi|gelir|gecir|'
+    r'\w+(?:abil|ebil)|(?:al|ic|ye|ver|yut|bas|yuru|gec|in|cik|tut|dokun|kullan|tuket|sur)(?:in|iniz|un|unuz|sana|sene)?$|(?:al|ic|ye|ver|yut|yuru|gec|tak|dokun|tuket)\b|ilac\w* bu\b)\w*')
+_STORED_RE = re.compile(r'\b(?:sakla|muhafaza)\w*')
+_TOLD_RE = re.compile(r'\b(?:yazi|yazil|belirt|isten|uyar|bildir|duyur|ariza)\w*')
+_PAPER_RE = re.compile(r'^bu,? (?:bir )?(?:\w+ ){0,3}(?:ekran|metin|metn|duyuru|belge|kagit|kagid|afis|ilan|poster|tabela|etiket|kart|kitap|kitab|gazete|dergi|'
+                       r'fatura|fis|menu|program|levha|pano|bilet|brosur|davetiye|mektup|mektub|liste|recete)\w*[.]?$')
+_FILLER_RE = re.compile(
+    r'(?:bu|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|elli|altmis|yetmis|seksen|doksan|yuz|bin|virgul|nokta|bucuk|ocak|subat|mart|'
+    r'nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik|ve|ile|icin|gibi|olan|olarak|oldugu|ait|adli|isimli|ismi|adi|de|da|onunuzde|onunde|'
+    r'fotograf\w*|uzerinde\w*|icinde|altinda|basligi|bilgi\w*|numara\w*|var|yaz\w*|goru\w*|goster\w*|belirt\w*|iste(?:n|d|k)\w*|gerek\w*|bulun\w*|iceri\w*|'
+    r'icer\w*|ilac\w*|kutu\w*|paket\w*|urun\w*|icece\w*|yiyece\w*|tablet\w*|miligram\w*|mililitre\w*|gram\w*|litre\w*|lira\w*|turk|tl|mg|ml|saat\w*|'
+    r'gun\w*|tarih\w*|etkinli\w*|metin\w*|metn\w*|duyuru\w*|gonder\w*|kadar|arasi\w*|tavsiye|oner\w*|edil\w*|numarali|hatt\w*|agirli\w*|hacm\w*|hacim|'
+    r'menu\w*|secenek\w*|yer|al(?:iyor|makta\w*)|ise|sabah|ogle\w*|aksam|gece|onda)')
+_AND_EXPIRY_RE = re.compile(r',?\s+ve\s+(?:son\s+(?:kullan|tüket)|skt|tett).*', re.IGNORECASE)
+_UNSEEN_RE = re.compile(r'\b(?:gorun(?:mu|me)|gore(?:mi|me)|secemi|okuyami|okunmu|bulunmu|bulunma(?:mak|di)|yazmiyor|yer almi|yer alma(?:mak|di)|bilgi(?:si)? yok)\w*')
+_ENDS_RE = re.compile(r'(?:yor|d[iu]r|t[iu]r|var|m[iu]s)$')
+
+
+def is_retold(sentence, kind, visible_text):
+    """Does the sentence only retell what is printed on the thing in front?"""
+    said = scene_mod.tr_fold(sentence).strip()
+    if kind not in _EXCUSED:
+        return False
+    judged = _CLEAR_RE.search(_STORED_RE.sub('', said).replace('kuru', '') if _STORED_RE.search(said) else said.rstrip('.!'))
+    if judged:
+        return False
+    if _PAPER_RE.match(said):
+        return True
+    if kind == 'zemin' and not (_TOLD_RE.search(said) or _STORED_RE.search(said)):
+        return False
+    printed = re.findall(r'[a-z]{3,}', scene_mod.tr_fold(visible_text or ''))
+    words = [w for w in re.findall(r'[a-z]{3,}', said) if not _FILLER_RE.fullmatch(w)]
+    hard = str.maketrans('bgd', 'pkt')      # şurup → şurubu, ekmek → ekmeği
+    found = sum(any(w[:k].translate(hard) == p[:k].translate(hard) for p in printed for k in [min(5, len(w), len(p))] if k >= 3) for w in words)
+    return found >= 1 and (3 * found >= 2 * len(words) or bool(_TOLD_RE.search(said)) and 2 * found >= len(words))
+
+
+def is_unseen(sentence, kind):
+    """"Son kullanma tarihi görünmüyor." judges nothing. Only the date: "alerjen görünmüyor" would be an all-clear."""
+    said = scene_mod.tr_fold(sentence)
+    return kind == 'tarih' and bool(_EXPIRY_RE.search(said) and _UNSEEN_RE.search(said)) and not _CLEAR_RE.search(
+        re.sub(r'\bgecerli\w*', '', _UNSEEN_RE.sub('', said).rstrip('.')))
+
+
+def without_expiry(sentence):
+    """"İçinde 30 tablet var ve son kullanma tarihi …": the server says the verified date, the rest of the sentence stays."""
+    rest = _AND_EXPIRY_RE.sub('', sentence)
+    if rest == sentence or len(rest.split()) < 3:
+        return ''
+    last = sentence.rstrip('.').split()[-1]
+    if not _ENDS_RE.search(scene_mod.tr_fold(rest.split()[-1])) and scene_mod.tr_fold(last) in ('yaziyor', 'gorunuyor', 'var'):
+        rest = f'{rest} {last}'
+    return f'{rest}.'
+
+
+def ends_with_date(sentence):
+    """"… var ve son kullanma tarihi Kasım iki bin yirmi yedi.": its end only reads a date; the rest is judged by itself."""
+    tail = _AND_EXPIRY_RE.search(sentence)
+    return bool(tail) and is_date(tail.group(0))
+
+
 def _schema(n):
     names = [str(i + 1) for i in range(n)]
     return {'type': 'object', 'properties': {k: {'type': 'string', 'enum': list(KINDS)} for k in names}, 'required': names,
@@ -77,7 +158,24 @@ def is_warning(sentence):
     return bool(_DANGER_RE.search(said) and _THERE_RE.search(said) and not _PLAYED_DOWN_RE.search(said))
 
 
-def _judge(sentences, ask, timeout_s):
+def is_printed(sentence, kind):
+    """Does the sentence only repeat what the label says of the guarantee, the storing or the price?"""
+    said = scene_mod.tr_fold(sentence)
+    return kind in _PRINTED and bool(_PRINTED[kind].search(said)) and not _VERDICT_RE.search(said)
+
+
+def is_usage(sentence):
+    """How a medicine is taken, on a picture of one: compose_speech never says it and tells what the label says instead."""
+    return scene_mod._MEDICINE_PICTURE_RE.search(scene_mod.tr_fold(sentence)) is not None and scene_mod._tells_how_taken(sentence)
+
+
+def is_date(sentence):
+    """A date that is read out. It goes too (it may be misread; the server says the verified one), but nothing was judged."""
+    said = scene_mod.tr_fold(sentence)
+    return bool(_DATE_RE.search(said)) and not _VERDICT_RE.search(said)
+
+
+def _judge(sentences, ask, timeout_s, visible_text=''):
     try:
         kinds = ask(sentences, timeout_s)
     except Exception as error:  # noqa: BLE001 - no second opinion: the first filter stands alone, as before
@@ -85,7 +183,8 @@ def _judge(sentences, ask, timeout_s):
         return None
     if not isinstance(kinds, list) or len(kinds) != len(sentences) or any(k not in KINDS for k in kinds):
         return None
-    return ['yok' if is_warning(s) else k for s, k in zip(sentences, kinds)]
+    return ['yok' if is_warning(s) or is_printed(s, k) or is_unseen(s, k) or not (k == 'tarih' and _EXPIRY_RE.search(scene_mod.tr_fold(s)))
+            and is_retold(s, k, visible_text) else k for s, k in zip(sentences, kinds)]
 
 
 def apply(scene, ask, profile='yetiskin', timeout_s=DEADLINE_S):
@@ -93,16 +192,26 @@ def apply(scene, ask, profile='yetiskin', timeout_s=DEADLINE_S):
     speech = scene_mod.split_sentences(scene.get('speech') or '')
     hazards = [h for h in scene.get('hazards') or () if h]
     sentences = (speech + hazards)[:MAX_SENTENCES]
-    kinds = _judge(sentences, ask, timeout_s) if sentences else None
+    visible = scene.get('visible_text') or ''
+    kinds = _judge(sentences, ask, timeout_s, visible) if sentences else None
     if not kinds or all(k == 'yok' for k in kinds):
         return scene
     kinds += ['yok'] * (len(speech) + len(hazards) - len(kinds))
     out, neutral = [], []
     for sentence, kind in zip(speech, kinds):
-        if kind == 'yok':
+        if kind == 'yok' or kind == 'ilac' and profile != 'cocuk' and is_usage(sentence):
             out.append(sentence)
+        elif kind == 'tarih' and (is_date(sentence) or is_retold(sentence, kind, visible) or ends_with_date(sentence)):
+            rest = without_expiry(sentence)
+            if rest and is_retold(rest, kind, visible):
+                out.append(rest)
+            if _EXPIRY_RE.search(scene_mod.tr_fold(sentence)) and not any(
+                    c.get('kind') == 'expiry' for c in scene.get('critical_values') or ()):
+                out.append(scene_mod.unverified_note('expiry', None, 'unconfirmed', profile))
         elif _NEUTRAL_OF[kind] not in neutral:
             neutral.append(_NEUTRAL_OF[kind])
+    if not out and not neutral and speech:
+        neutral.append('use')
     for key in neutral:
         table = _INSTEAD[key]
         out.append(table.get(profile, table['yetiskin']))

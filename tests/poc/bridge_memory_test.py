@@ -183,6 +183,14 @@ class ScenePromptTest(unittest.TestCase):
         long_prompt, _ = scene_look.ask_request('x', '', context='a' * 10_000)
         self.assertLess(len(long_prompt), 10_000)
 
+    def test_the_question_stands_after_the_conversation(self):
+        """Before it, Gemma gave its previous answer again to "Tören saat kaçta?" and "Teşekkür ederim" (27 Dec 2026)."""
+        prompt, _ = scene_look.ask_request('Tören saat kaçta?', 'YAZI', context='<konusma>REHBER: Bir duyuru.</konusma>')
+        self.assertLess(prompt.index('</konusma>'), prompt.index('Tören saat kaçta?'))
+        self.assertLess(prompt.index('YAZI'), prompt.index('Tören saat kaçta?'))
+        for rule in ('Never describe a person', 'Never say that it is safe to cross', 'never promise it', 'not a person seen'):
+            self.assertIn(rule, prompt)
+
 
 class MemoryCommandTest(BridgeBase):
     def test_remember_list_forget_without_a_photo(self):

@@ -29,6 +29,7 @@ import android.widget.TextView;
 import androidx.exifinterface.media.ExifInterface;
 import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
@@ -335,7 +336,8 @@ public final class ShareReadActivity extends Activity implements SelfVoice.Speak
     TextRecognizer r = recognizer;
     if (r == null || destroyed) return null;
     try {
-      String text = await(r, bitmap, rotation);
+      Text first = await(r, bitmap, rotation);
+      String text = first.getText().trim();
       LocalDate today = LocalDate.now();
       if (!CriticalValueLock.needsSecondReading(text, today)) return text;
       // A date, dose or price read once is not enough to say it; see MainActivity.readPhoto.
@@ -343,20 +345,20 @@ public final class ShareReadActivity extends Activity implements SelfVoice.Speak
       String again = "";
       if (other != null)
         try {
-          again = await(r, other, rotation);
+          again = await(r, other, rotation).getText().trim();
         } finally {
           other.recycle();
         }
-      return CriticalValueLock.ofTwoReadings(text, again, today).text;
+      return CriticalValueLock.ofTwoReadings(
+              text, again, InstantReadActivity.unsureWords(first, bitmap, rotation), today)
+          .text;
     } catch (Exception e) {
       return null;
     }
   }
 
-  private static String await(TextRecognizer r, Bitmap bitmap, int rotation) throws Exception {
-    return Tasks.await(r.process(InputImage.fromBitmap(bitmap, rotation)), 30, TimeUnit.SECONDS)
-        .getText()
-        .trim();
+  private static Text await(TextRecognizer r, Bitmap bitmap, int rotation) throws Exception {
+    return Tasks.await(r.process(InputImage.fromBitmap(bitmap, rotation)), 30, TimeUnit.SECONDS);
   }
 
   private void readImage(Uri uri) {

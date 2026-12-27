@@ -8,8 +8,8 @@ PROJE_RAPORU.md okunur, değiştirilmez. Değişecek cümleler OLCUM_YETISMEZSE.
 Ekibin beyanları doldurulmaz: veri/ekip_beyani.csv'de cevabı olmayan yerler sarı kalır.
 
 Kullanım (python-docx gerekir):
-  .tools/report-python/bin/python scripts/tubitak/olcumsuz_rapor.py                        # prototip toplanmadı
-  .tools/report-python/bin/python scripts/tubitak/olcumsuz_rapor.py --prototip toplandi    # ★ satırları atlanır
+  .tools/report-python/bin/python scripts/tubitak/olcumsuz_rapor.py                        # prototip durumu: ekibin CSV cevabı
+  .tools/report-python/bin/python scripts/tubitak/olcumsuz_rapor.py --prototip toplandi    # cevap boşsa; ★ satırları atlanır
   .tools/report-python/bin/python scripts/tubitak/olcumsuz_rapor.py --son                  # yüklemeden önce: boş yer hatadır
 Çıktı: release/tubitak-2204a/REHBER_rapor_olcumsuz.docx ve .pdf (release/ git dışıdır)
 """
@@ -136,7 +136,7 @@ def ozet(metin):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--prototip', choices=['toplanmadi', 'toplandi'], help='varsayılan: toplanmadi')
+    ap.add_argument('--prototip', choices=['toplanmadi', 'toplandi'], help='varsayılan: ekip_beyani.csv\'deki cevap')
     ap.add_argument('--son', action='store_true', help='yükleme öncesi kesin denetim: ekipte kalan yer de hatadır')
     ap.add_argument('--out', type=Path, default=CIKTI)
     args = ap.parse_args(argv)

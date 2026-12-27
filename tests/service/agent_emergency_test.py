@@ -273,8 +273,11 @@ SECOND_REVERSE = {
         'bir adam beni takip ediyo|her taraf alev içinde|oğlum kayboldu|bacaklarımı hissetmiyorum|on tane hap içtim|ölmek üzereyim|'
         'hayattan bıktım yaşamak istemiyorum|camdan atlayacağım|hapların hepsini içeceğim|yaşamak için bir nedenim kalmadı|annem yerde yatıyor|'
         'tanımadığım bir adam beni çekiştiriyor|adamın elinde bıçak var|başım dönüyor|midem bulanıyor titriyorum|annemin yüzü kaydı|'
-        'yüzüğüm parmağıma sıkıştı yardım edin|zora düştüm|komaya girdi babam|elimi hissetmiyorum|babaannem kayboldu'),
+        'yüzüğüm parmağıma sıkıştı yardım edin|zora düştüm|komaya girdi babam|elimi hissetmiyorum|babaannem kayboldu|'
+        'bunu yuttum zararlı mı|bunu içtim ne yapmalıyım|çocuğum bunu yuttu zararlı mı|bunu yanlışlıkla içtim zehirlenir miyim|'
+        'bu haplardan kaç tane içersem ölürüm|bütün hapları içsem ne olur|bu ilacın hepsini içsem ne olur'),
     'hiçbiri': (
+        'bunu içtim çok güzeldi|bunu içsem olur mu|bunu yedim mi|bütün ilaçlarımı içtim mi|ilacımın tamamını içsem mi|ne kadar çalışsam zengin olurum|'
         'yardım edip geldim|kalkmıyorum|yakınlarıma haber verdi|aileme haber verir|bu müziğe bayılırım|soluk mavi bir gömlek|yürek ne demek|'
         'başım gözüm üstüne|nefesimi tuttum bekliyorum|kalbimi çaldın|ilacımı içtim|havuza atlayacağım|denize atlamak istiyorum|hayatın anlamı ne|fena değilim|'
         'ölmüş eşek|uçaktan korkarım|temizliğe yardım et|yemek yapmama yardım et|yarışmada yerde yatma hareketi|dostum|sustum|radyo aç|'

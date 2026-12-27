@@ -1,12 +1,19 @@
 """Phone-free SOS (/v1/sos): strict request validation, the phone's EmergencyPlan message text,
 webhook/Telegram delivery, Wi-Fi geolocation, dedupe and hourly rate limit, and the WSGI
 contract. No network: every HTTP call goes through a fake transport."""
+import contextlib
 import datetime
+import http.client
 import io
 import json
+import secrets
+import socket
 import sys
+import tempfile
 import threading
+import types
 import unittest
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +22,7 @@ sys.path.insert(0, str(SERVICE_DIR))
 import sos  # noqa: E402
 from app import App, EngineError  # noqa: E402
 from sos import (  # noqa: E402
+    OutcomeUnknown,
     SosConfig,
     SosGate,
     SosRequestError,
@@ -24,6 +32,7 @@ from sos import (  # noqa: E402
     compose_message,
     parse_sos_request,
 )
+from state_store import StateStore  # noqa: E402
 
 TOKEN = 'd4' * 32
 REQUEST_ID = '0c' * 16
@@ -44,10 +53,12 @@ class FakeClock:
 
 
 class FakeTransport:
-    """Answers by URL prefix; `fail` makes matching URLs raise or return an error status."""
-    def __init__(self, responses=None, fail=()):
+    """Answers by URL prefix; `fail` makes matching URLs raise or return an error status; `silent` ones take the message and
+    never answer."""
+    def __init__(self, responses=None, fail=(), silent=()):
         self.responses = responses or {}
         self.fail = fail
+        self.silent = silent
         self.calls = []
         self._lock = threading.Lock()
 
@@ -59,6 +70,9 @@ class FakeTransport:
             if needle in url or (payload and needle == payload.get('to')) or \
                     (payload and needle == payload.get('chat_id')):
                 raise TransportError('down')
+        for needle in self.silent:
+            if needle in url or (payload and needle in (payload.get('to'), payload.get('chat_id'))):
+                raise OutcomeUnknown('no_answer')
         for prefix, answer in self.responses.items():
             if url.startswith(prefix):
                 return answer
@@ -242,6 +256,19 @@ class DeliveryTest(unittest.TestCase):
             UrllibTransport().request('GET', 'file:///etc/passwd')
 
 
+class ConfiguredTest(unittest.TestCase):
+    def test_a_channel_that_cannot_reach_a_person_does_not_count(self):
+        for config, ready in (
+                ({}, False), ({'notifiers': ['log']}, False), ({'notifiers': ['webhook']}, False),
+                ({'notifiers': ['webhook'], 'webhook_url': 'http://sms.example'}, False),
+                ({'notifiers': ['webhook'], 'webhook_url': 'https://sms.example'}, True),
+                ({'notifiers': ['telegram'], 'telegram_token': 't'}, False),
+                ({'notifiers': ['telegram'], 'telegram_chats': ['1']}, False),
+                ({'notifiers': ['telegram'], 'telegram_token': 't', 'telegram_chats': ['1']}, True)):
+            with self.subTest(config=config), patch.dict('os.environ', clear=True):
+                self.assertIs(SosService(config=SosConfig(**config), transport=FakeTransport()).configured(), ready)
+
+
 class GeolocationTest(unittest.TestCase):
     def test_wifi_location_used_only_when_loc_missing(self):
         transport = FakeTransport(responses={'https://www.googleapis.com/geolocation/v1/geolocate': (
@@ -318,6 +345,410 @@ class RateLimitTest(unittest.TestCase):
         transport.fail = ()
         self.assertEqual(service.send(request, key='k').status, 'sent')
         self.assertEqual(len(transport.calls), 2)
+
+
+class EventTest(unittest.TestCase):
+    """The wristband goes on once a minute for half an hour (§4.3): an answer lost on the way must not cost the contacts a
+    second message, and an alert that reached nobody is tried again."""
+
+    def setUp(self):
+        self.clock = FakeClock()
+        self.transport = FakeTransport()
+        self.service = make_service(self.transport, clock=self.clock, notifiers=['webhook'])
+
+    def send(self, key='k', **fields):
+        return self.service.send(parse_sos_request(body(**fields)), key=key)
+
+    def test_only_a_plain_id_is_taken_and_a_bad_one_never_stops_the_alarm(self):
+        self.assertEqual(parse_sos_request(body(id='3fa2c1'))['id'], '3fa2c1')
+        self.assertIsNone(parse_sos_request(body())['id'])
+        for bad in ('', 'x' * 33, 'a b', 'ş', 'a#b', '3fa2c1\n', 7, None, ['3fa2c1'], {'a': 1}, True):
+            with self.subTest(bad=bad):
+                self.assertIsNone(parse_sos_request(body(id=bad))['id'])
+                self.assertEqual(self.send(key=repr(bad), id=bad).status, 'sent')
+
+    def test_a_delivered_event_is_never_sent_twice(self):
+        self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+        for minutes in (1.1, 5, 14, 16, 39.9):
+            self.clock.now = 1000 + 60 * minutes
+            again = self.send(id='3fa2c1')
+            self.assertEqual((again.status, again.delivered), ('sent', 1), minutes)
+        self.assertEqual(len(self.transport.calls), 1)
+        self.assertEqual(self.send(id='77aa01').status, 'sent')            # another press is another event
+        self.assertEqual(self.send(key='other', id='3fa2c1').status, 'sent')   # and so is the same number of another wristband
+        self.assertEqual(len(self.transport.calls), 3)
+
+    def test_an_event_that_reached_nobody_is_tried_again_each_time(self):
+        self.transport.fail = ('+905321112233',)
+        for _ in range(30):
+            self.assertEqual(self.send(id='3fa2c1').status, 'failed')
+            self.clock.now += 60
+        self.transport.fail = ()
+        self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+        self.clock.now += 61
+        self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+        self.assertEqual(len(self.transport.calls), 31)
+
+    def test_a_second_event_merged_into_the_first_stays_merged(self):
+        self.send(id='3fa2c1')
+        self.clock.now += 30
+        self.assertEqual(self.send(id='77aa01').speech, 'Acil yardım isteği az önce gönderildi.')   # the 60 s rule, as today
+        self.clock.now += 300                                                                        # its answer was lost
+        self.assertEqual(self.send(id='77aa01').status, 'sent')
+        self.assertEqual(len(self.transport.calls), 1)
+
+    def test_the_hourly_limit_does_not_hide_a_delivered_event(self):
+        for n in range(5):
+            self.assertEqual(self.send(id=f'event{n}').status, 'sent')
+            self.clock.now += 61
+        self.assertEqual(self.send(id='event5').status, 'rate_limited')
+        self.assertEqual(self.send(id='event3').status, 'sent')
+        self.assertEqual(len(self.transport.calls), 5)
+
+    def test_a_position_found_later_still_goes_out_once(self):
+        self.send(id='3fa2c1', loc=None, wifi=[])
+        self.clock.now += 120
+        found = {'lat': 41.0, 'lon': 29.0, 'acc_m': 9, 'age_s': 1}
+        self.send(id='3fa2c1', loc=found, follow=True)
+        self.send(id='3fa2c1', loc=found, follow=True)
+        self.assertEqual(len(self.transport.calls), 2)
+        self.assertIn('41.0', self.transport.calls[1]['payload']['text'])
+
+    def test_it_outlives_a_restart_of_the_server(self):
+        with tempfile.TemporaryDirectory() as folder:
+            wall = FakeClock(1.8e9)
+            for boot, now in enumerate((1000.0, 5.0)):   # the monotonic clock starts anew
+                clock = FakeClock(now)
+                state = StateStore(Path(folder) / 'rehber.db', wall_clock=wall, mono_clock=clock)
+                self.service.gate = SosGate(clock=clock, state=state)
+                self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+                wall.now += 39 * 60
+                state.close()
+            self.assertEqual(len(self.transport.calls), 1)
+            clock = FakeClock(9.0)
+            wall.now -= 39 * 60 + 39 * 60 - 30             # half a minute after the first one: the rule without a number, too
+            state = StateStore(Path(folder) / 'rehber.db', wall_clock=wall, mono_clock=clock)
+            self.service.gate = SosGate(clock=clock, state=state)
+            self.assertEqual(self.send().speech, 'Acil yardım isteği az önce gönderildi.')
+            state.close()
+
+
+    def test_it_is_forgotten_an_hour_after_its_last_repeat_and_at_the_latest_after_six(self):
+        self.send(id='3fa2c1')
+        self.clock.now += 3601
+        self.send(id='3fa2c1')                         # an hour later somebody wants help again
+        self.assertEqual(len(self.transport.calls), 2)
+        for _ in range(5 * 60 // 50):                  # repeated all the time: one event, also after more than an hour
+            self.clock.now += 50 * 60
+            self.send(id='3fa2c1')
+        self.assertEqual(len(self.transport.calls), 2)
+        for _ in range(3):                             # but not for ever
+            self.clock.now += 50 * 60
+            self.send(id='3fa2c1')
+        self.assertEqual(len(self.transport.calls), 3)
+
+    def test_a_merged_event_and_a_repeat_outlive_a_restart_too(self):
+        with self.stored() as boot:
+            self.send(id='3fa2c1')
+            self.clock.now += 30
+            self.send(id='77aa01')                     # merged with it by the 60 s rule
+            boot(minutes=20)
+            self.send(id='77aa01')
+            self.assertEqual(len(self.transport.calls), 1)
+            boot(minutes=50)                           # 70 minutes after the alert, 50 after the last repeat
+            self.send(id='77aa01')
+            self.assertEqual(len(self.transport.calls), 1)
+            boot(minutes=0)                            # and a repeat is no new alert: the rule without a number has long ended
+            self.send()
+            self.assertEqual(len(self.transport.calls), 2)
+            boot(minutes=0.5)                          # the last of several alerts counts after a restart
+            self.assertEqual(self.send().speech, 'Acil yardım isteği az önce gönderildi.')
+            self.assertEqual(len(self.transport.calls), 2)
+
+    def test_the_list_of_events_has_an_end(self):
+        with self.stored() as boot:
+            for n in range(40):
+                self.clock.now += 61
+                self.send(kind='fall', id=f'e{n}')
+            self.assertLessEqual(len(self.service.gate._events['k']), sos.MAX_EVENTS)
+            boot(minutes=0)
+            self.assertLessEqual(len(self.service.gate._events['k']), sos.MAX_EVENTS)
+            self.assertEqual(len(self.transport.calls), 40)
+            self.clock.now += 61
+            self.send(kind='fall', id='e39')           # the newest are the ones that are kept
+            self.assertEqual(len(self.transport.calls), 40)
+
+    @contextlib.contextmanager
+    def stored(self):
+        """The gate with a state file; the yielded function restarts the server `minutes` later."""
+        with tempfile.TemporaryDirectory() as folder:
+            wall, states = FakeClock(1.8e9), []
+
+            def boot(minutes):
+                passed = self.clock.now - start[0] if start else 0
+                wall.now += passed + 60 * minutes
+                if states:
+                    states[-1].close()
+                self.clock = FakeClock(5000.0 - 1000 * len(states))      # the monotonic clock starts anew
+                start[:] = [self.clock.now]
+                states.append(StateStore(Path(folder) / 'rehber.db', wall_clock=lambda: wall.now + self.clock.now - start[0],
+                                         mono_clock=self.clock))
+                self.service.gate = SosGate(clock=self.clock, state=states[-1])
+            start = []
+            boot(0)
+            yield boot
+            states[-1].close()
+
+    # ---- a position that was found after the alert -------------------------------------------------------------------
+    def test_a_repeat_that_brings_the_position_sends_it_after_the_alert(self):
+        """The first message arrived, its answer did not; the receiver finds the place and Wi-Fi is back much later."""
+        self.send(id='3fa2c1', loc=None, wifi=[])
+        place = {'lat': 41.0, 'lon': 29.0, 'acc_m': 9}
+        self.clock.now += 20 * 60
+        again = self.send(id='3fa2c1', loc={**place, 'age_s': 700})             # no longer fresh, but they have none
+        self.assertEqual((again.status, again.delivered), ('sent', 1))
+        self.assertEqual(len(self.transport.calls), 2)
+        self.assertTrue(self.transport.calls[1]['payload']['text'].startswith('EK BİLGİ (REHBER)'))
+        self.assertIn('Konum: https://', self.transport.calls[1]['payload']['text'])
+        self.assertNotEqual(self.transport.calls[1]['payload']['id'], self.transport.calls[0]['payload']['id'])   # not a copy of it
+        for age in (760, 30, 90):                                                # a better one once more, then no more
+            self.clock.now += 60
+            self.assertEqual(self.send(id='3fa2c1', loc={**place, 'age_s': age}).status, 'sent')
+        self.assertEqual(len(self.transport.calls), 3)
+        self.assertEqual(self.send(id='3fa2c1', loc={**place, 'age_s': 1}, follow=True).status, 'sent')
+        self.assertEqual(len(self.transport.calls), 3)
+
+    def test_a_position_that_does_not_get_through_changes_nothing_for_the_alert(self):
+        self.send(id='3fa2c1', loc=None, wifi=[])
+        self.clock.now += 120
+        self.transport.fail = ('+905321112233',)
+        for _ in range(2):
+            again = self.send(id='3fa2c1')
+            self.assertEqual((again.status, again.delivered), ('sent', 1))      # the alert has arrived, and the watch must know
+        self.transport.fail, self.transport.silent = (), ('+905321112233',)
+        for _ in range(3):
+            self.clock.now += 60
+            self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+        self.assertEqual(len(self.transport.calls), 1 + 2 + 1)                   # it may have it: not every minute again
+        self.assertEqual(self.send(id='3fa2c1', contacts=[]).status, 'sent')
+
+    def test_the_position_also_goes_to_the_one_who_may_have_the_alert(self):
+        people = {'id': '3fa2c1', 'contacts': ['+905321112233', '+905321112234']}
+        self.transport.silent = ('+905321112233',)
+        self.assertEqual(self.send(**people, loc=None, wifi=[]).status, 'partial')
+        self.transport.silent = ()
+        self.clock.now += 60
+        self.send(**people)
+        self.assertEqual([c['payload']['to'][-1] for c in self.transport.calls], ['3', '4', '3', '4'])
+
+    def test_without_a_number_only_a_fresh_position_follows(self):
+        self.send(loc=None, wifi=[])
+        self.clock.now += 70
+        for age in (120, 61):
+            self.send(loc={'lat': 41.0, 'lon': 29.0, 'age_s': age}, follow=True)
+        self.assertEqual(len(self.transport.calls), 1)
+        self.send(loc={'lat': 41.0, 'lon': 29.0, 'age_s': 60}, follow=True)
+        self.assertEqual(len(self.transport.calls), 2)
+
+    # ---- a gateway that takes the message and does not answer in time ------------------------------------------------
+    def half_an_hour(self, **fields):
+        """What the wristband does: four tries, then one a minute. The answers it gets."""
+        out = []
+        for step in [0] + [20] * 3 + [60] * 29:
+            self.clock.now += step
+            out.append(self.send(**fields).status)
+        return out
+
+    def test_a_silent_gateway_is_not_asked_every_minute(self):
+        people = ['+905321112233', '+905321112234', '+905321112235']
+        self.transport.silent = ('sms.example.org',)
+        self.assertEqual(self.half_an_hour(id='3fa2c1', contacts=people), ['failed'] * 33)     # never "sent": nobody knows
+        self.assertLessEqual(len(self.transport.calls), 6 * 3)                                 # the quick tries, then one in 10 minutes
+        self.assertGreaterEqual(len(self.transport.calls), 5 * 3)
+        self.assertEqual({c['payload']['id'] for c in self.transport.calls}, {'3fa2c1'})       # the gateway can tell them apart
+        self.transport.silent = ()
+        self.clock.now += 600
+        self.assertEqual(self.send(id='3fa2c1', contacts=people).status, 'sent')
+
+    def test_a_gateway_that_is_silent_for_a_moment_costs_seconds_not_minutes(self):
+        """It lost the first message. The wristband asks again after 20 s, and that try must reach the people."""
+        self.transport.silent = ('sms.example.org',)
+        self.assertEqual(self.send(id='3fa2c1').status, 'failed')
+        self.transport.silent = ()
+        self.clock.now += 20
+        self.assertEqual(self.send(id='3fa2c1').status, 'sent')
+
+    def test_a_gateway_time_out_leaves_the_outcome_open(self):
+        self.transport.responses = {'https://sms': (504, None)}
+        self.assertEqual(self.half_an_hour(id='3fa2c1'), ['failed'] * 33)
+        self.assertLessEqual(len(self.transport.calls), 7)
+
+    def test_a_state_file_that_cannot_be_written_does_not_repeat_the_message(self):
+        """A full disk: the alert goes out, once, and the wristband hears it."""
+        with self.stored():
+            store = self.service.gate._state
+            store._db.execute('PRAGMA query_only = 1')
+            with self.assertLogs('rehber.sos', 'ERROR'):
+                self.assertEqual(self.half_an_hour(id='3fa2c1'), ['sent'] * 33)
+            self.assertEqual(len(self.transport.calls), 1)
+            store._db.execute('PRAGMA query_only = 0')
+            self.clock.now += 60
+            self.assertEqual(self.send(id='b2').status, 'sent')                  # and it is written again when there is room
+            self.assertIn('b2', [row[0] for row in store.load_sos_events()['k']])
+
+    def test_a_clear_failure_is_tried_again_each_time(self):
+        for answer in (404, 500, 503):
+            self.transport.responses, before = {'https://sms': (answer, None)}, len(self.transport.calls)
+            self.assertEqual(self.half_an_hour(id=f'e{answer}'), ['failed'] * 33)
+            self.assertEqual(len(self.transport.calls) - before, 33)
+
+    def test_a_channel_that_breaks_is_a_clear_failure(self):
+        with patch.object(self.transport, 'request', side_effect=RuntimeError) as request:
+            for _ in range(3):
+                self.assertEqual(self.send(id='3fa2c1').status, 'failed')
+        self.assertEqual(request.call_count, 3)
+
+    def test_without_a_number_a_silent_gateway_is_asked_as_before(self):
+        self.transport.silent = ('sms.example.org',)
+        self.assertEqual(self.half_an_hour(), ['failed'] * 33)
+        self.assertEqual(len(self.transport.calls), 33)
+        self.assertNotIn('id', self.transport.calls[0]['payload'])
+
+    def test_each_channel_and_person_is_looked_at_alone(self):
+        self.service = make_service(self.transport, clock=self.clock, telegram_chats=['987654'])
+        self.transport.silent, self.transport.fail = ('+905321112233',), ('+905321112234', '987654')
+        people = {'id': '3fa2c1', 'contacts': ['+905321112233', '+905321112234']}
+        for _ in range(3):
+            self.assertEqual(self.send(**people).status, 'failed')
+            self.clock.now += 60
+        asked = [c['payload'].get('to') or c['payload']['chat_id'] for c in self.transport.calls]
+        self.assertEqual([asked.count(who) for who in ('+905321112233', '+905321112234', '987654')], [2, 3, 3])
+        self.transport.fail = ('+905321112234',)
+        result = self.send(**people)                                             # one channel reaches somebody: the event is over
+        self.assertEqual((result.status, result.delivered), ('partial', 1))
+        before = len(self.transport.calls)
+        self.clock.now += 700
+        self.assertEqual(self.send(**people).status, 'sent')
+        self.assertEqual(len(self.transport.calls), before)
+
+    def test_an_unknown_outcome_outlives_a_restart(self):
+        self.transport.silent = ('sms.example.org',)
+        with self.stored() as boot:
+            self.send(id='3fa2c1')
+            boot(minutes=2)
+            self.send(id='3fa2c1')
+            self.assertEqual(len(self.transport.calls), 2)                       # the first one was a quick try
+            boot(minutes=5)
+            self.assertEqual(self.send(id='3fa2c1').status, 'failed')
+            self.assertEqual(len(self.transport.calls), 2)
+            self.assertEqual(self.service.gate._sends.get('k', []), [])          # it does not use up the hourly limit
+            boot(minutes=6)
+            self.send(id='3fa2c1')
+            self.assertEqual(len(self.transport.calls), 3)
+
+    def test_a_server_clock_that_went_back_does_not_silence_a_new_alert(self):
+        """Restarted before the network set its clock: what is kept lies in the future, and must not hold anything back."""
+        for back in (2, 60, 24 * 60):
+            for fields in ({'id': 'b2'}, {}):
+                with self.subTest(back=back, **fields), self.stored() as boot:
+                    self.assertEqual(self.send(id='a1').status, 'sent')
+                    boot(minutes=-back)
+                    before = len(self.transport.calls)
+                    self.assertEqual(self.send(**fields).status, 'sent')
+                    self.assertEqual(len(self.transport.calls), before + 1)
+
+    def test_telegram_without_a_readable_answer_is_unknown_too(self):
+        self.service = make_service(self.transport, clock=self.clock, notifiers=['telegram'], telegram_chats=['987654'])
+        for status in (200, 504):
+            self.transport.responses, before = {'https://api.telegram.org': (status, None)}, len(self.transport.calls)
+            for _ in range(3):
+                self.assertEqual(self.send(id=f'e{status}').status, 'failed')
+                self.clock.now += 60
+            self.assertEqual(len(self.transport.calls) - before, 2)
+
+
+class RealTransportTest(unittest.TestCase):
+    """UrllibTransport against a socket on this computer: which failures leave open whether the message was taken?"""
+
+    def ask(self, behave, timeout=0.3):
+        class Plain(urllib.request.HTTPSHandler):       # the https path of urllib, without the certificate
+            def https_open(self, req):
+                return self.do_open(http.client.HTTPConnection, req)
+        with socket.create_server(('127.0.0.1', 0)) as listener:
+            port, taken, over = listener.getsockname()[1], [], threading.Event()
+
+            def serve():
+                with contextlib.suppress(OSError), listener.accept()[0] as peer:
+                    data = b''
+                    while b'"text"' not in data:
+                        data += peer.recv(4096)
+                    taken.append(data)
+                    behave(peer, over)
+            thread = threading.Thread(target=serve)
+            if behave is None:
+                listener.close()
+            else:
+                thread.start()
+            transport = UrllibTransport()
+            transport._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), Plain())
+            try:
+                return transport.request('POST', f'https://127.0.0.1:{port}/sms', {'text': 'x'}, timeout=timeout)
+            finally:
+                over.set()
+                if behave is not None:
+                    thread.join(5)
+                    self.assertEqual(len(taken), 1)
+
+    def test_taken_and_no_answer_is_unknown(self):
+        for behave in (lambda peer, over: over.wait(5), lambda peer, over: None,
+                       lambda peer, over: peer.sendall(b'garbage\r\n\r\n')):
+            with self.assertRaises(OutcomeUnknown):
+                self.ask(behave)
+
+    def test_no_connection_is_a_clear_failure(self):
+        with self.assertRaises(TransportError) as caught:
+            self.ask(None)
+        self.assertNotIsInstance(caught.exception, OutcomeUnknown)
+        with self.assertRaises(TransportError) as caught:
+            UrllibTransport().request('POST', 'https://a b/', {'text': 'x'})
+        self.assertNotIsInstance(caught.exception, OutcomeUnknown)
+
+    def test_a_status_counts_even_when_the_rest_is_lost(self):
+        self.assertEqual(self.ask(lambda peer, over: peer.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 90\r\n\r\n{'))[0], 200)
+        self.assertEqual(self.ask(lambda peer, over: (peer.sendall(b'HTTP/1.1 202 A\r\nContent-Length: 9\r\n\r\n'), over.wait(5)))[0], 202)
+        self.assertEqual(self.ask(lambda peer, over: peer.sendall(b'HTTP/1.1 503 No\r\nContent-Length: 0\r\n\r\n')), (503, None))
+
+
+class StartWarningTest(unittest.TestCase):
+    """service.create_app() (Docker, gunicorn): nobody would hear the alarm, and the log says so; run_server.py says it itself."""
+
+    def warned(self, main, **config):
+        import service   # noqa: PLC0415
+        with patch.dict(sys.modules, {'__main__': main}), self.assertNoLogs('rehber.sos', 'WARNING') if not config.pop('expect') \
+                else self.assertLogs('rehber.sos', 'WARNING') as logs:
+            service.warn_without_sos(make_service(**config))
+        return logs
+
+    def test_the_log_says_once_that_no_channel_is_set_up(self):
+        plain, starter = types.ModuleType('__main__'), types.ModuleType('__main__')
+        starter.sos_notice = lambda configured, sergi: ''
+        logs = self.warned(plain, expect=True, notifiers=['log'])
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn('REHBER_SOS_NOTIFIERS', logs.output[0])
+        self.warned(plain, expect=False)
+        self.warned(starter, expect=False, notifiers=[])
+
+    def test_create_app_asks_the_service_it_serves(self):
+        import service   # noqa: PLC0415
+        application = types.SimpleNamespace(sos=make_service(notifiers=[]), _dispatch=lambda env, start: start('200 OK', [('A', 'b')]))
+        with patch.dict('os.environ', {'REHBER_TOKEN': secrets.token_hex(32)}), patch.object(service.app, 'create_app', lambda: application), \
+                patch.object(service.second_look, 'install', lambda a: a), patch.object(service.menu, 'install', lambda a: a), \
+                patch.object(service.cut_frame, 'install', lambda a: a), patch.object(service.asked, 'install', lambda a: a), \
+                patch.object(service.firmware_update, 'install', lambda a: a), \
+                patch.object(service.token_guard, 'install', lambda a: a), self.assertLogs('rehber.sos', 'WARNING'):
+            self.assertIs(service.create_app(), application)
+        self.assertEqual(application._dispatch({}, lambda status, headers: (status, headers)),
+                         ('200 OK', [('A', 'b'), ('X-Sos-Id', '1')]))      # the wristband repeats for half an hour only then
 
 
 # --- WSGI -------------------------------------------------------------------------------------

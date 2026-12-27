@@ -227,7 +227,7 @@ bool playMp3(uint8_t* data, size_t len, uint32_t gen, bool trace = false) {
     if (!ok) break;
   }
   MP3FreeDecoder(dec);
-  return ok;
+  return outCount > 0 || gen != gen_;   // false: nothing in it could be decoded
 }
 
 // `n` bytes at `offset` of an open file in a PSRAM buffer (the caller frees it), or nullptr.
@@ -244,9 +244,9 @@ uint8_t* readSpan(File& f, size_t offset, size_t n) {
 // Plays and frees a clip read by readSpan (the file is already closed); false for nullptr.
 bool playBuffer(uint8_t* buf, size_t n, uint32_t gen) {
   if (!buf) return false;
-  playMp3(buf, n, gen);
+  const bool ok = playMp3(buf, n, gen);
   heap_caps_free(buf);
-  return true;
+  return ok;
 }
 
 // The clip from the one-file pack "/prompts.rpk" (firmware/poc/PromptPack.h).
@@ -348,14 +348,18 @@ void task(void*) {
       case Kind::Prompt:
         if (!playClip(Prompt(r.prompt), r.gen)) promptTone(Prompt(r.prompt), r.gen);
         break;
-      case Kind::Answer:
+      case Kind::Answer: {
+        bool heard = false;
         if (xSemaphoreTake(answerLock_, pdMS_TO_TICKS(100)) == pdTRUE) {
           answerStartMs_ = 0;
           answerVoiceMs_ = 0;
-          if (answer_ && answerLen_) playMp3(answer_, answerLen_, r.gen, true);
+          heard = answer_ && answerLen_ && playMp3(answer_, answerLen_, r.gen, true);
           xSemaphoreGive(answerLock_);
         }
+        // An answer without a sound looks like "there is nothing here" to somebody who cannot see.
+        if (!heard && !playClip(Prompt::ReadFailed, r.gen)) promptTone(Prompt::ReadFailed, r.gen);
         break;
+      }
     }
     while (head_ != tail_ && r.gen == gen_) vTaskDelay(2);   // let the ring drain before "done"
 #if REHBER_BOARD_V13

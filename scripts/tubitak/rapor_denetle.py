@@ -11,26 +11,39 @@ Denetlenenler (kaynak: 2204-A 2027 Proje Rehberi, Çağrı Duyurusu ve Proje Yaz
 - Kaynakçada "vd." kullanılmaması (APA 7'de 20 yazara kadar hepsi yazılır).
 - Tablo ve şekillerin sıralı numaralanması ve metinde anılması.
 - Doldurulmamış yer tutucular (⟦DOLDUR …⟧) ve "sonra güncellenecek" notları: taslakta uyarı, --son ile hata.
-- PDF verilirse sayfa sayısı ≤ 20.
+- Ekler listesi ile metindeki "Ek N" atıfları; okul adı, e-posta ve verilen kişi adları (--ad).
+- PDF verilirse: sayfa sayısı ≤ 20, dosya ≤ 10 MB ve adı ≤ 25 karakter, yazar üstverisi, yazı tipi ve **PDF'in bu
+  metinden üretilip üretilmediği** (eski PDF).
+- Asıl raporda: özet, anahtar kelimeler ve proje adı başvuru formuyla aynı mı; --son ile EK BELGELER PDF'i güncel mi.
 
 Kullanım:
   python3 scripts/tubitak/rapor_denetle.py                 # taslak denetimi
-  python3 scripts/tubitak/rapor_denetle.py --son           # yüklemeden önce: yer tutucu kalmamalı
-  python3 scripts/tubitak/rapor_denetle.py --pdf rapor.pdf # sayfa sayısını da denetle
+  python3 scripts/tubitak/rapor_denetle.py --son --ad "Ad Soyad" --ad "Okul Adı"   # yüklemeden önce; adlar kaydedilmez
+  python3 scripts/tubitak/rapor_denetle.py --pdf rapor.pdf # PDF'i de denetle (--son vermezseniz de üretilen PDF'i bulur)
 Çıkış kodu: hata varsa 1, yoksa 0.
 Asıl rapor denetlenirken ekibin veri/ekip_beyani.csv içindeki cevapları işlenmiş metin okunur (rapor_docx.py gibi).
 """
 import argparse
+import getpass
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import ekip_beyani
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT = ROOT / 'docs/tubitak-2204a/PROJE_RAPORU.md'
+PAKET = ROOT / 'docs/tubitak-2204a'
+DEFAULT = PAKET / 'PROJE_RAPORU.md'
+FORM = PAKET / 'OZET_VE_BASVURU_FORMU.md'
+PDF = ROOT / 'release/tubitak-2204a/REHBER_rapor.pdf'
+EKLER_PDF = ROOT / 'release/tubitak-2204a/REHBER_ekler.pdf'
+AZAMI_BAYT, AZAMI_AD = 10 * 1024 * 1024, 25   # çağrı 4.2.5
+PDF_YAZARI = ('', 'Proje ekibi')   # rapor_docx.py'nin yazdığı; başka değer Word'deki kullanıcı adıdır
+OKUL = r'(?:[A-ZÇĞİÖŞÜ][\wçğıöşü]+ )+(?:Lisesi|Koleji|Ortaokulu)\b'
+E_POSTA = r'[\w.+-]+@[\w-]+\.[\w.]+'
 
 SECTIONS = ['Yapay Zeka Araçları Kullanım Beyanı', 'Özet', 'Amaç', 'Giriş', 'Yöntem', 'Proje İş-Zaman Çizelgesi',
             'Bulgular', 'Sonuç ve Tartışma', 'Öneriler', 'Kaynaklar', 'Ekler']
@@ -90,7 +103,121 @@ def citations_in(text):
     return found
 
 
-def denetle(text, son=False, pdf=None):
+def duz(s):
+    """Yalnız harf ve rakam: satır sonu, tire, tırnak ve biçim farkları karşılaştırmayı bozmasın."""
+    return ''.join(c for c in ekip_beyani.kucuk(unicodedata.normalize('NFKC', s)) if c.isalnum())
+
+
+def arac(*komut):
+    """Poppler aracının çıktısı; araç yoksa None."""
+    yol = shutil.which(komut[0])
+    return subprocess.run([yol, *map(str, komut[1:])], capture_output=True, text=True, errors='replace').stdout if yol else None
+
+
+def pdf_duz(pdf):
+    """PDF metni, sayfa numaraları atılmış ve düzleştirilmiş."""
+    ham = arac('pdftotext', pdf, '-')
+    return None if ham is None else duz(''.join(re.sub(r'\n\s*\d+\s*$', '\n', s) for s in ham.split('\f')))
+
+
+def parcalar(text):
+    """Raporun PDF'e basılan paragrafları ve tablo hücreleri."""
+    out = []
+    for ln in text.split('\n'):
+        s = ln.strip()
+        if s.startswith('![') or re.match(r'\|[\s:|-]+$', s):
+            continue
+        out += [p.strip() for p in s.strip('|').split('|')] if s.startswith('|') else [re.sub(r'^(?:#+|>|[-*]) ', '', s)]
+    return out
+
+
+def pdfte_olmayan(text, metin):
+    return [p for p in parcalar(text) if duz(p) not in metin]
+
+
+def dosya_denetle(pdf, adlar=()):
+    """Yüklenecek PDF'in adı, boyutu ve kimlik sızıntısı: hata listesi."""
+    pdf, errors = Path(pdf), []
+    if len(pdf.name) > AZAMI_AD:
+        errors.append(f'{pdf.name}: dosya adı {len(pdf.name)} karakter (en çok {AZAMI_AD}).')
+    if pdf.stat().st_size > AZAMI_BAYT:
+        errors.append(f'{pdf.name}: {pdf.stat().st_size / 1024 / 1024:.1f} MB (en çok 10 MB).')
+    bilgi = arac('pdfinfo', pdf) or ''
+    yazar = re.search(r'^Author:[ \t]*(.*)$', bilgi, re.M)
+    if yazar and yazar[1].strip() not in PDF_YAZARI:
+        errors.append(f'{pdf.name}: PDF üstverisinde yazar "{yazar[1].strip()}"; kişi adı kalmamalı '
+                      '(Word: Dosya > Bilgi > Belgeyi Denetle).')
+    ustveri = bilgi + (arac('pdfinfo', '-meta', pdf) or '')
+    if re.search(r'/home/|/Users/|[A-Z]:\\', ustveri):
+        errors.append(f'{pdf.name}: PDF üstverisinde bilgisayardaki dosya yolu var.')
+    metin = (pdf_duz(pdf) or '') + duz(ustveri)
+    errors += [f'{pdf.name}: içinde "{ad}" geçiyor.' for ad in adlar if duz(ad) and duz(ad) in metin]
+    return errors
+
+
+def pdf_denetle(text, pdf, son=False, adlar=()):
+    """(hatalar, uyarılar, bilgiler): sayfa sayısı, dosya kuralları, yazı tipi, PDF ile metnin aynılığı."""
+    if not Path(pdf).exists():
+        return [f'PDF bulunamadı: {pdf}'], [], []
+    bilgi = arac('pdfinfo', pdf)
+    if bilgi is None:
+        return [], ['pdfinfo yok; PDF denetlenemedi.'], []
+    errors, warns, infos = dosya_denetle(pdf, adlar), [], []
+    pm = re.search(r'Pages:\s+(\d+)', bilgi)
+    sayfa = int(pm.group(1)) if pm else -1
+    (errors if not 2 <= sayfa <= 20 else infos).append(f'PDF sayfa sayısı {sayfa} (2–20).')
+    metin = pdf_duz(pdf)
+    if metin is not None:
+        eksik = pdfte_olmayan(text, metin)
+        if eksik:
+            (errors if son else warns).append(f'PDF bu metinden üretilmemiş (eski olabilir): {len(eksik)} parça PDF\'te yok '
+                                              f'(ör. "{eksik[0][:70]}"). Yeniden üretin.')
+        fazla = len(metin) - sum(len(duz(p)) for p in parcalar(text))
+        if fazla > 200:   # sayfada yinelenen tablo başlıkları bunun altında kalır
+            warns.append(f'PDF\'te raporda olmayan yaklaşık {fazla} harf var; silinen bir paragraf PDF\'te kalmış olabilir.')
+        if son and 'doldur' in metin:
+            errors.append('PDF\'te doldurulmamış yer ("DOLDUR") var.')
+    fontlar = arac('pdffonts', pdf) or ''
+    if son and not re.search(r'Times ?New ?Roman', fontlar):
+        warns.append('PDF\'te Times New Roman yok (LibreOffice benzerini koyar). DOCX\'i Word\'de açıp PDF kaydedin, '
+                     'sonra bu denetimi o PDF ile yineleyin.')
+    return errors, warns, infos
+
+
+def form_denetle(text, form):
+    """Başvuru formundaki özet, anahtar kelimeler ve proje adı rapordakiyle aynı mı: fark listesi."""
+    oz = dict(split_sections(text)[1]).get('Özet', '')
+    ozet, _, kelimeler = oz.partition('**Anahtar Kelimeler:**')
+    ad = re.search(r'\*\*Proje Adı \(Başlığı\):\*\*\s*(.+)', text)
+    bolum = {b.split('.')[0]: g for b, g in split_sections(form)[1]}
+    alinti = re.search(r'^> (.+)$', bolum.get('2', '').split('\n### ')[0], re.M)
+    fark = []
+    if not alinti or ' '.join(alinti[1].split()) != ' '.join(ozet.split()):
+        fark.append('Özet, başvuru formundaki özetten farklı.')
+    satir = next((s for s in bolum.get('3', '').split('\n') if ';' in s), '')
+    if [duz(k) for k in satir.split(';')] != [duz(k) for k in kelimeler.split(',')]:
+        fark.append('Anahtar kelimeler başvuru formundakinden farklı.')
+    if ad and duz(ad[1]) not in duz(bolum.get('1', '')):
+        fark.append('Proje adı başvuru formundakinden farklı.')
+    return fark
+
+
+def ekler_denetle(pdf=EKLER_PDF, paket=PAKET):
+    """EK BELGELER PDF'i günlükle ve ölçüm tablolarıyla aynı mı: hata listesi."""
+    metin = pdf_duz(pdf) if Path(pdf).exists() else None
+    if not metin:
+        return [f'EK BELGELER okunamadı: {pdf}. ek_belgeler.py ile üretin.']
+    gunluk = (paket / 'PROJE_GUNLUGU_VE_IS_ZAMAN_CIZELGESI.md').read_text(encoding='utf-8').split('## 2. Karar günlüğü')[-1]
+    eksik = pdfte_olmayan('\n'.join(s for s in gunluk.split('\n') if s.startswith('|') and '⟦' not in s), metin)
+    out = [f'günlükte olup PDF\'te olmayan {len(eksik)} hücre (ör. "{eksik[0][:60]}")'] if eksik else []
+    for f in sorted((paket / 'veri').glob('deney_[abc]*.csv')):
+        n = len(ekip_beyani.tablo_oku(f)) - 1
+        if n > 0 and duz(f'{f.stem} ({n} satır)') not in metin:
+            out.append(f'{f.name} dosyasındaki {n} satır PDF\'te yok')
+    return [f'EK BELGELER eski: {s}. ek_belgeler.py ile yeniden üretin.' for s in out]
+
+
+def denetle(text, son=False, pdf=None, adlar=()):
     """(hatalar, uyarılar, bilgiler)"""
     errors, warns, infos = [], [], []
 
@@ -167,11 +294,11 @@ def denetle(text, son=False, pdf=None):
         cands = {base, base.split(' ve ')[0]}
         hits = [i for i, (a, y) in enumerate(ref_keys) if y == yr and any(a.startswith(c) for c in cands)]
         if not hits:
-            warns.append(f'Metin içi atıf kaynakçada eşleşmedi: {sur} ({yr})')
+            (errors if son else warns).append(f'Metin içi atıf kaynakçada eşleşmedi: {sur} ({yr})')
         used_refs.update(hits)
     for i, (a, y) in enumerate(ref_keys):
         if i not in used_refs:
-            warns.append(f'Kaynakçadaki girdi metinde anılmamış olabilir: {a.strip()[:60]} ({y})')
+            (errors if son else warns).append(f'Kaynakçadaki girdi metinde anılmamış olabilir: {a.strip()[:60]} ({y})')
 
     for kind in ('Tablo', 'Şekil'):
         nums = [int(x) for x in re.findall(r'\*\*' + kind + r' (\d+)\.\*\*', text)]
@@ -184,6 +311,25 @@ def denetle(text, son=False, pdf=None):
         for k in sorted({int(x) for x in re.findall(kind + r' (\d+)', text)} - set(nums)):
             errors.append(f'{kind} {k} metinde anılıyor ama raporda yok.')
         infos.append(f'{kind} sayısı: {len(nums)}')
+
+    # Ekler: listelenen her ek metinde anılmalı, anılan her ek listede olmalı (rehber s. 72–73).
+    liste = [int(x) for x in re.findall(r'\*\*Ek (\d+)\.\*\*', body.get('Ekler', ''))]
+    anilan = [int(x) for x in re.findall(r'\bEk (\d+)', '\n'.join(v for k, v in secs if k not in (SECTIONS[0], 'Kaynaklar', 'Ekler')))]
+    if liste != list(range(1, len(liste) + 1)):
+        errors.append(f'Ekler listesi sıralı değil: {liste}')
+    for k in sorted(set(anilan) - set(liste)):
+        errors.append(f'Ek {k} metinde anılıyor ama Ekler listesinde yok.')
+    for k in sorted(set(liste) - set(anilan)):
+        (errors if son else warns).append(f'Ek {k} metinde anılmıyor.')
+    if list(dict.fromkeys(anilan)) != sorted(set(anilan)):
+        warns.append(f'Ekler metinde sırayla anılmıyor: {list(dict.fromkeys(anilan))}')
+
+    govde = '\n'.join([head] + [v for k, v in secs if k != 'Kaynaklar'])
+    for mm in re.finditer(f'{OKUL}|{E_POSTA}', govde):
+        errors.append(f'Kimlik bilgisi: "{mm.group(0)}"')
+    for ad in adlar:
+        if duz(ad) and duz(ad) in duz(text):
+            errors.append(f'Metinde "{ad}" geçiyor; raporda kişi ve okul adı yazılmaz.')
 
     # "Kullanılan aletler:" gibi, arkasındaki liste silinmiş cümle: iki noktadan sonra başlık, nokta ya da dosya sonu gelir.
     satirlar = [s.strip() for s in text.split('\n')]
@@ -201,14 +347,8 @@ def denetle(text, son=False, pdf=None):
         (errors if son else warns).append(f'Doldurulmamış yer tutucu: {len(holes)} adet (ör. {holes[0][:60]}…)')
 
     if pdf:
-        pdfinfo = shutil.which('pdfinfo')
-        if not pdfinfo:
-            warns.append('pdfinfo yok; sayfa sayısı denetlenemedi.')
-        else:
-            out = subprocess.run([pdfinfo, str(pdf)], capture_output=True, text=True).stdout
-            pm = re.search(r'Pages:\s+(\d+)', out)
-            pages = int(pm.group(1)) if pm else -1
-            (errors if not 2 <= pages <= 20 else infos).append(f'PDF sayfa sayısı {pages} (2–20).')
+        for hedef, gelen in zip((errors, warns, infos), pdf_denetle(text, pdf, son, adlar)):
+            hedef += gelen
 
     infos.append(f'Metin uzunluğu ≈ {len(words(re.sub(r"!\[.*?\]\(.*?\)", "", text)))} kelime')
     return errors, warns, infos
@@ -229,15 +369,29 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('rapor', nargs='?', default=str(DEFAULT))
     ap.add_argument('--son', action='store_true', help='yükleme öncesi kesin denetim (yer tutucu = hata)')
-    ap.add_argument('--pdf', help='üretilmiş PDF; sayfa sayısı denetlenir')
+    ap.add_argument('--pdf', help='yüklenecek PDF; asıl raporda --son ile verilmezse üretilen PDF denetlenir')
+    ap.add_argument('--ad', action='append', default=[], metavar='AD', help='raporda geçmemesi gereken kişi ya da okul adı '
+                    '(birkaç kez yazılabilir; kaydedilmez)')
     args = ap.parse_args()
     rapor = Path(args.rapor)
+    asil = rapor.resolve() == DEFAULT
+    adlar = args.ad + [getpass.getuser()]
     try:
-        text = ekip_beyani.rapor_metni(rapor, ekip_beyani.BEYAN if rapor.resolve() == DEFAULT else None)
+        text = ekip_beyani.rapor_metni(rapor, ekip_beyani.BEYAN if asil else None)
     except ekip_beyani.BeyanHatasi as e:
         print(f'HATA    {e}')
         return 1
-    return yaz(*denetle(text, args.son, args.pdf), args.son)
+    pdf = args.pdf or (PDF if asil and args.son else None)
+    errors, warns, infos = denetle(text, args.son, pdf, adlar)
+    if asil:
+        (errors if args.son else warns).extend(form_denetle(text, FORM.read_text(encoding='utf-8')))
+    if asil and args.son:
+        errors += ekler_denetle() + (dosya_denetle(EKLER_PDF, adlar) if EKLER_PDF.exists() else [])
+        if not args.ad:
+            warns.append('Kişi ve okul adları aranmadı: --ad "Ad Soyad" --ad "Okul Adı" ile yeniden koşun.')
+    elif args.son and not pdf:
+        warns.append('PDF verilmedi; sayfa sayısı ve PDF denetlenmedi.')
+    return yaz(errors, warns, infos, args.son)
 
 
 if __name__ == '__main__':

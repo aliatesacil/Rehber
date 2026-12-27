@@ -174,7 +174,10 @@ class EveryPathTest(Base):
             for call in post.calls:
                 self.clean(user_text(call).replace(question, ''), question)
         bot, _ = self.bot()
-        self.clean(bot.look_context('k', 'bu ne'), 'look_context')   # the camera tier's prompt
+        for question in ('bu ne', 'onun rengi ne', 'az önceki neydi'):   # the camera tier's prompt; the last two carry the turns
+            self.clean(bot.look_context('k', question), 'look_context')
+        self.assertIn('<konusma>', bot.look_context('k', 'onun rengi ne'))
+        self.clean(bot.respond('bu az öncekiyle aynı mı', make_ctx(cloud_consent=True)).speech, 'compare')
 
     def test_a_slow_repeat_of_the_model_s_answer(self):
         for said in SAID:
@@ -251,7 +254,7 @@ class EveryPathTest(Base):
     # be put on the table above first (a phrase in FAST / ASKED that reaches it), then here.
     KNOWN = {'respond', '_route', '_after_model', '_model_first', 'context_block', 'observe_look', '_tool', '_forget_now',
              '_number_sources', '_number_guard', '_previous_for_model', '_readings', '_from_llm', '_fast_summary', '_said_again',
-             '_last_spoken', '_fast_slow_repeat', '_fast_last_question'}
+             '_last_spoken', '_fast_slow_repeat', '_fast_last_question', '_fast_compare'}
 
     def test_every_reader_is_known(self):
         tree = ast.parse((ROOT / 'services/ocr/agent.py').read_text(encoding='utf-8'))

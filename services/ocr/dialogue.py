@@ -214,8 +214,9 @@ def is_bare_more(norm):
 
 # "tekrar bak", "bir daha dene", "yeniden çek": a new photo, even without a remembered camera turn.
 _RELOOK_EXPLICIT_RE = re.compile(
-    r'^(?:(?:peki|simdi|hadi)\s+)?(?:tekrar|bir\s+daha|yeniden|simdi)\s+(?:bak\w*|dene\w*|cek\w*)'
-    r'(?:\s+(?:bakalim|lutfen))?$')
+    r'^(?:(?:peki|simdi|hadi|hayir|olmadi|yanildin|yanlis(?:\s+(?:okudun|gordun|soyledin))?)\s+)*'
+    r'(?:tekrar|bir\s+daha|yeniden|simdi)\s+(?:bak\w*|dene\w*|cek\w*)(?:\s+(?:bakalim|lutfen))?$'
+    r'|^(?:hayir\s+)?yanlis\s+(?:okudun|okudunuz|gordun|gordunuz)$')
 # "ya bu?", "peki bunun?", "bu da", "şimdi?": only right after a camera answer (the next item).
 _RELOOK_CONTEXT_RE = re.compile(
     r'^(?:peki\s+)?(?:ya\s+)?(?:bu|bunu|bunun|buna|su|sunu|sunun)\s+(?:da|de|ne\s+peki)(?:\s+(?:bak\w*|oku\w*))?$'

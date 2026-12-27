@@ -22,7 +22,7 @@ Kaynaklar 5 Aralık 2026'da tarandı. Fiyatlar listedeki ya da çıkıştaki fiy
   - Türkçe desteğin sığ olması.
   - Ürünlerin piyasadan kalkması: Sunu Band, Soundscape, Google Glass EE2.
 - **REHBER'in zayıf yanları:**
-  - Fiziksel prototip ve kullanıcı denemesi yok.
+  - İlk prototip toplandı (ekip beyanı, 26 Aralık 2026) ama ölçülmedi. Kullanıcı denemesi yok.
   - Baş hizasındaki engeller bilekten neredeyse hiç görülmüyor (benzetimde %7–12).
   - Yüz tanıma yalnız masa prototipinde ve isteğe bağlı: varsayılan kapalı, yalnız açık rızasıyla kaydedilen kişiler. Giyilebilir cihazda yok, kullanıcıyla denenmedi.
   - Kameranın bilekten hedeflenmesi kanıtlanmadı.

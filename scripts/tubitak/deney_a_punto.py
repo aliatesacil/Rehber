@@ -19,8 +19,8 @@ prova yapılırsa satırlar o klasördeki punto/okumalar.csv dosyasına yazılı
 
 Örnek:
   .tools/placement-python/bin/python scripts/tubitak/deney_a_punto.py cek --goster
-  .tools/placement-python/bin/python scripts/tubitak/deney_a_punto.py oku --kim Ö1
-  python3 scripts/tubitak/deney_analiz.py a --punto docs/tubitak-2204a/veri/deney_a_punto.csv --out release/deney-a/analiz
+  .tools/placement-python/bin/python scripts/tubitak/deney_a_punto.py oku --kim Ö2
+  .tools/report-python/bin/python scripts/tubitak/deney_analiz.py a --punto docs/tubitak-2204a/veri/deney_a_punto.csv --out release/deney-a/analiz
 """
 import argparse
 import random
@@ -242,7 +242,7 @@ def oku(yollar, alt, tablo, kim):
         print(f'  {i}/{len(fotolar)} {f["foto_id"]}', flush=True)
     o.atomik_yaz(tablo, o.csv_metni(SUTUNLAR, cikti))
     print(f'{len(cikti)} satır yazıldı: {o.goster(tablo)}\nHam yanıtlar: {o.goster(alt.yanitlar)}\n'
-          f'Şimdi: python3 scripts/tubitak/deney_analiz.py a --punto {o.goster(tablo)} --out release/deney-a/analiz')
+          f'Şimdi: .tools/report-python/bin/python scripts/tubitak/deney_analiz.py a --punto {o.goster(tablo)} --out release/deney-a/analiz')
     return 0
 
 
@@ -278,6 +278,9 @@ def main(argv=None, sor=input):
         return 130
     except o.DeneyHatasi as e:
         print(f'HATA: {e}')
+        return 1
+    except OSError as e:
+        print(o.disk_hatasi(e))
         return 1
 
 

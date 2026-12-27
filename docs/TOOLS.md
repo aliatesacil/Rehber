@@ -15,7 +15,7 @@
 | `.tools/kicad/` | varsa | KiCad CLI ve kütüphaneleri; yoksa `check.sh` ERC/DRC adımını atlar |
 | `.tools/stm32-downloads/` | 0,1 GB | ARM toolchain arşivi |
 | `.tools/ocr-debs/` | 0,02 GB | Tesseract 5.5 + `tur`/`eng`/`osd` verisi (Debian trixie paketleri `dpkg-deb -x` ile `root/` altına açıldı; kök yetkisi gerekmez). `scripts/tests/benchmark_dual_reader.py` sistemde `tesseract` yoksa bunu kullanır |
-| `/tmp/rehber-v03-tools/` | ≈1 GB | arduino-cli ESP32 çekirdeği 3.3.2 (`.tools/esp32.yaml`); tmpfs, yeniden başlatmada silinir: `.tools/arduino-cli core install esp32:esp32@3.3.2 --config-file .tools/esp32.yaml` |
+| `~/.arduino15/` | ≈5,6 GB | arduino-cli ESP32 çekirdeği 3.3.11; PoC ve deneme taslakları bununla derlenir (`--config-file` yazılmaz). Eski v10/v11 betikleri `.tools/esp32.yaml` ile `/tmp/rehber-v03-tools/`'daki 3.3.2'yi arar; o klasör yeniden başlatmada silinir: `.tools/arduino-cli core install esp32:esp32@3.3.2 --config-file .tools/esp32.yaml` |
 
 ## Kullanım
 

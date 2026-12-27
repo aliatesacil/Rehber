@@ -72,6 +72,22 @@ constexpr uint16_t adsToAdc12(int16_t raw){
  int64_t a=(int64_t(raw)*adsMicroVoltsPerCount*4095+1650000)/3300000;   // rounded; 64-bit: 26400*125*4095 overflows int32
  return a>4095?4095:uint16_t(a);}
 inline Key classifyAds(int16_t raw){return KeyLadder::classify(adsToAdc12(raw));}
+// The converter reads both keys: one failed I2C transfer must not end READ, STOP and the SOS chord until the next power-on.
+// step() once per 10 ms loop step, answered() with every count. Counted in steps: a loop that was held up is not a silent part.
+// But a bus that hangs slows the loop itself: ten silent steps in half a second are enough.
+enum class AdcStep:uint8_t{Fine=0,Ask,FreeBus};
+class AdcWatch{
+public:
+ void answered(){silent_=0;}
+ AdcStep step(uint32_t nowMs){
+  if(!silent_)sinceMs_=nowMs;
+  if(silent_<550)++silent_;else silent_=51;      // around again: free the bus every 5 s
+  if(silent_>=10&&silent_<50&&uint32_t(nowMs-sinceMs_)>=500)silent_=50;
+  if(silent_==50||silent_==550)return AdcStep::FreeBus;
+  return silent_%20==10?AdcStep::Ask:AdcStep::Fine;}
+ bool lost()const{return silent_>=50;}           // half a second: a key held then counts as let go
+private:uint16_t silent_=0;uint32_t sinceMs_=0;
+};
 // cell voltage in mV from the AIN1 count (divider halves it)
 constexpr uint16_t cellMilliVolts(int16_t raw,uint8_t divider=2){
  return raw<=0?0:uint16_t(int32_t(raw)*adsMicroVoltsPerCount*divider/1000);}

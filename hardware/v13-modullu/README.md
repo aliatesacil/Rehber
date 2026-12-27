@@ -31,7 +31,9 @@ Kalem kalem kayıt: [maliyet.json](maliyet.json). Hesap: `python3 scripts/hardwa
 
 - **En pahalı hesapta sınıra 32 TL kalıyor.** Bu değer, bütün kalemler birden en pahalı çıkarsa geçerlidir; beklenen bedel sınırın 4.949 TL altındadır.
 - **26 Aralık'ta ne değişti?** Isı anahtarı, ısı pedi, kamera kapağı ve tuş kalıbı en pahalı hesaba 258 TL ekledi ve onu 15.200 TL'ye çıkardı. Önceki pil (Power-Xtra PX503030) dört mağazada tükenmişti. Aynı ölçüde, stokta olan bir pil bulundu (Sertec 503030); hem kendisi hem kargosu daha ucuz. Yükselteç de zaten kullanılan mağazadan alınıyor.
-- **En ucuz yol: montajı kendimiz, prototipin aletleriyle yaparız:** 7.651–10.768 TL. İşçilik ve yeni alet ödenmez.
+- **Önerilen yol: montajı kendimiz, prototipin aletleriyle yaparız:** 7.651–10.768 TL. İşçilik ve yeni alet ödenmez, sınıra en az 4.232 TL pay kalır. Bedeli: sızdırmazlık da bizim işimiz olur; su deneyi geçmeden saat suya sokulmaz. Karar ekibin.
+- **Ücretli montajın payı ince:** bütün fiyatlar %5 artarsa en pahalı hesap 15.000 TL'yi aşar ([karar denetimi](../../docs/verification/KARAR_DENETIMI.md), 3a). Yazılı teklif almadan bu yol seçilmez.
+- **Teslim süresi:** Seeed Türkiye kart için 3–4 hafta yazıyor (27 Aralık'ta okundu). Saat bölge sergisine yetişecekse kart ocağın ilk günlerinde sipariş edilmeli.
 - **Kendimiz yaparsak ama bütün aletler yeni alınırsa:** 11.011–14.968 TL.
 - **Hem ücretli montaj hem bütün aletler:** 13.411–19.168 TL. İkisi birden gerekmez; saklamamak için yazıldı.
 - **Seeed Türkiye'nin en az sepeti:** mağaza 100 $ + KDV'nin (≈6.180 TL) altında sipariş almıyor, kart 2.342 TL. Kalan ≈3.840 TL ile başka ürün alınması gerekir. Bu para da sayılırsa toplam 14.659–20.320 TL olur ve **üst değer sınırı aşar**. İki saat yapılırsa ya da yedek kart alınırsa sepet kendiliğinden dolar.
@@ -515,7 +517,7 @@ Kartı ters çevirmek olmuyor: kamera kablosu yetmiyor (≈9 mm boş, ≈17 mm g
 
 14. **Pilin belgesi:** ısı anahtarı seçildi (40 °C), hücrenin belgesi hâlâ yok. Ekip satıcıdan ister ya da belgeli hücre seçer ([ısı](#isı)). O zamana kadar şarj yalnız gündüz, gözetim altında ve sıcak olmayan odada yapılır.
 
-15. **Bedel:** en pahalı hesapta sınıra yalnız 32 TL kalıyor; kur ya da bir teklif bunu aşırabilir. İşlemci kartının 100 $'lık sepet şartı ayrıca çözülmeli (iki saat, yedek kart ya da stok gelirse başka mağaza). Montajı ekip eldeki aletlerle yaparsa en çok 10.768 TL.
+15. **Bedel:** en pahalı hesapta sınıra yalnız 32 TL kalıyor; kur ya da bir teklif bunu aşırabilir. İşlemci kartının 100 $'lık sepet şartı ayrıca çözülmeli (iki saat, yedek kart ya da stok gelirse başka mağaza). Önerilen yol, montajı ekibin eldeki aletlerle yapması: en çok 10.768 TL. Kartın teslimi 3–4 hafta.
 
 [Rev A numune listesi](../v12-hissedilmez/SIPARIS_LISTESI.md) bu saat için gerekmez.
 

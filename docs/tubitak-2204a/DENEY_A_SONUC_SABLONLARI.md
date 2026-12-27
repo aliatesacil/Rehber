@@ -17,9 +17,15 @@ Nasıl kullanılır:
 | karşılandı | karşılandı | **A — olumlu** |
 | karşılandı | sınırda ya da karşılanmadı | **B — güvenli ama fazla susuyor** |
 | karşılanmadı, model az yanlış yaptı (b + c < 7) | herhangi | **C — fark gösterilemedi** |
-| karşılanmadı, model yanlış yaptı ama çift okuyucu yakalamadı | herhangi | **D — olumsuz** |
+| karşılanmadı, b + c en az 7 | herhangi | **D — olumsuz** |
 | yalnız Yol 1 ölçüldü | — | **E — yalnız OCR** |
 | Deney A yapılamadı | — | **F — yapılmadı** |
+
+**Bu üç kural her kalıpta uygulanır (27 Aralık'ta, ölçümden önce eklendi):**
+
+- **Sıfır yanlış çıkarsa** "%0" tek başına yazılmaz: "0/⟦n⟧ yanlış; kesin %95 üst sınır %⟦⟧" yazılır. Duyarlılık formülüne o ya da e olarak 0 değil, bu üst sınır konur. Kalıp E'nin özet cümlesinde de %⟦o⟧ yerine üst sınır yazılır.
+- **Ö2'nin sonucu C ve D'de de yazılır:** "Model doğru okuduğunda çift okuyucu değerlerin %⟦bedel⟧'ini söyledi (Wilson alt sınırı %⟦⟧); %90 ölçütü ⟦karşılandı / sınırda kaldı / karşılanmadı⟧."
+- **Fotoğraf ve ürün düzeyi çelişirse** (analizin 9. bölümü söyler) iki sonuç birlikte yazılır: "Fark fotoğraf düzeyinde anlamlıydı (p = ⟦⟧), ürün düzeyinde anlamlı değildi (⟦⟧ ürün lehte, ⟦⟧ aleyhte; p = ⟦⟧)." Tek başına "azaltır" denmez.
 
 Düzenek adı her kalıpta doğru yazılır: `⟦masa düzeneğindeki kamera kartıyla / 1. prototiple⟧`. Masa düzeneği "prototip" diye yazılmaz.
 
@@ -38,7 +44,7 @@ Deney B yapıldıysa ayrı kısa cümle: "⟦Prototip / Kamera kartı⟧ ⟦öl�
 
 **Her durumda ilk paragraf:**
 
-> Deney A'da ⟦ürün sayısı⟧ gerçek ürün, ⟦ışık düzeyleri⟧ ve ⟦açılar⟧ koşullarında ⟦düzenek⟧ çekildi. Toplam ⟦foto sayısı⟧ fotoğraf ve ⟦N⟧ değer-fotoğraf gözlemi elde edildi. Altın standartta iki yazarın ilk uyuşması %⟦uyuşma⟧ oldu. ⟦Atılan fotoğraf sayısı⟧ fotoğraf ⟦neden⟧ nedeniyle analiz dışında kaldı. Sonuçlar Tablo 8'dedir.
+> Deney A'da ⟦ürün sayısı⟧ gerçek ürün, ⟦ışık düzeyleri⟧ ve ⟦açılar⟧ koşullarında ⟦düzenek⟧ çekildi. Toplam ⟦foto sayısı⟧ fotoğraf ve ⟦N⟧ değer-fotoğraf gözlemi elde edildi. Altın standartta iki yazarın ilk uyuşması %⟦uyuşma⟧ oldu. ⟦Atılan fotoğraf sayısı⟧ fotoğraf ⟦neden⟧ nedeniyle analiz dışında kaldı. Sonuçlar Tablo 8'dedir. Ayrıca yalnız model ⟦k⟧, çift okuyucu ⟦k⟧ fotoğrafta üründe hiç yazmayan bir değer söyledi (analizin 1b bölümü).
 
 **A — olumlu**
 
@@ -54,7 +60,7 @@ Deney B yapıldıysa ayrı kısa cümle: "⟦Prototip / Kamera kartı⟧ ⟦öl�
 
 **D — olumsuz**
 
-> Çift okuyucu yanlış söylemeyi anlamlı biçimde azaltmadı (yalnız model ⟦k2⟧/⟦N⟧, çift okuyucu ⟦k3⟧/⟦N⟧; b = ⟦⟧, c = ⟦⟧, p = ⟦⟧). Sese ulaşan ⟦k3⟧ yanlışın ⟦⟧ tanesinde iki okuyucu aynı hatayı yaptı. En sık neden ⟦neden: ör. birden çok doz yazan kutular⟧ oldu.
+> Çift okuyucu yanlış söylemeyi ⟦azalttı ama fark anlamlı değildi / azaltmadı / artırdı⟧ (yalnız model ⟦k2⟧/⟦N⟧, çift okuyucu ⟦k3⟧/⟦N⟧; b = ⟦⟧, c = ⟦⟧, p = ⟦⟧). Sese ulaşan ⟦k3⟧ yanlışın ⟦⟧ tanesinde iki okuyucu aynı hatayı yaptı. En sık neden ⟦neden: ör. birden çok doz yazan kutular⟧ oldu.
 
 **E — yalnız OCR**
 
@@ -77,12 +83,12 @@ Deney B yapıldıysa ayrı kısa cümle: "⟦Prototip / Kamera kartı⟧ ⟦öl�
 
 ## 5. Görseller: hazır satırlar
 
-Rapor boş yerlerle 19 sayfa, sınır 20. 26 Aralık'ta uydurma değerlerle yeniden denendi: bütün sonuçlar, bir fotoğraf ve iki grafik **aşağıdaki boyutlarla 20 sayfaya sığıyor**, son sayfanın yarısından çoğu boş kalıyor. Boyut yazılmaz ya da fotoğraf şeklin altına konursa 21 sayfa oluyor. Görsel dosyaları `sekiller/` klasörüne konur.
+Rapor boş yerlerle 19 sayfa, sınır 20. 27 Aralık'ta uydurma değerlerle yeniden denendi: bütün sonuçlar, bir fotoğraf ve iki grafik **aşağıdaki boyutlarla 20 sayfaya sığıyor**; son sayfanın yaklaşık üçte biri boş kalıyor. Boyut yazılmaz ya da fotoğraf şeklin altına konursa 21 sayfa olabilir. Görsel dosyaları `sekiller/` klasörüne konur.
 
 **Şekil 3'ün görsel satırı yerine** (fotoğraf yanda durur; dik çekin):
 
 ```
-![Şekil 3](sekiller/sekil_prototipler.png){10cm} ![1. prototip](sekiller/foto_prototip.jpg){5.5cm}
+![Şekil 3](sekiller/sekil_prototipler.png){9.5cm} ![1. prototip](sekiller/foto_prototip.jpg){5.2cm}
 ```
 
 Şekil 3'ün yazısının sonuna eklenir: "(e) Basılan ve toplanan 1. prototip." Masa düzeneğiyse: "(e) Deney A'nın masa düzeneği."

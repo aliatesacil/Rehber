@@ -69,6 +69,18 @@ class Gunluk(unittest.TestCase):
                 self.assertEqual(rows[0], next(csv.reader(f)))
             self.assertEqual(len(rows), 4)
             self.assertEqual(len(egri.read_text(encoding='utf-8').splitlines()), 3)
+            # The same log again (arrow-up, Enter) must not double the repeats; a second log goes on counting.
+            again = [sys.executable, str(SCRIPT), str(log), '--kosul', 'K1_300lx', '--kim', 'Ö1', '--out', str(out)]
+            r = subprocess.run(again, capture_output=True, text=True, check=True)
+            self.assertIn('zaten vardı', r.stdout)
+            with out.open(encoding='utf-8') as f:
+                self.assertEqual(list(csv.reader(f)), rows)
+            log2 = Path(tmp) / 'seri2.log'
+            log2.write_text('\n'.join(LOG).replace('n=3 ', 'n=13 ').replace('n=6 ', 'n=16 ') + '\n', encoding='utf-8')
+            subprocess.run([*again[:2], str(log2), *again[3:]], capture_output=True, text=True, check=True)
+            with out.open(encoding='utf-8') as f:
+                nos = [r['tekrar_no'] for r in csv.DictReader(f) if r['olcum_turu'] == 'gecikme_ilk_geri_bildirim']
+            self.assertEqual(nos, ['1', '2', '3', '4'])
             # The analysis script accepts the file (marked synthetic so it never reaches the report).
             marked = Path(tmp) / 'deney_b_tezgah.csv'
             marked.write_text('# SENTETİK test verisi\n' + out.read_text(encoding='utf-8'), encoding='utf-8')

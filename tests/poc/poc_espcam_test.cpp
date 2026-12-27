@@ -38,6 +38,24 @@ int main(){
   for(;t<15;t+=5)CHECK(k.sample(adsToAdc12(adsFor(3.3f)),t)==Key::None);
   for(;t<60;t+=5){Key e=k.sample(adsToAdc12(adsFor(1.65f)),t);if(e!=Key::None)got=e;}
   CHECK(got==Key::Read);}
+ // ---- the converter goes silent (a loose wire, a supply dip, a part that holds the bus) ----
+ {++cases;AdcWatch w;unsigned asks=0,frees=0;
+  for(int i=0;i<1000;++i){w.answered();CHECK(w.step(uint32_t(i)*10)==AdcStep::Fine&&!w.lost());}      // answers: nothing extra on the bus
+  w.answered();
+  for(int i=1;i<=6000;++i){const AdcStep s=w.step(uint32_t(i)*10);asks+=s!=AdcStep::Fine;frees+=s==AdcStep::FreeBus;
+   if(i<10)CHECK(s==AdcStep::Fine);                                                     // a conversion or two may be missed
+   if(i==10)CHECK(asks==1);
+   if(i==49)CHECK(!w.lost()&&frees==0);
+   if(i==50)CHECK(w.lost()&&frees==1);}                                                 // half a second: keys go, bus is freed
+  CHECK(w.lost()&&asks>=280&&asks<=320&&frees>=11&&frees<=13);                          // a minute: 5 tries/s, bus every 5 s
+  for(uint32_t i=0;i<200000;++i){w.step(60010+i*10);CHECK(w.lost());}                             // the counter does not wrap to "fine"
+  w.answered();CHECK(!w.lost()&&w.step(3000000)==AdcStep::Fine);
+  // a bus that hangs slows the loop itself (up to 20 ms for each transfer): a key held then must still go after half a second
+  for(const uint32_t stepMs:{10u,20u,50u,120u})for(const uint32_t from:{1000u,0xffffff00u}){++cases;AdcWatch h;h.answered();uint32_t t=from,lostMs=0;unsigned freed=0;
+   for(int i=0;i<200&&!lostMs;++i){freed+=h.step(t)==AdcStep::FreeBus;if(h.lost())lostMs=t-from;t+=stepMs;}
+   CHECK(freed==1&&lostMs>=490&&lostMs<=(stepMs>50?1200u:550u));}
+  {AdcWatch h;h.answered();for(int i=0;i<9;++i)h.step(uint32_t(i)*10);h.step(5000);CHECK(h.lost());                       // ten silent steps and the time are over
+   AdcWatch g;g.answered();for(int i=0;i<4;++i)g.step(uint32_t(i)*10);g.step(5000);CHECK(!g.lost());}}                    // a loop held up by something else
  // ---- cell voltage ----
  {++cases;CHECK(cellMilliVolts(adsFor(2.1f))==4200);CHECK(cellMilliVolts(adsFor(1.75f))==3500);CHECK(cellMilliVolts(-3)==0);
   CHECK(std::abs(int(cellMilliVolts(adsFor(1.85f,1.01f)))-3700)<=40);}                 // 1 % gain error -> < 40 mV

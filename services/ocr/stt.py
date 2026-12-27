@@ -17,6 +17,10 @@ import threading
 
 LOG = logging.getLogger('rehber.stt')
 
+# ONNX Runtime 1.29+ sends usage events to Microsoft by default (its Privacy.md). Off before it loads: the desk and the
+# server promise that nothing leaves this computer (27 Dec 2026: DNS log of a run without a network). Children inherit it.
+os.environ.setdefault('ORT_DISABLE_TELEMETRY', '1')
+
 SAMPLE_RATE = 16000
 SAMPLE_BYTES = 2
 MIN_SECONDS = 0.3

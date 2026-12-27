@@ -10,9 +10,9 @@ Masada ESP32-CAM'in okuma yolunu ağsız denemek için ayrı bir sketch. Kare US
 ## Kullanım
 
 ```sh
-# derle ve yükle (ESP32 çekirdeği 3.3.2, .tools/esp32.yaml)
-.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam firmware/esp32/RehberUsbRead
-.tools/arduino-cli upload  --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 firmware/esp32/RehberUsbRead
+# derle ve yükle (ESP32 çekirdeği 3.3.11, ~/.arduino15)
+.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam firmware/esp32/RehberUsbRead
+.tools/arduino-cli upload --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 firmware/esp32/RehberUsbRead
 
 # köprü (pyserial gerekir: .tools/placement-python/bin/pip install pyserial)
 .tools/placement-python/bin/python scripts/hardware/usb_read_bridge.py --save /tmp/rehber-usb-okuma

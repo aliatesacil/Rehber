@@ -541,6 +541,15 @@ inline bool serverConfigured(const StoredSettings& s) {
   return std::strncmp(s.url, "https://", 8) == 0 && std::strlen(s.token) >= kTokenMin && std::strlen(s.ca) >= kCaMin;
 }
 
+// What the watch remembers of a server that tells the tries of one alarm apart by their number (reply header X-Sos-Id): a
+// mark of its address, so that another server counts as unknown until it says so itself. FNV-1a; never 0 or kNoSosIds.
+constexpr uint32_t kNoSosIds = 1;   // it answered without the header
+constexpr uint32_t serverMark(const char* url) {
+  uint32_t h = 2166136261u;
+  for (; *url; ++url) h = (h ^ uint8_t(*url)) * 16777619u;
+  return h > kNoSosIds ? h : 2;
+}
+
 // One parsed blob: only the fields it carried (`present`), not yet merged.
 struct SetupData {
   uint16_t present = 0;
@@ -698,6 +707,7 @@ constexpr const char* sosKindName(SosKind k) { return k == SosKind::Fall ? "fall
 
 struct SosRequest {
   SosKind kind = SosKind::Manual;
+  uint32_t id = 0;       // section 4.3: the same number for every try of one alarm; 0 = none
   const StoredSettings* settings = nullptr;   // name + contacts
   const char* profileApi = "yetiskin";
   uint16_t batteryMv = 0;
@@ -759,6 +769,7 @@ inline size_t formatSosJson(const SosRequest& r, char* out, size_t cap) {
   }
   app("],\"battery_mv\":%u,\"usb\":%s,\"profile\":", unsigned(r.batteryMv), r.usb ? "true" : "false");
   appStr(r.profileApi ? r.profileApi : "yetiskin");
+  if (r.id) app(",\"id\":\"%06x\"", unsigned(r.id));
   if (r.follow) lit(",\"follow\":true");
   if (r.locValid) {
     char lat[16], lon[16];

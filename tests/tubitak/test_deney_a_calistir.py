@@ -320,6 +320,37 @@ class DeneyACalistirTest(Duzenek):
         self.assertEqual(self.kos('--yollar', '1')[0], 0)
         self.assertEqual((len(self.satirlar()), len(FakeServer.sorular)), (4, n))
 
+    def test_sonraki_komut_yollari_tasir(self):
+        self.assertIn('kor-kopya --yollar 1', self.kos('--yollar', '1')[1])
+        cikti = self.kos()[1]
+        self.assertIn('kor-kopya', cikti)
+        self.assertNotIn('--yollar', cikti)
+
+    def test_bitmeyen_cekim_yalniz_acik_bayrakla_okunur(self):
+        """Takvim yetmedi: çekilmeyen kareler sessizce atlanmaz, ama eldekiler de okunamaz kalmaz."""
+        with self.y.fotolar.open('a', encoding='utf-8') as f:
+            f.write('F003,foto/F003.jpg,U01,300,,0,15\n')
+        kod, cikti = self.kos()
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn('F003: fotoğraf yok', cikti)
+        self.assertIn('--eksik-cekim', cikti)
+        kod, cikti = self.kos('--eksik-cekim')
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn('1 fotoğraf çekilmemiş', cikti)
+        self.assertEqual({r['foto_id'] for r in self.satirlar()}, {'F001', 'F002'})
+        import contextlib
+        import deney_a_hazirla as hazirla
+        t = io.StringIO()
+        with contextlib.redirect_stdout(t):
+            kod = hazirla.main(['kor-kopya', '--klasor', str(self.d)])
+        self.assertEqual(kod, 0, t.getvalue())
+        self.assertIn('1 fotoğraf çekilmemiş', t.getvalue())
+        # Çekilmiş ama silinmiş kare (lüksü yazılı) bayrakla da geçmez.
+        (self.y.foto / 'F002.jpg').unlink()
+        kod, cikti = self.kos('--eksik-cekim')
+        self.assertEqual(kod, 1, cikti)
+        self.assertIn('F002: fotoğraf yok', cikti)
+
     def test_yanlis_ayar_ve_surum(self):
         for ayar, mesaj in (({'ornek': {'yol1': {'model_acik': True}}}, 'model_acik'),
                             ({'ornek': {'yol1': {'karekod_acik': True}}}, 'karekod_acik'),
@@ -337,12 +368,24 @@ class DeneyACalistirTest(Duzenek):
         self.assertEqual(FakeServer.sorular, [])
         FakeServer.ayar = {}
         self.kos('--yollar', '1')
+        # Aradaki commit (altın liste, belge) yalnız git kodunu değiştirir; okuma kodu aynıysa okuma sürer.
+        FakeServer.ayar = {'surum': 'baskacommit ocr:000000000000'}
+        n = len(FakeServer.sorular)
+        kod, cikti = self.kos('--yollar', '1')
+        self.assertEqual((kod, len(FakeServer.sorular)), (0, n), cikti)
+        self.y.okumalar.write_text(self.y.okumalar.read_text(encoding='utf-8').splitlines()[0] + '\n', encoding='utf-8')
+        self.assertEqual(self.kos('--yollar', '1')[0], 0)
+        self.assertEqual(len(FakeServer.sorular), n, 'ham yanıtlar yeniden kullanılır')
+        self.y.okumalar.write_text(self.y.okumalar.read_text(encoding='utf-8').rsplit('\n', 2)[0] + '\n', encoding='utf-8')
+        self.assertEqual(self.kos()[0], 0, 'yarım kalan okuma commit sonrası sürer')
+        self.y.okumalar.write_text('\n'.join(s for s in self.y.okumalar.read_text(encoding='utf-8').splitlines()
+                                             if ',U01-skt,' not in s) + '\n', encoding='utf-8')
         FakeServer.ayar = {'surum': 'test ocr:111111111111'}
         kod, cikti = self.kos()
         self.assertEqual(kod, 1)
         self.assertIn('başka sunucu sürümünden', cikti)
         self.assertEqual(self.kos('--surum-degisti')[0], 0)
-        self.assertEqual(len({r['yazilim_surumu'] for r in self.satirlar()}), 2)
+        self.assertEqual({r['yazilim_surumu'].split()[-1] for r in self.satirlar()}, {'ocr:000000000000', 'ocr:111111111111'})
 
     def test_sunucu_acik_degilse_anlasilir_hata(self):
         self.y.belirtec.unlink()
@@ -542,7 +585,7 @@ class AltinDegisinceTest(Duzenek):
         self.kos()
         self.assertEqual({r['dogru_mu'] for r in self.satirlar()}, {''})
         self.assertEqual(self.hazirla('kor-kopya')[0], 0)
-        self.assertIn('doz,50 mg,500 mg', self.y.kor.read_text(encoding='utf-8'))
+        self.assertIn('doz,[50 mg],[500 mg]', self.y.kor.read_text(encoding='utf-8'))
 
     def test_degismeyen_urunun_satiri_kalir_karari_silinir(self):
         """Kör kopya baştan verileceği için bütün kararlar silinir; yarım kararlı tablo kor-kopya'yı kilitlerdi."""

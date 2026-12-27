@@ -243,6 +243,8 @@ int main() {
    static StoredSettings s;
    static SetupData d;
    CHECK(!serverConfigured(s));
+   static_assert(serverMark("") == 2166136261u && serverMark("a") == 0xE40C292Cu, "FNV-1a");
+   CHECK(serverMark("https://r.example.org") != serverMark("https://r.example.com") && serverMark("https://r.example.org") > kNoSosIds);
    parseSetupBlob(full.data(), full.size(), d);
    mergeSetup(s, d);
    CHECK(serverConfigured(s) && s.wifiCount == 2 && s.contactCount == 2 && s.profile == 2 && s.rateWpm == 140);
@@ -288,6 +290,9 @@ int main() {
    CHECK(std::string(out) == "{\"kind\":\"voice\",\"name\":\"\",\"contacts\":[],\"battery_mv\":0,\"usb\":false,\"profile\":\"yetiskin\"}");
    char tiny[60];
    CHECK(std::strstr(out, "follow") == nullptr); r.follow = true; formatSosJson(r, out, sizeof out); CHECK(std::strstr(out, ",\"follow\":true,\"loc\":")); r.follow = false;
+   CHECK(std::strstr(out, "\"id\"") == nullptr);                          // no number, no field: an older server and an older test see what they know
+   r.id = 0xa1; formatSosJson(r, out, sizeof out); CHECK(std::strstr(out, ",\"id\":\"0000a1\",")); r.id = 0xffffff;
+   formatSosJson(r, out, sizeof out); CHECK(std::strstr(out, ",\"id\":\"ffffff\",")); r.id = 0;
    CHECK(formatSosJson(r, tiny, sizeof tiny) == 0 && tiny[0] == 0);     // never a cut body
    std::strcpy(s.name, "a\tb");
    formatSosJson(r, out, sizeof out); CHECK(std::strstr(out, "\"name\":\"a\\u0009b\""));

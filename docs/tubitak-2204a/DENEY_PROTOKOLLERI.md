@@ -1,10 +1,10 @@
 # REHBER — Deney protokolleri (2204-A, 2027)
 
-Tarih: 6 Aralık 2026; son değişiklik 26 Aralık 2026. Durum: **plan**. Bu belgede hiçbir deney sonucu yok. Burada yalnız yöntem, ölçüt ve kayıt düzeni var. Ölçütleri ölçümden önce yazıyoruz; sonradan bir ölçütü değiştirirsek raporda nedeniyle birlikte söyleriz.
+Tarih: 6 Aralık 2026; son değişiklik 27 Aralık 2026. Durum: **plan**. Bu belgede hiçbir deney sonucu yok. Burada yalnız yöntem, ölçüt ve kayıt düzeni var. Ölçütleri ölçümden önce yazıyoruz; sonradan bir ölçütü değiştirirsek raporda nedeniyle birlikte söyleriz.
 
 ## Ölçüm öncesi değişiklikler
 
-Bu kayıt, ilk ölçümden **önce** yapılan değişiklikleri gösterir. 21, 22 ve 26 Aralık 2026'da veri şablonlarının hiçbirinde ölçüm satırı yoktu. Hipotezlerin eşikleri (H1: 100 kat ve %90; H2: %95 ve %5; H3: 4,3 kPa) ve A.9'daki geçme ölçütleri **değişmedi**.
+Bu kayıt, ilk ölçümden **önce** yapılan değişiklikleri gösterir. 21, 22, 26 ve 27 Aralık 2026'da veri şablonlarının hiçbirinde ölçüm satırı yoktu. Hipotezlerin eşikleri (H1: 100 kat ve %90; H2: %95 ve %5; H3: 4,3 kPa) ve A.9'daki geçme ölçütleri **değişmedi**.
 
 | Tarih | Ne değişti | Neden | Etkisi |
 |---|---|---|---|
@@ -23,6 +23,10 @@ Bu kayıt, ilk ölçümden **önce** yapılan değişiklikleri gösterir. 21, 22
 | 21 Aralık 2026 | Tarihler kaydı: Deney A 22–28 Aralık, Deney B ve C'nin yapılabilen parçaları 28–31 Aralık. | Planlanan haftalarda ölçüm kaydı oluşmadı. | [YOL_HARITASI.md](YOL_HARITASI.md) |
 | 26 Aralık 2026 | Tarihler yeniden kaydı: Deney A 26–31 Aralık. Çekim iki günden fazla geciktiği için koşul sayısının azaltılması önerildi (2 ışık × 2 açı × 30 ürün = 120 fotoğraf); kararı ekip kuradan önce yazar. | Ölçüm kaydı hâlâ yok. | [YOL_HARITASI.md](YOL_HARITASI.md) 1.1 ve 1.2; geçme ölçütleri aynı |
 | 26 Aralık 2026 | Deney D'nin B0 koşulu için sunucu betiği eklendi (`deney_d_sunucu.py --koc kapali`). | Koçu kapatan bir ayar yoktu. | Deney A'nın donuk okuma kodu değişmedi; B0 ve B1 aynı kodu kullanır |
+| 27 Aralık 2026 | Deney A'nın neyi gösterebileceği hesaplandı ve ölçümden önce yazıldı (A.3): %80 güçle görülebilen en küçük model yanlışı. | Fotoğraf sayısı kararı buna bakılarak verilmeli. | Ölçütler aynı. Fark çıkmazsa sonuç "fark gösterilemedi" diye yazılır, "fark yok" diye değil. |
+| 27 Aralık 2026 | Çekimde kareyi yalnız boş kâğıt doldurmaz; kutunun kenarı ya da gri fon görünür (A.5). | Sunucunun kontrast ayarı, kareyi dolduran düz beyaz kâğıtta küçük yazıyı silebiliyor (yapay görüntüde görüldü). Okuma kodu donuk olduğu için değiştirilmedi. | Fon zaten planda vardı; kural açık yazıldı. Bu durum ölçülmez ve sınırlılıklara eklendi (A.12). |
+| 27 Aralık 2026 | Çekim yarım kalırsa ne yapılacağı yazıldı (A.6.2, 7. madde): hiç çekilmemiş kareler açık bir seçenekle atlanır. | Okuma betiği eksik kare varken hiç başlamıyordu; takvim yetmezse çekilen fotoğraflar da kullanılamayacaktı. | Tasarım aynı. Yarım kalan ışık bloğunda gözlem azalır; eksik sayısı raporlanır. |
+| 27 Aralık 2026 | Deney B'nin bir akşamlık kısa sürümü, derleme ve yükleme adımları yazıldı (B.4, B.9). Roller öteki belgelerle aynı yapıldı: Ö1 donanım, Ö2 yazılım. | Ekip 26 Aralık'ta 1. prototipin toplandığını bildirdi. Aynı kod iki belgede iki ayrı kişiydi. | Ölçülen büyüklükler aynı. |
 
 İlk ölçümden sonra bu tabloya satır eklenirse "ölçümden sonra" diye işaretlenir ve raporda söylenir.
 
@@ -34,8 +38,8 @@ Bağlı belgeler: kayıt şablonları [veri/](veri/README.md) · analiz betiği 
 
 | Deney | Soru | Hipotez | İnsan katılımcı | Ne zaman |
 |---|---|---|---|---|
-| **A** Gerçek fotoğrafla çift okuyucu | Gerçek kutu fotoğraflarında çift okuyucu yanlış kritik değeri susturuyor mu, doğruyu söylemeye devam ediyor mu? | H1 | **Yok** | 26–31 Ara (başvurudan önce) |
-| **B** Tezgâh ölçümleri | 1. prototip gerçekte ne kadar ağır, ne kadar akım çekiyor, ne kadar ısınıyor, ne kadar hızlı? | (H1–H3'ü destekler; modelle gerçeği karşılaştırır) | **Yok** | 30–31 Ara, prototip toplandıysa |
+| **A** Gerçek fotoğrafla çift okuyucu | Gerçek kutu fotoğraflarında çift okuyucu yanlış kritik değeri susturuyor mu, doğruyu söylemeye devam ediyor mu? | H1 | **Yok** | 27–31 Ara (başvurudan önce) |
+| **B** Tezgâh ölçümleri | 1. prototip gerçekte ne kadar ağır, ne kadar akım çekiyor, ne kadar ısınıyor, ne kadar hızlı? | (H1–H3'ü destekler; modelle gerçeği karşılaştırır) | **Yok** | Kısa sürüm 27–28 Ara akşamı (merceği beklemez); kalanı zaman kalırsa |
 | **C** Konfor maketi basıncı | 2. kuşak gövde maketi, bilek fantomunda tepe basıncı eşiğin altında tutuyor mu? | H3 | **Yok** (bilek fantomu) | 30–31 Ara, maket basıldıysa |
 | **D** Kullanıcı pilotu | Bileklik (koçlu/koçsuz) telefona göre daha hızlı ve daha az denemeyle okutuyor mu? | H2'nin kullanıcıdaki karşılığı | **Var** | Yalnız izin + onam sonrası, bölgeye |
 | **E** Titreşim sözlüğü | Kullanıcı taktonları oturarak ve yürürken ayırt edebiliyor mu? | (dokunsal geri bildirim) | **Var** | Yalnız izin + onam sonrası, bölgeye |
@@ -46,8 +50,8 @@ Başvuru raporu (son gün 4 Ocak 2027) yalnız hesaplamalı deneylere ve A, B, C
 ### 0.2 Roller
 
 Rapor ve belgelerde isim kullanmıyoruz. Roller:
-- **Ö1:** sunucu ve yazılım, okuma yollarını çalıştırma, veri aktarımı, analiz betiği.
-- **Ö2:** düzenek, baskı, ölçüm aletleri, tezgâh ölçümleri.
+- **Ö1:** düzenek, baskı, montaj, ölçüm aletleri, çekim, tezgâh ölçümleri.
+- **Ö2:** sunucu ve yazılım, okuma yollarını çalıştırma, veri aktarımı, analiz betiği.
 - **Ö3:** kayıt sorumlusu; altın standartta hakem; fotoğraf gizlilik denetimi; insanlı deneylerde onam ve kod listesi.
 - **D (danışman öğretmen):** Li-Po ve elektrik güvenliği, izin süreci, kod ↔ kişi listesinin saklanması, insanlı deneylerde her oturumda bulunma.
 
@@ -82,7 +86,7 @@ Değerler tipiktir. Kullandığımız aletin modelini, aralığını ve çözün
 
 ### 0.5 Analiz betiği
 
-`python3 scripts/tubitak/deney_analiz.py {a,b,c,d,e} [dosya] [--out KLASÖR]`. Yalnız standart kütüphane kullanır; matplotlib kuruluysa ve `--out` verildiyse grafik de çizer. Çıktı Markdown tablosudur. Formüller [Ek: formüller](#ek-formüller) bölümünde. Betiğin istatistik fonksiyonları bilinen ders kitabı değerleriyle test edilir: `python3 -m unittest tests/tubitak/test_deney_analiz.py`.
+`python3 scripts/tubitak/deney_analiz.py {a,b,c,d,e} [dosya] [--out KLASÖR]`. Yalnız standart kütüphane kullanır; matplotlib kuruluysa ve `--out` verildiyse grafik de çizer (bu bilgisayarda `.tools/report-python/bin/python` ile kurulu, `python3`'te değil). Çıktı Markdown tablosudur. Formüller [Ek: formüller](#ek-formüller) bölümünde. Betiğin istatistik fonksiyonları bilinen ders kitabı değerleriyle test edilir: `python3 -m unittest tests/tubitak/test_deney_analiz.py`.
 
 ---
 
@@ -125,8 +129,17 @@ Bu örneklemle "100 kat" doğrudan gösterilemez (bkz. A.3). Deney A şunları s
 - Çift okuyucu hiç hata yapmazsa üst sınır 3/n kuralıyla ≈ 3/495 = **%0,61** (tek yönlü %95; iki yönlü kesin Clopper-Pearson sınırı ≈ %0,74). Koşul azaltılırsa sınır büyür: 180 fotoğrafta (330 gözlem) %0,91, 120 fotoğrafta (220 gözlem) %1,36. Bu, "yanlış değer gerçek fotoğrafta da nadir" demeye yeter.
 - Doğru seslendirme oranı %90 civarındaysa Wilson %95 güven aralığının yarı genişliği yaklaşık ±2–3 puandır. %90 ölçütünü sınamaya yeter.
 - Kesin McNemar testinde, Bonferroni düzeltmeli α = 0,025 ile anlamlı fark için c = 0 iken en az b = 7, c = 1 iken en az b = 9 uyumsuz eş gerekir (b: yalnız modelin yanlış söylediği, c: yalnız çift okuyucunun yanlış söylediği değerler). Model gerçek fotoğrafta bundan az yanlış yaparsa fark gösterilemez; bunu olduğu gibi yazarız.
+- **Kaç fotoğraf neyi gösterebilir (27 Aralık'ta, ölçümden önce hesaplandı).** Çift okuyucu hiç yeni yanlış eklemezse ve değerler bağımsız sayılırsa, farkı %80 olasılıkla göstermek için modelin gerçek yanlış oranı en az şu kadar olmalı:
+
+  | Fotoğraf | En çok okuma | Model yanlışı en az |
+  |---:|---:|---:|
+  | 120 | 220 | ≈%4 |
+  | 180 | 330 | ≈%3 |
+  | 270 | 495 | ≈%2 |
+
+  Aynı ürünün fotoğrafları birbirine benzediği için gerçekte biraz daha çoğu gerekir. Modelin yanlışı bundan azsa Ö1 büyük olasılıkla karşılanmaz. O zaman sonuç **"fark gösterilemedi"** diye yazılır; "çift okuyucu işe yaramıyor" ya da "fark yok" diye yazılmaz. Üst sınır ve bedel yine raporlanır.
 - **Yetmediği yer:** Çift okuyucu 0 hata yapsa bile 100 kat azalmayı göstermek için yalnız modelin yanlış oranının %61'in üstünde olması gerekirdi. Bu gerçekçi değildir. Bu yüzden "100 kat" iddiası Deney A'da sınanmaz; Deney A yön, bedel ve üst sınır verir.
-- **Bağımlılık:** Aynı değer dokuz fotoğrafta tekrarlanır; gözlemler tam bağımsız değildir. Bu yüzden ürün düzeyinde bir duyarlılık tablosu da verilir (A.8).
+- **Bağımlılık:** Aynı değer dokuz (120 fotoğraflık düzende dört) fotoğrafta tekrarlanır; gözlemler tam bağımsız değildir. Bu yüzden ürün düzeyinde bir duyarlılık tablosu da verilir (A.8).
 
 ### A.4 Malzeme
 
@@ -151,6 +164,7 @@ Bu örneklemle "100 kat" doğrudan gösterilemez (bkz. A.3). Deney A şunları s
 - Kamera tutucu masaya bantlanır; deney boyunca oynamaz. Mercekten etiket merkezine uzaklık kumpas/cetvelle 15 cm.
 - Açı, ürün döndürülerek verilir (kamera sabit). Ürünün ön yüzü şablondaki açı çizgisine dayanır. Üç çizgi de aynı noktadan geçer ve etiketin ortası o noktadadır; bu yüzden uzaklık açıyla değişmez.
 - Işık: oda ışıkları kapalı, perde kapalı. Hedef düzey etiket yüzeyinde, telefon algılayıcısı etiket düzleminde ve kameraya bakarken ölçülür. Kabul aralığı hedefin ±%20'si. Ölçülen değer her fotoğraf için `isik_lx` sütununa yazılır.
+- **Kareyi yalnız boş kâğıt doldurmaz.** Kutunun kenarı ya da gri fon her karede görünür; fatura, raf etiketi ve punto kartının çevresinde fon bırakılır (neden: değişiklik tablosu, 27 Aralık).
 - Parlama bilerek giderilmez; parlak kutudaki parlama gerçek kullanımın parçasıdır. Görülen parlama `not` sütununa yazılır.
 - **Odak (deneyin ilk işi):** Bu kamera modüllerinin merceği çoğu zaman uzağa odaklı gelir. `scripts/tubitak/deney_a_netlik.py` 15 cm'de deneme kareleri çekip netliği karşılaştırır. 15 cm'de küçük yazı bulanıksa mercek bir kez ayarlanır, ayarın ne olduğu yazılır, mercek işaretlenir ve deney boyunca bir daha dokunulmaz. Aynı ayar punto kartında da kullanılır. **Mercek 15 cm'de netleşmeden deney çekimine başlanmaz.**
 
@@ -169,9 +183,9 @@ Bu örneklemle "100 kat" doğrudan gösterilemez (bkz. A.3). Deney A şunları s
 4. Her çekimden önce `isik_lx` ölçülür. Fotoğraflar kuradaki numarayla (`F001`, `F002` …) adlandırılır; ürün, ışık, açı ve saat çekim listesine yazılır.
 5. **Gizlilik denetimi (Ö3):** Her fotoğraf okumadan önce açılıp bakılır: kişi, yüz, el, ad, adres yok. Varsa yeniden çekilir.
 6. Fotoğraflar `release/deney-a/foto/` altında tutulur (git dışı) ve ikinci bir diske yedeklenir. Bulanık ya da kaymış bir fotoğraf **sonuca bakılmadan**, çekim sırasında yeniden çekilir; okumadan sonra yeniden çekim yapılmaz.
-7. Çekim bitince `scripts/tubitak/deney_a_hazirla.py denetle` eksik fotoğrafı, yanlış boyutu ve aralık dışı ışığı gösterir. Temiz geçmeden A.6.3'e başlanmaz.
+7. Çekim bitince `scripts/tubitak/deney_a_hazirla.py denetle` eksik fotoğrafı, yanlış boyutu ve aralık dışı ışığı gösterir. Temiz geçmeden A.6.3'e başlanmaz. Tek istisna: takvim yetmez ve çekim yarım kalırsa, çekilen kareler açık bir seçenekle (`--eksik-cekim`) okunur. Bu karar sonuç görülmeden verilir, günlüğe yazılır, eksik kare sayısı raporda söylenir ve çekime dönülmez.
 
-**A.6.3 Üç okuma yolunu çalıştırma (Ö1)**
+**A.6.3 Üç okuma yolunu çalıştırma (Ö2)**
 
 Komutların tamamı, örnekleri ve sık hatalar: [DENEY_A_HIZLI_BASLANGIC.md](DENEY_A_HIZLI_BASLANGIC.md). Burada yalnız neyin nasıl ölçüldüğü yazar.
 
@@ -199,7 +213,7 @@ Komutların tamamı, örnekleri ve sık hatalar: [DENEY_A_HIZLI_BASLANGIC.md](DE
 
 **A.6.4 CSV'ye işleme**
 1. Her fotoğraf × değer için üç satır yazılır ([veri/README.md](veri/README.md) kuralları).
-2. `dogru_mu` kararını, `yol` sütunu gizlenmiş bir kopyada, okumayı aktarmayan bir ekip üyesi verir. Kopyayı `scripts/tubitak/deney_a_hazirla.py kor-kopya` üretir: yalnız değer türü, altın değer ve okunan değer görünür, sıra karışıktır, aynı değerler bir kez sorulur. Kararları `kor-birlestir` asıl tabloya işler; satır eksikse, fazlaysa ya da metin değişmişse durur. Boş bırakılırsa betik değeri türüne göre (tarih, doz, fiyat) karşılaştırır ve kaç satırda yaptığını söyler; bu satırlar rapordan önce elle denetlenir.
+2. `dogru_mu` kararını, `yol` sütunu gizlenmiş bir kopyada, okumayı aktarmayan bir ekip üyesi verir. Kopyayı `scripts/tubitak/deney_a_hazirla.py kor-kopya` üretir: yalnız değer türü, altın değer ve okunan değer görünür, sıra karışıktır, aynı değerler bir kez sorulur. Kararları `kor-birlestir` asıl tabloya işler; satır eksikse, fazlaysa ya da metin değişmişse durur. Boş bırakılırsa betik değeri türüne göre (tarih, doz, fiyat) karşılaştırır ve kaç satırda yaptığını söyler; bu satırlar rapordan önce elle denetlenir. Yalnız Yol 1 okunduysa iki komuta da `--yollar 1` eklenir.
 3. Satırları `deney_a_calistir.py` yazar ve `dogru_mu` sütununu boş bırakır. Elle yapılan iş yalnız kör değerlendirmedir.
 
 **A.6.5 Punto kartı (ek ölçüm)**
@@ -213,7 +227,7 @@ Komutların tamamı, örnekleri ve sık hatalar: [DENEY_A_HIZLI_BASLANGIC.md](DE
 
 ### A.8 Analiz
 
-Komut: `python3 scripts/tubitak/deney_analiz.py a --punto docs/tubitak-2204a/veri/deney_a_punto.csv --out release/deney-a/analiz`
+Komut: `.tools/report-python/bin/python scripts/tubitak/deney_analiz.py a --punto docs/tubitak-2204a/veri/deney_a_punto.csv --out release/deney-a/analiz`
 
 N = değer-fotoğraf gözlemi sayısı (her yolda aynı).
 - **Yanlış seslendirme oranı:** p̂_YS = YS / N; **doğru seslendirme oranı:** p̂_DS = DS / N. Her ikisi Wilson %95 güven aralığıyla; YS için ayrıca kesin Clopper-Pearson üst sınırı.
@@ -226,7 +240,7 @@ N = değer-fotoğraf gözlemi sayısı (her yolda aynı).
 - **Isı haritası:** her yol için ışık (satır) × açı (sütun) hücrelerinde YS k/n ve DS oranı.
 - **Üründe olmayan değer söylendi (güvenlik sayımı, ana sonuçlara katılmaz):** altın standart formunda "yok" denen bir türden değerin söylendiği fotoğraf sayısı / fotoğraf sayısı, her yol için ayrı; Wilson %95 güven aralığı ve kesin üst sınırla. "Söylendi" kuralı A.6.3'teki tabloyla aynıdır.
 - **Değer türüne göre** (doz, SKT, fiyat) ve **ürün düzeyinde** (en az bir yanlış seslendirmesi olan ürün sayısı) tablolar.
-- **Ek çıktı (tasarımı değiştirmez):** tam kadrajlı 270 gerçek fotoğrafta gereksiz kadraj ipucu oranı (yol 1 yanıtındaki `X-Aim` ≠ `ok`), Wilson GA ile. Bu, H2'nin "tam kadrajda gereksiz ipucu < %5" kısmının gerçek kamerada ilk denetimidir.
+- **Ek çıktı (tasarımı değiştirmez):** tam kadrajlı bütün gerçek fotoğraflarda gereksiz kadraj ipucu oranı (yol 1 yanıtındaki `X-Aim` ≠ `ok`), Wilson GA ile. Bu, H2'nin "tam kadrajda gereksiz ipucu < %5" kısmının gerçek kamerada ilk denetimidir.
 - **Punto:** mesafe × yol başına en küçük tam doğru punto; satır başına karakter hata oranı = Levenshtein uzaklığı / satır uzunluğu.
 
 ### A.9 Geçme ölçütleri (ölçümden önce sabit)
@@ -263,23 +277,24 @@ N = değer-fotoğraf gözlemi sayısı (her yolda aynı).
 |---|---|---|
 | Ürün toplama, kişisel bilgileri kapatma, ürün listesi | Ö3 | 1 gün (önceden) |
 | Altın standart | Ö1, Ö2 bağımsız; Ö3 hakem | 2–3 sa |
-| Mercek netlik denemesi (ilk iş) | Ö2, Ö1 | 1–2 sa |
-| Düzenek ve ışık ayarı, kuru prova | Ö2, Ö1 | 3 sa |
-| 270 fotoğraf (≈1 dk/fotoğraf + ışık değişimi) | Ö2 çeker, Ö3 kayıt ve gizlilik denetimi | 5–6 sa (2 oturum) |
-| Üç yolu çalıştırma (betik; çoğu bekleme, bilgisayar prizde) | Ö1 | 2–3 sa (tahmin; provada ölçülür) |
+| Mercek netlik denemesi (ilk iş) | Ö1, Ö2 | 1–2 sa |
+| Düzenek ve ışık ayarı, kuru prova | Ö1, Ö2 | 3 sa |
+| 270 fotoğraf (≈1 dk/fotoğraf + ışık değişimi); 120 fotoğrafta ≈2,5 sa | Ö1 çeker, Ö3 kayıt ve gizlilik denetimi | 5–6 sa (2 oturum) |
+| Üç yolu çalıştırma (betik; çoğu bekleme, bilgisayar prizde) | Ö2 | 2–3 sa (tahmin; provada ölçülür) |
 | `dogru_mu` kararı (yol sütunu gizli) | Ö3 | 3–4 sa |
-| Punto kartı | Ö2, Ö1 | 2 sa |
-| Analiz, tablolar, şekiller | Ö1 | 3 sa |
+| Punto kartı | Ö1, Ö2 | 2 sa |
+| Analiz, tablolar, şekiller | Ö2 | 3 sa |
 
-Toplam yaklaşık 4 iş günü; 26–31 Aralık arasında (120 fotoğrafta daha kısa). **Zaman yetmezse** ürün sayısı değil önce koşul sayısı azaltılır ve kesinti çekimden önce yazılır ([YOL_HARITASI.md](YOL_HARITASI.md), 1.2).
+Toplam yaklaşık 4 iş günü (270 fotoğraf için); 120 fotoğrafta 27–31 Aralık'a sığar. **Zaman yetmezse** ürün sayısı değil önce koşul sayısı azaltılır ve kesinti çekimden önce yazılır ([YOL_HARITASI.md](YOL_HARITASI.md), 1.2).
 
 ### A.12 Sınırlılıklar
 
 - Fotoğraflar sabit düzenekte çekilir; bilekten görmeden çekim değildir (o, Deney D'dir).
 - 30 ürün Türkiye'deki bütün ambalajları temsil etmez.
+- Kareyi tümüyle dolduran düz beyaz kâğıt (ör. yakından bir mektup) ölçülmez; yapay görüntüde sunucunun kontrast ayarı orada küçük yazıyı silmişti.
 - Sonuç yalnız kaydedilen yerel model için geçerlidir. Daha büyük ya da bulutta çalışan bir model farklı hata yapabilir.
 - Çekim masa düzeneğinde yapıldıysa kasa camı, tambur ve pil beslemesinin görüntüye etkisi ölçülmemiş olur.
-- Aynı değer dokuz fotoğrafta tekrarlandığı için güven aralıkları biraz iyimserdir; ürün düzeyindeki tablo bunu dengeler.
+- Aynı değer dokuz (120 fotoğraflık düzende dört) fotoğrafta tekrarlandığı için güven aralıkları biraz iyimserdir; ürün düzeyindeki tablo bunu dengeler.
 
 ---
 
@@ -310,24 +325,53 @@ Gecikmede iki an ölçülür: **ilk geri bildirim** (tuş tıkı, bekleme tonu y
 
 ### B.4 Prosedür
 
-**Önce yazılım:** Tezgâhta kullanılacak sürüm `REHBER_POC_WEAR_GATE 0` ile derlenir (`arduino-cli compile` komutuna `--build-property "compiler.cpp.extra_flags=-DREHBER_POC_WEAR_GATE=0"` eklenir; `ConfigPrivate.h` örnekten kopyalandıysa satır oraya da yazılabilir, ama yalnız bu satırı taşıyan bir `ConfigPrivate.h` derlemeyi bozar). Yoksa cihaz bilekte olmadığını algılar, boşta işlemcisini 80 MHz'e düşürür ve acil olmayan titreşimi çalmaz; akım düşük, pil süresi uzun çıkar. Kullanılan ayar rapora yazılır.
+**Önce yazılım (Ö2).** Kütle, boyut ve fotoğraf bunu beklemez. Öteki ölçümler `REHBER_POC_WEAR_GATE 0` ile derlenmiş yazılımla yapılır. Yoksa cihaz bilekte olmadığını algılar, boşta işlemcisini 80 MHz'e düşürür ve acil olmayan titreşimi çalmaz; akım düşük, pil süresi uzun çıkar. Kullanılan ayar rapora yazılır.
+
+```bash
+REHBER_EXTRA_FLAGS="-DREHBER_POC_WEAR_GATE=0" bash scripts/firmware/build_poc.sh v82
+.tools/arduino-cli upload --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 --input-dir .tools/build/poc-v82 firmware/esp32/RehberPoc
+```
+
+- İki komut **arka arkaya** çalıştırılır: aynı klasöre ayarsız bir derleme de yazılabilir. İlk komut `v82: … uygulama bölümünün %75'i` ve `"ok": true` yazmalı.
+- Yüklerken pil anahtarı **KAPALI** olsun; yalnız kart altındaki Micro-USB takılsın, şarj modülünün USB-C'si takılmasın.
+- Yazılan adresler `0x1000`, `0x8000`, `0xe000`, `0x10000`. Ayarlar (`0x9000`) ve ses paketi (`0x2B0000`) silinmez. 27 Aralık'ta derleme denendi ve adresler [bölüm tablosuyla](../../firmware/esp32/RehberPoc/partitions.csv) karşılaştırıldı; **yükleme kartta denenmedi**.
+- Port görünmüyorsa kabloyu çıkarıp takın, `ls /dev/ttyUSB*` ile bakın. Başka belgelerdeki `--config-file .tools/esp32.yaml` ekini **yazmayın**: gösterdiği `/tmp` klasörü bilgisayar kapanınca silindi.
+- **Kart tek ise** (Deney A da prototipin kartıyla yapılacaksa): önce Deney B biter, sonra aynı karta masa yazılımı yüklenir. Bu yükleme de saklı ayarları silmez.
+
+```bash
+.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam --output-dir .tools/build/usb-read firmware/esp32/RehberUsbRead
+.tools/arduino-cli upload --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 --input-dir .tools/build/usb-read firmware/esp32/RehberUsbRead
+```
+
+**Okuma için ön koşul:** READ'in cevap verebilmesi için saatin Wi-Fi'si ve sunucusu daha önce [telefonla kurulmuş](../guides/TELEFONSUZ_KULLANIM.md) olmalı ve sunucu açık olmalı. Deneme: pille açıp READ'e basın. "Okumak için bağlantı yok" diyorsa (ses paketi yüklü değilse yalnız hata tonu ve titreşim gelir) kurulum yoktur. O zaman akım (okuma), sıcaklık ve cevap gecikmesi **bu akşam yapılamaz**; yalnız kütle, boyut, fotoğraf, boşta akım ve kasa testiyle tambur ölçülür, kalanına "yapılmadı" yazılır. Bu uyarının gecikmesi okuma gecikmesi yerine yazılmaz: kod o durumda başka yoldan gider.
 
 1. **Kütle ve boyut:** Terazi sıfırlanır, bilinen ağırlıkla kontrol edilir. Cihaz 5 kez konup kaldırılarak tartılır. Boyut, her eksende en geniş yerden 3 kez ölçülür (kayış kulağı ve kubbe dahil dış ölçü).
-2. **Akım:** Pil anahtarı KAPALI, cihaz USB ölçer üzerinden beslenir (malzeme listesindeki kural: şarj sırasında pil anahtarı kapalı). Boşta 60 s'lik ortalama 3 kez okunur. Ardından mAh sayacı sıfırlanır, 10 okuma döngüsü yapılır, sayaç okunur: okuma başına yük = ΔmAh / 10. Not: USB'den ölçülen akım, pilden çekilen akımla aynı değildir (farklı regülatör yolu); raporda böyle yazılır.
+2. **Akım:** **Önce pil tam şarj edilir** (şarj bitti ışığı). USB takılıyken şarj modülü de beslenir; pil dolu değilse ölçer cihazın akımına şarj akımını (≈125 mA) ekler ve sayı yanlış çıkar. Pil anahtarı KAPALI, cihaz USB ölçer üzerinden beslenir (malzeme listesindeki kural: şarj sırasında pil anahtarı kapalı). Bu durumda ses, tambur, titreşim ve GPS **beslenmez**, hepsi pil hattındadır. Sayı bu yüzden rapora "kamera kartı ve algılayıcılar, USB'den" diye yazılır, "cihazın tamamı" diye değil. Boşta 60 s'lik ortalama 3 kez okunur. Ardından mAh sayacı sıfırlanır, 10 okuma döngüsü yapılır, sayaç okunur: okuma başına yük = ΔmAh / 10. Not: USB'den ölçülen akım, pilden çekilen akımla aynı değildir (farklı regülatör yolu); raporda böyle yazılır.
 3. **Pil süresi ve sıcaklık:** Pil tam şarj edilir (şarj bitti ışığı). Cihaz pille açılır; her dakika bir okuma yapılır. Yazılımda otomatik okuma döngüsü yoktur: bir ekip üyesi kronometreyle her dakika READ'e basar. İlk 30 dk'da 5 dakikada bir üç işaretli noktanın sıcaklığı ve ortam sıcaklığı okunur. Pil gerilimi 10 dakikada bir multimetreyle okunur. Bitiş: cihazın "Pil çok az" deyip okumayı kapattığı an (yaklaşık %10, günlükte `SURVIVAL`); pil o anda tam boş değildir, rapora "okuma yapılabilen süre" diye yazılır. Alt yüz algılayıcısı 40 °C'yi görürse cihaz okumayı bir süre reddeder; reddedilen dakikalar sayılıp yazılır. Pil yanmaz torbada durur; ekip yanından ayrılmaz.
 4. **Tambur:** READ'e basınca tambur dönmez: okuma ve bekleme açısı aynıdır (0°, kamera kapaktan dışarı bakar). Tambur yalnız cam parçası taramasında ±45° döner. Bu yüzden ölçüm [kasa testi](../../firmware/esp32/RehberPocKasaTest/README.md) sayfasının 0° ve +45° düğmeleriyle yapılır. Telefon 240 kare/s ağır çekimde tamburu çeker: hareketin başladığı kare, +45°'de durduğu kare. İki kişi kareleri bağımsız sayar; fark 2 kareden büyükse yeniden sayılır.
 5. **Tambur sesi:** Telefon mikrofonu cihazdan 30 cm, aynı yükseklikte, sabit. Önce 10 s arka plan (cihaz açık ama hareketsiz), sonra tambur hareketi sırasında en yüksek dB(A). 20 tekrar. Ölçüm ile arka plan farkı < 3 dB ise o tekrar güvenilmez sayılır (B.6).
-6. **Gecikme:** Telefon videosu (≥ 60 kare/s, tercihen 240) hem tuşu hem sesi kaydeder. Basış anı videodan (parmağın tuşu indirdiği kare), ses başlangıcı Audacity'de dalga biçiminden alınır. Her koşulda 20 tekrar; ürün ve ağ aynı.
+6. **Gecikme:** USB çıkarılır, anahtar AÇIK (ses yalnız pilden çalışır). Telefon videosu (≥ 60 kare/s) hem tuşu hem sesi kaydeder. Ağır çekimi (240) kullanacaksanız önce bir deneme çekin: birçok telefon ağır çekimde sesi kaydetmez ya da yavaşlatır. Öyleyse 60 kare/s yeter (çözünürlük ≈17 ms). Basış anı videodan (parmağın tuşu indirdiği kare), ses başlangıcı Audacity'de dalga biçiminden alınır. Her koşulda 20 tekrar; ürün ve ağ aynı.
 
 ### B.5 Veri kayıt şablonu
 
 [veri/deney_b_tezgah.csv](veri/deney_b_tezgah.csv) (uzun biçim; her tekrar bir satır).
 
-> **Cihaz günlüğünden çapraz denetim (11 Aralık 2026):** PoC `REHBER_POC_LOG 1` ile derlenirse her okumada bir `ttfa:` satırı ve saniyede bir `pwr:` satırı yazar (biçim: [RehberPoc/README.md](../../firmware/esp32/RehberPoc/README.md)). `python3 scripts/tubitak/deney_b_gunluk.py seri.log --kosul K1_300lx --kim Ö1 --egri release/deney-b/pil_egrisi.csv` bunları şablon sütunlarında `release/deney-b/`'ye yazar (`alet=seri_gunluk_ttfa`). Gecikmenin protokoldeki ölçümü yine video + Audacity'dir; günlük satırları onun yerine geçmez, ayrı `alet` ile yanına konur. `press` tuşun sıçrama önlemesinden sonradır (parmaktan ≈20–35 ms geç). Pil süresinin bitişine deneyci karar verir; betik yalnız eğriyi ve hayatta kalma kipinin başladığı dakikayı söyler. Firmware donanımda henüz denenmedi. Deney C'nin fantom çökme ölçümleri de buraya `fantom_cokme_<fantom>` olarak yazılır.
+Deney C'nin fantom çökme ölçümleri de buraya `fantom_cokme_<fantom>` olarak yazılır.
+
+> **Cihaz günlüğünden çapraz denetim (isteğe bağlı; kısa sürümde yapılmaz).** PoC her okumada bir `ttfa:`, saniyede bir `pwr:` satırı yazar (`REHBER_POC_LOG 1`, varsayılan açık; biçim: [RehberPoc/README.md](../../firmware/esp32/RehberPoc/README.md)). Kayıt USB kablosu ister, ses ise açık anahtar ister. İkisi birlikte ancak pil **doluyken** ve danışman yanındayken yapılır. Komutlar (kayıt Ctrl+] ile biter):
+>
+> ```bash
+> mkdir -p release/deney-b
+> .tools/placement-python/bin/python -m serial.tools.miniterm --dtr 0 --rts 0 /dev/ttyUSB0 115200 | tee release/deney-b/seri_K1.log
+> python3 scripts/tubitak/deney_b_gunluk.py release/deney-b/seri_K1.log --kosul K1_300lx --kim Ö1
+> tail -n +2 release/deney-b/gunluk_gecikme.csv >> docs/tubitak-2204a/veri/deney_b_tezgah.csv
+> ```
+>
+> Son satır **bir kez** çalıştırılır ve yalnız gözden geçirildikten sonra. Betiğe aynı günlük ikinci kez verilirse satır eklemez. Ertesi gün çalıştırılırsa ölçüm günü `--tarih YYYY-AA-GG` ile yazılır. Gecikmenin protokoldeki ölçümü yine video + Audacity'dir; günlük satırları `alet=seri_gunluk_ttfa` taşır, analiz iki aleti ayrı satırda verir. `press` tuşun sıçrama önlemesinden sonradır (parmaktan ≈20–35 ms geç). Pil süresinin bitişine deneyci karar verir. Zincir 27 Aralık'ta sahte bir seri portla denendi, kartta denenmedi.
 
 ### B.6 Analiz
 
-Komut: `python3 scripts/tubitak/deney_analiz.py b --out release/deney-b/analiz`
+Komut: `.tools/report-python/bin/python scripts/tubitak/deney_analiz.py b --out release/deney-b/analiz`
 - Her ölçüm × koşul için n, ortalama ± SS (n − 1 paydalı), ortanca, min–maks.
 - Model/CAD değeri varsa fark = ölçüm ortalaması − model, ve yüzde fark.
 - Ses: L_kaynak = 10 · log10(10^(L/10) − 10^(L_arka/10)); fark < 3 dB olan tekrarlar dışarıda bırakılır ve sayısı yazılır.
@@ -362,7 +406,22 @@ Komut: `python3 scripts/tubitak/deney_analiz.py b --out release/deney-b/analiz`
 
 ### B.9 Süre ve iş bölümü
 
-Kütle/boyut 1 sa (Ö2) · akım 1 sa (Ö2, Ö1) · pil + sıcaklık 2 × ≈3 sa (Ö2 + bir kişi daha, D gözetiminde) · tambur süresi ve sesi 2 sa (Ö2, Ö3) · gecikme 3 sa (Ö1, Ö3) · analiz 2 sa (Ö1). Toplam 2 iş günü; prototip toplandıysa 30–31 Aralık. Toplanmadıysa yalnız kartla yapılabilen parça (masa düzeneğinde akım) ölçülür ve "prototip" değil "kamera kartı" diye yazılır.
+**Kısa sürüm: bir akşam, iki kişi (≈3 sa).** Merceği ve Deney A'yı beklemez. Süreler tahmindir, denenmedi. Pil o akşamdan önce şarj edilmiş olmalı.
+
+| Sıra | Ölçüm | Kim | Süre | Sunucu gerekir mi |
+|:-:|---|---|---:|:-:|
+| 1 | Fotoğraf: önden, yandan, bilekte değil masada; yüz ve okul adı yok | Ö3 | 10 dk | hayır |
+| 2 | Kütle: tam cihaz 5 tartım | Ö1 | 10 dk | hayır |
+| 3 | Boyut: 3 eksen × 3 (kulak ve kubbe dahil; CAD 81,6 × 63 × 37,5 mm) | Ö1 | 10 dk | hayır |
+| 4 | Tezgâh yazılımını derleme ve yükleme, READ denemesi | Ö2 | 20 dk | hayır |
+| 5 | Tuş–ses gecikmesi, K1 (≈300 lx): 20 basış, tek video | Ö1, Ö3 | 20 dk | **evet** |
+| 6 | Boşta akım 3 × 60 s; 10 okumada mAh | Ö1 | 25 dk | okuma için evet |
+| 7 | Pille 30 dk, dakikada bir okuma; 0, 5, … 30. dakikada 3 nokta + ortam sıcaklığı | Ö1, D | 40 dk | **evet** |
+| 8 | Videodan 20 basışın iki kişiyle ayrı sayılması (ertesi güne kalabilir) | Ö1, Ö3 | 40 dk | hayır |
+
+1–3 her durumda ilk akşam biter: ≈30 dk. 4–7'de saat okumuyorsa bir saatten fazla uğraşmayın; Deney A'nın günlerini yemesin.
+
+**Tam sürüm (kısa sürümden sonra, zaman kalırsa):** K2 gecikmesi 1 sa · 2 tam boşaltma 2 × ≈3 sa (Ö1 + bir kişi daha, D gözetiminde) · tambur süresi ve sesi 2 sa (Ö1, Ö3) · analiz 1 sa (Ö2). Yapılmayan satıra raporda "yapılmadı" yazılır. Saat çalışmazsa yalnız kartın akımı ölçülür ve "kamera kartı" diye yazılır.
 
 ### B.10 Sınırlılıklar
 
@@ -472,7 +531,7 @@ Fantomdaki sonuç "insan bileğinde de geçerli" diye yazılmaz. Fantom, modelin
 
 ### C.11 Süre ve iş bölümü
 
-Fantom çekirdeği baskısı ve yumuşak katman (silikon kürlenmesi 1 gece) 1 gün (Ö2) · maket baskısı (her biri ≈1 sa 45 dk) ve kütle eşitleme yarım gün (Ö2) · fantom sertliği ve kalibrasyon 3 sa (Ö2, Ö3) · 60 ölçüm (≈3 dk/ölçüm) 3–4 sa (Ö2 yerleştirir, Ö3 okur ve yazar) · analiz 2 sa (Ö1). Toplam 2–3 iş günü; maket, fantom ve FSR elde varsa 30–31 Aralık (küçük sürümü: [YOL_HARITASI.md](YOL_HARITASI.md), 1.3).
+Fantom çekirdeği baskısı ve yumuşak katman (silikon kürlenmesi 1 gece) 1 gün (Ö1) · maket baskısı (her biri ≈1 sa 45 dk) ve kütle eşitleme yarım gün (Ö1) · fantom sertliği ve kalibrasyon 3 sa (Ö1, Ö3) · 60 ölçüm (≈3 dk/ölçüm) 3–4 sa (Ö1 yerleştirir, Ö3 okur ve yazar) · analiz 2 sa (Ö2). Toplam 2–3 iş günü; maket, fantom ve FSR elde varsa 31 Aralık (küçük sürümü: [YOL_HARITASI.md](YOL_HARITASI.md), 1.3).
 
 ### C.12 Sınırlılıklar
 
@@ -553,7 +612,7 @@ Komut: `python3 scripts/tubitak/deney_analiz.py d --grup G --out release/deney-d
 
 ### D.10 Süre ve iş bölümü
 
-Katılımcı başına ≈60 dk (onam 10, 3 × [eğitim 5 + 6 nesne ≈10 + anket 5], kapanış 5). 12–16 katılımcı ≈15 saat; 1–2 hafta (Ocak, izinden sonra). Ö1 cihaz ve sunucu; Ö2 nesne yerleştirme ve süre; Ö3 onam, kayıt, kod listesi; D her oturumda bulunur.
+Katılımcı başına ≈60 dk (onam 10, 3 × [eğitim 5 + 6 nesne ≈10 + anket 5], kapanış 5). 12–16 katılımcı ≈15 saat; 1–2 hafta (Ocak, izinden sonra). Ö2 cihaz ve sunucu; Ö1 nesne yerleştirme ve süre; Ö3 onam, kayıt, kod listesi; D her oturumda bulunur.
 
 ---
 
@@ -620,7 +679,7 @@ Sözlüğün yazılım belgesindeki iç hedef (%95, 15 dk eğitimle) daha sıkı
 
 ### E.10 Süre ve iş bölümü
 
-Katılımcı başına ≈40 dk (onam 5, eğitim 10, 2 × 50 deneme ≈ 2 × 8 dk, ara, kapanış). 12 kişi ≈8 saat. Ö1 cihaz ve deneme listesi; Ö2 yürüyüşte eşlik; Ö3 onam ve kayıt; D bulunur.
+Katılımcı başına ≈40 dk (onam 5, eğitim 10, 2 × 50 deneme ≈ 2 × 8 dk, ara, kapanış). 12 kişi ≈8 saat. Ö2 cihaz ve deneme listesi; Ö1 yürüyüşte eşlik; Ö3 onam ve kayıt; D bulunur.
 
 ---
 

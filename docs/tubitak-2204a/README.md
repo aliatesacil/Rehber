@@ -4,7 +4,7 @@
 **Proje adı (11 kelime):** REHBER: Görme Engelli Bireyler İçin Kritik Bilgiyi Doğrulayarak Okuyan Giyilebilir Bileklik
 **Son başvuru:** 4 Ocak 2027, saat 17:30 (TYBS). Hedef yükleme günü: 3 Ocak.
 
-> **Durum (26 Aralık 2026):** Hesaplamalı deneyler, modeller ve yazılım hazır. Üründeki bütün model işleri yereldir (Gemma 4 E4B, Whisper, Piper, Tesseract); bulut modeli ve API anahtarı yoktur. **Toplanmış prototipin ve fiziksel ölçümlerin (Deney A–C) kaydı yok.** Rapordaki `⟦DOLDUR⟧` yer tutucuları bu ölçümlerle ve ekip onaylarıyla kapanacak ([KALAN_ISLER.md](KALAN_ISLER.md)). Şartnameye göre tamamlanmamış projeler elenir; bu yüzden ilk iş Deney A'dır ([YOL_HARITASI.md](YOL_HARITASI.md), 1.1).
+> **Durum (27 Aralık 2026):** Hesaplamalı deneyler, modeller ve yazılım hazır. Üründeki bütün model işleri yereldir (Gemma 4 E4B, Whisper, Piper, Tesseract); bulut modeli ve API anahtarı yoktur. **Ekip 26 Aralık'ta 1. prototipin toplandığını bildirdi; fotoğrafı ve fiziksel ölçümler (Deney A–C) henüz yok.** Rapordaki `⟦DOLDUR⟧` yer tutucuları bu ölçümlerle ve ekip onaylarıyla kapanacak ([KALAN_ISLER.md](KALAN_ISLER.md)). Şartnameye göre tamamlanmamış projeler elenir; bu yüzden ilk iş Deney A'dır ([YOL_HARITASI.md](YOL_HARITASI.md), 1.1).
 
 ## Önce bunu okuyun
 
@@ -55,9 +55,9 @@ python3 scripts/tubitak/ekip_beyani.py
 # EK BELGELER tek PDF (≤ 10 MB; malzeme listesi, küçültülmüş montaj rehberi, ham tablolar, konfor tablosu, formlar, karar günlüğü)
 .tools/report-python/bin/python scripts/tubitak/ek_belgeler.py
 
-# Biçim denetimi: başlık, özet, bölüm sırası, atıf ↔ kaynakça, yer tutucu, sayfa sınırı
+# Biçim denetimi: başlık, özet, bölüm sırası, atıf ↔ kaynakça, yer tutucu; --son ile PDF, form ve ekler de. --pdf: yüklenecek dosya
 python3 scripts/tubitak/rapor_denetle.py                    # taslak
-python3 scripts/tubitak/rapor_denetle.py --son --pdf release/tubitak-2204a/REHBER_rapor.pdf   # yüklemeden önce
+python3 scripts/tubitak/rapor_denetle.py --son --ad "Ad Soyad" --ad "Okul Adı" --pdf release/tubitak-2204a/REHBER_rapor.pdf   # yüklemeden önce
 
 # Deney A araçları sırasıyla: deney_a_netlik.py, deney_a_sunucu.py, deney_a_hazirla.py, deney_a_cek.py, deney_a_calistir.py
 # (tam komutlar: DENEY_A_HIZLI_BASLANGIC.md)

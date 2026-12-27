@@ -1,6 +1,7 @@
 """Deney A yardımcı betikleri: hazırla, çek (gerçek köprü HTTP kodu + sahte kart), netlik, sunucu. Kareler SENTETİKTİR."""
 import contextlib
 import csv
+import errno
 import io
 import json
 import os
@@ -23,6 +24,7 @@ import deney_a_cek as cek  # noqa: E402
 import deney_a_hazirla as hazirla  # noqa: E402
 import deney_a_netlik as netlik  # noqa: E402
 import deney_a_ortak as o  # noqa: E402
+import deney_a_punto as punto  # noqa: E402
 import deney_a_sunucu as sunucu  # noqa: E402
 import usb_read_bridge as ub  # noqa: E402
 import usb_read_bridge_test as kart  # noqa: E402
@@ -145,8 +147,14 @@ class HazirlaTest(Klasorlu):
         b = hazirla.deger_bicimle
         self.assertEqual([b('doz', '0,125 MG'), b('doz', '125mg / 5 ml'), b('skt', '3-2028'), b('fiyat', '1245,90')],
                          ['0.125 mg', '125 mg/5 ml', '03/2028', '1245.90'])
+        # LibreOffice, Metin seçilmemiş hücrede sondaki sıfırı atar: 45.90 -> 45.9, 45.00 -> 45.
+        self.assertEqual([b('fiyat', '45,9'), b('fiyat', '45')], ['45.90', '45.00'])
+        # 05.03.2028 tarih hücresi olup ABD düzeninde kaydedilirse 03/05/2028 olur: gün ve ay sessizce yer değiştirmesin.
+        self.assertEqual([b('skt', '05.03.2028'), b('skt', '15/03/2028'), b('skt', '05/05/2028')],
+                         ['05.03.2028', '15.03.2028', '05.05.2028'])
         for tur, metin in (('doz', '500'), ('doz', '1.000 mg'), ('skt', '13/2028'), ('skt', '30.02.2028'), ('skt', '03/28'),
-                           ('fiyat', '45,9'), ('fiyat', '1.245,90'), ('fiyat', '45,90 TL')):
+                           ('skt', '03/05/2028'), ('skt', '05-03-2028'), ('skt', '03/15/2028'),
+                           ('fiyat', '1.245'), ('fiyat', '1.245,90'), ('fiyat', '45,90 TL'), ('fiyat', '12.05.2026')):
             with self.assertRaises(ValueError, msg=metin):
                 b(tur, metin)
 
@@ -220,7 +228,7 @@ class KorTest(Klasorlu):
         with yol.open(encoding='utf-8') as f:
             return list(csv.DictReader(f))
 
-    def doldur(self, karar=lambda k: str(int(k['okunan_deger'] in ('500 mg', '03/2028', '03.2028')))):
+    def doldur(self, karar=lambda k: str(int(k['okunan_deger'].strip('[]') in ('500 mg', '03/2028', '03.2028')))):
         satirlar = [{**k, 'dogru_mu': karar(k)} for k in self.oku(self.kopya)]
         self.kopya.write_text(o.csv_metni(list(satirlar[0]), satirlar), encoding='utf-8')
         return satirlar
@@ -231,11 +239,13 @@ class KorTest(Klasorlu):
         k = self.oku(self.kopya)
         self.assertEqual(list(k[0]), ['satir_id', 'deger_turu', 'altin_deger', 'okunan_deger', 'dogru_mu'])
         # Aynı soru bir kez sorulur: Yol 2 ve 3'ün eş satırları "bu ikisi model" diye tanınamaz. Okunmayan sorulmaz.
-        self.assertEqual(sorted((x['altin_deger'], x['okunan_deger']) for x in k),
+        self.assertEqual(sorted((x['altin_deger'][1:-1], x['okunan_deger'][1:-1]) for x in k),
                          [('03/2028', '03.2028'), ('03/2028', '03/2023'), ('03/2028', '03/2028'), ('500 mg', '500 mg'), ('500 mg', '800 mg')])
         self.assertNotEqual([x['okunan_deger'] for x in k], [x['okunan_deger'] for x in sorted(
             k, key=lambda x: (x['deger_turu'], x['altin_deger'], x['okunan_deger']))], 'sıra karışık olmalı')
         self.assertEqual({x['dogru_mu'] for x in k}, {''})
+        # Köşeli ayraç: Excel 03/2028'i tarihe, LibreOffice 45.90'ı 45.9'a çevirip bütün kopyayı birleştirilemez yapıyordu.
+        self.assertIn('[03/2028]', self.kopya.read_text(encoding='utf-8'))
         for p in (self.kopya, self.d / 'kor_anahtar.json'):
             for gizli in ('F001', 'gemma', '"yol', 'U01'):
                 self.assertNotIn(gizli, p.read_text(encoding='utf-8'))
@@ -248,6 +258,23 @@ class KorTest(Klasorlu):
         self.assertEqual(kod, 1)
         self.assertIn('2 satır eksik', cikti)
         self.assertFalse(self.kopya.exists())
+
+    def test_yalniz_yol_1_okunduysa(self):
+        self.yaz([k for k in self.oku(self.y.okumalar) if k['yol'] == '1'])
+        kod, cikti = self.kos(hazirla.main, 'kor-kopya')
+        self.assertEqual((kod, self.kopya.exists()), (1, False))
+        self.assertIn('--yollar 1', cikti, 'yarım kalan okuma sessizce "yalnız Yol 1" sayılmaz; yol söylenir')
+        kod, cikti = self.kos(hazirla.main, 'kor-kopya', '--yollar', '1')
+        self.assertEqual(kod, 0, cikti)
+        self.doldur()
+        kod, cikti = self.kos(hazirla.main, 'kor-birlestir', '--kim', 'Ö3', '--yollar', '1')
+        self.assertEqual(kod, 0, cikti)
+        self.assertEqual([k['dogru_mu'] for k in self.oku(self.y.okumalar)], ['1', '', '1', '1'])
+
+    def test_yollar_1_uc_yollu_tabloda_kabul_edilmez(self):
+        kod, cikti = self.kos(hazirla.main, 'kor-kopya', '--yollar', '1')
+        self.assertEqual((kod, self.kopya.exists()), (1, False))
+        self.assertIn('--yollar olmadan', cikti)
 
     def test_altin_degismisse_kopya_da_birlestirme_de_durur(self):
         altin = self.y.altin.read_text(encoding='utf-8')
@@ -289,7 +316,7 @@ class KorTest(Klasorlu):
     def test_bozuk_kopya_birlestirilmez(self):
         self.kos(hazirla.main, 'kor-kopya')
         tam, ham = self.doldur(), self.y.okumalar.read_bytes()
-        degisik = [{**tam[0], 'okunan_deger': '501 mg'}, *tam[1:]]
+        degisik = [{**tam[0], 'okunan_deger': '[501 mg]'}, *tam[1:]]
         for ad, satirlar, beklenen in (
                 ('eksik', tam[1:], 'eksik satır'), ('fazla', [*tam, {**tam[0], 'satir_id': 'K999'}], 'fazla satır'),
                 ('çift', [*tam, tam[0]], 'iki kez'), ('metin', degisik, 'metni değişmiş'),
@@ -419,6 +446,7 @@ class CekTest(Klasorlu):
         self.assertEqual(kod, 0, cikti)
         self.assertEqual((self.b.flash_mode, self.b.auto), ('off', False))
         self.assertNotIn(GIZLI, cikti + ''.join(self.sorular))
+        self.assertIn('doğru ürün mü (U01)', self.sorular[1], 'yanlış kutunun fotoğrafı sonradan ayırt edilemez')
         self.assertEqual([(self.y.foto / f'F00{i}.jpg').read_bytes() for i in (1, 2, 3)], self.okunan)
         f = self.foto()
         self.assertEqual([x['isik_lx'] for x in f], ['50', '45.5', '60'])
@@ -438,6 +466,29 @@ class CekTest(Klasorlu):
         kod, cikti = self.cek('50', 'e', '', '50', 'e', '')
         self.assertEqual(kod, 0)
         self.assertIn('3 fotoğraftan 1 tanesi hazır', cikti)
+
+    def test_netlik_onerdigi_komut_n_kartinin_yazisini_tasir(self):
+        # Örnek "03/2028" yazıyordu: kopyalayan ekip N kartında 0/5 görüp iyi ayarlı lensi çevirirdi.
+        kod, cikti = self.cek('', '', ek=('--netlik', '2'))
+        self.assertEqual(kod, 0, cikti)
+        satir = {s['punto']: s['altin_metin'] for s in punto.netlik_karti()}
+        self.assertIn(f'--metin "{satir[8]}" --metin "{satir[10]}" --kaydet', cikti)
+        self.assertIn('N kartı', cikti)
+        self.assertNotIn('03/2028', cikti)
+
+    def test_disk_dolarsa_ne_yapilacagi_soylenir(self):
+        asil = o.atomik_yaz
+
+        def dolu(yol, *a, **kw):
+            if Path(yol).name == 'fotolar.csv':
+                raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+            return asil(yol, *a, **kw)
+        with mock.patch.object(o, 'atomik_yaz', dolu):
+            kod, cikti = self.cek('50', 'e', '')
+        self.assertEqual(kod, 1)
+        self.assertIn('Yer açıp aynı komutu yeniden çalıştırın', cikti)
+        self.assertEqual(self.cek('50', 'e', '', '50', 'e', '', '50', 'e', '')[0], 0, 'yarım kalan kare yeniden istenir')
+        self.assertTrue(all(f['isik_lx'] for f in self.foto()))
 
     def test_bulanik_oneri_ve_kabul_edilmeyen(self):
         o.json_yaz(self.y.netlik, {'kenar_px': 2.0})

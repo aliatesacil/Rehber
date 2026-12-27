@@ -59,5 +59,6 @@ Bu belge iki şey içerir: (1) raporun Tablo 4'ü ile aynı **aylık iş-zaman �
 | 25 Ara | Tek kartlı saatin kartı ve kasası çizildi (yapay zekâ oturumunda) | Hesapta tek saat ≈39.000 TL, beşi birlikte ≈16.100 TL/saat | Üretilmedi; sunulacak tasarım hazır modüllü saat olarak kaldı |
 | 26 Ara | Raporu kılavuzla ve kaynakların kendisiyle yeniden karşılaştırdık (yapay zekâ oturumunda) | Birkaç cümle kaynağın söylediğinden farklıydı; cam kırılması uyarısı 16 kırılmanın yalnız 4'ünü bulmuştu | Cümleler düzeltildi; cam kırılması uyarısı "gelecek çalışma" oldu |
 | 26 Ara | Katılım ve veli formlarını kişisel veri kurallarıyla karşılaştırdık (yapay zekâ oturumunda) | Bilgilendirme ile izin aynı imzadaydı; veri sorumlusu, hukuki sebep ve hakların bir bölümü yoktu | İki bölüm ve iki ayrı imza yapıldı, imzalı formdan katılımcı kodu çıkarıldı; veri sorumlusunu ve hukuki sebebi okul yazacak. Form henüz kullanılmadı |
+| 27 Ara | Raporu ham sonuç dosyalarıyla yeniden karşılaştırdık (yapay zekâ oturumunda) | Kadraj koçunun 115 hatasından 51'i yanlış yöndü, rapor "neredeyse tamamı ipucu yok" diyordu; konfor sonucunun varsayımlara duyarlı olduğu yazılmamıştı (sert dokuda 37/45, sıkı kayışta 3/45) | Cümleler düzeltildi, iki sayı rapora ve sayı özetine eklendi |
 | ⟦tarih⟧ | ⟦Baskı ve montaj⟧ | ⟦…⟧ | ⟦…⟧ |
 | ⟦tarih⟧ | ⟦Deney A / B / C⟧ | ⟦…⟧ | ⟦…⟧ |

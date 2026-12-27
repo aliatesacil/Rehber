@@ -9,7 +9,7 @@
 | `release/` | 150 | Paketleme, release denetimi ve teslim zip'leri |
 | `common/` | 87 | Birden fazla alana hizmet eden çözücü/yardımcılar |
 | `firmware/` | 74 | ARM/ESP32/nRF derleme ve firmware denetimleri |
-| `tests/` | 92 | Test derleyip çalıştıran scriptler |
+| `tests/` | 100 | Test derleyip çalıştıran scriptler |
 | `android/` | 2 | Android kaynak/APK denetimleri |
 | `tubitak/` | 15 | TÜBİTAK 2204-A rapor şekilleri, DOCX/PDF üretimi, EK BELGELER PDF'i, biçim denetimi, Deney A yürütücüsü, deney analizi |
 | Kök | — | `env.sh`, `check.sh`, `script_paths.py` |

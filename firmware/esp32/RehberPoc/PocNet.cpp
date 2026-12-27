@@ -35,6 +35,8 @@ char liveUrgent_[4];
 char liveNext_[8];
 // Deney B trace (RehberPoc.ino "ttfa:"): millis() when the last request body was written / its reply head came.
 volatile uint32_t sentMs_ = 0, headMs_ = 0;
+uint32_t mark_ = 0;                  // agent::serverMark() of url_'s server
+volatile uint32_t sosIdServer_ = 0;
 
 // expectLink(): Wi-Fi was off while the watch rested and is coming back; the picture is taken meanwhile.
 volatile uint32_t joinSinceMs_ = 0, joinForMs_ = 0;
@@ -53,6 +55,7 @@ bool loadServer(const char* path) {
   const bool ok = agent::serverConfigured(s);
   if (ok) {
     snprintf(url_, sizeof url_, "%s%s", s.url, path);
+    mark_ = agent::serverMark(s.url);
     memcpy(token_, s.token, sizeof token_);
     memcpy(ca_, s.ca, sizeof ca_);
   }
@@ -147,6 +150,7 @@ class Session {
     sentMs_ = millis();
     const ReadResult head = readHead(cancelled);
     if (head == ReadResult::Ok) headMs_ = millis();
+    if (head == ReadResult::Ok && code_ == 200 && idOk()) sosIdServer_ = sosIds_ ? mark_ : agent::kNoSosIds;   // not a proxy's error page
     return head;
   }
 
@@ -271,8 +275,9 @@ class Session {
     const char* sp = strchr(line, ' ');
     if (strncmp(line, "HTTP/1.", 7) != 0 || !sp) return ReadResult::Http;
     code_ = atoi(sp + 1);
+    const uint32_t rest = millis() + kIdleMs;   // all the other lines together: one limit each has no end if they drip in
     for (;;) {
-      if (!readLine(line, sizeof line, millis() + kIdleMs, cancelled, stop))
+      if (!readLine(line, sizeof line, rest, cancelled, stop))
         return stop ? ReadResult::Cancelled : ReadResult::Network;
       if (!line[0]) return ReadResult::Ok;   // end of the head
       char* colon = strchr(line, ':');
@@ -289,6 +294,7 @@ class Session {
       else if (!strcasecmp(line, "X-Agent-Turn")) copyField(turn_, sizeof turn_, v);
       else if (!strcasecmp(line, "X-Agent-Intent")) asksHelp_ = !strcmp(v, rehber::poc::agent::kHelpIntent);
       else if (!strcasecmp(line, "X-Sos-Status")) copyField(sos_, sizeof sos_, v);
+      else if (!strcasecmp(line, "X-Sos-Id")) sosIds_ = v[0] == '1';
       else if (!strcasecmp(line, "X-Glass-Status")) copyField(glassStatus_, sizeof glassStatus_, v);
       else if (!strcasecmp(line, "X-Glass-Targets")) copyField(glassTargets_, sizeof glassTargets_, v);
       else if (!strcasecmp(line, "X-Live-Status")) copyField(liveStatus_, sizeof liveStatus_, v);
@@ -305,6 +311,7 @@ class Session {
   char turn_[kTurnLen + 2] = {};
   char sos_[24] = {};
   bool asksHelp_ = false;
+  bool sosIds_ = false;
   int code_ = 0;
   long size_ = -1;
 };
@@ -321,6 +328,7 @@ ReadResult postImage(const uint8_t* jpeg, size_t len, const char* turn, const Me
                               true, cancelled);
   if (r != ReadResult::Ok) return r;
   const long size = s.size();
+  if (s.code() == 401 || s.code() == 403) return ReadResult::Denied;
   if (s.code() != 200 || size <= 0 || size > long(kMaxAudio) || !s.mp3() || !s.idOk()) return ReadResult::Http;
   const ReadResult b = s.readBody(size_t(size), cancelled, mp3, mp3Len);
   if (b == ReadResult::Ok && actions) copyField(actions, kActionsCap, s.actions());   // over-long stays over-long
@@ -487,6 +495,7 @@ void expectLink(uint32_t forMs) {
   joinForMs_ = forMs;
 }
 
+uint32_t sosIdServer() { return sosIdServer_; }
 uint32_t lastSentMs() { return sentMs_; }
 uint32_t lastHeadMs() { return headMs_; }
 

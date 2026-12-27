@@ -158,6 +158,31 @@ def framing_totals(seeds):
     return used, tot
 
 
+def framing_errors(seeds):
+    """Kesik senaryolardaki hatalar: ipucu verilmeyenler ve söylenen yanlış yönler {(senaryo, yön): adet}."""
+    silent, wrong = 0, {}
+    for s in seeds:
+        d = load(f'framing-benchmark-seed{s}.json')
+        for k in ('left', 'right', 'up', 'down', 'farther') if d else ():
+            for hint, n in d['scenarios'][k]['predicted'].items():
+                if hint in ('ok', 'none'):
+                    silent += n
+                elif hint != k:
+                    wrong[k, hint] = wrong.get((k, hint), 0) + n
+    return silent, wrong
+
+
+def en_az_model_hatasi(okuma, guc=0.8, en_az=7):
+    """Deney A'da farkı `guc` olasılıkla gösterecek en küçük model hata oranı. Okumalar bağımsız, çift okuyucu yanlışsız
+    sayılır; kesin McNemar'da p < 0,025 için c = 0 iken en az 7 uyumsuz eş gerekir (DENEY_PROTOKOLLERI A.3)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(50):
+        p = (lo + hi) / 2
+        olasilik = 1 - sum(math.comb(okuma, i) * p ** i * (1 - p) ** (okuma - i) for i in range(en_az))
+        lo, hi = (p, hi) if olasilik < guc else (lo, p)
+    return hi
+
+
 KIND_TR = {'dosage': 'Doz', 'expiry': 'SKT', 'price': 'Fiyat'}
 
 
@@ -295,6 +320,10 @@ def fig_framing(tot, used, lines):
     for k, lab in order:
         t = tot[k]
         lines.append(f'- {lab.replace(chr(10), " ")}: {t["correct"]}/{t["n"]} = %{tr(100 * t["correct"] / t["n"])}')
+    silent, wrong = framing_errors(used)
+    names = {k: lab.replace('\n', ' ') for k, lab in order}
+    lines.append(f'- Kesik yazıdaki {silent + sum(wrong.values())} hata: {silent} ipucu yok, {sum(wrong.values())} yanlış yön ('
+                 + '; '.join(f'{names[k]} karesinde "{names[h]}" {n}' for (k, h), n in sorted(wrong.items())) + ')')
 
 
 def fig_comfort(lines):
@@ -322,6 +351,15 @@ def fig_comfort(lines):
     lines.append(f'- Bedenle eşleşmiş: {sum(p <= 4.3 for p in matched)}/{len(rows)} ≤ 4,3 kPa; en kötü {tr(max(matched), 2)} kPa; '
                  f'en iyi {tr(min(matched), 2)} kPa')
     lines.append(f'- Tek beden M: {sum(p <= 4.3 for p in single)}/{len(rows)} ≤ 4,3 kPa; en kötü {tr(max(single), 2)} kPa')
+    tight = [r['p_peak_tight_kPa'] for r in rows]
+    stiff = d['fragile_skin']
+    lines.append('- Tek beden başka seçilseydi eşik altında kalan: ' + ', '.join(
+        f'{s} {sum(r["all_sizes_peak_kPa"][s] <= 4.3 for r in rows)}' for s in d['size_matched']['sizes']) + f' (/{len(rows)})')
+    lines.append(f'- Duyarlılık, bedenle eşleşmiş: doku {tr(stiff["tissue_winkler_kPa_per_mm"], 0)} kPa/mm ve kayış 1,5 N → '
+                 f'{stiff["rahat_1_5N"]["within_peak_limit"]}/{len(rows)} (en kötü {tr(stiff["rahat_1_5N"]["worst_peak_kPa"], 2)} kPa); '
+                 f'aynı doku, kayış 1,0 N → {stiff["gevsek_1_0N"]["within_peak_limit"]}/{len(rows)} '
+                 f'(en kötü {tr(stiff["gevsek_1_0N"]["worst_peak_kPa"], 2)} kPa); doku 15 kPa/mm, sıkı kayış 3,0 N → '
+                 f'{sum(p <= 4.3 for p in tight)}/{len(rows)} (en kötü {tr(max(tight), 2)} kPa)')
     dz = d['designs']
     for key in ('v82_poc', 'v83_normal', 'v84_M'):
         if key in dz:
@@ -506,6 +544,10 @@ def main():
     fig_system()
     fig_dual_flow()
     fig_prototypes()
+    lines.append("\n## Deney A'nın gücü (hesap; ölçüm değil)\n")
+    for foto, okuma in ((270, 495), (180, 330), (120, 220)):
+        lines.append(f'- {foto} fotoğraf, en çok {okuma} okuma: fark %80 olasılıkla ancak modelin yanlış oranı en az '
+                     f'%{tr(100 * en_az_model_hatasi(okuma), 2)} ise gösterilir; 0 yanlışta üst sınır (3/n) %{tr(300 / okuma, 2)}')
     (OUT / 'SAYILAR.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('\n'.join(lines))
     print(f'\nŞekiller: {OUT}')

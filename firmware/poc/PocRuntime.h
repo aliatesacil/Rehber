@@ -534,6 +534,7 @@ enum class ReadResult : uint8_t {
   Unavailable = 13,   // agent: the server has no speech recogniser (HTTP 503)
   Thermal = 14,       // the camera rests: the band is warm, or has no case temperature and worked long (CameraRest)
   Battery = 15,       // SOS survival mode (battery <= survivalPct): camera and agent are off
+  Denied = 16,        // the server refused the device's token (HTTP 401 / 403); the phone is told Http
 };
 
 // Where a captured JPEG goes: the plain read, or the agent's camera turn (/v1/agent/look).
@@ -584,9 +585,12 @@ struct PocIo {
   virtual void sendSos(agent::SosKind kind) = 0;    // POST /v1/sos -> onSosResult with PocRuntime::sosRequest() of now
   virtual void followSos(agent::SosKind kind) { sendSos(kind); }   // the position that was missing from it (section 4.20)
   virtual void savePrefs(const PocPrefs& p) = 0;    // persist (NVS)
-  // One byte that outlives a reset, written before an SOS is sent: a weak cell can reset the processor just then, and
-  // the alarm must not be lost with it. 0 = none. The next boot hands it back as PocConfig::keptSos.
-  virtual void keepSos(uint8_t code) { (void)code; }
+  // A record that outlives a reset, written before an SOS is sent: a weak cell can reset the processor just then, and
+  // the alarm must not be lost with it. 0 = none. The next boot hands it back as PocConfig::keptSos. Low byte: the kind and
+  // the boots so far; above it the number of the event, so that the server knows it again after the reset.
+  virtual void keepSos(uint32_t record) { (void)record; }
+  // A random number for a new SOS (section 4.3 `id`); its low 24 bits are used. 0: the alarm goes without one.
+  virtual uint32_t newSosId() { return 0; }
   // The alarms, after every change (NVS): they outlive a reboot. The next boot hands them back as PocConfig::alarms.
   virtual void saveAlarms(const AlarmTable& t) { (void)t; }
   // Voice PoC: keep the mic listening for alarms between reads (-> onSoundAlert). The camera shares
@@ -653,7 +657,7 @@ struct PocConfig {
   bool cloudConsent = false;
   AlarmTable alarms{};            // stored alarms (section 4.17)
   agent::ReminderNote keptReminders;   // the reminders that were waiting at the last restart (beforeRestart)
-  uint8_t keptSos = 0;            // keepSos() byte of an SOS that a reset interrupted
+  uint32_t keptSos = 0;           // keepSos() record of an SOS that a reset interrupted
   system::WristSide wrist = system::WristSide::Left;
   bool soundWatch = false;        // stored "listen for alarms" (only acts with micPresent)
   uint16_t soundMask = agent::kSoundMaskDefault;   // stored: which recognised sounds are told
@@ -667,6 +671,8 @@ struct PocConfig {
   uint32_t sosRetryWindowMs = 120000;
   uint8_t sosMaxSends = 4;        // contract section 6: the first send and at most 3 more
   uint32_t sosSendTimeoutMs = 30000;
+  uint32_t sosLateMs = 1800000;   // after the quick tries: this long ...
+  uint32_t sosLateEveryMs = 60000;   // ... one try a minute
   uint32_t menuIdleMs = 30000;    // the agent menu closes itself after this long without a key
   uint32_t seekMs = 20000;
   uint32_t seekEveryMs = 400;
@@ -767,6 +773,7 @@ struct PocSensors {
   uint16_t cellMv = 0;
   bool wifiReady = false;          // configured and associated: the device can upload
   bool wifiJoining = false;        // module watch, resting or just awake (RestSleep.h): Wi-Fi is off to save the cell, not lost
+  bool sosIds = false;             // this server has said (X-Sos-Id) that it tells the tries of one alarm apart by their number
   bool phoneConnected = false;     // BLE link encrypted and notifications on
   bool gpsFix = false;
   bool locValid = false;           // position for the agent / SOS (GPS RMC); 1e-7 degrees
@@ -822,6 +829,9 @@ constexpr bool isGlassState(ReadState r) {
 constexpr bool isLiveState(ReadState r) {
   return r == ReadState::LiveWait || r == ReadState::LiveCapture || r == ReadState::LiveUpload ||
          r == ReadState::LivePlaying;
+}
+constexpr bool isSpeaking(ReadState r) {
+  return r == ReadState::Playing || r == ReadState::AgentPlaying || r == ReadState::GlassPlaying || r == ReadState::LivePlaying;
 }
 
 enum class SosState : uint8_t { Idle = 0, Countdown, Sending, WaitRetry,
@@ -905,7 +915,7 @@ class PocRuntime {
     for (const uint32_t left : cfg_.keptReminders.leftS)
       if (left && left <= uint32_t(agent::kRemindMaxMinutes) * 60u) remindDueMs_[remindCount_++] = nowMs + left * 1000u;
     cpuMhz_ = cfg_.cpuHighMhz;
-    beganMs_ = heldAtMs_ = lastBusyMs_ = quietFromMs_ = comfortMs_ = lastWorkMs_ = cameraUsedMs_ = nowMs;
+    beganMs_ = heldAtMs_ = lastBusyMs_ = quietFromMs_ = comfortMs_ = lastWorkMs_ = cameraUsedMs_ = soundCalmUntilMs_ = nowMs;
     io_.setVolume(prefs_.volume);
     if (cfg_.keptSos) resumeSos(cfg_.keptSos, nowMs);   // spoken first: its five seconds are already running
     io_.prompt(Prompt::Ready);
@@ -989,10 +999,12 @@ class PocRuntime {
     bothWas_ = both;
     const bool busy = read_ != ReadState::Idle || fall_.state() == health::FallState::PreAlarm ||
                       clock_.active() || s.audioBusy || sos_ == SosState::Countdown || alarmRinging();
-    lastAction_ = ux_.poll(keys_.read, keys_.stop, nowMs, busy, true);
+    lastAction_ = ux_.poll(keys_.read, keys_.stop, nowMs, busy, true, s.keyFresh && !s.keysDirect ? chord_.lateMs() : 0u);
     onAction(lastAction_, nowMs);
     armStep(armEvent, nowMs);
     calibStep(nowMs);
+    speechStep(nowMs);
+    dropPassed(nowMs);
 
     if (menuOpen_ && uint32_t(nowMs - menuLastMs_) >= cfg_.menuIdleMs) closeMenu(true);
     agentStep(nowMs);
@@ -1081,7 +1093,8 @@ class PocRuntime {
         if (list.items[i].kind == agent::ActionKind::Dir) pending_[pendCount_++] = list.items[i];
     }
     if (r != ReadResult::Ok) {
-      failRead(r, r == ReadResult::Config ? Prompt::ReadNoLink : Prompt::ReadFailed, nowMs);
+      const bool noLink = r == ReadResult::Config || (r == ReadResult::Network && !s_.wifiReady);
+      failRead(r, noLink ? Prompt::ReadNoLink : Prompt::ReadFailed, nowMs);
       return;
     }
     wait_.setStage(system::WaitStage::Speaking, nowMs);
@@ -1228,6 +1241,7 @@ class PocRuntime {
   void onSosResult(agent::SosResult r, uint32_t nowMs, uint8_t request) {
     using agent::SosResult;
     const bool delivered = r == SosResult::Sent || r == SosResult::Partial;
+    if (sos_ == SosState::Idle || sos_ == SosState::Countdown) return lateResult(r, delivered, nowMs, request);
     if (sos_ != SosState::Sending && !(sos_ == SosState::WaitRetry && delivered)) return;
     if (delivered ? uint8_t(sosReq_ - request) >= sosSends_ : request != sosReq_) return;
     switch (r) {
@@ -1248,6 +1262,7 @@ class PocRuntime {
 
   void onSosResult(agent::SosResult r, uint32_t nowMs) { onSosResult(r, nowMs, sosReq_); }   // the last request's
   uint8_t sosRequest() const { return sosReq_; }
+  uint32_t sosId() const { return sosId_; }
 
   // A sound the mic heard while the sound watch is on (the sketch runs SoundAlertDetector with the
   // speaker muting it). Smoke alarm, siren and horn are safety cues: felt and said even in quiet mode.
@@ -1467,7 +1482,7 @@ class PocRuntime {
 
   void linkCheckStep(uint32_t nowMs) {
     // An SOS that is not over goes first, also between its tries: a connection that is being made cannot be broken off.
-    const bool sos = sos_ != SosState::Idle;
+    const bool sos = sos_ != SosState::Idle || lateSending_;
     if (linkState_ == LinkState::AfterSos && !sos) beginLinkCheck(nowMs);
     if (linkState_ == LinkState::WaitWifi) {
       if (s_.wifiReady && sos) {
@@ -1656,6 +1671,7 @@ class PocRuntime {
   // ---- read-only state for the sketch's log and the tests ----
   ReadState readState() const { return read_; }
   SosState sosState() const { return sos_; }
+  bool sosLate() const { return lateOn_; }   // the quick tries are over; once a minute it still tries (sosState() is Idle)
   bool menuOpen() const { return menuOpen_; }
   uint8_t menuIndex() const { return menuIdx_; }
   uint8_t pendingActions() const { return uint8_t(pendCount_ - pendHead_); }
@@ -1736,7 +1752,9 @@ class PocRuntime {
   // For RestSleep.h: how long nothing has happened, whether it may rest at all, and when the next alarm is due.
   // A moving wrist puts the rest off, but does not end one: that starts Wi-Fi, which holds the loop, and the samples of a fall
   // that began as a stumble would be lost. (The hit is work: Wi-Fi is there before the question "Düştün mü?" ends.)
+  // A slow try of an SOS wakes Wi-Fi for as long as it takes, and the rest goes on after it.
   uint32_t quietMs(uint32_t nowMs) const {
+    if (lateSending_ || lateJoin_) return 0;
     const uint32_t q = uint32_t(nowMs - quietFromMs_);
     return rested_ && q < idleMs() ? idleMs() : q;
   }
@@ -1973,7 +1991,7 @@ class PocRuntime {
     }
     if (armListen_) dropArmListening(nowMs);
     else if (liveOn_) listenByArm(nowMs);
-    else if (read_ != ReadState::Idle || s_.audioBusy) stopAll(nowMs);
+    else if (read_ != ReadState::Idle || s_.audioBusy) stopAll(nowMs, false);
     else if (!arm_.raised()) listenByArm(nowMs);
     else {
       armShow_ = true;
@@ -2022,6 +2040,7 @@ class PocRuntime {
     const bool told = answer ? keyStopTold_ : stopAll(nowMs);
     keyStop_ = false;
     if (!calledOff) return;
+    calledOff_ = !answer;
     phoneAnswered_ = true;
     phoneSos_ = PhoneSos::Failed;
     phoneTold_ = false;
@@ -2033,8 +2052,8 @@ class PocRuntime {
     else if (answer) playTacton(haptics::TactonId::Stopped, nowMs);   // stopAll() has just played it otherwise
   }
 
-  // True: "Acil yardım iptal edildi." was said.
-  bool stopAll(uint32_t nowMs) {
+  // True: "Acil yardım iptal edildi." was said. `dropLate`: also an SOS in its slow phase; not by the arm's gesture.
+  bool stopAll(uint32_t nowMs, bool dropLate = true) {
     bool told = false;
     io_.stopAudio();   // silence first, so the prompts below are not cut by it
     const bool live = liveOn_;   // running, or paused for a question
@@ -2045,7 +2064,13 @@ class PocRuntime {
       io_.prompt(Prompt::FallCancelled);
     }
     // The cancel window. A sent alarm is not undone, also not by dropping a second wish ("sos" accepted, its answer still spoken).
-    if (sos_ == SosState::Countdown || (sos_ == SosState::Idle && sosQueued())) {
+    const bool late = lateOn_ && dropLate;
+    if (late) {
+      endLate();
+      if (sosLocate_) io_.stopLocate();
+      sosLocate_ = false;   // no position after it either
+    }
+    if (late || sos_ == SosState::Countdown || (sos_ == SosState::Idle && sosQueued())) {
       sos_ = SosState::Idle;
       told = true;
       io_.prompt(Prompt::SosCancelled);
@@ -2209,6 +2234,7 @@ class PocRuntime {
       if (read_ == ReadState::LightCheck) {
         read_ = ReadState::Idle;
         io_.cancelRead();
+        tellFailed(Prompt::ReadFailed, nowMs);
       } else {
         io_.cancelRead();
         failRead(ReadResult::Camera, Prompt::ReadFailed, nowMs);
@@ -2272,13 +2298,37 @@ class PocRuntime {
     wait_.cancel(nowMs);
     read_ = ReadState::Idle;
     target_ = UploadTarget::Read;
-    playTacton(haptics::TactonId::ReadFailed, nowMs);
-    if (!prefs_.quietMode) {
-      io_.earcon(system::earconFor(system::WaitCue::Timeout, profile_.earconMinHz, profile_.earconMaxHz));
-      io_.prompt(p);
-    }
-    event(protocol::BleEvent::CameraResult, uint8_t(r));
+    // What stood in the way, where pressing again alone does not help: no server, a refused token, a server with a fault.
+    tellFailed(p, nowMs, p != Prompt::ReadFailed ? Prompt::None : r == ReadResult::Network ? Prompt::LinkUnreachable
+                         : r == ReadResult::Denied ? Prompt::LinkToken : r == ReadResult::Http ? Prompt::LinkServerError : Prompt::None);
+    event(protocol::BleEvent::CameraResult, uint8_t(r == ReadResult::Denied ? ReadResult::Http : r));
     io_.drumTo(prefs_.mapDrumTiltDeg(cfg_.parkAngleDeg));
+  }
+
+  void tellFailed(Prompt p, uint32_t nowMs, Prompt why = Prompt::None) {
+    playTacton(haptics::TactonId::ReadFailed, nowMs);
+    if (prefs_.quietMode) return;
+    io_.earcon(system::earconFor(system::WaitCue::Timeout, profile_.earconMinHz, profile_.earconMaxHz));
+    if (why != Prompt::None) io_.prompt(why);
+    io_.prompt(p);
+  }
+
+  // onPlaybackDone() can get lost: the sound queue was full, or the sound part did not start at power-on. Without it the
+  // state, and READ with it, would wait for ever.
+  void speechStep(uint32_t nowMs) {
+    if (!isSpeaking(read_) || s_.audioBusy || !speechLost_) {
+      speechLost_ = isSpeaking(read_) && !s_.audioBusy;
+      speechLostMs_ = nowMs;
+    } else if (uint32_t(nowMs - speechLostMs_) >= kSpeechLostMs) {
+      onPlaybackDone(nowMs);
+    }
+  }
+
+  // A deadline that has passed is dropped: to a comparison with millis() it lies ahead again 24.9 days later.
+  void dropPassed(uint32_t nowMs) {
+    if (setupOpen_ && int32_t(setupUntilMs_ - nowMs) <= 0) setupOpen_ = false;
+    if (glassOffer_ && !glassOfferOpen(nowMs)) glassOffer_ = false;
+    if (int32_t(nowMs - soundCalmUntilMs_) >= 0) soundCalmUntilMs_ = nowMs;
   }
 
   void endCamera() {
@@ -2467,6 +2517,7 @@ class PocRuntime {
     sos_ = SosState::Countdown;
     sosKind_ = agent::SosKind::Voice;
     sosResumes_ = 0;
+    endLate();   // the new call takes the old one's place: cancelled, nothing goes on behind it
     sosUntilMs_ = nowMs + cfg_.sosCountdownMs;
     sosTickMs_ = nowMs;
     io_.prompt(Prompt::SosCountdown);
@@ -2572,10 +2623,10 @@ class PocRuntime {
   void locateStep(uint32_t nowMs) {
     if (sosLocate_ && sos_ == SosState::Idle) {   // the alert went out without a position: once more with it
       const bool found = s_.locValid, late = uint32_t(nowMs - sosSentAtMs_) >= cfg_.sosLocateMaxMs;
-      if (late || (found && canSendSos())) {
+      if (late || (found && (lateOn_ ? !lateSending_ : canSendSos()))) {
         sosLocate_ = false;
         io_.stopLocate();
-        if (found && !late) {
+        if (found && !late && !lateOn_) {   // in the slow phase the next try takes it along
           ++sosReq_;
           io_.followSos(sosKind_);   // the result finds SosState::Idle: no words, no retry
         }
@@ -2606,7 +2657,7 @@ class PocRuntime {
   // a reminder (a program that does not start would lose it). The server says the same in words before it sends the action.
   void startUpdate(uint32_t nowMs) {
     if (read_ != ReadState::Idle) return;
-    const bool may = dock_.isDocked() && sos_ == SosState::Idle && fall_.state() == health::FallState::Idle &&
+    const bool may = dock_.isDocked() && sos_ == SosState::Idle && !lateOn_ && fall_.state() == health::FallState::Idle &&
                      !alarmPending() && !remindCount_ && online() && cfg_.provisioned && minutesToAlarm() > kUpdateMaxMs / 60000u;
     if (!may || !io_.startUpdate()) {
       playTacton(haptics::TactonId::ReadFailed, nowMs);
@@ -2809,7 +2860,7 @@ class PocRuntime {
         if (int32_t(nowMs - liveNextAt_) < 0 && !mustEnd()) return;
         // Never over the direction code, a tacton, a sentence, a moving drum, a fall question or a countdown.
         if (liveDir_ || clock_.active() || player_.busy() || s_.audioBusy || s_.drumMoving ||
-            fall_.state() == health::FallState::PreAlarm || sos_ == SosState::Countdown)
+            fall_.state() == health::FallState::PreAlarm || sos_ == SosState::Countdown || lateSending_)
           return;
         if (survival_ || cameraResting()) {   // said when it began (Cooling / CameraResting / SurvivalOn): the loop ends
           liveOff(nowMs, true);
@@ -3339,12 +3390,15 @@ class PocRuntime {
   // ---------------- SOS without a phone ----------------
   // Chord and confirmed fall come here at once; the agent's "sos" after its countdown.
   void dispatchSos(agent::SosKind kind, uint32_t nowMs, uint8_t resumes = 0) {
+    if (!resumes) sosId_ = io_.newSosId() & 0xFFFFFFu;   // a new event; one that a reset interrupted keeps its number
     keepSos(uint8_t(resumes << 4 | (uint8_t(kind) + 1)));   // first of all: everything below draws current
     cancelCalibration(false, nowMs);
     abortForSos(nowMs);
     sosKind_ = kind;
     sosDeadlineMs_ = nowMs + cfg_.sosRetryWindowMs;
     sosLocate_ = cfg_.gpsPresent && !s_.locValid && io_.startLocate();   // never waited for
+    endLate();
+    lateSending_ = false;   // its answer is not this alarm's
     sosSentAtMs_ = nowMs;
     sosSpokeRetry_ = sosUntold_ = false;
     sosSends_ = 0;
@@ -3379,7 +3433,7 @@ class PocRuntime {
     sosOnLink_ = s_.phoneConnected && io_.bleAccepted();
     phoneSos_ = sosOnLink_ ? PhoneSos::Waiting : PhoneSos::None;
     phoneSosAtMs_ = nowMs;
-    phoneTold_ = failTold_ = phoneAnswered_ = sosTaken_ = helpOpen_ = false;
+    phoneTold_ = failTold_ = phoneAnswered_ = sosTaken_ = helpOpen_ = calledOff_ = false;
     sosStarted_ = true;
   }
   // SOS_SENT / SOS_FAILED: only for an alarm that still runs or began in the last five minutes, and only on the encrypted link.
@@ -3387,7 +3441,7 @@ class PocRuntime {
   // has it; a success after that takes the word back. The result has no number. An alarm whose event never left on the link
   // has none; with an earlier one still open, a success may be that one's and says nothing about this one.
   bool phoneSosResult(bool sent, uint32_t nowMs) {
-    const bool runs = sos_ != SosState::Idle && sos_ != SosState::Countdown;
+    const bool runs = (sos_ != SosState::Idle && sos_ != SosState::Countdown) || lateOn_;
     if (!s_.phoneConnected) return false;
     const bool mixed = prevDue_;
     prevDue_ = false;
@@ -3423,31 +3477,92 @@ class PocRuntime {
     sosSpokeRetry_ = true;
     io_.prompt(Prompt::SosRetrying);
   }
-  // Nothing more goes to the server. `why`: what is said when the phone does not have it either.
+  // The quick tries are over. `why`: what is said when the phone does not have it either.
   void endSos(Prompt why, uint32_t nowMs) {
     sosWhy_ = why;
     sos_ = phoneSos_ == PhoneSos::Waiting ? SosState::Phone : SosState::Idle;
-    if (sos_ == SosState::Phone || toldByPhone(nowMs) || failTold_) return;
+    if (sos_ == SosState::Phone) return;
+    // Not reached, and no word from the phone that its message went out or was called off there: the slow phase. Not to a server
+    // that never said it knows the number: it would send each try whose answer is lost to the contacts as a new alarm.
+    if (why == Prompt::SosFailed && cfg_.provisioned && s_.sosIds && !calledOff_ && !phoneSmsSent()) {
+      lateOn_ = true;
+      lateUntilMs_ = nowMs + cfg_.sosLateMs;
+      lateAtMs_ = nowMs + cfg_.sosLateEveryMs;
+    }
+    if (toldByPhone(nowMs) || failTold_) return;
     failTold_ = true;
     playTacton(haptics::TactonId::ReadFailed, nowMs);
     io_.prompt(why);
   }
+  bool phoneSmsSent() const { return phoneAnswered_ && phoneSos_ == PhoneSos::Delivered; }
+
+  // ---- the slow phase: once a minute, for half an hour, without a word ----
+  // sos_ is Idle in it, so reads and everything else go on. How it ends is told: delivered, refused, over, or dropped with STOP.
+  void endLate() { lateOn_ = lateJoin_ = false; }
+  void failLate(Prompt why, uint32_t nowMs) {
+    endLate();
+    if (phoneSos_ == PhoneSos::Delivered) return;   // "telefona gönderildi" was the word
+    playTacton(haptics::TactonId::ReadFailed, nowMs);
+    io_.prompt(why);
+  }
+  void lateStep(uint32_t nowMs) {
+    if (lateSending_) {
+      // The network task does one thing at a time: what was asked for meanwhile waits, and so does its time limit.
+      previewAskedMs_ = captureAskedMs_ = liveAskedMs_ = nowMs;
+      wait_.extend(uint32_t(nowMs - lateHeldMs_));
+      lateHeldMs_ = nowMs;
+      if (uint32_t(nowMs - lateSentMs_) >= cfg_.sosSendTimeoutMs) lateSending_ = false;
+    }
+    if (!lateOn_) return;
+    if (phoneSmsSent()) return endLate();
+    if (lateSending_) return;
+    if (int32_t(nowMs - lateUntilMs_) >= 0) return failLate(Prompt::SosFailed, nowMs);
+    if (int32_t(nowMs - lateAtMs_) < 0 || linkState_ != LinkState::Idle || !s_.sosIds) return;   // set up for another server meanwhile
+    // Not into the work of the camera or the network, which it would break off; right after it.
+    if (read_ != ReadState::Idle && read_ != ReadState::LiveWait && !isSpeaking(read_)) return;
+    lateJoin_ = !canSendSos() && s_.wifiJoining;   // resting: Wi-Fi comes for this try
+    if (lateJoin_) return;
+    lateAtMs_ = nowMs + cfg_.sosLateEveryMs;
+    if (!canSendSos()) return;
+    lateSending_ = true;
+    lateSentMs_ = lateHeldMs_ = nowMs;
+    ++sosSends_;
+    ++sosReq_;
+    io_.sendSos(sosKind_);
+  }
+  // "Delivered" also counts when STOP has just dropped the call or a new one is being counted down: the contacts have it,
+  // and the wearer must know.
+  void lateResult(agent::SosResult r, bool delivered, uint32_t nowMs, uint8_t request) {
+    if (request == sosReq_) lateSending_ = false;
+    if (sosTaken_ || (delivered ? uint8_t(sosReq_ - request) >= sosSends_ : !lateOn_ || request != sosReq_)) return;
+    if (delivered) {
+      endLate();
+      sosTaken_ = true;
+      playTacton(haptics::TactonId::SosSent, nowMs);
+      io_.prompt(Prompt::SosSentServer);
+    } else if (r == agent::SosResult::NotConfigured) {
+      failLate(Prompt::SosNotConfigured, nowMs);
+    } else if (r == agent::SosResult::RateLimited) {
+      failLate(Prompt::SosRateLimited, nowMs);
+    }
+  }
 
   void keepSos(uint8_t code) {
     sosKept_ = code;
-    io_.keepSos(code);
+    io_.keepSos(code ? sosId_ << 8 | code : 0u);
   }
 
   // The last run ended before its SOS was settled. The countdown is said again instead of sending at once: the reset may
   // have been hours ago (switched off), and STOP must still end it. The boot is counted, so a cell that resets on every
   // send stops after kSosResumes tries and says so.
-  void resumeSos(uint8_t code, uint32_t nowMs) {
-    const uint8_t kind = uint8_t((code & 15) - 1), resumes = uint8_t((code >> 4) + 1);
+  void resumeSos(uint32_t record, uint32_t nowMs) {
+    const uint8_t code = uint8_t(record), kind = uint8_t((code & 15) - 1), resumes = uint8_t((code >> 4) + 1);
     if (kind > uint8_t(agent::SosKind::Voice) || resumes > kSosResumes) {
       keepSos(0);
       if (kind <= uint8_t(agent::SosKind::Voice)) io_.prompt(Prompt::SosFailed);
       return;
     }
+    sosId_ = record >> 8;
     keepSos(uint8_t(resumes << 4 | (kind + 1)));
     startSosCountdown(nowMs);
     prevDue_ = true;   // the phone may have had the event before the reset
@@ -3552,8 +3667,9 @@ class PocRuntime {
       default:
         break;
     }
-    if (sosKept_ && sos_ == SosState::Idle) keepSos(0);   // delivered, refused, cancelled or given up
-    if (sos_ == SosState::Idle && uint32_t(nowMs - phoneSosAtMs_) > kPhoneSosResultMs) sosStarted_ = false;
+    lateStep(nowMs);
+    if (sosKept_ && sos_ == SosState::Idle && !lateOn_) keepSos(0);   // delivered, refused, cancelled or given up
+    if (sos_ == SosState::Idle && !lateOn_ && uint32_t(nowMs - phoneSosAtMs_) > kPhoneSosResultMs) sosStarted_ = false;
     if (uint32_t(nowMs - phoneSosAtMs_) > kPhoneStaleMs) sosOnLink_ = false;
     if (uint32_t(nowMs - prevMs_) > kPhoneStaleMs) prevDue_ = false;
   }
@@ -3853,7 +3969,8 @@ class PocRuntime {
   void power(uint32_t nowMs) {
     // Loads that sag the cell and leave it recovering for a while: camera, upload, speaker, servo, network.
     const bool heavy = (read_ != ReadState::Idle && read_ != ReadState::LiveWait) || camera_ || s_.drumMoving ||
-                       s_.audioBusy || s_.netBusy || sos_ == SosState::Sending || linkState_ == LinkState::WaitPing;
+                       s_.audioBusy || s_.netBusy || sos_ == SosState::Sending || lateSending_ ||
+                       linkState_ == LinkState::WaitPing;
     if (heavy) {
       lastLoadMs_ = nowMs;
       loadSeen_ = true;
@@ -3927,13 +4044,13 @@ class PocRuntime {
   }
   bool restartHeld(uint32_t nowMs) const {
     const bool phoneDue = sosStarted_ && !sosTaken_ && !phoneAnswered_ && phoneSos_ == PhoneSos::Delivered && s_.phoneConnected;
-    return working() || keys_.read || keys_.stop || (helpOpen_ && uint32_t(nowMs - helpAskedMs_) < agent::kHelpAnswerMs) ||
+    return working() || lateSending_ || keys_.read || keys_.stop || (helpOpen_ && uint32_t(nowMs - helpAskedMs_) < agent::kHelpAnswerMs) ||
            (phoneDue && uint32_t(nowMs - phoneSosAtMs_) <= kPhoneSosResultMs);
   }
 
   // CPU clock the sketch should run at. Fast for any key, wrist motion or job, and while the sound watch
   // classifies (it needs 240 MHz); slow when nothing happened for cpuIdleMs, at once when the band is off the
-  // wrist or hot and idle, and always in the survival mode (the SOS upload is slower there, but works).
+  // wrist or hot and idle, and in the survival mode except while an SOS is on its way.
   void cpuStep(uint32_t nowMs) {
     const sensors::Vec3f b = att_.gyroBiasDps();
     const float gx = s_.gxDps - b.x, gy = s_.gyDps - b.y, gz = s_.gzDps - b.z;
@@ -3955,8 +4072,9 @@ class PocRuntime {
     if (cameraWanted() && read_ != ReadState::Idle) cameraUsedMs_ = nowMs;
     cameraHeld_ = uint32_t(nowMs - cameraUsedMs_) < cfg_.cameraHoldMs;
     setupSeen_ = setupWindowOpen(nowMs);
-    if (survival_) {
-      cpuMhz_ = cfg_.cpuLowMhz;
+    if (survival_ || lateSending_) {   // fast while there is an alarm to send: a TLS handshake must not keep the processor busy for
+      // seconds, and the clock is not switched at each quick try. Between two slow ones, a minute apart, it is slow again.
+      cpuMhz_ = sos_ != SosState::Idle || lateSending_ ? cfg_.cpuHighMhz : cfg_.cpuLowMhz;
       return;
     }
     if (cfg_.chipGuard) {   // a moving wrist keeps Wi-Fi, not the fast clock
@@ -4154,6 +4272,11 @@ class PocRuntime {
   static constexpr uint8_t kSosResumes = 3;
   agent::SosKind sosKind_ = agent::SosKind::Manual;
   uint8_t sosKept_ = 0, sosResumes_ = 0;
+  uint32_t sosId_ = 0;                          // 24 bits; 0 = none
+  bool lateOn_ = false, lateSending_ = false;   // the slow phase; a try of it is on its way
+  bool lateJoin_ = false;                       // it waits for Wi-Fi, which the rest had switched off
+  bool calledOff_ = false;                      // the wearer called this alarm's message off in the app
+  uint32_t lateUntilMs_ = 0, lateAtMs_ = 0, lateSentMs_ = 0, lateHeldMs_ = 0;
   bool sosSpokeRetry_ = false, sosUntold_ = false;
   uint8_t sosSends_ = 0;
   enum class PhoneSos : uint8_t { None = 0, Waiting, Delivered, Failed };   // Failed: the phone said SOS_FAILED
@@ -4187,6 +4310,9 @@ class PocRuntime {
   bool usb_ = false, low_ = false, phoneWas_ = false, tofFault_ = false;
   bool haveRxSeq_ = false, obstacleUrgent_ = false, stale_ = false;
   haptics::TactonId routeCue_ = haptics::TactonId::None;   // the last direction the phone asked for
+  static constexpr uint32_t kSpeechLostMs = 2000;
+  bool speechLost_ = false;                                // an answer is "spoken", but nothing sounds (speechStep)
+  uint32_t speechLostMs_ = 0;
   uint8_t lastRxSeq_ = 0, txSeq_ = 0, lowCount_ = 0;
   uint16_t magMg_ = 1000, obstacleDrive_ = 0;
   uint32_t lastStepMs_ = 0, lastImuMs_ = 0, previewAskedMs_ = 0, captureAskedMs_ = 0;

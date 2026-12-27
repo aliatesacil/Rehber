@@ -20,6 +20,7 @@ constexpr const char* kSetupBootKey = "sboot";  // takeSetupBoot / setSetupBoot,
 constexpr const char* kAlarmKey = "alm";         // the alarm clock's table, outside the groups
 constexpr const char* kRemindKey = "rem";        // the reminders over a restart on purpose, outside the groups
 constexpr const char* kSosKey = "sos";           // an SOS in progress (keepSos), outside the groups
+constexpr const char* kSosIdKey = "sid";         // the server that knows an SOS by its number (sosIdServer), outside the groups
 constexpr const char* kHapticCalKey = "hcal";   // PocHaptic calibration (loadHapticCal), outside the groups
 constexpr const char* kSoundMaskKey = "snd";     // sound recognition mask (soundMask), outside the groups
 constexpr const char* kHapticThresholdKey = "hthr";   // vibration calibration (hapticThreshold), outside the groups
@@ -32,6 +33,7 @@ bool havePrefs_ = false;
 uint16_t soundMask_ = agent::kSoundMaskDefault;
 uint16_t savedSoundMask_ = agent::kSoundMaskDefault;   // in NVS (an absent key reads as the default)
 bool fast_ = false;
+uint32_t sosIdServer_ = 0;                              // as in NVS
 bool savedFast_ = false;                                // in NVS (an absent key reads as careful)
 
 template <size_t N>
@@ -194,6 +196,7 @@ uint8_t begin() {
     soundMask_ = uint16_t(savedSoundMask_ & agent::kSoundMaskAll);
     savedFast_ = p.getUChar(kSpeedKey, 0) == 1;
     fast_ = savedFast_;
+    sosIdServer_ = p.getUInt(kSosIdKey, 0);
     p.end();
   }
   unlock();
@@ -234,6 +237,7 @@ static bool writeAll(Preferences& p) {
 static void forgetSaved() {
   savedSoundMask_ = agent::kSoundMaskDefault;
   savedFast_ = false;
+  sosIdServer_ = 0;
   havePrefs_ = false;
 }
 
@@ -312,20 +316,33 @@ bool setSetupBoot() {
   return ok;
 }
 
-uint8_t keptSos() {
+uint32_t keptSos() {
   Preferences p;
   if (!p.begin(kNs, true)) return 0;   // namespace never written
-  const uint8_t v = p.getUChar(kSosKey, 0);
+  uint32_t v = p.getUInt(kSosKey, 0);
+  if (!v) v = p.getUChar(kSosKey, 0);   // from a program before 27 Dec 2026: one byte, without the event's number
   p.end();
   return v;
 }
 
-bool keepSos(uint8_t code) {
+bool keepSos(uint32_t record) {
   Preferences p;
   if (!p.begin(kNs, false)) return false;
-  const bool ok = code ? p.putUChar(kSosKey, code) == 1 : (!p.isKey(kSosKey) || p.remove(kSosKey));
+  const bool ok = record ? p.putUInt(kSosKey, record) == 4 || (p.remove(kSosKey) && p.putUInt(kSosKey, record) == 4)   // over the byte
+                         : (!p.isKey(kSosKey) || p.remove(kSosKey));
   p.end();
   return ok;
+}
+
+uint32_t sosIdServer() { return sosIdServer_; }
+
+void keepSosIdServer(uint32_t mark) {
+  if (mark == sosIdServer_) return;
+  sosIdServer_ = mark;   // also when the flash refuses: it is not asked again in every step
+  Preferences p;
+  if (!p.begin(kNs, false)) return;
+  p.putUInt(kSosIdKey, mark);
+  p.end();
 }
 
 void loadAlarms(rehber::poc::AlarmTable& out) {

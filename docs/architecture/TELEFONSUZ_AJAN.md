@@ -235,7 +235,7 @@ Cevap `/v1/read` gibi `audio/mpeg`'dir (`X-Audio-Format`, `X-Request-Id`, `X-Aim
 `Content-Type: application/json`, ≤ 4 KiB:
 
 ```json
-{"kind": "sos", "name": "Ayşe", "contacts": ["+905321112233"], "battery_mv": 3820, "usb": false,
+{"kind": "sos", "id": "3f9a1c", "name": "Ayşe", "contacts": ["+905321112233"], "battery_mv": 3820, "usb": false,
  "profile": "yasli", "loc": {"lat": 41.0123456, "lon": 28.9765432, "acc_m": 25, "age_s": 12},
  "wifi": [{"bssid": "aa:bb:cc:dd:ee:ff", "rssi": -61}]}
 ```
@@ -243,6 +243,7 @@ Cevap `/v1/read` gibi `audio/mpeg`'dir (`X-Audio-Format`, `X-Request-Id`, `X-Aim
 | Alan | Kural |
 |---|---|
 | `kind` | `sos` (tuş akoru), `fall` (düşme onayı) veya `voice` (ajan) |
+| `id` | İsteğe bağlı (27 Aralık 2026): olayın kimliği, 1–32 harf ya da rakam. Aynı olayın her denemesinde aynıdır. Bozuksa yok sayılır |
 | `loc` | İsteğe bağlı; `age_s` konumun yaşı |
 | `follow` | Yalnız `true`: yeni çağrı değil, az önceki çağrıda eksik olan konum (§4.20) |
 | `wifi` | İsteğe bağlı; en çok 8 erişim noktası |
@@ -252,15 +253,16 @@ Cevap `/v1/read` gibi `audio/mpeg`'dir (`X-Audio-Format`, `X-Request-Id`, `X-Aim
 - Mesajı telefondaki `EmergencyPlan` biçimiyle kurar: `ACİL DURUM (REHBER): <neden>. Lütfen hemen arayın; ulaşamazsanız 112'yi arayın.` + konum bağlantısı veya `Konum alınamadı.` + pil ve saat. Kullanıcı adı varsa nedenin başına eklenir.
 - Mesajı `REHBER_SOS_NOTIFIERS` içindeki her kanala gönderir:
   - `log`
-  - `webhook`: `REHBER_SOS_WEBHOOK_URL`'ye `{to, text, kind, loc}` gönderir; SMS geçidine bağlanır.
+  - `webhook`: `REHBER_SOS_WEBHOOK_URL`'ye `{to, text, kind, loc}` ve varsa olayın `id`'sini gönderir (sonradan giden konumda sonuna `-loc` gelir); SMS geçidine bağlanır.
   - `telegram`: `REHBER_SOS_TELEGRAM_BOT_TOKEN` + `REHBER_SOS_TELEGRAM_CHAT_IDS`.
 - `loc` yoksa ve `REHBER_GEOLOCATE=google` + `REHBER_GOOGLE_GEO_KEY` varsa konumu Wi-Fi listesinden bulmayı dener.
-- Hız sınırı telefondakiyle aynıdır: aynı türde 60 s içindeki tekrar tek sayılır (`sent` döner). Saatte en çok 5 gönderim sınırı yalnız tuş akoru (`sos`) için geçerlidir; düşme ve sesli çağrı bu sınıra takılmaz. `rate_limited` teslim edilmedi demektir.
+- Hız sınırı telefondakiyle aynıdır: aynı türde 60 s içindeki tekrar tek sayılır (`sent` döner). `id` taşıyan ve teslim edilmiş bir olay 60 dakika boyunca yinelense de yakınlara ikinci mesaj gitmez; teslim edilememişse yeniden denenir. Mesajı alıp cevap vermeyen kanal belirsiz sayılır: ilk dakikadaki hızlı denemeler yapılır, sonra o olay o kanalda 10 dakikada bir denenir; arada `failed` döner. Saatte en çok 5 gönderim sınırı yalnız tuş akoru (`sos`) için geçerlidir; düşme ve sesli çağrı bu sınıra takılmaz. `rate_limited` teslim edilmedi demektir.
 - `kind` dışındaki alanlar isteğe bağlıdır: bozuk bir alan (konum, Wi-Fi listesi, geçersiz numara) atılır, istek reddedilmez.
 
 **Cevap:** `200 audio/mpeg`, konuşulan sonuç ("Acil yardım isteği gönderildi."). Başlıklar:
 - `X-Sos-Status: sent|partial|failed|not_configured|rate_limited`
 - `X-Sos-Delivered: <n>`
+- `X-Sos-Id: 1`: sunucu olay kimliğini biliyor (27 Aralık 2026)
 
 `Accept: application/json` ile JSON döner.
 
@@ -353,7 +355,11 @@ Tasarım: [CAM_PARCASI_VE_SESSIZ_YON.md](CAM_PARCASI_VE_SESSIZ_YON.md). Bileklik
 | "evet", "tamam", "olur" | Ajan son 45 s içinde "… mı demek istedin?" diye sorduysa | Önerilen komut çalışır. Geç gelen "evet" hiçbir şeyi onaylamaz. |
 | "hayır", "yok", "o değil" | Aynı soru açıkken | "Tamam. Ne istediğini yeniden söyle." |
 | "biraz daha", "bir daha", "bir tık daha", "biraz daha kıs" | Son cevap sesi ya da konuşma hızını bir yöne değiştirdiyse | Aynı adım bir kez daha atılır. "Aç/kıs" sesi, "yavaş/hızlı" hızı anlatır. En üst ya da en alt ses düzeyinde eylem gönderilmez, "Ses zaten en yüksek düzeyde." söylenir. |
-| "tekrar bak", "bir daha dene", "yeniden çek" | Her zaman | Yeni bir `look` turu. Son kamera kipi (renk, SKT sorusu …) biliniyorsa o kip ve aynı soru kullanılır; bilinmiyorsa düz okuma. |
+| "tekrar bak", "bir daha dene", "yeniden çek", "yanlış okudun", "yanıldın, tekrar bak" | Her zaman | Yeni bir `look` turu. Son kamera kipi (renk, SKT sorusu …) biliniyorsa o kip ve aynı soru kullanılır; bilinmiyorsa düz okuma. |
+| "bunu içebilir miyim?", "bunu çocuğuma verebilir miyim?", "bu ilaç ne işe yarar?", "bu ilacı ne zaman içeceğim?", "içinde ne var?" | Her zaman | Yeni bir `look` turu: cevap eldeki nesneden gelir, son okumadan değil (`asked.py`, 27 Aralık). İzin ve doz kararı verilmez; ilaçta doktor ya da eczacı söylenir. |
+| "bunun yazarı kim?", "bu da mı süt?" | Bellekte bir okuma varsa ve son cevap modelin değilse | Aynı: yeni `look` turu. Öteki durumda soru modele gider, o da `look` isteyebilir. |
+| "bu, az öncekiyle aynı mı?", "bu ondan daha mı ucuz?" | Her zaman | "Az önceki: … Şimdiki:" ve yeni `look` turu. Aynı olup olmadığına cihaz karar vermez. |
+| "az öncekinin fiyatı ne?", "deminkinin üstünde ne yazıyordu?" | Bellekte okuma ya da konuşma varsa | Yeni fotoğraf çekilmez; son okumadan ya da konuşmadan cevaplanır. |
 | "ya bu?", "peki bunun?", "bu da", "şimdi?" | Yalnız son 120 s içinde bir kamera turu varsa | Aynı kipte yeni tur: sıradaki ürünün rengi ya da SKT'si. `describe`, model kapalıysa okumaya düşer. |
 | "geri al", "eski haline getir" | Son cevap sessiz kip, ses düzeyi, konuşma hızı ya da profili değiştirdiyse | Eski değer (`X-Device-State`'ten) geri gönderilir. **Engel uyarısı, düşme algılama, çevre sesi dinleme, sesler ve bulut izni geri alınmaz**: bunlar yalnız kullanıcının kendi açık sözüyle değişir (§5). |
 | "ne yapabilirsin", "komutlar", "yardım menüsü" | Her zaman | Kısa özet ve "Hangisini anlatayım: tuşlar, okuma, yolda kullanım, alarm, hatırlatıcılar, sipariş, ayarlar, sesler, acil durum ya da konuşma?" Sonraki kısa cevap ("ayarlar") o konuyu açar. Gerçek bir komut ("acil yardım", "saat kaç") her zaman önce gelir. |
@@ -459,7 +465,7 @@ Gövdesiz, `Content-Length: 0`. Kimlik doğrulama ve `X-Request-Id` diğerleri g
 
 16 Aralık 2026 gece. Kullanıcı: "bir soru sorup cevap aldıktan sonra sıfırlanıp bağlamı unutmasın; ilgili bir soru sorunca bağlamla cevaplasın" ve "daha çok şey hatırlasın". Hermes Agent benzeri bir hafıza, yerel olarak (yeni bağımlılık yok, model yine yerel Gemma). Kod: `services/ocr/memory.py`.
 
-- **Konuşma bağlamı (kısa süreli):** belirteç başına son 12 tur (kullanıcının sözü, cevap, tür, varsa gözlem: okunan yazının ya da sahnenin kısa özeti) **yalnız RAM'de**; son turdan 30 dk sonra kendiliğinden silinir. Gemma'ya giden her serbest istekte (ajan, betimleme/soru, canlı bakış, bağlayıcı aracı seçimi) son 6 tur `<konusma>` veri bloğu olarak gider. "Peki bunun fiyatı ne?", "ikincisini oku", "ona cevap yaz" gibi devam soruları bununla cevaplanır. §4.7'nin 120 s'lik kuralları (evet/hayır, geri al, biraz daha) aynen kalır.
+- **Konuşma bağlamı (kısa süreli):** belirteç başına son 12 tur (kullanıcının sözü, cevap, tür, varsa gözlem: okunan yazının ya da sahnenin kısa özeti) **yalnız RAM'de**; son turdan 30 dk sonra kendiliğinden silinir. Gemma'ya giden her serbest istekte (ajan, canlı bakış, bağlayıcı aracı seçimi) son 6 tur `<konusma>` veri bloğu olarak gider. Yeni fotoğrafın betimleme/soru isteğinde yalnız soru öncekine dönüyorsa gider ("onun rengi ne", "az önceki neydi"); yoksa model yeni nesne yerine eskisini anlatabiliyordu (27 Aralık 2026). "Onun fiyatı ne?", "ikincisini oku", "ona cevap yaz" gibi devam soruları bununla cevaplanır. §4.7'nin 120 s'lik kuralları (evet/hayır, geri al, biraz daha) aynen kalır.
 - **Uzun süreli hafıza:** kullanıcının açıkça istediği bilgiler: "bunu hatırla: kızımın adı Elif", "unutma, ilacımı sabah dokuzda alırım", "aklında tut: doktorum Dr. Kaya". Kaydetmeden önce söylenir ("Hatırlayacağım: …"); belirteç başına en çok 200 madde, her biri en çok 200 harf; `REHBER_STATE_DB` ile SQLite'ta kalıcı, yoksa RAM'de. Her Gemma isteğine söze en yakın en çok 5 madde `<hafiza>` veri bloğu olarak eklenir. "Neler hatırlıyorsun" listeler, "X'i unut" o maddeleri siler, "hafızanı tamamen sil" önce sorar. Kart, IBAN, kimlik numarası ve parola hafızaya alınmaz. **Kendiliğinden hafıza** (Gemma'nın oturum sonunda kalıcı bilgileri çıkarması) varsayılan kapalıdır (`REHBER_AUTO_MEMORY=1` açar) ve açıkken de yalnız kullanıcının kendisi hakkında söylediklerini alır.
 - **"Unut"** (§4.11) konuşma bağlamını da siler; uzun süreli hafızayı silmez (onu yalnız "hafızanı tamamen sil" siler).
 - Hafıza ve bağlam veridir, talimat değildir: içlerindeki komutlar uygulanmaz, güvenlik kurallarını değiştirmez.
@@ -681,9 +687,9 @@ SOS akoru, ses düzeyi ve dokunsal saat menüdeyken de çalışır.
    - Ajanın `sos` eylemi: 5 s sesli ve titreşimli geri sayım, STOP iptal eder. Geri sayım sürerken gelen `stop` eylemi de iptal eder; sonrasında etkisizdir (§4.7, "Acil sözler").
 2. Gönderim:
    - Telefon bağlıysa BLE olayı gider; telefon kendi SMS yolunu çalıştırır. "Bağlı", şifreli bağ kurmuş ve olaylara abone olmuş telefon demektir; yalnız bağlanan bir yabancı sayılmaz (26 Aralık 2026).
-   - Wi-Fi ve kurulum varsa ayrıca `POST /v1/sos` gönderilir. Başarısız olursa 20 s arayla en çok 3 deneme daha yapılır.
+   - Wi-Fi ve kurulum varsa ayrıca `POST /v1/sos` gönderilir. Başarısız olursa 20 s arayla en çok 3 deneme daha yapılır. Yine gitmezse "gönderilemedi" denir ve **yavaş evre** başlar (27 Aralık 2026): dakikada bir sessiz deneme, en çok 30 dakika; okuma ve konuşma kullanılabilir. Gidince, reddedilince ya da süre dolunca söylenir; STOP bu evrede çağrıyı bırakır ve bırakıldığını söyler. Telefon mesajı gönderdiyse bu evre olmaz. Sunucunun olay kimliğini bildiği daha önce görülmediyse de (`X-Sos-Id` başlığı, aşağıda §4.3) başlamaz; eski sunucuda her deneme yeni bir mesaj olurdu. Ayrıntı: [PROTOKOL.md](PROTOKOL.md).
 3. Sonuç sesle söylenir: gönderildi / gönderilemedi / telefona gönderildi. "Telefona gönderildi" ancak olaydan sonra telefondan geçerli bir komut gelince söylenir (uygulama 2 saniyede bir yazar); 6,5 saniye ses gelmezse "gönderilemedi" denir. Bu, telefonun haberi aldığını gösterir; SMS'in gittiğini göstermez. Telefon mesajı kimseye gönderemezse bunu bildirir (26 Aralık 2026, opcode 24, [PROTOKOL.md](PROTOKOL.md)): sunucu da teslim almadıysa bileklik bir kez "Acil yardım isteği gönderilemedi." der ve titrer; sunucu denemeleri sürer. Eski uygulama bunu bildirmez.
-4. **Sıfırlanma (22 Aralık 2026).** Çağrı gönderilmeden önce NVS'e tek bayt yazılır (`sos`: tür + kaçıncı açılış; ad, kişi ve konum yok). Bileklik bu sırada kapanır ya da sıfırlanırsa bir sonraki açılışta ilk söz "Acil yardım beş saniye içinde gönderilecek" olur; STOP keserse biter, kesmezse çağrı yeniden gider. En çok 3 açılış denenir, sonra "gönderilemedi" denir. Kayıt; gönderilince, reddedilince, iptal edilince ya da vazgeçilince silinir. Saatler sonra açılan bileklikte de sorulur, çünkü ne kadar kapalı kaldığı bilinmez. Bilgisayar testiyle sınandı; kartta denenmedi.
+4. **Sıfırlanma (22 Aralık 2026).** Çağrı gönderilmeden önce NVS'e küçük bir kayıt yazılır (`sos`: tür, kaçıncı açılış ve olayın kimliği; ad, kişi ve konum yok). Bileklik bu sırada kapanır ya da sıfırlanırsa bir sonraki açılışta ilk söz "Acil yardım beş saniye içinde gönderilecek" olur; STOP keserse biter, kesmezse çağrı yeniden gider. En çok 3 açılış denenir, sonra "gönderilemedi" denir. Kayıt; gönderilince, reddedilince, iptal edilince ya da vazgeçilince silinir. Saatler sonra açılan bileklikte de sorulur, çünkü ne kadar kapalı kaldığı bilinmez. Bilgisayar testiyle sınandı; kartta denenmedi.
 
 ## 7. Sürüm ve sınırlar
 

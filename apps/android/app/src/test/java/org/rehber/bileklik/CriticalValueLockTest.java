@@ -334,6 +334,22 @@ public class CriticalValueLockTest {
     assertTrue(CriticalValueLock.ofTwoReadings("Çıkış kapısı", "", TODAY).unconfirmed.isEmpty());
   }
 
+  @Test
+  public void onePhotoReadTwiceDoesNotConfirmANumberItsEdgeCuts() {
+    // "250 mg" with the 2 outside the photo: both readings of the same photo see "50 mg".
+    String box = "PARASET\n50 mg tablet\nSKT: 08/2027";
+    Decision d = CriticalValueLock.ofTwoReadings(box, box, Arrays.asList("50", "PARASET"), TODAY);
+    assertTrue(d.unconfirmed.contains(Field.DOSAGE));
+    assertFalse(d.text, d.text.contains("50 mg"));
+    assertTrue(d.text, d.text.contains("08/2027"));
+    assertTrue(d.unsurePlace);
+    d = CriticalValueLock.ofTwoReadings(box, box, Arrays.asList("PARASET"), TODAY);
+    assertEquals("50 mg", d.analysis.dosage);
+    assertFalse(d.unsurePlace);
+    // Not confirmed for another reason: the edge has no part in it.
+    assertFalse(CriticalValueLock.ofTwoReadings(BOX, BOX_MISREAD, Arrays.asList("PAROL"), TODAY).unsurePlace);
+  }
+
   private static final String MORE = "Etikette başka uyarılar da var; tamamı için 'hepsini oku' de.";
   private static final String WARNED =
       "X 10 mg\nGünde 2 kez 1 tablet\nİshal olursa kesiniz\nGüneşe çıkmayınız";

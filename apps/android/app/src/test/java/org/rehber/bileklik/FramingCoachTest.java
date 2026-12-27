@@ -295,6 +295,47 @@ public class FramingCoachTest {
     assertTrue(FramingCoach.edgeWords(centered(), W, H).isEmpty());
   }
 
+  @Test
+  public void aNumberHalfADigitFromTheEdgeMayBeCut() {
+    // Half a digit is often read as nothing: "48,75" leaves "8,75" and a gap.
+    assertEquals(
+        Arrays.asList("8,75"), FramingCoach.edgeWords(Arrays.asList(w(30, 300, 200, 80, 90, "8,75"), w(30, 500, 200, 80, 90, "TUZ")), W, H));
+    assertTrue(FramingCoach.edgeWords(Arrays.asList(w(60, 300, 200, 80, 90, "48,75")), W, H).isEmpty());
+  }
+
+  @Test
+  public void aPriceWhoseNameStartsOutsideTheFrameIsNotThePrice() {
+    // "Kilogram fiyatı 297,50 TL" cut to "yatı 297,50 TL": the price of a kilo.
+    assertEquals(
+        Arrays.asList("yatı", "297,50"),
+        FramingCoach.edgeWords(Arrays.asList(w(0, 300, 60, 30, 90, "yatı"), w(75, 302, 100, 30, 90, "297,50"), w(190, 300, 40, 30, 90, "TL")), W, H));
+    // One letter left of the name: "ESKİ FİYA(T) 749,90 TL".
+    assertTrue(
+        FramingCoach.edgeWords(Arrays.asList(w(0, 300, 20, 30, 90, "T"), w(75, 302, 100, 30, 90, "749,90"), w(190, 300, 40, 30, 90, "TL")), W, H)
+            .contains("749,90"));
+    assertEquals(
+        Arrays.asList("YNİR"),
+        FramingCoach.edgeWords(Arrays.asList(w(0, 300, 60, 30, 90, "YNİR"), w(75, 300, 60, 30, 90, "500"), w(150, 300, 20, 30, 90, "g"),
+            w(200, 400, 100, 30, 90, "48,75"), w(310, 400, 40, 30, 90, "TL")), W, H));
+  }
+
+  @Test
+  public void anAmountFarFromTheWordTotalIsNotTheTotal() {
+    // Read as columns: "EKMEK SÜT TOPLAM 12,50 38,90 392,60" gave "Toplam 12,50 TL".
+    for (int tilt : new int[] {0, -50}) { // 4 degrees: the amounts stand 50 px higher
+      List<FramingCoach.Word> receipt = new ArrayList<>();
+      String[] names = {"EKMEK", "SÜT", "TOPLAM"}, amounts = {"*12,50", "*38,90", "*392,60"};
+      for (int i = 0; i < 3; i++) receipt.add(w(100, 100 + 150 * i, 160, 40, 90, names[i]));
+      for (int i = 0; i < 3; i++) receipt.add(w(750, 100 + 150 * i + tilt, 120, 40, 90, amounts[i]));
+      assertEquals(Arrays.asList("*12,50", "*38,90"), FramingCoach.notTheTotal(receipt));
+    }
+    assertTrue(FramingCoach.notTheTotal(Arrays.asList(w(100, 100, 100, 40, 90, "Fiyat"), w(100, 500, 120, 40, 90, "48,75"))).isEmpty());
+    assertTrue(FramingCoach.notTheTotal(Arrays.asList(w(100, 100, 100, 40, 90, "Toplam:"), w(100, 200, 200, 60, 90, "392,60"))).isEmpty());
+    CriticalValueLock.Decision d =
+        CriticalValueLock.ofTwoReadings("EKMEK\nTOPLAM\n*12,50\n*392,60", "EKMEK\nTOPLAM\n*12,50\n*392,60", Arrays.asList("*12,50"), java.time.LocalDate.of(2026, 12, 27));
+    assertTrue(d.unconfirmed.contains(SmartTextAnalyzer.Field.PRICE));
+  }
+
   private static final class Page implements FramingCoach.Gray {
     final int w, h;
     final int[] px;

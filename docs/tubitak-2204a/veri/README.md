@@ -30,7 +30,8 @@ Analiz: [scripts/tubitak/deney_analiz.py](../../../scripts/tubitak/deney_analiz.
 7. **Düzeltme:** Yanlış girilen değer düzeltilir; eski değer, neden ve düzelten kişi `not` sütununa yazılır (`düzeltildi: eski=…; neden=…; Ö3`).
 8. **Atılan ölçüm:** Ölçüm bozulursa (ör. FSR kablosu koptu) CSV'ye girmez, ama nedeniyle birlikte kâğıt forma ve proje günlüğüne yazılır. Raporda "N ölçüm şu nedenle atıldı" diye verilir. Sonuca bakarak ölçüm atılmaz.
 9. **Hesap sütunu yok.** Oran, ortalama, kPa gibi türetilmiş değerleri betik hesaplar; elle yazılmaz.
-10. **Excel uyarısı:** `03/2028` gibi değerleri Excel tarihe çevirebilir. Dosyayı açarken bütün sütunları "Metin" olarak içe aktarın ya da düz metin düzenleyicide doldurun.
+10. **Excel ve LibreOffice uyarısı:** Program `03/2028`'i tarihe, `05.03.2028`'i `03/05/2028`'e çevirebilir. Dosyayı açarken bütün sütunları "Metin" seçin ve tek bir ayırıcı işaretleyin (virgül ile noktalı virgül birlikte seçilirse hücreler bölünür). `deney_a_okumalar.csv`, `deney_a_altin.csv` ve `fotolar.csv` tablo programında **kaydedilmez**: bunları betikler yazar, bakmak için kopyasını açın.
+    - Okuma tablosu kaydedildiyse: yedeğini alın, asılda yalnız başlık satırını bırakın, `deney_a_calistir.py` komutunu yineleyin. Satırlar ham yanıtlardan yeniden yazılır; kör kopya yeniden alınır.
 11. **Ham çıktılar:** Fotoğraflar ve sunucunun JSON yanıtları git'e konmaz (`release/` altında, git dışı) ve ikinci bir diske yedeklenir. CSV yalnız onların özetidir.
 
 ## Katılımcı kodu kuralı (Deney D, E ve görüşmeler)
@@ -122,6 +123,19 @@ Uzun biçim: her tekrar bir satır.
 | `model_degeri` | Karşılaştırılacak CAD/hesap değeri (varsa) | aynı birim |
 | `alet` | Kullanılan alet | ör. `terazi_0.1g`, `kumpas`, `usb_olcer`, `ir_termometre`, `telefon_ses` |
 | `ortam_C` | Ortam sıcaklığı | °C |
+
+Biçim örneği (`…` yerine ölçülen değer gelir; bunlar ölçüm değildir):
+
+```
+kutle_cihaz,tam_cihaz,1,…,g,,120,terazi_0.1g,,2026-12-27,Ö1,
+boyut_x,tam_cihaz,1,…,mm,,81.6,kumpas,,2026-12-27,Ö1,
+akim_bosta,usb_pil_dolu,1,…,mA,,,usb_olcer,,2026-12-27,Ö1,kamera kartı ve algılayıcılar; ses ve tambur beslenmiyor
+sicaklik_alt_yuz,t30,1,…,C,,,ir_termometre,…,2026-12-27,Ö1,
+gecikme_ilk_geri_bildirim,K1_300lx,1,…,s,,,video,,2026-12-27,Ö1,
+gecikme_cevap,K1_300lx,1,…,s,,,video,,2026-12-27,Ö1,
+```
+
+Aynı ölçüm iki aletle yapıldıysa (ör. `video` ve `seri_gunluk_ttfa`) analiz iki aleti ayrı satırda verir, birbirine katmaz.
 
 ### `deney_c_kalibrasyon.csv`
 

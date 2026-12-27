@@ -74,7 +74,7 @@ def latency_rows(lines, kosul, tarih, kim, ortam_c=''):
         if t.get('tgt') != 'read':
             skip('okuma değil')
             continue
-        note = (f'ttfa n={t.get("n")} dim={t.get("dim")} cpu={t.get("cpu")} mv={t.get("mv")} mv_min={t.get("mv_min")}; '
+        note = (f'ttfa n={t.get("n")} press={t.get("press")} dim={t.get("dim")} cpu={t.get("cpu")} mv={t.get("mv")} mv_min={t.get("mv_min")}; '
                 f'press sıçrama önlemeden sonra (+20-35 ms)')
         for kind, field in (('gecikme_ilk_geri_bildirim', 'ack'), ('gecikme_cevap', 'voice')):
             value = t.get(field)
@@ -86,6 +86,22 @@ def latency_rows(lines, kosul, tarih, kim, ortam_c=''):
                          'deger': f'{value / 1000:.3f}', 'birim': 's', 'alet': 'seri_gunluk_ttfa',
                          'ortam_C': ortam_c, 'tarih': tarih, 'kim': kim, 'not': note})
     return rows, skipped
+
+
+def eklenecek(rows, var):
+    """(yeni satırlar, zaten yazılmış olan sayısı): aynı günlük ikinci kez verilirse tekrarlar çoğalmaz, numara sürer."""
+    kimlik = ('olcum_turu', 'kosul', 'deger', 'not')
+    yazili = {tuple(r[k] for k in kimlik) for r in var}
+    yeni = [r for r in rows if tuple(r[k] for k in kimlik) not in yazili]
+    son = {}
+    for r in var:
+        k = (r['olcum_turu'], r['kosul'])
+        son[k] = max(son.get(k, 0), int(r['tekrar_no'] or 0))
+    for r in yeni:
+        k = (r['olcum_turu'], r['kosul'])
+        son[k] = son.get(k, 0) + 1
+        r['tekrar_no'] = son[k]
+    return yeni, len(rows) - len(yeni)
 
 
 def power_curve(lines):
@@ -143,13 +159,21 @@ def main(argv=None):
         columns = next(csv.reader(f))
     out.parent.mkdir(parents=True, exist_ok=True)
     new = not out.exists()
+    var = []
+    if not new:
+        with out.open(encoding='utf-8', newline='') as f:
+            var = list(csv.DictReader(f))
+        if var and not set(columns) <= set(var[0]):
+            p.error(f'{out} sütunları beklenen gibi değil (tabloda kaydedilmiş olabilir); başka bir --out verin')
+    rows, eski = eklenecek(rows, var)
     with out.open('a', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=columns)
         if new:
             w.writeheader()
         for row in rows:
             w.writerow({k: row.get(k, '') for k in columns})
-    print(f'{len(rows)} satır -> {out}; sayılmayan: {skipped or "yok"}')
+    print(f'{len(rows)} satır -> {out}; sayılmayan: {skipped or "yok"}'
+          + (f'; {eski} satır zaten vardı, yeniden yazılmadı' if eski else ''))
     off = off_wrist_seconds(lines)
     if off:
         print(f'UYARI: {off} s boyunca cihaz takılı sayılmamış. O sırada işlemci boşta 80 MHz\'e iner ve acil olmayan titreşim '

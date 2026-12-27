@@ -8,7 +8,8 @@ forgets the standing instructions (TELEFONSUZ_AJAN.md §4.11). With REHBER_STATE
 it at start.
 
 What is stored, and only this: per wristband key (a hash, never the token) the reminder due times,
-minutes, the user's own reminder words, the times SOS alerts were delivered, and at most 5 standing
+minutes, the user's own reminder words, the times SOS alerts were delivered (and, for the wristband's repeats, the
+random number of each and which channel did not answer: never who it is), and at most 5 standing
 instructions (the user's own words, each at most 160 characters, kept only after they said "evet") and
 at most 200 memory items (§4.13: the user's own "bunu hatırla: …" words, each at most 200 characters; never
 card, IBAN, ID numbers or passwords). Read text, audio, images, locations, contacts and the conversation are
@@ -20,6 +21,7 @@ wall-clock (epoch seconds) on disk and monotonic in RAM; conversion happens here
 
 The desk bridge keeps its memory items in a file of its own through the same class (memory.open_store).
 """
+import json
 import os
 import sqlite3
 import threading
@@ -33,6 +35,8 @@ _SCHEMA = (
     'CREATE TABLE IF NOT EXISTS sos_sends (key TEXT NOT NULL, t REAL NOT NULL)',
     'CREATE TABLE IF NOT EXISTS sos_last (key TEXT NOT NULL, kind TEXT NOT NULL, t REAL NOT NULL, '
     'delivered INTEGER NOT NULL, PRIMARY KEY (key, kind))',
+    'CREATE TABLE IF NOT EXISTS sos_events (key TEXT NOT NULL, event TEXT NOT NULL, kind TEXT NOT NULL, t REAL NOT NULL, '
+    'seen REAL NOT NULL, delivered INTEGER NOT NULL, place INTEGER NOT NULL, open TEXT NOT NULL, PRIMARY KEY (key, event))',
     'CREATE TABLE IF NOT EXISTS instructions (key TEXT NOT NULL, pos INTEGER NOT NULL, text TEXT NOT NULL, '
     'PRIMARY KEY (key, pos))',
     'CREATE TABLE IF NOT EXISTS memories (id INTEGER PRIMARY KEY, key TEXT NOT NULL, text TEXT NOT NULL, '
@@ -80,13 +84,14 @@ class StateStore:
         self._db.execute('DELETE FROM reminders WHERE due < ?', (cutoff,))
         self._db.execute('DELETE FROM sos_sends WHERE t < ?', (cutoff,))
         self._db.execute('DELETE FROM sos_last WHERE t < ?', (cutoff,))
+        self._db.execute('DELETE FROM sos_events WHERE seen < ?', (cutoff,))
 
     # --- reminders -------------------------------------------------------------------------
     def save_reminders(self, key, items):
         """Replace `key`'s reminders: items are (due_mono, minutes, label, timer, at_iso_or_None)."""
         rows = [(key, self.to_wall(due), int(minutes), label or '', 1 if timer else 0, at)
                 for due, minutes, label, timer, at in items]
-        with self._lock:
+        with self._lock, self._db:   # a write that fails is rolled back; left open, it would refuse every later one
             self._db.execute('BEGIN')
             self._db.execute('DELETE FROM reminders WHERE key = ?', (key,))
             self._db.executemany('INSERT INTO reminders VALUES (?, ?, ?, ?, ?, ?)', rows)
@@ -107,7 +112,7 @@ class StateStore:
     # --- alarm labels (§4.17) -----------------------------------------------------------------
     def save_alarm_labels(self, key, labels):
         """Replace `key`'s {alarm number: words}; the alarms themselves are kept by the wristband."""
-        with self._lock:
+        with self._lock, self._db:
             self._db.execute('BEGIN')
             self._db.execute('DELETE FROM alarm_labels WHERE key = ?', (key,))
             self._db.executemany('INSERT INTO alarm_labels VALUES (?, ?, ?)', [(key, int(s), str(t)) for s, t in labels.items()])
@@ -124,7 +129,7 @@ class StateStore:
     # --- SOS gate ---------------------------------------------------------------------------
     def record_sos(self, key, kind, mono, delivered):
         wall = self.to_wall(mono)
-        with self._lock:
+        with self._lock, self._db:
             self._db.execute('BEGIN')
             self._db.execute('INSERT INTO sos_sends VALUES (?, ?)', (key, wall))
             self._db.execute('INSERT OR REPLACE INTO sos_last VALUES (?, ?, ?, ?)', (key, kind, wall, int(delivered)))
@@ -132,21 +137,45 @@ class StateStore:
             self._db.execute('COMMIT')
 
     def load_sos(self):
-        """({key: [mono]}, {(key, kind): (mono, delivered)})."""
-        cutoff = self._wall() - KEEP_S
+        """({key: [mono]}, {(key, kind): (mono, delivered)}). Nothing from the future: after a restart with the wall clock
+        behind (no battery, no network yet) such a row would answer a new alert with "sent a moment ago"."""
+        span = self._wall() - KEEP_S, self._wall() + 1
         with self._lock:
-            sends = self._db.execute('SELECT key, t FROM sos_sends WHERE t >= ? ORDER BY t', (cutoff,)).fetchall()
-            last = self._db.execute('SELECT key, kind, t, delivered FROM sos_last WHERE t >= ?', (cutoff,)).fetchall()
+            sends = self._db.execute('SELECT key, t FROM sos_sends WHERE t BETWEEN ? AND ? ORDER BY t', span).fetchall()
+            last = self._db.execute('SELECT key, kind, t, delivered FROM sos_last WHERE t BETWEEN ? AND ?', span).fetchall()
         out_sends = {}
         for key, t in sends:
             out_sends.setdefault(key, []).append(self.to_mono(t))
         return out_sends, {(key, kind): (self.to_mono(t), delivered) for key, kind, t, delivered in last}
 
+    def save_sos_events(self, key, items):
+        """Replace `key`'s numbered alerts: items are (event, kind, mono, seen_mono, delivered, place, {channel: mono})."""
+        rows = [(key, event, kind, self.to_wall(t), self.to_wall(seen), int(delivered), int(place),
+                 json.dumps({name: self.to_wall(at) for name, at in unsure.items()}))
+                for event, kind, t, seen, delivered, place, unsure in items]
+        with self._lock, self._db:
+            self._db.execute('BEGIN')
+            self._db.execute('DELETE FROM sos_events WHERE key = ?', (key,))
+            self._db.executemany('INSERT INTO sos_events VALUES (?, ?, ?, ?, ?, ?, ?, ?)', rows)
+            self._prune()
+            self._db.execute('COMMIT')
+
+    def load_sos_events(self):
+        """{key: [item, ...]} as given to save_sos_events."""
+        with self._lock:
+            rows = self._db.execute('SELECT key, event, kind, t, seen, delivered, place, open FROM sos_events '
+                                    'WHERE seen BETWEEN ? AND ? ORDER BY seen', (self._wall() - KEEP_S, self._wall() + 1)).fetchall()
+        out = {}
+        for key, event, kind, t, seen, delivered, place, unsure in rows:
+            out.setdefault(key, []).append((event, kind, self.to_mono(t), self.to_mono(seen), delivered, place,
+                                            {name: self.to_mono(at) for name, at in json.loads(unsure).items()}))
+        return out
+
     # --- standing instructions (§4.11) ----------------------------------------------------------
     def save_instructions(self, key, texts):
         """Replace `key`'s standing instructions (an empty list deletes them). Never pruned by age."""
         rows = [(key, pos, str(text)) for pos, text in enumerate(texts)]
-        with self._lock:
+        with self._lock, self._db:
             self._db.execute('BEGIN')
             self._db.execute('DELETE FROM instructions WHERE key = ?', (key,))
             self._db.executemany('INSERT INTO instructions VALUES (?, ?, ?)', rows)
@@ -169,7 +198,7 @@ class StateStore:
                                     (key, str(text), float(at))).lastrowid
 
     def delete_memories(self, key, ids):
-        with self._lock:
+        with self._lock, self._db:
             self._db.execute('BEGIN')
             self._db.executemany('DELETE FROM memories WHERE key = ? AND id = ?', [(key, int(i)) for i in ids])
             self._db.execute('COMMIT')

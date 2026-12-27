@@ -14,7 +14,6 @@ Kullanım:
   .tools/report-python/bin/python scripts/tubitak/ek_belgeler.py
 Çıktı: release/tubitak-2204a/REHBER_ekler.pdf
 """
-import csv
 import json
 import re
 import shutil
@@ -25,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ekip_beyani  # noqa: E402
 import rapor_docx  # noqa: E402
 
 DOCS = ROOT / 'docs/tubitak-2204a'
@@ -78,7 +78,7 @@ def separator(n, title, note=''):
 def ek3():
     out = [separator(3, 'Hesaplamalı deneylerin tohum bazında ham sonuçları',
                      'Görüntüler sentetiktir; OCR gerçek açık kaynak motorla çalıştırılmıştır; görsel dil modelinin hataları '
-                     'benzetilmiştir. Tohum 1, 3, 4, 5 geliştirmede kullanılmış; raporlanan sonuçlar 6–8 ve 12–13 '
+                     'benzetilmiştir. Tohum 1–5 geliştirmede kullanılmış; raporlanan sonuçlar 6–8 ve 12–13 '
                      'tohumlarından, yeniden üretim 21 ve 22 tohumlarındandır. Asıl ölçümden sonra eklenen iki kural '
                      'kendi görülmemiş tohumlarında ölçülmüş ve en sonda ayrı verilmiştir: ikinci OCR okuması 43, 45, '
                      '47, 48, 49 ve 50; "yaklaş" kuralı 44. Kod bu tohumlar arasında değişmiştir.')]
@@ -144,8 +144,7 @@ def ek4():
     veri = DOCS / 'veri'
     found = False
     for f in sorted(veri.glob('deney_[abc]*.csv')) if veri.exists() else []:
-        with f.open(encoding='utf-8') as fh:
-            rows = [r for r in csv.reader(fh) if r and not r[0].startswith('#')]
+        rows = ekip_beyani.tablo_oku(f)
         if len(rows) < 2:
             continue
         found = True

@@ -1573,7 +1573,7 @@ public final class InstantReadActivity extends Activity implements SelfVoice.Spe
         lock.onFrame(
             text,
             LocalDate.now(),
-            FramingCoach.edgeWords(words, upright.width(), upright.height()),
+            unsureWords(words, upright.width(), upright.height()),
             aimHint.holdLock,
             now));
   }
@@ -1631,7 +1631,7 @@ public final class InstantReadActivity extends Activity implements SelfVoice.Spe
   }
 
   /** ML Kit word boxes -> FramingCoach (boxes are in the upright, rotated image). */
-  private static List<FramingCoach.Word> wordsOf(Text result) {
+  static List<FramingCoach.Word> wordsOf(Text result) {
     List<FramingCoach.Word> words = new ArrayList<>();
     for (Text.TextBlock block : result.getTextBlocks())
       for (Text.Line line : block.getLines())
@@ -1645,6 +1645,22 @@ public final class InstantReadActivity extends Activity implements SelfVoice.Spe
                   b.left, b.top, b.width(), b.height(), c > 0 ? c * 100.0 : Double.NaN, e.getText()));
         }
     return words;
+  }
+
+  /** Words whose number no second reading of the same picture can confirm: cut, or not the total. */
+  private static List<String> unsureWords(List<FramingCoach.Word> words, int width, int height) {
+    List<String> out = FramingCoach.edgeWords(words, width, height);
+    out.addAll(FramingCoach.notTheTotal(words));
+    return out;
+  }
+
+  /** The same for a photograph that ML Kit was given with this rotation. */
+  static List<String> unsureWords(Text result, android.graphics.Bitmap photo, int rotation) {
+    boolean upright = rotation % 180 == 0;
+    return unsureWords(
+        wordsOf(result),
+        upright ? photo.getWidth() : photo.getHeight(),
+        upright ? photo.getHeight() : photo.getWidth());
   }
 
   /** Throttled like live OCR; returns false (frame released) when this frame should be skipped. */

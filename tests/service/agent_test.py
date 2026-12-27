@@ -410,6 +410,59 @@ class FastPathTest(unittest.TestCase):
             self.assertReply(text, 'sos', 'sos', speech='durdur tuşuna bas.')
         self.assertReply('acil yardım', 'sos', 'sos', speech='durdur tuşuna basın.', profile='yasli')
 
+    def test_who_made_it_and_is_it_connected(self):
+        """27 Dec 2026: Gemma answered "Beni Google geliştirdi" and, over the Wi-Fi, "Hayır, internete bağlı değilim"."""
+        for text in ('Seni kim yaptı?', 'seni kim geliştirdi', 'Kim yaptı seni?', 'Hangi yapay zekâsın?', 'Sen ChatGPT misin?',
+                     'seni hangi şirket üretti'):
+            self.assertReply(text, 'identity', speech='liseli bir öğrenci ekibi')
+        self.assertReply('Seni kim yaptı?', 'identity', speech='Gemma')
+        for text in ('İnternete bağlı mısın?', 'internet var mı', 'şu an internete bağlı mısın', 'çevrimiçi misin'):
+            self.assertReply(text, 'identity', speech='sunucuma bağlıyım')
+        self.assertReply('Sen kimsin?', 'identity', speech='Ben Rehber')
+
+    def test_the_thing_in_the_hand_is_looked_at_again(self):
+        """27 Dec 2026: the last reading may be of another thing. "Bu, az öncekiyle aynı mı?" was "Evet, aynı" without a look."""
+        self.agent.memory.record('k', MEMORY_TEXT)
+        for text, intent in (('Bunu içebilir miyim?', 'ask_permission'), ('Bunu çocuğuma verebilir miyim?', 'ask_permission'),
+                             ('Fındık alerjim var, yesem olur mu?', 'ask_permission'), ('Bu bozulmuş mu?', 'ask_permission'),
+                             ('Bu ilaç ne işe yarar?', 'ask_medicine'), ('İlacın adı ne?', 'ask_medicine'),
+                             ('Bu ilacı ne zaman içeceğim?', 'ask_dosage'), ('Bu ilaçtan ne kadar versem?', 'ask_dosage'),
+                             ('Günde kaç tane içeceğim?', 'ask_dosage'),
+                             ('Bunun yazarı kim?', 'ask_this'), ('Bu da mı süt?', 'ask_this')):
+            self.assertReply(text, intent, 'look', look='describe' if intent == 'ask_this' else 'ask', cloud_consent=True)
+        self.assertReply('İçinde ne var?', 'describe', 'look', look='describe', cloud_consent=True)
+        for text in ('Bu akşam şarap içebilir miyim?', 'Aç karnına kahve içebilir miyim?', 'Süt alerjim var, peynir yiyebilir miyim?',
+                     'Parol ne işe yarar?', 'Parol ile Minoset aynı mı?', 'Aynı anda iki ilaç içilir mi?'):
+            self.assertNotIn((agent.match_intent(text, {}) or ('', {}))[1].get('kind'), ('permission', 'medicine'), text)
+            self.assertNotEqual((agent.match_intent(text, {}) or ('',))[0], 'compare', text)
+
+    def test_the_thing_before_is_not_looked_for_in_a_new_photo(self):
+        self.agent.memory.record('k', MEMORY_TEXT, checks={'verified': {'price': '84,50'}, 'unverified': {}})
+        self.assertReply('Az öncekinin fiyatı ne?', 'last_price', speech='84,50', cloud_consent=True)
+
+    def test_two_things_are_compared_by_the_listener(self):
+        reply = self.assertReply('Bu, az öncekiyle aynı mı?', 'compare', 'look', speech='Az öncekini hatırlamıyorum.', look='describe',
+                                 cloud_consent=True)
+        self.agent.conversation.clear('k')
+        self.agent.conversation.add('k', 'bu ne', '', 'describe', look=True)
+        self.agent.observe_look('k', 'describe', 'PARASEN. Son kullanma tarihi 08.2028. ' + 'Uzun bir cümle daha var. ' * 12)
+        self.agent.conversation.add('k', 'saat kaç', 'Saat üç.', 'time')
+        for text in ('Bu, az öncekiyle aynı mı?', 'Aynı mı?', 'Bu aynı ilaç mı?', 'Az öncekinden farkı ne?'):
+            reply = self.assertReply(text, 'compare', 'look', speech='Az önceki: PARASEN. Son kullanma tarihi 08.2028.', look='describe',
+                                     cloud_consent=True)
+            self.assertTrue(reply.speech.endswith('Şimdiki:'), reply.speech)
+            self.assertLess(len(reply.speech), 260)
+            self.assertNotIn('Saat', reply.speech)
+        self.agent.conversation.clear('k')
+        self.agent.memory.record('k', MEMORY_TEXT)      # read with the button: not in the conversation
+        self.assertReply('Bu, az öncekiyle aynı mı?', 'compare', 'look', speech='Az önceki: PAROL', look='describe', cloud_consent=True)
+
+    def test_a_printed_line_that_is_asked_is_looked_for(self):
+        for text in ('Kaç gram?', 'Bu kaç gram?', 'Kaç mililitre?', 'Parti numarası ne?'):
+            self.assertEqual(agent.match_intent(text, {}), ('ask', {'kind': 'number'}), text)
+        for text in ('Bir yumurta kaç gram?', 'Evde kaç kilo un var?', 'Hangi modeli almalıyım?', 'Google ne demek?'):
+            self.assertIsNone(agent.match_intent(text, {}), text)
+
     def test_help_wear_and_limits(self):
         for text in ('ne yapabilirsin', 'komutlar', 'yardım menüsü'):
             self.assertReply(text, 'help', speech="'acil yardım'")
@@ -722,7 +775,7 @@ class LlmTest(unittest.TestCase):
         llm_agent = make_agent(fake)
         self.addCleanup(llm_agent.llm.close)
         llm_agent.memory.record('k', MEMORY_TEXT)
-        llm_agent.respond('bu ilaç ne için kullanılıyor', make_ctx(cloud_consent=True))
+        llm_agent.respond('peki onu kim üretmiş', make_ctx(cloud_consent=True))
         user = user_text(fake.calls[0])
         self.assertIn('<son_okuma>PAROL 500 mg SKT: 12.03.2099', user)
 

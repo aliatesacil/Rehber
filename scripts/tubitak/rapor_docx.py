@@ -46,7 +46,7 @@ IMAGE_WIDTH_CM, IMAGE_MAX_HEIGHT_CM = 13.0, 10.0  # {8cm} yazılmayan görsel; d
 PHOTO_MAX_PX = 1600
 IMAGE_GAP_CM = 0.25  # yan yana iki görselin arası (bir boşluk harfi ve pay)
 IMAGE_RE = r'!\[[^\]]*\]\(([^)]+)\)(?:\{(\d+(?:[.,]\d+)?)\s*cm\})?'
-KEEP_ROWS = 10  # bu kadar satıra kadar tablo tek sayfada tutulur
+KEEP_ROWS = 9  # bu kadar satıra kadar tablo tek sayfada tutulur; 10 satırlık Tablo 4 bölünebilir (bütün atlayınca 21. sayfa açılıyordu)
 
 
 def set_font(run, size=12, bold=None, italic=None):
@@ -182,7 +182,8 @@ def add_table(doc, rows, size):
             for p in c.paragraphs:
                 p.paragraph_format.space_after = Pt(0)
                 p.paragraph_format.line_spacing = 1.0
-    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    gap = doc.add_paragraph().paragraph_format   # tablo altı boşluk: boş 12 punto satır yerine 8 punto
+    gap.space_after, gap.line_spacing = Pt(2), Pt(6)
 
 
 def load_image(path, width_cm):

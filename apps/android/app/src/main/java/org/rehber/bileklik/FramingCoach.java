@@ -7,6 +7,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Live framing coach for the phone camera: from word boxes (ML Kit {@code Text.Element}) it tells
@@ -231,15 +232,65 @@ public final class FramingCoach {
   /**
    * Words that touch the frame's edge (same margin as {@link #analyze}): half of them may be outside,
    * so "08.20" at the right edge can be the start of "08.2027". Low-confidence words count too.
+   * A number counts up to half its height from the side: half a digit is often read as nothing. So
+   * does a price in a line that starts outside: "(Kilogram fi)yatı 297,50 TL" (services/ocr/cut_frame.py).
    */
   public static List<String> edgeWords(List<Word> words, int width, int height) {
     List<String> out = new ArrayList<>();
     int mx = Math.max(2, pyRound(width * EDGE_RATIO)), my = Math.max(2, pyRound(height * EDGE_RATIO));
-    for (Word w : words)
-      if (w.left <= mx || w.top <= my || w.left + w.width >= width - mx || w.top + w.height >= height - my)
+    for (Word w : words) {
+      boolean number = hasDigit(w.text);
+      int side = number ? Math.max(mx, w.height / 2) : mx;
+      if (w.left <= side || w.top <= my || w.left + w.width >= width - side || w.top + w.height >= height - my
+          || number && priceOfACutLine(w, words, mx))
         out.add(w.text);
+    }
     return out;
   }
+
+  /**
+   * The amounts of a receipt that cannot be its total. ML Kit reads the names and the amounts as two
+   * columns, so the first amount follows "TOPLAM"; services/ocr/cut_frame.py not_the_total.
+   */
+  public static List<String> notTheTotal(List<Word> words) {
+    List<Word> totals = new ArrayList<>();
+    for (Word w : words) if (TOTAL.matcher(w.text).matches()) totals.add(w);
+    List<String> out = new ArrayList<>();
+    if (totals.isEmpty()) return out;
+    for (Word w : words)
+      if (AMOUNT.matcher(w.text).find() && totals.stream().noneMatch(t -> belongs(w, t))) out.add(w.text);
+    return out;
+  }
+
+  /** On the label's line, on a page tilted by up to 7 degrees, or just below it. */
+  private static boolean belongs(Word amount, Word label) {
+    int tall = Math.max(amount.height, label.height);
+    double down = amount.top + amount.height / 2.0 - label.top - label.height / 2.0;
+    int apart = Math.max(0, Math.max(amount.left - label.left - label.width, label.left - amount.left - amount.width));
+    return Math.abs(down) <= 0.12 * apart + tall || (down > 0 && down <= 3 * tall);
+  }
+
+  private static final Pattern TOTAL =
+      Pattern.compile("\\P{L}*(?:g\\P{L}?)?(?:toplam|ödenecek)\\P{L}*", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+  private static final Pattern AMOUNT = Pattern.compile("\\d[.,]\\d{2}(?!\\d)");
+
+  private static boolean priceOfACutLine(Word price, List<Word> words, int mx) {
+    boolean money = MONEY.matcher(price.text).find(), cut = false;
+    Word next = null;
+    for (Word w : words) {
+      if (w == price || Math.abs(2 * w.top + w.height - 2 * price.top - price.height) > price.height) continue;
+      if (w.left > price.left) next = next == null || w.left < next.left ? w : next;
+      else cut |= w.left <= mx && w.text.chars().anyMatch(Character::isLetter) && !hasDigit(w.text);
+    }
+    return cut && (money || next != null && MONEY.matcher(next.text).lookingAt());
+  }
+
+  private static boolean hasDigit(String text) {
+    return text.chars().anyMatch(Character::isDigit);
+  }
+
+  private static final Pattern MONEY =
+      Pattern.compile("(?<!\\p{L})(?:tl|₺|lira)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
   // ---- "closer" without word boxes ----------------------------------------------------------
   // The recogniser returns no words at all for very small print, so the word-box rule could never

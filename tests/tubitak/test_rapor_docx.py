@@ -205,5 +205,33 @@ class ImageTest(unittest.TestCase):
             self.shape('![Foto](foto.heic)')
 
 
+@unittest.skipIf(rapor_docx is None, 'python-docx yok')
+class KadrajHatalariTest(unittest.TestCase):
+    """Rapordaki 115 kadraj hatasının dağılımı ham sonuçtan çıkmalı."""
+
+    def test_rapor_ham_sonucla_ayni(self):
+        import rapor_sekilleri
+        self.assertEqual(rapor_sekilleri.framing_errors((12, 13)), (64, {('farther', 'left'): 44, ('farther', 'right'): 7}))
+        rapor = (ROOT / 'docs/tubitak-2204a/PROJE_RAPORU.md').read_text(encoding='utf-8')
+        self.assertIn("115 hatanın 64'ünde hiç ipucu verilmedi", rapor)
+        self.assertIn('44 kez sol, 7 kez sağ', rapor)
+
+
+@unittest.skipIf(rapor_docx is None, 'python-docx yok')
+class DeneyAGucuTest(unittest.TestCase):
+    """Deney A'nın neyi gösteremeyeceği raporda da, 120/180 fotoğraflık hazır metinde de hesapla aynı olmalı."""
+
+    def test_metinler_hesapla_ayni(self):
+        import rapor_sekilleri
+        belge = ROOT / 'docs/tubitak-2204a'
+        rapor = (belge / 'PROJE_RAPORU.md').read_text(encoding='utf-8')
+        yedek = (belge / 'OLCUM_YETISMEZSE.md').read_text(encoding='utf-8')
+        for metin, okuma, oran, ust in ((rapor, 495, '2', '0,6'), (yedek, 220, '4', '1,4'), (yedek, 330, '3', '0,9')):
+            self.assertEqual(f'{100 * rapor_sekilleri.en_az_model_hatasi(okuma):.0f}', oran)
+            self.assertEqual(f'{300 / okuma:.1f}'.replace('.', ','), ust)
+            self.assertIn(f"yaklaşık %{oran}'", metin)
+            self.assertIn(f'yaklaşık %{ust}', metin)
+
+
 if __name__ == '__main__':
     unittest.main()

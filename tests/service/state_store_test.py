@@ -59,6 +59,23 @@ class Restart(unittest.TestCase):
         _, state3 = self.boot(0.0)
         self.assertEqual([r.label for r in reminders.ReminderStore(clock=Clock(0.0), state=state3).pending('k1')], [''])
 
+    def test_a_write_that_failed_does_not_block_the_next_one(self):
+        """A full disk for a moment: afterwards reminders and alerts are kept again, and the old rows are still there."""
+        mono, state = self.boot(0.0)
+        store = reminders.ReminderStore(clock=mono, state=state)
+        store.add('a', 5, label='x')
+        state._db.execute('PRAGMA query_only = 1')
+        for write in (lambda: state.save_reminders('a', []), lambda: state.record_sos('a', 'sos', 0.0, 1),
+                      lambda: state.save_sos_events('a', []), lambda: state.save_alarm_labels('a', {}),
+                      lambda: state.save_instructions('a', [])):
+            with self.assertRaises(sqlite3.Error):
+                write()
+            self.assertFalse(state._db.in_transaction)
+        state._db.execute('PRAGMA query_only = 0')
+        store.add('b', 5, label='y')
+        _, state2 = self.boot(0.0)
+        self.assertEqual(set(state2.load_reminders()), {'a', 'b'})
+
     def test_clear_reconcile_and_24h_pruning(self):
         mono, state = self.boot(0.0)
         store = reminders.ReminderStore(clock=mono, state=state)
@@ -100,7 +117,8 @@ class Restart(unittest.TestCase):
         # instructions: the user's standing instructions (TELEFONSUZ_AJAN.md §4.11, live_agent_test.py);
         # memories: what the user asked to be remembered (§4.13, memory_test.py)
         # alarm_labels: what an alarm was set for (§4.17, alarm_agent_test.py)
-        self.assertEqual(tables, {'reminders', 'sos_sends', 'sos_last', 'instructions', 'memories', 'alarm_labels'})
+        # sos_events: the wristband's repeats of one alert (PROTOKOL.md): random number, kind, times, counts; no person, no place
+        self.assertEqual(tables, {'reminders', 'sos_sends', 'sos_last', 'sos_events', 'instructions', 'memories', 'alarm_labels'})
         self.assertEqual(os.stat(self.path).st_mode & 0o777, 0o600)   # only its owner reads it
 
     def test_create_app_uses_the_file_when_set(self):

@@ -1191,6 +1191,7 @@ SCRIPT_BUCKETS = {
     'route_upload.py': 'common/route_upload.py',
     'route_v10_signal_detours.py': 'hardware/route_v10_signal_detours.py',
     'route_vertical_esim.py': 'hardware/route_vertical_esim.py',
+    'run_parallel.py': 'tests/run_parallel.py',
     'scene_look.py': 'hardware/scene_look.py',
     'screen_bank_pocket_clearance.py': 'hardware/screen_bank_pocket_clearance.py',
     'screen_bulk_column.py': 'hardware/screen_bulk_column.py',

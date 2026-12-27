@@ -189,7 +189,8 @@ def _bir_kare(foto, yollar, kopru, referans, goster, sor, gecici):
         if goster:
             goruntule(gecici)
         while True:
-            y = sor('  Kareye bakın: kişi, yüz, el, ad, adres yok; ürün tam görünüyor ve yazı düz mü (yan/ters değil)?\n  [e] kabul · '
+            y = sor(f'  Kareye bakın: doğru ürün mü ({foto["urun_id"]}); kişi, yüz, el, ad, adres yok; ürün tam görünüyor ve '
+                    'yazı düz mü (yan/ters değil)?\n  [e] kabul · '
                     '[b] bulanık/kaymış · [k] kişisel bilgi var · [q] bırak: ').strip().lower()
             if y in ('e', 'b', 'k', 'q'):
                 break
@@ -220,15 +221,18 @@ def okunmus(yollar, foto_id):
 
 
 def netlik_kareleri(yollar, kopru, n, sor=input):
+    import deney_a_punto
     klasor = yollar.klasor / 'netlik' / time.strftime('%Y%m%dT%H%M%S')
-    print(f'Netlik ön denemesi: {n} kare, 15 cm, 0°, ≈300 lx. Ürün üstünde küçük ve bilinen bir yazı olsun.')
+    kart = {s['punto']: s['altin_metin'] for s in deney_a_punto.netlik_karti()}
+    print(f'Netlik ön denemesi: {n} kare, N kartı (duzenek/punto_kartlari.pdf), 15 cm, 0°, ≈300 lx.')
     for i in range(1, n + 1):
         sor(f'  {i}/{n}: hazır olunca Enter ')
         jpeg = kopru.cek()
         o.atomik_yaz(klasor / f'{i}.jpg', jpeg)
         print(f'  Kenar yayılması: {yayilma(jpeg) or "ölçülemedi"} px')
-    print(f'Şimdi: {o.PYTHON} scripts/tubitak/deney_a_netlik.py {o.goster(klasor)}/*.jpg --metin "03/2028" '
-          '--metin "500 mg" --kaydet\n(--metin yerine karedeki gerçek yazıları yazın)')
+    print(f'Şimdi: {o.PYTHON} scripts/tubitak/deney_a_netlik.py {o.goster(klasor)}/*.jpg '
+          f'--metin "{kart[8]}" --metin "{kart[10]}" --kaydet\n(8 ve 10 puntoluk satırlar; N kartından başka bir şey '
+          'çektiyseniz --metin karedeki gerçek yazı olmalı)')
 
 
 def main(argv=None, sor=input, punto=False):
@@ -289,6 +293,9 @@ def main(argv=None, sor=input, punto=False):
         return 130
     except o.DeneyHatasi as e:
         print(f'HATA: {e}')
+        return 1
+    except OSError as e:
+        print(o.disk_hatasi(e))
         return 1
 
 

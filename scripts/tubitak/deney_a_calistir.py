@@ -40,7 +40,7 @@ Okunan değerler ekrana yazılmaz.
 
 Kullanım:
   .tools/placement-python/bin/python scripts/tubitak/deney_a_calistir.py --kuru
-  .tools/placement-python/bin/python scripts/tubitak/deney_a_calistir.py --kim Ö1
+  .tools/placement-python/bin/python scripts/tubitak/deney_a_calistir.py --kim Ö2
 `--kuru`: istek göndermeden dosyaları ve eşleşmeleri denetler, plan yazdırır.
 `--klasor`: prova klasörü; satırlar o klasördeki okumalar.csv'ye gider, docs/…/veri/ altına değil.
 """
@@ -495,7 +495,7 @@ class Okuyucu:
             k = {}
         if k is None:
             return None
-        if k.get('foto_sha256') == foto_ozeti and k.get('surum') == self.sunucu.surum:
+        if k.get('foto_sha256') == foto_ozeti and o.ayni_kod(k.get('surum'), self.sunucu.surum):
             return k
         # Başka fotoğrafın ya da sürümün yanıtı: silinmez, adı değişir.
         yol.rename(yol.with_name(f'{ad}_eski_{time.strftime("%Y%m%dT%H%M%S")}.json'))
@@ -629,6 +629,8 @@ def main(argv=None):
     ap.add_argument('--kim', default='', help='çalıştıranın rol kodu: Ö1, Ö2, Ö3 ya da D (isim yazılmaz)')
     ap.add_argument('--surum-degisti', action='store_true',
                     help='tablodaki satırlar başka sunucu sürümünden olsa da devam et (nedenini proje günlüğüne yazın)')
+    ap.add_argument('--eksik-cekim', action='store_true',
+                    help='çekim bitmeyecek: hiç çekilmemiş kareleri atla (sayısı günlüğe ve rapora yazılır)')
     ap.add_argument('--kuru', action='store_true', help='istek göndermeden denetle ve planı yazdır')
     a = ap.parse_args(argv)
     yollar = o.Yollar(a.klasor)
@@ -646,7 +648,9 @@ def main(argv=None):
         n_istek = 2 * n * ('1' in a.yollar) + len(fotolar) * ('2' in a.yollar)
         print(f'{len(fotolar)} fotoğraf, {len(altin)} ürün, {n} değer-fotoğraf gözlemi, {n * yol_sayisi} CSV satırı, '
               f'{"en çok " if "1" in a.yollar else ""}{n_istek} istek planlandı.')
-        sorunlar, ozetler = o.foto_denetle(yollar, fotolar, altin)
+        cekilmemis = o.cekilmemis(yollar, fotolar)
+        atla = cekilmemis if a.eksik_cekim else frozenset()
+        sorunlar, ozetler = o.foto_denetle(yollar, fotolar, altin, atla)
         kilit = o.kilit_sorunu(yollar)
         if kilit == 'kilit yok' and not yollar.asil:
             print('UYARI: altin.csv kilitli değil (yalnız provada kabul edilir).')
@@ -664,7 +668,13 @@ def main(argv=None):
         if sorunlar:
             print(f'{len(sorunlar)} SORUN (okuma başlamadı):')
             o.sorun_yaz(sorunlar)
+            if cekilmemis - atla:
+                print(f'{len(cekilmemis)} kare hiç çekilmemiş. Çekim sürecekse deney_a_cek.py ile bitirin. Takvim yetmiyorsa '
+                      'çekilenleri okumak için --eksik-cekim ekleyin; sonra çekime dönülmez, eksik sayısı rapora yazılır.')
             return 1
+        if atla:
+            print(f'{len(atla)} fotoğraf çekilmemiş, atlandı. Bu sayıyı günlüğe ve rapora yazın.')
+            fotolar = [f for f in fotolar if f['foto_id'] not in atla]
         if cikti and cikti.onarilan is not None:
             print('Not: tablonun son satırı yarım kalmıştı; kesildi ve yeniden okunacak.')
         isler = yapilacaklar(fotolar, altin, a.yollar.split(','), cikti.var if cikti else set())
@@ -679,7 +689,7 @@ def main(argv=None):
             return 0
         gerekli = [r for r, y in (('yol1', '1'), ('denetim', '1'), ('yol23', '2')) if y in a.yollar]
         sunucu = SunucuBaglantisi(yollar, gerekli)
-        eski = cikti.surumler - {sunucu.surum, ''}
+        eski = {s for s in cikti.surumler - {''} if not o.ayni_kod(s, sunucu.surum)}
         if eski and not a.surum_degisti:
             raise o.DeneyHatasi(f'Tablodaki satırlar başka sunucu sürümünden ({", ".join(sorted(eski))}); şimdiki '
                                 f'{sunucu.surum}. Protokol bütün okumalarda aynı kodu ister. Eski koda dönün, ya da '
@@ -704,7 +714,7 @@ def main(argv=None):
             cikti.kapat()
     print(f'{eklenen} satır eklendi: {o.goster(yollar.okumalar)} ({datetime.date.today():%d.%m.%Y})\nHam yanıtlar: '
           f'{o.goster(yollar.yanitlar)}\nBütün yollar bitince: {o.PYTHON} scripts/tubitak/deney_a_hazirla.py kor-kopya'
-          + ('' if yollar.asil else f' --klasor {yollar.klasor}'))
+          + (' --yollar 1' if a.yollar == '1' else '') + ('' if yollar.asil else f' --klasor {o.goster(yollar.klasor)}'))
     return 0
 
 

@@ -25,19 +25,20 @@ for name in firmware gnss firmware_integration; do
  g++ -std=c++17 -Wall -Wextra -Werror -Wno-unused-parameter -Itests/stubs/generic "tests/integration/${name}_test.cpp" -o "$TEST_DIR/$name"
  "$TEST_DIR/$name" /tmp/rehber-test-route.bin
 done
+# Yavaş Python grupları run_parallel.py ile dosya dosya, aynı anda koşar (27 Aralık 2026): aynı testler, daha kısa süre.
 # OCR/yapay zekâ servisi (Pillow gerekir; proje sanal ortamı varsa onu kullan).
 # Varsayılan model katmanları yerel Gemma'dır (Ollama). Testler gerçek modele hiç gitmesin: katmanlar kapalı,
 # model isteyen testler kendi sahte nesnelerini kurar.
 export REHBER_SCENE_ENABLED=0 REHBER_AGENT_LLM=0 REHBER_GLASS_VLM=0
 SERVICE_PY=python3
 if [[ -x .tools/placement-python/bin/python ]]; then SERVICE_PY=.tools/placement-python/bin/python; fi
-"$SERVICE_PY" -W error -m unittest tests/service/service_test.py tests/service/scene_test.py tests/service/framing_test.py tests/service/agent_test.py tests/service/dialogue_test.py tests/service/reminder_test.py tests/service/sos_test.py tests/service/agent_device_interop_test.py tests/service/glass_test.py tests/service/sound_agent_test.py tests/service/voice_recording_kit_test.py tests/service/setup_qr_test.py tests/service/tr_speech_test.py tests/service/voice_master_test.py tests/service/gs1_test.py tests/service/offline_check_test.py tests/service/deploy_config_test.py tests/service/device_tokens_test.py tests/service/state_store_test.py tests/service/ollama_provider_test.py tests/service/quota_metrics_test.py tests/service/product_db_test.py tests/service/gemma_tiers_test.py tests/service/live_agent_test.py tests/service/menu_test.py tests/service/second_look_test.py tests/service/connectors_test.py tests/service/memory_test.py tests/service/agent_memory_test.py tests/service/assistant_tools_test.py tests/service/manage_test.py tests/service/dual_reader_test.py tests/service/agent_quality_test.py tests/service/agent_wiring_test.py \
+"$SERVICE_PY" scripts/tests/run_parallel.py -W error tests/service/service_test.py tests/service/scene_test.py tests/service/framing_test.py tests/service/agent_test.py tests/service/dialogue_test.py tests/service/reminder_test.py tests/service/sos_test.py tests/service/agent_device_interop_test.py tests/service/glass_test.py tests/service/sound_agent_test.py tests/service/voice_recording_kit_test.py tests/service/setup_qr_test.py tests/service/tr_speech_test.py tests/service/voice_master_test.py tests/service/gs1_test.py tests/service/offline_check_test.py tests/service/deploy_config_test.py tests/service/device_tokens_test.py tests/service/state_store_test.py tests/service/ollama_provider_test.py tests/service/quota_metrics_test.py tests/service/product_db_test.py tests/service/gemma_tiers_test.py tests/service/live_agent_test.py tests/service/menu_test.py tests/service/second_look_test.py tests/service/cut_frame_test.py tests/service/asked_test.py tests/service/connectors_test.py tests/service/memory_test.py tests/service/agent_memory_test.py tests/service/assistant_tools_test.py tests/service/manage_test.py tests/service/dual_reader_test.py tests/service/agent_quality_test.py tests/service/agent_wiring_test.py \
  tests/service/agent_accuracy_test.py tests/service/android_text_parity_test.py tests/service/line_reader_test.py tests/service/local_vlm_test.py tests/service/stt_test.py tests/service/tr_facts_test.py tests/service/tts_test.py tests/service/whole_number_test.py tests/service/agent_withhold_test.py tests/service/agent_emergency_test.py tests/service/red_team_labels_test.py tests/service/red_team_flow_test.py tests/service/red_team_third_test.py tests/service/arm_recordings_test.py tests/service/internet_access_test.py tests/service/alarms_test.py tests/service/alarm_agent_test.py tests/service/shop_order_test.py tests/service/firmware_update_test.py tests/service/token_guard_test.py tests/service/shop_wiring_test.py tests/service/pulse_locate_test.py
 # TÜBİTAK 2204-A deney analizleri, Deney A yürütücüsü ve Deney E deneme listesi (sentetik test verisiyle).
-"$SERVICE_PY" -m unittest tests/tubitak/test_yz_kullanim.py tests/tubitak/test_deney_d_sunucu.py tests/tubitak/test_deney_analiz.py tests/tubitak/test_deney_a_calistir.py tests/tubitak/test_deney_a_araclar.py tests/tubitak/test_deney_a_punto.py tests/tubitak/test_deney_e_liste.py tests/tubitak/test_deney_b_gunluk.py tests/tubitak/test_rapor_denetle.py tests/tubitak/test_olcumsuz_rapor.py
+"$SERVICE_PY" scripts/tests/run_parallel.py tests/tubitak/test_yz_kullanim.py tests/tubitak/test_deney_d_sunucu.py tests/tubitak/test_deney_analiz.py tests/tubitak/test_deney_a_calistir.py tests/tubitak/test_deney_a_araclar.py tests/tubitak/test_deney_a_punto.py tests/tubitak/test_deney_e_liste.py tests/tubitak/test_deney_b_gunluk.py tests/tubitak/test_rapor_denetle.py tests/tubitak/test_olcumsuz_rapor.py
 # Rapor ve ek belge üreticileri python-docx ister (.tools/report-python); yoksa atlanır.
 if [[ -x .tools/report-python/bin/python ]]; then
- .tools/report-python/bin/python -m unittest tests/tubitak/test_rapor_docx.py tests/tubitak/test_ek_belgeler.py tests/tubitak/test_olcumsuz_rapor.py
+ .tools/report-python/bin/python scripts/tests/run_parallel.py tests/tubitak/test_rapor_docx.py tests/tubitak/test_ek_belgeler.py tests/tubitak/test_olcumsuz_rapor.py
 else
  echo "UYARI: .tools/report-python yok; rapor üretici testleri atlandı."
 fi
@@ -70,7 +71,7 @@ python3 -W error -m unittest tests/poc/prompt_clips_test.py tests/poc/setup_inte
 bash scripts/firmware/build_poc.sh || { [[ $? == 3 ]] && echo "atlandı: ESP32 çekirdeği kurulu değil"; }
 # Masa köprüleri: çok eksenli kamera, USB kablosuyla okuma ve yüz tanıma (sahte cihaz/sunucu; yerel Tesseract/OpenCV varsa uçtan uca).
 # Skydive karşılıkları (canlı bakış, panel rehberi, bilgisayar denetimi, ayarlar): sahte Gemma/AT-SPI; canlı AT-SPI denemesi REHBER_DESK_LIVE=1 ile.
-"$SERVICE_PY" -W error -m unittest tests/poc/gimbal_bench_loop_test.py tests/poc/usb_read_bridge_test.py tests/poc/bridge_tools_test.py tests/poc/stt_turkish_test.py tests/poc/face_registry_test.py tests/poc/scene_look_test.py tests/poc/web_lookup_test.py tests/poc/photo_enhance_test.py tests/poc/wake_word_test.py \
+"$SERVICE_PY" scripts/tests/run_parallel.py -W error tests/poc/gimbal_bench_loop_test.py tests/poc/usb_read_bridge_test.py tests/poc/bridge_tools_test.py tests/poc/stt_turkish_test.py tests/poc/face_registry_test.py tests/poc/scene_look_test.py tests/poc/web_lookup_test.py tests/poc/photo_enhance_test.py tests/poc/wake_word_test.py \
  tests/poc/bridge_settings_test.py tests/poc/live_look_test.py tests/poc/panel_guide_test.py tests/poc/desk_control_test.py tests/poc/bridge_skydive_test.py \
  tests/poc/bridge_memory_test.py tests/poc/bridge_page_test.py tests/poc/frame_sharpness_test.py tests/service/desk_alarm_test.py tests/media/sound_synth_test.py tests/poc/number_voice_test.py
 python3 scripts/hardware/check_poc_voice_fit.py
@@ -85,10 +86,21 @@ if [[ "${REHBER_E2E:-0}" == "1" ]]; then
  .tools/agent-e2e/bin/python scripts/tests/e2e_telefonsuz.py
 fi
 # Yardımcı firmware yığını (host, ASan/UBSan). Hedefe özel stub isteyen testler kendi scriptlerindedir.
-for test in \
+# Dördü aynı anda derlenir ve koşar; biri kalırsa adı ve çıktısı yazılır, denetim durur.
+run_cpp_test() {
+ local name; name="$(basename "$1" .cpp)"
+ if g++ -std=c++17 -pthread -Wall -Wextra -Werror -fsanitize=address,undefined -I. "$1" -o "$TEST_DIR/$name" 2> "$TEST_DIR/$name.err" &&
+    ASAN_OPTIONS=detect_leaks=0 "$TEST_DIR/$name" > "$TEST_DIR/$name.log" 2>> "$TEST_DIR/$name.err"; then
+  echo "geçti: $name"
+ else
+  echo "KALDI: $name"; tail -n 40 "$TEST_DIR/$name.err" "$TEST_DIR/$name.log" 2>/dev/null; return 1
+ fi
+}
+export -f run_cpp_test; export TEST_DIR
+printf '%s\0' \
  tests/media/tacton_perception_test.cpp tests/media/obstacle_ranger_test.cpp tests/media/obstacle_ranger_floor_cone_test.cpp \
  tests/media/obstacle_ranger_ttc_test.cpp tests/poc/poc_runtime_test.cpp tests/poc/agent_link_test.cpp tests/poc/link_check_test.cpp tests/poc/alarm_clock_test.cpp tests/poc/factory_wipe_test.cpp tests/poc/bluetooth_start_test.cpp tests/poc/rest_sleep_test.cpp tests/poc/firmware_update_test.cpp \
- tests/poc/prompt_pack_test.cpp tests/poc/poc_power_test.cpp tests/poc/xiao_s3_board_test.cpp tests/poc/ana_kart14_test.cpp tests/poc/gnss_receiver_test.cpp tests/poc/locate_flow_test.cpp tests/poc/pulse_flow_test.cpp tests/poc/max30102_wear_test.cpp tests/poc/nmea_gga_test.cpp tests/poc/cell_gauge_test.cpp tests/poc/charge_watch_test.cpp tests/poc/closed_case_test.cpp \
+ tests/poc/prompt_pack_test.cpp tests/poc/poc_power_test.cpp tests/poc/poc_soak_test.cpp tests/poc/xiao_s3_board_test.cpp tests/poc/ana_kart14_test.cpp tests/poc/gnss_receiver_test.cpp tests/poc/locate_flow_test.cpp tests/poc/pulse_flow_test.cpp tests/poc/max30102_wear_test.cpp tests/poc/nmea_gga_test.cpp tests/poc/cell_gauge_test.cpp tests/poc/charge_watch_test.cpp tests/poc/closed_case_test.cpp \
  tests/poc/poc_drum_keys_test.cpp tests/poc/poc_espcam_test.cpp tests/poc/assembly_check_test.cpp tests/poc/usb_bench_control_test.cpp tests/poc/sensor_gain_test.cpp \
  tests/media/blind_ux_and_tacton_test.cpp \
  tests/media/comfort_stack_test.cpp tests/media/daily_assist_test.cpp tests/media/all_ages_assist_integration_test.cpp \
@@ -105,12 +117,8 @@ for test in \
  tests/media/drum_motion_test.cpp tests/media/erm_tone_test.cpp tests/media/haptic_cues_v10_test.cpp \
  tests/media/host_frame_store_test.cpp tests/media/load_arbiter_test.cpp tests/media/mp3_speech_v10_test.cpp \
  tests/media/ppg_vitals_test.cpp tests/media/pulse_gate_test.cpp tests/media/pulse_meter_test.cpp tests/media/read_aim_v10_test.cpp tests/media/read_session_v10_test.cpp \
- tests/media/read_voice_v10_test.cpp tests/media/slider_calibration_test.cpp tests/media/wrist_vital_gate_test.cpp; do
- name="$(basename "$test" .cpp)"
- g++ -std=c++17 -pthread -Wall -Wextra -Werror -fsanitize=address,undefined -I. "$test" -o "$TEST_DIR/$name"
- ASAN_OPTIONS=detect_leaks=0 "$TEST_DIR/$name" > "$TEST_DIR/$name.log"
- echo "geçti: $name"
-done
+ tests/media/read_voice_v10_test.cpp tests/media/slider_calibration_test.cpp tests/media/wrist_vital_gate_test.cpp |
+ xargs -0 -n 1 -P 4 bash -c 'run_cpp_test "$1"' _
 # Gradle JAVA_HOME'u scripts/env.sh'tan alır; yerel araç zinciri yoksa sistem Java'sı kullanılır.
 if [[ -d .tools/java ]]; then
  (source scripts/env.sh && cd apps/android && ./gradlew testDebugUnitTest lintDebug assembleDebug)

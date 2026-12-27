@@ -1,6 +1,6 @@
 # Saatin IP dayanıklılığı hesabı (IEC 60529)
 
-15 Aralık 2026. Kullanıcı: "IP dayanıklılığını hesapla." Aynı gün ikinci geçiş: aşağıdaki [düzeltmeler](#düzeltmeler) v84 CAD'ine uygulandı ve hesap yeniden koşturuldu. İlk çizimin sonucu (IP40) [ilk çizim](#ilk-çizim-ip40) bölümünde duruyor.
+15 Aralık 2026. Kullanıcı: "IP dayanıklılığını hesapla." Aynı gün ikinci geçiş: aşağıdaki [düzeltmeler](#düzeltmeler) v84 CAD'ine uygulandı ve hesap yeniden koşturuldu. İlk çizimin sonucu (IP40) [eski çizim](#eski-çizim-ip40) bölümünde duruyor.
 
 Betik: [ip_estimate.py](../../scripts/mechanical/ip_estimate.py) → [v84 ip-estimate.json](../../mechanical/v84-hissedilmez/ip-estimate.json), [v85 ip-estimate.json](../../mechanical/v85-poc-ses/ip-estimate.json). Test: [ip_estimate_test.py](../../tests/placement/ip_estimate_test.py). `scripts/check.sh`, kayıtlı sonucu ölçülerden yeniden hesaplar (`--check`).
 
@@ -58,7 +58,7 @@ Contalar çizildikten sonraki durum (15 Aralık 2026, ikinci geçiş). Her satı
 | Şarj pedleri (alt) | 3 × Ø2,4 mm ped + Ø1,2 mm gövde | Tabana gömülü kalıplanmış altın kaplı ek parça (v57: deliksiz düz ped) | evet | Tabanda açık delik yok; karttaki Ø1,0 yay temas pedin iç ucuna basar. Eski Ø2,2 delikte Ø2,1 yuva vardı (0,05 mm halka, dolgu yok). |
 | Ek yeri | 0,2 mm | PSA conta (duvar halkası, dudak oluğu dışında) | evet | Bant en dar yerde 0,99 mm. Dıştan su basıncı kapağı tabana bastırır (iyi yön). Basınç deliği artık çalıştığı için uçakta ve sıcak duşta içteki hava kapağı itmez. Delik tıkanırsa: uçak kabininde (2438 m) 46 N çekme, 167 mm'lik duvar halkasında 280 kPa, pay 0,30 (takviyeler de yapıştırılırsa 0,59); sıcak duşta 12 N, pay 1,15. |
 
-### İlk çizim (IP40)
+### Eski çizim (IP40)
 
 15 Aralık sabahı ölçülen ilk v84 çiziminde altı yol açıktı: hoparlör ön yüzü tavana 0,75–2,01 mm uzaktı, mikrofon botu tavana 0,11–0,51 mm kısaydı ve akustik zar çizilmemişti, basınç deliği fiilen kördü (kesitin %99,7'si taban dudağı ve delinmemiş taban arkasında, zar yatağında 0,50 mm basamak), tuş zarı, PPG körüğü ve pin dolgusu çizilmemişti, ek yeri PSA'sı çizimde yoktu. Pencere ve difüzör bantları 0,30 ve 0,20 mm idi. Hiçbir IEC sondası içeri girmediği için birinci hane 4, ikinci hane 0: IP40.
 

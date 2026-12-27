@@ -186,9 +186,9 @@ int main() {
   {++cases;  // the camera is on for a picture, not for the wait: off 15 s after the last frame, on as the key goes down
    Watch w; CHECK(w.camera); w.run(16000); CHECK(!w.camera && w.wifi); w.read = true; w.run(80); CHECK(w.camera && w.io.previews == 0);
    w.read = false; w.run(600); CHECK(w.io.previews == 1); w.rt.onPreview(150, w.t); w.run(200); w.rt.onCaptureDone(true, w.t); w.run(3000);
-   w.rt.onAnswer(ReadResult::Ok, w.t); w.run(11000); CHECK(w.camera && w.rt.readState() == ReadState::Playing);
+   w.rt.onAnswer(ReadResult::Ok, w.t); w.s.audioBusy = true; w.run(11000); CHECK(w.camera && w.rt.readState() == ReadState::Playing);
    w.run(2000); CHECK(!w.camera && w.rt.readState() == ReadState::Playing);        // it still speaks
-   w.rt.onPlaybackDone(w.t); w.run(500); w.tap(); CHECK(w.camera && w.io.previews == 2);
+   w.s.audioBusy = false; w.rt.onPlaybackDone(w.t); w.run(500); w.tap(); CHECK(w.camera && w.io.previews == 2);
    Watch q; q.run(16000); q.read = true; q.run(3000); CHECK(q.io.listens == 1 && !q.camera); q.read = false; q.run(500); CHECK(!q.camera);  // a question
    Watch l; l.run(16000); l.say("live=look"); CHECK(l.camera); for (int i = 0; i < 2000; ++i) { l.pump(); l.s.chipTempC = 45.f + float(i % 2) * 0.1f; CHECK(l.camera); }}
   {++cases;  // the wrist moves and nobody asks anything: Wi-Fi stays, camera off, slow clock, awake for the fall detector

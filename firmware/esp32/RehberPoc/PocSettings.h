@@ -56,10 +56,15 @@ bool saveHapticThreshold(uint16_t permille);
 // the part) and so does "sos" (an alarm being sent ends by itself).
 bool resetAndSave();
 
-// An SOS that is being sent (PocRuntime keepSos byte): its own NVS key "sos", outside the setup groups, so a reset in
+// An SOS that is being sent (PocRuntime keepSos record): its own NVS key "sos", outside the setup groups, so a reset in
 // the middle does not lose the alarm. 0 = none (the key is removed). Loop task only.
-uint8_t keptSos();
-bool keepSos(uint8_t code);
+uint32_t keptSos();
+bool keepSos(uint32_t record);
+
+// The server that knows the number of an SOS (poc_net::sosIdServer): its own NVS key "sid", written when it changes. An SOS
+// may come before the first reply after a power-on, and only such a server gets the slow tries. Loop task only.
+uint32_t sosIdServer();
+void keepSosIdServer(uint32_t mark);
 
 // The alarms (TELEFONSUZ_AJAN.md section 4.17): their own NVS key "alm", outside the setup groups, written after every
 // change and when one rings. An unknown length or version reads as none. Loop task only.

@@ -72,6 +72,8 @@ class PhraseTest(unittest.TestCase):
     def test_relook(self):
         for text in ('tekrar bak', 'bir daha dene', 'yeniden çek', 'şimdi bak', 'peki tekrar bak'):
             self.assertEqual(relook_kind(f(text)), 'explicit', text)
+        for text in ('yanıldın, tekrar bak', 'yanlış okudun', 'hayır yanlış okudun', 'olmadı bir daha dene'):   # 27 Dec 2026: the same answer was played again
+            self.assertEqual(relook_kind(f(text)), 'explicit', text)
         for text in ('ya bu?', 'peki bunun?', 'bu da', 'bunu da oku', 'şimdi?', 'peki ya bu'):
             self.assertEqual(relook_kind(f(text)), 'context', text)
         for text in ('tekrar oku', 'tekrar et', 'bu ne', 'bu ne renk', 'şimdi saat kaç', ''):
@@ -637,7 +639,7 @@ class EverydayTest(unittest.TestCase):
         # "tuşlar" also answers the help menu's question; medicine and "dur" are unchanged
         self.say('ne yapabilirsin')
         self.assertEqual(self.say('tuşlar').intent, 'help_buttons')
-        self.assertEqual(match_intent('bu ilaç nasıl kullanılır'), ('ask', {'kind': 'dosage'}))
+        self.assertEqual(match_intent('bu ilaç nasıl kullanılır'), ('ask', {'kind': 'dosage', 'now': True}))
         self.assertEqual(match_intent('durdur'), ('stop', {}))
 
     def test_qr_read_out_in_turkish(self):

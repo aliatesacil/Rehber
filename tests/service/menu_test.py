@@ -135,6 +135,86 @@ class LeaderTest(unittest.TestCase):
                 self.assertEqual(clean.getpixel((x, y)), ink, (x, y))
 
 
+class EdgeTest(unittest.TestCase):
+    """27 Dec 2026, real Gemma: the menu ran out of the photo on the right, both readers saw "9" of "95,00": 7 of 7 prices wrong."""
+
+    def lines(self, right):
+        import cut_frame
+        import io
+        from PIL import Image
+        photo = io.BytesIO()
+        Image.new('RGB', (1000, 750), 'white').save(photo, 'JPEG')
+        rows = (('Mercimek', 'Çorbası', '90,00'), ('Yayla', 'Çorbası', '85,00'))
+
+        def run(image, psm):
+            text = cut_frame.Text('\n'.join(' '.join(row) for row in rows))
+            scale, words = image.width / 1000, []
+            for n, row in enumerate(rows):
+                for word, left in zip(row, (60, 260, right - 90)):
+                    words.append((left * scale, (100 + 80 * n) * scale, 18 * len(word) * scale, 30 * scale, 95.0, word))
+            text.meta = {'layout': (layout := {'words': words, 'size': image.size, 'angle': 0}), 'cut': cut_frame.cut_words(layout, image)}
+            return text
+        return menu.second_lines(photo.getvalue(), run)
+
+    def ask(self, right):
+        return menu.read(b'x', lambda *a, **k: {**DATA, 'sections': DATA['sections'][:1]}, second=lambda jpeg: self.lines(right))
+
+    def test_a_price_at_the_edge_is_not_confirmed(self):
+        said = self.ask(right=996)[1]
+        self.assertNotIn('lira', said)
+        self.assertEqual(said.count(menu.UNSURE), 2)
+        self.assertIn('Yazının sağı kadraj dışında', said)
+
+    def test_a_menu_inside_the_frame_is_told_as_before(self):
+        self.assertEqual(self.ask(right=900)[1], 'Menü: Köşe Kebap. Çorbalar: Mercimek Çorbası, 90 lira. Yayla Çorbası, 85 lira.')
+
+    def test_the_photo_is_looked_at_near_the_edge(self):
+        """A menu that is whole, its prices close to the edge: paper between them, so the prices are told."""
+        self.assertIn('90 lira', self.ask(right=979)[1])
+
+    def test_numbered_rows(self):
+        """"1. Kuru Fasulye 95,00" -> "9": the "9." of another row says nothing about that price."""
+        import cut_frame
+        words = [(900.0, 100.0, 90.0, 40.0, 95.0, '9'), (60.0, 500.0, 30.0, 40.0, 95.0, '9.'), (120.0, 500.0, 90.0, 40.0, 95.0, 'Sütlaç')]
+        self.assertNotIn('9', cut_frame.without_cut('Fasulye 9\n9. Sütlaç', {'layout': {'words': words, 'size': (1000, 750), 'angle': 0}}))
+
+    def test_the_number_of_a_name_is_not_its_price(self):
+        """"Çay 2 bardak … 28,00" cut to "2": the pass that saw no price at all has the "2" of the name last."""
+        data = {'menu': True, 'title': '', 'sections': [{'name': '', 'rows': [{'name': 'Çay 2 bardak', 'price': '2 TL'}]}]}
+        self.assertIn(menu.UNSURE, read(data, ['Çay 2 bardak'])[1])
+        data['sections'][0]['rows'][0] = {'name': 'Menü 3', 'price': '3 TL'}
+        self.assertIn(menu.UNSURE, read(data, ['Menü 3 ....'])[1])
+        data['sections'][0]['rows'][0] = {'name': 'Çay 2 bardak', 'price': '2 TL'}
+        for line in ('Çay 2 bardak 2 TL', 'Çay 2 bardak 2 lira', 'Çay 2 bardak ... 2,00 TL porsiyon'):
+            self.assertIn('2 lira', read(data, [line])[1], line)
+
+    def test_tesseract_gives_the_places_too(self):
+        """Without them the rule above would silently be off."""
+        from pathlib import Path as P
+        from unittest import mock
+        from PIL import Image
+
+        def tesseract(command, **kwargs):
+            out = P(command[2])
+            out.with_suffix('.txt').write_text('Çay 25,00', encoding='utf-8')
+            out.with_suffix('.tsv').write_text('\t'.join(['level'] + ['x'] * 11) + '\n' + '\t'.join(
+                ['5', '1', '1', '1', '1', '2', '900', '40', '98', '30', '95', '25,00']) + '\n', encoding='utf-8')
+        with mock.patch.object(menu.subprocess, 'run', tesseract):
+            text = menu._tesseract(Image.new('L', (1000, 100), 255), 6)
+        self.assertEqual(text, 'Çay 25,00')
+        self.assertEqual([word[5] for word, _ in text.meta['cut']], ['25,00'])
+        with mock.patch.object(menu.subprocess, 'run', side_effect=OSError):
+            self.assertEqual(menu._tesseract(Image.new('L', (1000, 100), 255), 6), '')
+
+    def test_a_reader_that_knows_no_places(self):
+        import io
+        from PIL import Image
+        photo = io.BytesIO()
+        Image.new('RGB', (200, 100), 'white').save(photo, 'JPEG')
+        got = menu.second_lines(photo.getvalue(), lambda image, psm: 'Çay 25,00\n\n')
+        self.assertEqual((list(got), got.way), ([['Çay 25,00']] * 3, ''))
+
+
 class AskTest(unittest.TestCase):
     def setUp(self):
         self.menu = read()[0]

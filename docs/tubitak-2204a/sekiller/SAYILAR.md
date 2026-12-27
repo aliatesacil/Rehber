@@ -53,6 +53,7 @@ Bu dosyadaki sayılar ölçüm JSON dosyalarından hesaplanır. Rapordaki sayıl
 - İki yan (uzaklaş): 534/600 = %89,0
 - Çok küçük (yaklaş): 83/600 = %13,8
 - Tam kadraj (ipucu yok): 600/600 = %100,0
+- Kesik yazıdaki 115 hata: 64 ipucu yok, 51 yanlış yön (İki yan (uzaklaş) karesinde "Sol kesik" 44; İki yan (uzaklaş) karesinde "Sağ kesik" 7)
 
 ### Kadraj koçu yeniden üretim (tohum [22])
 
@@ -78,6 +79,14 @@ Bu dosyadaki sayılar ölçüm JSON dosyalarından hesaplanır. Rapordaki sayıl
 
 - Bedenle eşleşmiş: 45/45 ≤ 4,3 kPa; en kötü 4,22 kPa; en iyi 2,26 kPa
 - Tek beden M: 20/45 ≤ 4,3 kPa; en kötü 10,20 kPa
+- Tek beden başka seçilseydi eşik altında kalan: XS 5, S 14, M 20, L 20, XL 11 (/45)
+- Duyarlılık, bedenle eşleşmiş: doku 25 kPa/mm ve kayış 1,5 N → 37/45 (en kötü 4,95 kPa); aynı doku, kayış 1,0 N → 45/45 (en kötü 3,78 kPa); doku 15 kPa/mm, sıkı kayış 3,0 N → 3/45 (en kötü 7,10 kPa)
 - PoC v82 (70 × 63 × 33 mm, düz taban): kütle 120,0 g; tepe basınç (rahat) 5,72–5,89 kPa
 - Normal v83 (41 × 47 mm, düz taban + PPG kubbesi): kütle 19,9 g; tepe basınç (rahat) 13,05–14,33 kPa
 - v84 M (alt yüz R 44 mm): kütle 16,9 g; tepe basınç (rahat) 2,59–5,76 kPa
+
+## Deney A'nın gücü (hesap; ölçüm değil)
+
+- 270 fotoğraf, en çok 495 okuma: fark %80 olasılıkla ancak modelin yanlış oranı en az %1,83 ise gösterilir; 0 yanlışta üst sınır (3/n) %0,61
+- 180 fotoğraf, en çok 330 okuma: fark %80 olasılıkla ancak modelin yanlış oranı en az %2,74 ise gösterilir; 0 yanlışta üst sınır (3/n) %0,91
+- 120 fotoğraf, en çok 220 okuma: fark %80 olasılıkla ancak modelin yanlış oranı en az %4,10 ise gösterilir; 0 yanlışta üst sınır (3/n) %1,36

@@ -27,7 +27,8 @@ Blind and low-vision people often need help to read the dose and expiry date on 
 - The images are synthetic and the vision-language model's errors were simulated. Experiment A is designed to measure both readers on 270 real photos. ⟦State what was actually measured.⟧
 - Without the vision-language model, numbers are checked by two passes of the same OCR engine, and the two can share an error: over six computational runs, 11 of 48 wrong answers got through (5 wrong numbers, 6 missing strengths that were not announced).
 - The local vision-language model (Gemma 4 E4B, about 6.6 GB) needs a computer with an 8 GB graphics card. That computer is not in the parts cost, and the wristband must reach it over a network. No internet or cloud service is needed.
-- ⟦If the proof-of-concept has not been assembled, say so: "Experiment A used the same camera board on a bench rig."⟧
+- The proof-of-concept has been assembled (case printed, camera board reading inside it), but it has not been measured yet. ⟦After Experiment A, say how the photos were taken: "the same camera board on a bench rig" or "the assembled prototype".⟧
+- The comfort result is a model and depends on its assumptions: with stiffer tissue (25 kPa/mm) 37 of 45 wrists stay under the limit, and with a tight strap (3 N) only 3.
 - No user study yet. It will run only after ethics permissions are granted.
 - Obstacle warning with a single-zone distance sensor failed its target (48.9 % vs 95 %), so the device does not replace the white cane.
 

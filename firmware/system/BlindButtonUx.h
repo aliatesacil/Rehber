@@ -114,8 +114,9 @@ class BlindButtonUx {
   // activeWaitOrSpeech: when true, pressing STOP triggers instant 0-ms barge-in StopAll on press.
   // worn: when false and accidentalShieldWhenOffWrist is set, ignores accidental READ presses
   // (STOP and SOS remain unconditionally active).
+  // chordLateMs: both keys were down this long before the caller could tell (KeyChord.h); the SOS hold counts from the press.
   UserAction poll(bool readPressed, bool stopPressed, uint32_t nowMs,
-                  bool activeWaitOrSpeech = false, bool worn = true) {
+                  bool activeWaitOrSpeech = false, bool worn = true, uint32_t chordLateMs = 0) {
     UserAction action = UserAction::None;
 
     // Expire bounce guard timestamp cleanly across 49.7-day uint32 rollover.
@@ -127,7 +128,7 @@ class BlindButtonUx {
     if (readPressed && stopPressed) {
       pendingTaps_ = 0;
       if (!(prevRead_ && prevStop_)) {
-        chordDownAt_ = nowMs;
+        chordDownAt_ = nowMs - chordLateMs;
         chordHandled_ = false;
       }
       readHandled_ = true;

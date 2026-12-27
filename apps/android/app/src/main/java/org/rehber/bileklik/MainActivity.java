@@ -3375,6 +3375,7 @@ public final class MainActivity extends Activity
                 String spoken =
                     SmartTextAnalyzer.answer(
                         text, read.analysis, SmartTextAnalyzer.QuestionIntent.FULL, profile, smartMode);
+                if (read.unsurePlace) spoken += " Bütün kâğıt kadraja girecek kadar uzaklaşıp yeniden çek.";
                 if (!text.isEmpty()
                     && !source.isRecycled()
                     && BanknoteRecognizer.looksLikeBanknote(text)) {
@@ -3421,18 +3422,19 @@ public final class MainActivity extends Activity
         .onSuccessTask(
             first -> {
               String text = first.getText().trim();
+              List<String> unsure = image.isRecycled() ? null : InstantReadActivity.unsureWords(first, image, rotation);
               LocalDate today = LocalDate.now();
               Bitmap other =
                   CriticalValueLock.needsSecondReading(text, today) && !image.isRecycled()
                       ? rescaled(image) : null;
-              if (other == null) return Tasks.forResult(CriticalValueLock.ofTwoReadings(text, "", today));
+              if (other == null) return Tasks.forResult(CriticalValueLock.ofTwoReadings(text, "", unsure, today));
               return recognizer
                   .process(InputImage.fromBitmap(other, rotation))
                   .continueWith(
                       second -> {
                         other.recycle();
                         String again = second.isSuccessful() ? second.getResult().getText() : "";
-                        return CriticalValueLock.ofTwoReadings(text, again, today);
+                        return CriticalValueLock.ofTwoReadings(text, again, unsure, today);
                       });
             });
   }

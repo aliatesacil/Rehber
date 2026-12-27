@@ -9,8 +9,8 @@ Birleştirme rehberi: [v82 README](../../../mechanical/v82-poc-dilimlenmis/READM
 ## Yükleme
 
 ```sh
-.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam firmware/esp32/RehberPocKasaTest
-.tools/arduino-cli upload  --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 firmware/esp32/RehberPocKasaTest
+.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam firmware/esp32/RehberPocKasaTest
+.tools/arduino-cli upload --fqbn esp32:esp32:esp32cam -p /dev/ttyUSB0 firmware/esp32/RehberPocKasaTest
 .tools/arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200
 ```
 

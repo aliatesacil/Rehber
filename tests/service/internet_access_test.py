@@ -1,6 +1,7 @@
 """Telefonsuz, internet üzerinden: scripts/hardware/run_server.py ve internet_check.py (gerçek TLS, bu makinede)."""
 import contextlib
 import io
+import json
 import os
 import socket
 import ssl
@@ -8,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -152,6 +154,84 @@ class RunServer(unittest.TestCase):
         self.assertEqual(env['REHBER_DESK'], '0')
         self.assertEqual(env['REHBER_TOKEN'], TOKEN)
         self.assertEqual(rs.environment({'REHBER_WHISPER_MODEL': 'base'}, TOKEN, Path('/yok'))['REHBER_WHISPER_MODEL'], 'base')
+
+    def test_the_fair_opens_nothing_personal(self):
+        mine = {'REHBER_TOKEN': TOKEN, 'REHBER_SOS_NOTIFIERS': 'telegram', 'REHBER_SOS_TELEGRAM_CHAT_IDS': '1', 'REHBER_WEB': '1',
+                'REHBER_CONNECTORS': 'mail', 'REHBER_GEOCODER': 'nominatim', 'REHBER_METRICS_FILE': '/x', 'PATH': '/usr/bin'}
+        env = rs.environment(rs.fair(mine), TOKEN, Path('/yok'))
+        for name in ('REHBER_SOS_NOTIFIERS', 'REHBER_SOS_TELEGRAM_CHAT_IDS', 'REHBER_WEB', 'REHBER_CONNECTORS', 'REHBER_GEOCODER',
+                     'REHBER_METRICS_FILE'):
+            self.assertNotIn(name, env)
+        self.assertEqual((env['REHBER_TOKEN'], env['REHBER_STATE_DB'], env['REHBER_MANAGE'], env['PATH']), (TOKEN, '', '0', '/usr/bin'))
+
+    def start(self, *argv, env=()):
+        """main() sahte bir uygulamayla: (create_app anındaki ortam, HOME'da oluşan dosyalar, çıkış iletisi)."""
+        seen, app = {}, types.SimpleNamespace(create_app=lambda: seen.update(os.environ) or ping_app(TOKEN))
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(sys.modules, {'service': app}), \
+                mock.patch.dict(os.environ, {'HOME': home, 'REHBER_TOKEN': TOKEN, 'REHBER_WARMUP': '0', **dict(env)}), \
+                mock.patch.object(rs.shutil, 'which', lambda *a, **k: '/usr/bin/tesseract'), \
+                mock.patch.object(rs.Server, 'serve_forever', side_effect=KeyboardInterrupt), \
+                mock.patch.object(rs, 'load_model'), mock.patch.object(sys, 'path', list(sys.path)), \
+                contextlib.redirect_stdout(io.StringIO()) as self.printed:
+            try:
+                said = rs.main(list(argv))
+            except SystemExit as e:
+                said = str(e)
+            return seen, sorted(x.name for x in Path(home).rglob('*')), said
+
+    def test_the_fair_leaves_no_file(self):
+        env, files, code = self.start('--port', '0', '--sergi', env={'REHBER_CONNECTORS': 'mail'})
+        self.assertEqual((env['REHBER_STATE_DB'], files, code), ('', [], 0))
+        self.assertNotIn('REHBER_CONNECTORS', env)
+        env, files, code = self.start('--port', '0')
+        self.assertTrue(env['REHBER_STATE_DB'].endswith('rehber.db'))
+        self.assertIn('rehber', files)
+
+    def test_an_emergency_that_reaches_nobody_is_said_at_the_start(self):
+        # Ayarsız sunucu SOS'a not_configured diyordu; kullanıcı bunu ilk gerçek çağrıda öğrenirdi (27 Aralık)
+        ready = {'REHBER_SOS_NOTIFIERS': 'telegram', 'REHBER_SOS_TELEGRAM_BOT_TOKEN': 't', 'REHBER_SOS_TELEGRAM_CHAT_IDS': '1'}
+        half = {**ready, 'REHBER_SOS_TELEGRAM_CHAT_IDS': ''}
+        for env, argv, there in (({}, (), True), ({'REHBER_SOS_NOTIFIERS': 'log'}, (), True), (half, (), True),
+                                 (ready, (), False), (ready, ('--sergi',), None)):
+            with self.subTest(env=env, argv=argv):
+                self.start('--port', '0', *argv, env=env)
+                said = self.printed.getvalue()
+                self.assertEqual('SOS bildirimi kurulu değil: imdat çağrısı kimseye gitmez' in said, there is True)
+                self.assertEqual('REHBER_SOS_NOTIFIERS' in said, there is True)      # nasıl kurulacağı
+                self.assertEqual('sergi kipi: SOS kimseye gitmez' in said, there is None)
+
+    def test_a_busy_port_says_what_to_do(self):
+        with socket.socket() as taken:
+            taken.bind(('127.0.0.1', 0))
+            taken.listen()
+            port = taken.getsockname()[1]
+            said = self.start('--port', str(port))[2]
+        self.assertIn(f'{port} kapısı açılamadı', said)
+        self.assertIn('başka bir pencerede', said)
+
+    def test_the_model_is_loaded_before_the_first_question(self):
+        asked, said, stop = [], [], threading.Event()
+
+        def ollama(env, start):
+            asked.append(json.loads(env['wsgi.input'].read(int(env['CONTENT_LENGTH']))))
+            if len(asked) == 2:
+                stop.set()
+            start('200 OK', [])
+            return [b'{}']
+        srv = rs.make(ollama, 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        say = lambda text, flush: said.append(text)      # noqa: E731
+        url = f'http://127.0.0.1:{srv.server_address[1]}'
+        rs.load_model(url, 'm', 8192, stop, every=0.01, say=say)
+        self.assertEqual(asked, [{'model': 'm', 'keep_alive': '30m', 'options': {'num_ctx': 8192}}] * 2)
+        with socket.socket() as s:
+            s.bind(('127.0.0.1', 0))
+            closed = s.getsockname()[1]
+        rs.load_model(f'http://127.0.0.1:{closed}', 'm', 8192, stop, say=say)
+        self.assertEqual(said[0], 'm hazır.')
+        self.assertIn('Ollama kapalıysa', said[1])
 
     def test_waiting_connections_are_limited(self):
         gate, inside, most, lock = threading.Event(), [0], [0], threading.Lock()

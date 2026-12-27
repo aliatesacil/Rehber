@@ -118,8 +118,13 @@ class AnswerWait {
     tickBaseMs_ = nowMs;
     tickWaitMs_ = t_.quietMs;
     fillerDone_ = stillDone_ = slowDone_ = false;
+    extraMs_ = 0;
     return WaitCue::Ack;
   }
+
+  // Time in which the work could not go on (something more urgent had the network): the wait ends that much later. The cues
+  // before its end come as always, because the wearer waits all the same.
+  void extend(uint32_t ms) { extraMs_ += ms; }
 
   // Updates real live pipeline stage (Capturing -> BoostingLowLight -> HoldingSteady -> Analyzing
   // -> Speaking). Speaking immediately terminates the wait so ticks never overlap the answer.
@@ -150,7 +155,7 @@ class AnswerWait {
   WaitCue poll(uint32_t nowMs) {
     if (!active_) return WaitCue::None;
     const uint32_t elapsed = uint32_t(nowMs - startMs_);
-    if (elapsed >= t_.timeoutMs) {
+    if (elapsed >= t_.timeoutMs + extraMs_) {
       active_ = false;
       stage_ = WaitStage::Idle;
       return WaitCue::Timeout;
@@ -204,6 +209,7 @@ class AnswerWait {
   WaitStage stage_ = WaitStage::Idle;
   uint8_t stageMask_ = 0;
   uint32_t startMs_ = 0;
+  uint32_t extraMs_ = 0;
   uint32_t tickBaseMs_ = 0;
   uint32_t tickWaitMs_ = 0;
   bool fillerDone_ = false;

@@ -80,7 +80,7 @@ struct Watch {
     s.cellFresh = steps % 100 == 0;
     s.clockValid = startMin != 0;
     s.localMin = startMin ? uint32_t(startMin + t / 60000) : 0;
-    s.wifiReady = wifi;
+    s.wifiReady = wifi; s.sosIds = true;
     s.wifiJoining = !wifi && (rest.phase() != RestPhase::Awake || rest.joining(t));   // as RehberPoc.ino
     rt.step(t, s);
     ++steps;
@@ -133,6 +133,24 @@ int main() {
   {++cases;  // both keys for three seconds out of the rest: the call for help goes out as soon as Wi-Fi is there, not 20 s later
    Watch w; w.joinTakesMs = 5000; w.keyFrom = w.stopFrom = 200030; w.keyTo = w.stopTo = 203300; w.run(200000 + 6500 - w.t);
    CHECK(w.io.sos == 1 && !w.io.said(Prompt::SosRetrying) && !w.io.said(Prompt::SosFailed));}
+  {++cases;  // an SOS that did not get through: it rests between the slow tries, and Wi-Fi comes once a minute for one
+   const auto late = [](Watch& w) { w.keyFrom = w.stopFrom = w.t + 50; w.keyTo = w.stopTo = w.t + 3400;
+     for (int i = 0; i < 40000 && !w.rt.sosLate(); ++i) { if (w.rt.sosState() == SosState::Sending) w.rt.onSosResult(agent::SosResult::Network, w.t); w.step(); }
+     CHECK(w.rt.sosLate()); w.run(125000); };
+   Watch w; w.networkThere = false; w.wifi = false; w.run(1000); late(w); CHECK(w.io.sos == 0 && w.io.said(Prompt::SosFailed));
+   w.wakes = 0; const uint32_t a = w.sleptMs; w.run(600000);
+   CHECK(w.wakes >= 8 && w.wakes <= 11 && w.sleptMs - a > 600000u * 80 / 100 && w.io.sos == 0);      // 8 s of looking for it, a minute's rest
+   w.networkThere = true; const uint32_t back = w.t; while (!w.io.sos && w.t - back < 90000) w.step();
+   CHECK(w.io.sos == 1 && w.wifi && w.t - back <= 72000); w.run(2000);
+   w.rt.onSosResult(agent::SosResult::Sent, w.t); w.run(5000); CHECK(w.io.said(Prompt::SosSentServer) && !w.rt.sosLate());
+   const unsigned k = w.wakes; w.run(130000); w.run(600000); CHECK(w.wakes == k && w.rest.phase() == RestPhase::Rest);
+   Watch v; late(v); const unsigned s0 = v.io.sos; const uint32_t b = v.sleptMs;                      // Wi-Fi is there, the server is not
+   for (uint32_t end = v.t + 600000, seen = s0, at = 0; int32_t(end - v.t) > 0;) {
+     v.step(); if (v.io.sos != seen) { seen = v.io.sos; at = v.t; } if (at && v.t - at >= 3000) { at = 0; v.rt.onSosResult(agent::SosResult::Network, v.t); }
+   }
+   CHECK(v.io.sos - s0 >= 8 && v.io.sos - s0 <= 11 && v.sleptMs - b > 600000u * 80 / 100);
+   // READ in the rest between two tries is a read like any other
+   v.keyFrom = v.t + 50; v.keyTo = v.keyFrom + 90; v.run(9000); CHECK(v.io.previews == 1 && !v.io.said(Prompt::ReadNoLink));}
   {++cases;  // a fall out of bed, at any moment of a slice
    for (uint32_t at = 200000; at < 200600; at += 7) {
      Watch w; w.fallAt = at; w.run(at + 9000 - w.t); CHECK(w.io.count(BleEvent::FallSuspected) == 1 && w.io.said(Prompt::FallQuestion));

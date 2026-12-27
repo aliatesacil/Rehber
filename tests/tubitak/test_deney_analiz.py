@@ -370,18 +370,19 @@ class DeneyA(unittest.TestCase):
         self.assertEqual({y: v['n'] for y, v in eski['olmayan'].items()}, {1: 0, 2: 0, 3: 0})
         self.assertIn('kaydı yok', calistir(['a', str(yol)])[1])
 
-    def tablo_yaz(self, d, hatalar, altin=None, ad='okumalar.csv'):
-        """Sentetik tablo: {ürün: {yol: yanlış fotoğraf sayısı}}, ürün başına bir SKT ve 9 fotoğraf."""
+    def tablo_yaz(self, d, hatalar, altin=None, ad='okumalar.csv', foto=9, yollar=(1, 2, 3), sessiz=()):
+        """Sentetik tablo: {ürün: {yol: yanlış fotoğraf sayısı}}, ürün başına bir SKT ve 9 fotoğraf; sessiz: susan yollar."""
         sutunlar = da.GEREKLI_SUTUNLAR['deney_a_okumalar.csv']
         satirlar, no = [], 0
         for u, h in hatalar.items():
-            for i in range(9):
+            for i in range(foto):
                 no += 1
-                for y in (1, 2, 3):
-                    yanlis = i < h.get(y, 0)
+                for y in yollar:
+                    yanlis = i < h.get(y, 0) or y in sessiz
                     satirlar.append({'foto_id': f'F{no:03d}', 'urun_id': u, 'kategori': 'gida', 'deger_id': f'{u}-skt', 'deger_turu': 'skt',
                                      'altin_deger': '03/2028', 'isik_hedef_lx': 300, 'isik_lx': 300, 'aci_derece': i, 'yol': y,
-                                     'okunan_deger': '08/2028' if yanlis else '03/2028', 'seslendirildi_mi': 1, 'cekinceli': 0,
+                                     'okunan_deger': '' if y in sessiz else '08/2028' if yanlis else '03/2028',
+                                     'seslendirildi_mi': int(y not in sessiz), 'cekinceli': 0,
                                      'dogru_mu': int(not yanlis), 'sure_s': 1})
         p = Path(d) / ad
         with p.open('w', encoding='utf-8', newline='') as f:
@@ -392,6 +393,33 @@ class DeneyA(unittest.TestCase):
         (Path(d) / 'altin.csv').write_text(altin or 'urun_id,kategori,deger_id,deger_turu,altin_deger\n' + ''.join(
             f'{u},gida,{u}-skt,skt,03/2028\n' for u in hatalar), encoding='utf-8')
         return p
+
+    def test_uc_sonuclarda_metin_durust(self):
+        """Kısaltılmış düzen, yalnız Yol 1, hiç konuşmayan okuyucu, yarım okuma: tablo susmaz, yanlış sayı yazmaz."""
+        def cikti(hatalar, sil=None, **kw):
+            with tempfile.TemporaryDirectory() as d:
+                p = self.tablo_yaz(d, hatalar, **kw)
+                if sil:
+                    p.write_text(''.join(s for s in p.read_text(encoding='utf-8').splitlines(True) if not sil(s)), encoding='utf-8')
+                kod, metin, hata = calistir(['a', str(p)])
+            self.assertEqual(kod, 0, hata)
+            return metin
+        dort = cikti({'U01': {2: 1}, 'U02': {}}, foto=4)
+        self.assertNotIn('dokuz', dort)
+        self.assertEqual(dort.count('4 fotoğraf'), 2, 'değer başına fotoğraf sayısı tablodan sayılır (120 fotoğraflık düzende 4)')
+        self.assertIn('8 fotoğraf · 24 satır', dort)
+        bir = cikti({'U01': {1: 1}, 'U02': {}}, yollar=(1,))
+        self.assertIn('Yalnız 1. yol okunmuş: yollar karşılaştırılamadı, H1 sınanmadı.', bir)
+        self.assertNotIn('| Ölçüt | Sonuç |', bir)
+        sifir = cikti({'U01': {}, 'U02': {}})
+        self.assertIn('| karşılanmadı (iki yolda da farklı sonuç yok: b = c = 0; azalma ölçülemedi) |', sifir)
+        suskun = cikti({'U01': {}, 'U02': {}}, sessiz=(1, 2, 3))
+        self.assertEqual(suskun.count('hiçbir değer söylenmedi; sıfır yanlış, doğru okuduğunu göstermez'), 3)
+        self.assertNotIn('3/n kuralıyla', suskun)
+        self.assertIn('| hesaplanamadı (model hiçbir değeri doğru okumadı) |', suskun)
+        yarim = cikti({'U01': {}, 'U02': {}}, sil=lambda s: s.startswith('F003,') and ',2,03/2028' in s)
+        self.assertIn('yolların satır sayısı eşit değil (1. yol 18, 2. yol 17, 3. yol 18)', yarim)
+        self.assertNotIn('eşit değil', sifir)
 
     def test_tek_urunden_gelen_anlamlilik_soylenir(self):
         """b=7, c=0 tek üründe: önceden yazılmış ölçüt 'karşılandı' der, karar satırı ürün düzeyinin desteklemediğini söyler."""
@@ -503,6 +531,18 @@ class Komutlar(unittest.TestCase):
         self.assertEqual(kod, 0)
         self.assertIn('| kutle | tam_cihaz | g | 5 | 120,20 ± 0,07 |', cikti)
         self.assertIn('| tambur_sesi | 30cm | 3 | 50,0 | 1/3 | 59,5 ± 0,0 |', cikti)
+
+    def test_b_iki_alet_birbirine_katilmaz(self):
+        """Aynı 2 basış hem videodan hem cihaz günlüğünden: n = 4 değil, alet başına 2."""
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'b.csv'
+            p.write_text('# SENTETİK\nolcum_turu,kosul,tekrar_no,deger,birim,arka_plan,model_degeri,alet,ortam_C,tarih,kim,not\n'
+                         + ''.join(f'gecikme_cevap,K1_300lx,{i},{v},s,,,{a},,,,\n' for a, x in (('video', 2), ('seri_gunluk_ttfa', 1))
+                                   for i, v in ((1, x), (2, x + 1))), encoding='utf-8')
+            kod, cikti, hata = calistir(['b', str(p)])
+        self.assertEqual(kod, 0, hata)
+        self.assertIn('| gecikme_cevap | K1_300lx [video] | s | 2 | 2,50 ± 0,71 |', cikti)
+        self.assertIn('| gecikme_cevap | K1_300lx [seri_gunluk_ttfa] | s | 2 | 1,50 ± 0,71 |', cikti)
 
     def test_c(self):
         kal = da.csv_oku(FIKSTUR / 'deney_c_kalibrasyon.csv')

@@ -2,6 +2,7 @@
 import importlib.util
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -456,6 +457,15 @@ class RealVoice(unittest.TestCase):
         with self.assertRaises(tts.SpeechTimeout):
             worker.wav('Görüntü bulanık. ' * 20, 1.0, timeout=0.02)
         self.assertGreater(len(worker.wav('Üç.', 1.0)), 1000)
+
+
+class NoTelemetry(unittest.TestCase):
+    def test_onnx_runtime_is_told_not_to_report(self):
+        # ONNX Runtime reads the switch once, when it loads: importing this module must be enough.
+        env = {k: v for k, v in os.environ.items() if k != 'ORT_DISABLE_TELEMETRY'}
+        code = f'import os, sys; sys.path.insert(0, {str(ROOT / "services/ocr")!r}); import tts; print(os.environ.get("ORT_DISABLE_TELEMETRY"))'
+        out = subprocess.run([sys.executable, '-c', code], env=env, capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), '1', out.stderr)
 
 
 if __name__ == '__main__':

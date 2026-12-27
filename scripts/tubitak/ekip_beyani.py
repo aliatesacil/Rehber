@@ -32,6 +32,13 @@ def kucuk(s):
     return s.replace('I', 'ı').replace('İ', 'i').lower()
 
 
+def tablo_oku(yol):
+    """Ölçüm CSV'si, başlıkla: Excel'in BOM'u, ';' ayırıcısı ve boş satırları sonucu değiştirmez, '#' notları atlanır."""
+    satirlar = [s for s in Path(yol).read_text(encoding='utf-8-sig').splitlines(keepends=True) if not s.startswith('#')]
+    ayrac = ';' if satirlar and satirlar[0].count(';') > satirlar[0].count(',') else ','
+    return [r for r in csv.reader(satirlar, delimiter=ayrac) if any(h.strip() for h in r)]
+
+
 def oku(yol=BEYAN):
     """CSV satırları. Excel'in noktalı virgülü, BOM'u ve Windows-1254 kaydı da okunur."""
     ham = Path(yol).read_bytes()

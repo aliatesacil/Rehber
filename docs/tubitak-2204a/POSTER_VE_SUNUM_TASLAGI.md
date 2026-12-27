@@ -1,13 +1,13 @@
 # REHBER: Poster, Sunum, Stant, Video ve Broşür Planı
 
-2204-A 2027 · Bölge ve final sergisi · Hazırlanma: 6 Aralık 2026 · Yenilenme: 26 Aralık 2026
+2204-A 2027 · Bölge ve final sergisi · Hazırlanma: 6 Aralık 2026 · Yenilenme: 27 Aralık 2026
 
 Bu belge poster, 10 dakikalık sunum, stant demosu, tanıtım videosu ve broşür için tek plandır. Eski taslaktaki sayılar (47 Android testi, 3.976 TL, en iyileme puanları, test sayaçları, sürüm kodları) kaldırıldı.
 
 **Uyulacak üç kural**
 
 1. **Sayılar tek kaynaktan gelir.** Her sayı ortak çerçevedeki kanonik listeden alınır (rapor ve özetteki sayılarla aynıdır). Listede olmayan bir sayı posterde, slaytta, videoda ya da broşürde kullanılmaz. Bir sayı değişecekse önce kanonik liste, sonra bu belge güncellenir.
-2. **Her sayının türü görünür.** ■ Hesaplamalı deney (gerçek yazılım, sentetik veri) · ▲ Model/benzetim · ● Fiziksel ölçüm · ○ Planlandı. Şu anda **hiç fiziksel ölçüm yok**. Ölçüm sonuçlarının yeri `⟦Deney A/B/C/D sonucu⟧` ile işaretlendi. Deney sonucu iyi de çıksa kötü de çıksa olduğu gibi yazılır.
+2. **Her sayının türü görünür.** ■ Hesaplamalı deney (gerçek yazılım, sentetik veri) · ▲ Model/benzetim · ● Fiziksel ölçüm · ○ Planlandı. 1. prototip toplandı ve kart kasanın içinde okuyor (ekip beyanı, 26 Aralık). Fotoğrafı yok ve şu anda **hiç fiziksel ölçüm yok**. Ölçüm sonuçlarının yeri `⟦Deney A/B/C/D sonucu⟧` ile işaretlendi. Deney sonucu iyi de çıksa kötü de çıksa olduğu gibi yazılır.
 3. **Marka, okul ve sponsor yer almaz.** Poster, slayt, video ve broşürde ticari ürün ya da marka adı, okul adı, okul logosu ve sponsor bulunmaz. Yalnız iki resmi logo konur: **T.C. Sanayi ve Teknoloji Bakanlığı** ve **TÜBİTAK**. Eski taslakta yanlışlıkla MEB logosu yazıyordu, düzeltildi. Parçalar nötr adlarla anılır: "kameralı mikrodenetleyici kartı", "açık kaynak OCR motoru", "yerel çalışan görsel dil modeli".
 
 > Bu belgedeki dosya yolları yalnız ekip içindir. Posterde, slaytta ve raporda dosya yolu ya da sürüm kodu yazılmaz. "1. prototip", "2. kuşak giyilebilir gövde", "düz tabanlı ara sürüm" denir.
@@ -304,16 +304,16 @@ Grafikler deney verisi gelince betiklerle üretilir ve rapordaki şekillerle ayn
 
 | Öğrenci | Slaytlar | Süre | Soru-cevapta sorumlu olduğu konular |
 |---|---|---|---|
-| Öğrenci 1 | 1, 2, 3, 4, 14 | 175 sn | Problem, literatür, araştırma sorusu, izin ve etik, YZ beyanı |
-| Öğrenci 2 | 5, 6, 7, 8 ve 9'un anlatımı | 205 sn | Okuma yazılımı, çift okuyucu, kadraj koçu, istatistik, gizlilik |
-| Öğrenci 3 | 9'da demoyu yapan, 10, 11, 12, 13 | 200 sn | Prototip, mekanik, konfor, titreşim, maliyet, pil güvenliği, sınırlılıklar |
+| Öğrenci 1 (donanım) | 9'da demoyu yapan, 10, 11, 12, 13 | 200 sn | Prototip, mekanik, konfor, titreşim, pil güvenliği |
+| Öğrenci 2 (yazılım) | 5, 6, 7, 8 ve 9'un anlatımı | 205 sn | Okuma yazılımı, çift okuyucu, kadraj koçu, gizlilik |
+| Öğrenci 3 (kayıt, rapor, etik) | 1, 2, 3, 4, 14 | 175 sn | Problem, literatür, yöntem ve istatistik, izin ve etik, maliyet ve rakipler |
 | **Toplam** | 14 slayt | **580 sn (9 dk 40 sn)** | 20 sn pay |
 
-Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya yalnızca cevap verin, konuyu baştan anlatmayın."
+Numaralar rol adıdır, kişi değildir; [KALAN_ISLER.md](KALAN_ISLER.md) ve [jüri belgesi 4.1](JURI_SORU_CEVAP.md) ile aynıdır. Hangi rolün kimde olduğunu ekip yazar. Yapay zekâ beyanını üçü de anlatabilmelidir. Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya yalnızca cevap verin, konuyu baştan anlatmayın."
 
 ### 3.3 Slaytlar
 
-#### Slayt 1: REHBER · Öğrenci 1 · 25 sn
+#### Slayt 1: REHBER · Öğrenci 3 · 25 sn
 
 1. **(sol üst) Emin olmadığı sayıyı söylemez.**
 2. REHBER: Görme Engelli Bireyler İçin Kritik Bilgiyi Doğrulayarak Okuyan Giyilebilir Bileklik
@@ -322,7 +322,7 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 - **Görsel:** 2. kuşak gövde bilekte (on_wrist) ve yanında 1. prototip fotoğrafı ⟦montaj sonrası⟧. İki logo altta.
 - **Konuşmacı notu:** "Bir ilaç kutusunda üç bilgi çok önemlidir: doz, son kullanma tarihi, fiyat. REHBER bu üç bilgiyi bilekten okuyor ama yalnız emin olduğunda söylüyor. Bunu nasıl yaptığımızı ve nasıl ölçtüğümüzü anlatacağız."
 
-#### Slayt 2: Kritik bilgi kutuda ama okunamıyor · Öğrenci 1 · 40 sn
+#### Slayt 2: Kritik bilgi kutuda ama okunamıyor · Öğrenci 3 · 40 sn
 
 1. **(sol üst) Doz, tarih ve fiyat basılı ama erişilemez.**
 2. Optik yardımcıyla bile ilaç bilgisini net okuyabilenlerin oranı: **%3** (McCann vd., 2012)
@@ -334,7 +334,7 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 - **Görsel:** Markası bantla kapatılmış boş ilaç kutusu; Braille yalnız ad satırında.
 - **Konuşmacı notu:** "Bu kutuda Braille var ama yalnız ilacın adı yazıyor. Son kullanma tarihi yok, fiyat yok. Optik yardımcı kullanan kişilerin bile yalnız yüzde üçü ilaç bilgisini net okuyabiliyor."
 
-#### Slayt 3: Bugünkü çözümler neden yetmiyor? · Öğrenci 1 · 45 sn
+#### Slayt 3: Bugünkü çözümler neden yetmiyor? · Öğrenci 3 · 45 sn
 
 1. **(sol üst) Üç engel: eller, kadraj, yanlış sayı.**
 2. Telefon iki el ister, oysa bir el çoğu zaman baston ya da poşet tutar.
@@ -346,7 +346,7 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 - **Görsel:** Üç ikon (el, kadraj, yanlış sayı), her birinin altında bir sayı.
 - **Konuşmacı notu:** "Yanlış sayı söylemek hiç söylememekten daha tehlikeli. Örneğin 100 miligramı 200 diye duymak. Projemizin çıkış noktası bu oldu."
 
-#### Slayt 4: Araştırma sorusu ve hipotezler · Öğrenci 1 · 45 sn
+#### Slayt 4: Araştırma sorusu ve hipotezler · Öğrenci 3 · 45 sn
 
 1. **(sol üst) Bilekten, eller serbestken ve yanlış bilgi duymadan okumak mümkün mü?**
 2. H1 Güvenlik: İki okuyucu aynı değeri okumadıkça sus → yanlış kritik değer en az 100 kat azalır, doğruların en az %90'ı söylenir.
@@ -396,7 +396,7 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 #### Slayt 8: H2 bulgusu: kadraj koçu · Öğrenci 2 · 40 sn
 
 1. **(sol üst) Kesik yazıda %96,2 doğru yön.** ■
-2. 2.885 / 3.000 (tohumlara göre %95,7 ve %96,7)
+2. 2.885 / 3.000 (tohumlara göre %95,7 ve %96,7). Kalan 115: 64'ünde sustu, 51'inde yanlış yön (iki yandan kesik yazı)
 3. Tam kadrajda gereksiz ipucu: 0 / 600 (%95 üst sınır %0,64)
 4. "Uzaklaş": %89
 5. **Zayıf nokta: "yaklaş" (çok küçük yazı) %13,8**
@@ -406,45 +406,46 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 - **Görsel:** Şekil 3 (yön çubukları, zayıf nokta vurgulu).
 - **Konuşmacı notu:** "İpucunu OCR'nin bulduğu kelime kutularından çıkarıyoruz: kutular sol kenara dayanıyorsa yazı solda kesilmiştir. Yazı çok küçükse kutu da çıkmadığı için yön veremiyoruz. Bunu saklamıyoruz, bir sonraki işimiz bu."
 
-#### Slayt 9: Canlı deneme · Öğrenci 3 cihazı kullanır, Öğrenci 2 anlatır · 60 sn
+#### Slayt 9: Canlı deneme · Öğrenci 1 cihazı kullanır, Öğrenci 2 anlatır · 60 sn
 
 1. **(sol üst) Siz seçin, bileklik okusun.**
 2. Bir boş kutu seçin.
-3. OKU → titreşim → (gerekirse) kadraj ipucu → okuma
+3. Oku → (gerekirse) kadraj ipucu → okuma
 4. Kasıtlı olarak kötü kutu: cihaz doğrulayamadığı sayıyı söylemez.
 
 - **Görsel:** Büyük "Canlı deneme" yazısı. Arka planda 20 sn'lik yedek demo videosu hazır bekler, yalnız gerekirse oynatılır.
-- **Akış:** Öğrenci 2 jüriye üç numaralı boş kutu uzatır (Deney A setinden) ve "Birini seçer misiniz?" diye sorar. Öğrenci 3 bir elinde katlanır bastonu tutar, OKU'ya basar. Kadraj ipucu gelirse bileğini çevirir. Cihaz okur, Öğrenci 2 kutudaki değeri gösterir. Ardından kasıtlı kötü kutu (parlak ya da buruşuk) okutulur. Cihaz "Doz bilgisini doğrulayamadım, bu yüzden söylemiyorum." der.
+- **Akış:** Öğrenci 2 jüriye üç numaralı boş kutu uzatır (Deney A setinden) ve "Birini seçer misiniz?" diye sorar. Öğrenci 1 bir elinde katlanır bastonu tutar, bileğindeki prototipi kutuya çevirir. Öğrenci 2 dizüstünde Boşluk tuşuna basar. Kadraj ipucu gelirse Öğrenci 1 bileğini çevirir. Cevap dizüstünden duyulur, Öğrenci 2 kutudaki değeri gösterir. Ardından kasıtlı kötü kutu (parlak ya da buruşuk) okutulur. Cihaz "Doz bilgisini doğrulayamadım, bu yüzden söylemiyorum." der.
 - **Konuşmacı notu (Öğrenci 2):** "Yanlış söylemek yerine susması projenin kalbi. Şimdi kutuyu biraz çevirelim." Demo 60 sn'yi aşarsa kesilir ve video açılmaz. Sonraki slayta geçilir.
+- **Açıkça söylenir:** "Prototip burada USB kablosuyla bağlı. Tuş, ses ve hesap şu an dizüstünde." USB'li düzenekte saatin kendi tuşu, hoparlörü ve titreşimi çalışmaz ([gün planı](../guides/SERGI_GUNU.md)).
 - **Ön koşul:** İnternet gerekmez; ekran kartlı dizüstü, prize takılı ve model önceden yüklenmiş olmalıdır (ilk yükleme birkaç saniye sürer, provada ölçün). Dizüstü yoksa ya da model açılmadıysa çift okuyucu anı canlı yapılmaz, yedek video gösterilir. Hangisinin yapılacağına odaya girmeden önce karar verilir.
 
-#### Slayt 10: 1. prototip ve tezgâh ölçümleri · Öğrenci 3 · 40 sn
+#### Slayt 10: 1. prototip ve tezgâh ölçümleri · Öğrenci 1 · 40 sn
 
 1. **(sol üst) Hazır modüllerle kurduğumuz çalışan prototip.**
 2. Kamera kartı, dönen kamera tamburu, hoparlör, titreşim motoru, 400 mAh pil
 3. Kasa: tek tablada 52,55 g PETG, 6 sa 29 dk, 12 parça
-4. Cihaz yazılımı gerçek karta derlendi (program %74, RAM %34; yazılım değişince güncelleyin).
+4. Cihaz yazılımı gerçek karta derlendi (program alanının yaklaşık %75'i, belleğin yaklaşık %35'i).
 5. Kütle, pil süresi, 30 dk sonra sıcaklık: ⟦Deney B sonucu⟧ ●
 6. Tuştan ilk sese gecikme (n = 20): ⟦Deney B sonucu⟧ ●
 7. Titreşim sözlüğü: karışan takton çifti 55 → 0 ▲
 
 - **Görsel:** Patlatılmış görünüm ve gerçek fotoğraf yan yana.
-- **Konuşmacı notu:** "Bu prototip masada ve bilekte kanıt için yapıldı, giyilebilir son hâli değil. Ölçtüğümüz her şeyin aletini ve tekrar sayısını raporda yazdık."
+- **Konuşmacı notu:** "Bu prototip masada ve bilekte kanıt için yapıldı, giyilebilir son hâli değil. Ölçtüğümüz her şeyin aletini ve tekrar sayısını raporda yazdık." [Son cümle yalnız Deney B yapıldıysa söylenir. Yapılmadıysa 5. ve 6. satır "ölçülmedi" olur.]
 
-#### Slayt 11: Yineleme: tamburdan sabit kameraya, tek bedenden 7 bedene · Öğrenci 3 · 50 sn
+#### Slayt 11: Yineleme: tamburdan sabit kameraya, tek bedenden 7 bedene · Öğrenci 1 · 50 sn
 
 1. **(sol üst) Kendi testimiz tasarımı değiştirdi.**
 2. Tambur giyilebilir gövdede: motor kabukla 33,8 mm³ çakıştı ve 0,45 mm taştı.
 3. Karar: sabit kamera, dokunsal sürgülü kapak ve Hall algılayıcı
 4. Düz taban 13,1–14,3 kPa → 7 beden 2,6–5,8 kPa ▲
-5. Yetişkin: 45 bileğin 45'inde ≤ 4,3 kPa (tek bedenle 20/45) · çocuk: 16 / 30 → 27 / 30 ▲
+5. Yetişkin: 45 bileğin 45'inde ≤ 4,3 kPa (tek bedenle 20/45) · çocuk: 16 / 30 → 27 / 30 ▲ Varsayıma duyarlı: sert dokuda 37/45, sıkı kayışta 3/45
 6. Gövde 16,9 g (1. prototip ≈ 120 g, tahmin)
 7. Bilek fantomunda ölçüm: ⟦Deney C sonucu⟧ ●
 
 - **Görsel:** Yineleme şeridi (posterdeki R2) ve üç kesit.
 - **Konuşmacı notu:** "Tamburu çok sevmiştik ama bilekte sığmadı. Hareketli parçayı çıkardık, mahremiyeti dokunarak kapatılan bir kapakla koruduk. Bilekler farklı eğrilikte olduğu için tek beden yetmedi. Beden tarağı masada, deneyebilirsiniz."
 
-#### Slayt 12: Maliyet ve etki · Öğrenci 3 · 40 sn
+#### Slayt 12: Maliyet ve etki · Öğrenci 1 · 40 sn
 
 1. **(sol üst) 3.737,93 TL: 1. prototip cihazın parça maliyeti.**
 2. Parça 3.287,93 + kargo 450 TL; alet ve sarf dahil 7.201,41 TL
@@ -456,18 +457,19 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 - **Görsel:** İki ayrı kart ("parça maliyeti" ve "satış fiyatı" etiketli). TL ve $ aynı grafiğe konmaz.
 - **Konuşmacı notu:** "Satış fiyatıyla parça maliyetini karşılaştırmak adil olmaz, bunu biliyoruz. Seri üretimde montaj, kalite kontrol ve destek de eklenir."
 
-#### Slayt 13: Sınırlılıklar ve sonraki adım · Öğrenci 3 · 40 sn
+#### Slayt 13: Sınırlılıklar ve sonraki adım · Öğrenci 1 · 40 sn
 
-1. **(sol üst) Neyi bilmediğimizi de ölçtük.**
-2. H1 ve H2 sentetik görüntülerle yapıldı, model hataları benzetildi. Gerçek fotoğraf sonucu: Deney A.
+1. **(sol üst) Neyi bilmediğimizi de söylüyoruz.**
+2. H1 ve H2 sentetik görüntülerle yapıldı, model hataları benzetildi. Gerçek fotoğraf sonucu: Deney A. H1'in 100 kat ve H3'ün %95 hedefi ilk hesaplardan sonra yazıldı.
 3. Konfor sonuçları model, ölçüm Deney C'de.
 4. Engel uyarısı: zamanında uyarı %48,9 (hedef %95) → baston yerine geçmez ▲
 5. İnsanlı testler yalnız izin ve onam sonrası: Deney D (telefon / koçsuz / koçlu) ve Deney E (titreşim) ○
 6. Tıbbi cihaz olarak sunmuyoruz; ürünleşirse sınıfı TİTCK'ya sorulur.
+7. Sonraki tasarım: hazır modüllü saat. Çizildi; üretilmedi, ölçülmedi ○
 
 - **Konuşmacı notu:** "Bölgeye kadar izin gelirse Deney D'nin sonuçlarını buraya koyacağız. Gelmezse insanlı veri göstermeyeceğiz."
 
-#### Slayt 14: Üç sayı · Öğrenci 1 · 20 sn (üç öğrenci ayakta)
+#### Slayt 14: Üç sayı · Öğrenci 3 · 20 sn (üç öğrenci ayakta)
 
 1. **(sol üst) Emin olmadığı sayıyı söylemez.**
 2. **⟦Deney A sonucu⟧**: gerçek fotoğrafta yanlış kritik değer (benzetimde 10 / 67.500)
@@ -481,7 +483,7 @@ Konu sorumlusu soruyu cevaplar, diğerleri gerekirse kısa ekleme yapar. "Soruya
 | Durum | Ne yapılır | Ne söylenir |
 |---|---|---|
 | Cihaz açılmıyor ya da okumuyor (10 sn) | Slayt içindeki 20 sn'lik videoyu oynat | "Cihazımız şu an yanıt vermiyor. Aynı denemenin videosunu gösteriyoruz. Standımızda canlı deneyebilirsiniz." |
-| İnternet yok | Hiçbir şey değişmez; demo zaten yerel ağda | "Okumak için internete ihtiyacımız yok; iki okuyucu da bu bilgisayarda." |
+| İnternet yok | Hiçbir şey değişmez; prototip dizüstüne USB kablosuyla bağlı | "Okumak için internete ihtiyacımız yok; iki okuyucu da bu bilgisayarda." |
 | Görsel dil modeli açılmadı | Yalnız klasik okuyucuyla devam edilir, çift okuyucu videoyla gösterilir | "Model bugün açılmadı. Klasik okuyucu okuyor; iki okuyuculu denemenin videosu burada." |
 | Ses duyulmuyor | Dizüstü ekranında okunan metin satırı gösterilir | "Cihazın söylediği ekranda da görünüyor." |
 | Süre aşılıyor | Slayt 10 ve 12'de konuşmacı notu kısaltılır, slayt sayısı değişmez | — |
@@ -491,7 +493,7 @@ Asla taklit edilmez: önceden kaydedilmiş ses canlıymış gibi çalınmaz.
 ### 3.5 Soru-cevap düzeni
 
 - Tam soru listesi ve hazır cevaplar JURI_SORU_CEVAP.md dosyasındadır. Burada yalnız sunumla bağlantılı ilkeler var.
-- **"Bunu siz mi yaptınız, yapay zekâ mı?"** (Öğrenci 1 başlar, isterse Öğrenci 2 kâğıda çizerek gösterir): "Kodlamada yapay zekâ yardımı kullandık ve raporda beyan ettik. Gereksinimler, tasarım kararları, deneyler ve ölçümler bizim. İsterseniz kadraj koçunun yön kararını kâğıtta anlatalım."
+- **"Bunu siz mi yaptınız, yapay zekâ mı?"** (Öğrenci 3 başlar, isterse Öğrenci 2 kâğıda çizerek gösterir): "Kodun önemli bir bölümünün, çizimlerin ve metinlerin ilk taslağını yapay zekâyla yazdık; raporun başındaki beyanda açıkça yazıyor. [Ekip beyanında 'bize ait' dediğiniz işleri söyleyin.] İsterseniz kadraj koçunun yön kararını kâğıtta anlatalım." Ayrıntı: [jüri belgesi A2](JURI_SORU_CEVAP.md).
 - **"Testler geçti mi?"** (yalnız sorulursa, Öğrenci 2): "Son tam kontrolde bütün otomatik testler geçti [sayıyı provadan önce kendi çalıştırdığınız kontrolün çıktısından yazın]. Bunlar bulgu değil, aracımız. Örneğin birim fiyatın fiyat diye okunması hatası testte yakalandı."
 - **"Bu kat sayısı nereden?"** (Öğrenci 2): Slayt 7'ye dönülür, en kötü durum aralığı söylenir.
 - **Kapsam dışı sorular** (navigasyon, nabız, hücresel): "Ölçmediğimiz için başlıktan ve bulgulardan çıkardık. Gelecek çalışma."
@@ -531,7 +533,7 @@ Stant ölçüsü rehberde 2,00 m genişlik × 2,50 m yükseklik × 1,00 m yan pa
  |  yineleme     |                    |  yedeği       |
  |  panosu       |                    |               |
  +----------------------------------------------------+
-        Ö3 burada        Ö2 burada        Ö1 karşılar
+        Ö1 burada        Ö2 burada        Ö3 karşılar
             ZİYARETÇİ / JÜRİ TARAFI (masanın önü)
 ```
 
@@ -542,37 +544,39 @@ Stant ölçüsü rehberde 2,00 m genişlik × 2,50 m yükseklik × 1,00 m yan pa
 
 | Adım | Süre | Kim | Ne yapılır | Ne duyulur |
 |---|---|---|---|---|
-| 0 | önce | hepsi | Bileklik takılı. Sepette Deney A'nın numaralı 30 ürünü var: 15 boş ilaç kutusu, 10 gıda etiketi, 5 raf etiketi ya da fatura. "Kötü kutular" ayrı bir kapta. | — |
-| 1 | 0–10 sn | Ö1 | 30 sn'lik konuşmanın ilk iki cümlesi. "Sepetten rastgele bir kutu seçer misiniz?" | — |
+| 0 | önce | hepsi | Prototip takılı ve USB kablosuyla dizüstüne bağlı. Masa gri örtülü: karede kutunun kenarı ve gri zemin görünsün, kareyi yalnız boş kâğıt doldurmasın, başka kutu girmesin. Sepette Deney A'nın numaralı 30 ürünü var: 15 boş ilaç kutusu, 10 gıda etiketi, 5 raf etiketi ya da fatura. "Kötü kutular" ayrı bir kapta. | — |
+| 1 | 0–10 sn | Ö3 | 30 sn'lik konuşmanın ilk iki cümlesi. "Sepetten rastgele bir kutu seçer misiniz?" | — |
 | 2 | 10–15 sn | Ö2 | Jürinin seçtiği kutuyu alır, öbür elinde katlanır baston ya da poşet tutar (eller serbest gösterilir). | — |
-| 3 | 15–20 sn | Ö2 | OKU tuşuna basar. | Kısa titreşim, bekleme sesi. |
-| 4 | 20–30 sn | Ö2 | Yazı kesikse kadraj ipucunu dinleyip bileğini çevirir. | Örnek: "Yazının bir kısmı solda kaldı. Bileğini biraz sola çevir." (Cümle seçilen kullanıcı profiline göre biraz değişir.) İpucu gelmezse Ö1: "Kadraj tam olduğu için ipucu vermedi. Tam kadrajda gereksiz ipucu oranımız 0 / 600." |
-| 5 | 30–45 sn | Ö2, Ö1 | Cihaz okur. Ö1 kutudaki değeri parmağıyla gösterir, jüri kendisi karşılaştırır. Dizüstünde bu kutunun Deney A'daki satırı açılır. | Doğrulanan doz, tarih ya da fiyat. |
-| 6 | 45–60 sn | Ö3 | **Kasıtlı kötü kutu** verilir (bkz. 4.3). | "Doz bilgisini doğrulayamadım, bu yüzden söylemiyorum." ya da "Doz bilgisi iki okumada farklı çıktı, bu yüzden söylemiyorum." |
-| 7 | +30 sn | Ö2 | **İnterneti kesme** (bkz. 4.4) | — |
-| 8 | +60 sn | Ö3 | Dokunsal köşe: beden tarağı jürinin eline verilir, konfor maketi fantom üzerinde gösterilir (bkz. 4.6). Yineleme panosunda iki etiket okunur. | — |
-| 9 | +10 sn | Ö1 | Üç sayı ve ana mesaj | — |
+| 3 | 15–20 sn | Ö3 | Dizüstünde Boşluk tuşuna basar (USB'li düzenekte saatin tuşu çalışmaz). | "Fotoğraf çekiliyor" yazısı, bekleme sözü. |
+| 4 | 20–30 sn | Ö2 | Yazı kesikse kadraj ipucunu dinleyip bileğini çevirir. | Örnek: "Yazının solu kadraj dışında kalmış; bileğini biraz sola çevirip tekrar oku." (Cümle seçilen kullanıcı profiline göre biraz değişir.) İpucu gelmezse Ö3: "Kadraj tam olduğu için ipucu vermedi. Tam kadrajda gereksiz ipucu oranımız 0 / 600." |
+| 5 | 30–45 sn | Ö2, Ö3 | Dizüstü cevabı söyler. Ö3 kutudaki değeri parmağıyla gösterir, jüri kendisi karşılaştırır. Dizüstünde bu kutunun Deney A'daki satırı açılır. | Doğrulanan doz, tarih ya da fiyat. |
+| 6 | 45–60 sn | Ö1 | **Kasıtlı kötü kutu** verilir (bkz. 4.3). | "Doz bilgisini doğrulayamadım, bu yüzden söylemiyorum." ya da "Doz bilgisi iki okumada farklı çıktı, bu yüzden söylemiyorum." |
+| 7 | +30 sn | Ö2 | **İnterneti kesme** (bkz. 4.4). Jüri isterse kutuya sesle soru sorar: Ö3 **Konuş** düğmesine (S) basar. | — |
+| 8 | +60 sn | Ö1 | Dokunsal köşe: beden tarağı jürinin eline verilir, konfor maketi fantom üzerinde gösterilir (bkz. 4.6). Yineleme panosunda iki etiket okunur. | — |
+| 9 | +10 sn | Ö3 | Üç sayı ve ana mesaj | — |
 
-**Jüri kendisi denemek isterse:** Bileklik jürinin bileğine takılır (kayış ayarlanabilir, her denemeden sonra temizleme mendiliyle silinir). Bu bir araştırma verisi değildir, kaydedilmez.
+**Jüri kendisi denemek isterse:** Prototip, kablosu gerilmeden jürinin bileğine takılır (kayış ayarlanabilir, her denemeden sonra temizleme mendiliyle silinir). Bu bir araştırma verisi değildir, kaydedilmez.
+
+**Sesle soru:** Hep tuşla sorulur. "Eller serbest" kutusu kapalı kalır: "Rehber" sözünü bekleyen kip, yapay sesle ölçtüğümüzde başka her 20 sözden 1'inde boşuna uyandı ([karar denetimi, 4a](../verification/KARAR_DENETIMI.md)). Masa düzeneğine yalnız önündeki nesne sorulur; hava ya da genel bilgi sorusunda da fotoğrafı anlatır.
 
 **Stant çetelesi:** Masadaki bir kâğıtta "okuma / doğrulandı / doğrulayamadım" çetelesi tutulur. Görüntü, isim ve ses saklanmaz. Bu çetele yalnız stant gözlemidir, raporda bulgu olarak kullanılmaz (kontrollü deney değildir). Sorulursa "kontrollü ölçümümüz Deney A" denir.
 
 ### 4.3 "Doz doğrulanamadı" anı
 
 - **Kötü kutu kabı:** parlak selofanlı kutu, buruşmuş kutu, kavisli şişe etiketi, katlanmış yüzü olan kutu. Hepsi boş ve markaları bantla kapatılmış.
-- Öğrenci 3 kutuyu ışığa karşı parlayacak açıda tutar. Cihaz dozu söylemez. Ardından kutu çevrilip yeniden okunur ve okuma başarılı olursa iki durum arka arkaya gösterilmiş olur.
-- **Söylenecek cümle (Ö3):** "Yanlış söylemek yerine susması projemizin kalbi. Doğrulanmamış bir doz hiçbir biçimde söylenmez."
+- Öğrenci 1 kutuyu ışığa karşı parlayacak açıda tutar. Cihaz dozu söylemez. Ardından kutu çevrilip yeniden okunur ve okuma başarılı olursa iki durum arka arkaya gösterilmiş olur.
+- **Söylenecek cümle (Ö1):** "Yanlış söylemek yerine susması projemizin kalbi. Doğrulanmamış bir doz hiçbir biçimde söylenmez."
 - **Ön koşul:** Bu an çift okuyucu gerektirir, yani dizüstünde görsel dil modeli açık olmalı (bkz. 4.4). İnternet gerekmez. Model açılmadıysa bu an videodan gösterilir.
 - **Prova kontrolü:** Her sergi günü açılıştan önce aynı kötü kutular 5 kez denenir. Cihaz bir kötü kutuda yanlışlıkla doğru okursa o kutu kötü kutu kabından çıkarılır. Sonuç asla zorlanmaz.
 
 ### 4.4 İnternetsiz okuma
 
-- **Düzen:** Okuma servisi ve görsel dil modeli (Gemma 4 E4B) dizüstünde çalışır. Bileklik ya da masa düzeneği dizüstüne yerel ağdan veya USB kablosuyla bağlanır. İnternet hiç kullanılmaz; salonun çekim gücü önemli değildir.
+- **Düzen:** Okuma kodu ve görsel dil modeli (Gemma 4 E4B) dizüstünde çalışır. Prototipin kartı dizüstüne USB kablosuyla bağlıdır. Wi-Fi ve internet kullanılmaz; salonun ağı önemli değildir. Komutlar, sabah denetimi ve arıza tablosu: [SERGI_GUNU.md](../guides/SERGI_GUNU.md).
 - **Dizüstü şartı:** 8 GB bellekli ekran kartı, prize takılı, model önceden yüklü. Ekran kartı olmayan yedek dizüstünde model çok yavaştır; orada yalnız klasik okuyucu gösterilir ve bu söylenir.
-- **Gösterim (Ö2):** "Şimdi interneti kesiyorum." Telefonun mobil verisi kapatılır, yerel ağ açık kalır. Aynı kutu yeniden okunur; iki okuyucu da çalışmaya devam eder.
+- **Gösterim (Ö2):** "Şimdi interneti kesiyorum." Dizüstünün Wi-Fi'ı kapatılır, jüri simgeyi görür. Aynı kutu yeniden okunur; iki okuyucu da çalışmaya devam eder.
 - **Dürüst açıklama:** "İnternet gerekmiyor ama bu bilgisayar gerekiyor. Model kullanılmayan yolda sayıları aynı OCR motoru iki ayrı ayarla okuyor; uyuşmazsa söylemiyor. İkisi aynı yanlışı okursa yakalayamıyoruz: altı hesaplamalı ölçümde (14.400 yapay görüntü) beş yanlış sayı böyle geçti (■)."
-- **Prova öncesi doğrulanacak:** (1) Bilekliğin internetsiz yerel ağda dizüstüne bağlandığı denenmedi; sergiden önce denenir, olmuyorsa USB'li masa düzeneği kullanılır. (2) Düz okuma ve soru sorarak okuma canlı denenir. Ekranda gösterilen bir özellik cihazda yoksa söylenmez.
-- **İkinci yedek:** Yerel ağ da yoksa cihaz yazılımındaki "Wi-Fi yok, telefon bağlı" yolu kullanılır: cihaz STOP basılı tutularak açılır (Bluetooth yalnız o zaman açıktır), telefon bağlanır, OKU tuşu telefona gider ve telefon uygulaması kendi kamerasıyla okur. Kartta denenmedi; provada olmazsa telefon uygulaması tek başına kullanılır.
+- **Neden Wi-Fi değil:** Saatin kablosuz yolu yalnız sertifikalı HTTPS adresine bağlanır. Belgelerdeki iki kurulum da (Funnel, Caddy) internet ister. Telefon erişim noktası bunu tek başına çözmez. Bu yüzden salonda kablosuz gösterim vaat edilmez.
+- **Yedek:** Telefon uygulaması kendi kamerasıyla, internetsiz okur; ikinci okuyucusu yoktur, bu söylenir. O da olmazsa video.
 
 ### 4.5 Yineleme panosu
 
@@ -590,11 +594,13 @@ Kurallar: Yalnız **gerçekten basılmış** parçalar gerçek nesne olarak konu
 | 8 | Okuyucu yazılımı kartı | Gördük: ilk ölçümde 54 / 900 (%6) yanlış değer sese ulaştı. Değiştirdik: 5 gerçek hatayı bulup düzelttik → 3 / 9.000. |
 | 9 | Olumsuz sonuç kartı | Gördük: tek bölgeli mesafe algılayıcıyla zamanında engel uyarısı %48,9 (hedef %95), camda %0. Karar: baston yerine geçmez, kapsam dışı. |
 
+**Sonraki tasarım (yarışma saati, yalnız çizim):** Panonun yanında, çalışan prototipten **sonra** gösterilir. Kartında büyük puntoyla şu yazar: "Sonraki tasarım. Üretilmedi, ölçülmedi." Söylenecek cümle: "Hazır modüllerle kuracağımız saati çizdik. Bulgularımızın hiçbiri ona ait değil." Fiyat sorulursa [jüri belgesi F8](JURI_SORU_CEVAP.md).
+
 İzin alındıktan sonra görüşmeler yapılırsa panoya "Dediler → Değiştirdik → Ölçtük" etiketleri eklenir (bkz. 8).
 
 ### 4.6 Dokunarak incelenenler
 
-- **Beden tarağı** (`mechanical/v84-hissedilmez/stl/beden_taragi.stl`, 7 tarak): Her tarakta parmakla ayırt edilen işaretler var. Ziyaretçi bileğinin sırtına tarakları sırayla koyar ve boşluk bırakmayanı bulur. Öğrenci 3: "Bedeni bilek çevresine göre değil, bilek sırtının eğriliğine göre seçiyoruz."
+- **Beden tarağı** (`mechanical/v84-hissedilmez/stl/beden_taragi.stl`, 7 tarak): Her tarakta parmakla ayırt edilen işaretler var. Ziyaretçi bileğinin sırtına tarakları sırayla koyar ve boşluk bırakmayanı bulur. Öğrenci 1: "Bedeni bilek çevresine göre değil, bilek sırtının eğriliğine göre seçiyoruz."
 - **Konfor maketi** (`mechanical/v84-hissedilmez/stl/maket.stl`): Bilek fantomuna kayışla takılı durur. Ziyaretçi eline alıp ağırlığını ve alt yüzün eğrisini hisseder. Maketin tartılmış kütlesi ⟦Deney B/C: tartı⟧ etiketine yazılır. Maketin kütlesi elektronikli gövdenin 16,9 g'lık model değeriyle aynı değildir, bu farkı etikette belirtin.
 - **Bilek fantomu ve kuvvet algılayıcılar** (Deney C düzeneği): Masada durur, Deney C grafiği yanındadır.
 - **Braille başlık kartı** ve **büyük puntolu broşür**.
@@ -604,11 +610,11 @@ Kurallar: Yalnız **gerçekten basılmış** parçalar gerçek nesne olarak konu
 
 | Arıza | İlk hamle (≤ 1 dk) | İkinci hamle | Ne söylenir |
 |---|---|---|---|
-| Cihaz okumuyor | Yeniden başlat, ağ bağlantısını kontrol et | İkinci cihaz. Yoksa yedek kamera kartı, servo, titreşim motoru ve kablolarla değiştirme (prova edilmiş, ≤ 5 dk) | "Bir dakika verin, yedek cihazımıza geçiyoruz." |
+| Cihaz okumuyor | USB kablosunu çıkar tak, sayfayı yenile; olmazsa komutu yeniden ver | İkinci cihaz. Yoksa yedek kamera kartı, servo, titreşim motoru ve kablolarla değiştirme (prova edilmiş, ≤ 5 dk) | "Bir dakika verin, yedek cihazımıza geçiyoruz." |
 | Pil kullanılamıyor (kural ya da arıza) | Pilsiz kablolu besleme: dizüstünden ya da prizden USB | USB güç bankası (yalnız koordinatörlük izin verdiyse, bkz. 5.2) | "Sergide pil kullanmıyoruz, cihaz kabloyla çalışıyor." |
-| İnternet yok | Sorun değil; demo yerel ağda sürer (4.4) | — | "Okumak için internete ihtiyacımız yok." |
-| Dizüstü ya da görsel dil modeli çalışmıyor | Dizüstünü prize takıp modeli yeniden aç | Yalnız klasik okuyucuyla devam; çift okuyucu anını videodan göster | "Model bugün açılmadı; iki okuyuculu denemenin videosu burada." |
-| Yerel ağ yok | Telefon uygulaması yolu (4.4) | Video | — |
+| İnternet yok | Sorun değil; prototip USB kablosuyla bağlı (4.4) | — | "Okumak için internete ihtiyacımız yok." |
+| Dizüstü ya da görsel dil modeli çalışmıyor | Dizüstünü prize tak, komutu yeniden ver | `--vlm=` ile yalnız klasik okuyucuyla devam; çift okuyucu anını videodan göster | "Model bugün açılmadı; iki okuyuculu denemenin videosu burada." |
+| Kart ya da kablo bozuk | Yedek kablo, sonra yedek kart | Telefon uygulaması (4.4), sonra video | "Yedek yolumuzu gösteriyoruz; bunda ikinci okuyucu yok." |
 | Dizüstü bozuk | Tablet ya da telefonda video, USB bellekte PDF | Basılı Deney A tablosu | — |
 | Hiçbir şey çalışmıyor | 60 sn'lik demo videosu, basılı bulgular, dokunsal köşe | — | "Cihazımız bugün arızalandı. Aynı denemenin videosu burada. Ölçüm verilerimiz basılı olarak önünüzde." Asla taklit edilmez. |
 
@@ -642,7 +648,8 @@ Kurallar: Yalnız **gerçekten basılmış** parçalar gerçek nesne olarak konu
 
 **Bilgisayar ve ağ**
 - [ ] Dizüstü: okuma servisi ve görsel dil modeli kurulu, internetsiz çalıştığı denenmiş; şarj aleti yanınızda (pilde model yavaşlar)
-- [ ] Yerel ağ için telefon erişim noktası ya da küçük yönlendirici
+- [ ] Yedek ESP32-CAM kartı: masa yazılımı (RehberUsbRead) önceden yüklü ve denenmiş
+- [ ] Dizüstünde [sergi günü denetimi](../guides/SERGI_GUNU.md) yapılmış; Wi-Fi kapalı prova geçmiş
 - [ ] Demo videoları (dizüstü, tablet ya da telefon, USB bellek)
 - [ ] Sunum dosyası (PDF ve sunum biçimi, USB bellekte iki kopya)
 
@@ -715,7 +722,7 @@ Kurallar: Yalnız **gerçekten basılmış** parçalar gerçek nesne olarak konu
 | 6 | 1:22–1:45 (23 sn) | Çift okuyucu animasyonu (iki okuyucu, eşleşirse ✓, eşleşmezse ✗), ardından Deney A düzeneği (ışık, açı ölçer) ve ısı haritası | "İki ayrı okuyucu aynı değeri okumadıkça cihaz susuyor. Hesaplamalı deneyimizde 67.500 yanlış model okumasından yalnız 10'u sese ulaştı, doğruların yüzde 98,4'ü yine söylendi. Gerçek 270 fotoğrafta sonuç: ⟦Deney A sonucu⟧." | 10 / 67.500 (benzetim) ■ ▲ · ⟦Deney A sonucu⟧ ● |
 | 7 | 1:45–1:57 (12 sn) | İnternet kapalı simgesi, okuma sürüyor | "Okumak için internet gerekmiyor. İki okuyucu da kendi bilgisayarımızda çalışıyor; fotoğraf dışarı gitmiyor." | İnternet: kapalı · Okuma sürüyor |
 | 8 | 1:57–2:19 (22 sn) | Tambur CAD'i → çakışma kesiti → sabit kamera ve sürgülü kapak → beden tarağıyla bilek → fantom üzerinde konfor maketi | "Tamburlu kamera bilekte sığmadı: kendi testimizde motor kabukla çakıştı. Sabit kameraya ve dokunarak kapatılan bir kapağa geçtik. Bilek eğriliğine göre yedi beden tasarladık." | 16,9 g · 7 beden · 45 / 45 bilek < 4,3 kPa ▲ · Fantom: ⟦Deney C sonucu⟧ ● |
-| 9 | 2:19–2:34 (15 sn) | Tezgâh: tartı, USB akım ölçer, telefon ses ölçeri | "Prototipi tezgâhta ölçtük: kütle, pil süresi, sıcaklık ve tuştan sese gecikme." | ⟦Deney B sonucu⟧ ● · Parça maliyeti 3.737,93 TL (satış fiyatı değildir) |
+| 9 | 2:19–2:34 (15 sn) | Tezgâh: tartı, USB akım ölçer, telefon ses ölçeri | "Prototipi tezgâhta ölçtük: kütle, pil süresi, sıcaklık ve tuştan sese gecikme." [Deney B yapılmadıysa bu sahne çıkar.] | ⟦Deney B sonucu⟧ ● · Parça maliyeti 3.737,93 TL (satış fiyatı değildir) |
 | 10 | 2:34–2:46 (12 sn) | Masada cihaz, yanında baston | "İnsanlı testleri yalnız izin ve onam aldıktan sonra yapacağız. REHBER'i tıbbi cihaz olarak sunmuyoruz; bastonun yerine de geçmez." | İnsanlı testler: izin sonrası ○ |
 | 11 | 2:46–2:52 (6 sn) | Kapanış kartı: proje başlığı ve ana mesaj | (sessiz ya da tek cümle) "Emin olmadığı sayıyı söylemez." | Başlık · **Emin olmadığı sayıyı söylemez.** |
 

@@ -33,6 +33,29 @@ Aşağıdakiler yalnız derlendi ve bilgisayarda sınandı. Sırayla denenir; bi
 
 **ESP32-CAM'de 26 Aralık'ta bilerek değişen davranış:** SOS tetiklenince artık "gönderildi" titreşimi değil geri sayım titreşimi çalar; "gönderildi" titreşimi yalnız teslimde. Yeni titreşim daha kısa olduğu için pil çoğunlukla 1–5, benzetimde en çok 10 saniye erken ölçülebilir ve pil sözleri o kadar erken gelebilir (benzetimde 400 çalıştırmanın 9'u; eski titreşimle 400'ü de eskisiyle aynı).
 
+## Deneme saati (v82): ilk açılış ve sabah denetimi
+
+Bu yazılım (`RehberPoc`) içindir. Sergi masasında kablolu yazılım (`RehberUsbRead`) koşacaksa sıra [SERGI_GUNU.md](../../../docs/guides/SERGI_GUNU.md)'dedir. Kasa yeni kapatıldıysa ya da taşındıysa önce [kasa testi](../RehberPocKasaTest/README.md). Aşağıdakiler koddan yazıldı; kartta denenmedi.
+
+1. **Anahtar AÇIK, pil dolu.** Anahtar kapalıyken kart USB'den çalışır ama hoparlör, titreşim, tambur ve GPS beslenmez: saat sessiz kalır, bozuk sanılır.
+2. **Açarken tuşlara dokunmayın.** STOP basılı açılırsa Bluetooth kurulumu başlar ve kamera kapalı kalır; READ basılı açılırsa titreşim ayarı başlar. "Rehber hazır." duyulmalı.
+3. **Seri çıktı** (115200): `audio 1, i2c 1, ads 1, imu 1, camera 1, clips 1` olmalı. Sondaki `reset`: 1 güç verildi (olağan), 3 yazılım istedi (kurulumdan çıkış), 4 çökme, 5–7 bekçi süresi doldu, **9 besleme çöktü** (zayıf pil, gevşek kablo). Gün içinde 4–7 ya da 9 görürseniz satırı saklayın.
+4. **STOP'a bir kez kısa basın.** Tuş merdiveni öğrenilir, iki tuş sonra hemen tanınır.
+5. **READ'e uzun basın:** menü açılır, ilk madde "Durum." Bir kez daha uzun basın: pil, bağlantı ve engel durumu söylenir. Sonra düz bir yazıyı okutun.
+6. **SOS'u kayıtlı kişi varken denemeyin:** gerçek mesaj gider.
+
+| Duyulan | Anlamı ve yapılacak |
+|---|---|
+| "Okumak için bağlantı yok…" | Wi-Fi yok. Saat kendisi dener: görünmeyen ağdan birkaç saniye, cevap vermeyenden 12 saniye sonra kayıtlı öbür ağa geçer |
+| "Sunucuya ulaşamadım. Okunamadı…" | Sunucu kapalı, adres değişmiş ya da salon ağı giriş sayfası istiyor. Giriş sayfası isteyen ağ bu saatle çalışmaz; telefonun erişim noktasını kullanın |
+| "Sunucu cihaz belirtecini kabul etmedi. Okunamadı…" | Belirteç yanlış; yeniden basmak işe yaramaz, kurulumu yenileyin |
+| "Sunucu hata verdi. Okunamadı…" | Sunucunun günlüğüne bakın |
+| Yalnız "Okunamadı…" | Kamera kare vermedi ya da gelen ses bozuk. Bir kez daha basın: susan kamera baştan başlatılır. Sürerse kamera şeridini denetleyin |
+| Karanlık uyarısı, ortam aydınlıkken | Mercek kapalı |
+
+- Cevap vermeyen bir sunucuya bağlanırken STOP hemen susturur, ama ağ işi en çok 30 saniye (TCP 15 + TLS 15) ve ad çözümü kadar daha sürer. O arada yeni okuma "Okunamadı" diyebilir; kendiliğinden düzelir.
+- **Masada duran saat takılı sayılmaz** (MAX30102 takılıysa): düşme algılanmaz, engel titreşimi çalışmaz. Okuma, tuşlar ve SOS çalışır. Eşik ölçülmedi; bilekteyken seri çıktıda `wear off` yazıyorsa `REHBER_POC_WEAR_GATE 0` ile derleyin.
+
 ## v14 anakartı (25 Aralık 2026)
 
 `bash scripts/firmware/build_poc.sh anakart14` ([kart](../../../hardware/v14-anakart/README.md), ESP32-S3-WROOM-1-N16R8). **Kart henüz yok: aşağıdakilerin hepsi yalnız derlendi; karar kodu bilgisayarda, benzetilmiş parçalarla denendi.** Bacak numaraları elle yazılmaz, şemadan üretilir (`scripts/hardware/v14_pins.py` → `firmware/poc/AnaKart14Pins.h`).
@@ -230,7 +253,7 @@ Boşlukla ayrılmış `anahtar=değer` çiftleri; sıra sabit, yeni alanlar yaln
 | Alan | Anlam |
 |---|---|
 | `n` | Açılıştan beri okuma sırası |
-| `res` | `ReadResult`: 0 Ok, 2 kamera, 4 ağ, 6 HTTP, 7 bellek, 9 iptal (STOP/SOS), 10 zaman aşımı, 11 karanlık, 14 kamera dinleniyor, 15 hayatta kalma kipi |
+| `res` | `ReadResult`: 0 Ok, 1 bağlantı ayarı yok, 2 kamera, 4 ağ, 6 HTTP, 16 belirteç reddedildi (401/403; telefona 6 gider), 7 bellek, 9 iptal (STOP/SOS), 10 zaman aşımı, 11 karanlık, 14 kamera dinleniyor, 15 hayatta kalma kipi |
 | `tgt` | `read` (`/v1/read`) ya da `look` (`/v1/agent/look`) |
 | `dim` | 1 = loş yol (sabit tutma + az ışık ayarı) |
 | `key` | 1 = `press` gerçek READ kenarı; 0 = ajanın ya da BLE'nin başlattığı okuma (`press` = başlangıç) |

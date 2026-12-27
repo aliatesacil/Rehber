@@ -73,6 +73,9 @@ def deger_bicimle(tur, metin):
     if tur == 'skt':
         a = re.fullmatch(r'(\d{1,2})[./-](\d{4})', m)
         g = re.fullmatch(r'(\d{1,2})[./-](\d{1,2})[./-](\d{4})', m)
+        if g and '.' not in m and g[1] != g[2] and max(int(g[1]), int(g[2])) <= 12:
+            # Tablo programı 05.03.2028'i ABD düzeninde 03/05/2028 diye kaydedebilir.
+            raise ValueError('hangisi gün belli değil; noktayla yazın: "15.03.2028"')
         try:
             if a:
                 datetime.date(int(a[2]), int(a[1]), 1)
@@ -82,10 +85,10 @@ def deger_bicimle(tur, metin):
         except ValueError:
             pass
         raise ValueError('SKT "03/2028" ya da "15.03.2028" biçiminde olmalı')
-    f = re.fullmatch(r'(\d+)[.,](\d{2})', m)
+    f = re.fullmatch(r'(\d+)(?:[.,](\d{1,2}))?', m)      # 45.9 ve 45: LibreOffice sondaki sıfırı atmıştır
     if not f:
-        raise ValueError('fiyat "45.90" biçiminde olmalı (TL ve binlik ayırıcı yazılmaz, kuruş iki hane)')
-    return f'{int(f[1])}.{f[2]}'
+        raise ValueError('fiyat "45.90" biçiminde olmalı (TL ve binlik ayırıcı yazılmaz)')
+    return f'{int(f[1])}.{(f[2] or "").ljust(2, "0")}'
 
 
 def form_oku(yol):
@@ -401,7 +404,7 @@ def _sorusu(k):
     return k['deger_turu'], k['altin_deger'], k['okunan_deger']
 
 
-def okuma_tablosu(yollar):
+def okuma_tablosu(yollar, istenen='1,2,3'):
     """(sütunlar, satırlar); okuma bitmemişse ya da karar verilmişse DeneyHatasi."""
     sutunlar, kayitlar = o.csv_satirlari(yollar.okumalar, ['foto_id', *o.ALTIN_SUTUNLARI, 'yol', 'okunan_deger', 'dogru_mu', 'kim'])
     altin = o.altin_oku(yollar.altin)
@@ -409,15 +412,25 @@ def okuma_tablosu(yollar):
     sorunlar = o.tablo_sorunlari(kayitlar, fotolar, altin, o.kapsam_disi(yollar))
     if sorunlar:
         raise o.DeneyHatasi(f'{o.goster(yollar.okumalar)} eski kalmış:\n  - ' + '\n  - '.join(sorunlar))
-    beklenen = {(f['foto_id'], v['deger_id'], y) for f in fotolar
-                for v in altin.get(f['urun_id'], []) for y in '123'}
+    fazla = {k['yol'] for k in kayitlar} - set(istenen.split(','))
+    if fazla:
+        raise o.DeneyHatasi('Tabloda Yol 2–3 satırları da var; komutu --yollar olmadan yineleyin.')
+    cekilmemis = o.cekilmemis(yollar, fotolar)
+    if cekilmemis:
+        print(f'{len(cekilmemis)} fotoğraf çekilmemiş; değerlendirmeye girmiyor. Bu sayı rapora yazılır.')
+    beklenen = {(f['foto_id'], v['deger_id'], y) for f in fotolar if f['foto_id'] not in cekilmemis
+                for v in altin.get(f['urun_id'], []) for y in istenen.split(',')}
     eksik = beklenen - {(k['foto_id'], k['deger_id'], k['yol']) for k in kayitlar}
     if eksik:
         raise o.DeneyHatasi(f'Okuma bitmemiş: {len(eksik)} satır eksik ({", ".join(" ".join(a) for a in sorted(eksik)[:3])} …). '
-                            'Önce deney_a_calistir.py bitmeli.')
+                            'Önce deney_a_calistir.py bitmeli.'
+                            + (' Model hiç çalışmadıysa ve yalnız Yol 1 değerlendirilecekse bu komuta da --yollar 1 ekleyin.'
+                               if {y for _, _, y in eksik} == {'2', '3'} else ''))
     dolu = sum(1 for k in kayitlar if k['dogru_mu'])
     if dolu:
-        raise o.DeneyHatasi(f'{o.goster(yollar.okumalar)}: dogru_mu {dolu} satırda zaten dolu; üzerine yazılmadı.')
+        raise o.DeneyHatasi(f'{o.goster(yollar.okumalar)}: dogru_mu {dolu} satırda zaten dolu; üzerine yazılmadı. Kararlar '
+                            'baştan verilecekse (ör. model sonradan çalıştı): tablonun kopyasını alın, başlık dışındaki '
+                            'satırları silin, deney_a_calistir.py ile yeniden yazdırın.')
     return sutunlar, kayitlar
 
 
@@ -425,20 +438,22 @@ def komut_kor_kopya(a, yollar):
     for p in (yollar.kor, yollar.kor_anahtar):
         if p.exists():
             raise o.DeneyHatasi(f'{o.goster(p)} zaten var; üzerine yazılmadı. Baştan başlanacaksa dosyayı başka ada taşıyın.')
-    _, kayitlar = okuma_tablosu(yollar)
+    _, kayitlar = okuma_tablosu(yollar, a.yollar)
     # Aynı (tür, altın, okunan) üçlüsü bir kez sorulur: karar yalnız bunlara bağlıdır ve Yol 2–3'ün eş satırları görünmez.
     sorular = sorted({_sorusu(k) for k in kayitlar if k['okunan_deger']})
     if not sorular:
         raise o.DeneyHatasi('Okunan değer yok; değerlendirilecek satır çıkmadı.')
     random.Random(a.tohum).shuffle(sorular)
-    satirlar = [{'satir_id': f'K{i:03d}', **dict(zip(KOR_SUTUNLARI[1:4], s))} for i, s in enumerate(sorular, 1)]
+    # Köşeli ayraç, tablo programının 03/2028'i tarihe, 45.90'ı 45.9'a çevirmesini önler.
+    satirlar = [{'satir_id': f'K{i:03d}', 'deger_turu': t, 'altin_deger': f'[{b}]', 'okunan_deger': f'[{c}]'}
+                for i, (t, b, c) in enumerate(sorular, 1)]
     o.json_yaz(yollar.kor_anahtar, {'tarih': o.simdi(), 'tohum': a.tohum,
                                     'satirlar': {s['satir_id']: list(q) for s, q in zip(satirlar, sorular)}})
     o.atomik_yaz(yollar.kor, o.csv_metni(KOR_SUTUNLARI, satirlar))
     n = sum(1 for k in kayitlar if k['okunan_deger'])
     print(f'Kör kopya: {o.goster(yollar.kor)} · {len(satirlar)} soru ({n} dolu satır; aynı değerler bir kez sorulur, '
           f'{len(kayitlar) - n} okunmayan satır sorulmaz)\nDeğerlendirici yalnız bu dosyayı açar ve dogru_mu sütununa 1 (aynı '
-          'değer) ya da 0 yazar. LibreOffice\'te sütun türü Metin olmalı.')
+          'değer) ya da 0 yazar. Köşeli ayraçlara dokunulmaz.')
     return 0
 
 
@@ -450,6 +465,7 @@ def kor_oku(yollar):
     sorular, kararlar, sorunlar = {k: tuple(v) for k, v in anahtar['satirlar'].items()}, {}, []
     for k in o.csv_satirlari(yollar.kor, KOR_SUTUNLARI)[1]:
         sid = k['satir_id']
+        k = {**k, **{s: k[s][1:-1] for s in ('altin_deger', 'okunan_deger') if k[s][:1] == '[' and k[s][-1:] == ']'}}
         if sid not in sorular:
             sorunlar.append(f'{sid or "?"}: fazla satır')
         elif sorular[sid] in kararlar:
@@ -472,7 +488,7 @@ def komut_kor_birlestir(a, yollar):
     if not o.KIM_RE.fullmatch(kim):
         raise o.DeneyHatasi('--kim rol kodu olmalı: Ö1, Ö2, Ö3 ya da D (isim yazılmaz)')
     with o.tablo_kilidi(yollar.okumalar):
-        sutunlar, kayitlar = okuma_tablosu(yollar)
+        sutunlar, kayitlar = okuma_tablosu(yollar, a.yollar)
         if kim in {k['kim'] for k in kayitlar}:
             raise o.DeneyHatasi(f'{kim} okumayı çalıştıran kişi; kararı başka bir ekip üyesi vermeli.')
         kararlar = kor_oku(yollar)
@@ -517,6 +533,9 @@ def main(argv=None):
     p = alt.add_parser('kor-birlestir', help='doldurulmuş kör kopyanın kararlarını asıl tabloya işle')
     p.add_argument('--kim', required=True, help='kararı veren kişinin rol kodu (okumayı çalıştıran olamaz)')
     p.set_defaults(is_=komut_kor_birlestir)
+    for adi in ('kor-kopya', 'kor-birlestir'):
+        alt.choices[adi].add_argument('--yollar', default='1,2,3', choices=['1', '1,2,3'],
+                                      help='1: model çalışmadı, yalnız Yol 1 değerlendirilecek')
     for p in alt.choices.values():
         p.add_argument('--klasor', help='çalışma klasörü (varsayılan release/deney-a)')
     a = ap.parse_args(argv)
@@ -524,6 +543,9 @@ def main(argv=None):
         return a.is_(a, o.Yollar(a.klasor))
     except o.DeneyHatasi as e:
         print(f'HATA: {e}')
+        return 1
+    except OSError as e:
+        print(o.disk_hatasi(e))
         return 1
 
 

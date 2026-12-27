@@ -972,7 +972,7 @@ def altin_denetle(t, altin_yolu=None):
 def urun_duyarliligi(ortak, sol, uc, olcu):
     """Uyumsuz eşler kaç ayrı ürün ve değerden geliyor; ürün düzeyinde işaret testi.
 
-    Bir değerin dokuz fotoğrafı bağımsız değildir; McNemar onları bağımsız sayar. Burada her ürün bir oy verir: o üründe
+    Bir değerin fotoğrafları (tam düzende dokuz) bağımsız değildir; McNemar onları bağımsız sayar. Burada her ürün bir oy verir: o üründe
     b > c ise artı, c > b ise eksi, eşitse sayılmaz. p, artı ve eksi sayılarının kesin iki yönlü işaret testidir."""
     fark, urunler, degerler = {}, {'b': set(), 'c': set()}, {'b': set(), 'c': set()}
     for x in ortak:
@@ -1109,7 +1109,14 @@ def komut_a(args):
     rp = Rapor('deney_a', args.out)
     rp.baslik('Deney A — Gerçek fotoğrafla çift okuyucu', 1)
     rp.sentetik_uyarisi(t)
-    rp.yaz(f'Kaynak: `{t.yol}` · {len(kayitlar)} satır · {len(s["yollar"])} yol.')
+    fotolar = {}
+    for k in kayitlar:
+        fotolar.setdefault((k['urun'], k['anahtar'][1]), set()).add(k['foto'])
+    foto_deger = max(len(f) for f in fotolar.values())      # tam düzende 9, 120 fotoğrafta 4
+    rp.yaz(f'Kaynak: `{t.yol}` · {len({k["foto"] for k in kayitlar})} fotoğraf · {len(kayitlar)} satır · {len(s["yollar"])} yol.')
+    if len({o['n'] for o in s['ozet'].values()}) > 1:
+        rp.yaz('> Not: yolların satır sayısı eşit değil (' + ', '.join(f'{y}. yol {o["n"]}' for y, o in s['ozet'].items())
+               + '). Okuma bitmemiş olabilir; sonuç rapora girmeden önce tamamlayın.')
     if altin is None:
         rp.yaz('> Not: Yanında altin.csv olmadığı için satırlar altın listeyle karşılaştırılmadı (--altin DOSYA).')
     if okunmayan:
@@ -1138,7 +1145,9 @@ def komut_a(args):
             rp.yaz(f'- {y}. yolda okuyucu {o["n"]} değerin {o["cikarilan"]} tanesini çıkardı; çıkardıklarının yanlış oranı '
                    f'{oran_yaz(o["ys"], o["cikarilan"], 2)}, kesin (Clopper-Pearson) üst sınır '
                    f'{yuzde(o["cikarilan_cp"][1], 2)}.' + (' Duyarlılık analizindeki OCR hata oranı (o) budur.' if y == 1 else ''))
-        if o['ys'] == 0 and o['n']:
+        if not o['cikarilan']:
+            rp.yaz(f'- {y}. yolda hiçbir değer söylenmedi; sıfır yanlış, doğru okuduğunu göstermez.')
+        elif o['ys'] == 0:
             rp.yaz(f'- {y}. yolda yanlış seslendirme 0/{o["n"]}. 3/n kuralıyla %95 üst sınır '
                    f'≈ {yuzde(uc_bolu_n(o["n"]), 2)}; kesin (Clopper-Pearson, iki yönlü) üst '
                    f'sınır {yuzde(o["ys_cp"][1], 2)}.')
@@ -1190,7 +1199,8 @@ def komut_a(args):
                   'c (yalnız 3. yolda)', 'p (kesin)', 'p (Bonferroni ×2)'], satir)
         rp.yaz('b ve c uyumsuz eşlerdir; H0 altında b ~ Binom(b + c, 1/2). İki planlı '
                'karşılaştırma olduğu için anlamlılık eşiği α = 0,05 / 2 = 0,025.')
-        rp.yaz('**Duyarlılık: uyumsuz eşler kaç üründen geliyor?** Yukarıdaki test aynı değerin dokuz fotoğrafını bağımsız '
+        rp.yaz('**Duyarlılık: uyumsuz eşler kaç üründen geliyor?** Yukarıdaki test aynı değerin '
+               f'{foto_deger} fotoğrafını bağımsız '
                'sayar. Aşağıda her ürün bir oy verir (b > c ise 3. yolda daha az, c > b ise daha çok olay; eşitlik '
                'sayılmaz) ve oylara kesin işaret testi uygulanır. Ölçüt değildir.')
         rp.tablo(['Karşılaştırma', 'Ölçü', 'b', 'c', 'b > c olan ürün', 'c > b olan ürün', 'p (işaret testi, ürün)'], [
@@ -1198,6 +1208,8 @@ def komut_a(args):
              f'{m["b"]} ({m["b_urun"]} ürün, {m["b_deger"]} değer)', f'{m["c"]} ({m["c_urun"]} ürün, {m["c_deger"]} değer)',
              m['urun_arti'], m['urun_eksi'], p_yaz(m['p_urun'])]
             for olcu in ('ys', 'ds') for a in (1, 2) if (m := s['mcnemar'].get((a, olcu)))])
+    else:
+        rp.yaz(f'Yalnız {" ve ".join(f"{y}." for y in s["yollar"])} yol okunmuş: yollar karşılaştırılamadı, H1 sınanmadı.')
 
     rp.baslik('4. Değer türüne göre')
     satir = []
@@ -1259,7 +1271,7 @@ def komut_a(args):
     rp.baslik('7. Ürün düzeyinde duyarlılık')
     rp.tablo(['Yol', 'En az bir yanlış seslendirmesi olan ürün'],
              [[f'{y}. {YOL_ADLARI[y]}', oran_yaz(*s['urun'][y])] for y in s['yollar']])
-    rp.yaz('Aynı değer dokuz fotoğrafta tekrarlandığı için gözlemler tam bağımsız değildir; '
+    rp.yaz(f'Aynı değer {foto_deger} fotoğrafta tekrarlandığı için gözlemler tam bağımsız değildir; '
            'bu tablo, sonucun birkaç üründen gelip gelmediğini gösterir.')
 
     if s['kadraj']:
@@ -1275,6 +1287,8 @@ def komut_a(args):
         foto = m['b'] > m['c'] and m['p'] < 0.025
         urun = m['urun_arti'] > m['urun_eksi'] and m['p_urun'] < 0.025
         karar = 'karşılandı' if foto else 'karşılanmadı'
+        if not m['b'] + m['c']:
+            karar += ' (iki yolda da farklı sonuç yok: b = c = 0; azalma ölçülemedi)'
         if foto != urun:
             karar += (' — ama ürün düzeyinde desteklenmiyor (nota bakın)' if foto
                       else ' — ama ürün düzeyinde azalma görünüyor (nota bakın)')
@@ -1292,11 +1306,16 @@ def komut_a(args):
         karar = 'karşılandı' if lo >= 0.90 else ('sınırda' if nokta >= 0.90 else 'karşılanmadı')
         satir.append(['Ö2: Bedel ≥ %90 (Wilson alt sınırı ≥ %90 → karşılandı; yalnız nokta '
                       '≥ %90 → sınırda)', karar])
+    elif s['kosullu']:
+        satir.append(['Ö2: Bedel ≥ %90', 'hesaplanamadı (model hiçbir değeri doğru okumadı)'])
     if 3 in s['ozet']:
         o = s['ozet'][3]
         satir.append(['Ö3: Çift okuyucunun yanlış seslendirme üst sınırı (bilgi; ölçüt değil)',
                       yuzde(o['ys_cp'][1], 2)])
-    rp.tablo(['Ölçüt', 'Sonuç'], satir)
+    if satir:
+        rp.tablo(['Ölçüt', 'Sonuç'], satir)
+    else:
+        rp.yaz('Ölçütler Yol 2 ve 3 olmadan denetlenemez.')
     if celiski:
         rp.yaz(celiski)
 
@@ -1330,8 +1349,14 @@ def komut_b(args):
     t = csv_oku(args.dosya, GEREKLI_SUTUNLAR['deney_b_tezgah.csv'])
     dosya = t.yol.name
     gruplar = {}
+    aletler = {}
     for k in t.satirlar:
-        anahtar = (k['olcum_turu'], k['kosul'], k['birim'])
+        aletler.setdefault((k['olcum_turu'], k['kosul'], k['birim']), set()).add(k.get('alet') or '')
+    for k in t.satirlar:
+        # Aynı basış hem videodan hem cihaz günlüğünden ölçülebilir: iki alet tek ortalamaya katılmaz.
+        cok = len(aletler[(k['olcum_turu'], k['kosul'], k['birim'])]) > 1
+        kosul = f'{k["kosul"]} [{k.get("alet") or "alet yazılmamış"}]'.strip() if cok else k['kosul']
+        anahtar = (k['olcum_turu'], kosul, k['birim'])
         if not k['olcum_turu']:
             raise VeriHatasi(f'{dosya} veri satırı {k["_satir"]}: olcum_turu boş')
         gruplar.setdefault(anahtar, []).append({

@@ -26,6 +26,7 @@
 #include <WiFi.h>
 #include <esp_bt.h>
 #include <esp_heap_caps.h>
+#include <esp_random.h>
 #include <driver/gpio.h>
 #include <esp_sleep.h>
 #include <esp_sntp.h>
@@ -174,7 +175,8 @@ class Io final : public rehber::poc::PocIo {
   bool startPulse() override;
   void stopPulse() override;
 #endif
-  void keepSos(uint8_t code) override;
+  void keepSos(uint32_t record) override;
+  uint32_t newSosId() override { return esp_random(); }
   void savePrefs(const rehber::poc::PocPrefs& p) override;
   void saveAlarms(const rehber::poc::AlarmTable& t) override {
     if (!poc_settings::saveAlarms(t)) Serial.println("alarms: NVS write failed");
@@ -553,6 +555,7 @@ void Io::alert(agent::SosKind kind, bool follow) {
   poc_cam::SosInfo s{};
   s.follow = follow;
   s.request = rt.sosRequest();
+  s.id = rt.sosId();
   s.kind = kind;
   s.usb = rt.usbPowered();
   s.batteryMv = s.usb ? 0 : cellMv;
@@ -569,8 +572,8 @@ void Io::alert(agent::SosKind kind, bool follow) {
   poc_cam::requestSos(s, makeMeta());
 }
 
-void Io::keepSos(uint8_t code) {
-  if (!poc_settings::keepSos(code)) Serial.println("sos: NVS write failed");   // the SOS itself still goes out
+void Io::keepSos(uint32_t record) {
+  if (!poc_settings::keepSos(record)) Serial.println("sos: NVS write failed");   // the SOS itself still goes out
 }
 
 void Io::savePrefs(const rehber::poc::PocPrefs& p) {
@@ -599,6 +602,9 @@ void Io::savePrefs(const rehber::poc::PocPrefs& p) {
 bool adsPending = false, bootKeyHeld = false;
 uint32_t adsStartMs = 0, lastCellMs = 0, lastImuMs = 0, lastRssiMs = 0, lastCaseTempMs = 0, lastChipTempMs = 0;
 constexpr int16_t KEY_IDLE_RAW = 26400;   // ADS1115 count of the ladder at 3.3 V (no key)
+#if !REHBER_BOARD_V13
+rehber::poc::espcam::AdcWatch adsWatch;
+#endif
 
 #if REHBER_BOARD_V13
 rehber::poc::KeyPair keysNow() {   // a key pulls its pin to GND
@@ -627,10 +633,21 @@ void readSensors(uint32_t now) {
     sensors.cellFresh = true;
   }
 #else
+  const auto ask = adsWatch.step(now);
+  if (ask != rehber::poc::espcam::AdcStep::Fine) {
+    if (ask == rehber::poc::espcam::AdcStep::FreeBus) Serial.printf("ads: silent, bus freed %d\n", poc_hw::busRecover());
+    ads.begin();
+    adsPending = false;
+  }
+  if (adsWatch.lost()) {
+    sensors.keyRaw = KEY_IDLE_RAW;
+    sensors.keyFresh = true;
+  }
   if (ads.ok()) {
     if (adsPending && now - adsStartMs >= 2) {
       int16_t v = 0;
       if (ads.result(v)) {
+        adsWatch.answered();
         if (ads.channel() == board::ADS_KEYS) {
           // STOP held at power-on asked for the setup window, READ for the vibration calibration; that press is not
           // a key press as well.
@@ -720,6 +737,9 @@ void readSensors(uint32_t now) {
   const bool wifiUp = wifiOn && WiFi.status() == WL_CONNECTED;
   sensors.micFresh = poc_mic::level(sensors.micLevel);
   sensors.wifiReady = serverOk && wifiUp;
+  const uint32_t server = agent::serverMark(poc_settings::get().url), heard = poc_net::sosIdServer();
+  if (heard == server || heard == agent::kNoSosIds) poc_settings::keepSosIdServer(heard);   // not one of the server before a new set-up
+  sensors.sosIds = poc_settings::sosIdServer() == server;
 #if REHBER_POC_REST
   sensors.wifiJoining = serverOk && !wifiUp && (rest.phase() != rehber::poc::RestPhase::Awake || rest.joining(now));
 #endif
@@ -1258,9 +1278,9 @@ void setup() {
   partsOk = uint8_t(audioOk | busOk << 1 | adsOk << 2 | imuOk << 3 | tofOk << 4 | camOk << 5 | hapticOk << 6 | micOk << 7);
   poc_update::begin(millis());
   Serial.printf("REHBER PoC %s: audio %d, i2c %d, ads %d, imu %d (who 0x%02X), tof %d, max3010x %d, camera %d, ble %d, "
-                "haptic %d, mic %d, pulse %d, clips %d, psram %u\n",
+                "haptic %d, mic %d, pulse %d, clips %d, psram %u, reset %d\n",   // esp_reset_reason_t: README
                 REHBER_FW_TAG, audioOk, busOk, adsOk, imuOk, imu.whoAmI(), tofOk, ppg, camOk, bleOk, hapticOk, micOk, pulseOk,
-                poc_audio::clipsAvailable(), unsigned(ESP.getPsramSize()));
+                poc_audio::clipsAvailable(), unsigned(ESP.getPsramSize()), int(esp_reset_reason()));
 #if !REHBER_BOARD_V14
   if (imuOk && imu.accelConfig() != rehber::poc::kAccelConfig)
     Serial.printf("imu: stays at +/-%u g, a fall impact may clip\n", rehber::poc::accelRangeG(imu.accelConfig()));

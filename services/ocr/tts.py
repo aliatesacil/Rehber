@@ -34,6 +34,10 @@ import wave
 
 LOG = logging.getLogger('rehber.tts')
 
+# ONNX Runtime 1.29+ sends usage events to Microsoft by default (its Privacy.md). Off before it loads: the desk and the
+# server promise that nothing leaves this computer (27 Dec 2026: DNS log of a run without a network). Children inherit it.
+os.environ.setdefault('ORT_DISABLE_TELEMETRY', '1')
+
 WRIST_RATE = 16000
 MP3_KBPS = 32
 NOISE_SCALE, NOISE_W, SENTENCE_SILENCE_S = 0.45, 0.6, 0.15

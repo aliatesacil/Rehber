@@ -93,7 +93,7 @@ class LinkAndSensorTest(unittest.TestCase):
         # The task that takes the pictures also sends the SOS; the driver's own wait for a frame is 4 s, and a wake-up that
         # fails waits, starts the camera again and waits once more.
         cam = code(POC / 'PocCamera.cpp')
-        grab = body(cam, 'camera_fb_t* nextFrame()')
+        grab = body(cam, 'camera_fb_t* nextFrame(')
         loop = grab[grab.index('for ('):]
         self.assertLess(loop.index('if (sosWaits() ||'), loop.index('esp_camera_available_frames()'))   # asked before every frame,
         self.assertLess(loop.index('esp_camera_available_frames()'), loop.index('esp_camera_fb_get()'))  # also one that lies ready
@@ -124,6 +124,73 @@ class LinkAndSensorTest(unittest.TestCase):
         loop = code(POC / 'RehberPoc.ino')
         self.assertRegex(loop, r'misses = sensors\.imuFresh \? 0 : uint8_t\(misses \+ 1\);\s*if \(misses >= 25\)')
         self.assertIn('imu.configure()', loop)
+
+    def test_a_silent_key_converter_is_asked_again_and_lets_the_keys_go(self):
+        # Until 27 Dec 2026 one failed I2C transfer ended READ, STOP and the SOS chord until the next power-on.
+        sensors = body(code(POC / 'RehberPoc.ino'), 'void readSensors(')
+        ask = sensors.index('adsWatch.step(now)')
+        self.assertLess(ask, sensors.index('if (ads.ok())'))                 # outside it, or it never comes to that
+        self.assertRegex(sensors[ask:], r'poc_hw::busRecover\(\)')
+        self.assertRegex(sensors, r'if \(adsWatch\.lost\(\)\) \{\s*sensors\.keyRaw = KEY_IDLE_RAW;\s*sensors\.keyFresh = true;')
+        got = sensors[sensors.index('if (ads.result(v)) {'):]
+        self.assertLess(got.index('adsWatch.answered();'), got.index('ads.channel()'))
+
+    def test_a_camera_that_gives_no_frames_is_started_again_on_every_board(self):
+        # Until 27 Dec 2026 a silent sensor on the ESP32-CAM held the task for 8 s at every press and never came back.
+        cam = code(POC / 'PocCamera.cpp')
+        self.assertRegex(body(cam, 'bool begin('), r'camOk_ = camera && initCamera\(\);\s*needInit_ = camera && !camOk_;')
+        resume = body(cam, 'void resumeCamera()')
+        self.assertLess(resume.index('if (silent_ && camOk_) cameraDown();'), resume.index('initCamera()'))
+        self.assertNotRegex(cam, r'#if CAMERA_STANDBY(?:(?!#endif)[\s\S])*void cameraDown\(')
+        self.assertIn('(stoppable && cancelled())', body(cam, 'camera_fb_t* nextFrame('))
+        # set by the time without a frame, cleared only by a frame: a cancelled job must not make it forgotten
+        self.assertIn('if (waited >= kSilentMs) silent_ = true;', body(cam, 'camera_fb_t* nextFrame('))
+        self.assertEqual(len(re.findall(r'\bsilent_ = ', cam)), 4)          # declaration, too long, a frame, cameraDown()
+        fresh = body(cam, 'camera_fb_t* freshFrame()')
+        self.assertIn('if (!fb) return nullptr;', fresh)                     # not four seconds more
+        self.assertEqual(fresh.count('nextFrame(true)'), 2)
+        size = body(cam, 'bool useSize(')
+        self.assertRegex(size, r'if \(!fb\) \{\s*size_ = FRAMESIZE_INVALID;\s*return false;')
+
+    def test_a_sound_that_cannot_be_decoded_is_not_silence(self):
+        audio = code(POC / 'PocAudio.cpp')
+        self.assertIn('return outCount > 0 || gen != gen_;', body(audio, 'bool playMp3('))
+        self.assertIn('const bool ok = playMp3(buf, n, gen);', body(audio, 'bool playBuffer('))
+        self.assertRegex(body(audio, 'void task(void*)'), r'if \(!heard && !playClip\(Prompt::ReadFailed, r\.gen\)\) promptTone\(')
+
+    def test_a_refused_token_is_told_apart_from_a_broken_server(self):
+        read = body(code(POC / 'PocNet.cpp'), 'ReadResult postImage(')
+        self.assertLess(read.index('if (s.code() == 401 || s.code() == 403) return ReadResult::Denied;'), read.index('s.code() != 200'))
+
+    def test_the_reply_head_has_one_time_limit(self):
+        head = body(code(POC / 'PocNet.cpp'), 'ReadResult readHead(')
+        self.assertIn('const uint32_t rest = millis() + kIdleMs;', head[:head.index('for (;;)')])
+        self.assertIn('readLine(line, sizeof line, rest, cancelled, stop)', body(head, 'for (;;)'))   # not a new limit per line
+
+    def test_the_number_of_an_sos_goes_from_the_flash_to_the_server(self):
+        sketch, cam, settings = code(POC / 'RehberPoc.ino'), code(POC / 'PocCamera.cpp'), code(POC / 'PocSettings.cpp')
+        self.assertIn('uint32_t newSosId() override { return esp_random(); }', sketch)
+        self.assertIn('s.id = rt.sosId();', body(sketch, 'void Io::alert('))
+        self.assertIn('req.id = in.id;', body(cam, 'void doSos('))
+        self.assertIn('poc_settings::keepSos(record)', body(sketch, 'void Io::keepSos(uint32_t record)'))
+        self.assertIn('cfg.keptSos = poc_settings::keptSos();', body(sketch, 'void setup()'))
+        self.assertIn('p.putUInt(kSosKey, record) == 4', body(settings, 'bool keepSos(uint32_t record)'))   # kind and number in one write
+        self.assertIn('p.getUInt(kSosKey, 0)', body(settings, 'uint32_t keptSos()'))
+
+    def test_the_watch_remembers_which_server_knows_the_number(self):
+        net, sketch, settings = code(POC / 'PocNet.cpp'), code(POC / 'RehberPoc.ino'), code(POC / 'PocSettings.cpp')
+        self.assertIn('!strcasecmp(line, "X-Sos-Id")) sosIds_ = v[0] == ', body(net, 'ReadResult readHead('))
+        self.assertIn('if (head == ReadResult::Ok && code_ == 200 && idOk()) sosIdServer_ = sosIds_ ? mark_ : agent::kNoSosIds;',
+                      body(net, 'ReadResult postParts('))
+        self.assertIn('mark_ = agent::serverMark(s.url);', body(net, 'bool loadServer('))
+        self.assertIn('sensors.sosIds = poc_settings::sosIdServer() == server;', sketch)
+        self.assertIn('if (heard == server || heard == agent::kNoSosIds) poc_settings::keepSosIdServer(heard);', sketch)
+        keep = body(settings, 'void keepSosIdServer(')
+        self.assertLess(keep.index('if (mark == sosIdServer_) return;'), keep.index('p.putUInt(kSosIdKey, mark)'))   # not a write a step
+        self.assertIn('sosIdServer_ = 0;', body(settings, 'static void forgetSaved()'))
+
+    def test_the_boot_line_says_why_the_board_started(self):
+        self.assertIn('esp_reset_reason()', body(code(POC / 'RehberPoc.ino'), 'void setup()'))
 
 
 class BluetoothTest(unittest.TestCase):

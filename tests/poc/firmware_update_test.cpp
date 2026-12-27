@@ -81,7 +81,7 @@ struct Watch {
   Io io; PocRuntime rt{io}; PocSensors s; uint32_t t = 1000, from = 0;
   explicit Watch(PocConfig c = {}) {
     c.micPresent = true; c.provisioned = true; c.wifiCount = 1;
-    s.wifiReady = true; s.docked = true; s.cellMv = 4100; s.clockValid = true; s.localMin = 1000 * 1440 + 600;
+    s.wifiReady = s.sosIds = true; s.docked = true; s.cellMv = 4100; s.clockValid = true; s.localMin = 1000 * 1440 + 600;
     s.keysDirect = true; s.azMg = 1000; from = s.localMin;
     rt.begin(t, c); run(6000);
   }
@@ -150,6 +150,10 @@ int main() {
    Watch b; b.reply("remind=30"); b.reply("update"); CHECK(!b.io.updates);
    PocConfig c; c.alarms.slot[0].spec = 608 + 1440 * 127; Watch d(c); d.reply("update"); CHECK(!d.io.updates);
    PocConfig e; e.alarms.slot[0].spec = 640 + 1440 * 127; Watch f(e); f.reply("update"); CHECK(f.io.updates == 1);}
+  {++cases;  // not while a call for help still tries once a minute
+   Watch w; w.s.keys.read = w.s.keys.stop = true; w.run(3300); w.s.keys.read = w.s.keys.stop = false; w.run(100);
+   for (int i = 0; i < 1300 && !w.rt.sosLate(); ++i) { if (w.rt.sosState() == SosState::Sending) w.rt.onSosResult(agent::SosResult::Network, w.t); w.run(100); }
+   CHECK(w.rt.sosLate()); w.run(3000); w.reply("update"); CHECK(!w.io.updates && w.rt.sosLate());}
   {++cases;  // lifted off the station, a key, or ten minutes: it stops, the old program stays
    Watch a; a.reply("update"); a.s.docked = false; a.run(3000);
    CHECK(a.io.cancels == 1 && a.rt.readState() == ReadState::Idle);

@@ -20,14 +20,16 @@ Otomatik denetim:
 
 ```sh
 .tools/report-python/bin/python scripts/tubitak/rapor_docx.py
-python3 scripts/tubitak/rapor_denetle.py --son --pdf release/tubitak-2204a/REHBER_rapor.pdf
+python3 scripts/tubitak/rapor_denetle.py --son --ad "Ad Soyad" --ad "Okul Adı" --pdf release/tubitak-2204a/REHBER_rapor.pdf
 ```
+
+`--pdf`: **sisteme yüklenecek dosyanın kendisi** (Word'den kaydettiyseniz onun yolu). `--ad`: bütün üyelerin, danışmanın ve okulun adı; hiçbir yere kaydedilmez. `--son` 27 Aralık'tan beri şunları da yakalar: metinden sonra yenilenmemiş rapor ya da ekler PDF'i, formdan farklı özet, anahtar kelime ve proje adı, PDF üstverisindeki yazar adı, 25 karakteri ya da 10 MB'ı aşan dosya, kaynakçada olmayan atıf. Cümlenin doğruluğunu ve resmin içindeki adı ya da yüzü **görmez**; onlara siz bakın.
 
 ---
 
 ## 1. Elenme sebepleri (biri bile olursa proje elenir)
 
-- [ ] **Proje tamamlanmış:** Prototip üretildi ve fiziksel ölçümler raporda. (26 Aralık: ikisinin de kaydı yok; B planı ve en geç karar günleri [YOL_HARITASI.md](YOL_HARITASI.md) 1.2'de.) Fikir aşamasındaki ya da süren projeler elenir. [Ç 4.1.7]
+- [ ] **Proje tamamlanmış:** Prototip üretildi ve fiziksel ölçümler raporda. (27 Aralık: ekip prototipin toplandığını bildirdi; fotoğrafı ve ölçümü henüz yok. B planı ve en geç karar günleri [YOL_HARITASI.md](YOL_HARITASI.md) 1.2'de.) Fikir aşamasındaki ya da süren projeler elenir. [Ç 4.1.7]
 - [x] **Marka yok:** Kurum, kuruluş, firma, ticari ürün ya da marka öne çıkarılmıyor. Başlıkta ve özette marka yok (denetleyici bunu tarar). [Ç 4.1.11]
 - [ ] **İzinsiz insan verisi yok:** İnsan katılımı gerektiren her çalışma için gerekli izinler alındı. Bu rapordaki deneylerin hiçbirinde insan katılımcı yok. [Ç 4.1.12; R s.63]
 - [x] **Uydurma veri yok:** Raporun her sayısı bir ölçüm dosyasından üretiliyor ([sekiller/SAYILAR.md](sekiller/SAYILAR.md)). [K-ÖD]
@@ -49,9 +51,9 @@ python3 scripts/tubitak/rapor_denetle.py --son --pdf release/tubitak-2204a/REHBE
 ## 2. Rapor biçimi
 
 - [x] Rapor şablona uygun, Türkçe ve tek PDF. [Ç 4.2.4; Ş]
-- [ ] **2–20 sayfa, ekler dahil.** Şu anki taslak 19 sayfa (26 Aralık). Uydurma sonuçlarla dolu denemede 20 sayfa çıktı; gerçek sonuçlardan sonra yeniden ölçülecek. [Ç 4.2.4]
+- [ ] **2–20 sayfa, ekler dahil.** Şu anki taslak 19 sayfa (27 Aralık). Uydurma sonuçlarla dolu denemede 20 sayfa çıktı; gerçek sonuçlardan sonra yeniden ölçülecek. [Ç 4.2.4]
 - [ ] Yüklenecek PDF Word'de üretildi. Bu bilgisayarda Times New Roman yok; LibreOffice yerine Liberation Serif koyuyor. [Ş]
-- [x] DOCX'te Times New Roman 12 punto, her kenarda 2,5 cm boşluk, tek satır aralığı, iki yana yaslı (DOCX üreticisi uygular). [Ş]
+- [x] DOCX'te Times New Roman 12 punto, her kenarda 2,5 cm boşluk, tek satır aralığı, iki yana yaslı (DOCX üreticisi uygular). Tabloların içi 10 punto: şablon yalnız "12 punto" der, kendi iş-zaman çizelgesinde 9 ve 12 kullanır. 11 ve 12 punto denendi (27 Aralık): doldurulmuş rapor 20 sayfa sınırını aşabiliyor. [Ş]
 - [x] Proje adı 11 kelime (sınır 15) ve tek cümle. [Ç 4.2.6]
 - [ ] Özet 150–250 kelime; şu an 205 kelime, deney cümlesi eklenince yeniden sayılacak. Özette kaynak, tablo ve şekil yok. [Ç 4.2.4; R s.69]
 - [x] Anahtar kelime sayısı 5 (sınır 5). [R s.69] TYBS sözcük sayarsa yedek liste [başvuru formunda](OZET_VE_BASVURU_FORMU.md). [TYBS s.8]
@@ -62,7 +64,7 @@ python3 scripts/tubitak/rapor_denetle.py --son --pdf release/tubitak-2204a/REHBE
 - [x] Tablo ve şekiller sıralı numaralı ve metinde "Tablo 2'de görüldüğü gibi" diye anılıyor; "aşağıdaki tablo" denmiyor. [R s.72]
 - [x] Ekler metinde sırayla anılıyor (Ek 1'den Ek 7'ye) ve Ekler bölümünde listeleniyor. [R s.72–73]
 - [ ] Ölçüm aletlerinin adı, aralığı ve duyarlılığı; deneyin nerede, ne kadar sürede ve kaç kez yapıldığı yazıldı. [R s.71]
-- [ ] İş paketlerinin sorumlusu ve başarı ölçütü Tablo 4'te görünüyor. [R s.96]
+- [ ] İş paketlerinin sorumlusu ve başarı ölçütü Tablo 4'te görünüyor. Başarı ölçütü var, **sorumlu yok**: ekip rolleri ad yazmadan ekler (ör. "1. öğrenci"). [R s.96]
 - [x] Kaynaklar APA 7 biçiminde; metin içi atıflar ile kaynakça iki yönde eşleşiyor; kaynakçada "vd." kısaltması kullanılmadı (denetleyici tarar). [R s.73]
 - [ ] Her kaynağı bir ekip üyesi açıp okudu; künye ve alıntılanan sayı doğru. (26 Aralık'ta yapay zekâ oturumu künyeleri denetledi, üç cümle düzeldi; dört kaynağın içeriği doğrulanamadı: [KALAN_ISLER §4a](KALAN_ISLER.md#4a-kaynak-denetimi-26-aralık).)
 - [x] Raporda öğrenci, okul ya da danışman adı, dosya yolu, kod biçimi ve iç sürüm kodu yok (denetleyici tarar).
@@ -80,8 +82,9 @@ python3 scripts/tubitak/rapor_denetle.py --son --pdf release/tubitak-2204a/REHBE
 - [x] Her sonucun türü belirtildi: hesaplamalı deney (sentetik görüntü), model ya da fiziksel ölçüm.
 - [x] Görsel dil modelinin hatalarının benzetildiği ve gerçek modelin bu deneylerde çağrılmadığı açıkça yazıldı.
 - [x] "En az 3.671 kat" sonucu tek başına verilmedi; her zaman en kötü durum analiziyle birlikte veriliyor.
-- [x] Geliştirme verisi (tohum 1, 3–5) ile değerlendirme verisi (tohum 6–8) ayrıldı; sonuç yeni bir tohumla (21) yeniden üretildi.
-- [x] Olumsuz sonuçlar raporda: "yaklaş" ipucu %13,8; engel uyarısı %48,9.
+- [x] Geliştirme verisi (tohum 1–5) ile değerlendirme verisi (tohum 6–8) ayrıldı; sonuç yeni bir tohumla (21) yeniden üretildi.
+- [x] Olumsuz sonuçlar raporda: "yaklaş" ipucu %13,8; engel uyarısı %48,9; sert doku ya da sıkı kayış varsayımında H3 hedefi tutmuyor (37/45 ve 3/45).
+- [x] Eşiği sonuçtan sonra yazılan hipotezler (H1'in 100 kat, H3'ün %95 hedefi) Sınırlılıklar (viii)'de açıkça söylendi.
 - [x] Parça maliyetinin satış fiyatı olmadığı yazıldı.
 - [x] Cihaz "tıbbi cihaz olarak sunulmamaktadır" diye yazıldı; doz yalnız doğrulandığında söyleniyor. "Tıbbi cihaz değildir" kesin sözü 26 Aralık'ta kaldırıldı: [Tıbbi Cihaz Yönetmeliği](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.38657.htm) m. 3'ün tanımında "sakatlığın kompanse edilmesi" de var.
 - [x] Hiçbir yerde "IP67", "CE'li", "IEC'ye uygun" denmiyor; yalnız [masa başı denetim](../verification/STANDARTLAR.md) yapıldı.

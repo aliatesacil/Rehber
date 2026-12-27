@@ -12,15 +12,23 @@ through the channels named in REHBER_SOS_NOTIFIERS:
 - `telegram`: Bot API `sendMessage` to every chat in REHBER_SOS_TELEGRAM_CHAT_IDS.
 
 Same-kind repeats within 60 s are merged and at most five alerts go out per hour, like the
-phone. Only the standard library is used for HTTP; the transport is injectable for tests.
+phone. A request may carry the number of its event (`id`): the wristband repeats an unanswered
+alert once a minute for half an hour. One that was delivered is answered "sent" again without a
+second message (only a position that was missing from it still goes out). A channel that took the
+message and did not answer may have delivered it: it is asked again every ten minutes, not every
+time, and the wristband hears "failed" meanwhile. `announce()` tells the wristband that this server
+knows the numbers. Only the standard library is used for HTTP; the transport is injectable for tests.
 """
 import concurrent.futures
+import contextlib
 import datetime
+import http.client
 import json
 import logging
 import math
 import os
 import re
+import sqlite3
 import threading
 import time
 import urllib.error
@@ -39,6 +47,12 @@ MAX_NAME_BYTES = 32
 DEDUPE_WINDOW_S = 60.0
 FOLLOW_WINDOW_S = 900.0   # a position the wristband found after its alert still goes out (the device looks for 10 minutes)
 HOUR_S = 3600.0
+EVENT_WINDOW_S = HOUR_S   # after its last repeat: the wristband repeats one event for 33 minutes, and starts anew at most 3 times
+EVENT_MAX_S = 6 * HOUR_S   # ... and after the alert itself, whatever keeps repeating it
+MAX_EVENTS = 32   # per wristband
+UNSURE_RETRY_S = 600.0   # a channel that took the message and did not answer
+UNSURE_QUICK_S, UNSURE_QUICK_FOR_S = 15.0, 60.0   # ... but while the alert is new, the wristband's quick tries (20 s apart) all count
+ID_HEADER = 'X-Sos-Id'
 MAX_SENDS_PER_HOUR = 5
 STALE_FIX_S = 600
 FRESH_FIX_S = 60   # the contacts "have the position" only if it was this new, and not guessed from Wi-Fi
@@ -93,7 +107,11 @@ class SosRequestError(ValueError):
 
 
 class TransportError(Exception):
-    """A network call failed (no answer, TLS error, timeout, refused redirect)."""
+    """A network call failed (no connection, TLS error, refused redirect)."""
+
+
+class OutcomeUnknown(TransportError):
+    """The request went out whole and no answer came: the other side may have done what it asks."""
 
 
 # --- Request validation -------------------------------------------------------------------
@@ -114,6 +132,9 @@ def _parse_loc(raw):
         if _is_number(value) and 0 <= value <= limit:
             loc[key] = int(round(value))
     return loc
+
+
+_EVENT_RE = re.compile(r'[0-9A-Za-z_-]{1,32}')
 
 
 def parse_sos_request(body):
@@ -153,6 +174,10 @@ def parse_sos_request(body):
     if not isinstance(usb, bool):
         usb = False
 
+    event = data.get('id')
+    if not (isinstance(event, str) and _EVENT_RE.fullmatch(event)):
+        event = None
+
     loc = _parse_loc(data.get('loc')) if data.get('loc') is not None else None
 
     wifi = data.get('wifi', [])
@@ -168,6 +193,7 @@ def parse_sos_request(body):
 
     return {
         'kind': kind,
+        'id': event,   # the same for every try of one alarm; None: an older wristband
         'name': name,
         'contacts': clean_contacts,
         'battery_mv': battery,
@@ -263,7 +289,8 @@ class UrllibTransport:
         self._opener = urllib.request.build_opener(_NoRedirect())
 
     def request(self, method, url, payload=None, headers=None, timeout=6.0):
-        """Returns (status, parsed JSON or None). Raises TransportError on network failure."""
+        """Returns (status, parsed JSON or None). Raises OutcomeUnknown when the request went out and no status came back,
+        TransportError for every other network failure."""
         if not str(url).lower().startswith('https://'):
             raise TransportError('https_required')
         data = None
@@ -275,11 +302,15 @@ class UrllibTransport:
         req = urllib.request.Request(url, data=data, headers=all_headers, method=method)
         try:
             with self._opener.open(req, timeout=timeout) as resp:
-                status, raw = resp.status, resp.read(MAX_RESPONSE_BYTES)
+                status, raw = resp.status, b''
+                with contextlib.suppress(OSError, http.client.HTTPException):   # the status alone is an answer
+                    raw = resp.read(MAX_RESPONSE_BYTES)
         except urllib.error.HTTPError as error:
             status, raw = error.code, b''
-        except (urllib.error.URLError, OSError, ValueError) as error:
+        except (urllib.error.URLError, http.client.InvalidURL, ValueError) as error:   # urllib wraps what fails up to the last byte sent
             raise TransportError('network') from error
+        except (OSError, http.client.HTTPException) as error:
+            raise OutcomeUnknown('no_answer') from error
         try:
             parsed = json.loads(raw.decode('utf-8')) if raw else None
         except (UnicodeDecodeError, ValueError):
@@ -311,10 +342,30 @@ class SosConfig:
         self.google_key = (google_key if google_key is not None else env('REHBER_GOOGLE_GEO_KEY', '')).strip()
 
 
+NOWHERE, SOMEWHERE, FRESH = 0, 1, 2   # what a message says about the place
+
+
+def _place(loc):
+    """FRESH: the contacts "have the position". An old one or a guess from Wi-Fi still beats none."""
+    if not loc:
+        return NOWHERE
+    return FRESH if loc.get('source') != 'wifi' and (loc.get('age_s') or 0) <= FRESH_FIX_S else SOMEWHERE
+
+
+class _Alert:
+    """One alert: when it was delivered (or first tried), when it was last asked for, how many people have it, what they know
+    of the place, and the channels that did not say what became of it ({name: time})."""
+    __slots__ = ('kind', 'at', 'seen', 'delivered', 'place', 'unsure')
+
+    def __init__(self, kind, at, seen=None, delivered=0, place=NOWHERE, unsure=None):
+        self.kind, self.at, self.seen, self.delivered, self.place = kind, at, at if seen is None else seen, delivered, place
+        self.unsure = unsure or {}
+
+
 class SosGate:
     """Per-token dedupe/rate gate kept in RAM (same rules as the phone's EmergencyPlan.Gate).
 
-    Only alerts that reached at least one person are recorded, so a failed attempt never
+    Only alerts that reached at least one person block a repeat, so a failed attempt never
     blocks the wristband's retries.
     """
 
@@ -322,48 +373,100 @@ class SosGate:
         self._clock = clock
         self._lock = threading.Lock()
         self._sends = {}   # key -> list of times
-        self._last = {}    # (key, kind) -> (time, delivered)
-        self._located = {}   # (key, kind) -> time of the alert whose position the contacts already have
-        # REHBER_STATE_DB: the hourly limit and the dedupe window survive a server restart.
+        self._last = {}    # (key, kind) -> _Alert: the last one that was delivered
+        self._events = {}  # key -> {event: _Alert}; two numbers can be one alert (the 60 s rule)
+        # REHBER_STATE_DB: the hourly limit, the dedupe window and the numbered alerts survive a server restart.
         self._state = state
         if state is not None:
-            self._sends, self._last = state.load_sos()
+            self._sends, last = state.load_sos()
+            self._last = {(key, kind): _Alert(kind, at, delivered=delivered) for (key, kind), (at, delivered) in last.items()}
+            for key, items in state.load_sos_events().items():
+                self._events[key] = {event: _Alert(*rest) for event, *rest in items}
+                for alert in self._events[key].values():
+                    last = self._last.get((key, alert.kind))
+                    if last is not None and alert.delivered and abs(alert.at - last.at) < 1.0:
+                        self._last[(key, alert.kind)] = alert
 
-    def check(self, key, kind, follow=False, located=False):
-        """('allow', None) | ('follow', None) | ('duplicate', delivered) | ('rate_limited', None)."""
+    def _store(self, write, *args):
+        """An alert never waits for the state file: with a full disk it counts in RAM, until a restart."""
+        try:
+            write(*args)
+        except (sqlite3.Error, OSError) as error:
+            LOG.error('SOS state not written: %s', type(error).__name__)
+
+    def _save(self, key):
+        events = self._events[key]
+        while len(events) > MAX_EVENTS:
+            del events[min(events, key=lambda event: events[event].seen)]
+        if self._state is not None:
+            self._store(self._state.save_sos_events, key,
+                        [(event, a.kind, a.at, a.seen, a.delivered, a.place, a.unsure) for event, a in events.items()])
+
+    def _known(self, key, event, now):
+        events = self._events[key] = {name: a for name, a in self._events.get(key, {}).items()
+                                      if now - a.seen < EVENT_WINDOW_S and now - a.at < EVENT_MAX_S}
+        return events.get(event) if event else None
+
+    def check(self, key, kind, follow=False, place=NOWHERE, event=None):
+        """('allow', None) | ('follow', delivered) | ('duplicate', delivered) | ('rate_limited', None). follow: the alert has
+        arrived, its position has not."""
         now = self._clock()
         with self._lock:
             sends = [t for t in self._sends.get(key, []) if now - t < HOUR_S]
             self._sends[key] = sends
+            alert = self._known(key, event, now)
             last = self._last.get((key, kind))
-            if follow and last is not None and now - last[0] < FOLLOW_WINDOW_S:
-                return ('follow', None) if located and self._located.get((key, kind)) != last[0] else ('duplicate', last[1])
-            if last is not None and now - last[0] < DEDUPE_WINDOW_S:
-                return 'duplicate', last[1]
+            if alert is None or not alert.delivered:
+                if follow and last is not None and now - last.at < FOLLOW_WINDOW_S:
+                    return ('follow' if place == FRESH and last.place != FRESH else 'duplicate'), last.delivered
+                alert = None
+                if last is not None and now - last.at < DEDUPE_WINDOW_S:
+                    if not event:
+                        return 'duplicate', last.delivered
+                    alert = self._events[key][event] = last   # said to be sent with that one: its own repeats are too
+            if alert is not None:
+                alert.seen = now
+                self._save(key)
+                return ('follow' if place > alert.place else 'duplicate'), alert.delivered
             # The hourly cap guards against a pressed-again chord flooding the relatives. A confirmed
             # fall (30 s pre-alarm) or a spoken emergency (5 s countdown) is never held back by it.
             if kind == 'sos' and len(sends) >= MAX_SENDS_PER_HOUR:
                 return 'rate_limited', None
             return 'allow', None
 
-    def record(self, key, kind, delivered, located=False, follow=False):
-        if delivered <= 0:
-            return
+    def held(self, key, event):
+        """The channels of a numbered alert that may have delivered it a moment ago."""
         now = self._clock()
         with self._lock:
-            if follow:   # neither a new alert for the hourly limit nor a new dedupe window
-                self._located[(key, kind)] = self._last[(key, kind)][0]
+            alert = self._events.get(key, {}).get(event)
+            if alert is None:
+                return set()
+            wait = lambda at: UNSURE_QUICK_S if at - alert.at < UNSURE_QUICK_FOR_S else UNSURE_RETRY_S
+            return {name for name, at in alert.unsure.items() if now - at < wait(at)}
+
+    def record(self, key, kind, delivered, place=NOWHERE, follow=False, event=None, tried=(), unsure=()):
+        """`tried`, `unsure`: names of the channels that were asked and of those among them that did not answer."""
+        now = self._clock()
+        with self._lock:
+            events = self._events.setdefault(key, {})
+            alert = events.get(event) or (self._last[(key, kind)] if follow else _Alert(kind, now))
+            if delivered > 0:
+                alert.place = max(alert.place, place)
+            if delivered > 0 and not follow:   # a position is neither a new alert for the hourly limit nor a new dedupe window
+                alert.at, alert.delivered = now, delivered
+                self._sends.setdefault(key, []).append(now)
+                self._last[(key, kind)] = alert
+                if self._state is not None:
+                    self._store(self._state.record_sos, key, kind, now, delivered)
+            if not event:
                 return
-            self._sends.setdefault(key, []).append(now)
-            self._last[(key, kind)] = (now, delivered)
-            if located:
-                self._located[(key, kind)] = now
-            if self._state is not None:
-                self._state.record_sos(key, kind, now, delivered)
-
-
-def _knows_where(loc):
-    return bool(loc) and loc.get('source') != 'wifi' and (loc.get('age_s') or 0) <= FRESH_FIX_S
+            alert.unsure = {name: at for name, at in alert.unsure.items() if name not in tried} | dict.fromkeys(unsure, now)
+            if alert.delivered or alert.unsure:
+                alert.seen = now
+                events[event] = alert
+                self._save(key)
+            else:
+                events.pop(event, None)
 
 
 class SosResult:
@@ -398,7 +501,10 @@ class SosService:
             return lock
 
     def configured(self):
-        return any(n in ('webhook', 'telegram') for n in self.config.notifiers)
+        """Can any channel reach a person? A channel that is named but has no address or key cannot."""
+        c = self.config
+        return bool('webhook' in c.notifiers and c.webhook_url.lower().startswith('https://')
+                    or 'telegram' in c.notifiers and c.telegram_token and c.telegram_chats)
 
     # Location ---------------------------------------------------------------------------
     def _geolocate(self, wifi):
@@ -441,10 +547,16 @@ class SosService:
             'kind': request['kind'],
             'loc': ({k: loc[k] for k in ('lat', 'lon', 'acc_m', 'age_s') if k in loc} if loc else None),
         }
+        if request.get('id'):   # the same for every try of one message, so that the gateway can drop a second one
+            payload['id'] = request['id'] + ('-loc' if request.get('follow') else '')
         try:
             status, _ = self.transport.request('POST', url, payload, headers, timeout=WEBHOOK_TIMEOUT_S)
+        except OutcomeUnknown:
+            raise
         except TransportError:
             return False
+        if status == 504:   # the gateway's own proxy gave up waiting: the message may be on its way
+            raise OutcomeUnknown('gateway_timeout')
         return 200 <= status < 300
 
     def _telegram(self, chat_id, text):
@@ -455,65 +567,98 @@ class SosService:
         payload = {'chat_id': chat_id, 'text': text, 'disable_web_page_preview': True}
         try:
             status, data = self.transport.request('POST', url, payload, timeout=TELEGRAM_TIMEOUT_S)
+        except OutcomeUnknown:
+            raise
         except TransportError:
             return False
-        return status == 200 and isinstance(data, dict) and data.get('ok') is True
+        if status == 504 or status == 200 and not isinstance(data, dict):
+            raise OutcomeUnknown('no_answer')
+        return status == 200 and data.get('ok') is True
 
-    def _jobs(self, request, text):
-        jobs = []
+    def _jobs(self, request):
+        """[(name, call(text, request))], one per person. The names stay the same over the tries of one alert."""
+        jobs, sort = [], 'loc-' if request['follow'] else ''
         if 'webhook' in self.config.notifiers:
             if self.config.webhook_url:
-                jobs.extend((self._webhook, (number, text, request)) for number in request['contacts'])
+                jobs.extend((f'{sort}webhook{n}', lambda text, request, number=number: self._webhook(number, text, request))
+                            for n, number in enumerate(request['contacts']))
             else:
-                jobs.append((lambda: False, ()))  # named but unusable: one failed attempt
+                jobs.append(('webhook', lambda text, request: False))  # named but unusable: one failed attempt
         if 'telegram' in self.config.notifiers:
             if self.config.telegram_token and self.config.telegram_chats:
-                jobs.extend((self._telegram, (chat, text)) for chat in self.config.telegram_chats)
+                jobs.extend((f'{sort}telegram{n}', lambda text, request, chat=chat: self._telegram(chat, text))
+                            for n, chat in enumerate(self.config.telegram_chats))
             else:
-                jobs.append((lambda: False, ()))
+                jobs.append(('telegram', lambda text, request: False))
         return jobs
 
-    def _deliver(self, jobs):
-        if not jobs:
-            return 0
+    def _deliver(self, jobs, text, request):
+        """(how many people have it, the names of the jobs whose outcome is unknown)"""
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(jobs)),
                                                    thread_name_prefix='rehber-sos') as pool:
-            futures = [pool.submit(fn, *args) for fn, args in jobs]
-            ok = 0
-            for future in futures:
+            futures = [(name, pool.submit(call, text, request)) for name, call in jobs]
+            ok, unsure = 0, []
+            for name, future in futures:
                 try:
                     ok += 1 if future.result() else 0
+                except OutcomeUnknown:
+                    unsure.append(name)
                 except Exception:  # noqa: BLE001 - a broken channel is a failed delivery
                     pass
-        return ok
+        return ok, unsure
 
     def send(self, request, key='default'):
         """Deliver one validated request; never raises. Returns SosResult."""
+        event = request.get('id')
         with self._key_lock(key):
-            verdict, previous = self.gate.check(key, request['kind'], request.get('follow'), _knows_where(request.get('loc')))
+            verdict, previous = self.gate.check(key, request['kind'], request.get('follow'), _place(request.get('loc')), event=event)
             if verdict == 'duplicate':
                 return SosResult('sent', int(previous or 0), SPEECH['duplicate'])
             if verdict == 'rate_limited':
                 return SosResult('rate_limited', 0, SPEECH['rate_limited'])
+            repeated = verdict == 'follow' and not request.get('follow')   # a repeat of the alert that brings its position
             request = {**request, 'follow': verdict == 'follow'}   # after an alert that reached nobody it is a full alert
-            if request.get('loc') is None and request.get('wifi'):
-                found = self._geolocate(request['wifi'])
-                if found is not None:
-                    request = {**request, 'loc': found}
-            text = compose_message(request, now=self._wall_clock())
-            if 'log' in self.config.notifiers:
-                LOG.warning('SOS kind=%s contacts=%d location=%s', request['kind'],
-                            len(request['contacts']), 'yes' if request.get('loc') else 'no')
-            jobs = self._jobs(request, text)
-            if not jobs:
-                no_contacts = 'webhook' in self.config.notifiers and not request['contacts']
-                return SosResult('not_configured', 0, SPEECH['no_contacts' if no_contacts else 'not_configured'])
-            delivered = self._deliver(jobs)
-            self.gate.record(key, request['kind'], delivered, located=_knows_where(request.get('loc')), follow=verdict == 'follow')
-            if delivered == len(jobs):
-                status = 'sent'
-            elif delivered > 0:
-                status = 'partial'
-            else:
-                status = 'failed'
-            return SosResult(status, delivered, SPEECH[status], attempted=len(jobs))
+            result = self._send(request, key, event)
+            # The alert itself has arrived, whatever becomes of the position: the wristband must hear that.
+            return SosResult('sent', int(previous or 0), SPEECH['duplicate']) if repeated else result
+
+    def _send(self, request, key, event):
+        jobs = self._jobs(request)
+        held = self.gate.held(key, event)
+        due = [job for job in jobs if job[0] not in held]
+        if jobs and not due:
+            return SosResult('failed', 0, SPEECH['failed'])
+        if request.get('loc') is None and request.get('wifi'):
+            found = self._geolocate(request['wifi'])
+            if found is not None:
+                request = {**request, 'loc': found}
+        text = compose_message(request, now=self._wall_clock())
+        if 'log' in self.config.notifiers:
+            LOG.warning('SOS kind=%s contacts=%d location=%s', request['kind'],
+                        len(request['contacts']), 'yes' if request.get('loc') else 'no')
+        if not jobs:
+            no_contacts = 'webhook' in self.config.notifiers and not request['contacts']
+            return SosResult('not_configured', 0, SPEECH['no_contacts' if no_contacts else 'not_configured'])
+        delivered, unsure = self._deliver(due, text, request)
+        self.gate.record(key, request['kind'], delivered, _place(request.get('loc')), follow=request['follow'], event=event,
+                         tried=[name for name, _ in due], unsure=unsure)
+        if delivered == len(jobs):
+            status = 'sent'
+        elif delivered > 0:
+            status = 'partial'
+        else:
+            status = 'failed'
+        return SosResult(status, delivered, SPEECH[status], attempted=len(due))
+
+
+def announce(application):
+    """Every reply says that this server tells the tries of one alert apart by their number. The wristband repeats an alert for
+    half an hour only to a server that said so: an older one would send each repeat as a new alert."""
+    plain = application._dispatch
+
+    def dispatch(env, start_response):
+        def answer(status, headers, *error):
+            return start_response(status, [*headers, (ID_HEADER, '1')], *error)
+        return plain(env, answer)
+    application._dispatch = dispatch
+    return application

@@ -45,7 +45,7 @@ Bu deneme aynı zamanda PoC'nin HTTPS istemcisinin (`PocNet`) donanımdaki ilk s
 
 ```bash
 B=/tmp/rehber-baglanti
-.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam --warnings all \
+.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam --warnings all \
   --output-dir $B firmware/esp32/RehberBaglantiTest
 # önce yedek al (RehberSesPaketiTest/README.md), sonra bootloader + partitions + boot_app0 + uygulama yaz
 .tools/arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200    # ardından: w <kendi ağının adı>

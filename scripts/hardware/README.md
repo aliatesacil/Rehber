@@ -12,5 +12,5 @@ Masa köprüsünün (`usb_read_bridge.py` + `bridge_page.html`, [RehberUsbRead](
 
 24 Aralık 2026'da eklenenler:
 
-- `rehber_masa.py`: masa köprüsünü alarm ve sesle siparişle açar; bütün seçenekleri `usb_read_bridge.py` ile aynıdır. Alarm bilgisayardan çalar (`services/ocr/desk_alarm.py`, testi `tests/service/desk_alarm_test.py`).
+- `rehber_masa.py`: masa köprüsünü alarm ve sesle siparişle açar; bütün seçenekleri `usb_read_bridge.py` ile aynıdır. Yazıyı saatin sunucusundaki iki okuma kuralıyla baştan sona okur (köprü tek başına en çok üç cümle söyler). "Bunu içebilir miyim?" ve "Karşıya geçebilir miyim?" sorularında karar vermez; arama ve hatırlatıcı gibi yapamadığı işe söz vermez. Alarm bilgisayardan çalar (`services/ocr/desk_alarm.py`, testi `tests/service/desk_alarm_test.py`). `--sergi`: stant kipi; kayıtlı hafıza, hesaplar ve web kapalıdır, SOS kimseye gitmez ([sergi günü](../../docs/guides/SERGI_GUNU.md)).
 - `connect_accounts.py shop` ve `shop-login`: siparişin mağazasını, adresini ve tarayıcı profilini kurar.

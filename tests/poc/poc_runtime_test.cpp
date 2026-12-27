@@ -14,7 +14,9 @@
 #include <ctime>
 #include <initializer_list>
 #include <string>
+#include <utility>
 #include <vector>
+#include <random>
 using namespace rehber;
 using namespace rehber::poc;
 using rehber::protocol::BleEvent;
@@ -71,9 +73,11 @@ struct FakeIo : PocIo {
   }
   void stopListening(bool send) override { send ? ++sent : ++dropped; }
   void sendSos(agent::SosKind k) override { ++sosSends; lastSos = k; keptAtSend = kept; }
-  uint8_t kept = 0, keptAtSend = 0;   // the NVS byte that outlives a reset, and what it held when the radio started
+  uint8_t kept = 0, keptAtSend = 0;   // the NVS record that outlives a reset, and what it held when the radio started
+  uint32_t keptId = 0, ids = 0;       // the number of the event in it
   unsigned keeps = 0;
-  void keepSos(uint8_t code) override { ++keeps; kept = code; }
+  void keepSos(uint32_t record) override { ++keeps; kept = uint8_t(record); keptId = record >> 8; }
+  uint32_t newSosId() override { return 0xAB000000u + ++ids; }
   void savePrefs(const PocPrefs& p) override { ++saves; saved = p; }
   int soundWatch = -1;
   void setSoundWatch(bool on) override { soundWatch = on; }
@@ -137,8 +141,9 @@ struct Sim {
   unsigned drivenTicks = 0;
   bool beats = false;           // the app on the phone: a heartbeat every 2 s
   uint8_t beatSeq = 0;
-  explicit Sim(PocConfig c = {}, bool wifi = true, bool phone = true) {
-    s.wifiReady = wifi; s.phoneConnected = phone; s.cellMv = 3900; s.clockValid = false;
+  explicit Sim(PocConfig c = {}, bool wifi = true, bool phone = true, uint32_t start = 1000) {
+    t = start;
+    s.wifiReady = wifi; s.sosIds = true; s.phoneConnected = phone; s.cellMv = 3900; s.clockValid = false;
     rt.begin(t, c);
   }
   void tick(uint32_t ms) {
@@ -237,6 +242,93 @@ int main() {
     hold(false, true, 100); CHECK(!p.read && p.stop);
     hold(false, false, 60);
   }
+
+  // ================= both keys at the same moment, before any plain STOP press =================
+  // Neither key comes first by more than the debounce time: no order, no step. Until 27 Dec 2026 the level was taken for STOP
+  // alone and learned as that, so the next chords failed too.
+  for (float tolR : {.99f, 1.f, 1.01f}) for (float tolS : {.99f, 1.f, 1.01f}) for (float tolU : {.99f, 1.f, 1.01f}) for (int gap = -40; gap <= 40; gap += 10) for (bool tapFirst : {false, true}) {
+    ++cases; ++chordCases;
+    Ladder L{10000 * tolU, 10000 * tolR, 1000 * tolS, 3.3f};
+    KeyChord k; uint32_t t = 0; KeyPair p;
+    auto hold = [&](bool r, bool s, uint32_t ms) { for (uint32_t e = 0; e < ms; e += 10) { t += 10; p = k.sample(int16_t(L.level(r, s) - int(t / 10 % 3)), t); } };
+    auto both = [&](uint32_t ms) { gap > 0 ? hold(true, false, uint32_t(gap)) : hold(false, true, uint32_t(-gap)); hold(true, true, ms); };
+    hold(false, false, 200);
+    if (tapFirst) { both(150); hold(false, false, 300); }                    // squeezed for a moment while it was put on
+    both(tapFirst ? 1300 : 600); CHECK(p.read && p.stop);
+    hold(false, false, 300);
+    hold(true, false, 100); hold(true, true, 100); CHECK(p.read && p.stop);  // the next one, READ first
+    hold(false, false, 300);
+    hold(false, true, 3000); CHECK(!p.read && p.stop);                       // STOP alone is still STOP alone, however long
+    hold(false, false, 300);
+    both(100); CHECK(p.read && p.stop);                                      // learned by now: at once
+  }
+  {++cases;Sim m; m.tick(1000); m.press(true, true, 3200, 100);               // right after power-on, both keys together
+   CHECK(m.io.sosSends == 1 && m.io.count(BleEvent::SosTriggered) == 1);
+   Sim n; n.tick(1000); n.press(true, true, 100, 500); n.press(true, true, 3200, 100);   // squeezed for a moment before: known only
+   CHECK(n.io.sosSends == 1);                                                  // after 1.2 s, but the three seconds run from the press
+   Sim k; k.tick(1000); k.press(true, true, 2800, 100); CHECK(k.io.sosSends == 0);       // and not sooner
+   Sim o; o.tick(1000); o.press(false, true, 6000, 100); CHECK(o.io.sosSends == 0);}     // STOP alone is no alarm, however long
+
+  // ================= the rail sags for a moment while a key is held (Wi-Fi, vibration, speaker) =================
+  // The converter then reads less, as if a key had been added. sosAt: the first moment at which the chord has lasted three
+  // seconds as BlindButtonUx counts it (lateMs included); 0: never.
+  {struct Hold {
+     KeyChord k; uint32_t t = 0, down = 0, sosAt = 0; KeyPair p; bool both = false; int16_t idle;
+     explicit Hold(int16_t idleRaw = 26400) : idle(idleRaw) { put(1.f, 0.f, 400); }
+     void one(float share, float sag) {
+       t += 10; p = k.sample(int16_t(float(idle) * share * (1.f - sag)), t);
+       const bool now = p.read && p.stop;
+       if (now && !both) down = t - k.lateMs();
+       both = now;
+       if (both && !sosAt && t - down >= 3000) sosAt = t;
+     }
+     void put(float share, float sag, uint32_t ms) { for (uint32_t e = 0; e < ms; e += 10) one(share, sag); }
+     void tapStop(float share) { put(share, 0.f, 200); put(1.f, 0.f, 300); }
+   };
+   // STOP alone and both keys as shares of the idle level; with 1 % resistors never below / above these two
+   constexpr float stopLow = .990f / (10.1f + .990f), bothHigh = .9182f / (9.9f + .9182f), both = 1.f / 12.f, stop = 1.f / 11.f;
+   for (const bool tap : {false, true}) for (uint32_t at = 0; at < 5000; at += 70) {
+     ++cases; Hold h; if (tap) h.tapStop(stopLow);
+     h.put(stopLow, 0.f, at); h.one(stopLow, .025f); h.put(stopLow, 0.f, 5000);   // one low sample in a long STOP
+     CHECK(h.sosAt == 0 && !h.both);
+     Hold r; if (tap) r.tapStop(stopLow);
+     r.put(stopLow, 0.f, at); r.one(both, 0.f); r.put(stopLow, 0.f, 2500);        // READ brushed while STOP is held
+     CHECK(r.sosAt == 0 && !r.both);
+   }
+   std::mt19937 g(41); std::uniform_real_distribution<float> u(0.f, 1.f);
+   for (int n = 0; n < 200; ++n) {   // one sample in ten is low
+     ++cases; Hold h; if (n % 2) h.tapStop(stopLow);
+     for (int i = 0; i < 1000; ++i) h.one(stopLow, u(g) < .1f ? .03f * u(g) : 0.f);
+     CHECK(h.sosAt == 0);
+     Hold c; if (n % 2) c.tapStop(stop);
+     const uint32_t from = c.t;
+     for (int i = 0; i < 400; ++i) c.one(both, u(g) < .1f ? .05f * u(g) : 0.f);
+     CHECK(c.sosAt && c.sosAt - from <= 3100);
+   }
+   for (const bool tap : {false, true}) for (uint32_t at = 600; at < 2900; at += 100) for (uint32_t burst : {10u, 50u, 100u, 300u}) {
+     ++cases; Hold c; if (tap) c.tapStop(stop);
+     const uint32_t from = c.t;
+     c.put(both, 0.f, at); c.put(both, .06f, burst); c.put(both, 0.f, 3400 - at);   // a longer sag must not count as "READ let go"
+     CHECK(c.sosAt && c.sosAt - from <= 3100);
+     c.put(stop, 0.f, 100); CHECK(!c.p.read && c.p.stop);                           // and letting READ go is still seen
+   }
+   for (const int16_t rail : {int16_t(24800), int16_t(26400), int16_t(27200)}) for (const bool tap : {false, true}) {   // 3.1 / 3.3 / 3.4 V: the level counts as a share of the idle one
+     ++cases; Hold h(rail); if (tap) h.tapStop(stopLow);
+     h.put(stopLow, .015f, 6000); CHECK(h.sosAt == 0 && !h.both);
+     Hold c(rail); c.put(bothHigh, 0.f, 3200); CHECK(c.sosAt != 0);
+   }
+   for (const float share : {stopLow, stop}) for (const auto& sag : {std::pair(.042f, .005f), std::pair(.05f, .015f), std::pair(.06f, .025f)}) for (uint32_t burst : {50u, 300u, 1000u}) {
+     ++cases; Hold h; h.tapStop(share);                                             // a sag that does not end where it began
+     h.put(share, 0.f, 600); h.put(share, sag.first, burst); h.put(share, sag.second, 500); CHECK(!h.both);
+     h.put(share, share == stopLow ? .02f : sag.second, 5000); CHECK(h.sosAt == 0 && !h.both);
+   }
+   for (const float share : {stopLow, stop}) for (const int16_t later : {int16_t(25700), int16_t(25200), int16_t(24800), int16_t(27500)}) {
+     ++cases; Hold h; h.tapStop(share); h.idle = later; h.put(1.f, 0.f, 1500);     // the rail is another one than when STOP was learned
+     h.put(share, 0.f, 5000); CHECK(h.sosAt == 0 && !h.both);
+     h.put(1.f, 0.f, 300);
+     const uint32_t from = h.t;
+     h.put(share == stop ? both : .9f * .990f / (10.1f + .9f * .990f), 0.f, 3300); CHECK(h.sosAt && h.sosAt - from <= 3100);
+   }}
 
   // ================= GPS RMC time =================
   {++cases;NmeaUtc u{};
@@ -760,10 +852,10 @@ int main() {
    // a send that timed out but then reports delivery is believed
    m.tick(31000); CHECK(m.rt.sosState() == SosState::WaitRetry);
    m.rt.onSosResult(agent::SosResult::Sent, m.t); CHECK(m.rt.sosState() == SosState::Idle && m.io.said(Prompt::SosSentServer));
-   // at most four sends (contract section 6), then the failure is said
+   // at most four quick sends (contract section 6), then the failure is said (the slow ones: below)
    Sim f(mic, true, false); f.tick(100);
    f.read = true; f.tick(100); f.stop = true; f.tick(3200); f.read = f.stop = false; f.tick(100);
-   for (int i = 0; i < 6; ++i) { if (f.rt.sosState() == SosState::Sending) f.rt.onSosResult(agent::SosResult::Network, f.t); f.tick(21000); }
+   for (int i = 0; i < 5; ++i) { if (f.rt.sosState() == SosState::Sending) f.rt.onSosResult(agent::SosResult::Network, f.t); f.tick(21000); }
    CHECK(f.io.sosSends == 4 && f.rt.sosState() == SosState::Idle && f.io.said(Prompt::SosFailed));
    // an SOS during a question frees the network task at once (the upload is cancelled)
    Sim q(mic); q.tick(100); talk(q, 600); CHECK(q.rt.readState() == ReadState::AgentWait);
@@ -1667,7 +1759,8 @@ int main() {
    }
    CHECK(boots == 3);
    // giving up, a refusal by the server and a new alarm all leave the right thing behind
-   Sim g({}, false, false); g.tick(100); chord(g); CHECK(g.io.kept != 0); g.tick(150000); CHECK(g.io.said(Prompt::SosFailed) && g.io.kept == 0);
+   Sim g({}, false, false); g.tick(100); chord(g); CHECK(g.io.kept != 0); g.tick(150000); CHECK(g.io.said(Prompt::SosFailed) && g.io.kept != 0);
+   g.tick(1800000); CHECK(g.io.kept == 0);                                         // half an hour of slow tries later
    Sim h; h.tick(100); chord(h); h.rt.onSosResult(agent::SosResult::NotConfigured, h.t); h.tick(7000); CHECK(h.io.kept == 0);   // the silent phone has 6.5 s
    Sim i(reboot(k)); i.tick(100); chord(i); CHECK(i.io.kept == left);             // a new alarm gets its own three tries
    PocConfig voice = reboot(left); voice.micPresent = true;                       // so does a spoken one after a resumed one
@@ -1681,6 +1774,172 @@ int main() {
      CHECK(j.io.sosSends == (kind <= 2 && tries < 3 ? 1u : 0u));
      if (j.io.sosSends) CHECK(uint8_t(j.io.lastSos) == kind); else CHECK(j.io.kept == 0);
    }}
+
+  // ================= the event's number: one alarm, one number, also after a reset =================
+  {++cases;const auto chord = [](Sim& m) { m.read = true; m.tick(100); m.stop = true; m.tick(3200); m.read = m.stop = false; m.tick(300); };
+   Sim a; a.tick(100); chord(a); const uint32_t one = a.rt.sosId();
+   CHECK(one == 1 && a.io.keptId == one);                                           // 24 bits, stored with the alarm
+   a.rt.onSosResult(agent::SosResult::Network, a.t); a.tick(21000); CHECK(a.io.sosSends == 2 && a.rt.sosId() == one);
+   PocConfig c; c.keptSos = a.io.keptId << 8 | a.io.kept; Sim b(c); b.io.ids = 100; b.tick(6000);
+   CHECK(b.io.sosSends == 1 && b.rt.sosId() == one && b.io.keptId == one);          // the server knows it again
+   PocConfig c2; c2.keptSos = b.io.keptId << 8 | b.io.kept; Sim b2(c2); b2.io.ids = 200; b2.tick(1000);
+   CHECK(b2.io.keptId == one && (b2.io.kept >> 4) == 2);                             // already before the countdown ends: a third reset may come in it
+   b2.tick(5000); CHECK(b2.io.sosSends == 1 && b2.rt.sosId() == one);
+   b.rt.onSosResult(agent::SosResult::Sent, b.t); b.tick(2000); CHECK(b.io.kept == 0 && b.io.keptId == 0);
+   chord(b); CHECK(b.io.sosSends == 2 && b.rt.sosId() == 101);                       // the next press is another event
+   Sim d(c); d.io.ids = 50; d.tick(1000); chord(d); CHECK(d.rt.sosId() == 51 && d.io.sosSends == 1);   // also over the resumed countdown
+   PocConfig old; old.keptSos = 1; Sim e(old); e.tick(6000); CHECK(e.io.sosSends == 1 && e.rt.sosId() == 0);}   // a record without one
+
+  // ================= SOS: after "could not be sent" once a minute for half an hour =================
+  for (const uint32_t from : {1000u, 0x80000000u - 900000u, 0u - 900000u}) {   // also over 24.9 and 49.7 days
+   ++cases;
+   const auto chord = [](Sim& m) { m.read = true; m.tick(100); m.stop = true; m.tick(3200); m.read = m.stop = false; m.tick(100); };
+   // `lost`: the server cannot be reached and every try ends at once; else there is no Wi-Fi at all
+   const auto late = [&](Sim& m, bool lost) { m.tick(100); m.s.wifiReady = lost; chord(m);
+     for (int i = 0; i < 1300 && !m.rt.sosLate(); ++i) { if (m.rt.sosState() == SosState::Sending) m.rt.onSosResult(agent::SosResult::Network, m.t); m.tick(100); }
+     CHECK(m.rt.sosLate() && m.rt.sosState() == SosState::Idle && m.io.saidCount(Prompt::SosFailed) == 1 && m.io.kept != 0); };
+   using agent::SosResult;
+   // no connection: not a word for ten minutes, then Wi-Fi comes back and the same event goes out within a minute
+   {Sim m({}, false, false, from); late(m, false); const uint32_t id = m.rt.sosId(); m.tick(1000); const size_t words = m.io.prompts.size();
+    m.tick(600000); CHECK(m.io.prompts.size() == words && m.io.sosSends == 0);
+    m.s.wifiReady = true; m.tick(60500); CHECK(m.io.sosSends == 1 && m.rt.sosId() == id && m.io.prompts.size() == words && m.io.keptAtSend != 0);
+    m.resetDrive(); m.rt.onSosResult(SosResult::Sent, m.t); m.tick(500);
+    CHECK(m.io.prompts.back() == Prompt::SosSentServer && m.maxDrive > 0 && !m.rt.sosLate() && m.io.kept == 0);
+    m.tick(400000); CHECK(m.io.sosSends == 1 && m.io.prompts.size() == words + 1);}
+   // the server never takes it: one try a minute, half an hour, and the end is said once more
+   {Sim m({}, true, false, from); late(m, true); const unsigned first = m.io.sosSends; const uint32_t began = m.t; uint32_t last = m.t; unsigned seen = first;
+    while (m.rt.sosLate() && uint32_t(m.t - began) < 2000000u) {
+      m.tick(100);
+      if (m.io.sosSends != seen) { seen = m.io.sosSends; CHECK(uint32_t(m.t - last) >= 59900u); last = m.t; m.rt.onSosResult(SosResult::Failed, m.t); }
+    }
+    CHECK(uint32_t(m.t - began) >= 1790000u && uint32_t(m.t - began) <= 1801000u && m.io.sosSends - first >= 28 && m.io.sosSends - first <= 30);
+    m.tick(200); CHECK(m.io.saidCount(Prompt::SosFailed) == 2 && m.io.prompts.back() == Prompt::SosFailed && m.io.kept == 0);
+    const unsigned all = m.io.sosSends; m.tick(300000); CHECK(m.io.sosSends == all && m.io.saidCount(Prompt::SosFailed) == 2);}
+   // a try without any answer: the next one comes at its minute; a late "delivered" to the earlier one counts
+   {Sim m({}, true, false, from); late(m, true); const unsigned first = m.io.sosSends; m.tick(61000); CHECK(m.io.sosSends == first + 1);
+    const uint8_t one = m.rt.sosRequest(); m.tick(60000); CHECK(m.io.sosSends == first + 2); m.rt.onSosResult(SosResult::Sent, m.t, one);
+    m.tick(100); CHECK(m.io.saidCount(Prompt::SosSentServer) == 1 && !m.rt.sosLate());
+    m.rt.onSosResult(SosResult::Sent, m.t, m.rt.sosRequest()); m.tick(100); CHECK(m.io.saidCount(Prompt::SosSentServer) == 1);}   // told once
+   {Sim m({}, true, false, from); late(m, true); m.tick(61000); const uint8_t one = m.rt.sosRequest(); m.tick(60000); CHECK(m.rt.sosRequest() != one);
+    const size_t words = m.io.prompts.size();
+    for (const SosResult r : {SosResult::NotConfigured, SosResult::RateLimited, SosResult::Failed}) m.rt.onSosResult(r, m.t, one);
+    m.tick(8000); CHECK(m.rt.sosLate() && m.io.prompts.size() == words && !m.rt.mayRestart(m.t));   // an earlier one's bad answer ends nothing
+    m.rt.onSosResult(SosResult::Failed, m.t); m.tick(8000); CHECK(m.rt.mayRestart(m.t));}
+   // STOP drops it and says so; with a try on its way the good result is still told, a bad one is not
+   for (int k = 0; k < 4; ++k) {
+     Sim m({}, true, false, from); late(m, true); if (k) m.tick(61000);
+     const unsigned sends = m.io.sosSends; m.press(false, true, 60, 200);
+     CHECK(m.io.saidCount(Prompt::SosCancelled) == 1 && !m.rt.sosLate() && m.io.kept == 0);
+     const size_t words = m.io.prompts.size();
+     if (k == 1 || k == 2) m.rt.onSosResult(k == 1 ? SosResult::Sent : SosResult::Failed, m.t);
+     m.tick(400000); CHECK(m.io.sosSends == sends && m.io.prompts.size() == words + (k == 1 ? 1u : 0u));
+     if (k == 1) CHECK(m.io.prompts.back() == Prompt::SosSentServer);
+     m.press(false, true, 60, 200); CHECK(m.io.saidCount(Prompt::SosCancelled) == 1);   // nothing more to drop
+   }
+   // STOP during the quick tries changes nothing, as before
+   {Sim m({}, true, false, from); m.tick(100); chord(m); m.rt.onSosResult(SosResult::Network, m.t); m.press(false, true, 60, 200);
+    CHECK(m.rt.sosState() == SosState::WaitRetry && !m.io.said(Prompt::SosCancelled)); m.tick(21000); CHECK(m.io.sosSends == 2);}
+   // a new call is a new event with its own quick tries; the old one is gone, also when the new countdown is cancelled
+   {PocConfig mc; mc.micPresent = true; Sim m(mc, true, false, from); late(m, true); const uint32_t id = m.rt.sosId(); const unsigned sends = m.io.sosSends;
+    chord(m); CHECK(m.rt.sosId() != id && !m.rt.sosLate() && m.io.sosSends == sends + 1 && m.rt.sosState() == SosState::Sending);
+    m.rt.onSosResult(SosResult::Network, m.t); m.tick(21000); CHECK(m.io.sosSends == sends + 2);
+    Sim q(mc, true, false, from); late(q, true); q.tick(61000); const uint8_t old = q.rt.sosRequest(); const unsigned tried = q.io.sosSends;
+    chord(q); CHECK(q.io.sosSends == tried + 1); q.rt.onSosResult(SosResult::NotConfigured, q.t, old); CHECK(q.rt.sosState() == SosState::Sending);
+    q.rt.onSosResult(SosResult::Sent, q.t); q.tick(3000);                              // the old try's time ended with it: the camera's runs
+    q.tap(); q.tick(6000); CHECK(q.rt.readState() == ReadState::Idle && q.io.previews == 1);
+    Sim v(mc, true, false, from); late(v, true); v.press(true, false, 1200, 100);
+    v.rt.onAgentReply(ReadResult::Ok, "sos", false, v.t); v.tick(500); const unsigned before = v.io.sosSends; CHECK(v.rt.sosState() == SosState::Countdown && !v.rt.sosLate());
+    v.press(false, true, 60, 200); CHECK(v.io.saidCount(Prompt::SosCancelled) == 1 && v.io.kept == 0); v.tick(300000); CHECK(v.io.sosSends == before);}
+   // the server answers that it cannot help: said, and the end
+   for (const SosResult r : {SosResult::NotConfigured, SosResult::RateLimited}) {
+     Sim m({}, true, false, from); late(m, true); m.tick(61000); const unsigned sends = m.io.sosSends; m.rt.onSosResult(r, m.t); m.tick(300000);
+     CHECK(m.io.prompts.back() == (r == SosResult::NotConfigured ? Prompt::SosNotConfigured : Prompt::SosRateLimited));
+     CHECK(m.io.sosSends == sends && !m.rt.sosLate() && m.io.kept == 0);
+   }
+   // reads go on: a try that is due waits for the camera and the network, and goes out before the answer has ended
+   {Sim m({}, true, false, from); late(m, true); m.tick(55000); const unsigned sends = m.io.sosSends; m.tap(); CHECK(m.rt.readState() == ReadState::Preview);
+    m.tick(1000); m.rt.onPreview(120, m.t); m.tick(300); CHECK(m.rt.readState() == ReadState::Capturing); m.rt.onCaptureDone(true, m.t); m.tick(9000);
+    CHECK(m.rt.readState() == ReadState::Uploading && m.io.sosSends == sends); m.rt.onAnswer(ReadResult::Ok, m.t); m.tick(50);
+    CHECK(m.rt.readState() == ReadState::Playing && m.io.sosSends == sends + 1 && m.io.plays == 1);
+    // READ while a try is on its way: the picture waits behind it, and its time runs only afterwards
+    m.rt.onPlaybackDone(m.t); m.tap(); CHECK(m.rt.readState() == ReadState::Preview); m.tick(9000); CHECK(m.rt.readState() == ReadState::Preview);
+    m.rt.onSosResult(SosResult::Failed, m.t); m.tick(1000); m.rt.onPreview(120, m.t); m.tick(300); CHECK(m.rt.readState() == ReadState::Capturing);}
+   // a try that takes nearly its half minute: neither the read nor a question behind it is given up for it
+   {Sim m({}, true, false, from); late(m, true); m.tick(61000); m.tap(); m.tick(28000); CHECK(m.rt.readState() == ReadState::Preview);
+    m.rt.onSosResult(SosResult::Failed, m.t); m.tick(500); m.rt.onPreview(120, m.t); m.tick(300); m.rt.onCaptureDone(true, m.t); m.tick(9000);
+    CHECK(m.rt.readState() == ReadState::Uploading && !m.io.said(Prompt::ReadTimeout)); m.rt.onAnswer(ReadResult::Ok, m.t); CHECK(m.rt.readState() == ReadState::Playing);
+    m.rt.onPlaybackDone(m.t); m.tick(40000); m.rt.onSosResult(SosResult::Failed, m.t); m.tap(); const uint32_t asked = m.t;   // the next one waits as long as ever
+    m.tick(500); m.rt.onPreview(120, m.t); m.tick(300); m.rt.onCaptureDone(true, m.t); while (m.rt.readState() == ReadState::Uploading) m.tick(100);
+    CHECK(m.io.said(Prompt::ReadTimeout) && m.t - asked < 27000);
+    PocConfig mc; mc.micPresent = true; Sim v(mc, true, false, from); late(v, true); v.tick(61000); v.press(true, false, 1200, 100);
+    CHECK(v.rt.readState() == ReadState::AgentWait); v.tick(26000); v.rt.onSosResult(SosResult::Failed, v.t); v.tick(9000);
+    CHECK(v.rt.readState() == ReadState::AgentWait && !v.io.said(Prompt::AgentFailed)); v.rt.onAgentReply(ReadResult::Ok, "", true, v.t);
+    CHECK(v.rt.readState() == ReadState::AgentPlaying);}
+   // the check of a new set-up and a try do not take the network from each other
+   {Sim m({}, true, false, from); late(m, true); m.tick(50000);
+    static agent::StoredSettings st; std::strcpy(st.url, "https://r.example.org"); std::strcpy(st.token, "0123456789abcdef0123456789abcdef");
+    std::memset(st.ca, 'A', 200); st.ca[200] = 0; st.wifiCount = 1;
+    const auto setup = [&] { m.rt.applySettings(st); m.rt.onSetupResult(agent::SetupCode::Ok, m.t); }; setup(); m.tick(100); CHECK(m.io.pings == 1);
+    const unsigned sends = m.io.sosSends; m.tick(20000); CHECK(m.io.sosSends == sends); m.rt.onPingResult(link::Ping::Ok, m.t); m.tick(50); CHECK(m.io.sosSends == sends + 1);
+    setup(); m.tick(5000); CHECK(m.io.pings == 1); m.rt.onSosResult(SosResult::Failed, m.t); m.tick(100); CHECK(m.io.pings == 2);}
+   // a server that never said it knows the number would send every try on: the quick ones are all, as before
+   {Sim m({}, true, false, from); m.s.sosIds = false; m.tick(100); chord(m);
+    for (int i = 0; i < 1300; ++i) { if (m.rt.sosState() == SosState::Sending) m.rt.onSosResult(SosResult::Network, m.t); m.tick(100); }
+    CHECK(!m.rt.sosLate() && m.io.sosSends == 4 && m.io.saidCount(Prompt::SosFailed) == 1 && m.io.kept == 0);
+    Sim n({}, true, false, from); late(n, true); n.s.sosIds = false; const unsigned sends = n.io.sosSends;            // another server set up meanwhile
+    n.tick(300000); CHECK(n.io.sosSends == sends); n.s.sosIds = true; n.tick(100); CHECK(n.io.sosSends == sends + 1);}
+   // a network task that never comes back does not hold the read for ever
+   {Sim m({}, true, false, from); late(m, true); m.tick(61000); m.tap(); const size_t words = m.io.prompts.size(); m.tick(34000);
+    CHECK(m.rt.readState() == ReadState::Idle && m.io.prompts.size() > words && m.rt.sosLate());}
+  }
+
+  // ================= the slow tries and the phone =================
+  {++cases; using protocol::BleCommand; using agent::SosResult; uint8_t p[4], seq = 100;
+   auto phone = [&](Sim& m, BleCommand op) { protocol::packBleCommand(op, ++seq, p); return m.rt.onBleCommand(p, 4, m.t); };
+   auto chord = [](Sim& m) { m.read = true; m.tick(100); m.stop = true; m.tick(3200); m.read = m.stop = false; m.tick(100); };
+   auto quick = [](Sim& m) { for (int i = 0; i < 4; ++i) { if (m.rt.sosState() == SosState::Sending) m.rt.onSosResult(SosResult::Network, m.t); m.tick(21000); } };
+   // its SMS went out: nothing more is sent, whenever the word comes
+   Sim a; a.beats = true; a.tick(100); chord(a); a.tick(3000); CHECK(phone(a, BleCommand::SosSent)); quick(a);
+   CHECK(!a.rt.sosLate() && a.io.kept == 0); const unsigned as = a.io.sosSends; a.tick(200000); CHECK(a.io.sosSends == as);
+   Sim b; b.beats = true; b.tick(100); chord(b); quick(b); CHECK(b.rt.sosLate()); CHECK(phone(b, BleCommand::SosSent)); b.tick(100);
+   CHECK(!b.rt.sosLate() && b.io.kept == 0 && b.io.saidCount(Prompt::SosSent) == 1);
+   // it has the alarm and does not say what became of it: the server's tries go on, and end without a false "could not be sent"
+   Sim c; c.beats = true; c.tick(100); chord(c); quick(c); CHECK(c.rt.sosLate() && c.io.saidCount(Prompt::SosSent) == 1 && !c.io.said(Prompt::SosFailed));
+   c.tick(1900000); CHECK(!c.rt.sosLate() && c.io.sosSends > 20 && !c.io.said(Prompt::SosFailed) && c.io.kept == 0);
+   // its SMS failed, before or during them: they go on, and this end is told
+   Sim d; d.beats = true; d.tick(100); chord(d); d.tick(2000); CHECK(phone(d, BleCommand::SosFailed)); quick(d); CHECK(d.rt.sosLate() && d.io.saidCount(Prompt::SosFailed) == 1);
+   d.tick(1900000); CHECK(!d.rt.sosLate() && d.io.saidCount(Prompt::SosFailed) == 2);
+   Sim e; e.beats = true; e.tick(100); chord(e); quick(e); CHECK(phone(e, BleCommand::SosFailed)); CHECK(e.rt.sosLate() && e.io.saidCount(Prompt::SosFailed) == 1);
+   e.tick(61000); e.rt.onSosResult(SosResult::Sent, e.t); CHECK(e.io.prompts.back() == Prompt::SosSentServer && !e.rt.sosLate());
+   // the wearer calls the message off in the app: the quick tries end as always, no slow ones follow
+   Sim f; f.beats = true; f.tick(100); chord(f); f.tick(3000); CHECK(phone(f, BleCommand::StopAll)); quick(f); CHECK(!f.rt.sosLate() && f.io.prompts.back() == Prompt::SosFailed);
+   // "stop everything" in the app during the slow ones is the wearer's STOP; STOP (5) is not
+   Sim g; g.beats = true; g.tick(100); chord(g); quick(g); CHECK(phone(g, BleCommand::Stop)); g.tick(100); CHECK(g.rt.sosLate());
+   CHECK(phone(g, BleCommand::StopAll)); g.tick(100); CHECK(!g.rt.sosLate() && g.io.saidCount(Prompt::SosCancelled) == 1 && g.io.kept == 0);
+   // a watch without a server has no address to try
+   PocConfig nc; nc.provisioned = false; Sim h(nc, false, false); h.tick(100); chord(h); h.tick(130000); CHECK(h.io.said(Prompt::SosFailed) && !h.rt.sosLate() && h.io.kept == 0);}
+
+  // ================= the slow tries beside the rest: live look, arm, position, restart =================
+  {++cases; using agent::SosResult; using agent::LiveStatus;
+   auto chord = [](Sim& m) { m.read = true; m.tick(100); m.stop = true; m.tick(3200); m.read = m.stop = false; m.tick(100); };
+   auto late = [&](Sim& m) { m.tick(100); chord(m);
+     for (int i = 0; i < 1300 && !m.rt.sosLate(); ++i) { if (m.rt.sosState() == SosState::Sending) m.rt.onSosResult(SosResult::Network, m.t); m.tick(100); } CHECK(m.rt.sosLate()); };
+   // the live look asks for one picture after the other: a try gets its turn between two of them
+   Sim m(mic, true, false); late(m); talk(m, 600); m.rt.onAgentReply(ReadResult::Ok, "live=look", false, m.t); m.tick(100); CHECK(m.rt.liveActive());
+   const unsigned s0 = m.io.sosSends; unsigned frames = m.io.liveFrames, held = 0; uint32_t busy = 0;
+   for (int i = 0; i < 9000; ++i) {
+     m.tick(10);
+     if (m.io.sosSends > s0 && !busy) { busy = m.t; held = m.io.liveFrames; }
+     if (busy && m.t - busy == 5000) { CHECK(m.io.liveFrames == held); m.rt.onSosResult(SosResult::Failed, m.t); busy = 1; }
+     if (m.rt.readState() == ReadState::LiveCapture && m.io.liveFrames != frames) { frames = m.io.liveFrames; m.rt.onLiveFrame(true, m.t); m.tick(300); m.rt.onLiveReply(ReadResult::Ok, LiveStatus::Quiet, false, 1000, nullptr, false, m.t); }
+   }
+   CHECK(m.io.sosSends > s0 && m.io.liveFrames > held + 3 && m.rt.liveActive() && m.rt.sosLate());
+   // the arm's gesture stops an answer, never the call for help
+   PocConfig ac = mic; ac.armControl = true; Sim a(ac, true, false); late(a); a.armDown(); a.s.audioBusy = true; const unsigned stops = a.io.count(BleEvent::Stopped);
+   a.twist(); CHECK(a.io.count(BleEvent::Stopped) == stops + 1 && a.rt.sosLate() && !a.io.said(Prompt::SosCancelled));
+   // a restart on purpose waits for a try that is on its way, not for the half hour: the record goes on after it
+   Sim r({}, true, false); late(r); r.tick(5000); CHECK(r.rt.mayRestart(r.t)); r.tick(56000); CHECK(!r.rt.mayRestart(r.t));
+   r.rt.onSosResult(SosResult::Failed, r.t); r.tick(3000); CHECK(r.rt.mayRestart(r.t) && r.io.kept != 0);}
 
   // ================= prompt table =================
   {++cases;for (uint8_t i = 1; i < uint8_t(Prompt::Count); ++i) CHECK(std::strlen(promptText(Prompt(i))) >= 3);
@@ -1869,7 +2128,9 @@ int main() {
    for (const BleCommand op : {BleCommand::SosSent, BleCommand::SosFailed}) { CHECK(!phone(i, op)); CHECK((*i.io.last(BleEvent::Ack))[6] == 1); }
    i.tick(2000); CHECK(i.io.prompts.size() == w1 && i.maxDrive == 0);
    Sim o({}, false, true); start(o); o.tick(295000); CHECK(phone(o, BleCommand::SosFailed)); CHECK(o.io.saidCount(Prompt::SosFailed) == 1);
-   Sim o2({}, false, true); start(o2); o2.tick(301000); CHECK(!phone(o2, BleCommand::SosFailed)); CHECK(!o2.io.said(Prompt::SosFailed));
+   PocConfig alone; alone.provisioned = false;                                     // no server: no slow tries, the alarm is over
+   Sim o2(alone, false, true); start(o2); o2.tick(301000); CHECK(!phone(o2, BleCommand::SosFailed)); CHECK(!o2.io.said(Prompt::SosFailed));
+   Sim o3({}, false, true); start(o3); o3.tick(301000); CHECK(o3.rt.sosLate()); CHECK(phone(o3, BleCommand::SosFailed)); CHECK(o3.io.saidCount(Prompt::SosFailed) == 1);
    Sim x({}, false, true); start(x); x.tick(3000); x.s.phoneConnected = false; x.tick(100);
    CHECK(!phone(x, BleCommand::SosFailed)); CHECK(!x.io.said(Prompt::SosFailed));
    // a fall is not called off by it, and the next alarm has its own answer
@@ -1966,6 +2227,42 @@ int main() {
    Sim u({}, true, false); u.tick(100); chord(u); const uint8_t t1 = u.rt.sosRequest(); u.tick(51000); const uint8_t t2 = u.rt.sosRequest();
    CHECK(u.io.sosSends == 2 && t1 != t2 && u.rt.sosState() == SosState::Sending); u.rt.onSosResult(agent::SosResult::RateLimited, u.t, t1);
    CHECK(u.rt.sosState() == SosState::Sending); u.rt.onSosResult(agent::SosResult::Sent, u.t, t1); CHECK(u.rt.sosState() == SosState::Idle && u.io.said(Prompt::SosSentServer));}
+
+  // ================= what the exhibition brings: no server, a refused token, a silent camera, a sound part that does not answer =================
+  {++cases;  // the reason first, then "again": a press more does not help against a token or a server that is off
+   const struct { ReadResult r; bool wifi; Prompt why; uint8_t phone; } kFails[] = {
+       {ReadResult::Network, true, Prompt::LinkUnreachable, 4}, {ReadResult::Denied, true, Prompt::LinkToken, 6}, {ReadResult::Http, true, Prompt::LinkServerError, 6}};
+   for (const auto& f : kFails) for (bool quiet : {false, true}) {
+     PocConfig c; c.quiet = quiet; Sim m(c); m.tick(100); m.tap(); m.rt.onPreview(150, m.t); m.tick(100); m.rt.onCaptureDone(true, m.t); m.tick(500); m.resetDrive();
+     m.rt.onAnswer(f.r, m.t); m.tick(300);
+     CHECK(m.rt.readState() == ReadState::Idle && m.maxDrive > 0 && m.io.said(f.why) == !quiet && m.io.said(Prompt::ReadFailed) == !quiet);
+     CHECK((*m.io.last(BleEvent::CameraResult))[6] == f.phone);                    // the app knows no new code
+     if (!quiet) CHECK(m.io.prompts[m.io.prompts.size() - 2] == f.why && m.io.prompts.back() == Prompt::ReadFailed);
+   }
+   Sim n; n.tick(100); n.tap(); n.rt.onPreview(150, n.t); n.tick(100); n.rt.onCaptureDone(true, n.t); n.s.wifiReady = false; n.tick(500);
+   n.rt.onAnswer(ReadResult::Network, n.t); CHECK(n.io.said(Prompt::ReadNoLink) && !n.io.said(Prompt::LinkUnreachable));}   // Wi-Fi itself went away
+  {++cases;  // the light check of a camera that gives no picture ends with the sound and the touch of a failure
+   for (bool quiet : {false, true}) {
+     PocConfig c; c.quiet = quiet; Sim m(c); m.tick(500); m.resetDrive(); const unsigned tones = m.io.earcons;
+     uint8_t p[4]; protocol::packBleCommand(protocol::BleCommand::LightCheck, 5, p); CHECK(m.rt.onBleCommand(p, 4, m.t)); m.tick(20);
+     CHECK(m.rt.readState() == ReadState::LightCheck); m.tick(3000);
+     CHECK(m.rt.readState() == ReadState::Idle && m.maxDrive > 0 && m.io.said(Prompt::ReadFailed) == !quiet && (m.io.earcons > tones) == !quiet);
+   }}
+  {++cases;  // "finished" never comes (the sound part did not start, or its queue was full): READ works again by itself
+   Sim m; m.tick(100); m.tap(); m.rt.onPreview(150, m.t); m.tick(100); m.rt.onCaptureDone(true, m.t); m.tick(500); m.rt.onAnswer(ReadResult::Ok, m.t);
+   CHECK(m.rt.readState() == ReadState::Playing); m.s.audioBusy = true; m.tick(60000); CHECK(m.rt.readState() == ReadState::Playing);   // a long answer is not cut
+   m.s.audioBusy = false; m.tick(3000); CHECK(m.rt.readState() == ReadState::Idle);
+   const unsigned p0 = m.io.previews; m.tap(); CHECK(m.io.previews == p0 + 1);}
+  {++cases;  // a deadline that passed does not come back when millis() is 2^31 further on (24.9 days)
+   PocConfig c; c.micPresent = c.soundWatch = c.setupAtBoot = true; c.soundMask = 0xFFFF; Sim m(c); m.tick(1000); CHECK(m.rt.setupWindowOpen(m.t));
+   m.rt.onSoundAlert(sensors::SoundAlert::GlassBreak, m.t); m.tick(20); CHECK(m.rt.glassOfferOpen(m.t));
+   m.tick(310000); CHECK(!m.rt.setupWindowOpen(m.t) && !m.rt.glassOfferOpen(m.t));
+   for (int i = 0; i < 4; ++i) {                 // 12.4 days a step, 49.7 in all
+     m.t += 1u << 30; m.s.keyFresh = false; m.rt.step(m.t, m.s);
+     CHECK(!m.rt.setupWindowOpen(m.t) && !m.rt.glassOfferOpen(m.t));
+     m.tick(5000); const unsigned n0 = m.io.saidCount(Prompt::SoundKnock); m.rt.onSoundAlert(sensors::SoundAlert::DoorKnock, m.t); m.tick(3000);
+     CHECK(m.io.saidCount(Prompt::SoundKnock) == n0 + 1);
+   }}
 
   std::printf("poc_runtime_test: %u scenarios (%u chord tolerance cases), %u checks passed (wait ticks felt %u, urgent obstacle pulses %u)\n",
               cases, chordCases, checks, ticksWhileWaiting, obstaclePulses);

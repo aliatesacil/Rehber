@@ -2,6 +2,10 @@
 
 Test derleyip çalıştıran giriş noktaları. Test kaynakları `tests/<grup>/` altındadır.
 
+## Kenar kuralı, gerçek fotoğrafta (`compare_edge_rule.py`)
+
+Aynı fotoğrafı `services/ocr/cut_frame.py` takılı ve takılı değilken okur, yalnız farkları yazar. Gemma ve kart gerekmez. Deney A'nın kendi fotoğraflarını bilerek geri çevirir ([adımlar](../../docs/tubitak-2204a/DENEY_A_HIZLI_BASLANGIC.md#önce-2-ürünle-prova)).
+
 ## "Rehber" uyandırma sözcüğü dedektörü (`eval_wake_word.py`)
 
 **24 Ara 2026: yerini yeni ağ aldı** (aşağıda "Yeni ağ"); buradaki dedektör yalnız ağ dosyası yoksa kullanılır. Dedektör `scripts/hardware/wake_word.py`: openWakeWord'ün dondurulmuş öznitelik modelleri

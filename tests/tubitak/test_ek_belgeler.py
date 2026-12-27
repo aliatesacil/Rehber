@@ -50,6 +50,17 @@ class RawTableTest(unittest.TestCase):
         text = self.ek4('deney_b_tezgah.csv', ['olcum', 'deger'], [['kutle', '1']])
         self.assertIn('| olcum | deger |', text)
 
+    def test_table_saved_by_turkish_excel_is_read_the_same(self):
+        """Türkçe Excel BOM, ';' ayırıcı ve boş satır yazar; ekte boş tablo ya da fazla satır çıkmamalı."""
+        satir = [f'h{i}' for i in range(len(HEADER))]
+        beklenen = self.ek4('deney_a_okumalar.csv', HEADER, [satir])
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'veri').mkdir()
+            (Path(tmp) / 'veri/deney_a_okumalar.csv').write_text(
+                '\ufeff' + ';'.join(HEADER) + '\r\n' + ';'.join(satir) + '\r\n' + ';' * (len(HEADER) - 1) + '\r\n', encoding='utf-8')
+            with mock.patch.object(ek_belgeler, 'DOCS', Path(tmp)):
+                self.assertEqual(ek_belgeler.ek4(), beklenen)
+
     def test_long_table_shows_exactly_the_stated_number_of_rows(self):
         text = self.ek4('deney_b_tezgah.csv', ['olcum', 'deger'], [[f'satir{i}', '1'] for i in range(201)])
         self.assertEqual(sum(line.startswith('| satir') for line in text.splitlines()), 200)

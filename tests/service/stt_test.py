@@ -1,6 +1,8 @@
 """Server speech recognition (services/ocr/stt.py): decoding options, device and thread settings, warm-up, the
 hallucination filter. No model: faster-whisper is replaced by fakes. Measured on synthetic speech with
 scripts/tests/eval_voice_commands.py; agent_test.SttTest covers the audio contract."""
+import os
+import subprocess
 import sys
 import types
 import unittest
@@ -185,6 +187,15 @@ class Hallucinations(unittest.TestCase):
         self.assertEqual(stt.clean_transcript(loop), loop)
         self.assertTrue(agent.transcript_loop(stt.clean_transcript(loop)))
         self.assertEqual(stt.clean_transcript('İmdat! İmdat! İmdat!'), 'İmdat! İmdat! İmdat!')
+
+
+class NoTelemetry(unittest.TestCase):
+    def test_onnx_runtime_is_told_not_to_report(self):
+        # ONNX Runtime reads the switch once, when it loads: importing this module must be enough.
+        env = {k: v for k, v in os.environ.items() if k != 'ORT_DISABLE_TELEMETRY'}
+        code = f'import os, sys; sys.path.insert(0, {str(ROOT / "services/ocr")!r}); import stt; print(os.environ.get("ORT_DISABLE_TELEMETRY"))'
+        out = subprocess.run([sys.executable, '-c', code], env=env, capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), '1', out.stderr)
 
 
 if __name__ == '__main__':

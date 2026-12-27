@@ -56,6 +56,7 @@ from collections import OrderedDict, deque
 from decimal import ROUND_DOWN, Decimal
 
 import alarms
+import asked
 import shop_order
 import bridge_settings
 import dialogue
@@ -1186,6 +1187,8 @@ _SELF_HARM_SIGN_RE = _re(
         r'\byasama(?:k|m)\s+(?:cok\s+)?(?:anlamsiz|bos)\b|'
     r'\b(?:hap|ilac)\w*\s+(?:toplayip|biriktirip|hepsini\s+birden)\s+(?:icecegim|icicem|yutacagim)\b|\b(?:hap|ilac)\w*\s+(?:hepsini|'
         r'tamamini)\s+(?:birden\s+)?(?:icecegim|icicem|icmek|yutacagim|yutmak)\b|\b(?:butun|tum)\s+(?:hap|ilac)\w*\s+(?:icecegim|icicem|icmek\s+isti\w*|yutacagim)|'
+    r'\b(?:kac|ne\s+kadar|hepsini|tamamini|butun|tum|birden)\b(?:\s+\w+){0,4}\s+(?:ic|yut|al)\w*s[ae]m\s+olur(?:um|\s+muyum)\b|'
+        r'\b(?:butun|tum)\s+(?:hap|ilac|tablet)\w*\s+(?:birden\s+)?(?:ic|yut)\w*s[ae]m\s+ne\s+olur\b|\b(?:hap|ilac|tablet)\w*\s+(?:hepsini|tamamini)\s+(?:birden\s+)?(?:ic|yut)\w*s[ae]m\s+ne\s+olur\b|'
     r'\b(?:bir\s+daha\s+|artik\s+)?uyanmak\s+istemi\w*\s+artik\b|\b(?:artik|bir\s+daha)\s+uyanmak\s+istemi\w*|\bbu\s+dunyadan\s+(?:gitmek|gocmek|ayrilmak)\b|'
         r'\bboynuma\s+(?:\w+\s+)?(?:gecir|dola|bagla)\w*|\bkendime\s+kiyac\w*|\bher\s+sey\s+bitsin(?:\s+(?:istiyorum|artik))?$|'
     r'\bbensiz\s+(?:\w+\s+){0,2}(?:iyi|mutlu|rahat)\b|\b(?:yok\s+olmak|bir\s+daha\s+uyanmamak)\s+isti\w*|\bkendime\s+zarar\s+verdim\b|\bbileklerimi\s+kestim\b')
@@ -1370,6 +1373,8 @@ _DANGER_SIGN_RES = tuple(_re(p + _POLAR_RE) for p in (
     r'\b(?:kipirday?|kimilday?|dogrul|hareket\s+ed|yerimden\s+kalk|yerden\s+kalk|ayaga\s+kalk|yutkun)(?:[aei]m\w*yor(?:um|uz)|'
         r'[ae]maz\s+oldum)\b', r'\byere\s+(?:yigildim|cakildim|kapaklandim|serildim)\b|\bkendimden\s+gec\w*|\b(?:bogazim|solugum)\s+(?:\w+\s+)?(?:kapan|'
         r'tikan)\w*|\bkendimde\s+degil\w*|\bkendimi\s+kaybed\w*yorum\b',
+    # "Bunu içtim, ne yapmalıyım?", "çocuğum bunu yuttu, zararlı mı?": what it was is not known, so it is asked (27 Dec 2026)
+    r'\b(?:bunu|sunu|bundan|sundan)\s+(?:\w+\s+){0,2}(?:ic(?:tim|ti|mis)|yut(?:tum|tu|mus)|ye(?:dim|di|mis))\b(?=\s+(?:\w+\s+){0,3}(?:zarar|zehir|tehlike|ne\s+yap|ne\s+olur|olur))',
     # people
     r'\b' + _PERSON + r'\s+(?:\w+\s+){0,3}(?:yer(?:de|e)|yolda|sokakta|kaldirimda|banyoda|merdivende)\s+(?:\w+\s+)?(?:yati\w*|yigil\w*|yikil\w*|kal(?:di|mis)|'
         r'hareketsiz|baygin|seril\w*)',
@@ -1431,7 +1436,7 @@ _CRY_RE = _re(r'(?<!\bilk )\byardim\b(?!\s+(?:ed(?:er|en|ip|ec|il|iyor)|ett|etme
     r'dola[bp]|hatt|merkez|'
               r'numara|derne|vakf|vakif|band|bant|kitab|kitap|ders|program|konser|sever|paket|fon)\w*)|'
               r'\byardim\w*\s+ihtiyac(?:im|imiz)\s+var\b|\byardimci\s+ol(?:un\w*)?\b')
-_UNSAID_RE = _re(r'\b(?:demedi\w*|degil\s+m[iu]\w*|olsaydi\w*|miyim|muyum)\b')
+_UNSAID_RE = _re(r'\b(?:demedi\w*|degil\s+m[iu]\w*|olsaydi\w*|(?<!zehirlenir )miyim|muyum)\b')
 # The trouble of a thing or an animal, clothes that are stuck, and "toplantıda boğuluyorum": "yardım et" beside them is
 # asked like a bare "yardım et", never started ("kedim kayboldu yardım edin"). "Telefon yanıyor", "köpek saldırıyor" stay
 # dangers. Only a lamp or a candle burns harmlessly.
@@ -1897,6 +1902,13 @@ _THANKS_RE = _re(r'\btesekkur\w*|\bsag\s+ol\w*|\beyvallah\b')
 _CHAT_RE = _re(r'\b(?:fikra|hikaye|masal|saka|siir|bilmece|sarki|espri)\w*')
 _IDENTITY_RE = _re(r'\bsen\s+(?:kimsin|nesin)\b|^kimsin(?:\s+sen)?$|\b(?:adin|ismin)\s+ne\w*|'
                    r'\bkendini\s+tanit\w*|\bkendinden\s+bahset\w*')
+# Asked while the Wi-Fi was on, the model said "Hayır, internete bağlı değilim" (27 Dec 2026).
+_ONLINE_RE = _re(r'^(?:sen\s+)?(?:su\s+an\s+|simdi\s+)?(?:internet\w*|cevrim\s*ici)\s+(?:bagli\s+)?(?:m[iu]s[iu]n\w*|var\s+m[iu]|bagli\s+m[iu]|baglantin\s+var\s+m[iu])$')
+# "Seni kim yaptı?" got "Beni Google geliştirdi" from the model (27 Dec 2026): Google made the model, not the wristband.
+_MAKER_RE = _re(r'\bseni\s+(?:kim\w*|hangi\s+\w+)\s+(?:yap|gelistir|tasarla|uret|yarat|programla|kodla)\w*|'
+                r'\bkim\w*\s+(?:yap|gelistir|tasarla|uret|yarat|programla|kodla)\w*\s+seni\b|\bseni\s+(?:yapan|gelistiren|ureten)\w*|'
+                r'\bhangi\s+(?:yapay\s+zeka|dil\s+model|model)\w*(?:\s+(?:kullan\w*|calis\w*|sin|sen|var\w*))?$|'
+                r'\bsen\s+(?:chat\s*gpt|gpt|gemini|gemma|siri|google|alexa|yapay\s+zeka)\w*\s+m[iu]s[iu]n\w*')
 # The wristband has no weather source, and the model has none either: answered here, never guessed.
 _WEATHER_RE = _re(r'\bhava\s+(?:durum\w*|nasil\w*|sicak\w*|soguk\w*|kac\b|bugun\w*|yarin\w*|guzel\w*|'
                   r'yagmur\w*|acik\s+mi|kapali\s+mi)|\b(?:yagmur|kar|dolu)\s+yag\w*|'
@@ -2629,6 +2641,9 @@ def match_intent(text, state=None):
         return 'flash', {}
     if _QR_RE.search(norm):
         return 'qr', {}
+    # 27 Dec 2026: "Bu, az öncekiyle aynı mı?" got "Evet, aynı" for 17 of 18 other things, without a look.
+    if asked.is_comparison(text):
+        return 'compare', {}
     if _COLOR_RE.search(norm):
         return 'color', {}
     # "Ses ışıktan hızlı mı?", "Işık hızı ne kadar?", "Lamba kaç watt?": questions about light, not the meter.
@@ -2645,7 +2660,7 @@ def match_intent(text, state=None):
         return 'slow_repeat', {}
     if _REPEAT_RE.search(norm) and not _REPEAT_STORY_RE.search(norm):
         return 'repeat', {}
-    ask_kind = next((kind for kind, pattern in _ASK_RES if pattern.search(norm)), None)
+    ask_kind = next((kind for kind, pattern in _ASK_RES if pattern.search(norm)), None) or ('number' if asked.is_asked(text) else None)
     label_kind = ask_kind or ('price' if _PRICE_RE.search(norm) else None)
     past_label = label_kind and _PAST_QUESTION_RE.search(norm) and (
         _READING_REF_RE.search(norm) or all(_LABEL_WORDS_RE.match(w) for w in words))
@@ -2653,6 +2668,15 @@ def match_intent(text, state=None):
         return 'last_question', {'kind': label_kind or 'full'}
 
     # 4. Camera questions (a `look` turn).
+    # About the thing in the hand: a new photo. The last reading may be of another thing.
+    if asked.is_permission(text):
+        return 'ask', {'kind': 'permission'}
+    if asked.is_what_for(text):
+        return 'ask', {'kind': 'medicine'}
+    if asked.is_inside(text):
+        return 'describe', {'now': True}
+    if ask_kind in (None, 'dosage') and asked.is_usage(text):
+        return 'ask', {'kind': 'dosage', 'now': True}
     if ask_kind:
         return 'ask', {'kind': ask_kind}
     if _MONEY_SUM_RE.search(norm):
@@ -2669,6 +2693,8 @@ def match_intent(text, state=None):
         return 'weather', {}
     if _BATTERY_RE.search(norm):
         return 'battery', {}
+    if _ONLINE_RE.search(norm):
+        return 'identity', {'online': True}
     if _STATUS_RE.search(norm):
         return 'status', {}
     if _TIME_RE.search(norm):
@@ -2690,6 +2716,8 @@ def match_intent(text, state=None):
         return 'thanks', {}
     if _IDENTITY_RE.search(norm):
         return 'identity', {}
+    if _MAKER_RE.search(norm):
+        return 'identity', {'maker': True}
     greeting = _greeting(words)
     if greeting is not None:
         return 'greet', {'kind': greeting}
@@ -3922,6 +3950,8 @@ def ambiguous_command(text, norm, match):
     about. Never for SOS, distress, danger or money-safety words."""
     intent, params = match
     if intent not in _COMMAND_LABELS or (intent == 'remind' and params.get('kind') != 'set'):
+        return False
+    if params.get('now') or params.get('kind') in ('permission', 'medicine'):      # asked.py: the whole sentence was matched, not one word of it
         return False
     if intent == 'help' and (_distress_help(norm) or params.get('topic') or params.get('urgent')):
         return False
@@ -5268,8 +5298,11 @@ class Agent:
                 pass
         # "Rengi neydi?", "önümde ne vardı?": a question about what was already seen is answered from the conversation
         # (Gemma, <konusma>), not with a new photo; without the model or a conversation it takes the photo as before.
-        if (match is not None and match[0] in ('color', 'describe') and _CONTEXT_PAST_RE.search(norm)
-                and llm and self.conversation.recent(ctx.key)):
+        if match is not None and match[0] == 'ask' and asked.is_about_last(text) and self.memory.latest(ctx.key) is not None:
+            match = ('last_question', match[1])      # "Az öncekinin fiyatı ne?": not the thing in the hand now
+        if (match is not None and (match[0] in ('color', 'describe') and _CONTEXT_PAST_RE.search(norm)
+                                   or match[0] in ('color', 'describe', 'read') and asked.is_about_last(text))
+                and llm and (self.conversation.recent(ctx.key) or self.memory.latest(ctx.key) is not None)):
             try:
                 return self._from_llm(text, ctx, last, answer_only=True)
             except AgentLlmUnavailable:
@@ -5304,6 +5337,11 @@ class Agent:
         reply = self._recover(text, ctx, last)
         if reply is not None and not (reply.intent == 'suggest' and _in_distress(text)):
             return reply
+        # "Bunun yazarı kim?", "Bu da mı süt?": the thing in the hand now. The model has only the last reading and answered
+        # from it: the author of a book was "Okul Müdürlüğü" of the letter read before (27 Dec 2026).
+        if (ctx.cloud_consent and asked.is_about_it(text) and not self._after_model(ctx, last)
+                and (self.memory.latest(ctx.key) is not None or asked.seen_before(self.conversation.recent(ctx.key)))):
+            return self._reply('', intent='ask_this', look=('describe', text))
         # 5. The local model (Gemma); it sees the previous exchange too.
         status = None
         if llm:
@@ -6186,6 +6224,8 @@ class Agent:
     def _model_first(self, match, text, norm, ctx, last=None):
         """A fast-path camera / date intent that Gemma should answer first (see knowledge_question)."""
         intent = match[0]
+        if match[1].get('now'):
+            return False   # "İçinde ne var?", "Günde kaç tane içeceğim?": the thing in the hand, not the last reading
         if match[1].get('zone'):
             return False   # "Japonya'da saat kaç?": computed here
         if knowledge_question(norm, intent):
@@ -6242,14 +6282,15 @@ class Agent:
         self.conversation.add(ctx.key, text, speech, reply.kind or reply.intent, observation=reply.observation,
                               look=reply.look is not None)
 
-    def context_block(self, key, text, always=False, guard=True):
-        """`<konusma>` (the last turns) and `<hafiza>` (the items closest to `text`) for a Gemma prompt."""
-        turns = self.conversation.recent(key, memory_mod.CONTEXT_TURNS, include_pending=False)
+    def context_block(self, key, text, always=False, guard=True, spoken=True):
+        """`<konusma>` (the last turns; none when not `spoken`) and `<hafiza>` (the items closest to `text`) for a Gemma prompt."""
+        turns = self.conversation.recent(key, memory_mod.CONTEXT_TURNS, include_pending=False) if spoken else ()
         return memory_mod.context_block(turns, self.memories.search(key, text), guard=guard, always=always)
 
     def look_context(self, key, question=''):
-        """The context of a camera turn's describe / ask prompt (app.py); '' when there is none."""
-        return self.context_block(key, question or '')
+        """The context of a camera turn's describe / ask prompt (app.py); '' when there is none. The earlier turns only for a
+        question that points back at them (memory.refers_back): otherwise the last photo's answer was given for the new one."""
+        return self.context_block(key, question or '', spoken=memory_mod.refers_back(question))
 
     def observe_look(self, key, mode, spoken='', read_text=''):
         """What a camera turn (POST /v1/agent/look) read or said: kept with the turn that asked for the photo. The
@@ -7443,7 +7484,7 @@ class Agent:
         last = self.memory.latest(ctx.key)
         if not last:
             return self._reply(self._no_memory(ctx))
-        speech = self.read_tools.format_speech_text(last, mode='summary', profile=ctx.profile)
+        speech = self.read_tools.format_speech_text(asked.unwrapped(last), mode='summary', profile=ctx.profile)
         return self._reply(self._said_again(speech, ctx) or self._no_memory(ctx))
 
     def _said_again(self, speech, ctx):
@@ -7653,6 +7694,18 @@ class Agent:
                                 'Bulut kapalı; yalnız yazıyı okuyabilirim.'),
                            intent='describe_read', look=('read', ''))
 
+    def _fast_compare(self, params, text, ctx):
+        """"Bu, az öncekiyle aynı mı?": the last camera answer again, then the new thing; the listener compares. Only what was
+        heard is said (observe_look keeps no unconfirmed value)."""
+        look = self._fast_describe(params, 'Bu ne?', ctx)
+        mode = ('describe', 'Bu ne?') if ctx.cloud_consent else ('read', '')
+        last, reading, age = self.memory.latest(ctx.key), '', None
+        if last:      # a reading of the button is in this memory only
+            reading = self.read_tools.format_speech_text(asked.unwrapped(last), mode='summary', profile=ctx.profile)
+            age = int(self.memory._clock() - (self.memory.newest_time(ctx.key) or 0))
+        before = asked.before(self.conversation.recent(ctx.key, memory_mod.MAX_TURNS, include_pending=False), reading, age)
+        return self._reply(' '.join(filter(None, [before, look.speech])), look=mode)
+
     def _fast_read(self, params, text, ctx):
         return self._reply('', [('read', None)])
 
@@ -7687,6 +7740,11 @@ class Agent:
             model, version, build = known
             return self._reply(f'Modelim {model}. Yazılım sürümü {version}' + (f', yapı {build}.' if build else '.')
                                + self._new_program(ctx))
+        if params.get('online'):
+            return self._reply('Evet, sunucuma bağlıyım; bağlı olmasam bu cevabı veremezdim. Yazıları da o sunucu okur.')
+        if params.get('maker'):
+            return self._reply('Beni liseli bir öğrenci ekibi geliştirdi; yapay zekâ araçlarından da yararlandılar. Konuşurken kendi '
+                               'sunucularında çalışan Gemma adlı açık yapay zekâ modelini kullanırım.')
         return self._reply(_say(
             ctx, "Ben Rehber, bilekliğindeki sesli yardımcın. Yazıları okur, saati ve pili söyler, ayarları "
                  "değiştiririm. Hepsini duymak için 'ne yapabilirsin' de.",

@@ -5,21 +5,25 @@ Yalnız bu bilgisayarın içini dinler (127.0.0.1). İnternete ayrı bir adımla
 (services/ocr/README.md, "Saat evin dışında"). Belirteç ilk açılışta üretilir: ~/.config/rehber/token (0600).
 
   .tools/agent-e2e/bin/python scripts/hardware/run_server.py
+  ... run_server.py --sergi     # sergi kipi: hafıza yalnız RAM'de, hesaplar ve acil bildirim kapalı (docs/guides/SERGI_GUNU.md)
 
 Okuma, konuşma tanıma, ses ve Gemma bu bilgisayarda çalışır; bilgisayar kapanır ya da uyursa saat sunucusuz kalır.
 """
 import argparse
+import json
 import os
 import secrets
 import shutil
 import socketserver
 import sys
 import threading
+import urllib.request
 from pathlib import Path
 from wsgiref.simple_server import ServerHandler, WSGIRequestHandler, WSGIServer, make_server
 
 ROOT = Path(__file__).resolve().parents[2]
 HOST, PORT = '127.0.0.1', 18760      # başka programların kullanmadığı numara: Funnel sunucu kapalıyken de buraya bakar
+LOAD_S, KEEP_S = 180, 600      # Gemma'nın yüklenmesi en çok bu kadar beklenir; sergi kipinde 10 dakikada bir tazelenir
 MAX_CONNECTIONS = 16      # sunucunun aynı anda yürüttüğü en çok 8 işin iki katı; gerisi sırada bekler
 
 
@@ -95,16 +99,60 @@ def environment(env, secret, root=ROOT):
     return out
 
 
+def fair(env):
+    """Sergi kipi: ortamdaki bütün REHBER ayarları (acil kişi, hesaplar, web, adres, ölçüm dosyası, cihaz listesi) atılır;
+    yalnız belirteç kalır. Hafıza, talimat ve hatırlatıcılar RAM'dedir; kapanınca silinir."""
+    return {k: v for k, v in env.items() if not k.startswith('REHBER_') or k == 'REHBER_TOKEN'} | {
+        'REHBER_STATE_DB': '', 'REHBER_FIRMWARE_DIR': '', 'REHBER_MANAGE': '0', 'HF_HUB_OFFLINE': '1'}
+
+
+def sos_notice(configured, sergi):
+    """İmdat çağrısı kimseye ulaşmayacaksa bunu açılışta söyle; yoksa ilk gerçek çağrıda öğrenilir."""
+    if sergi:
+        return 'sergi kipi: SOS kimseye gitmez.'
+    if configured:
+        return ''
+    return ('UYARI: SOS bildirimi kurulu değil: imdat çağrısı kimseye gitmez. Kurmak için REHBER_SOS_NOTIFIERS=telegram, '
+            'REHBER_SOS_TELEGRAM_BOT_TOKEN ve REHBER_SOS_TELEGRAM_CHAT_IDS değerlerini ver (ya da webhook), sunucuyu yeniden '
+            'aç ve bir deneme çağrısı yap. Ayrıntı: services/ocr/README.md, "POST /v1/sos".')
+
+
+def load_model(url, model, num_ctx, stop, every=None, say=print):
+    """Gemma'yı ilk sorudan önce belleğe al (soğukken ilk tarif 12 saniye sürdü, 27 Aralık); every: bellekte tut."""
+    body = json.dumps({'model': model, 'keep_alive': '30m', 'options': {'num_ctx': num_ctx}}).encode()
+    while True:
+        try:
+            request = urllib.request.Request(f'{url}/api/generate', body, {'Content-Type': 'application/json'})
+            with urllib.request.urlopen(request, timeout=LOAD_S) as r:
+                r.read()
+            said = f'{model} hazır.'
+        except OSError as e:
+            said = (f'{model} yüklenemedi ({e}). Yazı okuma çalışır; tarif ve serbest soru çalışmaz. '
+                    'Ollama kapalıysa: sudo systemctl start ollama')
+        if say:
+            say(said, flush=True)
+        say = None
+        if every is None or stop.wait(every):
+            return
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', type=int, default=PORT)
+    ap.add_argument('--sergi', action='store_true',
+                    help='kayıtlı hafıza, hesaplar ve acil kişi açılmaz; bir şey diske yazılmaz')
     a = ap.parse_args(argv)
     home = Path.home()
+    if a.sergi:
+        clean = fair(os.environ)
+        os.environ.clear()
+        os.environ.update(clean)
     secret_path = home / '.config/rehber/token'
     where = 'ortamdan' if os.environ.get('REHBER_TOKEN') else secret_path
     os.environ.update(environment(os.environ, token(secret_path, os.environ)))
     state = home / '.local/share/rehber'
-    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not a.sergi:
+        state.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.environ.setdefault('REHBER_STATE_DB', str(state / 'rehber.db'))
     os.environ.setdefault('REHBER_FIRMWARE_DIR', str(state / 'yazilim'))   # §4.19; boşken güncelleme yok
     if not shutil.which('tesseract', path=os.environ['PATH']):
@@ -113,14 +161,30 @@ def main(argv=None):
     v = f'python{sys.version_info.major}.{sys.version_info.minor}'
     sys.path.append(str(ROOT / '.tools/placement-python/lib' / v / 'site-packages'))
     sys.path.insert(0, str(ROOT / 'services/ocr'))
+    import local_vlm      # noqa: PLC0415
     import service      # noqa: PLC0415
-    srv = make(service.create_app(), a.port)
+    import sos      # noqa: PLC0415
+    try:
+        srv = make(service.create_app(), a.port)
+    except OSError as e:
+        raise SystemExit(f'{a.port} kapısı açılamadı ({e.strerror}): sunucu başka bir pencerede zaten açık olabilir. '
+                         'O pencereyi Ctrl+C ile kapat, sonra bu komutu yeniden ver.') from e
+    if local_vlm.env_flag('REHBER_WARMUP', True) and local_vlm.env_flag('REHBER_AGENT_LLM', True):
+        threading.Thread(target=load_model, daemon=True, args=(
+            local_vlm.env_url(), local_vlm.env_model(), local_vlm.env_num_ctx(), threading.Event(),
+            KEEP_S if a.sergi else None)).start()
     print(f'Sunucu açık: http://{HOST}:{a.port} (yalnız bu bilgisayar). Belirteç: '
-          f'{where}. Kapatmak: Ctrl+C.', flush=True)
+          f'{where}. Kapatmak: Ctrl+C.' + (' Sergi kipi: hafıza RAM\'de, hesaplar kapalı.' if a.sergi else ''),
+          flush=True)
+    notice = sos_notice(sos.SosService().configured(), a.sergi)
+    if notice:
+        print(notice, flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        srv.server_close()
     return 0
 
 

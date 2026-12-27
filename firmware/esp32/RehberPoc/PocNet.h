@@ -91,6 +91,11 @@ rehber::poc::link::Ping ping(const Meta& m, CancelFn cancelled = nullptr);
 // JSON -> /v1/sos; the result comes from X-Sos-Status. No connection -> SosResult::Network. Never cancelled.
 rehber::poc::agent::SosResult postSos(const char* json, size_t len, const Meta& m);
 
+// Does the server tell the tries of one SOS apart by their number (X-Sos-Id)? Of the last complete reply of any kind:
+// agent::serverMark() of the address it came from, agent::kNoSosIds without the header, 0 = no reply since power-on.
+// Written on the network task, read on the loop task.
+uint32_t sosIdServer();
+
 // Deney B trace (RehberPoc.ino "ttfa:" line): millis() when the last request's body was completely written to the
 // TLS socket, and when its reply head was parsed (0 = never). Written on the network task, read on the loop task.
 uint32_t lastSentMs();

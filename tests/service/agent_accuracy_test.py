@@ -392,7 +392,7 @@ class SpelledDoseTest(Base):
                              ('Günde üç tane içersem toplam ne kadar ilaç almış olurum?', 'Toplam bin beş yüz miligram almış olursun.'),
                              ('500 mg kaç gram eder?', 'Yarım gram eder.'), ('Bin mg kaç gram?', 'Bin miligram bir gramdır.'),
                              ('Beş mililitre ölçekle iki ölçek kaç ml?', 'On mililitre eder.'),
-                             ('Bu ilaçtan ne kadar versem?', 'Yirmi damla verebilirsin.'),
+                             ('Çocuğa kaç damla versem?', 'Yirmi damla verebilirsin.'),
                              ('Yarısını yutsam ne olur?', 'İki yüz elli mikrogram almış olursun.')):
             for bot_says in (speech, 'Şöyle söyleyeyim. ' + speech):
                 said = self.after_reading(text, bot_says)

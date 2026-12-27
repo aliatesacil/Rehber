@@ -14,7 +14,7 @@ OCR/yapay zekâ servisi bileklikle aynı Wi-Fi'den ya da internetten HTTPS ile e
 | `REHBER_STT_ENGINE=whisper`, `REHBER_WHISPER_MODEL=small` | Bas-konuş sesini sunucuda yazıya çevirmek (ses saklanmaz) |
 | `REHBER_AGENT_LLM=1`, `REHBER_OLLAMA_URL`, `REHBER_OLLAMA_MODEL` | Kalıp dışındaki serbest sorular, sahne anlatımı ve cam taraması için yerel Gemma (Ollama; varsayılan `gemma4:e4b-it-q4_K_M`). Kare ve konuşma sunucudan çıkmaz, "bulut izni" gerekmez. Claude kullanılmaz. |
 | `REHBER_SCENE_ENABLED=1` | "Önümde ne var?" gibi sahne soruları (yerel Gemma ile) |
-| `REHBER_SOS_NOTIFIERS=webhook,telegram` ve ilgili adres/anahtarlar | Telefonsuz acil yardım: mesaj bir SMS geçidine (webhook) ve/veya Telegram'a gider |
+| `REHBER_SOS_NOTIFIERS=webhook,telegram` ve ilgili adres/anahtarlar | Telefonsuz acil yardım: mesaj bir SMS geçidine (webhook) ve/veya Telegram'a gider. **Ayarlanmazsa imdat çağrısı kimseye gitmez.** `run_server.py` bunu açılışta yazar; Docker'da yazmaz |
 
 ## 2. Bileklik ve telefon (ilk kurulum)
 
@@ -39,7 +39,7 @@ OCR/yapay zekâ servisi bileklikle aynı Wi-Fi'den ya da internetten HTTPS ile e
 
    **Gönder**'e bas. Bileklik "Ayarlar kaydedildi. Bağlantıyı kontrol ediyorum." der.
 6. **Bekle (en çok bir dakika).** Bileklik telefonun gönderdiklerini hemen dener: önce Wi-Fi'yi, sonra sunucuyu. Sonucu kendisi söyler; telefon ekranında da ne yapılacağıyla birlikte görünür:
-   - "Kurulum tamam." ve ardından tuşların kısa anlatımı: her şey çalışıyor.
+   - "Kurulum tamam." ve ardından tuşların kısa anlatımı: ağ ve sunucu çalışıyor. **Bu deneme acil yardımı kapsamaz.** Kişilerinize haber verip bir deneme çağrısı yapın.
    - "Kablosuz ağ bulunamadı.": ağ adı yanlış ya da ağ yalnız 5 GHz. Bileklik 2,4 GHz ağlara bağlanır.
    - "Şifre yanlış, kablosuz ağa girilemedi.": Wi-Fi şifresini yeniden yaz.
    - "Sunucu adresi bulunamadı." / "Sunucuya ulaşamadım.": sunucu adresini, sunucunun açık olduğunu ve portu kontrol et.

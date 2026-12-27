@@ -22,7 +22,7 @@ Bu klasör, ürün hattına göre gruplanmış firmware kaynaklarını tutar. Or
 ## Derleme
 
 - ESP32-S3 v10: `bash scripts/hardware/build_v10_firmware.sh`
-- ESP32-CAM PoC: `.tools/arduino-cli compile --config-file .tools/esp32.yaml --fqbn esp32:esp32:esp32cam firmware/esp32/RehberPoc` (çekirdek: `.tools/arduino-cli core install esp32:esp32@3.3.2 --config-file .tools/esp32.yaml`; veri klasörü `/tmp` altında, yeniden başlatmada silinir)
+- ESP32-CAM PoC: `bash scripts/firmware/build_poc.sh` (çekirdek 3.3.11, `~/.arduino15`). Öbür ESP32-CAM taslakları: `.tools/arduino-cli compile --fqbn esp32:esp32:esp32cam <klasör>`. Eski `.tools/esp32.yaml` çekirdeği `/tmp`'de arar; o klasör yeniden başlatmada silindiği için kullanmayın
 - ESP32 V11 ailesi: ilgili `scripts/build_v11_*.py` veya `scripts/check_v11_*.py`
 - nRF91: Zephyr/CMake; `nrf91/<hedef>/CMakeLists.txt` ve `prj.conf`
 - nRF52: Arduino CLI, `Seeeduino:nrf52:xiaonRF52840`

@@ -295,6 +295,18 @@ def _tagged(name, lines):
     return f'<{name}>' + ('\n' + '\n'.join(lines) + '\n' if lines else '') + f'</{name}>'
 
 
+# A new photo is answered from the photo. With the earlier turns beside it Gemma carried the last one over (27 Dec 2026): an apple
+# was "Küçük Prens adlı kitabın kapağı", a letter got the expiry date of the medicine shown before it. The turns go along only
+# when the question itself points back at them.
+_BACK_RE = re.compile(r'\b(?:o|onu|onun|ona|onda|ondan|onlar\w*|oteki\w*|obur\w*|diger\w*|digeri\w*|ayni\w*|hangisi\w*|onceki\w*|demin\w*|az once|'
+                      r'biraz once|hala|yine|gene|baska\w*|hatirl\w*|soyledi\w*|dedi\w*|(?:kim|kac|nasil)d[iu]|(?!kaydi|haydi)\w+yd[iu])\b')
+
+
+def refers_back(question):
+    """Does the question need the conversation ("peki onun rengi?", "az önceki neydi?")?"""
+    return bool(_BACK_RE.search(fold(question or '')))
+
+
 def context_block(turns, memories, guard=True, always=False):
     """`<konusma>` (the turns, oldest first) and `<hafiza>` (the memory items) for a Gemma prompt, with the sentence
     that they are data (guard). '' when both are empty, unless `always` (the agent's prompt keeps a fixed shape)."""

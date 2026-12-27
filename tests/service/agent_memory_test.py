@@ -154,6 +154,13 @@ class ContextPromptTest(unittest.TestCase):
         self.assertEqual(reply.look, ('describe', 'önümde ne var'))
         self.assertEqual(assistant.look_context('k', 'önümde ne var'), '')   # the question itself is not context
         assistant.observe_look('k', 'describe', 'Masada kırmızı bir kupa var.')
+        # 27 Dec 2026: with the last answer beside it, Gemma told the last photo again (an orange ball was "ilaç kutusu")
+        self.assertEqual(assistant.look_context('k', 'bu ne'), '')
+        self.assertIn('kırmızı bir kupa', assistant.look_context('k', 'onun kulpu ne renk'))
+        assistant.memories.add('k', 'Kırmızı kupa benim.')
+        self.assertIn('Kırmızı kupa benim.', assistant.look_context('k', 'kupa bu mu'))
+        self.assertNotIn('Masada', assistant.look_context('k', 'kupa bu mu'))
+        assistant.memories.clear('k')
         assistant.respond('peki ne işe yarar', ctx)
         self.assertIn('kullanıcı: önümde ne var | REHBER: Masada kırmızı bir kupa var.', user_text(fake.calls[0]))
         # a read keeps the start of the text read, with the dose and the date that the second reader confirmed
@@ -243,14 +250,18 @@ class LookContextHttpTest(HttpBase):
         self.assertEqual(describe[0], 'describe')
         self.assertNotIn('context', describe[1])   # nothing before it; the question itself is not context
         self.assertEqual(self.agent.conversation.recent(self.agent_key())[-1]['answer'], 'Masa.')
-        _, headers, _ = self.say(app, 'peki bunun fiyatı ne')
+        _, headers, _ = self.say(app, 'peki onun fiyatı ne')
         self.look(app, headers['X-Agent-Turn'])
         name, kwargs = self.engine.calls[-1]
         self.assertEqual(name, 'ask')
         self.assertIn('kullanıcı: önümde ne var | REHBER: Masa.', kwargs['context'])
-        self.assertNotIn('peki bunun fiyatı ne', kwargs['context'])
+        self.assertNotIn('peki onun fiyatı ne', kwargs['context'])
         turn = self.agent.conversation.recent(self.agent_key())[-1]
-        self.assertEqual((turn['user'], turn['answer']), ('peki bunun fiyatı ne', 'Tutar 45,50 TL.'))
+        self.assertEqual((turn['user'], turn['answer']), ('peki onun fiyatı ne', 'Tutar 45,50 TL.'))
+        # "bunun" is the thing in the new photo: the last photo's answer is not told to the model (27 Dec 2026)
+        _, headers, _ = self.say(app, 'peki bunun fiyatı ne')
+        self.look(app, headers['X-Agent-Turn'])
+        self.assertNotIn('context', self.engine.calls[-1][1])
 
     def agent_key(self):
         import hashlib  # noqa: PLC0415
@@ -613,7 +624,8 @@ class ConnectorContentTest(unittest.TestCase):
         for leaked in self.LEAKS:
             self.assertNotIn(leaked, text)
         self.assertEqual(reply.speech, 'Bu sayıyı doğrulayamadım; emin olmak için yeniden okut.')   # not speakable
-        self.assertNotIn('1.250', assistant.look_context('k', 'bunun fiyatı ne'))
+        self.assertIn('[e-posta içeriği gösterilmiyor]', assistant.look_context('k', 'onun fiyatı ne'))
+        self.assertNotIn('1.250', assistant.look_context('k', 'onun fiyatı ne'))
         # a sent mail and its confirmation are placeholders too
         assistant.respond("Ali'ye mail at: yarın gelemiyorum", make_ctx(voice=True))
         assistant.respond('evet', make_ctx(voice=True, heard_logprob=HIGH))
@@ -626,7 +638,7 @@ class ConnectorContentTest(unittest.TestCase):
         app = base.make_app(engine=FakeEngine())
         base.agent.router = FakeRouter()
         base.say(app, 'ikincisini oku')
-        _, headers, _ = base.say(app, 'peki bunun fiyatı ne')
+        _, headers, _ = base.say(app, 'peki onun fiyatı ne')
         base.look(app, headers['X-Agent-Turn'])
         name, kwargs = base.engine.calls[-1]
         self.assertEqual(name, 'ask')

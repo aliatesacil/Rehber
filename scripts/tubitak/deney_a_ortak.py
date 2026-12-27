@@ -108,6 +108,12 @@ def atomik_yaz(yol, veri, izin=0o644):
         raise
 
 
+def disk_hatasi(e):
+    """OSError'un öğrenciye söylenecek hâli."""
+    return (f'HATA: dosyaya yazılamadı ({e.filename or "disk"}: {e.strerror}). Yer açıp aynı komutu yeniden çalıştırın; '
+            'önceki kayıtlar yerinde.')
+
+
 def json_yaz(yol, nesne, izin=0o644):
     atomik_yaz(yol, json.dumps(nesne, ensure_ascii=False, indent=2) + '\n', izin)
 
@@ -257,6 +263,11 @@ def surum_metni(git, kod):
     return f'{git} ocr:{kod[:12]}'
 
 
+def ayni_kod(surum1, surum2):
+    """İki sürüm metni aynı services/ocr içeriğini mi gösteriyor? Git kodu sayılmaz: belge commit'i okumayı durdurmamalı."""
+    return bool(surum1 and surum2) and surum1.split()[-1] == surum2.split()[-1]
+
+
 # ------------------------------------------------------------------ yalnız bu bilgisayara HTTP
 
 def yerel_adres(url):
@@ -332,7 +343,9 @@ def altin_uyusmazligi(kayitlar, altin, disi=None):
 
 
 ALTIN_DEGISTI = ('Altın değer okumadan sonra değişmiş. "deney_a_hazirla.py altin --yeniden-kilitle NEDEN" bu ürünlerin satırlarını '
-                 'yedekleyip tablodan çıkarır; ardından deney_a_calistir.py onları ham yanıtlardan yeniden yazar.')
+                 'yedekleyip tablodan çıkarır; ardından deney_a_calistir.py onları ham yanıtlardan yeniden yazar. Altın değer '
+                 'aynıysa tablo Excel ya da LibreOffice\'te kaydedilmiştir: kopyasını alın, başlık dışındaki satırları silin, '
+                 'deney_a_calistir.py ile yeniden yazdırın.')
 
 
 def tablo_sorunlari(kayitlar, fotolar, altin, disi):
@@ -411,7 +424,12 @@ def jpeg_sorunu(veri, boyut=FOTO_BOYUT):
     return None
 
 
-def foto_denetle(yollar, fotolar, altin=None):
+def cekilmemis(yollar, fotolar):
+    """Kurada olup hiç çekilmemiş kareler: ne dosyası ne lüksü var. Biri varsa kare çekilmiş, sonra bozulmuştur."""
+    return {f['foto_id'] for f in fotolar if not f['isik_lx'] and not (f['dosya'] and foto_yolu(yollar, f).is_file())}
+
+
+def foto_denetle(yollar, fotolar, altin=None, atla=frozenset()):
     """Sorun listesi ve {foto_id: sha256}. Her sorun, okumadan önce yeniden çekimle/yazımla giderilebilir."""
     sorunlar, ozetler, sahibi, idler, kosullar = [], {}, {}, set(), {}
     for f in fotolar:
@@ -430,6 +448,8 @@ def foto_denetle(yollar, fotolar, altin=None):
                 sorunlar.append(f'{fid}: {s} boş')
         if altin is not None and f['urun_id'] and f['urun_id'] not in altin:
             sorunlar.append(f'{fid}: {f["urun_id"]} altin.csv içinde yok')
+        if fid in atla:
+            continue
         p = foto_yolu(yollar, f) if f['dosya'] else None
         if p is None or not p.is_file():
             sorunlar.append(f'{fid}: fotoğraf yok ({f["dosya"] or "dosya adı boş"})')

@@ -65,6 +65,13 @@ class OlcumsuzMetin(unittest.TestCase):
     def test_star_rows_follow_the_prototype(self):
         self.assertIn('1. prototip henüz toplanmamıştır', uret(False)[0])
         self.assertNotRegex(uret(True)[0], r'henüz toplanma|tasarım düzeyinde kal')
+        self.assertIn('prototip toplanmıştır', uret(True)[0])
+        self.assertNotIn('prototip toplanmıştır', uret(False)[0])
+
+    def test_next_design_is_not_presented_as_built(self):
+        """Stantta duran modüllü saat raporda yalnız çizim olarak geçer; her sürümde."""
+        for metin in (RAPOR, uret(False)[0], uret(True)[0]):
+            self.assertIn('saat biçimli bir sonraki tasarım da çizilmiştir; bu tasarım henüz üretilmemiş ve ölçülmemiştir.', metin)
 
     def test_checker_accepts_both_versions(self):
         for toplandi in (False, True):

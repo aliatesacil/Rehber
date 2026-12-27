@@ -50,6 +50,7 @@ struct SosInfo {
   uint16_t accM, ageS;
   bool follow;   // a position found after the alert, not a new alert
   uint8_t request;   // PocRuntime::sosRequest(), given back with the answer
+  uint32_t id;       // PocRuntime::sosId(): the same for every try of one alarm
 };
 
 // Camera init (AI-Thinker pins) and the job task. camera = false (setup / phone mode, RehberPoc.ino): only the task, for

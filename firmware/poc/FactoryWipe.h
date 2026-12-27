@@ -10,7 +10,7 @@ namespace rehber::poc {
 constexpr const char* kWipeKey = "wipe";
 // Everything of the wearer (PocSettings.cpp). Not here: "hcal", the calibration of the motor in this case, and "sos", an
 // alarm that is on its way and ends by itself. tests/poc/firmware_wiring_test.py compares the list with the code.
-constexpr const char* kWearerKeys[] = {"wifi", "url", "tok", "ca", "name", "ct", "prefs", "snd", "spd", "alm", "rem", "hthr", "sboot"};
+constexpr const char* kWearerKeys[] = {"wifi", "url", "tok", "ca", "name", "ct", "prefs", "snd", "spd", "alm", "rem", "hthr", "sboot", "sid"};
 
 template <class Store>
 bool eraseWearerKeys(Store& p) {

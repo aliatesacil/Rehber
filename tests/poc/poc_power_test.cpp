@@ -75,7 +75,7 @@ struct Sim {
   unsigned drivenTicks = 0;
   uint16_t maxDrive = 0;
   explicit Sim(PocConfig c = {}, bool wifi = true) {
-    s.wifiReady = wifi; s.cellMv = 3900; s.clockValid = false;
+    s.wifiReady = wifi; s.sosIds = true; s.cellMv = 3900; s.clockValid = false;
     c.fallMode = FallMode::On;   // the PoC build's default (Config.h REHBER_POC_FALL_MODE 1)
     rt.begin(t, c);
   }
@@ -533,6 +533,29 @@ int main() {
    CHECK(m.io.captures == 1 && m.io.led == 600 && !m.io.said(Prompt::AskForLight));
    Sim n; n.tick(500); n.tap(); n.rt.onPreview(10, n.t); n.tick(400);
    CHECK(n.io.captures == 0 && n.io.said(Prompt::AskForLight));}
+
+  {++cases;  // survival mode: slow, but not while the alarm is on its way (the TLS handshake is all arithmetic)
+   Sim m; m.tick(500); m.s.cellMv = 3650; m.tick(4000); CHECK(m.rt.survival() && m.rt.cpuMhz() == 80);
+   m.chord(); CHECK(m.io.sosSends == 1 && m.rt.sosState() == SosState::Sending && m.rt.cpuMhz() == 240);
+   m.rt.onSosResult(agent::SosResult::Sent, m.t); m.tick(20); CHECK(m.rt.survival() && m.rt.cpuMhz() == 80);}
+
+  {++cases;  // ... and in its slow phase: 240 MHz only while a try is on its way, switched up at most once a minute
+   Sim m; m.tick(500); m.s.cellMv = 3650; m.tick(4000); CHECK(m.rt.survival()); m.chord();
+   for (int i = 0; i < 1300 && !m.rt.sosLate(); ++i) { if (m.rt.sosState() == SosState::Sending) m.rt.onSosResult(agent::SosResult::Network, m.t); m.tick(100); }
+   m.tick(20); CHECK(m.rt.sosLate() && m.rt.survival() && m.rt.cpuMhz() == 80);
+   uint32_t fast = 0, ups = 0, upAt = 0, seen = m.io.sosSends, answer = 0, begin = m.t; uint16_t was = 80; const unsigned words = unsigned(m.io.prompts.size());
+   while (m.rt.sosLate() && m.t - begin < 2000000) {
+     m.tick(10); const uint16_t now = m.rt.cpuMhz();
+     if (now > was) { ++ups; CHECK(!upAt || m.t - upAt >= 59000); upAt = m.t; }
+     fast += now > 80 ? 10 : 0; was = now;
+     if (m.io.sosSends != seen) { seen = m.io.sosSends; answer = m.t + 1500; CHECK(now == 240); }
+     if (answer && m.t >= answer) { answer = 0; m.rt.onSosResult(agent::SosResult::Network, m.t); }
+   }
+   CHECK(!m.rt.sosLate() && ups >= 28 && ups <= 30 && fast < 31u * 1600u && m.io.saidCount(Prompt::SosFailed) == 2);
+   CHECK(m.io.prompts.size() - words == 1 + (m.io.saidCount(Prompt::BatteryLowWarn) ? m.io.saidCount(Prompt::BatteryLowWarn) - 1 : 0));
+   // no Wi-Fi: nothing to send, so the clock stays where it is
+   Sim n({}, false); n.tick(500); n.s.cellMv = 3650; n.tick(4000); n.chord(); n.tick(130000); CHECK(n.rt.sosLate());
+   for (int i = 0; i < 60000; ++i) { n.tick(10); CHECK(n.rt.cpuMhz() == 80); } CHECK(n.io.sosSends == 0);}
 
   // every new prompt has words (the clip pack is generated from them)
   {++cases; for (uint8_t i = uint8_t(Prompt::SurvivalOn); i < uint8_t(Prompt::Count); ++i) CHECK(std::strlen(promptText(Prompt(i))) >= 3);}

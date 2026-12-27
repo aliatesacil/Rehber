@@ -10,11 +10,13 @@ import difflib
 import io
 import re
 import subprocess
+import tempfile
 import threading
 import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from pathlib import Path
 
 TTL_S = 600.0
 DEADLINE_S = 25.0
@@ -89,6 +91,7 @@ class Menu:
     title: str = ''
     sections: list = field(default_factory=list)     # [(name, [Row])]
     skipped: bool = False
+    way: str = ''            # which way to turn when prices stand at the edge of the photo
 
     def rows(self):
         return [row for _, rows in self.sections for row in rows]
@@ -154,27 +157,47 @@ def without_leaders(grey):
     return Image.fromarray(out.astype(np.uint8))
 
 
+class _Lines(list):
+    way = ''
+
+
 def second_lines(jpeg, run=None):
-    """The lines of the menu as Tesseract sees them, in three page modes / sizes run side by side. [] when it fails."""
+    """The lines of the menu as Tesseract sees them, in three page modes / sizes run side by side. [] when it fails.
+
+    A price that touches the edge of the photo is left out: of "95,00" only "9" may be in the picture, and both readers
+    see that (27 Dec 2026: 7 of 7 prices wrong on a menu that ran out of the frame on the right; cut_frame.py)."""
+    import cut_frame  # noqa: PLC0415 - it needs app.py, which loads this module
     from PIL import Image
     run = run or _tesseract
     with Image.open(io.BytesIO(jpeg)) as src:
         grey = without_leaders(src.convert('L'))
     big = grey.resize((grey.width * 3 // 2, grey.height * 3 // 2), Image.LANCZOS)
     with ThreadPoolExecutor(3) as pool:
-        texts = pool.map(lambda job: run(*job), ((grey, 6), (big, 6), (big, 4)))
-        return [[line for line in text.splitlines() if line.strip()] for text in texts]
+        texts = list(pool.map(lambda job: run(*job), ((grey, 6), (big, 6), (big, 4))))
+    seen = [getattr(text, 'meta', None) for text in texts]
+    out = _Lines([line for line in cut_frame.without_cut(text, meta).splitlines() if line.strip()]
+                 for text, meta in zip(texts, seen))
+    out.way = next(filter(None, (cut_frame.way(meta, 'yetiskin') for meta in seen)), '')
+    return out
 
 
 def _tesseract(image, psm):
     buf = io.BytesIO()
     image.save(buf, 'PNG')
-    try:
-        done = subprocess.run(['tesseract', 'stdin', 'stdout', '-l', 'tur', '--psm', str(psm)], input=buf.getvalue(),
-                              capture_output=True, timeout=12, check=True)
-    except (OSError, subprocess.SubprocessError):
-        return ''
-    return done.stdout.decode('utf-8', 'replace')
+    import app  # noqa: PLC0415 - app.py loads this module
+    import cut_frame  # noqa: PLC0415
+    with tempfile.TemporaryDirectory(prefix='rehber-menu-') as tmp:
+        out = Path(tmp) / 'out'
+        try:
+            subprocess.run(['tesseract', 'stdin', str(out), '-l', 'tur', '--psm', str(psm), 'txt', 'tsv'], input=buf.getvalue(),
+                           capture_output=True, timeout=12, check=True)
+            text = cut_frame.Text(out.with_suffix('.txt').read_text(encoding='utf-8', errors='replace'))
+            words = app.parse_tesseract_tsv(out.with_suffix('.tsv').read_text(encoding='utf-8', errors='replace'))
+        except (OSError, subprocess.SubprocessError):
+            return ''
+    layout = {'words': words, 'size': image.size, 'angle': 0}
+    text.meta = {'layout': layout, 'cut': cut_frame.cut_words(layout, image)}
+    return text
 
 
 def _line_score(name, line):
@@ -194,10 +217,13 @@ def _names_line(name, line, names):
     return mine[0] >= 0.8 and not any(rank(other) >= mine for other in names if other != name)
 
 
-def _agrees(price, line, lira_sign):
-    """Does the line end with this price? The sign ₺ is read as one more digit ("220 ₺" -> "2205")."""
+def _agrees(name, price, line, lira_sign):
+    """Does the line end with this price? The sign ₺ is read as one more digit ("220 ₺" -> "2205").
+    None: the line shows no price; the "2" of "Çay 2 bardak" is not one."""
     tail = re.findall(_AMOUNT, line)
-    if not tail:
+    if len(tail) <= len(re.findall(_AMOUNT, name)):
+        return None
+    if tail[-1].isdigit() and re.match(r'(?!\s*(?:tl|₺|lira)).*[^\W\d_]{3}', line[line.rfind(tail[-1]) + len(tail[-1]):], re.I):
         return None
     if amount(tail[-1]) == price:
         return True
@@ -216,7 +242,7 @@ def confirm(menu, lines_by_pass, lira_sign):
             if row.price is None:
                 continue
             mine = [i for i, line in enumerate(lines) if _names_line(row.name, line, names)]
-            verdicts = {_agrees(row.price, lines[i], lira_sign) for i in mine}
+            verdicts = {_agrees(row.name, row.price, lines[i], lira_sign) for i in mine}
             used.update(mine)
             if verdicts == {True} and names.count(row.name) == 1:
                 row.sure = True
@@ -263,6 +289,8 @@ def read(jpeg, ask, second=second_lines):
             return None, NOT_A_MENU if isinstance(data, dict) and data.get('menu') is False else NOT_READ
         try:
             confirm(menu, lines.result(), sign)
+            if not all(row.sure for row in menu.rows() if row.price is not None):
+                menu.way = getattr(lines.result(), 'way', '')
         except Exception:  # noqa: BLE001 - no second reader: no price is said
             for row in menu.rows():
                 row.sure = False
@@ -271,7 +299,7 @@ def read(jpeg, ask, second=second_lines):
 
 # ------------------------------------------------------------------------------------------------ what is said
 def _notes(menu):
-    return ' ' + SKIPPED if menu.skipped else ''
+    return ''.join(' ' + note for note in (SKIPPED if menu.skipped else '', menu.way) if note)
 
 
 def overview(menu):

@@ -262,9 +262,8 @@ def savings(d):
 
     def high(r, price=None):
         return cost.line(r, cost.high_price(r, factor) if price is None else price, vat) * extra
-    amp, wire, chip = row('PAM8403'), row('Bağlantı kablosu'), row('XIAO')
-    return [('PAM8403 şimdi, stoktayken alınır; MAX98357 yedeği düşer', high(amp) - high(amp, amp['fiyat'] * factor)),
-            ('Masa için kablo yeniden alınmaz, prototipinki kullanılır', high(wire)),
+    wire, chip = row('Bağlantı kablosu'), row('XIAO')
+    return [('Masa için kablo yeniden alınmaz, prototipinki kullanılır', high(wire)),
             ("İşlemci kartı Seeed'den okunan fiyata alınır; Motorobit yedeği düşer", high(chip) - high(chip, chip['fiyat']))]
 
 

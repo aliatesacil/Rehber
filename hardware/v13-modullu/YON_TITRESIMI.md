@@ -131,10 +131,10 @@ Fiyatlar 27 Aralık'ta ürün sayfalarından okundu, parçalar stoktaydı: motor
 
 | Yol (%20 beklenmedik gider dahil) | Ek | Saatle birlikte | 15.000 TL sınırı |
 |---|---|---|---|
-| **Ekip yapar, prototipin aletleriyle** | 400 TL, en çok 599 TL | 8.051 TL, en çok **11.368 TL** | Altında |
-| Ekip yapar, bütün aletler yeni | 400 TL, en çok 599 TL | 11.411 TL, en çok 15.568 TL | **En pahalı hesapta aşar** |
-| Montaj yaptırılır | 760 TL, en çok 1.319 TL | 10.811 TL, en çok 16.288 TL | **En pahalı hesapta aşar** |
-| Hem alet hem ücretli montaj | 760 TL, en çok 1.319 TL | 14.171 TL, en çok 20.488 TL | Eksiz de aşıyordu |
+| **Ekip yapar, prototipin aletleriyle** | 400 TL, en çok 599 TL | 8.210 TL, en çok **11.250 TL** | Altında |
+| Ekip yapar, bütün aletler yeni | 400 TL, en çok 599 TL | 11.570 TL, en çok 15.450 TL | **En pahalı hesapta aşar** |
+| Montaj yaptırılır | 760 TL, en çok 1.319 TL | 10.970 TL, en çok 16.170 TL | **En pahalı hesapta aşar** |
+| Hem alet hem ücretli montaj | 760 TL, en çok 1.319 TL | 14.330 TL, en çok 20.370 TL | Eksiz de aşıyordu |
 
 Bu yüzden ek, saatin bedeline **katılmadı**; [maliyet.json](maliyet.json)'da ayrı seçenektir. Yalnız montajı ekip prototipin aletleriyle yaparsa sınırın altında kalır.
 
@@ -142,11 +142,10 @@ Ekibe öneri (hesaba girmedi; en pahalı hesaptaki kazanç):
 
 | Öneri | Kazanç |
 |---|---:|
-| İşlemci kartı Seeed'den okunan fiyata alınır, Motorobit yedeği düşer | 289 TL |
-| PAM8403 şimdi, stoktayken alınır, MAX98357 yedeği düşer | 186 TL |
+| İşlemci kartı Seeed'den okunan fiyata alınır, Motorobit yedeği düşer | 282 TL |
 | Masa için kablo yeniden alınmaz, prototipinki kullanılır | 76 TL |
 
-Üçü birden 551 TL'dir ve en pahalı iki yolu yine kurtarmaz: aletler yeni alınırsa toplam 15.016 TL olur.
+İkisi birden 358 TL'dir ve en pahalı iki yolu yine kurtarmaz: aletler yeni alınırsa toplam 15.092 TL olur.
 
 ## Masa denemesi
 
@@ -203,7 +202,7 @@ KiCad dosyalarına dokunulmadı. v14'te tek motor var: J6, DRV2605L (0x5A). Moto
 | Kamera yuvasının yüksekliği | Üreticinin 3B dosyası | Gelen kartta kumpas |
 | R11 takılı değil | v1.2 şeması | D2–3V3 direnç ölçümü |
 | Motorun akımı (60, kalkışta 120 mA) | Satıcı sayfası | Gelen motorda ölçülür |
-| Birinci motorun besleme ucu | Çizimde yalnız "besleme" yazıyor | Lehimden önce ekip kesinleştirir; ikisi aynı uca bağlanır |
+| Motorların besleme ucu | 1 Ocak 2027'de kesinleşti: doğrudan pil ([DEVRE.md](DEVRE.md)) | İkisi aynı uca bağlanır; masada ölçülür |
 | Kapsül motorunun mıknatısı sıfırlama anahtarını çekmez | Varsayım: kolda uzaktadır | Saat çıkarılıp kayış arkaya katlanınca denenir |
 | Kapsülün suya dayanması | Hesap ve çizim | 1 m, 30 dakika deneyi |
 | Baskı, kablo, işçilik fiyatı | Tahmin | Teklif alınır |

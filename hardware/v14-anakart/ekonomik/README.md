@@ -2,7 +2,7 @@
 
 **Durum (26 Aralık 2026): hesap ve çizim.** Hiçbir şey sipariş edilmedi, basılmadı, ölçülmedi. Bu sürüm için teklif alınmadı; dosyaları hiçbir siteye yüklenmedi. Seçim ekibindir: [bugünkü v14](../README.md) yerinde duruyor.
 
-**10.000 TL'nin altına yalnız şu üç koşul birlikteyken iniliyor:** beş saat birlikte yapılır (toplam ≈48.800 TL), montajı ekip yapar, konum alıcısı ve nabız ölçer çıkar. Hesabın aralığı 8.800–12.200 TL'dir; söz değildir.
+**10.000 TL'nin altına yalnız şu üç koşul birlikteyken iniliyor:** beş saat birlikte yapılır (toplam ≈48.800 TL), montajı ekip yapar, konum alıcısı ve nabız ölçer çıkar. Hesabın aralığı 8.800–12.100 TL'dir; söz değildir.
 
 ## Fiyat nasıl iniyor?
 
@@ -16,7 +16,7 @@
 | İki parça çeşidi birleştirilir | ≈9.800 TL (−56 TL) | Kullanıcı için fark yok |
 
 Geri eklemek (ucuz sürümün üstüne): konum **+1.500 TL**, nabız **+1.900 TL**. İkisi de kalırsa ≈12.800 TL.
-İki saat yapılırsa ≈15.800 TL, tek saat ≈26.600 TL. **Tek saat gerekiyorsa [v13](../../v13-modullu/README.md) daha ucuzdur** (10.051–14.968 TL).
+İki saat yapılırsa ≈15.700 TL, tek saat ≈26.500 TL. **Tek saat gerekiyorsa [v13](../../v13-modullu/README.md) daha ucuzdur** (10.210–14.851 TL).
 
 ## Ne değişiyor?
 

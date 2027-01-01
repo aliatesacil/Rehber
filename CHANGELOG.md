@@ -4,6 +4,16 @@ Bu dosya, 28 Kasım 2026 öncesi README içindeki geliştirme günlüğünü kor
 
 ---
 
+Yarışma saatinin (v13) modülleri alıma hazırlandı — 1 Ocak 2027. Kullanıcı: "V13 hazır olana kadar çalış, modüller alıma hazır mı ve benzeri." **Hiçbir şey sipariş edilmedi, kartta hiçbir şey denenmedi.** Cevap: modüller ve küçük parçalar alınabilir; saat hazır değil ([alım listesi](hardware/v13-modullu/SIPARIS.md)).
+
+- **Eksik olan küçük devreydi** ([DEVRE.md](hardware/v13-modullu/DEVRE.md), `v13_circuit.py`): motorun ve yükseltecin nereden besleneceği yazmıyordu, küçük parçaların adı yoktu. Artık ikisi de pilden beslenir; 22 küçük parçanın değeri, yeri ve lehim deliği belli. Denetim her ucun bağlı, her telin çizili ve her parçanın alım listesinde yedekli olduğuna bakar.
+- **Kâğıtta bulunan hata:** yükselteci açılışta kapalı tutan 10 kΩ yetmiyordu (hesapta 0,82 V); 4,7 kΩ oldu. Kartın 3V3 ucu ve ışığın transistörü gerekmedi; en sıkışık demet yedi telden altıya indi. Sıfırlama telinin kartta nereye lehimleneceği üretici belgesinden bulundu ve yolu çizildi.
+- **Mağazalar yeniden okundu:** ilk siparişteki bütün parçalar stokta. İşlemci kartı Türkiye'de tek yerde var (1.956,90 TL + KDV, teslim 3–4 hafta, en az 100 $ + KDV sepet). N kanallı küçük MOSFET ve Ø0,6 mm'den ince tel iki mağazada yok; ilki için devre eldeki transistörle çizildi, ikincisi yerelden aranacak.
+- **Bedel:** 10.210 TL, en pahalı hesapta 14.851 TL (önce 10.051 ve 14.968). Montajı ekip yaparsa 7.810–10.651 TL. v14'ün bedeli aynı listeyi kullandığı için o da yenilendi: beşli yapımda yine ≈16.000 TL, tek saat ≈38.700 TL.
+- **Yeniden denendi:** yazılım ESP32 çekirdeği 3.3.11 ile derlendi (1,66 MB, yuvanın %49'u, uyarı yok). Kasa ve istasyon başka bir bilgisayarda sıfırdan üretildi, aynı sonuç çıktı: çakışma 0,000 mm³.
+
+---
+
 Dışarıda titreşimle yol tarifi — 27 Aralık 2026. Kullanıcı: "saat dışardayken kullanıcıyı titreşimle yönlendirebilmeli. sola dönmesi için sola titremeli sağa dönmesi için sağa. Ücretsiz bir harita api'ından nereye gideceğine ve anlık konumuna bakıp yönlendirebilmeli." Sunucu, telefon ve ikinci motor alt ajanlara bölündü. **Sokakta, gerçek kartta ve gerçek telefonla denenmedi.** Sözleşme: [YOL_TARIFI.md](docs/architecture/YOL_TARIFI.md).
 
 - **Karar değişti:** 25 Aralık'taki "konum yön için kullanılmaz" kararının yerine bu istek geçti. Karşıya geçme hâlâ yasak: hiçbir söz "şimdi geç" demez.

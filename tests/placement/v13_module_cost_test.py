@@ -98,6 +98,28 @@ class Cost(unittest.TestCase):
         next(r for r in bad['kalemler'] if r['dayanak'] == 'magaza')['stok'] = 'yok'
         self.assertTrue(any('stok' in p for p in cost.problems(bad)))
 
+    def test_the_order_list_is_the_one_in_the_cost_record(self):
+        text = cost.ORDER.read_text(encoding='utf-8')
+        self.assertEqual(cost.order_text(self.data, text), text)              # eskiyse: v13_module_cost.py --siparis
+        self.assertIn('2.348,28 | 2.348,28 |', text)
+        for r in self.data['kalemler']:
+            if r['grup'] != 'kargo':
+                self.assertIn(r['ad'], text)
+
+    def test_nothing_unmeasured_or_unpriced_is_in_the_first_order(self):
+        first = [r for r in self.data['kalemler'] if r['sira'] == 1 and r['grup'] != 'kargo']
+        self.assertTrue(all(r['dayanak'] == 'magaza' and r['stok'] == 'var' for r in first))
+        for word in ('reçine', 'Deneme baskısı', 'Kayış'):                    # parça ölçülmeden yaptırılmaz
+            self.assertTrue(all(r['sira'] == 3 for r in self.data['kalemler'] if word in r['ad']), word)
+        bad = copy.deepcopy(self.data)
+        next(r for r in bad['kalemler'] if 'İnce tel' in r['ad'])['sira'] = 1
+        self.assertTrue(any('ilk siparişte' in p for p in cost.problems(bad)))
+
+    def test_enough_thermal_switches_are_bought_for_one_to_pass(self):
+        # 35–45 °C arasında eşit olasılıkla açan parçanın 37–43 °C sınavını geçme payı 0,6'dır.
+        n = next(r for r in self.data['kalemler'] if 'KSD9700' in r['ad'])['adet']
+        self.assertGreater(1 - 0.4 ** n, 0.9)
+
     def test_estimates_carry_a_wider_high_case(self):
         for r in self.data['kalemler']:
             if r['dayanak'] == 'tahmin':

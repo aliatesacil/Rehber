@@ -29,9 +29,9 @@ BASKI = {'nerede': 'jlc3dp.com, fiyat sayfası; sipariş verilmedi', 'tarih': '2
          'not': 'Gümrüğü okunmadığı için hesaba katılmadı; hesapta yerel baskı tarifesi durur.'}
 ALICI_USD = 9.90                                        # MAX-M10S, elle lehimlenir
 KAMERA = {'grup': 'elektronik', 'ad': 'OV5640 AF kamera modülü, 21 mm kablolu (fiyat, Türkiye satışındaki uzun kablolu eşinin: Seeed 114993115. Kısasının ilanı 10 $; kargosu ve gümrüğü okunmadı, aradaki pay onlar içindir)', 'satici': 'seeedstudio.com.tr', 'adet': 1, 'fiyat': 1237.0, 'kdv_dahil': False}
-YERINE = ('Seeed XIAO', 'MPU6050', 'PAM8403', 'Delikli pertinaks', 'İnce yalıtımlı tel', '14 mm reed',    # kartın üstündekiler: v13 listesinden düşer
+YERINE = ('Seeed XIAO', 'MPU6050', 'PAM8403', 'Delikli pertinaks', 'İnce tel', '14 mm reed', 'BC817-40', '1N4148WS', 'B5819W', 'Direnç', 'Kondansatör',    # kartın üstündekiler: v13 listesinden düşer
           'Isı anahtarı', 'Isı pedi', 'Kamera kapağı')      # v14'te şarjı NTC keser, işlemci kartı ayrı değil, kamera kapağı yok; tuş kalıbı ve sünger EK'tedir
-BIR_KEZ = ('Deneme baskısı', 'Küçük lehim tüpü', 'Tuş zarının')         # siparişe bir kez alınır (kargolar da); reçine gövdenin biri su deneyi içindir
+BIR_KEZ = ('Deneme baskısı', 'Lehim teli', 'Lehim pastası', 'Kapton bant', 'Tuş zarının')         # siparişe bir kez alınır (kargolar da); reçine gövdenin biri su deneyi içindir
 GOVDE = 'Su geçirmez reçine gövde'
 EK = [KAMERA, {'grup': 'su', 'ad': 'Nabız penceresi, siyah bant, sünger, contalar, M1.6 vida ve somunlar', 'satici': 'yerel', 'adet': 1, 'fiyat': 200.0, 'fiyat_yuksek': 400.0, 'kdv_dahil': True},
       {'grup': 'elektronik', 'ad': 'Anten yayı ve bakır şerit', 'satici': 'yerel', 'adet': 1, 'fiyat': 100.0, 'fiyat_yuksek': 250.0, 'kdv_dahil': True},

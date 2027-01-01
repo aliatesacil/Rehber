@@ -88,8 +88,8 @@ Yalnız hesap ve ölçekli çizimdir; ayna yapılmadı, parça alınmadı, saati
 
 | | Bu düzenle | Ana diziliş |
 |---|---|---|
-| Beklenen | **11.119 TL** | 10.051 TL |
-| En pahalı hesap | **17.500 TL** | 14.968 TL |
+| Beklenen | **11.278 TL** | 10.210 TL |
+| En pahalı hesap | **17.383 TL** | 14.851 TL |
 
 Beklenen bedel 15.000 TL'nin altındadır; **en pahalı hesap sınırı aşar.** Ek parçaların hiçbirinin fiyatı mağazada okunmadı, hepsi tahmindir. Belirsizliğin çoğu uzun kablolu kameradan ve ayar işçiliğinden gelir; ikisine fiyat alınmadan "15 bin TL altı" denemez.
 

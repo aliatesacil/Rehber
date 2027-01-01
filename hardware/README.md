@@ -15,7 +15,7 @@ REHBER'in KiCad projeleri, üretim çıktıları ve donanım araştırmaları bu
 | `v10/` | v0.10 kontrol/elektrik/güç + 239 araştırma konusu | Araştırma hattı |
 | `v11/` | v0.11 fit PCB | Son fit adayı |
 | `v12-hissedilmez/` | v84 gövdesi, Rev A (Wi-Fi/BLE): yer ve güç bütçesi, bacak haritası, malzeme listesi, KiCad şeması, izli sığma denemesi | Taslak şema ERC 0 hata; sığma denemesi DRC 0 hata (beş kılıf geçici); üretilecek kart ve ölçüm yok |
-| `v13-modullu/` | Hazır modüllü (XIAO ESP32-S3 Sense), **sunulacak**, suya dayanıklı olması hedeflenen saat ve şarj istasyonu: fiyat, yol uyarısı ve menü okuma (`BAKIS.md`), su dayanımı hesabı, parça dizme, kasa ve kamera kapağı çizimi (`kasa/`), istasyon | Hesapta 10.051–14.968 TL; parça alınmadı, basılmadı, su deneyi ve ölçüm yok |
+| `v13-modullu/` | Hazır modüllü (XIAO ESP32-S3 Sense), **sunulacak**, suya dayanıklı olması hedeflenen saat ve şarj istasyonu: fiyat, yol uyarısı ve menü okuma (`BAKIS.md`), su dayanımı hesabı, parça dizme, kasa ve kamera kapağı çizimi (`kasa/`), istasyon | Hesapta 10.210–14.851 TL; parça alınmadı, basılmadı, su deneyi ve ölçüm yok |
 | `v14-anakart/` | Sunulacak saatten sonraki adım: tek kart, köşede eğik kamera, konum alıcısı ve nabız kartı | Kartların ve kasanın çizimi, üretim dosyaları hazır; hiçbiri üretilmedi. Hesapta beşli yapımda saat başına ≈16.000 TL |
 
 `current-requirements.json` canlı gereksinim dosyasıdır; sürüm klasörlerinden bağımsız tutulur.

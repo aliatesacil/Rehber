@@ -81,11 +81,11 @@ class Fit(unittest.TestCase):
         short['kablolar']['anten']['boy_mm'] = 45.0                   # kart, anten yapışıkken dışarıda takılamaz
         self.assertTrue(any('dışarıda' in e for e in fit.assembly_errors(short)))
 
-    def test_the_seven_wall_side_pads_have_a_drawn_wire_path(self):
+    def test_the_wall_side_pads_have_a_drawn_wire_path(self):
         wires = self.data['kablolar']['duvar_teli']
-        self.assertEqual(wires['pedler'], ['5V', 'GND', '3V3', 'D10', 'D9', 'D8', 'D7'])
+        self.assertEqual(wires['pedler'], ['5V', 'GND', 'D10', 'D9', 'D8', 'D7'])
         w, _, h = fit.section(wires)
-        self.assertGreaterEqual(int(w / 0.6 + 1e-6) * int(h / 0.6 + 1e-6), 7)      # Ø0,6 mm'lik yedi tel kesite sığar
+        self.assertGreaterEqual(int(w / 0.6 + 1e-6) * int(h / 0.6 + 1e-6), 7)      # altı tel; isteğe bağlı yan motorun D2 teli yedincidir
         for words, change in (('duvar_teli', lambda d: d['kablolar']['duvar_teli']['yol'][0].__setitem__(1, 0.3)),
                               ('tus_teli', lambda d: d['kablolar']['tus_teli']['yol'][1].__setitem__(2, 3.2))):
             bad = copy.deepcopy(self.data)
@@ -95,7 +95,7 @@ class Fit(unittest.TestCase):
     def test_every_pad_in_use_has_a_wire_that_starts_at_its_hole(self):
         # 26 Aralık 2026: D0, D1, D3–D6'nın yolu çizilmemişti; 5V'un deliği de çizilen yolun dışındaydı.
         drawn = [p for c in self.data['kablolar'].values() if isinstance(c, dict) for p in c.get('pedler', ())]
-        self.assertEqual(sorted(drawn), sorted(['5V', 'GND', '3V3', *(fit.PADS[b['gpio']] for b in self.data['bacaklar'].values())]))
+        self.assertEqual(sorted(drawn), sorted(['5V', 'GND', *(fit.PADS[b['gpio']] for b in self.data['bacaklar'].values())]))
         for name, pad in (('kenar_teli', 'D4'), ('istasyon_teli', 'D0'), ('isik_teli', 'D1'), ('duvar_teli', '5V')):
             bad = copy.deepcopy(self.data)
             bad['kablolar'][name]['pedler'].remove(pad)

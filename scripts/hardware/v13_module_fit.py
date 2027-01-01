@@ -101,7 +101,7 @@ def wire_room(c):
     out = []
     for a, b in zip(c['yol'], c['yol'][1:]):
         along = max(range(3), key=lambda i: abs(b[i] - a[i]))
-        out.append(math.prod(int(s / WIRE_MM + 1e-6) for i, s in enumerate(section(c)) if i != along))
+        out.append(math.prod(int(s / c.get('tel_mm', WIRE_MM) + 1e-6) for i, s in enumerate(section(c)) if i != along))
     return out
 
 
@@ -113,7 +113,7 @@ def pad_errors(d):
     board = bodies(d['parcalar']['xiao'])[0]
     top = board['kose'][2] + board['boyut'][2]
     owner = {p: n for n, c in d['kablolar'].items() if n != 'aciklama' for p in c.get('pedler', ())}
-    for pad in ('5V', 'GND', '3V3', *(PADS[b['gpio']] for b in d['bacaklar'].values())):
+    for pad in ('5V', 'GND', *(PADS[b['gpio']] for b in d['bacaklar'].values())):
         if pad not in owner:
             out.append(f'{pad}: teli çizilmedi')
         elif not any(all(b['kose'][i] - 1e-9 <= holes[pad][i] <= b['kose'][i] + b['boyut'][i] + 1e-9 for i in (0, 1)) and b['kose'][2] <= top + 0.5 for b in cable_boxes(d['kablolar'][owner[pad]])):

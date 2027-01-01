@@ -18,7 +18,7 @@
 1. **Isınma çözülmedi.** Kapalı kasa hesaplandı; ölçülmedi. Bugünkü yazılımla bilek yüzü 48 °C'nin altında kalıyor, ama 40 °C hedefimizi ard arda okumada birleşimlerin yarısından çoğunda aşıyor ([tablo](#deri-ısı-ve-elektrik)). Yazılım kartta denenmedi. Isınma deneyi geçilmeden kapak kapatılmaz; ilk deneme insanda yapılmaz.
 2. **Şarjda pil sıcaklığı hâlâ aykırı.** 40 °C'lik ısı anahtarı seçildi; bu güvenliği artırır. Ama pilin belgesi yok: hangi sıcaklığa kadar şarj edilebileceğini bilmiyoruz, 45 °C yalnız varsayım.
    - **Belgeli pil neyi değiştirir?** Jauch LP503030JU [33] 15–45 °C'de bizim akımımıza izin veriyor. Alınırsa satır "aykırı"dan "deney ister"e iner. 15 °C'nin altında akımımız fazla gelir; bunu yalnız "soğukta şarj etme" kuralı önler.
-   - **Bedeli:** en pahalı hesap kargosuz bile 15.255 TL olur, sınır 15.000 TL. Pil yuvası 0,1 mm yükselir. Türkiye'ye gönderilip gönderilmediği doğrulanamadı. Kararı kullanıcı verir.
+   - **Bedeli:** en pahalı hesap kargosuz bile 15.138 TL olur, sınır 15.000 TL. Pil yuvası 0,1 mm yükselir. Türkiye'ye gönderilip gönderilmediği doğrulanamadı. Kararı kullanıcı verir.
    - **O zamana kadar:** şarj yalnız gündüz, gözetim altında ve en çok 25 °C odada.
 3. **Siber güvenlik eksikleri.** Satış olmadığı için bugün bağlamıyor. Bütün liste [EN303645.md](EN303645.md) içinde.
    - **Ekip kararı:** açık bildirme yolu, cevap ve düzeltme süreleri, destek süresi, açıkları kimin izleyeceği. Öneriler [SECURITY.md](../../SECURITY.md) taslağında; ekip onaylayana kadar "yok" sayılır. Güncelleme anahtarını kimin saklayacağı da yazılmalı.

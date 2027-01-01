@@ -35,7 +35,7 @@ CHECKED = {
     'I2C_SCL': 'Nabız kartının teli hatta binmez; 4,7k yeter (75 pF\'a kadar 300 ns).',
 }
 JOIN = {'C19702': 'C96446', 'C25879': 'C25900'}         # 10 µF 10 V -> 25 V; 2,2k -> 4,7k (yalnız nabız kartı yokken): iki çeşit eksilir
-PACKS = ('Tuş, LED, transistör', 'Bağlantı kablosu', 'Nötr silikon', 'Epoksi', 'Su geçirmez yapışkanlı film', 'Şeffaf pencereler', 'Hava geçiren ses zarları', 'Nabız penceresi', 'Anten yayı')
+PACKS = ('3 mm beyaz LED', 'Makaron', 'Bağlantı kablosu', 'Nötr silikon', 'Epoksi', 'Su geçirmez yapışkanlı film', 'Şeffaf pencereler', 'Hava geçiren ses zarları', 'Nabız penceresi', 'Anten yayı')
 ANTENNA = 'Anten yayı'
 STEPS = [('Bugünkü v14', {}, ''),
          ('Montajı ekip yapar', {'own': True}, 'Ücretli lehim ve montaj yok; işi ve hata riskini ekip üstlenir.'),

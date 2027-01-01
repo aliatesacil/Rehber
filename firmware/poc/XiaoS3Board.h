@@ -13,12 +13,13 @@ namespace rehber::poc::xiaos3 {
 constexpr uint8_t KEY_READ=8,KEY_STOP=9;   // each key to GND, pulled up on the module; both can wake the chip
 constexpr uint8_t CELL=4;                  // ADC1: battery through 100 k / 100 k
 constexpr uint8_t I2C_SDA=5,I2C_SCL=6;     // MPU6050 0x68
-constexpr uint8_t MOTOR=7;                 // LEDC -> transistor -> coin motor, duty capped by ermDutyPermille()
+constexpr uint8_t MOTOR=7;                 // LEDC -> transistor -> coin motor fed from the cell, duty capped by ermDutyPermille()
 constexpr uint8_t DOCK=1;                  // the station's 5 V, before the thermal switch and the diode, through 4.7 k / 10 k: HIGH = in the dock
-constexpr uint8_t LIGHT=2;                 // white LED beside the lens; plain on/off (PWM would draw stripes in a frame)
+constexpr uint8_t LIGHT=2;                 // white LED beside the lens, straight from the pin through 22 R (at most 13 mA); plain on/off (PWM would draw stripes in a frame)
 constexpr uint8_t AUDIO=43;                // LEDC PWM -> RC -> PAM8403. UART0 TX: the boot ROM talks on it, so the
-                                           // amplifier must stay off until setup() runs (10 k that holds AMP_ON low)
-constexpr uint8_t AMP_ON=44;               // MOSFET that feeds the amplifier; HIGH = on
+                                           // amplifier must stay off until setup() runs (4.7 k holds AMP_ON low: the chip pulls
+                                           // GPIO44 up weakly at reset and 10 k would let the line reach 0.82 V; devre.json)
+constexpr uint8_t AMP_ON=44;               // transistor in the amplifier's ground; HIGH = on
 constexpr uint8_t USED[]={KEY_READ,KEY_STOP,CELL,I2C_SDA,I2C_SCL,MOTOR,DOCK,LIGHT,AUDIO,AMP_ON};
 // On the module itself (Seeed's Sense board): PDM microphone and the DVP camera.
 constexpr uint8_t MIC_CLK=42,MIC_DATA=41;

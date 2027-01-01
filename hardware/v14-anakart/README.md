@@ -52,20 +52,20 @@ Eksen: iç boşluğun köşesi sıfır, x parmağa, y başparmaktan uzağa, mm.
 
 ### Bedel
 
-**Beş saat birlikte yapılırsa saat başına ≈16.000 TL, tek saat ≈38.800 TL.**
+**Beş saat birlikte yapılırsa saat başına ≈16.000 TL, tek saat ≈38.700 TL.**
 
 | Kaç saat yapılır? | Kart siparişi | Saat başına |
 |---|---|---|
-| **Beş** | ≈33.100 TL | **≈16.000 TL** (14.400–21.500) |
-| İki | ≈24.700 TL | ≈23.700 TL (20.800–29.700) |
-| Bir | ≈23.900 TL | ≈38.800 TL (33.200–45.900) |
+| **Beş** | ≈33.100 TL | **≈16.000 TL** (14.400–21.300) |
+| İki | ≈24.700 TL | ≈23.600 TL (20.700–29.500) |
+| Bir | ≈23.900 TL | ≈38.700 TL (33.200–45.700) |
 
 - Siparişin yarısından fazlası sabit giderdir (kurulum, şablon, parça yükleme); saat sayısına bölünür. **15.000 TL'ye yakın olan yalnız beşli yapımdır.** Tek saat bu bedele hiçbir düzenle inmez.
-- **Montajı ekip kendisi yaparsa** beşli yapımda ≈13.600 TL (12.000–17.300): yukarıdaki bedelde saat başına 2.000 TL ücretli lehim ve montaj var. İş zordur: konum alıcısı alttan lehimlenir, tuş zarı dökülür, kasa sızdırmaz kapatılır.
-- Konum ve nabız çıkarılırsa, ücretli montajla, beşli yapımda ≈13.700 TL (12.600–19.000).
+- **Montajı ekip kendisi yaparsa** beşli yapımda ≈13.600 TL (12.000–17.100): yukarıdaki bedelde saat başına 2.000 TL ücretli lehim ve montaj var. İş zordur: konum alıcısı alttan lehimlenir, tuş zarı dökülür, kasa sızdırmaz kapatılır.
+- Konum ve nabız çıkarılırsa, ücretli montajla, beşli yapımda ≈13.600 TL (12.500–18.800).
 - KDV, montaj, istasyon, kargo ve %20 beklenmedik gider dahildir. Beş dizili kartın fiyatı 25 Aralık 2026'da jlcpcb.com'da okundu: **360,62 $** (kart 61,84 + dizgi 298,78; kargo, gümrük ve KDV hariç). Türkiye'deki satıcının buna ekleyeceği pay **tahmindir**; iki kartlık sipariş için teklif okunmadı ([maliyet.json](maliyet.json)). Teklif 47 çeşit parçayla alındı; TH1 çıkınca 46 çeşit kaldı, yeni teklif okunmadı.
 - Dizili kart 4 Ocak 2027'den önce gelmez.
-- **Ucuz sürüm:** konum ve nabız çıkar, montajı ekip yaparsa beşli yapımda ≈9.800 TL (8.800–12.200). Farklar, süre ve ayrı üretim dosyaları: [ekonomik/](ekonomik/README.md). Seçilmedi.
+- **Ucuz sürüm:** konum ve nabız çıkar, montajı ekip yaparsa beşli yapımda ≈9.800 TL (8.800–12.100). Farklar, süre ve ayrı üretim dosyaları: [ekonomik/](ekonomik/README.md). Seçilmedi.
 
 ## Kasa
 

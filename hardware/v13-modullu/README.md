@@ -1,6 +1,6 @@
 # v13: hazır modüllü, suya dayanıklı olması hedeflenen saat ve şarj istasyonu
 
-26 Aralık 2026. **Çizim ve hesaptır; saat yok.** Sunulacak saat budur (kullanıcı kararı, 23 Aralık). Üç şartı var: görme engelli kullanıcıya göre düşünülmüş, istasyonuyla birlikte tek adedi 15.000 TL'nin altında, suya dayanıklı. Yazılım 24 Aralık'ta bu karta uyarlandı ve derleniyor. [Kasa ve kamera kapağı](#kasa-ve-kamera-kapağı) 26 Aralık'ta çizildi. Parça alınmadı, hiçbir şey basılmadı, kartta denenmedi, ölçülmedi. Bedel hesapta sınırın altında: 10.051 TL, her kalem birden en pahalı çıkarsa 14.968 TL. **Bir şart var:** işlemci kartını satan mağaza en az 100 $'lık sepet istiyor; sepetin kalanı bu bedelde değildir ([bedel](#tek-saatin-bedeli)). [Final ürün kuralı](../../docs/architecture/FINAL_URUN.md) burada da geçerli: 4 Ocak başvurusundan önce ekipten süre ya da para istemez, raporda yapılmış gibi anılamaz.
+1 Ocak 2027. **Çizim ve hesaptır; saat yok.** Modüller alıma hazır, saat değil: [alım listesi](SIPARIS.md), [küçük devre](DEVRE.md). Sunulacak saat budur (kullanıcı kararı, 23 Aralık). Üç şartı var: görme engelli kullanıcıya göre düşünülmüş, istasyonuyla birlikte tek adedi 15.000 TL'nin altında, suya dayanıklı. Yazılım 24 Aralık'ta bu karta uyarlandı ve derleniyor. [Kasa ve kamera kapağı](#kasa-ve-kamera-kapağı) 26 Aralık'ta çizildi. Parça alınmadı, hiçbir şey basılmadı, kartta denenmedi, ölçülmedi. Bedel hesapta sınırın altında: 10.210 TL, her kalem birden en pahalı çıkarsa 14.851 TL. **Bir şart var:** işlemci kartını satan mağaza en az 100 $'lık sepet istiyor; sepetin kalanı bu bedelde değildir ([bedel](#tek-saatin-bedeli)). [Final ürün kuralı](../../docs/architecture/FINAL_URUN.md) burada da geçerli: 4 Ocak başvurusundan önce ekipten süre ya da para istemez, raporda yapılmış gibi anılamaz.
 
 ## Neden
 
@@ -10,7 +10,7 @@ Rev A kartı tek adet yaptırılınca pahalıdır: kurulum, şablon ve 5 kartlı
 |---|---:|---:|---:|
 | Rev A + v84, JLCPCB | ≈26.000 TL | ≈15.500–18.000 TL | ≈10.700–16.100 TL |
 | Rev A + v84, PCBWay öğrenci indirimi onaylanırsa | ≈19.000 TL | ≈12.000–14.000 TL | hesaplanmadı |
-| **Hazır modüllü saat (bu klasör)** | **10.051 TL (en çok 14.968 TL)** | daha az | daha az |
+| **Hazır modüllü saat (bu klasör)** | **10.210 TL (en çok 14.851 TL)** | daha az | daha az |
 
 Rev A satırları kaba tahmindir (hesaplayıcı fiyatı, %25–35 vergi varsayımı, 1 $ ≈ 51,5 TL). PCBWay satırı ayrıca kartın daha kaba deliklerle yeniden çizilmesini ister.
 
@@ -20,32 +20,33 @@ Kalem kalem kayıt: [maliyet.json](maliyet.json). Hesap: `python3 scripts/hardwa
 
 | Grup | Beklenen | Yüksek |
 |---|---:|---:|
-| Elektronik modüller ve ısı anahtarı (KDV dahil) | 2.848 TL | 3.371 TL |
-| Küçük parça, kablo, lehim, ısı pedi | 408 TL | 674 TL |
-| Su geçirmezlik ve şarj konnektörü | 779 TL | 1.399 TL |
+| Elektronik modüller ve ısı anahtarı (KDV dahil) | 2.937 TL | 3.319 TL |
+| Küçük parça, kablo, lehim, ısı pedi | 433 TL | 604 TL |
+| Su geçirmezlik ve şarj konnektörü | 798 TL | 1.423 TL |
 | Gövde: 2 deneme, 2 reçine baskı, kamera kapağı, tuş kalıbı, kayış | 1.700 TL | 2.380 TL |
 | Şarj istasyonu: baskı, ağırlık, kaymaz taban | 220 TL | 400 TL |
 | Ücretli lehim, montaj ve sızdırmazlık | 2.000 TL | 3.500 TL |
 | Kargo (4 mağaza) | 420 TL | 750 TL |
-| **Toplam, %20 beklenmedik giderle** | **10.051 TL** | **14.968 TL** |
+| **Toplam, %20 beklenmedik giderle** | **10.210 TL** | **14.851 TL** |
 
-- **En pahalı hesapta sınıra 32 TL kalıyor.** Bu değer, bütün kalemler birden en pahalı çıkarsa geçerlidir; beklenen bedel sınırın 4.949 TL altındadır.
+- **En pahalı hesapta sınıra 149 TL kalıyor.** Bu değer, bütün kalemler birden en pahalı çıkarsa geçerlidir; beklenen bedel sınırın 4.790 TL altındadır.
+- **1 Ocak'ta ne değişti?** Küçük parçalar tek tahmin satırından çıkarılıp devreye göre tek tek yazıldı ve fiyatları okundu. Yedek parçalar eklendi (üç ısı anahtarı, ikinci yükselteç, ikinci reed anahtar). MAX98357 yedeği en pahalı hesaptan çıktı: üç bacak ister, bu saatte boşta tek bacak var.
 - **26 Aralık'ta ne değişti?** Isı anahtarı, ısı pedi, kamera kapağı ve tuş kalıbı en pahalı hesaba 258 TL ekledi ve onu 15.200 TL'ye çıkardı. Önceki pil (Power-Xtra PX503030) dört mağazada tükenmişti. Aynı ölçüde, stokta olan bir pil bulundu (Sertec 503030); hem kendisi hem kargosu daha ucuz. Yükselteç de zaten kullanılan mağazadan alınıyor.
-- **Önerilen yol: montajı kendimiz, prototipin aletleriyle yaparız:** 7.651–10.768 TL. İşçilik ve yeni alet ödenmez, sınıra en az 4.232 TL pay kalır. Bedeli: sızdırmazlık da bizim işimiz olur; su deneyi geçmeden saat suya sokulmaz. Karar ekibin.
+- **Önerilen yol: montajı kendimiz, prototipin aletleriyle yaparız:** 7.810–10.651 TL. İşçilik ve yeni alet ödenmez, sınıra en az 4.349 TL pay kalır. Bedeli: sızdırmazlık da bizim işimiz olur; su deneyi geçmeden saat suya sokulmaz. Karar ekibin.
 - **Ücretli montajın payı ince:** bütün fiyatlar %5 artarsa en pahalı hesap 15.000 TL'yi aşar ([karar denetimi](../../docs/verification/KARAR_DENETIMI.md), 3a). Yazılı teklif almadan bu yol seçilmez.
-- **Teslim süresi:** Seeed Türkiye kart için 3–4 hafta yazıyor (27 Aralık'ta okundu). Saat bölge sergisine yetişecekse kart ocağın ilk günlerinde sipariş edilmeli.
-- **Kendimiz yaparsak ama bütün aletler yeni alınırsa:** 11.011–14.968 TL.
-- **Hem ücretli montaj hem bütün aletler:** 13.411–19.168 TL. İkisi birden gerekmez; saklamamak için yazıldı.
-- **Seeed Türkiye'nin en az sepeti:** mağaza 100 $ + KDV'nin (≈6.180 TL) altında sipariş almıyor, kart 2.342 TL. Kalan ≈3.840 TL ile başka ürün alınması gerekir. Bu para da sayılırsa toplam 14.659–20.320 TL olur ve **üst değer sınırı aşar**. İki saat yapılırsa ya da yedek kart alınırsa sepet kendiliğinden dolar.
-- **Belgeli ses zarı da alınırsa** (aşağıda): 12.211–18.928 TL.
-- **Sokakta telefonsuz internet için cep modemi de alınırsa** ([aşağıda](#telefonsuz-internetten)): 14.371–20.488 TL, aylık hat ücreti ayrı. Üst değer sınırı aşar.
-- **Sağ yan motoru da takılırsa** ([sola sol, sağa sağ titreşim](YON_TITRESIMI.md)): 10.811–16.288 TL. Üst değer sınırı aşar; montajı ekip prototipin aletleriyle yaparsa 8.051–11.368 TL.
+- **Teslim süresi:** Seeed Türkiye kart için 3–4 hafta yazıyor (1 Ocak'ta okundu). Saat bölge sergisine yetişecekse kart ocağın ilk günlerinde sipariş edilmeli.
+- **Kendimiz yaparsak ama bütün aletler yeni alınırsa:** 11.170–14.851 TL.
+- **Hem ücretli montaj hem bütün aletler:** 13.570–19.051 TL. İkisi birden gerekmez; saklamamak için yazıldı.
+- **Seeed Türkiye'nin en az sepeti:** mağaza 100 $ + KDV'nin (≈6.212 TL) altında sipariş almıyor, kart 2.348 TL. Kalan ≈3.864 TL ile başka ürün alınması gerekir. Bu para da sayılırsa toplam 14.847–20.233 TL olur ve **üst değer sınırı aşar**. İki saat yapılırsa ya da yedek kart alınırsa sepet kendiliğinden dolar.
+- **Belgeli ses zarı da alınırsa** (aşağıda): 12.370–18.811 TL.
+- **Sokakta telefonsuz internet için cep modemi de alınırsa** ([aşağıda](#telefonsuz-internetten)): 14.530–20.371 TL, aylık hat ücreti ayrı. Üst değer sınırı aşar.
+- **Sağ yan motoru da takılırsa** ([sola sol, sağa sağ titreşim](YON_TITRESIMI.md)): 10.970–16.170 TL. Üst değer sınırı aşar; montajı ekip prototipin aletleriyle yaparsa 8.210–11.250 TL.
 - **İstasyona yer nasıl açıldı:** 100 gramlık lehim makarası ve büyük pasta yerine küçük tüp ve küçük pasta (≈315 TL az).
-- **Okunan fiyat:** modüller, şarj konnektörü ve küçük parçaların çoğu. Hepsinin fiyatı ve stoğu 26 Aralık'ta ürün sayfalarından yeniden okundu; hepsi stoktaydı. Pil mağazasının kargo ücreti de sayfada yazıyor.
+- **Okunan fiyat:** modüller, şarj konnektörü ve küçük parçalar. Hepsinin fiyatı ve stoğu 1 Ocak'ta ürün sayfalarından yeniden okundu; hepsi stoktaydı ([alım listesi](SIPARIS.md)). Pil mağazasının kargo ücreti de sayfada yazıyor.
 - **Tahmin:** işçilik, baskı, kayış, öbür üç mağazanın kargosu, silikon, film, pencere, epoksi, ısı pedi, istasyonun dolgusu ve USB kablosu. Teklif alınmadı.
 - **Dahil değil:** okumayı yapan ev bilgisayarı, yazılım emeği, USB şarj adaptörü, su ve ısı deneylerinin malzemesi.
 
-En pahalı parça işlemci ve kamera kartıdır (Seeed XIAO ESP32-S3 Sense, 1.951 TL + KDV). Baktığımız Türkiye mağazaları içinde yalnız Seeed'in Türkiye mağazasında stokta görünüyordu; Robotistan, Motorobit, SAMM ve e-komponent'te tükenmişti. 26 Aralık'ta Robotistan ve Motorobit'te yine yoktu. 25 Aralık'ta üreticinin üç deposunda da tükenmiş görünüyordu.
+En pahalı parça işlemci ve kamera kartıdır (Seeed XIAO ESP32-S3 Sense, 1.957 TL + KDV). Baktığımız Türkiye mağazaları içinde yalnız Seeed'in Türkiye mağazasında stokta görünüyordu; Robotistan, Motorobit, SAMM ve e-komponent'te tükenmişti. 1 Ocak'ta Robotistan ve Motorobit'te yine yoktu. 25 Aralık'ta üreticinin üç deposunda da tükenmiş görünüyordu.
 
 ## Görmeden kullanım
 
@@ -247,14 +248,15 @@ Kaynak: [dizme.json](dizme.json); yazılım aynı bacakları kullanır ([`XiaoS3
 | OKU tuşu | D9 | 8 | Öbür ucu eksiye |
 | DUR tuşu | D10 | 9 | Öbür ucu eksiye |
 | İstasyon algısı | D0 | 1 | Şarj ucunun +5 V'u (ısı anahtarından ve diyottan önce) → 4,7 kΩ → D0 → 10 kΩ → eksi |
-| Okuma ışığı | D1 | 2 | Transistörle |
+| Okuma ışığı | D1 | 2 | 22 Ω → LED → eksi; transistör yok |
 | Pil ölçümü | D3 | 4 | 100 kΩ / 100 kΩ ortasından |
 | Hareket sensörü | D4, D5 | 5, 6 | SDA, SCL |
 | Ses | D6 | 43 | RC süzgecinden yükseltece |
-| Yükselteç anahtarı | D7 | 44 | MOSFET; 10 kΩ ile kapalı tutulur |
-| Titreşim motoru | D8 | 7 | Transistörle |
+| Yükselteç anahtarı | D7 | 44 | Transistör, yükseltecin eksisini keser; **4,7 kΩ** ile kapalı tutulur |
+| Titreşim motoru | D8 | 7 | Transistörle; motorun artısı pilden |
 | Boş | D2 | 3 | Bağlanmaz. İsteğe bağlı [sağ yan motoru](YON_TITRESIMI.md) buraya gelir: 1 kΩ, transistör, 10 kΩ ile kapalı tutulur |
 
+- **Değerler, besleme ve lehim planı:** [DEVRE.md](DEVRE.md). Kartın 3V3 ucu boş kalır.
 - **Neden değişti?** Kart, D9 ve D10'u SD kart için 4,7 kΩ ile 3,3 V'a bağlıyor ([üretici şeması](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf)). İstasyon algısı D9'dayken saat kendini hep istasyonda sanıyordu: düşme algılama kapalı kalır, saat hiç uyumazdı. Tuşlar zaten boşta 3,3 V'ta durur; bu iki bacak onlara uygundur.
 - **Isı anahtarı:** şarj ucunun +5 V'u, istasyon algısının ayrıldığı noktadan **sonra** ve diyottan **önce** ısı anahtarından geçer. Pil ısınınca şarj kesilir, saat istasyonda olduğunu bilmeye devam eder; şarjın kesildiğini ancak pil geriliminden, geç anlar ([ısı](#isı)). Ne zaman yeniden bağlayacağı kesin değil (geri kapanma payı 15 °C'ye kadar). **USB-C'den şarj bu anahtarı atlar:** kartın kendi girişidir. Kapak kapandıktan sonra USB'ye zaten ulaşılamaz.
 - **Karttaki J3 köprüsü kesilmez.** Kesilirse iki tuş birbirine bağlanır; birine basınca öbürü de basılmış sayılabilir. SD yuvası boş kalır.
@@ -264,7 +266,7 @@ Kaynak: [dizme.json](dizme.json); yazılım aynı bacakları kullanır ([`XiaoS3
 
 | Seçenek | Boy | Bedel | Not |
 |---|---|---|---|
-| İkisi de yok (bugünkü) | değişmez | 10.051, en çok 14.968 TL | Sınırın altında |
+| İkisi de yok (bugünkü) | değişmez | 10.210, en çok 14.851 TL | Sınırın altında |
 | Yalnız nabız, masada deneme | değişmez | küçük bir kart | Gelen kartta MAX30102 yerine MAX30100 çıkabilir; kimliği okunmalı. `REHBER_POC_WEAR_GATE 0` olmalı, yoksa düşme alarmı susabilir |
 | İkisi birden, hazır L86 alıcıyla | 59,4 × 44,0 × 17,2 mm | en çok 17.699 TL | **15.000 TL sınırını aşar.** Montajı kendimiz yaparsak 8.890–12.539 TL |
 
@@ -398,38 +400,38 @@ Denetim 16 bilinçli bozmayla sınandı, hepsini yakaladı. Aralarında bağıms
 
 ### Kablolar
 
-15 kablo ya da tel demeti kutu olarak dizmeye girdi ([dizme.json](dizme.json), `kablolar`); hiçbirinin boyu ve kalınlığı ölçülmedi. Denetim, karttan kullanılan 13 deliğin hepsinden bir tel çıktığına ve her kutuya içindeki tellerin yan yana sığdığına da bakar.
+16 kablo ya da tel demeti kutu olarak dizmeye girdi ([dizme.json](dizme.json), `kablolar`); hiçbirinin boyu ve kalınlığı ölçülmedi. Denetim, karttan kullanılan 12 deliğin hepsinden bir tel çıktığına ve her kutuya içindeki tellerin yan yana sığdığına da bakar.
 
 | Kablo | Yolu | Sınırı |
 |---|---|---|
 | Anten kablosu, 80 mm | Karttaki yuvadan, tuş kartlarının arkasından dolaşıp antene | Dönüş yarıçapı en az 5 mm (Seeed belgesi, Tablo 7-7, bükülmeye 5 mm yer öneriyor) |
 | Pil teli, 2 adet | Kartın altındaki BAT yüzeylerinden; arka kapaktaki 0,4 mm'lik kanaldan | İnce tel, kılıfıyla en çok Ø0,6 mm |
-| Kabuk–kapak demeti, 11 ince tel; dördü yukarıdan iner | İşlemci kartının yanından iki kart arasına | Aynı ince tel |
+| Kabuk–kapak demeti, 10 ince tel; dördü yukarıdan iner | İşlemci kartının yanından iki kart arasına | Aynı ince tel |
+| Sıfırlama teli (EN), Ø0,2 mm emaye | Kartın altındaki TP6 ucundan, köpüğün içinden pil tellerinin yanına | Altına kapton konur |
 | Demetin payı | Hoparlörün altında ilmek | Kapak bu payla açılıp yana yatırılır |
-| Duvar tarafındaki yedi tel: 5V, GND, 3V3, D10, D9, D8, D7 | Kartın deliklerinden yukarı, iki kartın arasından USB yuvasının ucuna, onunla kameranın arasından tuşlara doğru | Kart duvara 0,45 mm: tel kenardaki yüzeye değil **deliğe, üstten** lehimlenir |
+| Duvar tarafındaki altı tel: 5V, GND, D10, D9, D8, D7 | Kartın deliklerinden yukarı, iki kartın arasından USB yuvasının ucuna, onunla kameranın arasından tuşlara doğru | Kart duvara 0,45 mm: tel kenardaki yüzeye değil **deliğe, üstten** lehimlenir |
 | Aynı tellerin üç kolu | DUR tuşuna; OKU tuşu ile küçük karta; demetle arka kapağa | Anten kablosunun üstünden geçer |
 | Öbür kenarın dört teli: D3 (pil ölçümü), D4 ve D5 (hareket sensörü), D6 (ses) | Kartın üstünden, anten kablosunun **altından** demete; D6 ayrılır, OKU kartının altından küçük karta gider | Deliğe üstten lehimlenir; **önce bu teller, sonra anten fişi** |
-| D0 (istasyon algısı) ve D1 (okuma ışığı) | Delikten yukarı, USB yuvasının yanındaki köşeye | Dirençler ve transistör o köşede: 4,0 × 3,6 × 3,0 mm |
+| D0 (istasyon algısı) ve D1 (okuma ışığı) | Delikten yukarı, USB yuvasının yanındaki köşeye | Üç direnç o köşede: 4,0 × 3,6 × 3,0 mm |
 | Konnektörün iki teli | +5 V, köşedeki dirence uğrayıp ısı anahtarına; eksi, köşedeki eksiye | Anten kablosunun üstünden geçer |
 | LED'in iki bacağı | Konnektörün yanından aşağı, sonra yana | Makaronla yalıtılır; metal konnektöre 0,5 mm |
 
-**Bu paylar dardır, gelen parçada ölçülecek.** Anten kablosu işlemci kartına 0,15, hareket sensörüne ve tuş kartlarına 0,17, konnektöre 0,22, küçük karta 0,37 mm. Yedi tel, kartın iki katı arasında 0,25 mm payla geçiyor; ama kartların arasına bakan küçük parçalar ve lehimin yüksekliği üreticinin 3B dosyasında yok. Gelen kartta oradan geçmiyorsa yeni yol çizilmeden kapak kapatılmaz.
+**Bu paylar dardır, gelen parçada ölçülecek.** Anten kablosu işlemci kartına 0,15, hareket sensörüne ve tuş kartlarına 0,17, konnektöre 0,22, küçük karta 0,37 mm. Altı tel, kartın iki katı arasında 0,25 mm payla geçiyor; ama kartların arasına bakan küçük parçalar ve lehimin yüksekliği üreticinin 3B dosyasında yok. Gelen kartta oradan geçmiyorsa yeni yol çizilmeden kapak kapatılmaz.
 
-**Öbür kenar çizimde sığıyor, ama payı dar.** Kart ile anten kablosu arasında 1,62 mm var; iki kat tel (1,2) ve anten kablosuna bırakılan 0,15 çıkınca lehime 0,27 mm kalıyor. Lehim daha yüksekse dört tel sığmaz. Teller anten kablosuna 0,17, pil çıtasına 0,15, ses teli küçük karta 0,05 mm uzakta. Köşeye konacak parçalar **seçilmedi**: orada yalnız yüzeye takılan küçük direnç ve transistör düşünüldü, ayaklı transistör (TO-92) sığmaz.
+**Öbür kenar çizimde sığıyor, ama payı dar.** Kart ile anten kablosu arasında 1,62 mm var; iki kat tel (1,2) ve anten kablosuna bırakılan 0,15 çıkınca lehime 0,27 mm kalıyor. Lehim daha yüksekse dört tel sığmaz. Teller anten kablosuna 0,17, pil çıtasına 0,15, ses teli küçük karta 0,05 mm uzakta. Köşede yalnız üç küçük direnç var ([DEVRE.md](DEVRE.md)); transistör gerekmedi.
 
 **Çizilmeyenler:**
 
 - Kart dışarıdayken bağlanan tellerin montaj payı. Nereye katlanacağı ilk montajda belli olur.
-- Sıfırlama anahtarının iki telinin demetten karta giden ucu; karttaki lehim yeri de seçilmedi.
 - Küçük karttan motora ve yükseltece, yükselteçten hoparlöre giden teller.
 
-Yollar ince tele (30 AWG) göre çizildi; bedel listesinde bunun için 2 m ince tel var (fiyatı tahmin). Hazır "jumper" kablosu yalnız masada deneme içindir, gövdeye sığmayabilir. Pil soketi de sığmıyor: pil lehimlenir, **önce kutuplar ölçülür.**
+Yollar ince tele (30 AWG) göre çizildi; bedel listesinde bunun için 5 m ince tel var (fiyatı tahmin). Okunan mağazalarda Ø0,6 mm'den ince olanı yok, yerelden aranacak. Hazır "jumper" kablosu yalnız masada deneme içindir, gövdeye sığmayabilir. Pil soketi de sığmıyor: pil lehimlenir, **önce kutuplar ölçülür.**
 
 ### Montaj sırası
 
 1. Tuş zarları kalıpta dökülür, arkası sıyrılır, kuruyunca kapağın içine yapıştırılır. İşaretler dışa bakar.
 2. Üst kabuğa sırayla: pencere ve filmler, LED (bacakları makaronlu), **konnektör**, tuş kartları, **anten**. Konnektör tuşlardan önce girer: 2,1 mm geride indirilir, sonra ileri itilir. Tuş kartları, ucu zara değene kadar itilip dört duvara epoksiyle yapıştırılır. OKU kartının üstünden geçen beş tel, kart yapışmadan önce yatırılır. Anten yan duvara ve tavana yapıştırılır, üstüne bastırılmaz; kablosu arka ağızdan dışarı sarkar. **Anten sona bırakılamaz:** tavana kıvrılan 7,2 mm'si yükselteç, motor ve küçük kartın üstünde kalır.
-3. Hoparlör, yükselteç, motor ve küçük kart yerleşir. **Kamera kablosu, anten kablosu ve karttan çıkan 13 tel dışarıda bağlanır; kamera ile işlemci kartı birlikte iner.** Sıra: önce D3–D6 lehimlenir, sonra anten fişi takılır; fiş üstlerini kapatır. 80 mm'lik kabloyla kart, anten yapışıkken arka ağızdan en çok 64 mm dışarıda durabilir (hesap). Kart inince kablolar çizilen yola yatırılır.
+3. Hoparlör, yükselteç, motor ve küçük kart yerleşir. **Kamera kablosu, anten kablosu ve karttan çıkan teller (12 delik, iki pil teli, EN) dışarıda bağlanır; kamera ile işlemci kartı birlikte iner.** Sıra: önce D3–D6 lehimlenir, sonra anten fişi takılır; fiş üstlerini kapatır. 80 mm'lik kabloyla kart, anten yapışıkken arka ağızdan en çok 64 mm dışarıda durabilir (hesap). Kart inince kablolar çizilen yola yatırılır.
 4. Arka kapağa pil, ısı anahtarı, hareket sensörü ve sıfırlama anahtarı yerleşir. Pil telleri kanala yatırılır. İşlemci kartının altına köpük, üstüne ince bir yastık konur (ısıyı taşımaz, kartı tutar).
 5. [Seçilen kamera kapağı](#hangi-kapak-takılır) arkadan sırta geçirilir, durdurucu yapıştırılır.
 6. Kutup, şarj, sensör yönü ve [ısı](#isı) ölçülür. Hepsi geçerse arka kapak silikonla kapatılır.
@@ -490,7 +492,7 @@ Kartı ters çevirmek olmuyor: kamera kablosu yetmiyor (≈9 mm boş, ≈17 mm g
 - **Isı anahtarı:** normalde kapalı KSD9700, **40 °C'lik** seçildi. Pilin karta yakın kenarına yapışır ve şarjı keser. 45 °C'lik olan payıyla 50 °C'ye kadar açmayabilir; Li-Po hücrelerin çoğu 45 °C'nin üstünde şarja izin vermez. Yalnız istasyondan şarjı keser; görüntü aktarırken oluşan ısıya karşı korumaz.
 - **Anahtarın payı bilinmiyor:** satıcının sayfası yazmıyor; başka bir satıcı ±5 °C, [Rui Chi belgesi](https://static.chipdip.ru/lib/634/DOC009634768.pdf) ±3 ya da ±5 °C diyor. Yani 35 ile 45 °C arasında açabilir. **Gelen parçanın açma sıcaklığı ölçülür; 37–43 °C dışında açan kullanılmaz.** Geri kapanması 15 °C'ye kadar soğuma isteyebilir.
 - **Bedeli:** sıcak odada (yukarıdaki pil sıcaklığı) anahtar normal şarjı da kesebilir. İstasyon algısı bunu göstermez; saat pil geriliminden anlamaya çalışır ([`ChargeWatch.h`](../../firmware/poc/ChargeWatch.h)). Pil 4,0 V'un altındaysa ve gerilim yükselmiyorsa en geç ≈65 dakikada "Saat şarj olmuyor. Isınmış olabilir…" der; gece ve sessiz kipte bunu istasyondan alınınca bildirir. 4,0 V'un üstünde bir şey söylemez. Bilgisayarda benzetimle denendi, **kartta denenmedi**.
-- **Hücrenin belgesi hâlâ yok,** bu yüzden sınırın 45 °C olduğu da varsayımdır. Belgeli tek aday [Jauch LP503030JU](https://jauch.com/downloadfile/6656dfa0259dd598ff0561692b13c1f98/lp503030ju.pdf): 15–45 °C'de şarjımız uyuyor, 15 °C'nin altında uymuyor. Kargosuz bile en pahalı hesabı 15.255 TL'ye çıkarır, yuvası 0,1 mm yükselmelidir; Türkiye'ye gönderilip gönderilmediği doğrulanamadı.
+- **Hücrenin belgesi hâlâ yok,** bu yüzden sınırın 45 °C olduğu da varsayımdır. Belgeli tek aday [Jauch LP503030JU](https://jauch.com/downloadfile/6656dfa0259dd598ff0561692b13c1f98/lp503030ju.pdf): 15–45 °C'de şarjımız uyuyor, 15 °C'nin altında uymuyor. Kargosuz bile en pahalı hesabı 15.138 TL'ye çıkarır, yuvası 0,1 mm yükselmelidir; Türkiye'ye gönderilip gönderilmediği doğrulanamadı.
 - **Deney (yapılmadı):** kapak yapışmadan önce canlı bakış 10 dakika, sonra **istasyondan** tam şarj; USB'den şarj anahtarı atlar. **Bilek yüzünde ve pilde hedef en çok 40 °C** (kendi sınırımız). Geçmezse saat kapatılmaz.
 - **Deneyde nereye bakılır?** İlk deneme insanda yapılmaz; hesap 43 °C'nin üstünü gösteriyor.
   1. **Bilek yüzünde işlemcinin tam altı:** parmak tarafındaki kenardan ≈16, başparmak tarafındaki kenardan ≈11 mm içeride (çizimde işlemcinin metal kapağının ortası). En sıcak yer burasıdır; pilin altına bakmak yanıltır.
@@ -503,8 +505,8 @@ Kartı ters çevirmek olmuyor: kamera kablosu yetmiyor (≈9 mm boş, ≈17 mm g
 1. **Anten:** kitteki anten 37,4 × 17,5 mm. Yan duvara konunca en yakın metale 0,8 mm kalıyor; hedefimiz 3 mm idi. Wi-Fi menzili gövdede denenmeli.
 2. **Kamera değişiyor:** üretici kiti OV3660'tan OV5640'a geçiriyor, hangisinin geleceği belli değil. OV5640 başının ve kablosunun ölçüsü gelen parçada doğrulanmalı.
 3. **Yazılım bu karta uyarlandı, kartta denenmedi (24 Aralık).** `bash scripts/firmware/build_poc.sh modullu` derler: 1,63 MB, uygulama yuvasının %48'i. Tuşlar, pil ölçümü, kamera, kartın mikrofonu, titreşim, okuma ışığı, yükselteç anahtarı ve istasyon algısı bağlıdır ([`XiaoS3Board.h`](../../firmware/poc/XiaoS3Board.h)). İstasyona konunca "Şarj başladı.", temas kötüyse "Şarj teması zayıf…", alınınca "Şarjdan çıktı." der; istasyondayken düşme algılama kapanır, alarm çalar. Uyku düzeni ve iki yuvalı bölüm 24 Aralık'ta eklendi. Hareket sensörünün yönü [çizildi](#hareket-sensörünün-yönü), kartta denenmedi. Kalan: kameranın görüş açısı yazılımda hâlâ eski kameranındır (54° × 41°); gelen kamerada ölçülüp girilecek.
-4. **Ses:** MAX98357, sayfasını bulduğumuz iki mağazada (Robo90, Komponentci) tükenmişti; yerine PAM8403 var. Bu kartla denenmedi. Boşta pil çekmemesi için beslemesi MOSFET ile kesilecek; yazılım bunu yapıyor (ses gelmeden 80 ms önce açar, 600 ms sonra kapatır; süreler ölçülmedi). MOSFET'in kapısı açılışta kapalı tutulmalı: kart açılırken ses bacağından tanı yazısı çıkar.
-5. **Kasa çizildi, basılmadı.** Ölçüler parça gelince doğrulanacak. Sırayla: kumpas listesi, PETG deneme baskısı, sonra reçine. Mikrofonun modüldeki yeri belgede yazmıyor: deliğin yeri tahmindir. Karttan çıkan 13 telin hepsinin yolu çizildi; tel seçimi, gerçek boylar, montaj payı ve köşedeki küçük parçaların seçimi açık ([çizilmeyen teller](#kablolar)).
+4. **Ses:** yükselteç PAM8403'tür; bu kartla denenmedi. Boşta pil çekmemesi için eksisini bir transistör keser ([devre](DEVRE.md)); yazılım bunu yapıyor (ses gelmeden 80 ms önce açar, 600 ms sonra kapatır; süreler ölçülmedi). Açılışta 4,7 kΩ onu kapalı tutar (hesap): kart açılırken ses bacağından tanı yazısı çıkar. Transistörün sesi ne kadar bozduğu dinlenip ölçülecek.
+5. **Kasa çizildi, basılmadı.** Ölçüler parça gelince doğrulanacak. Sırayla: kumpas listesi, PETG deneme baskısı, sonra reçine. Mikrofonun modüldeki yeri belgede yazmıyor: deliğin yeri tahmindir. Karttan çıkan tellerin hepsinin yolu çizildi, küçük parçalar seçildi ([DEVRE.md](DEVRE.md)); gerçek boylar ve montaj payı açık ([çizilmeyen teller](#kablolar)).
 6. **Pil güvenliği:** modülün pil girişinde ters bağlama koruması yok; kutuplar bağlamadan önce ölçülmeli.
 7. **Ses filmi:** sesi ne kadar kıstığı ölçülmedi.
 8. **Kablosuz güncelleme yazıldı, kartta denenmedi (24 Aralık)** ([sözleşme §4.19](../../docs/architecture/TELEFONSUZ_AJAN.md)). Kapak kapanmadan önce, sırayla: `firmware_release.py anahtar` (bir kez; yedeği alınır), `firmware_release.py kablo --yapi 1` ve USB ile yazma, `firmware_release.py paket --yapi 2` ve istasyonda "Saati güncelle". Bozuk yazılımda eskisine döndüğü de denenmeli. Anahtarsız yazılımla kapatılan saat bir daha güncellenemez.
@@ -519,7 +521,7 @@ Kartı ters çevirmek olmuyor: kamera kablosu yetmiyor (≈9 mm boş, ≈17 mm g
 
 14. **Pilin belgesi:** ısı anahtarı seçildi (40 °C), hücrenin belgesi hâlâ yok. Ekip satıcıdan ister ya da belgeli hücre seçer ([ısı](#isı)). O zamana kadar şarj yalnız gündüz, gözetim altında ve sıcak olmayan odada yapılır.
 
-15. **Bedel:** en pahalı hesapta sınıra yalnız 32 TL kalıyor; kur ya da bir teklif bunu aşırabilir. İşlemci kartının 100 $'lık sepet şartı ayrıca çözülmeli (iki saat, yedek kart ya da stok gelirse başka mağaza). Önerilen yol, montajı ekibin eldeki aletlerle yapması: en çok 10.768 TL. Kartın teslimi 3–4 hafta.
+15. **Bedel:** en pahalı hesapta sınıra yalnız 149 TL kalıyor; kur ya da bir teklif bunu aşırabilir. İşlemci kartının 100 $'lık sepet şartı ayrıca çözülmeli (iki saat, yedek kart ya da stok gelirse başka mağaza). Önerilen yol, montajı ekibin eldeki aletlerle yapması: en çok 10.651 TL. Kartın teslimi 3–4 hafta.
 
 [Rev A numune listesi](../v12-hissedilmez/SIPARIS_LISTESI.md) bu saat için gerekmez.
 

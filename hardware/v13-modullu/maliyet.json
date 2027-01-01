@@ -1,63 +1,66 @@
 {
- "durum": "Tek saatin tahmini bedeli. Hiçbir parça alınmadı; sipariş verilmedi. 26 Aralık'ta bütün mağaza fiyatları ve stokları yeniden okundu; ısı anahtarı, ısı pedi, kamera kapağı ve tuş kalıbı eklendi, tükenen pil değiştirildi.",
- "tarih": "2026-12-26",
+ "durum": "Tek saatin tahmini bedeli. Hiçbir parça alınmadı; sipariş verilmedi. 1 Ocak 2027'de bütün mağaza sayfaları yeniden okundu, hepsi stoktaydı. O gün küçük parçalar tek satırdan çıkarılıp devreye göre (devre.json) tek tek yazıldı, yedekleri eklendi.",
+ "tarih": "2027-01-01",
  "kdv": 0.2,
  "beklenmedik_gider": 0.2,
  "varsayilan_yuksek_carpan": 1.25,
- "aciklama": "dayanak: magaza = ürün sayfasındaki fiyat ve stok kaydı bugün okundu; tahmin = fiyatı okunmadı. fiyat_yuksek yoksa varsayılan çarpan kullanılır. Yedek parça ayrı satırdır.",
+ "aciklama": "dayanak: magaza = ürün sayfasındaki fiyat ve stok kaydı bugün okundu; tahmin = fiyatı okunmadı. fiyat_yuksek yoksa varsayılan çarpan kullanılır. Yedek parça ayrı satırdır. sira: 1 = ilk sipariş (stokta, ölçüye bağlı değil), 2 = yerelden ya da başka mağazadan, 3 = parçalar gelip kumpasla ölçülünce. kodlar: bir birimde devre.json'daki hangi parçadan kaç tane var.",
  "kalemler": [
   {
    "grup": "elektronik",
    "ad": "Seeed XIAO ESP32-S3 Sense (işlemci, kamera, mikrofon, şarj, anten)",
-   "satici": "seeedstudio.com.tr",
+   "satici": "seeedturkiye.com",
    "adet": 1,
-   "fiyat": 1951.48,
+   "fiyat": 1956.9,
    "kdv_dahil": false,
    "fiyat_yuksek": 2152.5,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.seeedstudio.com.tr/XIAO-ESP32S3-Sense-p-5639.html",
-   "not": "Yüksek değer Motorobit fiyatıdır (orada bugün stokta yok)."
+   "okundu": "2027-01-01",
+   "adres": "https://www.seeedturkiye.com/XIAO-ESP32S3-Sense-p-5639.html",
+   "not": "Ürün kodu 113991115. Mağazanın eski adresi (seeedstudio.com.tr) buraya yönleniyor. Teslim 3-4 hafta, en az sepet 100 $ + KDV. 'Önceden lehimlenmiş' olanı ALINMAZ: pinleri gövdeye sığmaz. Yüksek değer Motorobit fiyatıdır; 1 Ocak'ta Motorobit'te ve Robotistan'da (1.416 TL, KDV dahil) tükenmişti.",
+   "sira": 1
   },
   {
    "grup": "elektronik",
    "ad": "Sertec 503030 450 mAh LiPo, koruma devreli",
    "satici": "Pilpaketi",
    "adet": 1,
-   "fiyat": 125.45,
+   "fiyat": 125.8,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.pilpaketi.com/sertec-503030",
-   "not": "30 × 30 × 5 mm (satıcı sayfası). Önce seçilen Power-Xtra PX503030 26 Aralık'ta tükenmişti (Robolink, Pil Yurdu, Elektrodepo, Trudyo); Pilmak'ta var ama 710,62 TL + KDV. Hücre belgesi satıcıda yayımlı değil: en yüksek şarj akımı ve sıcaklığı almadan önce sorulmalı."
+   "not": "30 × 30 × 5 mm (satıcı sayfası). Önce seçilen Power-Xtra PX503030 26 Aralık'ta tükenmişti (Robolink, Pil Yurdu, Elektrodepo, Trudyo); Pilmak'ta var ama 710,62 TL + KDV. Hücre belgesi satıcıda yayımlı değil: en yüksek şarj akımı ve sıcaklığı almadan önce sorulmalı.",
+   "sira": 1
   },
   {
    "grup": "elektronik",
    "ad": "MPU6050 GY-521 (düşme algılama)",
    "satici": "Robotistan",
    "adet": 1,
-   "fiyat": 212.22,
+   "fiyat": 212.81,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.robotistan.com/mpu6050-6-eksen-ivme-ve-gyro-sensoru-6-dof-3-axis-accelerometer-and-gyros"
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/mpu6050-6-eksen-ivme-ve-gyro-sensoru-6-dof-3-axis-accelerometer-and-gyros",
+   "sira": 1
   },
   {
    "grup": "elektronik",
-   "ad": "PAM8403 mini yükselteç",
+   "ad": "PAM8403 mini yükselteç (biri yedek)",
    "satici": "Robotistan",
-   "adet": 1,
-   "fiyat": 24.49,
-   "fiyat_yuksek": 185.4,
+   "adet": 2,
+   "fiyat": 24.55,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.robotistan.com/23w-mini-amfi-devresi-pam8403",
-   "not": "Yüksek değer: yerine MAX98357 alınırsa (154,50 TL + KDV; 23 Aralık'ta stokta yoktu)."
+   "not": "MAX98357 yedek olamaz: üç bacak ister, bu saatte boşta tek bacak (D2) var. 1 Ocak 2027'ye kadar en pahalı hesap onun fiyatını sayıyordu; yerine ikinci bir PAM8403 yazıldı.",
+   "sira": 1
   },
   {
    "grup": "elektronik",
@@ -68,93 +71,338 @@
    "kdv_dahil": false,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.motorobit.com/hoparlor-2415-8ohm-1w"
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/hoparlor-2415-8ohm-1w",
+   "sira": 1
   },
   {
    "grup": "elektronik",
    "ad": "Şaftsız titreşim motoru 10 × 3 mm",
    "satici": "Robotistan",
    "adet": 1,
-   "fiyat": 30.77,
+   "fiyat": 30.85,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.robotistan.com/saftsiz-titresim-motoru-10x3mm-50mm-kablo-boyu"
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/saftsiz-titresim-motoru-10x3mm-50mm-kablo-boyu",
+   "sira": 1
   },
   {
    "grup": "elektronik",
    "ad": "Isı anahtarı, pile yapışık (KSD9700, 40 °C, normalde kapalı; şarj hattını keser)",
    "satici": "Motorobit",
-   "adet": 1,
-   "fiyat": 28.35,
-   "kdv_dahil": true,
+   "adet": 3,
+   "fiyat": 23.63,
+   "kdv_dahil": false,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.motorobit.com/ksd9700-250v-5a-nc-40-c-metal-thermostat",
-   "not": "40 °C seçildi: 45 °C'lik olan payıyla 48–50 °C'ye kadar açmayabilir, Li-Po hücrelerin çoğu 45 °C üstünde şarja izin vermez. Satıcı sayfası payı yazmıyor (başka satıcı ±5, Rui Chi belgesi ±3 ya da ±5). Gelen parçanın açma sıcaklığı ölçülür; 37–43 °C dışında açan kullanılmaz."
+   "not": "40 °C seçildi: 45 °C'lik olan payıyla 48–50 °C'ye kadar açmayabilir, Li-Po hücrelerin çoğu 45 °C üstünde şarja izin vermez. Satıcı sayfası payı yazmıyor (başka satıcı ±5, Rui Chi belgesi ±3 ya da ±5). Gelen parçanın açma sıcaklığı ölçülür; 37–43 °C dışında açan kullanılmaz. Üç tane alınır: 35-45 °C arasında eşit olasılıkla açtığı varsayılırsa tek parçanın geçme şansı %60, üçünden en az birinin %94.",
+   "sira": 1
   },
   {
    "grup": "kucuk",
    "ad": "Delikli pertinaks 5 × 10 cm",
    "satici": "Robotistan",
    "adet": 1,
-   "fiyat": 19.97,
+   "fiyat": 20.02,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.robotistan.com/5x10-cm-delikli-pertinaks-tek-yuzlu"
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/5x10-cm-delikli-pertinaks-tek-yuzlu",
+   "sira": 1
   },
   {
    "grup": "kucuk",
    "ad": "Bağlantı kablosu, 40'lı",
    "satici": "Robotistan",
    "adet": 1,
-   "fiyat": 50.86,
+   "fiyat": 51.0,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.robotistan.com/40-pin-ayrilabilen-disi-disi-f-f-jumper-kablo-200-mm",
-   "not": "Yalnız masada deneme içindir; kalınlığı okunmadı, gövde içindeki yollara sığmayabilir."
+   "not": "Yalnız masada deneme içindir; kalınlığı okunmadı, gövde içindeki yollara sığmayabilir.",
+   "sira": 1
   },
   {
    "grup": "kucuk",
-   "ad": "İnce yalıtımlı tel, 30 AWG, 2 m (gövde içi bağlantılar)",
+   "ad": "İnce tel: 30 AWG Kynar ya da Ø0,25-0,30 mm lehimlenebilir emaye tel, 5 m; Ø0,2 mm emaye, 0,5 m",
    "satici": "yerel",
    "adet": 1,
-   "fiyat": 23.9,
-   "fiyat_yuksek": 31.2,
+   "fiyat": 60.0,
+   "fiyat_yuksek": 100.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "Motorobit'te 100 metresi 1.071 TL (okundu 2026-12-26, stokta yok): metresi ≈11 TL. Pil soketi gövdeye sığmadığı için JST konnektör listeden çıktı; pil doğrudan lehimlenir, kutuplar önce ölçülür."
+   "not": "Kılıfıyla en çok Ø0,6 mm olmalı. Okunan iki mağazada uygun olanı yok: Motorobit'in 30 AWG silikon kablosu 100 metreliktir (892,50 TL + KDV) ve 1 Ocak'ta tükenmişti. Yerel bobinajcıdan ya da başka mağazadan alınır. Pil soketi gövdeye sığmadığı için pil doğrudan lehimlenir, kutuplar önce ölçülür.",
+   "sira": 2
   },
   {
    "grup": "kucuk",
-   "ad": "Tuş, LED, transistör, MOSFET, diyot, direnç, kondansatör, makaron, küçük mıknatıs",
+   "ad": "BC817-40 transistör, SOT-23 (motor ve yükselteç; biri yedek)",
    "satici": "Robotistan",
-   "adet": 1,
-   "fiyat": 100.0,
-   "fiyat_yuksek": 250.0,
-   "kdv_dahil": true,
-   "dayanak": "tahmin",
-   "not": "Işığın transistörü yüzeye takılan tür (SOT-23) alınır: köşede 4,0 × 3,6 × 3,0 mm yer var, ayaklı TO-92 sığmaz. D0'ın iki direnci de 0603 ya da 0805."
-  },
-  {
-   "grup": "kucuk",
-   "ad": "Küçük lehim tüpü, lehim pastası, kapton bant",
-   "satici": "Robotistan",
-   "adet": 1,
-   "fiyat": 163.25,
+   "adet": 3,
+   "fiyat": 1.89,
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/bc81740-npn-genel-amacli-smd-transistor",
+   "kodlar": {
+    "BC817-40": 1
+   },
+   "not": "AO3400A iki mağazada da yok; yükselteç anahtarı da bununla çizildi.",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "1N4148WS diyot, SOD-323 (biri yedek)",
+   "satici": "Motorobit",
+   "adet": 2,
+   "fiyat": 1.05,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/1n4148ws-7-f-75v-150ma-smd-sod-323-diyot",
+   "kodlar": {
+    "1N4148WS": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "B5819W Schottky diyot, SOD-123 (biri yedek)",
+   "satici": "Motorobit",
+   "adet": 2,
+   "fiyat": 1.05,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/b5819w-1a-40v-smd-schottky-diyot",
+   "kodlar": {
+    "B5819W": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Direnç 1 kΩ, 0805",
+   "satici": "Robotistan",
+   "adet": 10,
+   "fiyat": 0.13,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/smd-805-1k-25-adet",
+   "kodlar": {
+    "1k": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Direnç 10 kΩ, 0805",
+   "satici": "Robotistan",
+   "adet": 10,
+   "fiyat": 0.13,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/smd-805-12k-direnc-25-adet",
+   "kodlar": {
+    "10k": 1
+   },
+   "not": "Adresinde 12k yazıyor, ürünün adı ve kodu (16646) 10K'dır; gelen parça ölçülür.",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Direnç 100 kΩ, 0805",
+   "satici": "Robotistan",
+   "adet": 10,
+   "fiyat": 0.11,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/smd-805-100k-25-adet",
+   "kodlar": {
+    "100k": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Direnç 22 Ω, 0805",
+   "satici": "Robotistan",
+   "adet": 10,
+   "fiyat": 0.11,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/smd-805-22r-25-adet",
+   "kodlar": {
+    "22R": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Direnç 4,7 kΩ, 1206",
+   "satici": "Robotistan",
+   "adet": 10,
+   "fiyat": 0.45,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/smd-1206-4k7-25-adet",
+   "kodlar": {
+    "4k7": 1
+   },
+   "not": "0805 olanı tükenmiş. 1206 da iki komşu deliğe oturur.",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Kondansatör 10 nF, 0805",
+   "satici": "Robotistan",
+   "adet": 5,
+   "fiyat": 1.19,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/10-nf-50-v-smd-0805-kondansator-cl21b103kbannnc",
+   "kodlar": {
+    "10nF": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Kondansatör 100 nF, 1206",
+   "satici": "Robotistan",
+   "adet": 3,
+   "fiyat": 1.76,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/100-nf-50-v-smd-1206-kondansator-cl31b104kbcnnnc",
+   "kodlar": {
+    "100nF": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "3 mm beyaz LED, 10'lu paket",
+   "satici": "Motorobit",
+   "adet": 1,
+   "fiyat": 7.35,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/3mm-beyaz-led-paketi-10-adet",
+   "kodlar": {
+    "3 mm beyaz LED": 10
+   },
+   "not": "Onundan 4 mA'de en az gerilim düşüreni seçilir (en çok 3,07 V).",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Tuş 6 × 6 × 4,3 mm, TC-0102 (ikisi yedek)",
+   "satici": "Motorobit",
+   "adet": 4,
+   "fiyat": 1.58,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/tc-0102-6x6x43mm-4-pinli-push-buton-tact-switch",
+   "kodlar": {
+    "6x6x4,3 tuş": 1
+   },
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Makaron Ø2 mm, 1 m",
+   "satici": "Motorobit",
+   "adet": 1,
+   "fiyat": 5.25,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/isi-ile-daralan-makaron-2mm-1-metre",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Mıknatıs Ø10 × 10 mm (istasyonun sıfırlama çukuru)",
+   "satici": "Motorobit",
+   "adet": 1,
+   "fiyat": 28.88,
+   "kdv_dahil": false,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/10x10mm-neodyum-guclu-miknatis-neodim-magnet",
+   "not": "Ø10'un 1, 2, 3 ve 5 mm'lik boyları 1 Ocak'ta tükenmişti. İstasyonun içine, duvarın arkasına yapışır.",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Lehim teli, küçük tüp",
+   "satici": "Robotistan",
+   "adet": 1,
+   "fiyat": 48.48,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
    "adres": "https://www.robotistan.com/pinax-tup-lehim",
-   "not": "48,35 + 42,07 + 72,83 TL; üç sayfa da stokta. Tek saat için 100 gramlık makara gerekmez. Tüpün gramı sayfada yazmıyor."
+   "sira": 1,
+   "not": "Tek saat için 100 gramlık makara gerekmez. Tüpün gramı sayfada yazmıyor."
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Lehim pastası",
+   "satici": "Robotistan",
+   "adet": 1,
+   "fiyat": 42.18,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/pinax-lehim-pastasi",
+   "sira": 1
+  },
+  {
+   "grup": "kucuk",
+   "ad": "Kapton bant, 6 mm × 33 m",
+   "satici": "Robotistan",
+   "adet": 1,
+   "fiyat": 73.03,
+   "kdv_dahil": true,
+   "dayanak": "magaza",
+   "stok": "var",
+   "okundu": "2027-01-01",
+   "adres": "https://www.robotistan.com/kapton-bant-6-33mm",
+   "sira": 1
   },
   {
    "grup": "kucuk",
@@ -164,19 +412,22 @@
    "fiyat": 50.0,
    "fiyat_yuksek": 100.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "su",
    "ad": "14 mm reed anahtar (dıştan mıknatısla sıfırlama)",
    "satici": "Motorobit",
-   "adet": 1,
+   "adet": 2,
    "fiyat": 15.75,
    "kdv_dahil": false,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
-   "adres": "https://www.motorobit.com/14mm-tek-kontakt-reed-role-reed-contact"
+   "okundu": "2027-01-01",
+   "adres": "https://www.motorobit.com/14mm-tek-kontakt-reed-role-reed-contact",
+   "not": "Biri yedek: gövdesi camdır, bacağı bükülürken kırılabilir.",
+   "sira": 1
   },
   {
    "grup": "su",
@@ -187,9 +438,10 @@
    "kdv_dahil": false,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.motorobit.com/lk-3pin-1700404-3-pin-254mm-pogo-pin-manyetik-konnektor-takimi",
-   "not": "Önce seçilen Ø13,5 mm konnektörün fotoğrafında yuvarlak olduğu görüldü (kenarı Ø16); bu kalınlıktaki saate sığmaz."
+   "not": "Önce seçilen Ø13,5 mm konnektörün fotoğrafında yuvarlak olduğu görüldü (kenarı Ø16); bu kalınlıktaki saate sığmaz.",
+   "sira": 1
   },
   {
    "grup": "su",
@@ -199,7 +451,8 @@
    "fiyat": 80.0,
    "fiyat_yuksek": 150.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "su",
@@ -210,7 +463,8 @@
    "fiyat_yuksek": 350.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "Paketinde 'nötr' yazmalı; sirke kokulu olan kartı paslandırır."
+   "not": "Paketinde 'nötr' yazmalı; sirke kokulu olan kartı paslandırır.",
+   "sira": 2
   },
   {
    "grup": "su",
@@ -220,7 +474,8 @@
    "fiyat": 150.0,
    "fiyat_yuksek": 300.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "su",
@@ -230,7 +485,8 @@
    "fiyat": 60.0,
    "fiyat_yuksek": 150.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "su",
@@ -240,7 +496,8 @@
    "fiyat": 50.0,
    "fiyat_yuksek": 150.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "govde",
@@ -251,7 +508,8 @@
    "fiyat_yuksek": 150.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "OMÜ tarifesi 6 TL/g; dilimleyicide kabuk ve arka kapak destekle 15,5 g."
+   "not": "OMÜ tarifesi 6 TL/g; dilimleyicide kabuk ve arka kapak destekle 15,5 g.",
+   "sira": 3
   },
   {
    "grup": "govde",
@@ -262,7 +520,8 @@
    "fiyat_yuksek": 40.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "Dilimleyicide takımı 3,9 g; OMÜ tarifesi 6 TL/g. İkinci takım yedektir."
+   "not": "Dilimleyicide takımı 3,9 g; OMÜ tarifesi 6 TL/g. İkinci takım yedektir.",
+   "sira": 3
   },
   {
    "grup": "govde",
@@ -273,7 +532,8 @@
    "fiyat_yuksek": 850.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "KTÜ tarifesi 43 TL/ml. Çizimde kabuk ve arka kapak 12,0 ml, %25 destek payıyla 15 ml. Teklif alınmadı. Reçine şartı: eğilme modülü en az 2,0 GPa, dayanımı en az 74 MPa, ISO 10993-5 ve -10 geçmiş (örneğin Formlabs BioMed Clear). Baskıcıya reçinenin adı sorulur; ELEGOO Standard gibi 0,7 GPa'lık olmaz. Tarifede (hplab.ktu.edu.tr) marka yazmıyor, 'Biomed Resin' de 43 TL/ml: uyup uymadığı bilinmiyor."
+   "not": "KTÜ tarifesi 43 TL/ml. Çizimde kabuk ve arka kapak 12,0 ml, %25 destek payıyla 15 ml. Teklif alınmadı. Reçine şartı: eğilme modülü en az 2,0 GPa, dayanımı en az 74 MPa, ISO 10993-5 ve -10 geçmiş (örneğin Formlabs BioMed Clear). Baskıcıya reçinenin adı sorulur; ELEGOO Standard gibi 0,7 GPa'lık olmaz. Tarifede (hplab.ktu.edu.tr) marka yazmıyor, 'Biomed Resin' de 43 TL/ml: uyup uymadığı bilinmiyor.",
+   "sira": 3
   },
   {
    "grup": "govde",
@@ -283,7 +543,8 @@
    "fiyat": 150.0,
    "fiyat_yuksek": 300.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 3
   },
   {
    "grup": "istasyon",
@@ -294,7 +555,8 @@
    "fiyat_yuksek": 250.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "Çizimde 23 g; OMÜ tarifesi 6 TL/g."
+   "not": "Çizimde 23 g; OMÜ tarifesi 6 TL/g.",
+   "sira": 3
   },
   {
    "grup": "istasyon",
@@ -304,7 +566,8 @@
    "fiyat": 70.0,
    "fiyat_yuksek": 150.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 2
   },
   {
    "grup": "iscilik",
@@ -315,17 +578,19 @@
    "fiyat_yuksek": 3500.0,
    "kdv_dahil": true,
    "dayanak": "tahmin",
-   "not": "Teklif alınmadı. Ekip kendisi yaparsa 0."
+   "not": "Teklif alınmadı. Ekip kendisi yaparsa 0.",
+   "sira": 3
   },
   {
    "grup": "kargo",
    "ad": "Kargo",
-   "satici": "seeedstudio.com.tr",
+   "satici": "seeedturkiye.com",
    "adet": 1,
    "fiyat": 100.0,
    "fiyat_yuksek": 200.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 1
   },
   {
    "grup": "kargo",
@@ -336,9 +601,10 @@
    "kdv_dahil": true,
    "dayanak": "magaza",
    "stok": "var",
-   "okundu": "2026-12-26",
+   "okundu": "2027-01-01",
    "adres": "https://www.pilpaketi.com/on-bilgilendirme-formu",
-   "not": "Mağazanın yazdığı sabit ücret (HepsiJET), tahmin değil."
+   "not": "Mağazanın yazdığı sabit ücret (HepsiJET), tahmin değil.",
+   "sira": 1
   },
   {
    "grup": "kargo",
@@ -348,7 +614,8 @@
    "fiyat": 100.0,
    "fiyat_yuksek": 200.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 1
   },
   {
    "grup": "kargo",
@@ -358,7 +625,8 @@
    "fiyat": 100.0,
    "fiyat_yuksek": 200.0,
    "kdv_dahil": true,
-   "dayanak": "tahmin"
+   "dayanak": "tahmin",
+   "sira": 1
   }
  ],
  "alet_seti": {
@@ -387,9 +655,9 @@
   },
   "seeed_sepeti": {
    "ad": "Seeed Türkiye'nin en az sepeti dolsun diye alınacak başka ürünler (100 $ + KDV)",
-   "fiyat": 3840.0,
-   "fiyat_yuksek": 4460.0,
-   "not": "Mağaza 100 $ + KDV'nin altında sipariş almıyor (okundu 2026-12-26). 100 × 51,5 TL × 1,2 = 6.180 TL; kart 2.342 TL; fark ≈3.840 TL. Yüksek değer kurun %10 artmasıdır. Alınan ürünler (yedek kart gibi) ekipte kalır, saatin parçası değildir."
+   "fiyat": 3864.0,
+   "fiyat_yuksek": 4485.0,
+   "not": "Mağaza 100 $ + KDV'nin altında sipariş almıyor (okundu 2027-01-01). 100 × 51,77 TL × 1,2 = 6.212 TL; kart 2.348 TL; fark ≈3.864 TL. Kur, mağazanın ücretsiz kargo eşiğinden hesaplandı (25.884,90 TL = 500 $ varsayımı). Yüksek değer kurun %10 artmasıdır. Alınan ürünler (yedek kart, otomatik odaklı kamera gibi) ekipte kalır, saatin parçası değildir."
   },
   "yan_motor": {
    "ad": "Sağ yan motoru: kayışta kapsül (sola sol, sağa sağ titreşim)",

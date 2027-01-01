@@ -4,6 +4,16 @@ Bu dosya, 28 Kasım 2026 öncesi README içindeki geliştirme günlüğünü kor
 
 ---
 
+Sunum ve kullanım kolaylığı — 1 Ocak 2027. Kullanıcı: "sunumu ve kullanımı kolaylaştıracak özellikler ekle ve rafine et." **Hepsi bilgisayarda denendi: sahte kart ve Chromium. Gerçek kartta, sergi dizüstünde ve bir kullanıcıyla denenmedi.** Donuk okuma dosyalarına dokunulmadı.
+
+- **Jüri ekranı** (`/sunum`; `scripts/hardware/sunum.py`, `sunum.html`): cevap büyük puntoyla, okunan kare ve iki okumanın aynı çıkıp çıkmadığı. Uyuşmayan değer ekrana da yazılmaz. Okuma, hazır sorular, sonraki tasarım ve yeni ziyaretçi tek tuşla. Konuşmacının notları ve süresi ayrı pencerede (`/sunum?notlar`); adımlar `SERGI_GUNU.md` tablosundan okunur.
+- **Tek komutla açılış** (`bash scripts/hardware/sergi.sh`): önce priz, kart, model, ses, Wi-Fi ve ekran kilidini denetler (`sergi_denetim.py`), eksikse ne yapılacağını yazar; sonra köprüyü açıp jüri ekranını gösterir.
+- **Tuş alıştırması** (saatte): "Tuşları deneyelim" denince basılan tuşun işini söyler ama yapmaz. Acil yardım gerçek kalır, 5 saniyelik geri sayımla. Ses paketi dolu olduğu için hazır cümleler kullanıldı ([TELEFONSUZ_AJAN.md §4.22](docs/architecture/TELEFONSUZ_AJAN.md)).
+- **Denerken bulunan hata:** yedek kip (`--vlm=`) "Kaç tablet var?" sorusuna "500 mg" diyordu. Artık "20 film tablet." der; satırı okuyamazsa "Bunu etikette okuyamadım."
+- **Yeniden denendi:** dört kartın yazılımı derlendi (v13: 1,66 MB, yuvanın %49'u, uyarı yok).
+
+---
+
 Yarışma saatinin (v13) modülleri alıma hazırlandı — 1 Ocak 2027. Kullanıcı: "V13 hazır olana kadar çalış, modüller alıma hazır mı ve benzeri." **Hiçbir şey sipariş edilmedi, kartta hiçbir şey denenmedi.** Cevap: modüller ve küçük parçalar alınabilir; saat hazır değil ([alım listesi](hardware/v13-modullu/SIPARIS.md)).
 
 - **Eksik olan küçük devreydi** ([DEVRE.md](hardware/v13-modullu/DEVRE.md), `v13_circuit.py`): motorun ve yükseltecin nereden besleneceği yazmıyordu, küçük parçaların adı yoktu. Artık ikisi de pilden beslenir; 22 küçük parçanın değeri, yeri ve lehim deliği belli. Denetim her ucun bağlı, her telin çizili ve her parçanın alım listesinde yedekli olduğuna bakar.

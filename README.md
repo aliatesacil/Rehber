@@ -85,7 +85,7 @@ Rapor, başvuru alanları, yol haritası, deney protokolleri, etik formlar, jür
 - [docs/tubitak-2204a/YOL_HARITASI.md](docs/tubitak-2204a/YOL_HARITASI.md) — son başvuru 4 Ocak 2027
 - [docs/tubitak-2204a/PROJE_RAPORU.md](docs/tubitak-2204a/PROJE_RAPORU.md)
 - [docs/tubitak-2204a/KALAN_ISLER.md](docs/tubitak-2204a/KALAN_ISLER.md) — doldurulacak yerler ve ekip onayları
-- [docs/guides/SERGI_GUNU.md](docs/guides/SERGI_GUNU.md) — sergi günü: hazırlık, açılış, bozulursa ne yapılır
+- [docs/guides/SERGI_GUNU.md](docs/guides/SERGI_GUNU.md) — sergi günü: tek komutla açılış (`bash scripts/hardware/sergi.sh`), jüri ekranı ve tuşları, bozulursa ne yapılır
 - [docs/verification/KARAR_DENETIMI.md](docs/verification/KARAR_DENETIMI.md) — büyük tasarım kararlarının bağımsız denetimi
 
 ## Katkı ve düzen

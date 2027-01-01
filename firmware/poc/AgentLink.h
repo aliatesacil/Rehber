@@ -61,13 +61,16 @@ enum class ActionKind : uint8_t {
   // walking route (append only, 27 Dec 2026, docs/architecture/YOL_TARIFI.md): NavStart is a flow step (find the position, ask
   // for the route), NavStop ends the guidance the moment the reply arrives
   NavStart, NavStop,
+  // key practice (append only, 1 Jan 2027, section 4.22): from the moment the reply arrives the keys are explained, not obeyed
+  Practice,
 };
 
 constexpr bool isSetting(ActionKind k) {
   return (k >= ActionKind::Quiet && k <= ActionKind::Alerts) || k == ActionKind::Sounds || k == ActionKind::Speed;
 }
 constexpr bool isImmediate(ActionKind k) {
-  return k == ActionKind::Remind || (k >= ActionKind::Alarm && k <= ActionKind::Snooze) || k == ActionKind::NavStop;
+  return k == ActionKind::Remind || (k >= ActionKind::Alarm && k <= ActionKind::Snooze) || k == ActionKind::NavStop ||
+         k == ActionKind::Practice;
 }
 constexpr bool isFlow(ActionKind k) {
   return k >= ActionKind::Read && k != ActionKind::Sounds && k != ActionKind::Speed && !isImmediate(k);
@@ -201,6 +204,7 @@ inline bool parseAction(const char* name, size_t nn, const char* val, size_t vn,
       {"clock", ActionKind::Clock}, {"status", ActionKind::Status}, {"sos", ActionKind::Sos},
       {"setup", ActionKind::Setup}, {"glass", ActionKind::Glass}, {"forget", ActionKind::Forget},
       {"update", ActionKind::Update}, {"pulse", ActionKind::Pulse}, {"locate", ActionKind::Locate},
+      {"practice", ActionKind::Practice},
   };
   for (const Flow& f : kFlow) {
     if (eq(name, nn, f.name)) {
@@ -372,6 +376,7 @@ struct DeviceState {
   uint16_t locAgeS = 0;
   // YOL_TARIFI.md section 4: -1 no guidance on this device (key left out), 0 able to, 1 guiding now
   int8_t nav = -1;
+  bool practice = false;       // section 4.22: this firmware has the key practice ("prac=1", last: never instead of the position)
 };
 
 constexpr const char* profileStateName(uint8_t p) {
@@ -450,6 +455,11 @@ inline size_t formatDeviceState(const DeviceState& d, char* out, size_t cap) {
     char age[12] = "";   // the age goes with the position or not at all: an old one must not look new
     if (d.locAgeS >= 10) std::snprintf(age, sizeof age, ";lage=%u", unsigned(d.locAgeS));
     const int m = std::snprintf(out + len, cap - len, ";loc=%s,%s,%u%s", lat, lon, unsigned(d.accM), age);
+    if (m < 0 || size_t(m) >= cap - len) { out[len] = 0; return len; }
+    len += size_t(m);
+  }
+  if (d.practice) {
+    const int m = std::snprintf(out + len, cap - len, ";prac=1");
     if (m < 0 || size_t(m) >= cap - len) { out[len] = 0; return len; }
     len += size_t(m);
   }

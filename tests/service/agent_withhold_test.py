@@ -85,7 +85,8 @@ class Base(unittest.TestCase):
         return bot, post
 
     def clean(self, speech, where):
-        self.assertIsNone(LEAK.search(tr_fold(speech or '')), f'{where}: {speech}')
+        keys = re.sub(r'\biki kez bas\w*', '', tr_fold(speech or ''))      # a key pressed twice is no dose
+        self.assertIsNone(LEAK.search(keys), f'{where}: {speech}')
 
     def warned(self, speech, where):
         self.assertRegex(tr_fold(speech), r'dogrulayama|emin degil|iki okumada farkli|eczaci', f'{where}: {speech}')

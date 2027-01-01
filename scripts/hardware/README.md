@@ -12,5 +12,8 @@ Masa köprüsünün (`usb_read_bridge.py` + `bridge_page.html`, [RehberUsbRead](
 
 24 Aralık 2026'da eklenenler:
 
+- `sergi.sh`: sergi günü tek komut: `sergi_denetim.py` ile denetler, bilgisayarı uyanık tutar, köprüyü sergi kipinde açar, tarayıcıda jüri ekranını gösterir ([SERGI_GUNU.md](../../docs/guides/SERGI_GUNU.md)). Yedek kip: `sergi.sh --vlm=`.
+- `sergi_denetim.py`: priz, kart, okuyucu, model, ekran kartı, ses, Wi-Fi, ekran kilidi, disk ve kapıyı 3 saniyede denetler; hiçbir ayarı değiştirmez, eksikse ne yapılacağını yazar. Ölçemediğine ELLE der. DUR varsa 1 ile çıkar.
+- `sunum.py`, `sunum.html`: köprünün jüri ekranı (`/sunum`) ve konuşmacının notları (`/sunum?notlar`). Süre, sıra ve arıza çözümleri `SERGI_GUNU.md` tablolarından okunur; `python3 scripts/hardware/sunum.py` ne okuduğunu gösterir. Uyuşmayan değer ekrana yazılmaz.
 - `rehber_masa.py`: masa köprüsünü alarm ve sesle siparişle açar; bütün seçenekleri `usb_read_bridge.py` ile aynıdır. Yazıyı saatin sunucusundaki iki okuma kuralıyla baştan sona okur (köprü tek başına en çok üç cümle söyler). "Bunu içebilir miyim?" ve "Karşıya geçebilir miyim?" sorularında karar vermez; arama ve hatırlatıcı gibi yapamadığı işe söz vermez. Alarm bilgisayardan çalar (`services/ocr/desk_alarm.py`, testi `tests/service/desk_alarm_test.py`). `--sergi`: stant kipi; kayıtlı hafıza, hesaplar ve web kapalıdır, SOS kimseye gitmez ([sergi günü](../../docs/guides/SERGI_GUNU.md)).
 - `connect_accounts.py shop` ve `shop-login`: siparişin mağazasını, adresini ve tarayıcı profilini kurar.

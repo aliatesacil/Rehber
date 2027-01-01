@@ -88,6 +88,7 @@ Ajana söylenebilecekler (örnekler):
 | "Ne duydun?", "Kapı mı çaldı?" | Son 10 dakikada tanınan son ses |
 | "Ne yapabilirsin?", "Komutlar", "Yardım menüsü" | Kısa liste, sonra "Hangisini anlatayım?"; "tuşlar", "okuma", "alarm", "sipariş" gibi bir konu adıyla cevap verilir |
 | "Tuşlar nasıl kullanılır?", "Hangi tuş ne yapar?" | Tuşları dört cümleyle anlatır |
+| "Tuşları deneyelim", "Tuş alıştırması" | Bastığın tuşun ne yaptığını söyler ama yapmaz. İki kez DUR bitirir. **Acil yardım gerçekten başlar:** iki tuşu birlikte tutarsan 5 saniye içinde DUR'a bas |
 | "On dakika sonra hatırlat", "Saat dokuzda ilacımı hatırlat", "Beş dakikalık zamanlayıcı kur" | Hatırlatıcı (§3.4); vakti gelince titrer, "Hatırlatma zamanı." der, sonra senin sözlerini söyler |
 | "Hatırlatıcılarım neler?", "Ertele", "Hatırlatıcıları sil" | Liste, 5 dk erteleme, hepsini silme |
 | "Yarın sabah yediye alarm kur", "Hafta içi her gün yedi buçuğa alarm kur", "Alarmlarım neler?", "Alarmı sil" | Çalar saat (§3.5) |

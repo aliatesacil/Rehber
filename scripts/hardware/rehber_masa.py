@@ -6,6 +6,7 @@ Bütün seçenekler köprününkidir (usb_read_bridge.py --help); burada eklenen
     .tools/placement-python/bin/python scripts/hardware/rehber_masa.py --vlm gemma4:e4b-it-q4_K_M --connectors shop
     --alarm-file YOL   alarmların dosyası ('' = yalnız RAM)
     --no-alarm         alarm yok
+    --ac               sayfa hazır olunca tarayıcıyı aç (--sergi ile /sunum, yoksa ana sayfa)
     --sergi            sergi kipi (docs/guides/SERGI_GUNU.md): bu bilgisayarın kayıtlı hafızası, ayarları ve alarmları
                        açılmaz, yenisi diske yazılmaz; bağlayıcı, internet araması, yüz tanıma, bilgisayar denetimi ve
                        kayıt klasörü verilirse açılmaz; Gemma bütün gün yüklü tutulur
@@ -13,6 +14,7 @@ Bütün seçenekler köprününkidir (usb_read_bridge.py --help); burada eklenen
 usb_read_bridge.py Deney A için donuktur; buradaki ekler onu değiştirmeden sarar.
 """
 import argparse
+import functools
 import io
 import os
 import re
@@ -21,10 +23,12 @@ import sys
 import tempfile
 import threading
 import time
+import webbrowser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import usb_read_bridge as base  # noqa: E402  (adds services/ocr to sys.path)
+import sunum  # noqa: E402
 
 import asked  # noqa: E402
 import cut_frame  # noqa: E402
@@ -145,6 +149,9 @@ def coach(app, answer, framing, profile, question):
     return f'{answer} {way}' if way and way not in answer else answer
 
 
+_NOT_ON_LABEL = 'Bunu etikette okuyamadım.'
+
+
 class EdgeReader(base.LocalReader):
     """Yalnız Tesseract (--vlm=): kareden taşan sayı söylenmez, yön söylenir (services/ocr/cut_frame.py)."""
     framing = None
@@ -156,6 +163,8 @@ class EdgeReader(base.LocalReader):
     def _ask(self, jpeg, question):
         r = super()._ask(jpeg, question)
         self.framing = r.get('framing')
+        if asked.is_asked(question):      # "Kaç tablet var?" sorusuna "500 mg" deniyordu (1 Ocak 2027)
+            r = {**r, 'answer': asked.line_for(question, self.engine.last_read_confirmed) or _NOT_ON_LABEL}
         return r
 
     def __call__(self, jpeg, question=None):
@@ -434,6 +443,7 @@ def split_args(argv):
     ap.add_argument('--sergi', action='store_true')
     ap.add_argument('--alarm-file', default=str(desk_alarm.DEFAULT_FILE))
     ap.add_argument('--no-alarm', action='store_true')
+    ap.add_argument('--ac', action='store_true')
     return ap.parse_known_args(argv)
 
 
@@ -445,6 +455,19 @@ def start_alarm(bridge, path, play, log=print):
     bridge.alarm = desk_alarm.DeskAlarm(path or None, ring=lambda level: play(desk_alarm.tone(level)), say=say, log=log)
     threading.Thread(target=bridge.alarm.run, args=(bridge.stop,), daemon=True).start()
     log(f'alarm açık: {len(bridge.alarm.table())} kurulu alarm')
+
+
+_serve_http = base.serve_http
+
+
+def serve_pages(bridge, port, token=None, open_at=None):
+    """Köprünün sayfası + jüriye dönük /sunum (sunum.py). open_at: hazır olunca tarayıcıda açılacak adres."""
+    server = sunum.attach(_serve_http(bridge, port, token), bridge)
+    here = f'http://127.0.0.1:{server.server_address[1]}'
+    base.say(f'jüri ekranı: {here}/sunum   konuşmacının notları: {here}/sunum?notlar')
+    if open_at:
+        threading.Thread(target=webbrowser.open, args=(here + open_at,), daemon=True).start()
+    return server
 
 
 def main(argv=None):
@@ -477,6 +500,7 @@ def main(argv=None):
             else:
                 base.say('SOS: masa düzeneği kimseye acil çağrı göndermez')
     base.Bridge = Started
+    base.serve_http = functools.partial(serve_pages, open_at=("/sunum" if own.sergi else "/") if own.ac else None)
     return base.main(rest)
 
 

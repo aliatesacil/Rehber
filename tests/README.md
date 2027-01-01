@@ -10,7 +10,7 @@ Testler hedefe göre gruplanmıştır. C/C++ testleri çoğunlukla ilgili script
 | `app/` | ESP32 uygulama, rota, modem, hücresel ayar ve Java interop testleri |
 | `media/` | Kamera, ses, okuma, haptik ve sağlık sensörü testleri |
 | `integration/` | Eski firmware/GNSS bütünleşik testleri |
-| `poc/` | PoC testleri: tuşlar, tambur, saatin çalışma akışı, yol tarifi (`walk_guide_test`, `nav_flow_test`) |
+| `poc/` | PoC testleri: tuşlar, tambur, saatin çalışma akışı, yol tarifi (`walk_guide_test`, `nav_flow_test`), tuş alıştırması (`practice_flow_test`), jüri ekranı ve sabah denetimi (`sunum_test`) |
 | `stubs/` | Hedef başına derleme stub'ları; genel stub'lar `stubs/generic/` |
 | `placement/` | Yerleşim/geometri çözücü testleri |
 | `service/` | OCR servisi HTTP sözleşme testi |

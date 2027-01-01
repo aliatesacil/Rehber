@@ -27,17 +27,37 @@ Bölge sergisi ve final için. **[denendi]**: 27 Aralık 2026'da bu dizüstünde
 
 1. Dizüstünü prize takın, Wi-Fi'ı kapatın, oyun ve video programlarını kapatın (ekran kartı boş kalsın).
 2. Kartı USB'ye takın. İki USB kablosunu (kart ve şarj) aynı anda takmayın.
-3. Açılış komutu (depo klasöründe) **[denendi]**:
+3. Tek komut (depo klasöründe):
    ```sh
-   systemd-inhibit --what=sleep:idle:handle-lid-switch --who=REHBER --why=Sergi \
-     .tools/placement-python/bin/python scripts/hardware/rehber_masa.py --sergi
+   bash scripts/hardware/sergi.sh
    ```
-4. Tarayıcıda `http://127.0.0.1:8090/`. Bilgisayar yeni açılmışken sayfa 16 saniyede geldi, ilk okuma 3 saniye sürdü, ses tanıma 23. saniyede hazırdı **[denendi]**.
-5. Sayfada **Cevapları kendiliğinden seslendir** açık; **Eller serbest** ve **kendiliğinden oku** kapalı. Mikrofon iznini şimdi verin.
+   Önce denetler: priz, kart, okuyucu, model, ses, Wi-Fi, ekran kilidi. Eksik varsa ne yapılacağını yazar. Sonra bilgisayarı uyanık tutar, köprüyü sergi kipinde açar ve tarayıcıda **jüri ekranını** gösterir. Yalnız denetim: `python3 scripts/hardware/sergi_denetim.py`.
+4. Jüri ekranı: `http://127.0.0.1:8090/sunum` ([tuşlar](#ekran-ve-tuşlar)). Bilgisayar yeni açılmışken sayfa 16 saniyede geldi, ilk okuma 3 saniye sürdü, ses tanıma 23. saniyede hazırdı **[denendi]** (27 Aralık, ana sayfayla).
+5. Sesle soru sorulacaksa ana sayfa (`http://127.0.0.1:8090/`) ayrı sekmede açılır ve mikrofon izni şimdi verilir. Orada **Cevapları kendiliğinden seslendir**, **Eller serbest** ve **kendiliğinden oku** kapalı kalır: cevabı jüri ekranı söyler, iki sayfa aynı anda konuşmasın.
 6. Masaya mat gri örtü. Karede kutunun kenarı ve gri zemin görünsün: kareyi yalnız boş kâğıt doldurmasın, başka kutu girmesin. Tavan ışığı parlıyorsa kutuyu biraz eğin.
 7. Üç kutu ve bir kötü kutu okutun. Yanlış okunan olursa not edin; jüri sorarsa saklamayın.
 
-`--sergi` ne yapar: kayıtlı hafıza, ayar, alarm, e-posta, takvim, web ve yüz tanıma açılmaz; SOS kimseye gitmez. Fotoğraf ve ses diske yazılmaz, yalnız bellektedir **[denendi]**. Ziyaretçiden sonra sayfada **Geçmişi sil**. Öğle arasında programı **Ctrl+C** ile kapatıp yeniden açın; pencere düğmesiyle kapatınca ses tanıma arkada açık kalıyor.
+`--sergi` ne yapar: kayıtlı hafıza, ayar, alarm, e-posta, takvim, web ve yüz tanıma açılmaz; SOS kimseye gitmez. Fotoğraf ve ses diske yazılmaz, yalnız bellektedir **[denendi]**. Ziyaretçiden sonra jüri ekranında **Y** (ana sayfada **Geçmişi sil**). Öğle arasında programı **Ctrl+C** ile kapatıp yeniden açın; pencere düğmesiyle kapatınca ses tanıma arkada açık kalıyor.
+
+## Ekran ve tuşlar
+
+Jüri ekranı üç metreden okunacak biçimde cevabı, okunan fotoğrafı ve **iki okumanın aynı çıkıp çıkmadığını** gösterir. Uyuşmayan değer ekrana da yazılmaz. 1 Ocak 2027'de sahte kartla ve Chromium'la denendi; **bu dizüstünde, Firefox'ta ve gerçek kartla denenmedi, provada bakın.**
+
+| Tuş | Ne yapar |
+|---|---|
+| **Boşluk** | Okur |
+| **1–5** | Hazır soru: Bu ne, son kullanma tarihi, kaç tablet, kaç lira, alerjen |
+| **N** | Notlar: süre, sıradaki adım, açılış konuşması, arızada ne yapılacağı |
+| **B** | Süreyi başlatır, yeniden basınca sıfırlar |
+| **T** | Sonraki tasarımın çizimi, "üretilmedi, ölçülmedi" yazısıyla; oklarla öbür çizim |
+| **Y** | Yeni ziyaretçi: fotoğraf, cevaplar ve süre silinir |
+| **H** | Cevabın sesini kapatır, açar |
+| **F** | Tam ekran; düğmeler gizlenir, fare oynayınca geri gelir |
+| **Esc** | Konuşmayı ve okumayı durdurur, çizimi kapatır |
+
+- **Notlar jüriye görünmesin:** ikinci ekranda ya da pencerede `http://127.0.0.1:8090/sunum?notlar` açın. Süre iki pencerede aynıdır.
+- **Notlar düğmesinde nokta** çıkarsa bir arıza vardır; jüri yalnız noktayı görür, çözüm notlarda yazar.
+- Sıra, süre ve çözümler bu belgedeki tablolardan okunur. Tabloyu değiştirince ekran da değişir.
 
 ## Jüri: 10 dakika
 
@@ -46,8 +66,8 @@ Bölge sergisi ve final için. **[denendi]**: 27 Aralık 2026'da bu dizüstünde
 | 0:00–0:30 | 30 saniyelik konuşma, "Bir kutu seçer misiniz?" | Ö3 |
 | 0:30–2:00 | Seçilen kutu okunur (Boşluk tuşu). Yazı kesikse "bileğini sola çevir" duyulur | Ö1 tutar, Ö2 basar |
 | 2:00–3:00 | Kötü kutu: "doğrulayamadım, bu yüzden söylemiyorum" | Ö2 |
-| 3:00–3:30 | "Wi-Fi kapalı, yine okuyor." İsterlerse **Konuş (S)** ile "Son kullanma tarihi ne?" | Ö2 |
-| 3:30–5:00 | Prototip ele verilir, beden tarağı. **En son** çizim: "Sonraki tasarım: üretilmedi, ölçülmedi" | Ö1 |
+| 3:00–3:30 | "Wi-Fi kapalı, yine okuyor." İsterlerse **2** tuşu: "Son kullanma tarihi ne?" Sesle sormak için ana sayfada **Konuş (S)** | Ö2 |
+| 3:30–5:00 | Prototip ele verilir, beden tarağı. **En son** çizim: "Sonraki tasarım: üretilmedi, ölçülmedi" (**T**) | Ö1 |
 | 5:00–10:00 | Sorular ([jüri belgesi](../tubitak-2204a/JURI_SORU_CEVAP.md)). Bilmiyorsanız "Ölçmedik" deyin | konu sorumlusu |
 
 "Rehber" diye seslenmeyin, **tuşla konuşun**: gürültüde boşuna uyanabilir. Düzeneğe önündeki nesneyi sorun.
@@ -61,6 +81,7 @@ Bölge sergisi ve final için. **[denendi]**: 27 Aralık 2026'da bu dizüstünde
 | "kart bulunamadı" ya da "Görüntü gelmiyor" | Kabloyu çıkar tak; köprü kendisi bağlanır **[denendi]** | Yedek kablo, yedek kart |
 | "Ollama kapalı" **[denendi]** | `sudo systemctl start ollama`, komutu yeniden ver | `--vlm=` ekle |
 | "okuma 15 saniyede yetişmiyor" **[denendi]** | Prizi denetle, öbür programları kapat, yeniden ver | `--vlm=` ekle |
+| `sergi.sh` açılmıyor ya da jüri ekranı bozuk | Eski komut: `.tools/placement-python/bin/python scripts/hardware/rehber_masa.py --sergi`, tarayıcıda `http://127.0.0.1:8090/` **[denendi]** | `--vlm=` ekle |
 | Her okumada "yerel model cevap vermedi" (priz kesildi) | Ctrl+C, komutun sonuna `--vlm=` ekle: yalnız Tesseract okur, 1 saniyede açılır **[denendi]** | Telefon uygulaması |
 | "8090 kapısı dolu" **[denendi]** | Açık sayfayı kullan ya da eski pencereyi Ctrl+C ile kapat | `--http 8091` ekle |
 | "konuşma tanıma yeniden başlıyor" | 15 saniye bekle, soruyu yazarak sor **[denendi]** | Boşluk ile oku |

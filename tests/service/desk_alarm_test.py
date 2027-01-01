@@ -326,7 +326,7 @@ class FairModeTest(unittest.TestCase):
             with unittest.mock.patch.object(base.memory, 'BRIDGE_FILE', kept), \
                     unittest.mock.patch.object(base.bridge_settings, 'DEFAULT_STORE', kept.with_name('ayar.json')), \
                     unittest.mock.patch.object(base, 'open_serial', lambda *a, **k: OneFrame()), \
-                    unittest.mock.patch.object(base, 'serve_http', lambda bridge, port: bridges.append(bridge)), \
+                    unittest.mock.patch.object(self.masa, 'serve_pages', lambda bridge, port, open_at=None: bridges.append(bridge)), \
                     unittest.mock.patch.object(base, 'print', lambda *a, **k: None, create=True), \
                     unittest.mock.patch.object(sys, 'stdin', CtrlC()):
                 code, err = self.run_main('--no-alarm', '--vlm-url', url, '--http', str(self.free_port()), *argv,
@@ -494,6 +494,13 @@ class FairModeTest(unittest.TestCase):
                         self.assertIn('08.2028', said[0], name)
                         self.assertIn('08.2028', said[2], name)
                         self.assertIn('500 mg', said[3], name)
+
+    def test_the_line_that_was_asked_for_in_the_spare_mode(self):
+        """"Kaç tablet var?" sorusuna yedek kip "500 mg" diyordu (1 Ocak 2027); jüri ekranında 3 tuşu bu soruyu sorar."""
+        self.ASKED = ('Kaç tablet var?', 'Kaç gram?', 'Parti numarası ne?')
+        label = 'NEMESTAN 500 mg\n20 film tablet\nParti A1234'
+        self.assertEqual(self.answers(self.masa.EdgeReader, label, None), ['20 film tablet.', 'Bunu etikette okuyamadım.', 'Parti A1234.'])
+        self.assertEqual(self.answers(self.masa.EdgeReader, label, 'left')[0], 'Bunu etikette okuyamadım.')      # "120"nin sonu olabilir
 
     def test_a_street_sign_that_runs_out_of_the_frame(self):
         """"125. Sokak" -> "Sokak tabelası: 25. Sokak" (gerçek Gemma, 27 Aralık): bu cümle sayı denetiminden geçmiyordu."""

@@ -573,6 +573,7 @@ Stant ölçüsü rehberde 2,00 m genişlik × 2,50 m yükseklik × 1,00 m yan pa
 
 - **Düzen:** Okuma kodu ve görsel dil modeli (Gemma 4 E4B) dizüstünde çalışır. Prototipin kartı dizüstüne USB kablosuyla bağlıdır. Wi-Fi ve internet kullanılmaz; salonun ağı önemli değildir. Komutlar, sabah denetimi ve arıza tablosu: [SERGI_GUNU.md](../guides/SERGI_GUNU.md).
 - **Dizüstü şartı:** 8 GB bellekli ekran kartı, prize takılı, model önceden yüklü. Ekran kartı olmayan yedek dizüstünde model çok yavaştır; orada yalnız klasik okuyucu gösterilir ve bu söylenir.
+- **Ekran:** dizüstünde jüri ekranı açılır: büyük puntoyla cevap, okunan kare ve iki okumanın aynı çıkıp çıkmadığı. Tuşlar: [SERGI_GUNU.md](../guides/SERGI_GUNU.md#ekran-ve-tuşlar).
 - **Gösterim (Ö2):** "Şimdi interneti kesiyorum." Dizüstünün Wi-Fi'ı kapatılır, jüri simgeyi görür. Aynı kutu yeniden okunur; iki okuyucu da çalışmaya devam eder.
 - **Dürüst açıklama:** "İnternet gerekmiyor ama bu bilgisayar gerekiyor. Model kullanılmayan yolda sayıları aynı OCR motoru iki ayrı ayarla okuyor; uyuşmazsa söylemiyor. İkisi aynı yanlışı okursa yakalayamıyoruz: altı hesaplamalı ölçümde (14.400 yapay görüntü) beş yanlış sayı böyle geçti (■)."
 - **Neden Wi-Fi değil:** Saatin kablosuz yolu yalnız sertifikalı HTTPS adresine bağlanır. Belgelerdeki iki kurulum da (Funnel, Caddy) internet ister. Telefon erişim noktası bunu tek başına çözmez. Bu yüzden salonda kablosuz gösterim vaat edilmez.

@@ -213,7 +213,8 @@ SETTING_VALUES = {
     'speed': ('fast', 'careful'),  # answer speed (§4.11); the wristband reports it back as `spd`
 }
 FLOW_ACTIONS = ('read', 'look', 'light', 'seek', 'repeat', 'clock', 'status', 'sos', 'setup', 'glass', 'dir',
-                'remind', 'live', 'forget', 'alarm', 'alarmoff', 'snooze', 'update', 'pulse', 'locate', 'nav')
+                'remind', 'live', 'forget', 'alarm', 'alarmoff', 'snooze', 'update', 'pulse', 'locate', 'nav',
+                'practice')   # §4.22: the keys are explained instead of obeyed, from the moment the reply arrives
 # Flow actions that carry a value (CAM_PARCASI_VE_SESSIZ_YON.md §4.3); every other flow action is
 # valueless. `dir`: the clock direction (1-12) the wristband vibrates after the answer. `remind`
 # (§4.8): whole minutes from now, 1-1440, for a reminder the wristband keeps; 0 deletes them all
@@ -350,7 +351,8 @@ def parse_actions(header):
 
 # --- §4.5 X-Device-State --------------------------------------------------------------------
 _STATE_BOOLS = ('usb', 'low', 'quiet', 'fall', 'cloud', 'alerts', 'ble', 'gps', 'clock', 'last', 'mic', 'live', 'ring', 'hr',
-                'nav')   # YOL_TARIFI.md §4: absent = no walking guide in its firmware, 1 = guiding now
+                'nav',   # YOL_TARIFI.md §4: absent = no walking guide in its firmware, 1 = guiding now
+                'prac')  # §4.22: this firmware has the key practice
 _STATE_SPEEDS = {'f': 'fast', 'c': 'careful'}   # `spd` (§4.11): stored as the `speed` action's value
 _STATE_INTS = {'bat': (0, 6000), 'vol': (0, 2), 'rate': (MIN_RATE, MAX_RATE), 'wifi': (-127, 0),
                'contacts': (0, 3), 'rem': (0, reminders.MAX_PER_KEY), 'lage': (0, 86400)}
@@ -1829,6 +1831,10 @@ _BODY_TASK_RE = re.compile(r'^(?:kalk|nefes|kurtul|dayan|tutun|yuru|otur|cik|in|
 _GUIDE_RE = _re(r'\b(?:tus|dugme)\w*\s+(?:\w+\s+){0,2}?(?:nasil|ne\s+(?:yap|ise)\w*|anlat\w*|ogret\w*)|'
                 r'\b(?:hangi|ne)\s+tus\w*|\b(?:bileklig\w*|bileklik|rehber\w*|seni|sizi)\s+(?:\w+\s+)?nasil\s+kullan\w*|'
                 r'\bkullanim\s+(?:kilavuz|rehber)\w*|\bnasil\s+kullanacag\w*|\btuslar\w*$')
+# "Tuşları deneyelim", "tuş alıştırması": the keys are tried without doing anything (§4.22). "Tuşu denedim ama çalışmıyor" and
+# "matematik alıştırması" are not it.
+_PRACTICE_RE = _re(r'\b(?:tus|dugme)\w*\s+(?:\w+\s+)?(?:dene(?:yelim|yeyim|mek|yebilir|sem|yecegim)\w*|deneme\s+yap\w*|alistirma\w*|ogren(?:eyim|elim|mek)\w*)|'
+                   r'^alistirma(?:\s+(?:yap\w*|basla\w*|mod\w*|kip\w*|ac|istiyorum))*$')
 _WEAR_RE = _re(r'\btakma\s+rehber\w*|\bnasil\s+tak\w*|\bkonfor\s+kontrol\w*|\bnasil\s+giy\w*|\bbileklik\w*\s+nasil\b')
 _CLOCK_RE = _re(r'\bsessiz\s+saat\w*|\btitresim\w*\s+saat\w*|\bdokunsal\s+saat\w*|\bsaat\w*\s+titre\w*|'
                 r'\bsaati\s+titresim\w*')
@@ -2598,6 +2604,8 @@ def match_intent(text, state=None):
         return live
 
     # A question about the buttons ("durdur tuşu ne işe yarar") is not the button itself.
+    if _PRACTICE_RE.search(norm):
+        return 'practice', {}
     if _GUIDE_RE.search(norm):
         return 'help', {'topic': 'buttons'}
     # 2. Stop always wins over everything that is not a named setting.
@@ -2988,7 +2996,7 @@ def geocoder_from_env(transport=None):
 # The model never sets a reminder: the minutes and the words are taken from the user's sentence here.
 # Nor `live`, `speed` or `forget` (§4.10, §4.11): the server takes them from the user's own sentence.
 NOT_FOR_LLM = ('look', 'dir', 'remind', 'live', 'speed', 'forget', 'alarm', 'alarmoff', 'snooze', 'update',
-               'pulse', 'locate', 'nav')
+               'pulse', 'locate', 'nav', 'practice')
 LLM_ACTIONS = tuple(name for name in ACTION_NAMES if name not in NOT_FOR_LLM)
 LLM_LOOK_MODES = ('none',) + LOOK_MODES
 LLM_STATUSES = (
@@ -5394,7 +5402,7 @@ class Agent:
     _DESK_NEVER = ('stop', 'sos', 'contacts', 'call112', 'setup', 'glass', 'crossing', 'gas', 'danger', 'volume', 'louder', 'quiet', 'profile',
                    'rate', 'speed', 'obstacle', 'fall', 'cloud', 'alerts', 'sounds', 'sound_list', 'sound_heard',
                    'sounds_no_mic', 'remind', 'alarm', 'help', 'live_off', 'live_status', 'forget', 'instruction_add',
-                   'instruction_list', 'instruction_clear', 'pulse', 'nav')
+                   'instruction_list', 'instruction_clear', 'pulse', 'nav', 'practice')
     # Heard before the memory commands and the connector tools (§4.13, §4.14): the device, safety and settings
     # commands, reminders, help, live look controls, "unut" and the standing instructions.
     _OWN_COMMANDS = _DESK_NEVER + ('live_look', 'live_panel')
@@ -7077,10 +7085,27 @@ class Agent:
             return self._reply('Bu bileklikte mikrofon yok; çevre seslerini dinleyemem.', intent='help_sounds')
         if topic == 'buttons':   # the same words the wristband's own guide plays (PocRuntime guide)
             hold = self._BUTTONS_MENU if ctx.state.get('mic') is False else self._BUTTONS_TALK
-            return self._reply(_say(ctx, self._BUTTONS[0].format(hold=hold[0]), self._BUTTONS[1].format(hold=hold[1])),
+            offer = ("Denemek istersen 'tuşları deneyelim' de.", "Denemek isterseniz 'tuşları deneyelim' deyin.") if ctx.state.get('prac') else ('', '')
+            return self._reply(_say(ctx, *(f'{said.format(hold=h)} {more}'.strip() for said, h, more in zip(self._BUTTONS, hold, offer))),
                                intent='help_buttons')
         sen, siz = self._HELP_TOPICS[topic]
         return self._reply(_say(ctx, sen, siz), intent='help_' + topic)
+
+    def _fast_practice(self, params, text, ctx):
+        """§4.22. The watch explains each key with its own clips; the words here say what they cannot."""
+        if not ctx.state.get('prac') or ctx.state.get('mic') is False:
+            return self._help_topic('buttons', ctx)
+        if ctx.state.get('nav'):      # STOP has to end the way, not to explain itself
+            return self._reply(_say(ctx, "Yol gösterirken alıştırma yapmam. Önce 'yol tarifini bitir' de.",
+                                    "Yol gösterirken alıştırma yapmam. Önce 'yol tarifini bitir' deyin."))
+        return self._reply(_say(
+            ctx,
+            'Tuş alıştırması. İstediğin tuşa bas; ne yaptığını söylerim ama yapmam. Bir titreşim tek basış, iki titreşim çift '
+            'basış, uzun titreşim basılı tutma. Bitirmek için durdur tuşuna iki kez bas. Yalnız acil yardım gerçekten başlar: iki '
+            'tuşu birlikte tutma.',
+            'Tuş alıştırması. İstediğiniz tuşa basın; ne yaptığını söylerim ama yapmam. Bir titreşim tek basış, iki titreşim çift '
+            'basış, uzun titreşim basılı tutma. Bitirmek için durdur tuşuna iki kez basın. Yalnız acil yardım gerçekten başlar: '
+            'iki tuşu birlikte tutmayın.'), [('practice', None)])
 
     def _fast_wear(self, params, text, ctx):
         return self._reply(_say(

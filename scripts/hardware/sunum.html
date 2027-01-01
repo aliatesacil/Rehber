@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehber sunum</title>
+<style>
+/* The bridge page's street palette (bridge_page.html): asphalt, tactile-paving yellow for what the watch says, green for
+   "both readers agree". Made to be read from three metres; nothing is loaded from outside. */
+:root {
+  --asphalt: #1f2327; --kerb: #2c3136; --line: #59616a; --chalk: #f7f5ef; --dim: #c3c9ce;
+  --paving: #f2c230; --paving-ink: #23262a; --green: #2e8b57; --green-ink: #8fdcb0; --red: #c23b2f;
+  --voice: "Noto Sans Display", "Noto Sans", "DejaVu Sans Condensed", system-ui, sans-serif;
+  font-family: "Noto Sans", "DejaVu Sans", system-ui, sans-serif; font-size: clamp(17px, 1.3vw, 30px); line-height: 1.4;
+  color: var(--chalk); background: var(--asphalt); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 4px solid var(--paving); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 16px 32px 0; }
+.top h1 { margin: 0 auto 0 0; font-family: var(--voice); font-weight: 800; font-size: 1.7rem; letter-spacing: .01em; }
+.top p { margin: 0; color: var(--dim); font-size: 1.05rem; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 20px 32px; min-height: 0; align-items: center; }
+.picture { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: #15181b; aspect-ratio: 4 / 3; max-height: 100%; }
+.picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.picture figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px; background: rgba(21, 24, 27, .86); font-size: 1.05rem; }
+.picture .none { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; color: var(--dim); font-size: 1.2rem; }
+
+.says { min-width: 0; }
+.asked { margin: 0 0 12px; color: var(--dim); font-size: 1.35rem; }
+.answer { margin: 0; font-family: var(--voice); font-weight: 800; font-size: clamp(1.9rem, 4.1vw, 3.3rem); line-height: 1.14; text-wrap: balance; overflow-wrap: anywhere; }
+.answer.long { font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1.22; font-weight: 700; text-wrap: pretty; }
+.answer.spoken { padding: 20px 26px 22px; border-radius: 14px; background: var(--paving); color: var(--paving-ink); }
+
+/* The project's one idea, drawn: two readers, and a sentence only when they agree. */
+.readers { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+.readers li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 18px; align-items: center; font-size: 1.3rem; }
+.lane { display: inline-flex; align-items: center; font-family: var(--voice); font-weight: 800; }
+.lane i { width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-content: center; font-style: normal; font-size: 1.05rem; background: var(--kerb); border: 3px solid var(--line); }
+.lane b { width: 2.2em; text-align: center; font-size: 1.6rem; font-family: "DejaVu Sans", "Noto Sans Math", sans-serif; }
+.same .lane i { background: var(--green); border-color: var(--green); }
+.same strong { color: var(--green-ink); }
+.other .lane b { color: var(--paving); }
+.readers small { color: var(--dim); font-size: 1.05rem; display: block; }
+
+.bar, .bar div { display: flex; flex-wrap: wrap; gap: 8px; }
+.bar { padding: 0 32px 18px; }
+.bar div:last-child { margin-left: auto; }
+/* Full screen: the jury sees the answer, not the buttons. The keys work; the mouse brings the bar back. */
+:fullscreen .bar:not(.awake):not(:focus-within) { visibility: hidden; }
+.bar button, .notes button { min-height: 44px; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--line); background: none; color: var(--dim); font-size: 1rem; }
+.bar button:hover, .notes button:hover { color: var(--chalk); border-color: var(--dim); }
+.bar .go { background: var(--paving); color: var(--paving-ink); border-color: var(--paving); font-weight: 800; }
+.bar .go:hover { color: var(--paving-ink); }
+.bar .go[disabled] { background: var(--kerb); color: var(--dim); border-color: transparent; cursor: progress; }
+.bar button[aria-pressed="true"] { color: var(--chalk); border-color: var(--paving); }
+.bar .alert::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: 8px; border-radius: 50%; background: #ff9d92; }
+kbd { font: inherit; font-size: .82em; opacity: .8; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+
+.notes { position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw); background: var(--kerb); border-left: 1px solid var(--line); padding: 22px 24px; overflow-y: auto; z-index: 2; }
+/* beside the answer, never over it */
+@media (min-width: 901px) { body.with-notes > :not(.notes):not(.drawing) { margin-right: min(460px, 100vw); } body.with-notes .answer { font-size: 2rem; } }
+body.only-notes { display: block; }
+body.only-notes > :not(.notes) { display: none; }
+body.only-notes .notes { position: static; width: auto; max-width: 900px; margin: 0 auto; min-height: 100vh; border: 0; font-size: 1.2rem; }
+.clock { font-family: var(--voice); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
+.clock.over { color: #ff9d92; }
+.notes h2 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--dim); }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { padding: 8px 0 8px 14px; border-left: 4px solid var(--line); color: var(--dim); }
+.steps li[aria-current] { border-color: var(--paving); color: var(--chalk); }
+.steps span { display: block; font-size: .9em; font-variant-numeric: tabular-nums; }
+.speech { padding: 12px 14px; background: var(--asphalt); border-radius: 8px; margin: 10px 0 0; }
+.fault { margin: 14px 0 0; padding: 12px 14px; background: var(--red); color: #fff; border-radius: 8px; }
+.notes details { border-top: 1px solid var(--line); padding: 8px 0; }
+.notes summary { cursor: pointer; min-height: 32px; }
+.notes details p { margin: 6px 0 0; color: var(--dim); }
+
+.drawing { position: fixed; inset: 0; z-index: 3; background: var(--asphalt); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: 24px 32px; }
+.drawing h2 { margin: 0; padding: 12px 20px; background: var(--paving); color: var(--paving-ink); border-radius: 10px; font-family: var(--voice); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.6rem); text-align: center; }
+.drawing img { width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 14px; min-height: 0; }
+.drawing p { margin: 0; text-align: center; font-size: 1.4rem; }
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 16px; gap: 18px; }
+  .top, .bar { padding-left: 16px; padding-right: 16px; }
+  .drawing { padding: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .working .answer { animation: breathe 1.4s ease-in-out infinite alternate; }
+  @keyframes breathe { to { opacity: .55; } }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>REHBER</h1>
+  <p id="where"></p>
+</header>
+<main class="stage" id="stage">
+  <figure class="picture">
+    <img id="photo" alt="" hidden>
+    <div class="none" id="nopicture">Kamera bekleniyor</div>
+    <figcaption id="caption" hidden></figcaption>
+  </figure>
+  <section class="says" aria-label="Saatin cevabı">
+    <p class="asked" id="asked" hidden></p>
+    <p class="answer" id="answer" aria-live="polite">Bir kutu seçin, kameranın önüne tutalım.</p>
+    <ul class="readers" id="readers" hidden></ul>
+  </section>
+</main>
+<nav class="bar" aria-label="Gösteri düğmeleri">
+  <div id="asks">
+  <button type="button" class="go" id="read">Oku<kbd>Boşluk</kbd></button>
+  </div><div>
+  <button type="button" id="sound" aria-pressed="true">Ses<kbd>H</kbd></button>
+  <button type="button" id="design">Sonraki tasarım<kbd>T</kbd></button>
+  <button type="button" id="fresh">Yeni ziyaretçi<kbd>Y</kbd></button>
+  <button type="button" id="notes-open" aria-pressed="false">Notlar<kbd>N</kbd></button>
+  <button type="button" id="full">Tam ekran<kbd>F</kbd></button>
+  </div>
+</nav>
+<aside class="notes" id="notes" aria-label="Sunucunun notları" hidden>
+  <p class="clock" id="clock">0:00</p>
+  <p id="left"></p>
+  <p id="mode" hidden>Yedek kip: görsel model kapalı. Sayıları aynı okuyucu iki ayrı ayarla okuyor; bunu jüriye söyleyin.</p>
+  <button type="button" id="start">Süreyi başlat<kbd>B</kbd></button>
+  <p class="fault" id="fault" role="alert" hidden></p>
+  <h2>Sıra</h2>
+  <ol class="steps" id="steps"></ol>
+  <h2>Açılış konuşması</h2>
+  <p class="speech" id="speech"></p>
+  <h2>Bozulursa</h2>
+  <div id="faults"></div>
+</aside>
+<section class="drawing" id="drawing" role="dialog" aria-modal="true" aria-labelledby="drawing-title" hidden>
+  <h2 id="drawing-title">Sonraki tasarım: üretilmedi, ölçülmedi</h2>
+  <img id="drawing-img" alt="">
+  <p id="drawing-words"></p>
+</section>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const H = {'X-Bridge-Token': '__BRIDGE_TOKEN__'};
+const NOTES_ONLY = new URLSearchParams(location.search).has('notlar');   // a second window or screen for the speaker
+const ASKS = ['Bu ne?', 'Son kullanma tarihi ne?', 'Kaç tablet var?', 'Kaç lira?', 'Alerjen var mı?'];   // tried: SERGI_GUNU.md
+const KINDS = {expiry: 'Son kullanma tarihi', dosage: 'Doz bilgisi', price: 'Fiyat', quantity: 'Miktar'};
+const IDLE = 'Bir kutu seçin, kameranın önüne tutalım.';
+let shown = null, seen = null, askedAt = 0, first = true, working = false, misses = 0, online = true, plan = {adimlar: [], ariza: [], cizimler: []}, drawingAt = 0;
+let voice = null, voiceRun = 0;
+
+const keep = {   // the two windows share the clock; without storage each has its own
+  get(k, d) { try { return localStorage.getItem('rehber.sunum.' + k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('rehber.sunum.' + k, v); } catch { /* private window */ } },
+};
+let startedAt = Number(keep.get('bas', 0)), sound = keep.get('ses', '1') === '1';
+
+/* ---- what the jury sees ---------------------------------------------------------------------------------- */
+function say(text, kind = '') {
+  const a = $('answer');
+  a.textContent = text;
+  a.className = 'answer ' + kind + (text.length > 110 ? ' long' : '');
+}
+function setWorking(on) {
+  working = on;
+  $('stage').classList.toggle('working', on);
+  $('read').disabled = on;
+}
+function showPhoto(url, words) {
+  const img = $('photo'), old = img.src;
+  img.src = url;
+  img.alt = words;
+  img.hidden = false;
+  $('nopicture').hidden = true;
+  $('caption').hidden = !words;
+  $('caption').textContent = words;
+  if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+}
+// What the two readings saw. A value they do not agree on is never shown: on this screen it would look like an answer.
+function readerRow(c) {
+  const li = document.createElement('li'), lane = document.createElement('span'), words = document.createElement('div');
+  const same = c.status === 'verified', alone = c.status === 'unconfirmed', name = KINDS[c.kind] || 'Sayı';
+  li.className = same ? 'same' : 'other';
+  lane.className = 'lane';
+  lane.setAttribute('aria-hidden', 'true');
+  for (const [tag, text] of [['i', 'A'], ['b', same ? '=' : alone ? '?' : '≠'], ['i', same ? 'A' : alone ? '–' : 'B']]) {
+    const part = document.createElement(tag);
+    part.textContent = text;
+    lane.append(part);
+  }
+  const strong = document.createElement('strong'), small = document.createElement('small');
+  strong.textContent = same ? name + ': ' + c.value : name;
+  small.textContent = same ? 'İki okuma aynı çıktı, söyledi.'
+    : alone ? 'Yalnız bir okumada var, söylemedi.' : 'İki okuma farklı çıktı, söylemedi.';
+  words.append(strong, small);
+  li.append(lane, words);
+  return li;
+}
+function showResult(r) {
+  const failed = r.error || r.ok === false && !r.answer;
+  say(failed ? 'Okuyamadım. Bir daha deneyelim.' : r.answer, failed ? '' : 'spoken');
+  $('asked').hidden = !(r.question || r.heard);
+  $('asked').textContent = r.heard || r.question || '';
+  const rows = failed ? [] : (r.checked || []).filter(c => c && c.status);
+  $('readers').replaceChildren(...rows.map(readerRow));
+  $('readers').hidden = !rows.length;
+  showFault(r.error || r.vlm_error || '');
+}
+async function readPhoto(id) {
+  try {
+    const r = await fetch('/last.jpg', {headers: H, cache: 'no-store'});
+    if (r.ok && shown === id) showPhoto(URL.createObjectURL(await r.blob()), 'Saatin okuduğu kare');
+  } catch { /* the answer stands without its picture */ }
+}
+function idle() {
+  shown = null;
+  stopVoice();
+  say(IDLE);
+  $('asked').hidden = $('readers').hidden = true;
+  $('caption').hidden = true;
+  showFault('');
+}
+
+/* ---- the bridge ------------------------------------------------------------------------------------------- */
+function takeStatus(s) {
+  $('mode').hidden = !/^(Edge|Local)Reader$/.test(s.reader || '');
+  $('where').textContent = s.web_on ? '' : 'Bu bilgisayarda çalışıyor, internet kullanmıyor';
+  const busy = !!(s.reading || s.stage);
+  if (busy) {
+    if (!working) { stopVoice(); $('readers').hidden = $('asked').hidden = true; }
+    say(s.stage === 'thinking' ? 'İki kez, ayrı ayrı okuyor…' : s.stage === 'steadying' ? 'Sabit durmasını bekliyor…' : 'Fotoğraf çekiliyor…');
+  }
+  const last = s.last, fresh = !!last && last.id !== seen;      // seen outlives Esc: an answer that was put away stays away
+  const onItsWay = !busy && !fresh && Date.now() - askedAt < 1500;      // the bridge has not started on our request yet
+  if (busy !== working && !onItsWay) {
+    setWorking(busy);
+    if (!busy && !fresh) idle();      // stopped without an answer
+  }
+  if (!busy && fresh) {
+    const old = first;      // after a reload the last answer is shown again, not spoken again
+    shown = seen = last.id;
+    showResult(last);
+    if (!last.instant) readPhoto(last.id);
+    if (!old && sound && last.answer && !last.error) speak(last.id);
+  }
+  first = false;
+  const unplugged = s.link && s.link.up === false;
+  if (unplugged) { $('nopicture').textContent = 'Kamera yeniden bağlanıyor'; showFault('Görüntü gelmiyor'); }
+}
+async function poll() {
+  try {
+    const r = await fetch('/status', {cache: 'no-store', signal: AbortSignal.timeout(8000)});
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    misses = 0;
+    if (!online) { online = true; location.reload(); return; }   // a restarted bridge has a new token
+    takeStatus(s);
+  } catch {
+    if (++misses === 3) {
+      online = false;
+      setWorking(false);
+      say('Bir dakika, yeniden açıyoruz.');
+      showFault('Köprüye ulaşılamıyor: uçbirimdeki komutu yeniden verin. Sayfa kendiliğinden bağlanır.');
+    }
+  }
+  setTimeout(poll, online ? 300 : 1000);
+}
+async function camera() {   // the live picture, until there is an answer to look at
+  let n = -1;
+  for (;;) {
+    if (shown !== null || !online || document.hidden) { await new Promise(r => setTimeout(r, 300)); continue; }
+    try {
+      const r = await fetch('/frame?after=' + n, {headers: H, cache: 'no-store'});
+      if (r.status === 200) {
+        n = Number(r.headers.get('X-Frame-N'));
+        const url = URL.createObjectURL(await r.blob());
+        if (shown === null) showPhoto(url, ''); else URL.revokeObjectURL(url);
+      } else {
+        await new Promise(r => setTimeout(r, 200));
+      }
+    } catch { await new Promise(r => setTimeout(r, 1000)); }
+  }
+}
+const post = (path, body) => fetch(path, {method: 'POST', headers: {...H, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})}).catch(() => null);
+function read(question) {   // the answer comes back through /status, like one that was asked on the other page
+  if (working || !online) return;
+  askedAt = Date.now();
+  setWorking(true);
+  stopVoice();
+  $('readers').hidden = true;
+  $('asked').hidden = !question;
+  $('asked').textContent = question || '';
+  say('Fotoğraf çekiliyor…');
+  post(question ? '/ask' : '/read', question ? {question} : {});
+}
+
+/* ---- voice ------------------------------------------------------------------------------------------------ */
+function stopVoice() {
+  voiceRun++;
+  if (voice) { voice.pause(); URL.revokeObjectURL(voice.src); voice.remove(); voice = null; }
+}
+async function speak(id) {
+  stopVoice();
+  const run = voiceRun;
+  try {
+    for (let part = 0, more = true; more; part++) {
+      const r = await fetch('/speech?id=' + id + '&part=' + part, {headers: H, cache: 'no-store'});
+      if (r.status !== 200 || run !== voiceRun) return;
+      more = r.headers.get('X-Speech-More') === '1';
+      const audio = document.createElement('audio');
+      audio.hidden = true;
+      audio.src = URL.createObjectURL(await r.blob());
+      if (run !== voiceRun) { URL.revokeObjectURL(audio.src); return; }
+      document.body.append(audio);
+      voice = audio;
+      await new Promise((over, fail) => { audio.onended = audio.onpause = over; audio.onerror = fail; audio.play().catch(fail); });
+      URL.revokeObjectURL(audio.src);
+      audio.remove();
+      if (run !== voiceRun) return;
+      voice = null;
+    }
+  } catch (e) {
+    if (run === voiceRun && e && e.name === 'NotAllowedError') showFault('Ses için sayfaya bir kez tıklayın.');   // the browser's rule for a new page
+  }
+}
+
+/* ---- the speaker's notes ------------------------------------------------------------------------------------ */
+function showFault(text) {   // the helper's line and, where the guide has one, what to do about it
+  const f = $('fault');
+  const fold = t => t.toLocaleLowerCase('tr-TR');
+  const row = text && plan.ariza.find(a => [...a.belirti.matchAll(/"([^"]+)"/g)].some(m => fold(text).includes(fold(m[1]))));
+  f.hidden = !text;
+  $('notes-open').classList.toggle('alert', !!text);   // the jury sees a dot, the speaker knows where to look
+  f.textContent = row ? text + ' → ' + row.cozum : text;
+}
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function tick() {
+  const el = startedAt ? (Date.now() - startedAt) / 1000 : 0, steps = plan.adimlar, end = steps.length ? steps[steps.length - 1].son : 600;
+  const at = startedAt ? steps.findIndex(s => el < s.son) : -1;
+  $('clock').textContent = mmss(el);
+  $('clock').classList.toggle('over', el > end);
+  const next = at >= 0 ? steps[at + 1] : null;
+  $('left').textContent = !startedAt ? 'Jüri gelince başlatın.' : el > end ? 'Süre doldu.'
+    : next ? mmss(next.bas - el) + ' sonra: ' + next.ne : mmss(end - el) + ' kaldı';
+  [...$('steps').children].forEach((li, i) => i === at ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'));
+  $('start').firstChild.textContent = startedAt ? 'Süreyi sıfırla' : 'Süreyi başlat';
+}
+function setClock(at) { startedAt = at; keep.set('bas', String(at)); tick(); }
+async function loadPlan() {
+  try { plan = await (await fetch('/sunum/plan', {cache: 'no-store'})).json(); } catch { return; }
+  $('steps').replaceChildren(...plan.adimlar.map(s => {
+    const li = document.createElement('li'), t = document.createElement('span');
+    t.textContent = mmss(s.bas) + '–' + mmss(s.son) + ' · ' + s.kim;
+    li.append(t, s.ne);
+    return li;
+  }));
+  $('speech').textContent = plan.konusma;
+  $('faults').replaceChildren(...plan.ariza.map(a => {
+    const d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+    s.textContent = a.belirti;
+    p.textContent = a.cozum + (a.olmazsa ? '. Olmazsa: ' + a.olmazsa : '');
+    d.append(s, p);
+    return d;
+  }));
+  $('design').hidden = !plan.cizimler.length;
+  if (plan.hata) showFault(plan.hata);
+  tick();
+}
+function toggleNotes(on = $('notes').hidden) {
+  if (NOTES_ONLY) return;
+  $('notes').hidden = !on;
+  document.body.classList.toggle('with-notes', on);
+  $('notes-open').setAttribute('aria-pressed', String(on));
+}
+
+/* ---- the next design: only ever with its label ------------------------------------------------------------------ */
+function draw(step = 0) {
+  const list = plan.cizimler;
+  if (!list.length) return;
+  drawingAt = (drawingAt + step + list.length) % list.length;
+  $('drawing-img').src = '/sunum/cizim/' + list[drawingAt].ad + '.png';
+  $('drawing-img').alt = $('drawing-words').textContent = list[drawingAt].yazi;
+  $('drawing').hidden = false;
+}
+const undraw = () => { $('drawing').hidden = true; };
+
+async function freshVisitor() {   // nothing of the last visitor stays on the screen or in the bridge
+  if (working) return;
+  await post('/forget');
+  undraw();
+  idle();
+  const img = $('photo');      // also when no live picture is there to replace it
+  if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+  img.removeAttribute('src');
+  img.hidden = true;
+  $('nopicture').hidden = false;
+  setClock(0);
+}
+function setSound(on) {
+  sound = on;
+  keep.set('ses', on ? '1' : '0');
+  $('sound').setAttribute('aria-pressed', String(on));
+  if (!on) stopVoice();
+}
+function escape() {
+  if (!$('drawing').hidden) undraw();
+  else if (working || voice) { askedAt = 0; stopVoice(); post('/cancel'); }
+  else if (shown !== null) idle();
+  else toggleNotes(false);
+}
+const fullScreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+
+/* ---- keys and buttons (S stays free: on the other page it is Konuş) --------------------------------------------- */
+ASKS.forEach((q, i) => {
+  const b = document.createElement('button'), k = document.createElement('kbd');
+  b.type = 'button';
+  k.textContent = String(i + 1);
+  b.append(q, k);
+  b.addEventListener('click', () => read(q));
+  $('asks').append(b);
+});
+const KEYS = {' ': () => read(), h: () => setSound(!sound), t: () => $('drawing').hidden ? draw() : undraw(), y: freshVisitor, n: () => toggleNotes(),
+  f: fullScreen, b: () => setClock(startedAt ? 0 : Date.now()), Escape: escape,
+  ArrowRight: () => $('drawing').hidden || draw(1), ArrowLeft: () => $('drawing').hidden || draw(-1)};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const onControl = e.target.closest && e.target.closest('button, summary');
+  if (onControl && (e.key === ' ' || e.key === 'Enter')) return;   // the control that has the focus gets its own key
+  const go = KEYS[e.key] || KEYS[e.key.toLocaleLowerCase('tr-TR')] || (ASKS[e.key - 1] && (() => read(ASKS[e.key - 1])));
+  if (!go) return;
+  e.preventDefault();
+  go();
+});
+// A clicked button gives the focus back, or the next Space would press it again instead of reading.
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail) b.blur(); });
+for (const [id, key] of [['read', ' '], ['sound', 'h'], ['design', 't'], ['fresh', 'y'], ['notes-open', 'n'], ['full', 'f'], ['start', 'b']]) {
+  $(id).addEventListener('click', () => KEYS[key]());
+}
+$('drawing').addEventListener('click', () => draw(1));
+let sleepy = 0;
+addEventListener('pointermove', () => {
+  const bar = document.querySelector('.bar');
+  bar.classList.add('awake');
+  clearTimeout(sleepy);
+  sleepy = setTimeout(() => bar.classList.remove('awake'), 4000);
+});
+addEventListener('storage', e => { if (e.key === 'rehber.sunum.bas') { startedAt = Number(e.newValue || 0); tick(); } });
+
+setSound(sound);
+loadPlan();
+setInterval(tick, 500);
+if (NOTES_ONLY) {
+  document.body.classList.add('only-notes');
+  $('notes').hidden = false;
+  sound = false;   // the other window speaks
+}
+poll();
+if (!NOTES_ONLY) camera();
+</script>
+</body>
+</html>

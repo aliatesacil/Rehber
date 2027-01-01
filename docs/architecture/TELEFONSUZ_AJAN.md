@@ -297,6 +297,7 @@ ASCII, `anahtar=değer` çiftleri `;` ile ayrılır, ≤ 320 karakter (24 Aralı
 | `gps` | `0` konum yok, `1` konum var, `2` uydu alıcısı var ama konumu yok (§4.20) |
 | `lage` | Yalnız konum 10 saniyeden eskiyse: yaşı, saniye (§4.20) |
 | `nav` | `0` yol gösterebilir, `1` şimdi gösteriyor ([YOL_TARIFI.md](YOL_TARIFI.md)). Anahtar yoksa bileklik yol tarifi bilmiyor. |
+| `prac` | `1` tuş alıştırmasını biliyor (§4.22). Anahtar yoksa bilmiyor; sunucu yalnız tuşları anlatır. En sonda gider: yer kalmazsa konum değil o düşer. |
 | `hr` | `1`: nabız ölçer var (§4.20). Ölçülen sayı **hiçbir zaman** gönderilmez. |
 | `loc` | `enlem,boylam,doğruluk_m` (6 ondalık); isteğe bağlı |
 | `clock` | 0/1 (saat biliniyor mu) |
@@ -603,6 +604,17 @@ Testler: `gnss_receiver_test`, `locate_flow_test`, `pulse_flow_test`, `pulse_gat
 
 27 Aralık 2026. "Beni X'e götür" denince sunucu yolu ücretsiz harita servislerinden çizer, bileklik yolu kendisi izler ve dönüşleri titreşimle verir. Sözleşmenin tamamı: [YOL_TARIFI.md](YOL_TARIFI.md). Gerçek sokakta ve kartta denenmedi.
 
+### 4.22 Tuş alıştırması
+
+1 Ocak 2027. "Tuşları deneyelim" denince saat, basılan tuşun ne yaptığını söyler ama **yapmaz**: yanlış basma korkusu olmadan öğrenilir. Yalnız mikrofonlu kartta. **Bilgisayarda denendi; kartta ve kullanıcıyla denenmedi.**
+
+- **Ne duyulur, ne hissedilir:** tek basış bir, çift basış iki, üç basış üç kısa titreşim; basılı tutma bir uzun titreşim. Ardından saatin kendi kılavuz cümlesi gelir, bağlantı gerekmez. Yeni ses dosyası eklenmedi, çünkü [ses paketi dolu](../../firmware/esp32/RehberPoc/README.md#ses-paketi-9-aralık-2026); üç basışın (dokunsal saat) cümlesi bu yüzden yok.
+- **Başlangıç:** sunucunun anlatımı sürerken de geçerlidir; basınca anlatım kesilir. Yol gösterilirken açılmaz: orada DUR yolu bitirmelidir.
+- **Bitiş:** art arda iki kez DUR, ya da 30 saniye tuşa basmamak. "Rehber hazır." denir. Anlatım "son cevap" sayılmaz, iki kez basınca tekrarlanmaz.
+- **Acil yardım gerçektir.** İki tuş üç saniye tutulursa çağrı hemen gitmez, 5 saniyelik geri sayım başlar; DUR iptal eder. Çağrıyı alıştırma diye yutmak, gerçek bir yardımı kaçırabilirdi. Düşme sorusu, çalan alarm ve telefondan gelen iş alıştırmayı sessizce bitirir.
+
+Testler: `practice_flow_test` (C++), `practice_test` (Python).
+
 ## 5. Ajan eylemleri (`X-Agent-Actions`)
 
 **Dilbilgisi:** `eylem(,eylem)*`, `eylem := ad | ad=değer`.
@@ -651,6 +663,7 @@ Cihaz bilinmeyen adı ve geçersiz değeri atlar; diğerlerini uygular.
 | `locate` | — | akış | Uydu alıcısını uyandır, konum bulununca "Neredeyim?" sorusunu yeniden gönder (§4.20). Ajan modeline sunulmaz. |
 | `nav` | `start` | akış | Konumu bul, yolu iste, titreşimle götür (§4.21). Ajan modeline sunulmaz: sunucu kullanıcının cümlesinden çıkarır. |
 | `nav` | `stop` | hemen | Yol göstermeyi bitir |
+| `practice` | — | hemen | Tuş alıştırması (§4.22). Ajan modeline sunulmaz. |
 | `forget` | — | akış | Bileklikteki saklı son cevabı (tekrar, sessiz kipte saklanan cevap) sil (§4.11) |
 
 ## 6. Bileklik davranışı (PoC)
@@ -669,7 +682,7 @@ Menüde 17 seçenek var (`kAgentMenu`, `PocRuntime.h`; 16 Aralık 2026'da "Canl�
 
 SOS akoru, ses düzeyi ve dokunsal saat menüdeyken de çalışır.
 
-**Tuş kılavuzu.** Bileklik tuşları kendi ses dosyalarıyla, bağlantısız anlatır: kısa ve çift READ, basılı tutup konuşma (mikrofonsuz kartta menü), STOP ve iki tuşla acil yardım. Kılavuz başarılı bir kurulumdan sonra kendiliğinden çalar; menüden ("Tuşlar nasıl kullanılır") ve ajana "tuşlar nasıl kullanılır" diyerek yeniden dinlenir. STOP keser.
+**Tuş kılavuzu.** Bileklik tuşları kendi ses dosyalarıyla, bağlantısız anlatır: kısa ve çift READ, basılı tutup konuşma (mikrofonsuz kartta menü), STOP ve iki tuşla acil yardım. Kılavuz başarılı bir kurulumdan sonra kendiliğinden çalar; menüden ("Tuşlar nasıl kullanılır") ve ajana "tuşlar nasıl kullanılır" diyerek yeniden dinlenir. STOP keser. Denemek için: "tuşları deneyelim" (§4.22).
 
 **Hatırlatıcılar.** §4.8: süre bileklikte, en çok 4 tane. Vakti gelince boşta olunca bildirim titreşimi ve "Hatırlatma zamanı." gelir; Wi-Fi varsa ardından kullanıcının sözleri çalınır. `X-Device-State` içinde `rem` gönderilir.
 

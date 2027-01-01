@@ -30,7 +30,7 @@ using namespace rehber::poc::agent;
 static const char* kName[] = {"stop", "quiet", "volume", "profile", "rate", "obstacle", "fall", "cloud", "alerts",
                               "read", "look", "light", "seek", "repeat", "clock", "status", "sos", "setup",
                               "glass", "dir", "sounds", "remind", "live", "speed", "forget", "alarm", "alarmoff", "snooze", "update", "pulse", "locate",
-                              "nav-start", "nav-stop"};
+                              "nav-start", "nav-stop", "practice"};
 int main(int argc, char** argv) {
   if (argc > 1 && std::string(argv[1]) == "due") {   // what a wristband sends when a reminder runs out
     std::puts(kReminderDueText);

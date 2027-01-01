@@ -1027,8 +1027,10 @@ class PocRuntime {
     const bool both = keys_.read && keys_.stop;
     if (both && !bothWas_ && (sos_ == SosState::Countdown || sosQueued())) stopAll(nowMs);
     bothWas_ = both;
-    const bool busy = read_ != ReadState::Idle || fall_.state() == health::FallState::PreAlarm ||
-                      clock_.active() || s.audioBusy || sos_ == SosState::Countdown || alarmRinging();
+    practiceStep(nowMs);
+    // While the keys are practised they are timed as on a silent watch: a held STOP must not end as a short one.
+    const bool busy = (!practice_ && (read_ != ReadState::Idle || clock_.active() || s.audioBusy)) ||
+                      fall_.state() == health::FallState::PreAlarm || sos_ == SosState::Countdown || alarmRinging();
     lastAction_ = ux_.poll(keys_.read, keys_.stop, nowMs, busy, true, s.keyFresh && !s.keysDirect ? chord_.lateMs() : 0u);
     onAction(lastAction_, nowMs);
     armStep(armEvent, nowMs);
@@ -1243,6 +1245,7 @@ class PocRuntime {
       if (agent::isSetting(a.kind)) changed |= applySetting(a, nowMs);
       else if (a.kind == agent::ActionKind::Remind) applyReminder(int16_t(a.value), nowMs);
       else if (a.kind == agent::ActionKind::NavStop) endNav(nowMs);
+      else if (a.kind == agent::ActionKind::Practice) startPractice(nowMs);
       else if (agent::isImmediate(a.kind)) applyAlarm(a, nowMs);
       else pending_[pendCount_++] = a;
     }
@@ -1645,7 +1648,7 @@ class PocRuntime {
     d.gpsFix = s_.gpsFix;
     d.clockValid = s_.clockValid;
     d.haveAnswer = haveAnswer_;
-    d.mic = cfg_.micPresent;
+    d.mic = d.practice = cfg_.micPresent;   // the practice is opened by voice
     d.locValid = s_.locValid;
     d.latE7 = s_.latE7;
     d.lonE7 = s_.lonE7;
@@ -1866,6 +1869,7 @@ class PocRuntime {
     return true;
   }
   bool calibrating() const { return calib_ != CalibPhase::Off; }
+  bool practising() const { return practice_; }
   const haptics::PerceptionStaircase& staircase() const { return stair_; }
   uint16_t hapticThreshold() const { return tactonOut_.thresholdPermille(); }
   uint8_t flags() const {
@@ -1998,6 +2002,7 @@ class PocRuntime {
   // ---------------- buttons ----------------
   void onAction(system::UserAction a, uint32_t nowMs) {
     using system::UserAction;
+    if (practice_ && practiceAction(a, nowMs)) return;
     if (calib_ != CalibPhase::Off && calibAction(a, nowMs)) return;
     if (menuOpen_ && menuAction(a, nowMs)) return;
     if (alarmRinging() && alarmAction(a, nowMs)) return;
@@ -2062,7 +2067,7 @@ class PocRuntime {
   // while a key is held, or where the turning arm is the input itself (floor scan, haptic pointer).
   // Neither the arm nor the voice may come between the wearer and these.
   bool handsFreeBlocked() const {
-    return menuOpen_ || calib_ != CalibPhase::Off || keys_.read || keys_.stop || fall_.state() != health::FallState::Idle ||
+    return practice_ || menuOpen_ || calib_ != CalibPhase::Off || keys_.read || keys_.stop || fall_.state() != health::FallState::Idle ||
            sos_ != SosState::Idle || sosQueued() || pointerOn_ || pointerPending_ || read_ == ReadState::GlassAim ||
            read_ == ReadState::GlassCapture;
   }
@@ -2166,7 +2171,7 @@ class PocRuntime {
       io_.prompt(Prompt::SosCancelled);
     }
     pendCount_ = pendHead_ = 0;
-    menuOpen_ = false;
+    menuOpen_ = practice_ = false;
     if (dropLate) endNav(nowMs);   // the key stops the way too; two turns of the arm only what is running
     else if (read_ == ReadState::Routing) dropRequest(nowMs);
     navTell_ = false;
@@ -2635,7 +2640,7 @@ class PocRuntime {
     // Something else took over before the "sos" got its turn (a page read): it does not wait for that to end.
     if (sosQueued() && read_ != ReadState::Idle && read_ != ReadState::AgentPlaying) dropPending(nowMs);
     if (pendHead_ >= pendCount_ || read_ != ReadState::Idle || s_.audioBusy || sos_ == SosState::Countdown ||
-        fall_.state() == health::FallState::PreAlarm || calib_ != CalibPhase::Off)
+        fall_.state() == health::FallState::PreAlarm || calib_ != CalibPhase::Off || practice_)
       return;
     if (pending_[pendHead_].kind == agent::ActionKind::NavStart && (player_.busy() || clock_.active())) return;   // Bluetooth holds the loop up
     const agent::Action a = pending_[pendHead_++];
@@ -3328,7 +3333,7 @@ class PocRuntime {
     // Between two live frames counts as free: a reminder must not wait up to 10 minutes.
     const bool liveWait = read_ == ReadState::LiveWait;
     const bool busy = (read_ != ReadState::Idle && !liveWait) || liveDir_ != 0 || s_.audioBusy || clock_.active() || player_.busy() ||
-                      pointerOn_ || pointerPending_ || glassGuidePending_ || menuOpen_ || pendHead_ < pendCount_ ||
+                      pointerOn_ || pointerPending_ || glassGuidePending_ || menuOpen_ || practice_ || pendHead_ < pendCount_ ||
                       sos_ == SosState::Countdown || sos_ == SosState::Sending ||
                       fall_.state() == health::FallState::PreAlarm || calib_ != CalibPhase::Off || ring_ == Ring::On;
     if (busy) return;
@@ -3383,7 +3388,7 @@ class PocRuntime {
     if (ring_ == Ring::Snoozed && int32_t(nowMs - ringAtMs_) >= 0) startRing(nowMs);
     const bool held = (read_ != ReadState::Idle && read_ != ReadState::LiveWait) || sos_ == SosState::Countdown ||
                       sos_ == SosState::Sending || fall_.state() == health::FallState::PreAlarm ||
-                      calib_ != CalibPhase::Off || menuOpen_ || camera_;
+                      calib_ != CalibPhase::Off || menuOpen_ || practice_ || camera_;
     if (alarmMissed_ && !held && !alarmPending() && !s_.audioBusy && !player_.busy()) {
       alarmMissed_ = false;
       playTacton(haptics::TactonId::Reminder, nowMs);
@@ -3864,7 +3869,7 @@ class PocRuntime {
   // cancelled), the camera stops, any speech stops and the reply's pending actions are dropped.
   void abortForSos(uint32_t nowMs) {
     pendCount_ = pendHead_ = 0;
-    menuOpen_ = false;
+    menuOpen_ = practice_ = false;
     if (liveOn_) {   // the alarm first: the loop ends without a word
       if (isLiveState(read_)) liveHalt(nowMs);
       liveOn_ = livePaused_ = false;
@@ -4323,7 +4328,7 @@ class PocRuntime {
   // Something runs: no rest, no restart.
   bool working() const {
     return read_ != ReadState::Idle || sosLocate_ || s_.audioBusy || s_.netBusy || s_.drumMoving || player_.busy() ||
-           clock_.active() || tapOn_ || sos_ != SosState::Idle || menuOpen_ ||
+           clock_.active() || tapOn_ || sos_ != SosState::Idle || menuOpen_ || practice_ ||
            linkState_ != LinkState::Idle || pendHead_ < pendCount_ ||
            fall_.state() != health::FallState::Idle || pointerOn_ || pointerPending_ ||
            glassGuidePending_ || pendingSound_ != 0 || remindFetch_ || calib_ != CalibPhase::Off || liveOn_ ||
@@ -4487,6 +4492,91 @@ class PocRuntime {
     if (calib_ == CalibPhase::Off) return;
     calib_ = CalibPhase::Off;
     if (say) io_.prompt(Prompt::CalibCancelled);
+  }
+
+  // ---------------- key practice (section 4.22) ----------------
+  // The wearer presses, the watch answers with the count of what it took (one vibration a tap, two a double, a long one
+  // for a held key) and its own guide sentence, and does nothing else. No new clips: the shared sound pack is full.
+  // A real emergency is never practice: the SOS keys start the countdown that STOP cancels; a fall, an alarm or anything
+  // the phone starts ends the practice.
+  void startPractice(uint32_t nowMs) {
+    if (sos_ != SosState::Idle || fall_.state() != health::FallState::Idle || alarmRinging() || nav_ != Nav::Off ||
+        calib_ != CalibPhase::Off || read_ != ReadState::Idle)
+      return;
+    practice_ = true;
+    practiceStops_ = 0;
+    practiceMs_ = nowMs;
+  }
+
+  void endPractice(uint32_t nowMs) {
+    practice_ = false;
+    hushPractice();
+    forgetAnswer();   // the introduction: two taps would say it again
+    playTacton(haptics::TactonId::ReadAccepted, nowMs);
+    io_.prompt(Prompt::Ready);
+  }
+
+  void hushPractice() {   // a press goes on over the introduction or the last explanation
+    io_.stopAudio();
+    if (read_ != ReadState::AgentPlaying) return;
+    read_ = ReadState::Idle;
+    load_.release(system::Load::Speech);
+  }
+
+  void practiceStep(uint32_t nowMs) {
+    if (!practice_) return;
+    if (fall_.state() != health::FallState::Idle || alarmRinging() || sos_ != SosState::Idle ||
+        (read_ != ReadState::Idle && read_ != ReadState::AgentPlaying)) {
+      practice_ = false;   // without a word: what came instead speaks
+      return;
+    }
+    if (s_.audioBusy || keys_.read || keys_.stop) practiceMs_ = nowMs;
+    else if (uint32_t(nowMs - practiceMs_) >= kPracticeIdleMs) endPractice(nowMs);
+  }
+
+  void practiceTell(uint8_t pulses, uint16_t onMs, Prompt what, uint32_t nowMs) {
+    practiceMs_ = nowMs;
+    hushPractice();
+    tapPulse_ = haptics::TapPulse{onMs, 160, 1000, pulses};
+    tapLevel_ = tactonOut_.map(tapPulse_.intensityPermille, haptics::CueClass::Normal);
+    tapStartMs_ = nowMs;
+    tapOn_ = true;
+    if (what != Prompt::None) io_.prompt(what);
+  }
+
+  // True = consumed.
+  bool practiceAction(system::UserAction a, uint32_t nowMs) {
+    using system::UserAction;
+    constexpr uint16_t kShort = 100, kHeld = 400;
+    const Prompt hold = cfg_.micPresent ? Prompt::GuideTalk : Prompt::GuideMenu;
+    if (a == UserAction::None) return false;
+    if (a == UserAction::PreWarmCamera) {   // the key's own click, without waking the camera
+      playTacton(haptics::TactonId::KeyClick, nowMs);
+      return true;
+    }
+    if (a != UserAction::StopAll) practiceStops_ = 0;
+    switch (a) {
+      case UserAction::ReadOrCapture: practiceTell(1, kShort, Prompt::GuideRead, nowMs); break;
+      case UserAction::RepeatLastRead: practiceTell(2, kShort, Prompt::GuideRead, nowMs); break;
+      case UserAction::HapticClock: practiceTell(3, kShort, Prompt::None, nowMs); break;
+      case UserAction::AskVoice:
+      case UserAction::SpeakStatus: practiceTell(1, kHeld, hold, nowMs); break;
+      case UserAction::CycleVolume: practiceTell(1, kHeld, Prompt::GuideStop, nowMs); break;
+      case UserAction::StopAll:
+        if (++practiceStops_ >= 2) endPractice(nowMs);
+        else practiceTell(1, kShort, Prompt::GuideStop, nowMs);
+        break;
+      case UserAction::SosTrigger:
+        practice_ = false;
+        hushPractice();
+        forgetAnswer();
+        playTacton(haptics::TactonId::SosCountdown, nowMs);
+        startSosCountdown(nowMs);
+        sosKind_ = agent::SosKind::Manual;
+        break;
+      default: break;
+    }
+    return true;
   }
 
   void link(uint32_t nowMs) {
@@ -4694,6 +4784,11 @@ class PocRuntime {
   CalibPhase calib_ = CalibPhase::Off;
   uint16_t calibLevel_ = 0;
   uint32_t calibAtMs_ = 0, calibSeed_ = 0x2545F491u;
+  // key practice (1 Jan 2027)
+  bool practice_ = false;
+  uint8_t practiceStops_ = 0;
+  uint32_t practiceMs_ = 0;
+  static constexpr uint32_t kPracticeIdleMs = 30000;
   static constexpr uint32_t kCalibIntroMs = 1500, kCalibPulseMs = 150, kCalibAnswerMs = 5000;
   static constexpr uint32_t kCalibGapMs = 1200, kCalibJitterMs = 800;
   // live look / panel guide (16 Dec 2026)

@@ -2005,6 +2005,9 @@ class PocRuntime {
     if (practice_ && practiceAction(a, nowMs)) return;
     if (calib_ != CalibPhase::Off && calibAction(a, nowMs)) return;
     if (menuOpen_ && menuAction(a, nowMs)) return;
+    if (cutByRing_ && uint32_t(nowMs - ringLockMs_) >= kRingLockMs) cutByRing_ = false;
+    // That tap was still meant for the practice: it must not close an alarm the wearer has not heard yet.
+    if (cutByRing_ && alarmRinging() && a != UserAction::None && a != UserAction::SosTrigger) return;
     if (alarmRinging() && alarmAction(a, nowMs)) return;
     if (read_ == ReadState::Updating && a != UserAction::None && a != UserAction::PreWarmCamera && a != UserAction::SosTrigger) {
       stopUpdate(nowMs);   // any key: the wearer comes first
@@ -3330,6 +3333,11 @@ class PocRuntime {
         due = i;
     }
     if (due == remindCount_) return;
+    if (practice_ && read_ == ReadState::Idle) {   // who keeps trying the keys must not miss the medicine
+      practice_ = false;
+      hushPractice();
+      return;
+    }
     // Between two live frames counts as free: a reminder must not wait up to 10 minutes.
     const bool liveWait = read_ == ReadState::LiveWait;
     const bool busy = (read_ != ReadState::Idle && !liveWait) || liveDir_ != 0 || s_.audioBusy || clock_.active() || player_.busy() ||
@@ -3388,15 +3396,15 @@ class PocRuntime {
     if (ring_ == Ring::Snoozed && int32_t(nowMs - ringAtMs_) >= 0) startRing(nowMs);
     const bool held = (read_ != ReadState::Idle && read_ != ReadState::LiveWait) || sos_ == SosState::Countdown ||
                       sos_ == SosState::Sending || fall_.state() == health::FallState::PreAlarm ||
-                      calib_ != CalibPhase::Off || menuOpen_ || practice_ || camera_;
-    if (alarmMissed_ && !held && !alarmPending() && !s_.audioBusy && !player_.busy()) {
+                      calib_ != CalibPhase::Off || menuOpen_ || camera_;   // not the key practice: a ring ends it
+    if (alarmMissed_ && !held && !practice_ && !alarmPending() && !s_.audioBusy && !player_.busy()) {
       alarmMissed_ = false;
       playTacton(haptics::TactonId::Reminder, nowMs);
       if (!prefs_.quietMode) io_.prompt(Prompt::AlarmMissed);
     }
     // After a power cut only the network knows the time. Until it comes no alarm rings, and the wearer has to hear that.
     if (s_.clockValid) clockTold_ = true;
-    else if (!clockTold_ && alarms_.count() && uint32_t(nowMs - beganMs_) >= kNoClockMs && !held && !s_.audioBusy && !player_.busy()) {
+    else if (!clockTold_ && alarms_.count() && uint32_t(nowMs - beganMs_) >= kNoClockMs && !held && !practice_ && !s_.audioBusy && !player_.busy()) {
       clockTold_ = true;
       playTacton(haptics::TactonId::Reminder, nowMs);
       if (!prefs_.quietMode) io_.prompt(Prompt::ClockUnknown);
@@ -4528,6 +4536,11 @@ class PocRuntime {
     if (fall_.state() != health::FallState::Idle || alarmRinging() || sos_ != SosState::Idle ||
         (read_ != ReadState::Idle && read_ != ReadState::AgentPlaying)) {
       practice_ = false;   // without a word: what came instead speaks
+      if (alarmRinging()) {
+        hushPractice();
+        cutByRing_ = true;
+        ringLockMs_ = nowMs;
+      }
       return;
     }
     if (s_.audioBusy || keys_.read || keys_.stop) practiceMs_ = nowMs;
@@ -4785,10 +4798,11 @@ class PocRuntime {
   uint16_t calibLevel_ = 0;
   uint32_t calibAtMs_ = 0, calibSeed_ = 0x2545F491u;
   // key practice (1 Jan 2027)
-  bool practice_ = false;
+  bool practice_ = false, cutByRing_ = false;
+  uint32_t ringLockMs_ = 0;
   uint8_t practiceStops_ = 0;
   uint32_t practiceMs_ = 0;
-  static constexpr uint32_t kPracticeIdleMs = 30000;
+  static constexpr uint32_t kPracticeIdleMs = 30000, kRingLockMs = 1500;
   static constexpr uint32_t kCalibIntroMs = 1500, kCalibPulseMs = 150, kCalibAnswerMs = 5000;
   static constexpr uint32_t kCalibGapMs = 1200, kCalibJitterMs = 800;
   // live look / panel guide (16 Dec 2026)

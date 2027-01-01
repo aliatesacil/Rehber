@@ -37,6 +37,54 @@ class LineTest(unittest.TestCase):
         self.assertEqual(asked.answer_for('Kaç tablet var?', 'PAROL', 'Doz 500 mg.'), 'Doz 500 mg.')
 
 
+class TwoQuestionsTest(unittest.TestCase):
+    """"Parti numarası ve son kullanma tarihi ne?": yalnız biri cevaplanıyor, öbürünün atlandığı söylenmiyordu (1 Ocak 2027)."""
+    BOX = BOX + '\nFiyat: 64,90 TL'
+
+    def test_only_a_sentence_whose_every_part_is_on_the_label_is_split(self):
+        for question, count in (('Parti numarası ve son kullanma tarihi ne?', 2), ('Son kullanma tarihi ve dozu ne?', 2), ('Kaç lira? Kaç tablet var?', 2),
+                                ('Son kullanma tarihi, dozu ve parti numarası ne?', 3), ('Alerjen var mı, fiyatı ne?', 2),
+                                ('Parti ve seri numarası ne?', 1), ('Telefonu ve numarası ne?', 1), ('Süt ve fındık var mı?', 1), ('Bu ne ve kaç lira?', 1),
+                                ('Günde kaç tablet ve nasıl içilir?', 1), ('Bunu içebilir miyim ve son kullanma tarihi ne?', 1), ('Kaç tablet var?', 1)):
+            self.assertEqual(len(asked.question_parts(app, question)), count, question)
+        self.assertEqual((asked.question_parts(app, ''), asked.question_parts(app, None)), ([''], [None]))
+
+    def ask(self, question, first=None, second=None):
+        """Sunucunun katı, kameranın yerine hazır iki okumayla."""
+        engine, first = app.Engine(), first or self.BOX
+
+        def reading(jpeg, question='', **kwargs):
+            engine.last_read_text = first
+
+            def answer(text, withheld=()):
+                return app.answer_question(text, question=question, read_mode='smart', profile='yetiskin', today=None, withheld=withheld)
+            return engine._offline_checked(answer(first), first, second or first, 'yetiskin', None, None, None, answer)
+        engine.ask = reading
+        return asked.install_engine(engine).ask(b'', question=question)
+
+    def test_both_are_answered(self):
+        self.assertEqual(self.ask('Parti numarası ve son kullanma tarihi ne?')['answer'], 'Parti No: A1234. Son kullanma tarihi 08.2028.')
+        self.assertEqual(self.ask('Kaç lira ve kaç tablet var?')['answer'], 'Tutar 64,90 TL. 20 tablet.')
+        both = self.ask('Son kullanma tarihi ve dozu ne?')
+        self.assertIn('08.2028', both['answer'])
+        self.assertIn('500 mg', both['answer'])
+        self.assertTrue(both['answer'].startswith(both['first_sentence']))
+
+    def test_each_half_keeps_the_two_reader_rule(self):
+        out = self.ask('Parti numarası ve son kullanma tarihi ne?', second=self.BOX.replace('08.2028', '03.2026'))
+        self.assertIn('Parti No: A1234.', out['answer'])
+        self.assertNotRegex(out['answer'], r'08\.2028|03\.2026')
+        self.assertIn('doğrulayamadım', out['answer'])
+        self.assertNotIn(out['offline_check'], (None, 'agree'))
+        self.assertFalse(out['verified'])
+
+    def test_a_dose_is_no_answer_to_how_many(self):
+        self.assertEqual(self.ask('Kaç tablet var?')['answer'], '20 tablet.')
+        self.assertEqual(self.ask('Kaç tablet var?', first='PARASEN 500 mg\nSKT: 08.2028')['answer'], asked.NOT_ON_LABEL)
+        self.assertEqual(self.ask('Kaç tablet var?', second=self.BOX.replace('20 tablet', '28 tablet'))['answer'], asked.NOT_ON_LABEL)
+        self.assertIn('500 mg', self.ask('Dozu ne?')['answer'])
+
+
 class SpeechTest(unittest.TestCase):
     def test_every_twelve_hours_is_no_bus_line(self):
         self.assertEqual(asked.without_false_line('Doz 500 mg. Hat 12.', 'Amoksil 500 mg\n12 saatte bir'), 'Doz 500 mg.')

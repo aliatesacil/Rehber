@@ -149,9 +149,6 @@ def coach(app, answer, framing, profile, question):
     return f'{answer} {way}' if way and way not in answer else answer
 
 
-_NOT_ON_LABEL = 'Bunu etikette okuyamadım.'
-
-
 class EdgeReader(base.LocalReader):
     """Yalnız Tesseract (--vlm=): kareden taşan sayı söylenmez, yön söylenir (services/ocr/cut_frame.py)."""
     framing = None
@@ -161,10 +158,14 @@ class EdgeReader(base.LocalReader):
         cut_frame.install_engine(self.engine)
 
     def _ask(self, jpeg, question):
+        parts = asked.question_parts(self.app, question)
+        if len(parts) > 1:
+            answers = [self._ask(jpeg, part) for part in parts]
+            return {**answers[0], 'answer': base.bridge_tools.join_part_answers(answers)}
         r = super()._ask(jpeg, question)
         self.framing = r.get('framing')
-        if asked.is_asked(question):      # "Kaç tablet var?" sorusuna "500 mg" deniyordu (1 Ocak 2027)
-            r = {**r, 'answer': asked.line_for(question, self.engine.last_read_confirmed) or _NOT_ON_LABEL}
+        if asked.is_asked(question):
+            r = {**r, 'answer': asked.line_for(question, self.engine.last_read_confirmed) or asked.NOT_ON_LABEL}
         return r
 
     def __call__(self, jpeg, question=None):
@@ -239,15 +240,18 @@ class PatientReader(base.OllamaReader):
             text = ''
         about = medicine
         if not crossing and not may_i and not about:
-            printed = asked.is_asked(question)
-            if printed and not text:
+            printed, several = asked.is_asked(question), len(asked.question_parts(self.app, question)) > 1
+            if (printed or several) and not text:
                 try:
                     text = self.transcribe(jpeg)[0]
                 except (OSError, ValueError):      # aşağıdaki soru aynı hatayı söyler
                     pass
-            if printed and text and self.app.classify_question_intent(question) not in self.ASK_TEXT_INTENTS:
+            if (printed or several) and text and (several or self.app.classify_question_intent(question) not in self.ASK_TEXT_INTENTS):
                 ocr_text = ocr_future.result() or '' if ocr_future is not None else ocr_text
-                self._text_answer(text, ocr_text, diag, today, question)
+                facts, checked = self._text_answer(text, ocr_text, diag, today, question)
+                if several:
+                    return {**info, 'ocr_text': ocr_text, 'kind': 'ask', 'question': question, 'intent': 'line', 'ask_path': 'text',
+                            'ok': True, 'diagnosis': '', 'answer': facts, 'full_text': text, 'checked': checked}
                 line = asked.line_for(question, self.engine.last_read_confirmed)
                 if line:
                     return {**info, 'ocr_text': ocr_text, 'kind': 'ask', 'question': question, 'intent': 'line', 'ask_path': 'text',
@@ -304,9 +308,11 @@ class PatientReader(base.OllamaReader):
             return engine._offline_checked(answer(text), text, ocr_text, prof, today, None, None, answer)
         letter = not app.is_medicine(text) and app.classify_question_intent(question or '', self.mode) == 'summary'
         text = asked.unwrapped(text) if letter else text
-        parts = base.bridge_tools.medicine_parts(app, question)
-        said = [read(part) for part in parts or (question,)]
-        speech = asked.answer_for(question, engine.last_read_confirmed, base.bridge_tools.join_part_answers(said) if parts else said[0]['answer'])
+        parts = asked.question_parts(app, question)
+        parts = parts if len(parts) > 1 else base.bridge_tools.medicine_parts(app, question) or parts
+        said = [read(part) for part in parts]
+        said = [{**one, 'answer': asked.label_answer(app, part, engine.last_read_confirmed, one['answer'])} for part, one in zip(parts, said)]
+        speech = base.bridge_tools.join_part_answers(said) if len(said) > 1 else said[0]['answer']
         speech = cut_frame.flowing(speech)
         speech = cut_frame.scene.filter_unsafe_speech(speech, profile=prof, of_picture=False)[0]
         speech = cut_frame.guard(speech, seen, self.profile, ocr_text)      # yanında SKT yazmayan tarih de

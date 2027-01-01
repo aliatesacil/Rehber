@@ -677,7 +677,7 @@ class HelperProcessTest(unittest.TestCase):
     @unittest.skipUnless(Path(dc.SYSTEM_PYTHON).exists(), 'sistem Python yok')
     def test_real_helper_refuses_bad_usage(self):
         got = dc.AtspiHelper()('nonsense')
-        self.assertIn(got.get('error'), ('usage', 'no_atspi: Namespace Atspi not available'))
+        self.assertRegex(got.get('error') or '', r'^(?:usage$|no_atspi: )')      # the reason differs: no Atspi, or no PyGObject for this Python
 
 
 @unittest.skipUnless(os.environ.get('REHBER_DESK_LIVE') == '1' and shutil.which('python3'),

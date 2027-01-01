@@ -4,6 +4,17 @@ Bu dosya, 28 Kasım 2026 öncesi README içindeki geliştirme günlüğünü kor
 
 ---
 
+Son eklenenlerin gözden geçirilmesi — 1 Ocak 2027. Kullanıcı: "her şeyin üstünden geç, kalan hataları düzelt." **Kartta denenmedi.** Bulunan hataların çoğu bir önceki kayıttaki yeni özelliklerdeydi; hepsi önce testle ya da ölçümle gösterildi, sonra düzeltildi.
+
+- **Saat, en ağırı:** tuş alıştırması sürerken vakti gelen ilaç alarmı ve hatırlatıcı, tuşa basıldıkça susuyordu. Artık alıştırmayı hemen bitirir; alarm başlarken basılan tuş alarmı kapatmaz.
+- **İki sorulu cümle:** "Parti numarası ve son kullanma tarihi ne?" sorusunun yalnız ilk yarısı cevaplanıyor, öbürü sessizce atlanıyordu: eskiden beri, hem masa düzeneğinde hem saatin sunucusunda. Artık ikisi de, her biri iki okuma kuralıyla söylenir (`services/ocr/asked.py`).
+- **"Kaç tablet var?"** sorusuna, tablet satırı okunamadığında saatin sunucusu da dozu söylüyordu ("500 mg"). Artık "Bunu etikette okuyamadım." der. Deney A bu dosyayı kullanmaz; donuk okuma kodu değişmedi.
+- **Jüri ekranı:** cevapta geçmeyen değere de "söyledi" yazıyordu; başka pencereden silinen cevap ve fotoğraf ekranda kalıyordu; not penceresindeki **H** ikinci bir ses açıyordu, **T** çizimi jüriye değil konuşmacıya açıyordu; kablo dönünce arıza satırı kalkmıyordu; okuma uzak sunucuda yapılırken de "internet kullanmıyor" yazabiliyordu. Tam ekranda Esc yalnız ekranı küçültüyordu: sesi de keser oldu, yeni **D** tuşu tam ekrandan çıkmadan durdurur.
+- **"Tuşları denemek istemiyorum"** alıştırmayı açıyordu.
+- **Testler:** jüri ekranı artık gerçek Firefox'ta da sınanıyor (`sunum_browser_test.py`; eski sayfada bu hataları yakaladığı görüldü). İki eski test, bilgisayarda ffmpeg ya da PyGObject olup olmamasına göre kalıyordu; düzeltildi. Firefox sürücüsü bazı kurulumlarda arkada süreç bırakıyordu. Üç kartın derlemesindeki tek uyarı (`kLoc`) giderildi.
+
+---
+
 Sunum ve kullanım kolaylığı — 1 Ocak 2027. Kullanıcı: "sunumu ve kullanımı kolaylaştıracak özellikler ekle ve rafine et." **Hepsi bilgisayarda denendi: sahte kart ve Chromium. Gerçek kartta, sergi dizüstünde ve bir kullanıcıyla denenmedi.** Donuk okuma dosyalarına dokunulmadı.
 
 - **Jüri ekranı** (`/sunum`; `scripts/hardware/sunum.py`, `sunum.html`): cevap büyük puntoyla, okunan kare ve iki okumanın aynı çıkıp çıkmadığı. Uyuşmayan değer ekrana da yazılmaz. Okuma, hazır sorular, sonraki tasarım ve yeni ziyaretçi tek tuşla. Konuşmacının notları ve süresi ayrı pencerede (`/sunum?notlar`); adımlar `SERGI_GUNU.md` tablosundan okunur.

@@ -117,6 +117,7 @@ body.only-notes .notes { position: static; width: auto; max-width: 900px; margin
   <div id="asks">
   <button type="button" class="go" id="read">Oku<kbd>Boşluk</kbd></button>
   </div><div>
+  <button type="button" id="stop">Dur<kbd>D</kbd></button>
   <button type="button" id="sound" aria-pressed="true">Ses<kbd>H</kbd></button>
   <button type="button" id="design">Sonraki tasarım<kbd>T</kbd></button>
   <button type="button" id="fresh">Yeni ziyaretçi<kbd>Y</kbd></button>
@@ -201,15 +202,23 @@ function readerRow(c) {
   li.append(lane, words);
   return li;
 }
+// The bridge lists every number of the box; only what this answer says, or says it leaves out, belongs under it.
+function aboutThis(answer, c) {
+  if (c.status !== 'verified') return !!KINDS[c.kind] && answer.includes(KINDS[c.kind].replace(' bilgisi', ''));      // "Doz doğrulanamadı." in the expert's words
+  for (let at = answer.indexOf(c.value); c.value && at >= 0; at = answer.indexOf(c.value, at + 1)) {
+    if (!/\d/.test((answer[at - 1] || '') + (answer[at + c.value.length] || ''))) return true;      // "50 mg" is not in "150 mg"
+  }
+  return false;
+}
 function showResult(r) {
   const failed = r.error || r.ok === false && !r.answer;
   say(failed ? 'Okuyamadım. Bir daha deneyelim.' : r.answer, failed ? '' : 'spoken');
   $('asked').hidden = !(r.question || r.heard);
   $('asked').textContent = r.heard || r.question || '';
-  const rows = failed ? [] : (r.checked || []).filter(c => c && c.status);
+  const rows = failed ? [] : (r.checked || []).filter(c => c && c.status && aboutThis(r.answer || '', c));
   $('readers').replaceChildren(...rows.map(readerRow));
   $('readers').hidden = !rows.length;
-  showFault(r.error || r.vlm_error || '');
+  setFault('read', r.error || r.vlm_error || '');
 }
 async function readPhoto(id) {
   try {
@@ -223,16 +232,25 @@ function idle() {
   say(IDLE);
   $('asked').hidden = $('readers').hidden = true;
   $('caption').hidden = true;
-  showFault('');
+  setFault('read', '');
+}
+function wipe() {   // also the photo: no live picture may be there to replace it
+  undraw();
+  idle();
+  const img = $('photo');
+  if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+  img.removeAttribute('src');
+  img.hidden = true;
+  $('nopicture').hidden = false;
 }
 
 /* ---- the bridge ------------------------------------------------------------------------------------------- */
 function takeStatus(s) {
   $('mode').hidden = !/^(Edge|Local)Reader$/.test(s.reader || '');
-  $('where').textContent = s.web_on ? '' : 'Bu bilgisayarda çalışıyor, internet kullanmıyor';
+  $('where').textContent = plan.yerel && !s.web_on && !s.connectors ? 'Bu bilgisayarda çalışıyor, internet kullanmıyor' : '';
   const busy = !!(s.reading || s.stage);
   if (busy) {
-    if (!working) { stopVoice(); $('readers').hidden = $('asked').hidden = true; }
+    if (!working) { stopVoice(); undraw(); $('readers').hidden = $('asked').hidden = true; }
     say(s.stage === 'thinking' ? 'İki kez, ayrı ayrı okuyor…' : s.stage === 'steadying' ? 'Sabit durmasını bekliyor…' : 'Fotoğraf çekiliyor…');
   }
   const last = s.last, fresh = !!last && last.id !== seen;      // seen outlives Esc: an answer that was put away stays away
@@ -241,16 +259,19 @@ function takeStatus(s) {
     setWorking(busy);
     if (!busy && !fresh) idle();      // stopped without an answer
   }
+  if (!busy && !last && shown !== null) wipe();      // "Geçmişi sil" on another page, or Y in the notes window
   if (!busy && fresh) {
     const old = first;      // after a reload the last answer is shown again, not spoken again
     shown = seen = last.id;
+    if (!old) undraw();
     showResult(last);
     if (!last.instant) readPhoto(last.id);
     if (!old && sound && last.answer && !last.error) speak(last.id);
   }
   first = false;
-  const unplugged = s.link && s.link.up === false;
-  if (unplugged) { $('nopicture').textContent = 'Kamera yeniden bağlanıyor'; showFault('Görüntü gelmiyor'); }
+  const unplugged = !!s.link && s.link.up === false;
+  $('nopicture').textContent = unplugged ? 'Kamera yeniden bağlanıyor' : 'Kamera bekleniyor';
+  setFault('link', unplugged ? 'Görüntü gelmiyor' : '');
 }
 async function poll() {
   try {
@@ -265,7 +286,7 @@ async function poll() {
       online = false;
       setWorking(false);
       say('Bir dakika, yeniden açıyoruz.');
-      showFault('Köprüye ulaşılamıyor: uçbirimdeki komutu yeniden verin. Sayfa kendiliğinden bağlanır.');
+      setFault('bridge', 'Köprüye ulaşılamıyor: uçbirimdeki komutu yeniden verin. Sayfa kendiliğinden bağlanır.');
     }
   }
   setTimeout(poll, online ? 300 : 1000);
@@ -292,6 +313,7 @@ function read(question) {   // the answer comes back through /status, like one t
   askedAt = Date.now();
   setWorking(true);
   stopVoice();
+  undraw();
   $('readers').hidden = true;
   $('asked').hidden = !question;
   $('asked').textContent = question || '';
@@ -318,6 +340,7 @@ async function speak(id) {
       if (run !== voiceRun) { URL.revokeObjectURL(audio.src); return; }
       document.body.append(audio);
       voice = audio;
+      audio.onplaying = () => setFault('voice', '');
       await new Promise((over, fail) => { audio.onended = audio.onpause = over; audio.onerror = fail; audio.play().catch(fail); });
       URL.revokeObjectURL(audio.src);
       audio.remove();
@@ -325,11 +348,18 @@ async function speak(id) {
       voice = null;
     }
   } catch (e) {
-    if (run === voiceRun && e && e.name === 'NotAllowedError') showFault('Ses için sayfaya bir kez tıklayın.');   // the browser's rule for a new page
+    if (run === voiceRun && e && e.name === 'NotAllowedError') setFault('voice', 'Ses için jüri ekranına bir kez tıklayın.');   // the browser's rule for a new page
   }
 }
 
 /* ---- the speaker's notes ------------------------------------------------------------------------------------ */
+const faults = {};
+function setFault(from, text) {   // each source clears its own: a cable that is back takes only the cable's line away
+  if ((faults[from] || '') === text) return;
+  faults[from] = text;
+  if (from === 'voice' && wire && !NOTES_ONLY) wire.postMessage({voice: text});      // the speaker may be looking at the other window
+  showFault(faults.bridge || faults.link || faults.voice || faults.read || faults.plan || '');
+}
 function showFault(text) {   // the helper's line and, where the guide has one, what to do about it
   const f = $('fault');
   const fold = t => t.toLocaleLowerCase('tr-TR');
@@ -368,7 +398,7 @@ async function loadPlan() {
     return d;
   }));
   $('design').hidden = !plan.cizimler.length;
-  if (plan.hata) showFault(plan.hata);
+  setFault('plan', plan.hata || '');
   tick();
 }
 function toggleNotes(on = $('notes').hidden) {
@@ -390,15 +420,13 @@ function draw(step = 0) {
 const undraw = () => { $('drawing').hidden = true; };
 
 async function freshVisitor() {   // nothing of the last visitor stays on the screen or in the bridge
-  if (working) return;
+  if (working) {
+    askedAt = 0;
+    await post('/cancel');
+    for (let i = 0; i < 30 && working; i++) await new Promise(r => setTimeout(r, 100));
+  }
   await post('/forget');
-  undraw();
-  idle();
-  const img = $('photo');      // also when no live picture is there to replace it
-  if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
-  img.removeAttribute('src');
-  img.hidden = true;
-  $('nopicture').hidden = false;
+  wipe();
   setClock(0);
 }
 function setSound(on) {
@@ -413,7 +441,17 @@ function escape() {
   else if (shown !== null) idle();
   else toggleNotes(false);
 }
-const fullScreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+let leaving = false;      // F, not the browser's own Esc
+const fullScreen = () => {
+  leaving = !!document.fullscreenElement;
+  if (leaving) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
+};
+// In full screen the browser keeps Esc for itself: whoever pressed it to silence the watch gets that too.
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) return;
+  if (!leaving && (working || voice)) escape();
+  leaving = false;
+});
 
 /* ---- keys and buttons (S stays free: on the other page it is Konuş) --------------------------------------------- */
 ASKS.forEach((q, i) => {
@@ -425,8 +463,19 @@ ASKS.forEach((q, i) => {
   $('asks').append(b);
 });
 const KEYS = {' ': () => read(), h: () => setSound(!sound), t: () => $('drawing').hidden ? draw() : undraw(), y: freshVisitor, n: () => toggleNotes(),
-  f: fullScreen, b: () => setClock(startedAt ? 0 : Date.now()), Escape: escape,
+  f: fullScreen, b: () => setClock(startedAt ? 0 : Date.now()), d: escape, Escape: escape,
   ArrowRight: () => $('drawing').hidden || draw(1), ArrowLeft: () => $('drawing').hidden || draw(-1)};
+// What only the jury's window can do (voice, drawing, its own screen) is passed on from the notes window.
+const PASS_ON = ['h', 't', 'y', 'd', 'Escape', 'ArrowRight', 'ArrowLeft'];
+const wire = 'BroadcastChannel' in window ? new BroadcastChannel('rehber.sunum') : null;
+if (wire && !NOTES_ONLY) wire.onmessage = e => { if (PASS_ON.includes(e.data)) KEYS[e.data](); };
+if (NOTES_ONLY) {
+  for (const key of PASS_ON) {
+    const own = KEYS[key];
+    KEYS[key] = () => { if (wire) wire.postMessage(key); if (['y', 'd', 'Escape'].includes(key)) own(); };      // these also tell the bridge
+  }
+  if (wire) wire.onmessage = e => { if (e.data && typeof e.data.voice === 'string') setFault('voice', e.data.voice); };
+}
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const onControl = e.target.closest && e.target.closest('button, summary');
@@ -438,7 +487,7 @@ document.addEventListener('keydown', e => {
 });
 // A clicked button gives the focus back, or the next Space would press it again instead of reading.
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail) b.blur(); });
-for (const [id, key] of [['read', ' '], ['sound', 'h'], ['design', 't'], ['fresh', 'y'], ['notes-open', 'n'], ['full', 'f'], ['start', 'b']]) {
+for (const [id, key] of [['read', ' '], ['stop', 'd'], ['sound', 'h'], ['design', 't'], ['fresh', 'y'], ['notes-open', 'n'], ['full', 'f'], ['start', 'b']]) {
   $(id).addEventListener('click', () => KEYS[key]());
 }
 $('drawing').addEventListener('click', () => draw(1));

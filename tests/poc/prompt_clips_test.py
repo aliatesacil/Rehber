@@ -71,10 +71,11 @@ class PromptClipsTest(unittest.TestCase):
                        'for a; do last2="$last"; last="$a"; done\ncp "$last2" "$last"')
             env_path = os.environ.get('PATH', '')
             os.environ['PATH'] = f'{bin_dir}:/usr/bin:/bin'
+            which = clips.shutil.which      # with or without an ffmpeg on this computer: the stand-ins are used
             try:
-                self.assertIsNone(clips.shutil.which('ffmpeg'))
                 out = pathlib.Path(tmp) / 'out'
-                clips.main(['--board', 'anakart14', '--out', str(out), '--rate', '140'])
+                with mock.patch.object(clips.shutil, 'which', lambda name, *a, **k: None if name == 'ffmpeg' else which(name, *a, **k)):
+                    clips.main(['--board', 'anakart14', '--out', str(out), '--rate', '140'])
             finally:
                 os.environ['PATH'] = env_path
             # numeric order: from prompt 100 on the names have three digits ("100.mp3" < "11.mp3" as text)

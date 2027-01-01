@@ -22,7 +22,9 @@ const char* kService = "b87a0000-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kCmd = "b87a0001-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kEvent = "b87a0002-1e75-4bd0-a6f5-2d7b739a1000";
 const char* kSetup = "b87a0003-1e75-4bd0-a6f5-2d7b739a1000";
+#if REHBER_POC_PHONE_POS
 const char* kLoc = "b87a0004-1e75-4bd0-a6f5-2d7b739a1000";
+#endif
 constexpr uint8_t kEvReady = 0x40, kEvError = 0x80;
 QueueHandle_t rx_ = nullptr;
 QueueHandle_t setupQ_ = nullptr;      // kEvReady, or kEvError | SetupCode

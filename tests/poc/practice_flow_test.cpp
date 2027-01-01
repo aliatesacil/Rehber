@@ -7,6 +7,7 @@
 #include <vector>
 using namespace rehber; using namespace rehber::poc;
 static unsigned checks=0,bad=0;
+static constexpr uint32_t kMonday=20794u*1440u;   // local minutes, 00:00
 #define CHECK(v) do{++checks;if(!(v)){++bad;std::printf("FAIL line %d: %s\n",__LINE__,#v);}}while(0)
 struct Io:PocIo{std::vector<Prompt> p;std::vector<uint16_t> drive;unsigned previews=0,captures=0,answers=0,listens=0,volumes=0,silences=0,sos=0,texts=0;
  agent::SosKind kind=agent::SosKind::Voice;
@@ -26,6 +27,7 @@ struct W{Io io;PocRuntime rt{io};PocSensors s;uint32_t t=1000;size_t from=0,felt
  void tap(bool r=true){hold(r,!r,100);run(100);}
  // a question, and the reply that opens the practice while its words are still playing
  void begin(bool speech=true){hold(true,false,1300);run(100);rt.onAgentReply(ReadResult::Ok,"practice",speech,t);s.audioBusy=speech;run(300);mark();}
+ void ask(const char* actions){hold(true,false,1300);run(100);rt.onAgentReply(ReadResult::Ok,actions,false,t);run(300);}
  void mark(){from=io.p.size();felt=io.drive.size();}
  void done(){s.audioBusy=false;rt.onPlaybackDone(t);run(50);}
  bool quiet()const{return !io.previews&&!io.captures&&!io.texts&&!io.volumes&&!io.sos;}};
@@ -67,6 +69,14 @@ int main(){
  {W w;w.done();w.mark();const uint32_t t0=w.t;while(w.t<t0+9000){const uint32_t e=w.t-t0;w.s.azMg=e<320?150:e<380?3600:1010;w.run(10);}
   CHECK(!w.rt.practising()&&w.io.count(Prompt::FallQuestion,w.from)>=1&&w.io.count(Prompt::Ready,w.from)==0);
   w.tap(false);w.run(300);CHECK(w.io.count(Prompt::FallCancelled,w.from)==1);}
+ // an alarm that comes due rings at once, however busily the keys are tried; the tap that was on its way does not close it
+ {W w({},false);w.s.clockValid=true;w.s.localMin=kMonday+449;w.run(100);w.ask("alarm=184770");CHECK(w.rt.alarmCount()==1);w.begin(false);CHECK(w.rt.practising());
+  w.tap(false);w.run(600);w.tap();w.run(1000);w.s.localMin=kMonday+450;w.hold(false,true,60);w.run(400);
+  CHECK(w.rt.alarmRinging()&&!w.rt.practising()&&w.io.count(Prompt::AlarmOff)==0);w.run(1500);CHECK(w.io.count(Prompt::AlarmRinging)>=1);
+  w.tap(false);w.run(600);CHECK(!w.rt.alarmPending()&&w.io.count(Prompt::AlarmOff)==1);}
+ // a reminder does not wait for the practice either
+ {W w({},false);w.ask("remind=1");w.begin(false);for(int i=0;i<8;i++){w.tap();w.run(9800);}
+  CHECK(!w.rt.practising()&&w.io.count(Prompt::ReminderDue)==1);}
  // smoke alarm heard meanwhile: said as always
  {PocConfig c;c.soundWatch=true;W w(c);w.done();w.rt.onSoundAlert(sensors::SoundAlert::SmokeAlarm,w.t);w.run(500);CHECK(w.io.count(Prompt::SoundSmoke)==1);}
  // the server learns from the state line that this watch can do it; only with a microphone, and never instead of the position

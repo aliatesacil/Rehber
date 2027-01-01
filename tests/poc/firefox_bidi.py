@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -192,14 +193,21 @@ class Firefox:
             self.ws.close()
         except (AttributeError, OSError):
             pass
-        self.proc.terminate()
+        self._signal(signal.SIGTERM)
         try:
             self.proc.wait(10)
         except subprocess.TimeoutExpired:
-            self.proc.kill()
-            self.proc.wait()
+            pass
+        self._signal(signal.SIGKILL)
+        self.proc.wait()
         self.errlog.close()
         shutil.rmtree(self.dir, ignore_errors=True)
+
+    def _signal(self, sig):   # the whole group: where `firefox` is a script, the browser is its child
+        try:
+            os.killpg(self.proc.pid, sig)
+        except (ProcessLookupError, PermissionError):
+            pass
 
     def cmd(self, method, params, timeout=30):
         self.n += 1

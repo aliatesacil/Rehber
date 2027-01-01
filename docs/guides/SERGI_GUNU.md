@@ -41,7 +41,7 @@ Bölge sergisi ve final için. **[denendi]**: 27 Aralık 2026'da bu dizüstünde
 
 ## Ekran ve tuşlar
 
-Jüri ekranı üç metreden okunacak biçimde cevabı, okunan fotoğrafı ve **iki okumanın aynı çıkıp çıkmadığını** gösterir. Uyuşmayan değer ekrana da yazılmaz. 1 Ocak 2027'de sahte kartla ve Chromium'la denendi; **bu dizüstünde, Firefox'ta ve gerçek kartla denenmedi, provada bakın.**
+Jüri ekranı üç metreden okunacak biçimde cevabı, okunan fotoğrafı ve **iki okumanın aynı çıkıp çıkmadığını** gösterir. Uyuşmayan değer ekrana da yazılmaz. 1 Ocak 2027'de sahte kartla, başka bir bilgisayarda Firefox ve Chromium'la denendi; **bu dizüstünde ve gerçek kartla denenmedi, provada bakın.**
 
 | Tuş | Ne yapar |
 |---|---|
@@ -53,9 +53,10 @@ Jüri ekranı üç metreden okunacak biçimde cevabı, okunan fotoğrafı ve **i
 | **Y** | Yeni ziyaretçi: fotoğraf, cevaplar ve süre silinir |
 | **H** | Cevabın sesini kapatır, açar |
 | **F** | Tam ekran; düğmeler gizlenir, fare oynayınca geri gelir |
-| **Esc** | Konuşmayı ve okumayı durdurur, çizimi kapatır |
+| **D** ya da **Esc** | Konuşmayı ve okumayı durdurur, çizimi kapatır. Tam ekranda **D** kullanın: Esc tam ekrandan da çıkarır |
 
-- **Notlar jüriye görünmesin:** ikinci ekranda ya da pencerede `http://127.0.0.1:8090/sunum?notlar` açın. Süre iki pencerede aynıdır.
+- **Tuşlar çalışmıyorsa** sayfaya bir kez tıklayın: odak adres çubuğunda kalmıştır. Sesin çıkması için de ilk tuşa jüri ekranında basın.
+- **Notlar jüriye görünmesin:** ikinci ekranda ya da pencerede `http://127.0.0.1:8090/sunum?notlar` açın. Süre iki pencerede aynıdır; tuşlar oradan da çalışır (**F** dışında), ses ve çizim jüri ekranında kalır.
 - **Notlar düğmesinde nokta** çıkarsa bir arıza vardır; jüri yalnız noktayı görür, çözüm notlarda yazar.
 - Sıra, süre ve çözümler bu belgedeki tablolardan okunur. Tabloyu değiştirince ekran da değişir.
 

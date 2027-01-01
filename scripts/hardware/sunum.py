@@ -64,6 +64,14 @@ def plan(guide=GUIDE, speech=SPEECH):
             'cizimler': [{'ad': name, 'yazi': words} for name, path, words in DRAWINGS if path.is_file()]}
 
 
+def local(bridge):
+    """Okuma, dinleme ve seslendirme bu bilgisayarda mı? Ekran "internet kullanmıyor"u yalnız o zaman yazar."""
+    if type(getattr(bridge, 'reader', None)).__name__ == 'ServerReader':
+        return False
+    urls = [getattr(getattr(bridge, name, None), 'url', None) for name in ('reader', 'stt', 'speech')]
+    return all(urllib.parse.urlsplit(u).hostname in ('127.0.0.1', 'localhost', '::1') for u in urls if isinstance(u, str))
+
+
 def attach(server, bridge):
     """Çalışan köprü sunucusuna /sunum adreslerini ekle."""
     base = server.RequestHandlerClass
@@ -80,9 +88,9 @@ def attach(server, bridge):
                 return self._send(200, 'text/html; charset=utf-8', page.encode('utf-8'), {'Cache-Control': 'no-store'})
             if path == '/sunum/plan':
                 try:
-                    return self._json(plan())
+                    return self._json({**plan(), 'yerel': local(bridge)})
                 except (OSError, ValueError) as e:      # belge bozulduysa ekran yine çalışır, yalnız notlar boş kalır
-                    return self._json({'adimlar': [], 'ariza': [], 'konusma': '', 'cizimler': [], 'hata': f'{GUIDE.name} okunamadı: {e}'})
+                    return self._json({'adimlar': [], 'ariza': [], 'konusma': '', 'cizimler': [], 'yerel': local(bridge), 'hata': f'{GUIDE.name} okunamadı: {e}'})
             drawing = next((p for name, p, _ in DRAWINGS if path == f'/sunum/cizim/{name}.png' and p.is_file()), None)
             if drawing is None:
                 return self.send_error(404)

@@ -57,6 +57,8 @@ _LAST_RE = re.compile(r'^(?:peki\s+)?(?:(?:az|biraz)\s+onceki|onceki|deminki)\w*
 _NUMBER_MISSING = 'Numara veya tabela kodu görünmedi.'
 _WHAT_IS_IT_RE = re.compile(r'^(?:rehber )?(?:$|(?:bu|elimdeki|onumdeki) ne\b|ne bu\b|nedir bu\b|(?:onumde|burada|elimde) ne (?:var|yaziyor)\b|(?:bunu |onumu |etrafi )?(?:anlat|tarif et))')
 _UNCLEAR = 'Görüntüyü net anlayamadım.'
+NOT_ON_LABEL = 'Bunu etikette okuyamadım.'
+_ON_LABEL = ('expiry', 'dosage', 'allergen', 'price', 'phone', 'number')      # app.classify_question_intent
 _HAT_RE = re.compile(r'\s*\b(?:Otobüs hattı|Hat) (\d+)\.')
 _NOT_A_LINE = r'\s*(?:saat|gun|hafta|ay|yil|kez|kere|defa|dakika|dk|mg|mcg|ml|cl|gr|kg|g|l|lt|litre|tablet|kapsul|olcek|adet|tl|lira|[.,:/%-]\s*\d)'
 
@@ -157,6 +159,23 @@ def answer_for(question, confirmed, answer):
     return answer.replace(_NUMBER_MISSING, f'{rule[2]} görünmedi.')
 
 
+def question_parts(app, question):
+    """"Parti numarası ve son kullanma tarihi ne?" -> iki soru; yoksa [question]. Motor bir cümlede tek şeyi cevaplıyor,
+    öbürünün atlandığı da söylenmiyordu (1 Ocak 2027). Yalnız her parçası etiketten cevaplanan cümle bölünür."""
+    parts = [p.strip() for p in re.split(r'[,;?]|\b(?:ve|ile|hem)\b', question or '', flags=re.IGNORECASE) if p.strip()]
+    kinds = ['line' if is_asked(p) else app.classify_question_intent(p) for p in parts]
+    if len(parts) > 1 and all(k == 'line' or k in _ON_LABEL for k in kinds) and ('line' in kinds or len(set(kinds)) > 1 and set(kinds) <= set(_ON_LABEL[:4])):
+        return parts
+    return [question]
+
+
+def label_answer(app, question, confirmed, answer):
+    """Sorulan satır. "Kaç tablet var?" bir doz sorusu sanılıyor: satır okunamadıysa "500 mg" cevap değildir."""
+    if is_asked(question) and app.classify_question_intent(question) == 'dosage':
+        return line_for(question, confirmed) or NOT_ON_LABEL
+    return answer_for(question, confirmed, answer)
+
+
 def unwrapped(text):
     """Satır sonunda bölünmüş cümleler tek satırda: "tören / yapılacaktır" özetin ortasında kesiliyordu."""
     return re.sub(r'(?<=[^\W\d_])[ \t]*\n[ \t]*(?=[a-zçğıöşü])', ' ', text or '')
@@ -229,17 +248,35 @@ def install_engine(engine):
                 return engine.describe(jpeg, question='Bu ne?', **{k: v for k, v in kwargs.items() if k not in ('read_mode', 'guidance_audio')})
             finally:
                 turn.rule = ''
-        if turn.question and app.classify_question_intent(question) in ('full', 'summary'):
+        parts = question_parts(app, question)
+        turn.parts = parts if len(parts) > 1 else ()
+        if (turn.question or turn.parts) and app.classify_question_intent(question) in ('full', 'summary'):
             question = 'numarası ne'      # yazı yolundan gitsin: serbest soru yalnız Gemma'ya gider, satır doğrulanmaz
         try:
             return ask(jpeg, question=question, **kwargs)
         finally:
-            turn.question = ''
+            turn.question, turn.parts = '', ()
+
+    def every(parts, raw_text, second, prof, today, image=None, meta=None, rebuild=None):
+        """Her parça aynı iki okumayla ayrı ayrı cevaplanır; ikinci fotoğraf ya da okuma yoktur."""
+        said, worst = [], None
+        for part in parts:
+            def answer(printed, withheld=(), part=part):
+                return app.answer_question(printed, question=part, read_mode='smart', profile=prof, today=today, withheld=withheld)
+            one = offline_checked(answer(raw_text), raw_text, second, prof, today, image, meta, answer)
+            worst = one.get('offline_check') if worst in (None, 'agree') else worst
+            said += [s for s in split_sentences(label_answer(app, part, engine.last_read_confirmed, one['answer'])) if s not in said]
+        words = ' '.join(said)
+        return {**one, 'answer': words, 'first_sentence': app.split_first_sentence(words)[0], 'offline_check': worst,
+                **({} if worst in (None, 'agree') else {'verified': False})}
 
     def offline(qa, *args, **kwargs):
+        parts = getattr(turn, 'parts', ())
+        if parts:
+            return every(parts, *args, **kwargs)
         out = offline_checked(qa, *args, **kwargs)
         question = getattr(turn, 'question', '')
-        answer = answer_for(question, engine.last_read_confirmed, out['answer']) if question else out['answer']
+        answer = label_answer(app, question, engine.last_read_confirmed, out['answer']) if question else out['answer']
         answer = judged(answer, engine.last_read_text, args[2] if len(args) > 2 else kwargs.get('prof', 'yetiskin'))
         return out if answer == out['answer'] else {**out, 'answer': answer, 'first_sentence': app.split_first_sentence(answer)[0]}
 

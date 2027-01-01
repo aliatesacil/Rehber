@@ -502,6 +502,24 @@ class FairModeTest(unittest.TestCase):
         self.assertEqual(self.answers(self.masa.EdgeReader, label, None), ['20 film tablet.', 'Bunu etikette okuyamadım.', 'Parti A1234.'])
         self.assertEqual(self.answers(self.masa.EdgeReader, label, 'left')[0], 'Bunu etikette okuyamadım.')      # "120"nin sonu olabilir
 
+    def test_a_question_with_two_halves_gets_both(self):
+        """"Parti numarası ve son kullanma tarihi ne?": yalnız parti söyleniyor, tarih sessizce atlanıyordu (1 Ocak 2027)."""
+        self.ASKED = ('Parti numarası ve son kullanma tarihi ne?', 'Kaç tablet var ve kaç lira?', 'Kaç lira? Kaç tablet var?',
+                      'Son kullanma tarihi ve dozu ne?', 'Kaç tablet var?')
+        label = 'NEMESTAN 500 mg\n20 film tablet\nSKT 08.2028\nParti A1234\n48,75 TL'
+        for name, make in self.readers(self.masa.PatientReader, self.masa.EdgeReader, label).items():
+            lot, count, price, both, one = self.answers(make, label, None)
+            with self.subTest(reader=name):
+                self.assertEqual(lot, 'Parti A1234. Son kullanma tarihi 08.2028.')
+                self.assertEqual(count, '20 film tablet. Tutar 48,75 TL.')
+                self.assertEqual(price, 'Tutar 48,75 TL. 20 film tablet.')
+                self.assertIn('08.2028', both)
+                self.assertIn('500 mg', both)
+                self.assertEqual(one, '20 film tablet.')
+        bare = 'NEMESTAN 500 mg\nSKT 08.2028'      # tablet satırı yok: doz, sayının yerine söylenmez
+        for name, make in self.readers(self.masa.PatientReader, self.masa.EdgeReader, bare).items():
+            self.assertEqual(self.answers(make, bare, None)[-1], 'Bunu etikette okuyamadım.', name)
+
     def test_a_street_sign_that_runs_out_of_the_frame(self):
         """"125. Sokak" -> "Sokak tabelası: 25. Sokak" (gerçek Gemma, 27 Aralık): bu cümle sayı denetiminden geçmiyordu."""
         scene_look = sys.modules['scene_look']

@@ -1835,6 +1835,8 @@ _GUIDE_RE = _re(r'\b(?:tus|dugme)\w*\s+(?:\w+\s+){0,2}?(?:nasil|ne\s+(?:yap|ise)
 # "matematik alıştırması" are not it.
 _PRACTICE_RE = _re(r'\b(?:tus|dugme)\w*\s+(?:\w+\s+)?(?:dene(?:yelim|yeyim|mek|yebilir|sem|yecegim)\w*|deneme\s+yap\w*|alistirma\w*|ogren(?:eyim|elim|mek)\w*)|'
                    r'^alistirma(?:\s+(?:yap\w*|basla\w*|mod\w*|kip\w*|ac|istiyorum))*$')
+# "tuşları denemek istemiyorum", "tuş alıştırmasını kapat", "tuşları sonra deneyelim": not now. "Dur tuşunu deneyelim" is.
+_NO_PRACTICE_RE = _re(r'\b(?:tus|dugme|alistirma)\w*\s(?:.*\s)?(?:iste(?:miyor|mem|mez)\w*|gerek\s+yok|vazgec\w*|iptal|bit(?:ir|sin|ti)\w*|kapa\w*|dur|durdur\w*|birak\w*|cik|cikalim|degil|sonra)\b')
 _WEAR_RE = _re(r'\btakma\s+rehber\w*|\bnasil\s+tak\w*|\bkonfor\s+kontrol\w*|\bnasil\s+giy\w*|\bbileklik\w*\s+nasil\b')
 _CLOCK_RE = _re(r'\bsessiz\s+saat\w*|\btitresim\w*\s+saat\w*|\bdokunsal\s+saat\w*|\bsaat\w*\s+titre\w*|'
                 r'\bsaati\s+titresim\w*')
@@ -2604,7 +2606,7 @@ def match_intent(text, state=None):
         return live
 
     # A question about the buttons ("durdur tuşu ne işe yarar") is not the button itself.
-    if _PRACTICE_RE.search(norm):
+    if _PRACTICE_RE.search(norm) and not _NO_PRACTICE_RE.search(norm):
         return 'practice', {}
     if _GUIDE_RE.search(norm):
         return 'help', {'topic': 'buttons'}

@@ -91,6 +91,36 @@ for (const status of ['verified', 'conflict', 'unconfirmed']) console.log(words(
             self.assertNotIn('50', line)
 
     @unittest.skipUnless(shutil.which('node'), 'node yok')
+    def test_only_what_the_answer_is_about_gets_a_row(self):
+        """Köprü kutudaki bütün sayıları yollar; cevapta geçmeyene "söyledi" yazılıyordu (1 Ocak 2027)."""
+        code = PAGE.split('<script>')[1].split('</script>')[0]
+        parts = [re.search(p, code, re.S | re.M).group(0) for p in (r'^const KINDS[^\n]*', r'^function aboutThis.*?^}')]
+        cases = [('20 film tablet.', 'dosage', '500 mg', 'verified', False), ('Doz 500 mg.', 'dosage', '500 mg', 'verified', True),
+                 ('Doz 1500 mg.', 'dosage', '500 mg', 'verified', False), ('Doz 1500 mg, sonra 500 mg.', 'dosage', '500 mg', 'verified', True),
+                 ('20 film tablet.', 'dosage', '50 mg', 'conflict', False), ('Doz bilgisi iki okumada farklı çıktı.', 'dosage', '50 mg', 'conflict', True),
+                 ('Doz doğrulanamadı.', 'dosage', '50 mg', 'conflict', True), ('Fiyat iki okumada farklı çıktı.', 'price', '5 TL', 'conflict', True),
+                 ('Son kullanma tarihi 05.2028.', 'price', '57,90 TL', 'verified', False)]
+        data = json.dumps([[a, {'kind': k, 'value': v, 'status': s}] for a, k, v, s, _ in cases])
+        out = subprocess.run(['node', '-e', '\n'.join(parts) + f'\nconsole.log(JSON.stringify({data}.map(([a, c]) => aboutThis(a, c))))'],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [c[-1] for c in cases])
+
+    def test_it_says_no_internet_only_when_everything_is_here(self):
+        class Part:
+            def __init__(self, url=None):
+                if url:
+                    self.url = url
+
+        def bridge(reader, stt=None, speech=None):
+            return type('B', (), {'reader': reader, 'stt': stt, 'speech': speech})()
+        here, away = Part('http://127.0.0.1:11434'), Part('http://192.168.1.5:11434')
+        self.assertTrue(sunum.local(bridge(here, here, Part())))
+        self.assertTrue(sunum.local(bridge(Part())))      # Tesseract: adresi yok
+        for b in (bridge(away), bridge(here, away), bridge(here, here, away), bridge(masa.base.ServerReader('http://127.0.0.1:1', 'x'))):
+            self.assertFalse(sunum.local(b))
+        self.assertIn('plan.yerel && !s.web_on && !s.connectors', PAGE)
+
+    @unittest.skipUnless(shutil.which('node'), 'node yok')
     def test_the_script_parses(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'sunum.js'

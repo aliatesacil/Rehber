@@ -611,7 +611,8 @@ Testler: `gnss_receiver_test`, `locate_flow_test`, `pulse_flow_test`, `pulse_gat
 - **Ne duyulur, ne hissedilir:** tek basış bir, çift basış iki, üç basış üç kısa titreşim; basılı tutma bir uzun titreşim. Ardından saatin kendi kılavuz cümlesi gelir, bağlantı gerekmez. Yeni ses dosyası eklenmedi, çünkü [ses paketi dolu](../../firmware/esp32/RehberPoc/README.md#ses-paketi-9-aralık-2026); üç basışın (dokunsal saat) cümlesi bu yüzden yok.
 - **Başlangıç:** sunucunun anlatımı sürerken de geçerlidir; basınca anlatım kesilir. Yol gösterilirken açılmaz: orada DUR yolu bitirmelidir.
 - **Bitiş:** art arda iki kez DUR, ya da 30 saniye tuşa basmamak. "Rehber hazır." denir. Anlatım "son cevap" sayılmaz, iki kez basınca tekrarlanmaz.
-- **Acil yardım gerçektir.** İki tuş üç saniye tutulursa çağrı hemen gitmez, 5 saniyelik geri sayım başlar; DUR iptal eder. Çağrıyı alıştırma diye yutmak, gerçek bir yardımı kaçırabilirdi. Düşme sorusu, çalan alarm ve telefondan gelen iş alıştırmayı sessizce bitirir.
+- **Acil yardım gerçektir.** İki tuş üç saniye tutulursa çağrı hemen gitmez, 5 saniyelik geri sayım başlar; DUR iptal eder. Çağrıyı alıştırma diye yutmak, gerçek bir yardımı kaçırabilirdi. Düşme sorusu, telefondan gelen iş, vakti gelen **alarm ve hatırlatıcı** alıştırmayı hemen ve sessizce bitirir; tuşa basmayı sürdürmek onları bekletmez. Alarm çalmaya başladığı ilk 1,5 saniyede basılan tuş sayılmaz: o basış alıştırma içindi, duyulmamış ilaç alarmını kapatmasın.
+- **İstemeyene açılmaz:** "tuşları denemek istemiyorum", "tuş alıştırmasını kapat", "sonra deneyelim".
 
 Testler: `practice_flow_test` (C++), `practice_test` (Python).
 

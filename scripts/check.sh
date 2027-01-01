@@ -75,9 +75,10 @@ bash scripts/firmware/build_poc.sh || { [[ $? == 3 ]] && echo "atlandı: ESP32 �
  tests/poc/bridge_settings_test.py tests/poc/sunum_test.py tests/poc/live_look_test.py tests/poc/panel_guide_test.py tests/poc/desk_control_test.py tests/poc/bridge_skydive_test.py \
  tests/poc/bridge_memory_test.py tests/poc/bridge_page_test.py tests/poc/frame_sharpness_test.py tests/service/desk_alarm_test.py tests/media/sound_synth_test.py tests/poc/number_voice_test.py
 python3 scripts/hardware/check_poc_voice_fit.py
-# Köprü sayfası gerçek başsız Firefox'ta (≈65 sn; Firefox yoksa atlanır) ve eşya etiketleri: yerel OpenCV ister.
+# Köprü sayfası ve jüri ekranı gerçek başsız Firefox'ta (≈65 + 30 sn; Firefox yoksa atlanır) ve eşya etiketleri: yerel OpenCV ister.
 if [[ -x .tools/placement-python/bin/python ]]; then
  .tools/placement-python/bin/python -m unittest tests/poc/bridge_page_browser_test.py
+ .tools/placement-python/bin/python -m unittest tests/poc/sunum_browser_test.py
  .tools/placement-python/bin/python -W error -m unittest tests/service/thing_labels_test.py
 fi
 # Phone-free end to end (real server + Whisper + PocRuntime, no hardware). Needs the local tools in

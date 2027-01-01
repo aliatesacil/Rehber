@@ -18,10 +18,16 @@ class PracticeTest(unittest.TestCase):
     def test_asking_to_try_the_keys_opens_the_practice(self):
         for text in ('Tuşları deneyelim', 'tuşları denemek istiyorum', 'Tuş alıştırması yapalım', 'tuş alıştırması', 'alıştırma yapalım',
                      'Tuşları öğrenmek istiyorum', 'tuşları deneyebilir miyim', 'düğmeleri deneyeyim', 'tuşlarla alıştırma yapmak istiyorum',
-                     'alıştırma modunu aç'):
+                     'alıştırma modunu aç', 'dur tuşunu deneyelim', 'kapatma tuşunu denemek istiyorum'):
             reply = self.assertReply(text, 'practice', 'practice', state=CAN)
             self.assertEqual(reply.actions, [('practice', None)], text)
         self.assertEqual(self.fake.calls, [])
+
+    def test_who_does_not_want_it_does_not_get_it(self):
+        for text in ('tuşları denemek istemiyorum', 'tuş alıştırması istemiyorum', 'tuş alıştırmasını kapat', 'tuş alıştırmasını bitir',
+                     'tuşları sonra deneyelim', 'tuş alıştırmasından çık', 'tuşları denemek gerek yok'):
+            found = agent_module.match_intent(text)
+            self.assertNotEqual(found and found[0], 'practice', text)
 
     def test_the_introduction_says_how_it_ends_and_that_the_sos_keys_are_real(self):
         for profile, stop, real in (('yetiskin', 'iki kez bas', 'gerçekten'), ('yasli', 'iki kez basın', 'gerçekten'), ('cocuk', 'iki kez bas', 'gerçekten')):
